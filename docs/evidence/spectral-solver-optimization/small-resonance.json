@@ -1,0 +1,123 @@
+{
+  "body_nodes": 171,
+  "free_body": {
+    "tracked_modes": [
+      {
+        "reference_frequency_hz": 155898.44608825375,
+        "gll_frequency_hz": 137404.17611611888,
+        "frequency_change_percent": -11.86302393396873,
+        "mac": 0.9772043307790612
+      },
+      {
+        "reference_frequency_hz": 156150.17417768724,
+        "gll_frequency_hz": 155728.23323025674,
+        "frequency_change_percent": -0.2702148426362738,
+        "mac": 0.9899645764832
+      },
+      {
+        "reference_frequency_hz": 156150.1741776901,
+        "gll_frequency_hz": 155728.23323025124,
+        "frequency_change_percent": -0.270214842641614,
+        "mac": 0.9899645764831991
+      },
+      {
+        "reference_frequency_hz": 137676.22824951643,
+        "gll_frequency_hz": 122057.67820208338,
+        "frequency_change_percent": -11.34440581792152,
+        "mac": 0.9856768735769795
+      },
+      {
+        "reference_frequency_hz": 133298.09714544634,
+        "gll_frequency_hz": 132458.53337568243,
+        "frequency_change_percent": -0.6298392758359084,
+        "mac": 0.9998523790503634
+      },
+      {
+        "reference_frequency_hz": 133075.28834289405,
+        "gll_frequency_hz": 132984.30517264805,
+        "frequency_change_percent": -0.0683696961163549,
+        "mac": 0.9999948108101764
+      },
+      {
+        "reference_frequency_hz": 132828.23902974837,
+        "gll_frequency_hz": 114997.89372074085,
+        "frequency_change_percent": -13.423610400356367,
+        "mac": 0.6916265923804585
+      },
+      {
+        "reference_frequency_hz": 132828.2390297479,
+        "gll_frequency_hz": 114997.89372074093,
+        "frequency_change_percent": -13.423610400356,
+        "mac": 0.6916265923804266
+      }
+    ],
+    "reference_dt_limit_s": 2.898567750574044e-08,
+    "gll_dt_limit_s": 4.486837212205844e-08,
+    "reference_negative_modes": 0,
+    "gll_negative_modes": 0
+  },
+  "clamped_body": {
+    "tracked_modes": [
+      {
+        "reference_frequency_hz": 808801.7360891064,
+        "gll_frequency_hz": 802657.0921312569,
+        "frequency_change_percent": -0.7597219050940018,
+        "mac": 0.9821384688928673
+      },
+      {
+        "reference_frequency_hz": 808801.7360891113,
+        "gll_frequency_hz": 802657.0921312573,
+        "frequency_change_percent": -0.759721905094557,
+        "mac": 0.9821384688928564
+      },
+      {
+        "reference_frequency_hz": 810043.0234745392,
+        "gll_frequency_hz": 803354.0499948459,
+        "frequency_change_percent": -0.8257553346984081,
+        "mac": 0.957474699497356
+      },
+      {
+        "reference_frequency_hz": 817850.182830124,
+        "gll_frequency_hz": 816283.5981550782,
+        "frequency_change_percent": -0.1915491012821846,
+        "mac": 0.5465074273280361
+      },
+      {
+        "reference_frequency_hz": 818684.3473613994,
+        "gll_frequency_hz": 822550.5163670774,
+        "frequency_change_percent": 0.47224171539843596,
+        "mac": 0.7983871496784265
+      },
+      {
+        "reference_frequency_hz": 824713.0509673633,
+        "gll_frequency_hz": 834074.302417336,
+        "frequency_change_percent": 1.1350919497384204,
+        "mac": 0.2880359929198752
+      },
+      {
+        "reference_frequency_hz": 824713.0509673661,
+        "gll_frequency_hz": 834074.3024173354,
+        "frequency_change_percent": 1.1350919497380207,
+        "mac": 0.2880359929199127
+      },
+      {
+        "reference_frequency_hz": 831645.2877837558,
+        "gll_frequency_hz": 861072.2744525567,
+        "frequency_change_percent": 3.53840598883457,
+        "mac": 0.31894098972660356
+      }
+    ],
+    "reference_dt_limit_s": 3.95966343871765e-08,
+    "gll_dt_limit_s": 5.063940270410346e-08,
+    "reference_negative_modes": 0,
+    "gll_negative_modes": 0
+  },
+  "constraint": {
+    "consistent_condensation_error": 5.156400369628794e-16,
+    "off_diagonal_host_norm": 6.976838040534909e-06,
+    "wrongly_diagonalized_mass_inverse_error_percent": 0.23533799119107887,
+    "reference_mass_us": 17.72300005541183,
+    "condensed_mass_us": 51.539999985834584,
+    "cpu_speedup": 0.3438688409057601
+  }
+}

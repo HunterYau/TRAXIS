@@ -1,0 +1,27 @@
+{
+  "cases": [
+    {
+      "rings": 6,
+      "nodes": 7875,
+      "positive_gll_mass": true,
+      "minimum": 0.06399999999999943,
+      "minimum_absolute_residual": 5.609504913042916e-12,
+      "maximum": 1.004334481101111,
+      "maximum_absolute_residual": 9.164453594054346e-11,
+      "seconds": 2.5901747000025352,
+      "qualification": "Numerical scalar mass comparison only; not a certified full-system LTS bound"
+    },
+    {
+      "rings": 8,
+      "nodes": 9411,
+      "positive_gll_mass": true,
+      "minimum": 0.06399999999999996,
+      "minimum_absolute_residual": 4.322398304822385e-12,
+      "maximum": 1.0037600056824831,
+      "maximum_absolute_residual": 4.245499165383229e-11,
+      "seconds": 2.9316355000046315,
+      "qualification": "Numerical scalar mass comparison only; not a certified full-system LTS bound"
+    }
+  ],
+  "full_plate_simulations": 0
+}

@@ -1,0 +1,386 @@
+{
+  "rings": 6,
+  "nodes": 7875,
+  "precision": "float64",
+  "free_port": {
+    "consistent": [
+      {
+        "frequency_hz": 50000,
+        "voltage_v": 0.00036910133554806865,
+        "residual": 4.889562855545998e-15
+      },
+      {
+        "frequency_hz": 100000,
+        "voltage_v": 0.00033293814214562835,
+        "residual": 1.519797962887583e-14
+      },
+      {
+        "frequency_hz": 150000,
+        "voltage_v": 0.0002365691488041863,
+        "residual": 1.81044827504827e-14
+      },
+      {
+        "frequency_hz": 200000,
+        "voltage_v": -0.0001703154666080053,
+        "residual": 2.4216597576030594e-14
+      },
+      {
+        "frequency_hz": 250000,
+        "voltage_v": 0.0018613122932868865,
+        "residual": 1.0620933525557303e-13
+      },
+      {
+        "frequency_hz": 300000,
+        "voltage_v": 0.000840460512024509,
+        "residual": 3.896678863430467e-14
+      }
+    ],
+    "gll": [
+      {
+        "frequency_hz": 50000,
+        "voltage_v": 0.0003691013364383644,
+        "residual": 3.860943882355974e-15,
+        "voltage_error_percent": 2.4120632259452435e-07
+      },
+      {
+        "frequency_hz": 100000,
+        "voltage_v": 0.000332938147754974,
+        "residual": 6.6234136420602935e-15,
+        "voltage_error_percent": 1.6848011567844098e-06
+      },
+      {
+        "frequency_hz": 150000,
+        "voltage_v": 0.00023656898343161817,
+        "residual": 2.338995030221366e-14,
+        "voltage_error_percent": 6.990453698640359e-05
+      },
+      {
+        "frequency_hz": 200000,
+        "voltage_v": -0.00017032264624386535,
+        "residual": 1.9108088337402524e-14,
+        "voltage_error_percent": 0.004215492581516319
+      },
+      {
+        "frequency_hz": 250000,
+        "voltage_v": 0.0018612114746437193,
+        "residual": 8.952690111640079e-14,
+        "voltage_error_percent": 0.005416535609355777
+      },
+      {
+        "frequency_hz": 300000,
+        "voltage_v": 0.0008404434609991213,
+        "residual": 2.3868014639977048e-14,
+        "voltage_error_percent": 0.0020287717440241027
+      }
+    ]
+  },
+  "free_resonances": {
+    "consistent": {
+      "frequencies_hz": [
+        147626.09528898288,
+        147626.09528898433,
+        157776.1605221543,
+        157776.16052215453,
+        162326.5494234122,
+        162326.54942341373
+      ],
+      "residuals": [
+        6.405726247523285e-13,
+        5.438747239201579e-13,
+        4.1308656765201735e-13,
+        5.674739679710273e-13,
+        4.184484015544683e-13,
+        4.4870493606056227e-13
+      ]
+    },
+    "gll": {
+      "frequencies_hz": [
+        147625.99103244452,
+        147625.99103244575,
+        157759.03871843702,
+        157759.0387184373,
+        162286.5849451413,
+        162286.5849451425
+      ],
+      "residuals": [
+        5.586008016817382e-13,
+        7.368286815819521e-13,
+        5.302476519167455e-13,
+        6.122044623935365e-13,
+        3.3432203805291965e-13,
+        4.838788659409855e-13
+      ],
+      "modal_matches": [
+        {
+          "reference_hz": 147626.09528898288,
+          "candidate_hz": 147625.99103244452,
+          "mac": 0.9747757850679651,
+          "change_percent": -7.062202529439787e-05
+        },
+        {
+          "reference_hz": 147626.09528898433,
+          "candidate_hz": 147625.99103244575,
+          "mac": 0.9747757850679563,
+          "change_percent": -7.06220254498291e-05
+        },
+        {
+          "reference_hz": 157776.1605221543,
+          "candidate_hz": 157759.0387184373,
+          "mac": 0.5182043208280747,
+          "change_percent": -0.010851958661128869
+        },
+        {
+          "reference_hz": 157776.16052215453,
+          "candidate_hz": 157759.03871843702,
+          "mac": 0.5182043208280754,
+          "change_percent": -0.010851958661461936
+        },
+        {
+          "reference_hz": 162326.5494234122,
+          "candidate_hz": 162286.5849451413,
+          "mac": 0.9637696648747097,
+          "change_percent": -0.024619803977121713
+        },
+        {
+          "reference_hz": 162326.54942341373,
+          "candidate_hz": 162286.5849451425,
+          "mac": 0.9637696648747086,
+          "change_percent": -0.024619803977343757
+        }
+      ]
+    }
+  },
+  "bonded": [
+    {
+      "mass": "consistent",
+      "frequency_hz": 50000,
+      "mode": "S0",
+      "voltage_real_v": 0.0024441370224313197,
+      "voltage_imag_v": 0.0008984185451857772,
+      "residual": 3.339588589948467e-14
+    },
+    {
+      "mass": "consistent",
+      "frequency_hz": 50000,
+      "mode": "A0",
+      "voltage_real_v": -0.008879299683038326,
+      "voltage_imag_v": -0.021863098889323127,
+      "residual": 3.0613710122061523e-14
+    },
+    {
+      "mass": "consistent",
+      "frequency_hz": 100000,
+      "mode": "S0",
+      "voltage_real_v": 0.060626628164544866,
+      "voltage_imag_v": 0.05154108413167439,
+      "residual": 1.422495787743189e-14
+    },
+    {
+      "mass": "consistent",
+      "frequency_hz": 100000,
+      "mode": "A0",
+      "voltage_real_v": 0.02554129476015463,
+      "voltage_imag_v": -0.02355161877130468,
+      "residual": 2.658518686267904e-14
+    },
+    {
+      "mass": "consistent",
+      "frequency_hz": 150000,
+      "mode": "S0",
+      "voltage_real_v": -0.05426325794443564,
+      "voltage_imag_v": -0.09616184167393034,
+      "residual": 1.4149417838619647e-14
+    },
+    {
+      "mass": "consistent",
+      "frequency_hz": 150000,
+      "mode": "A0",
+      "voltage_real_v": 0.0075973987098972824,
+      "voltage_imag_v": 0.0017954250064854355,
+      "residual": 3.085583489245727e-14
+    },
+    {
+      "mass": "consistent",
+      "frequency_hz": 200000,
+      "mode": "S0",
+      "voltage_real_v": 0.024235000684169967,
+      "voltage_imag_v": 0.14917513455411366,
+      "residual": 8.715670088079583e-14
+    },
+    {
+      "mass": "consistent",
+      "frequency_hz": 200000,
+      "mode": "A0",
+      "voltage_real_v": -0.016411358629107756,
+      "voltage_imag_v": -0.031825506791953964,
+      "residual": 1.4332057121230495e-12
+    },
+    {
+      "mass": "consistent",
+      "frequency_hz": 250000,
+      "mode": "S0",
+      "voltage_real_v": -0.03662099000137231,
+      "voltage_imag_v": 0.18844162660342112,
+      "residual": 3.425729562240644e-14
+    },
+    {
+      "mass": "consistent",
+      "frequency_hz": 250000,
+      "mode": "A0",
+      "voltage_real_v": 0.00861557670296493,
+      "voltage_imag_v": -0.026192445409863888,
+      "residual": 4.6205750649887085e-14
+    },
+    {
+      "mass": "consistent",
+      "frequency_hz": 300000,
+      "mode": "S0",
+      "voltage_real_v": -0.15235409813539352,
+      "voltage_imag_v": 0.2511258156350456,
+      "residual": 4.074516716958047e-13
+    },
+    {
+      "mass": "consistent",
+      "frequency_hz": 300000,
+      "mode": "A0",
+      "voltage_real_v": 0.07136168216025189,
+      "voltage_imag_v": -0.03945067147089735,
+      "residual": 5.388590904088798e-14
+    },
+    {
+      "mass": "gll",
+      "frequency_hz": 50000,
+      "mode": "S0",
+      "voltage_real_v": 0.0024444702295040623,
+      "voltage_imag_v": 0.0008985410258041804,
+      "residual": 3.8527813139278906e-14,
+      "voltage_error_percent": 0.013632912956253088,
+      "phase_change_deg": 3.637988552757562e-12,
+      "absolute_difference_v": 3.550048664597503e-07
+    },
+    {
+      "mass": "gll",
+      "frequency_hz": 50000,
+      "mode": "A0",
+      "voltage_real_v": -0.008879277507857764,
+      "voltage_imag_v": -0.021863044288392794,
+      "residual": 2.6939969082051855e-14,
+      "voltage_error_percent": 0.0002497401346218216,
+      "phase_change_deg": 1.4622487422289007e-11,
+      "absolute_difference_v": 5.8932166311151076e-08
+    },
+    {
+      "mass": "gll",
+      "frequency_hz": 100000,
+      "mode": "S0",
+      "voltage_real_v": 0.06062527385442939,
+      "voltage_imag_v": 0.05153993277930997,
+      "residual": 1.2056402857207702e-14,
+      "voltage_error_percent": 0.0022338536005464603,
+      "phase_change_deg": -7.422920419089949e-13,
+      "absolute_difference_v": 1.777573671030064e-06
+    },
+    {
+      "mass": "gll",
+      "frequency_hz": 100000,
+      "mode": "A0",
+      "voltage_real_v": 0.025541369202026265,
+      "voltage_imag_v": -0.023551687414126197,
+      "residual": 2.2004835923371892e-14,
+      "voltage_error_percent": 0.0002914569189979857,
+      "phase_change_deg": 2.0821371285748575e-12,
+      "absolute_difference_v": 1.0125921784441351e-07
+    },
+    {
+      "mass": "gll",
+      "frequency_hz": 150000,
+      "mode": "S0",
+      "voltage_real_v": -0.05426088576781852,
+      "voltage_imag_v": -0.09615763785571116,
+      "residual": 1.3121344514394966e-14,
+      "voltage_error_percent": 0.004371607433423068,
+      "phase_change_deg": -4.70397665349513e-13,
+      "absolute_difference_v": 4.826935831637923e-06
+    },
+    {
+      "mass": "gll",
+      "frequency_hz": 150000,
+      "mode": "A0",
+      "voltage_real_v": 0.007598903099876452,
+      "voltage_imag_v": 0.0017957805254597507,
+      "residual": 3.1939476311960403e-14,
+      "voltage_error_percent": 0.01980138251091575,
+      "phase_change_deg": 8.176071303440058e-12,
+      "absolute_difference_v": 1.5458275940495021e-06
+    },
+    {
+      "mass": "gll",
+      "frequency_hz": 200000,
+      "mode": "S0",
+      "voltage_real_v": 0.024234364604190543,
+      "voltage_imag_v": 0.14917121925335752,
+      "residual": 9.87810688580701e-14,
+      "voltage_error_percent": 0.002624633634722899,
+      "phase_change_deg": 3.505482577527371e-14,
+      "absolute_difference_v": 3.966633049731096e-06
+    },
+    {
+      "mass": "gll",
+      "frequency_hz": 200000,
+      "mode": "A0",
+      "voltage_real_v": -0.016418627515677412,
+      "voltage_imag_v": -0.03183960288260231,
+      "residual": 1.0643650701862903e-12,
+      "voltage_error_percent": 0.04429180261109282,
+      "phase_change_deg": 2.6632098226703303e-13,
+      "absolute_difference_v": 1.5859901750293677e-05
+    },
+    {
+      "mass": "gll",
+      "frequency_hz": 250000,
+      "mode": "S0",
+      "voltage_real_v": -0.03661967373332758,
+      "voltage_imag_v": 0.18843485344705974,
+      "residual": 1.3081308398249463e-14,
+      "voltage_error_percent": 0.003594299456799772,
+      "phase_change_deg": -1.2198410895844817e-14,
+      "absolute_difference_v": 6.899870191629672e-06
+    },
+    {
+      "mass": "gll",
+      "frequency_hz": 250000,
+      "mode": "A0",
+      "voltage_real_v": 0.008613067577491387,
+      "voltage_imag_v": -0.02618481735033332,
+      "residual": 4.837036061446843e-14,
+      "voltage_error_percent": 0.02912312848738257,
+      "phase_change_deg": -8.974030156059695e-13,
+      "absolute_difference_v": 8.030130935661257e-06
+    },
+    {
+      "mass": "gll",
+      "frequency_hz": 300000,
+      "mode": "S0",
+      "voltage_real_v": -0.1523807790918109,
+      "voltage_imag_v": 0.25116979395264405,
+      "residual": 3.542940678193914e-13,
+      "voltage_error_percent": 0.017512463836078462,
+      "phase_change_deg": 1.7933710575481623e-11,
+      "absolute_difference_v": 5.143895269282956e-05
+    },
+    {
+      "mass": "gll",
+      "frequency_hz": 300000,
+      "mode": "A0",
+      "voltage_real_v": 0.07139771141788605,
+      "voltage_imag_v": -0.03947058942073504,
+      "residual": 5.3092639754736785e-14,
+      "voltage_error_percent": 0.05048824038271145,
+      "phase_change_deg": 5.723544223411074e-12,
+      "absolute_difference_v": 4.1168338943964586e-05
+    }
+  ],
+  "full_plate_simulations": 0,
+  "seconds": 67.30631089999224,
+  "regional_dofs": 16479
+}

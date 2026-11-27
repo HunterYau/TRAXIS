@@ -1,0 +1,108 @@
+{
+  "branch": "research/spectral-solver-optimization",
+  "base_commit": "5a0e5d7fcd498edef6bb20a30a41125bb6859535",
+  "protected_original_files": 443,
+  "changed_original_files": [],
+  "tracked_original_diff": "",
+  "full_plate_simulations": 0,
+  "runpod_actions": 0,
+  "precision": "FP64",
+  "files": {
+    "gpu-six.json": {
+      "source": "gpu-six-final-verified/result.json",
+      "source_sha256": "c0eaba45c9f1467adf81f42066f03275fd434681225abd896fc84bac06bc4269",
+      "sha256": "8810798034e5e03406b20c8fda47431d2a5ad3b724242a24832f2cf6466193b8",
+      "bytes": 43893,
+      "encoding": "UTF-8 with LF for repository portability"
+    },
+    "gpu-eight.json": {
+      "source": "gpu-eight-final/result.json",
+      "source_sha256": "01b49aa24917f1c6b3b03031f3d7265273ecae8975204398e477d99c85e7dfe9",
+      "sha256": "9e7cc2a275e4470bc51ad9358d97790c07e2117e5ff5943034a3ba4ee7739853",
+      "bytes": 43843,
+      "encoding": "UTF-8 with LF for repository portability"
+    },
+    "gll-six.json": {
+      "source": "gll-qualified-r6-energy/result.json",
+      "source_sha256": "0797519ffbd7e94c1c0b3132f1e7d2f71f3d9e9d5ee596c2b07bbbb5bcd82368",
+      "sha256": "f227d47a8c46a2254e728ee9b7e23c6d1db88b22e6e43824959e0127605aa555",
+      "bytes": 14592,
+      "encoding": "UTF-8 with LF for repository portability"
+    },
+    "gll-eight.json": {
+      "source": "gll-qualified-r8-energy/result.json",
+      "source_sha256": "5631646d093cd7a5e125fda66ac7e3fb7c6f756c7723a7789357a1d39be50f05",
+      "sha256": "dab63cff65c2dba857d6be75e3098adfd4cc07bfd5e6ccf5b5735f678bb38743",
+      "bytes": 14605,
+      "encoding": "UTF-8 with LF for repository portability"
+    },
+    "harmonic-six.json": {
+      "source": "mass-nominal/harmonic-r6-s64.json",
+      "source_sha256": "292b51fbdd74119e679e4ab0f1fb64269288ad6b8c64937c9c516cd55cc0f96c",
+      "sha256": "13f3d61bb93b30b04a556e862da1eb5e8fb8cf9fd31fca6ee5263da2a122dfbc",
+      "bytes": 15954,
+      "encoding": "UTF-8 with LF for repository portability"
+    },
+    "harmonic-eight.json": {
+      "source": "mass-nominal/harmonic-r8-s64.json",
+      "source_sha256": "ea286c9cb22c83a4c612025cda642105e45394de337f013e9543a29c95bda62d",
+      "sha256": "02e76b13f9743b421c24702918d79978ca89c182782d10c70d5b7ccaa9a767ac",
+      "bytes": 15931,
+      "encoding": "UTF-8 with LF for repository portability"
+    },
+    "nominal-six.json": {
+      "source": "nominal-ports-bonded/nominal-r6.json",
+      "source_sha256": "05569d5aa6e188d544e0be6ba83988aea4ffd897ce892d2f90ce5ff47b6dd56c",
+      "sha256": "6ecb29e9b028c8d1aecfc4c936ae1781cf8c732e464aaa9562adf8384b15261a",
+      "bytes": 11488,
+      "encoding": "UTF-8 with LF for repository portability"
+    },
+    "nominal-eight.json": {
+      "source": "nominal-ports-bonded/nominal-r8.json",
+      "source_sha256": "f7405c5755d43fb9c02ecbfb7c21f5d51fdde7be66f2c3b15539ed8a41fb6d99",
+      "sha256": "02214ec33cac5b22457b44e49ad6060913cf012dde9368eaba53ca64e881b7d4",
+      "bytes": 11496,
+      "encoding": "UTF-8 with LF for repository portability"
+    },
+    "small-resonance.json": {
+      "source": "mass-small/resonance-and-constraint.json",
+      "source_sha256": "a7bc0a494b598cc5b61a06b7661a4ceec71440c2445cc4fdfffc397fc6d22403",
+      "sha256": "5e5f386475841eda02c673cc113f5f90b746d49f00fc866343f08a75f90db22d",
+      "bytes": 4109,
+      "encoding": "UTF-8 with LF for repository portability"
+    },
+    "mass-dominance.json": {
+      "source": "mass-dominance.json",
+      "source_sha256": "0a8009d965b253d1b570da709d79195dc17c9cbf5912c54b2794221cdd83f389",
+      "sha256": "8195aaec546144111435dc6b31175fd1d03ca67fad0c0e07d82c781d4cdf37c8",
+      "bytes": 879,
+      "encoding": "UTF-8 with LF for repository portability"
+    },
+    "original-sha256.json": {
+      "source": "original-sha256.json",
+      "source_sha256": "857ba9aa22214cc1a3998fe022a2f14c349f085a3dce154f8a8b8b214012f0b3",
+      "sha256": "0f206c84b964b5263b7b86e91f4d99f1ef52efff80e03ac88e8071ea61dd9827",
+      "bytes": 46783,
+      "encoding": "UTF-8 with LF for repository portability"
+    }
+  },
+  "cpu_tests": {
+    "modules": [
+      "tests.test_spectral_solver_optimization",
+      "tests.test_spectral_partial",
+      "tests.test_spectral_piezoelectric",
+      "tests.test_local_aluminum",
+      "tests.test_quadratic_mass"
+    ],
+    "run": 20,
+    "passed": 19,
+    "skipped": [
+      {
+        "test": "test_higher_rule_integrates_p2_mass_and_default_rule_exposes_old_error (tests.test_quadratic_mass.NativeMassQuadratureTests.test_higher_rule_integrates_p2_mass_and_default_rule_exposes_old_error)",
+        "reason": "set TRAXIS_ELMER_HOME for native mass quadrature regression"
+      }
+    ],
+    "failures": 0,
+    "errors": 0
+  }
+}
