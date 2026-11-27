@@ -1,0 +1,91 @@
+{
+  "geometry": [],
+  "small_full_electromechanical_stiffness": {
+    "median_ms": 0.9823959668477377,
+    "samples_ms": [
+      0.9739092985788981,
+      4.228977203369141,
+      0.9823959668477377
+    ]
+  },
+  "compact_small_electromechanical_stiffness": {
+    "median_ms": 0.9643946488698324,
+    "samples_ms": [
+      0.9643946488698324,
+      0.9803853034973145,
+      0.957098642985026
+    ]
+  },
+  "compact_small_action_relative_error": 1.0559833131246456e-15,
+  "cms": [
+    {
+      "modes": 24,
+      "inertia_degree": null,
+      "mass_attachment": false,
+      "reduced_dofs": 652,
+      "stiffness": {
+        "median_ms": 0.01642666632930438,
+        "samples_ms": [
+          0.01629866659641266,
+          0.016469333320856094,
+          0.01642666632930438
+        ]
+      },
+      "stiffness_only_speedup": 59.8049505087463,
+      "gpu_relative_error": 5.453061406764188e-17,
+      "qualification": "Existing FP64 CUDA dense matvec, reduced stiffness only; excludes coupled mass solve, interface mapping and basis setup"
+    },
+    {
+      "modes": 24,
+      "inertia_degree": 8,
+      "mass_attachment": false,
+      "reduced_dofs": 787,
+      "stiffness": {
+        "median_ms": 0.022175999979178112,
+        "samples_ms": [
+          0.02205866575241089,
+          0.022272000710169475,
+          0.022175999979178112
+        ]
+      },
+      "stiffness_only_speedup": 44.29996247159752,
+      "gpu_relative_error": 3.216747173756345e-16,
+      "qualification": "Existing FP64 CUDA dense matvec, reduced stiffness only; excludes coupled mass solve, interface mapping and basis setup"
+    },
+    {
+      "modes": 24,
+      "inertia_degree": 8,
+      "mass_attachment": true,
+      "reduced_dofs": 788,
+      "stiffness": {
+        "median_ms": 0.02205866575241089,
+        "samples_ms": [
+          0.021930667261282604,
+          0.02252800017595291,
+          0.02205866575241089
+        ]
+      },
+      "stiffness_only_speedup": 44.53560237388189,
+      "gpu_relative_error": 2.9144346150834527e-16,
+      "qualification": "Existing FP64 CUDA dense matvec, reduced stiffness only; excludes coupled mass solve, interface mapping and basis setup"
+    },
+    {
+      "modes": 64,
+      "inertia_degree": null,
+      "mass_attachment": false,
+      "reduced_dofs": 692,
+      "stiffness": {
+        "median_ms": 0.018133333573738735,
+        "samples_ms": [
+          0.018133333573738735,
+          0.018170667191346485,
+          0.018133333573738735
+        ]
+      },
+      "stiffness_only_speedup": 54.176247453500466,
+      "gpu_relative_error": 1.3061667901885306e-16,
+      "qualification": "Existing FP64 CUDA dense matvec, reduced stiffness only; excludes coupled mass solve, interface mapping and basis setup"
+    }
+  ],
+  "full_plate_simulations": 0
+}

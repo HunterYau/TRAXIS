@@ -1,0 +1,274 @@
+{
+  "host_elements": [
+    {
+      "dx_m": 0.004,
+      "dy_m": 0.004,
+      "dz_m": 0.001,
+      "order": 5,
+      "row_upper_s2": 2.710425573738265e+16,
+      "dense_largest_eigenvalue_s2": 1.5800132333996346e+16,
+      "row_dt_s": 1.2148180957340984e-08,
+      "sharp_element_dt_s": 1.5911079051480794e-08,
+      "enclosure": {
+        "upper_s2": 1.5800132336708864e+16,
+        "largest_eigenvalue_s2": 1.5800132333996348e+16,
+        "reconstruction_bound_s2": 1113.6363802114433,
+        "orthogonality_bound": 6.179416433657912e-14
+      },
+      "seconds": 0.17446159999235533
+    },
+    {
+      "dx_m": 0.00075,
+      "dy_m": 0.00075,
+      "dz_m": 0.001,
+      "order": 5,
+      "row_upper_s2": 9.719835536553795e+16,
+      "dense_largest_eigenvalue_s2": 5.4316707479880984e+16,
+      "row_dt_s": 6.415057262955099e-09,
+      "sharp_element_dt_s": 8.581501395797369e-09,
+      "enclosure": {
+        "upper_s2": 5.431670748960736e+16,
+        "largest_eigenvalue_s2": 5.4316707479880984e+16,
+        "reconstruction_bound_s2": 1467.627943726478,
+        "orthogonality_bound": 9.339088984300966e-14
+      },
+      "seconds": 0.16433820000384003
+    },
+    {
+      "dx_m": 0.0006666666666666666,
+      "dy_m": 0.0006666666666666666,
+      "dz_m": 0.001,
+      "order": 5,
+      "row_upper_s2": 1.1865095336380162e+17,
+      "dense_largest_eigenvalue_s2": 6.5984199821465624e+16,
+      "row_dt_s": 5.806231928073165e-09,
+      "sharp_element_dt_s": 7.78592145913471e-09,
+      "enclosure": {
+        "upper_s2": 6.598419983334498e+16,
+        "largest_eigenvalue_s2": 6.5984199821465624e+16,
+        "reconstruction_bound_s2": 1710.6446907579798,
+        "orthogonality_bound": 1.9008238795764343e-13
+      },
+      "seconds": 0.16279889999714214
+    }
+  ],
+  "pzt_cases": [
+    {
+      "rings": 6,
+      "pzt_element_upper_s2": 4.00472845814869e+16,
+      "pzt_bound_dt_s": 9.994094662387765e-09,
+      "previous_additive_dt_s": 5.0204649759452575e-09,
+      "new_maximum_bound": {
+        "eigenvalue_upper_s2": 1.1865095456217624e+17,
+        "ordinary_lf_dt_s": 5.806231898751695e-09,
+        "qualification": "assembled PSD stiffness/SPD mass form bound; not an LTS effective-operator certificate"
+      },
+      "ordinary_bound_step_ratio": 1.1565127785118134,
+      "current_fine_dt_s": 4.9e-09,
+      "current_coarse_dt_s": 9.8e-09,
+      "sharper_element_maximum": {
+        "eigenvalue_upper_s2": 6.59841998399434e+16,
+        "ordinary_lf_dt_s": 7.78592145804455e-09,
+        "qualification": "assembled PSD stiffness/SPD mass form bound; not an LTS effective-operator certificate"
+      },
+      "sharper_0p8_candidate_h_s": 6.22873716643564e-09,
+      "retained_0p8_margin_candidate_h_s": 4.644985519001356e-09,
+      "note": "Nominal element shapes and PZT only. Actual production transition shapes and LTS operator still need verification.",
+      "seconds": 2.3339731999876676
+    },
+    {
+      "rings": 8,
+      "pzt_element_upper_s2": 5.494305555981912e+16,
+      "pzt_bound_dt_s": 8.53244684729201e-09,
+      "previous_additive_dt_s": 4.800236421703669e-09,
+      "new_maximum_bound": {
+        "eigenvalue_upper_s2": 1.1865095456217624e+17,
+        "ordinary_lf_dt_s": 5.806231898751695e-09,
+        "qualification": "assembled PSD stiffness/SPD mass form bound; not an LTS effective-operator certificate"
+      },
+      "ordinary_bound_step_ratio": 1.209572068679689,
+      "current_fine_dt_s": 4.7e-09,
+      "current_coarse_dt_s": 9.4e-09,
+      "sharper_element_maximum": {
+        "eigenvalue_upper_s2": 6.59841998399434e+16,
+        "ordinary_lf_dt_s": 7.78592145804455e-09,
+        "qualification": "assembled PSD stiffness/SPD mass form bound; not an LTS effective-operator certificate"
+      },
+      "sharper_0p8_candidate_h_s": 6.22873716643564e-09,
+      "retained_0p8_margin_candidate_h_s": 4.644985519001356e-09,
+      "note": "Nominal element shapes and PZT only. Actual production transition shapes and LTS operator still need verification.",
+      "seconds": 2.611571899993578
+    }
+  ],
+  "dispersion": [
+    {
+      "frequency_hz": 50000,
+      "ordinary_lf_dt_s": 9.4e-09,
+      "frequency_error_percent": 3.633662917224001e-05,
+      "phase_accumulation_deg_over_350us": 0.0022892076378511206,
+      "qualification": "scalar leapfrog illustration, not LTS/coupled phase prediction"
+    },
+    {
+      "frequency_hz": 50000,
+      "ordinary_lf_dt_s": 1.88e-08,
+      "frequency_error_percent": 0.00014534694454670927,
+      "phase_accumulation_deg_over_350us": 0.009156857506442684,
+      "qualification": "scalar leapfrog illustration, not LTS/coupled phase prediction"
+    },
+    {
+      "frequency_hz": 50000,
+      "ordinary_lf_dt_s": 3.76e-08,
+      "frequency_error_percent": 0.0005813946230226463,
+      "phase_accumulation_deg_over_350us": 0.03662786125042672,
+      "qualification": "scalar leapfrog illustration, not LTS/coupled phase prediction"
+    },
+    {
+      "frequency_hz": 50000,
+      "ordinary_lf_dt_s": 7.52e-08,
+      "frequency_error_percent": 0.002325688018411931,
+      "phase_accumulation_deg_over_350us": 0.14651834515995166,
+      "qualification": "scalar leapfrog illustration, not LTS/coupled phase prediction"
+    },
+    {
+      "frequency_hz": 100000,
+      "ordinary_lf_dt_s": 9.4e-09,
+      "frequency_error_percent": 0.00014534694454670927,
+      "phase_accumulation_deg_over_350us": 0.018313715012885368,
+      "qualification": "scalar leapfrog illustration, not LTS/coupled phase prediction"
+    },
+    {
+      "frequency_hz": 100000,
+      "ordinary_lf_dt_s": 1.88e-08,
+      "frequency_error_percent": 0.0005813946230226463,
+      "phase_accumulation_deg_over_350us": 0.07325572250085344,
+      "qualification": "scalar leapfrog illustration, not LTS/coupled phase prediction"
+    },
+    {
+      "frequency_hz": 100000,
+      "ordinary_lf_dt_s": 3.76e-08,
+      "frequency_error_percent": 0.002325688018411931,
+      "phase_accumulation_deg_over_350us": 0.2930366903199033,
+      "qualification": "scalar leapfrog illustration, not LTS/coupled phase prediction"
+    },
+    {
+      "frequency_hz": 100000,
+      "ordinary_lf_dt_s": 7.52e-08,
+      "frequency_error_percent": 0.009304505040730326,
+      "phase_accumulation_deg_over_350us": 1.1723676351320211,
+      "qualification": "scalar leapfrog illustration, not LTS/coupled phase prediction"
+    },
+    {
+      "frequency_hz": 150000,
+      "ordinary_lf_dt_s": 9.4e-09,
+      "frequency_error_percent": 0.0003270322294524064,
+      "phase_accumulation_deg_over_350us": 0.06180909136650481,
+      "qualification": "scalar leapfrog illustration, not LTS/coupled phase prediction"
+    },
+    {
+      "frequency_hz": 150000,
+      "ordinary_lf_dt_s": 1.88e-08,
+      "frequency_error_percent": 0.0013081635711120754,
+      "phase_accumulation_deg_over_350us": 0.24724291494018225,
+      "qualification": "scalar leapfrog illustration, not LTS/coupled phase prediction"
+    },
+    {
+      "frequency_hz": 150000,
+      "ordinary_lf_dt_s": 3.76e-08,
+      "frequency_error_percent": 0.005233208833343994,
+      "phase_accumulation_deg_over_350us": 0.9890764695020149,
+      "qualification": "scalar leapfrog illustration, not LTS/coupled phase prediction"
+    },
+    {
+      "frequency_hz": 150000,
+      "ordinary_lf_dt_s": 7.52e-08,
+      "frequency_error_percent": 0.020941714340061424,
+      "phase_accumulation_deg_over_350us": 3.957984010271609,
+      "qualification": "scalar leapfrog illustration, not LTS/coupled phase prediction"
+    },
+    {
+      "frequency_hz": 200000,
+      "ordinary_lf_dt_s": 9.4e-09,
+      "frequency_error_percent": 0.0005813946230226463,
+      "phase_accumulation_deg_over_350us": 0.14651144500170687,
+      "qualification": "scalar leapfrog illustration, not LTS/coupled phase prediction"
+    },
+    {
+      "frequency_hz": 200000,
+      "ordinary_lf_dt_s": 1.88e-08,
+      "frequency_error_percent": 0.002325688018411931,
+      "phase_accumulation_deg_over_350us": 0.5860733806398066,
+      "qualification": "scalar leapfrog illustration, not LTS/coupled phase prediction"
+    },
+    {
+      "frequency_hz": 200000,
+      "ordinary_lf_dt_s": 3.76e-08,
+      "frequency_error_percent": 0.009304505040730326,
+      "phase_accumulation_deg_over_350us": 2.3447352702640423,
+      "qualification": "scalar leapfrog illustration, not LTS/coupled phase prediction"
+    },
+    {
+      "frequency_hz": 200000,
+      "ordinary_lf_dt_s": 7.52e-08,
+      "frequency_error_percent": 0.037246102634092004,
+      "phase_accumulation_deg_over_350us": 9.386017863791185,
+      "qualification": "scalar leapfrog illustration, not LTS/coupled phase prediction"
+    },
+    {
+      "frequency_hz": 250000,
+      "ordinary_lf_dt_s": 9.4e-09,
+      "frequency_error_percent": 0.0009084371200174246,
+      "phase_accumulation_deg_over_350us": 0.28615769280548875,
+      "qualification": "scalar leapfrog illustration, not LTS/coupled phase prediction"
+    },
+    {
+      "frequency_hz": 250000,
+      "ordinary_lf_dt_s": 1.88e-08,
+      "frequency_error_percent": 0.003634015893894116,
+      "phase_accumulation_deg_over_350us": 1.1447150065766465,
+      "qualification": "scalar leapfrog illustration, not LTS/coupled phase prediction"
+    },
+    {
+      "frequency_hz": 250000,
+      "ordinary_lf_dt_s": 3.76e-08,
+      "frequency_error_percent": 0.014540344280788986,
+      "phase_accumulation_deg_over_350us": 4.580208448448531,
+      "qualification": "scalar leapfrog illustration, not LTS/coupled phase prediction"
+    },
+    {
+      "frequency_hz": 250000,
+      "ordinary_lf_dt_s": 7.52e-08,
+      "frequency_error_percent": 0.05823000206077733,
+      "phase_accumulation_deg_over_350us": 18.34245064914486,
+      "qualification": "scalar leapfrog illustration, not LTS/coupled phase prediction"
+    },
+    {
+      "frequency_hz": 300000,
+      "ordinary_lf_dt_s": 9.4e-09,
+      "frequency_error_percent": 0.0013081635711120754,
+      "phase_accumulation_deg_over_350us": 0.4944858298803645,
+      "qualification": "scalar leapfrog illustration, not LTS/coupled phase prediction"
+    },
+    {
+      "frequency_hz": 300000,
+      "ordinary_lf_dt_s": 1.88e-08,
+      "frequency_error_percent": 0.005233208833343994,
+      "phase_accumulation_deg_over_350us": 1.9781529390040298,
+      "qualification": "scalar leapfrog illustration, not LTS/coupled phase prediction"
+    },
+    {
+      "frequency_hz": 300000,
+      "ordinary_lf_dt_s": 3.76e-08,
+      "frequency_error_percent": 0.020941714340061424,
+      "phase_accumulation_deg_over_350us": 7.915968020543218,
+      "qualification": "scalar leapfrog illustration, not LTS/coupled phase prediction"
+    },
+    {
+      "frequency_hz": 300000,
+      "ordinary_lf_dt_s": 7.52e-08,
+      "frequency_error_percent": 0.08390932110815541,
+      "phase_accumulation_deg_over_350us": 31.717723378882745,
+      "qualification": "scalar leapfrog illustration, not LTS/coupled phase prediction"
+    }
+  ],
+  "full_plate_simulations": 0
+}

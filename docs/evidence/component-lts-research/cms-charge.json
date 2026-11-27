@@ -1,0 +1,318 @@
+{
+  "rows": [
+    {
+      "frequency_hz": 50000,
+      "mode": "S0",
+      "reference": {
+        "net_charge_real_c": -4.910589810416475e-11,
+        "net_charge_imag_c": 1.4207069358668334e-25,
+        "contribution_absolute_sum_c": 2.1899698311958898e-10,
+        "nodal_cancellation_fraction": 0.7757690658352622,
+        "interior_electrical_residual_relative": 3.823173439055299e-16,
+        "electrode_open_charge_relative": 3.166508517733053e-15,
+        "voltage_real_v": -0.04405020659124341,
+        "voltage_imag_v": 1.274438233423506e-16
+      },
+      "reduced": {
+        "net_charge_real_c": -4.9105898191331505e-11,
+        "net_charge_imag_c": 1.0632582824930886e-25,
+        "contribution_absolute_sum_c": 2.189969900612874e-10,
+        "nodal_cancellation_fraction": 0.7757690725448374,
+        "interior_electrical_residual_relative": 4.1029734869495217e-16,
+        "electrode_open_charge_relative": 1.971411690380644e-15,
+        "voltage_real_v": -0.044050206669435925,
+        "voltage_imag_v": 9.53790660835076e-17
+      },
+      "reconstructed_charge_relative_error": 1.7750772257404894e-09,
+      "reduced_voltage_reconstruction_relative": 6.409887248372757e-16
+    },
+    {
+      "frequency_hz": 50000,
+      "mode": "A0",
+      "reference": {
+        "net_charge_real_c": -1.8942759144891112e-25,
+        "net_charge_imag_c": 6.789211763522318e-11,
+        "contribution_absolute_sum_c": 4.750087470064494e-09,
+        "nodal_cancellation_fraction": 0.9857071858017171,
+        "interior_electrical_residual_relative": 1.936598684340116e-16,
+        "electrode_open_charge_relative": 2.001162113690012e-15,
+        "voltage_real_v": -1.699250977898008e-16,
+        "voltage_imag_v": 0.060902293272484476
+      },
+      "reduced": {
+        "net_charge_real_c": 2.5849394142282115e-26,
+        "net_charge_imag_c": 6.789211775721412e-11,
+        "contribution_absolute_sum_c": 4.750087456154583e-09,
+        "nodal_cancellation_fraction": 0.985707185734181,
+        "interior_electrical_residual_relative": 1.9341923568554528e-16,
+        "electrode_open_charge_relative": 8.224725988644559e-16,
+        "voltage_real_v": 2.3188073045942966e-17,
+        "voltage_imag_v": 0.060902293381915856
+      },
+      "reconstructed_charge_relative_error": 1.7968347545792245e-09,
+      "reduced_voltage_reconstruction_relative": 8.857627971511072e-16
+    },
+    {
+      "frequency_hz": 100000,
+      "mode": "S0",
+      "reference": {
+        "net_charge_real_c": 9.640121029395609e-11,
+        "net_charge_imag_c": -6.462348535570529e-26,
+        "contribution_absolute_sum_c": 3.2289860095917264e-10,
+        "nodal_cancellation_fraction": 0.7014505172596115,
+        "interior_electrical_residual_relative": 3.7377034843187063e-16,
+        "electrode_open_charge_relative": 1.2597349137937034e-15,
+        "voltage_real_v": 0.0864762359113541,
+        "voltage_imag_v": -5.797018261485742e-17
+      },
+      "reduced": {
+        "net_charge_real_c": 9.640121305040701e-11,
+        "net_charge_imag_c": -9.612743446661161e-26,
+        "contribution_absolute_sum_c": 3.228986037854518e-10,
+        "nodal_cancellation_fraction": 0.7014505113361833,
+        "interior_electrical_residual_relative": 3.753620534128615e-16,
+        "electrode_open_charge_relative": 7.134992012979453e-16,
+        "voltage_real_v": 0.08647623838401496,
+        "voltage_imag_v": -8.623064663960041e-17
+      },
+      "reconstructed_charge_relative_error": 2.859353048875869e-08,
+      "reduced_voltage_reconstruction_relative": 2.0169679624218807e-16
+    },
+    {
+      "frequency_hz": 100000,
+      "mode": "A0",
+      "reference": {
+        "net_charge_real_c": -2.0356397887047165e-25,
+        "net_charge_imag_c": 5.807853876068148e-11,
+        "contribution_absolute_sum_c": 4.602695283112551e-09,
+        "nodal_cancellation_fraction": 0.9873816242031547,
+        "interior_electrical_residual_relative": 1.0803767156008506e-16,
+        "electrode_open_charge_relative": 1.4080425046604311e-15,
+        "voltage_real_v": -1.8260607523680085e-16,
+        "voltage_imag_v": 0.05209907016665637
+      },
+      "reduced": {
+        "net_charge_real_c": -2.5849394142282115e-26,
+        "net_charge_imag_c": 5.807854050926982e-11,
+        "contribution_absolute_sum_c": 4.6026947030148775e-09,
+        "nodal_cancellation_fraction": 0.9873816222329005,
+        "interior_electrical_residual_relative": 1.0709487699666332e-16,
+        "electrode_open_charge_relative": 3.520100875670793e-15,
+        "voltage_real_v": -2.3188073045942966e-17,
+        "voltage_imag_v": 0.05209907173521902
+      },
+      "reconstructed_charge_relative_error": 3.0107306605617034e-08,
+      "reduced_voltage_reconstruction_relative": 1.06075273186696e-15
+    },
+    {
+      "frequency_hz": 150000,
+      "mode": "S0",
+      "reference": {
+        "net_charge_real_c": -1.4014011435810421e-10,
+        "net_charge_imag_c": 6.300789822181265e-26,
+        "contribution_absolute_sum_c": 4.3241267531492987e-10,
+        "nodal_cancellation_fraction": 0.6759111784684875,
+        "interior_electrical_residual_relative": 3.8004284856257216e-16,
+        "electrode_open_charge_relative": 2.6248663332023046e-15,
+        "voltage_real_v": -0.12571200665346163,
+        "voltage_imag_v": 5.652092804948598e-17
+      },
+      "reduced": {
+        "net_charge_real_c": -1.4014013498478458e-10,
+        "net_charge_imag_c": 7.754818242684634e-26,
+        "contribution_absolute_sum_c": 4.3241237988772513e-10,
+        "nodal_cancellation_fraction": 0.6759109093472957,
+        "interior_electrical_residual_relative": 3.5508727854693055e-16,
+        "electrode_open_charge_relative": 1.0752607566117319e-15,
+        "voltage_real_v": -0.12571202515652474,
+        "voltage_imag_v": 6.95642191378289e-17
+      },
+      "reconstructed_charge_relative_error": 1.4718612520973982e-07,
+      "reduced_voltage_reconstruction_relative": 4.696400107389912e-16
+    },
+    {
+      "frequency_hz": 150000,
+      "mode": "A0",
+      "reference": {
+        "net_charge_real_c": -5.816113682013476e-26,
+        "net_charge_imag_c": 1.499841438301595e-11,
+        "contribution_absolute_sum_c": 4.473821846205025e-09,
+        "nodal_cancellation_fraction": 0.9966475163968055,
+        "interior_electrical_residual_relative": 6.708784297160785e-17,
+        "electrode_open_charge_relative": 7.666862210979997e-16,
+        "voltage_real_v": -5.2173164353371674e-17,
+        "voltage_imag_v": 0.013454254531939729
+      },
+      "reduced": {
+        "net_charge_real_c": 3.2311742677852644e-26,
+        "net_charge_imag_c": 1.4998419063128032e-11,
+        "contribution_absolute_sum_c": 4.473819027331742e-09,
+        "nodal_cancellation_fraction": 0.9966475132383543,
+        "interior_electrical_residual_relative": 6.321448519113036e-17,
+        "electrode_open_charge_relative": 1.1095588153834845e-15,
+        "voltage_real_v": 2.898509130742871e-17,
+        "voltage_imag_v": 0.013454258730211466
+      },
+      "reconstructed_charge_relative_error": 3.120404581776369e-07,
+      "reduced_voltage_reconstruction_relative": 5.330312581846882e-15
+    },
+    {
+      "frequency_hz": 200000,
+      "mode": "S0",
+      "reference": {
+        "net_charge_real_c": 1.787053026888442e-10,
+        "net_charge_imag_c": -5.977672395402739e-26,
+        "contribution_absolute_sum_c": 5.493712881037156e-10,
+        "nodal_cancellation_fraction": 0.6747094241024361,
+        "interior_electrical_residual_relative": 3.330012458978313e-16,
+        "electrode_open_charge_relative": 1.0533294425107445e-15,
+        "voltage_real_v": 0.16030672090949166,
+        "voltage_imag_v": -5.362241891874311e-17
+      },
+      "reduced": {
+        "net_charge_real_c": 1.7870538881073745e-10,
+        "net_charge_imag_c": -9.04728794979874e-26,
+        "contribution_absolute_sum_c": 5.493695531063418e-10,
+        "nodal_cancellation_fraction": 0.6747082400175436,
+        "interior_electrical_residual_relative": 3.484897002434451e-16,
+        "electrode_open_charge_relative": 9.551282151697813e-16,
+        "voltage_real_v": 0.1603067981647163,
+        "voltage_imag_v": -8.115825566080038e-17
+      },
+      "reconstructed_charge_relative_error": 4.819213081353918e-07,
+      "reduced_voltage_reconstruction_relative": 1.7582174457904636e-16
+    },
+    {
+      "frequency_hz": 200000,
+      "mode": "A0",
+      "reference": {
+        "net_charge_real_c": -1.5832753912147795e-25,
+        "net_charge_imag_c": -3.196291661316048e-11,
+        "contribution_absolute_sum_c": 4.36097216306776e-09,
+        "nodal_cancellation_fraction": 0.9926706900622186,
+        "interior_electrical_residual_relative": 7.9391070919391e-17,
+        "electrode_open_charge_relative": 7.848529452690998e-16,
+        "voltage_real_v": -1.4202694740640066e-16,
+        "voltage_imag_v": -0.028672178585997448
+      },
+      "reduced": {
+        "net_charge_real_c": 3.554291694563791e-26,
+        "net_charge_imag_c": -3.1962906782014576e-11,
+        "contribution_absolute_sum_c": 4.360966288651277e-09,
+        "nodal_cancellation_fraction": 0.992670682443661,
+        "interior_electrical_residual_relative": 7.685018328752242e-17,
+        "electrode_open_charge_relative": 3.1458522636039494e-16,
+        "voltage_real_v": 3.188360043817158e-17,
+        "voltage_imag_v": -0.028672169767015927
+      },
+      "reconstructed_charge_relative_error": 3.0757975062964993e-07,
+      "reduced_voltage_reconstruction_relative": 1.8912288640932497e-15
+    },
+    {
+      "frequency_hz": 250000,
+      "mode": "S0",
+      "reference": {
+        "net_charge_real_c": 2.106696769491746e-10,
+        "net_charge_imag_c": -1.050131637030211e-25,
+        "contribution_absolute_sum_c": 6.751896015899629e-10,
+        "nodal_cancellation_fraction": 0.6879844173353953,
+        "interior_electrical_residual_relative": 3.1192287594138975e-16,
+        "electrode_open_charge_relative": 1.6131413497265595e-15,
+        "voltage_real_v": 0.18898020707077948,
+        "voltage_imag_v": -9.420154674914331e-17
+      },
+      "reduced": {
+        "net_charge_real_c": 2.1066994202952403e-10,
+        "net_charge_imag_c": -9.53196408996653e-26,
+        "contribution_absolute_sum_c": 6.751833849925678e-10,
+        "nodal_cancellation_fraction": 0.6879811519179444,
+        "interior_electrical_residual_relative": 3.0448465391644967e-16,
+        "electrode_open_charge_relative": 1.295019493343932e-15,
+        "voltage_real_v": 0.18898044485981513,
+        "voltage_imag_v": -8.550601935691468e-17
+      },
+      "reconstructed_charge_relative_error": 1.2582748179983214e-06,
+      "reduced_voltage_reconstruction_relative": 3.3499192894273845e-17
+    },
+    {
+      "frequency_hz": 250000,
+      "mode": "A0",
+      "reference": {
+        "net_charge_real_c": 3.360421238496675e-25,
+        "net_charge_imag_c": -6.588741003146498e-11,
+        "contribution_absolute_sum_c": 4.257828051189293e-09,
+        "nodal_cancellation_fraction": 0.9845255822359803,
+        "interior_electrical_residual_relative": 8.962262528340307e-17,
+        "electrode_open_charge_relative": 4.90078257695992e-16,
+        "voltage_real_v": 3.0144494959725857e-16,
+        "voltage_imag_v": -0.05910398008588387
+      },
+      "reduced": {
+        "net_charge_real_c": 1.25208002876679e-25,
+        "net_charge_imag_c": -6.588735766657273e-11,
+        "contribution_absolute_sum_c": 4.257815500347155e-09,
+        "nodal_cancellation_fraction": 0.9845255489202853,
+        "interior_electrical_residual_relative": 9.43556535318203e-17,
+        "electrode_open_charge_relative": 1.069138131942849e-15,
+        "voltage_real_v": 1.1231722881628623e-16,
+        "voltage_imag_v": -0.05910393311221246
+      },
+      "reconstructed_charge_relative_error": 7.947632521891741e-07,
+      "reduced_voltage_reconstruction_relative": 3.877447470373438e-16
+    },
+    {
+      "frequency_hz": 300000,
+      "mode": "S0",
+      "reference": {
+        "net_charge_real_c": 2.3485493189257136e-10,
+        "net_charge_imag_c": -7.593259529295371e-26,
+        "contribution_absolute_sum_c": 8.110008847425397e-10,
+        "nodal_cancellation_fraction": 0.7104134701811966,
+        "interior_electrical_residual_relative": 2.4980742666729335e-16,
+        "electrode_open_charge_relative": 9.539835335462295e-16,
+        "voltage_real_v": 0.21067547215805343,
+        "voltage_imag_v": -6.811496457245746e-17
+      },
+      "reduced": {
+        "net_charge_real_c": 2.348556197458175e-10,
+        "net_charge_imag_c": -8.239494382852424e-26,
+        "contribution_absolute_sum_c": 8.10983305224991e-10,
+        "nodal_cancellation_fraction": 0.7104063447019275,
+        "interior_electrical_residual_relative": 2.5082329151266894e-16,
+        "electrode_open_charge_relative": 8.639286535691937e-16,
+        "voltage_real_v": 0.21067608919345585,
+        "voltage_imag_v": -7.39119828339432e-17
+      },
+      "reconstructed_charge_relative_error": 2.9288430975557398e-06,
+      "reduced_voltage_reconstruction_relative": 3.9796285918622424e-16
+    },
+    {
+      "frequency_hz": 300000,
+      "mode": "A0",
+      "reference": {
+        "net_charge_real_c": 2.2941337301275377e-25,
+        "net_charge_imag_c": -7.949165792809607e-11,
+        "contribution_absolute_sum_c": 4.1629377542260804e-09,
+        "nodal_cancellation_fraction": 0.9809049131596074,
+        "interior_electrical_residual_relative": 8.939634040171647e-17,
+        "electrode_open_charge_relative": 8.474046139653229e-16,
+        "voltage_real_v": 2.0579414828274384e-16,
+        "voltage_imag_v": -0.07130760436527085
+      },
+      "reduced": {
+        "net_charge_real_c": 1.9387045606711586e-25,
+        "net_charge_imag_c": -7.949141762041326e-11,
+        "contribution_absolute_sum_c": 4.162885591607862e-09,
+        "nodal_cancellation_fraction": 0.9809047316167748,
+        "interior_electrical_residual_relative": 8.760446553921508e-17,
+        "electrode_open_charge_relative": 1.2093661048214089e-15,
+        "voltage_real_v": 1.7391054784457225e-16,
+        "voltage_imag_v": -0.07130738879843505
+      },
+      "reconstructed_charge_relative_error": 3.023055362852999e-06,
+      "reduced_voltage_reconstruction_relative": 1.091333095899503e-15
+    }
+  ],
+  "full_plate_simulations": 0,
+  "qualification": "Nodal algebraic g_i*u_i contributions, not a quadrature-local physical charge decomposition"
+}

@@ -1,0 +1,123 @@
+{
+  "geometry": [
+    {
+      "rings": 6,
+      "report": {
+        "inverse_relative_reconstruction": 2.8059112208701326e-15,
+        "weight_relative_reconstruction": 4.0616206624288055e-15,
+        "original_geometry_bytes": 11059200,
+        "compact_geometry_bytes": 926768,
+        "approximation": false,
+        "precision": "float64"
+      },
+      "maximum_action_error": 1.190408247812893e-15,
+      "reference": {
+        "median_ms": 0.6849186420440674,
+        "samples_ms": [
+          0.6847146352132162,
+          0.6851346492767334,
+          0.6849186420440674
+        ]
+      },
+      "compact": {
+        "median_ms": 0.6707626978556315,
+        "samples_ms": [
+          0.6707626978556315,
+          0.671782652537028,
+          0.6547626654307047
+        ]
+      },
+      "speedup": 1.0211042507785408,
+      "qualification": "K_E and B-transpose tensor action only; not a complete PZT/LTS step"
+    },
+    {
+      "rings": 8,
+      "report": {
+        "inverse_relative_reconstruction": 3.822994385602653e-15,
+        "weight_relative_reconstruction": 4.980553992153574e-15,
+        "original_geometry_bytes": 13271040,
+        "compact_geometry_bytes": 1112112,
+        "approximation": false,
+        "precision": "float64"
+      },
+      "maximum_action_error": 1.5125595174482132e-15,
+      "reference": {
+        "median_ms": 0.8636919657389323,
+        "samples_ms": [
+          0.8660053412119547,
+          0.8636919657389323,
+          0.8443600336710612
+        ]
+      },
+      "compact": {
+        "median_ms": 0.7245480219523112,
+        "samples_ms": [
+          0.841813325881958,
+          0.707541306813558,
+          0.7245480219523112
+        ]
+      },
+      "speedup": 1.1920424037756594,
+      "qualification": "K_E and B-transpose tensor action only; not a complete PZT/LTS step"
+    }
+  ],
+  "small_full_electromechanical_stiffness": {
+    "median_ms": 0.8287533124287924,
+    "samples_ms": [
+      0.8287533124287924,
+      0.858837366104126,
+      0.8151400089263916
+    ]
+  },
+  "cms": [
+    {
+      "modes": 24,
+      "inertia_degree": null,
+      "reduced_dofs": 652,
+      "stiffness": {
+        "median_ms": 0.014293332894643148,
+        "samples_ms": [
+          0.014293332894643148,
+          0.014378666877746582,
+          0.014293332894643148
+        ]
+      },
+      "stiffness_only_speedup": 57.98181001852915,
+      "gpu_relative_error": 5.453061406764188e-17,
+      "qualification": "Existing FP64 CUDA dense matvec, reduced stiffness only; excludes coupled mass solve, interface mapping and basis setup"
+    },
+    {
+      "modes": 24,
+      "inertia_degree": 8,
+      "reduced_dofs": 787,
+      "stiffness": {
+        "median_ms": 0.020010666300853092,
+        "samples_ms": [
+          0.020010666300853092,
+          0.02090666691462199,
+          0.020010666300853092
+        ]
+      },
+      "stiffness_only_speedup": 41.4155780706543,
+      "gpu_relative_error": 3.216747173756345e-16,
+      "qualification": "Existing FP64 CUDA dense matvec, reduced stiffness only; excludes coupled mass solve, interface mapping and basis setup"
+    },
+    {
+      "modes": 64,
+      "inertia_degree": null,
+      "reduced_dofs": 692,
+      "stiffness": {
+        "median_ms": 0.016085332880417507,
+        "samples_ms": [
+          0.016042667130629223,
+          0.016197333733240765,
+          0.016085332880417507
+        ]
+      },
+      "stiffness_only_speedup": 51.522297896472345,
+      "gpu_relative_error": 1.3061667901885306e-16,
+      "qualification": "Existing FP64 CUDA dense matvec, reduced stiffness only; excludes coupled mass solve, interface mapping and basis setup"
+    }
+  ],
+  "full_plate_simulations": 0
+}

@@ -1,0 +1,46 @@
+{
+  "rows": [
+    {
+      "modes": 24,
+      "inertia_degree": null,
+      "mass_attachment": false,
+      "reduced_dofs": 652,
+      "curvature_error_percent": 40.55908699850414,
+      "raw_error_percent_to_2e-09s": 40.556006738057455,
+      "raw_error_percent_to_2e-08s": 40.27743474076609,
+      "raw_error_percent_to_2e-06s": 1.4100287745146864
+    },
+    {
+      "modes": 64,
+      "inertia_degree": null,
+      "mass_attachment": false,
+      "reduced_dofs": 692,
+      "curvature_error_percent": 33.47377268515805,
+      "raw_error_percent_to_2e-09s": 33.47070360343049,
+      "raw_error_percent_to_2e-08s": 33.1932389172632,
+      "raw_error_percent_to_2e-06s": 1.2861114835585055
+    },
+    {
+      "modes": 24,
+      "inertia_degree": 8,
+      "mass_attachment": false,
+      "reduced_dofs": 787,
+      "curvature_error_percent": 4.326638470397781,
+      "raw_error_percent_to_2e-09s": 4.326848832555343,
+      "raw_error_percent_to_2e-08s": 4.343953208832275,
+      "raw_error_percent_to_2e-06s": 0.5849657734527048
+    },
+    {
+      "modes": 24,
+      "inertia_degree": 8,
+      "mass_attachment": true,
+      "reduced_dofs": 788,
+      "curvature_error_percent": 2.220446049250313e-14,
+      "raw_error_percent_to_2e-09s": 2.7788840190935254e-09,
+      "raw_error_percent_to_2e-08s": 2.372233746311481e-05,
+      "raw_error_percent_to_2e-06s": 0.4402767185062722
+    }
+  ],
+  "scope": "isolated open PZT with externally applied piezoelectric port-shaped mechanical force; not a voltage-driven open port or plate",
+  "full_plate_simulations": 0
+}

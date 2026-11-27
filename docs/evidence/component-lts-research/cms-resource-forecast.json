@@ -1,0 +1,26 @@
+{
+  "cases": [
+    {
+      "rings": 6,
+      "full_mechanical_dofs": 23625,
+      "retained_boundary_dofs": 7875,
+      "internal_dofs": 15750,
+      "example_reduced_dofs": 7940,
+      "three_dense_matrices_plus_mass_factor_gib": 1.8788456916809082,
+      "dense_body_basis_gib": 1.397598534822464,
+      "for_three_pzts_gib": 9.829332679510117,
+      "qualification": "Conventional unreduced body interface; host projection can change footprint, dense allocation not attempted"
+    },
+    {
+      "rings": 8,
+      "full_mechanical_dofs": 28233,
+      "retained_boundary_dofs": 9411,
+      "internal_dofs": 18822,
+      "example_reduced_dofs": 9476,
+      "three_dense_matrices_plus_mass_factor_gib": 2.676086902618408,
+      "dense_body_basis_gib": 1.9932978451251984,
+      "for_three_pzts_gib": 14.00815424323082,
+      "qualification": "Conventional unreduced body interface; host projection can change footprint, dense allocation not attempted"
+    }
+  ]
+}
