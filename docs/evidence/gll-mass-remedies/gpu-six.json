@@ -1,0 +1,238 @@
+{
+  "rows": [
+    {
+      "rings": 6,
+      "variant": "condensed_lu",
+      "mass_inverse_ms": 5.684864044189453,
+      "samples_ms": [
+        5.684864044189453,
+        5.679812113444011,
+        5.737078348795573
+      ],
+      "cpu_relative_error": 5.397746864761615e-16,
+      "graph_relative_error": 5.397746864761615e-16,
+      "setup_and_check_seconds": 1.1868352000019513,
+      "report": {
+        "scalar_rows": 9678,
+        "rhs_columns": 6,
+        "lower_nnz": 299094,
+        "upper_nnz": 299040,
+        "factor_bytes": 27881904,
+        "approximation": false,
+        "thickness_condensation": "verified consistent Kronecker mass",
+        "dense_spatial_inverse": false,
+        "extra_gpu_bytes": 34899696
+      },
+      "pool_used_mib": 216.89453125,
+      "actions_per_graph": 8,
+      "stages": []
+    },
+    {
+      "rings": 6,
+      "variant": "condensed_warp",
+      "mass_inverse_ms": 2.033518632253011,
+      "samples_ms": [
+        2.071551958719889,
+        2.0233333905537925,
+        2.033518632253011
+      ],
+      "cpu_relative_error": 5.402890104132265e-16,
+      "graph_relative_error": 5.402890104132265e-16,
+      "setup_and_check_seconds": 0.6853754999901867,
+      "report": {
+        "scalar_rows": 9678,
+        "rhs_columns": 6,
+        "lower_nnz": 299094,
+        "upper_nnz": 299040,
+        "factor_bytes": 27881904,
+        "approximation": false,
+        "thickness_condensation": "verified consistent Kronecker mass",
+        "dense_spatial_inverse": false,
+        "extra_gpu_bytes": 35088696,
+        "interface_rhs": "separate free-plane contraction and warp-cooperative transpose projection"
+      },
+      "pool_used_mib": 217.076171875,
+      "actions_per_graph": 8,
+      "stages": []
+    },
+    {
+      "rings": 6,
+      "variant": "gll_direct",
+      "mass_inverse_ms": 0.4456373453140259,
+      "samples_ms": [
+        0.44462935129801434,
+        0.4551599820454915,
+        0.4456373453140259
+      ],
+      "cpu_relative_error": 8.880498345258762e-17,
+      "graph_relative_error": 8.880498345258762e-17,
+      "setup_and_check_seconds": 0.37817419999919366,
+      "report": {
+        "approximation": true,
+        "mass": "GLL body quadrature; exact projected interface",
+        "scalar_rows": 1803,
+        "rhs_columns": 3,
+        "factor_bytes": 3337544,
+        "extra_gpu_bytes": 5249680,
+        "consistent_fallback_retained": true,
+        "consistent_to_gll_mass_bound": 1.7705420515013985
+      },
+      "pool_used_mib": 188.61572265625,
+      "actions_per_graph": 8,
+      "stages": []
+    },
+    {
+      "rings": 6,
+      "variant": "xy_gll_z_consistent",
+      "mass_inverse_ms": 0.5651453336079916,
+      "samples_ms": [
+        0.5645653406778971,
+        0.5656746625900269,
+        0.5651453336079916
+      ],
+      "cpu_relative_error": 3.600456230113469e-16,
+      "graph_relative_error": 3.600456230113469e-16,
+      "setup_and_check_seconds": 0.5544492000044556,
+      "report": {
+        "variant": "xy_gll_z_consistent",
+        "xy": {
+          "rows": 2625,
+          "rhs_columns": 18,
+          "diagonal": true,
+          "degree": 0,
+          "inverse_residual_bound": 0.0,
+          "spectral_interval": [
+            0.9999999999,
+            1.0000000001
+          ],
+          "tolerance": 1e-13
+        },
+        "mass_quadrature_approximation": true,
+        "host_schur": "exact sparse LU",
+        "thickness": "unchanged chosen small matrix",
+        "factor_bytes": 3337544,
+        "xy_bytes": 840004,
+        "physical_consistent_mass_retained": false,
+        "no_production_integration": true
+      },
+      "pool_used_mib": 194.47265625,
+      "actions_per_graph": 8,
+      "stages": []
+    },
+    {
+      "rings": 6,
+      "variant": "xy_quarter_consistent_z_consistent",
+      "mass_inverse_ms": 1.2538026968638103,
+      "samples_ms": [
+        1.249578634897868,
+        1.258453369140625,
+        1.2538026968638103
+      ],
+      "cpu_relative_error": 3.9558449501508115e-14,
+      "graph_relative_error": 3.9558449501508115e-14,
+      "setup_and_check_seconds": 0.5652082999877166,
+      "report": {
+        "variant": "xy_quarter_consistent_z_consistent",
+        "xy": {
+          "rows": 2625,
+          "rhs_columns": 18,
+          "diagonal": false,
+          "degree": 10,
+          "inverse_residual_bound": 7.771386219878191e-14,
+          "spectral_interval": [
+            0.7899999998997788,
+            1.0021387595791336
+          ],
+          "tolerance": 1e-13
+        },
+        "mass_quadrature_approximation": true,
+        "host_schur": "exact sparse LU",
+        "thickness": "unchanged chosen small matrix",
+        "factor_bytes": 6780584,
+        "xy_bytes": 2815108,
+        "physical_consistent_mass_retained": false,
+        "no_production_integration": true
+      },
+      "pool_used_mib": 199.64111328125,
+      "actions_per_graph": 8,
+      "stages": []
+    },
+    {
+      "rings": 6,
+      "variant": "xy_half_consistent_z_consistent",
+      "mass_inverse_ms": 1.847808043162028,
+      "samples_ms": [
+        1.847808043162028,
+        1.8530559539794922,
+        1.835811932881673
+      ],
+      "cpu_relative_error": 2.0027987626242506e-14,
+      "graph_relative_error": 2.0027987626242506e-14,
+      "setup_and_check_seconds": 0.62946079998801,
+      "report": {
+        "variant": "xy_half_consistent_z_consistent",
+        "xy": {
+          "rows": 2625,
+          "rhs_columns": 18,
+          "diagonal": false,
+          "degree": 15,
+          "inverse_residual_bound": 4.3714729885407955e-14,
+          "spectral_interval": [
+            0.5799999998995656,
+            1.0042775190582582
+          ],
+          "tolerance": 1e-13
+        },
+        "mass_quadrature_approximation": true,
+        "host_schur": "exact sparse LU",
+        "thickness": "unchanged chosen small matrix",
+        "factor_bytes": 6780584,
+        "xy_bytes": 2815108,
+        "physical_consistent_mass_retained": false,
+        "no_production_integration": true
+      },
+      "pool_used_mib": 199.64111328125,
+      "actions_per_graph": 8,
+      "stages": []
+    },
+    {
+      "rings": 6,
+      "variant": "consistent_polynomial",
+      "mass_inverse_ms": 2.4576773643493652,
+      "samples_ms": [
+        2.4325547218322754,
+        2.4576773643493652,
+        2.487167994181315
+      ],
+      "cpu_relative_error": 6.929218808375496e-15,
+      "graph_relative_error": 6.929218808375496e-15,
+      "setup_and_check_seconds": 0.7067835999914678,
+      "report": {
+        "variant": "consistent",
+        "xy": {
+          "rows": 2625,
+          "rhs_columns": 18,
+          "diagonal": false,
+          "degree": 38,
+          "inverse_residual_bound": 4.5982307086187937e-14,
+          "spectral_interval": [
+            0.15999999989913719,
+            1.0085550380165116
+          ],
+          "tolerance": 1e-13
+        },
+        "mass_quadrature_approximation": false,
+        "host_schur": "exact sparse LU",
+        "thickness": "unchanged chosen small matrix",
+        "factor_bytes": 6780584,
+        "xy_bytes": 2815108,
+        "physical_consistent_mass_retained": true,
+        "no_production_integration": true
+      },
+      "pool_used_mib": 199.64111328125,
+      "actions_per_graph": 8,
+      "stages": []
+    }
+  ],
+  "full_plate_simulations": 0
+}

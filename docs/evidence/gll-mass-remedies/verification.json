@@ -1,0 +1,90 @@
+{
+  "existing_files_checked": 797,
+  "changed_existing_files": [],
+  "files": {
+    "analytical.json": {
+      "source": "analytical.json",
+      "source_sha256": "aeb116f927c7a61f701444e93694b2a9cc79d3af35855dcdcf283f44d911aa78",
+      "sha256": "c443558796eff4c99e3e8b4252146920c98919a83c86b266093aeec389046dc6"
+    },
+    "startup-host4.json": {
+      "source": "diagnosed/startup.json",
+      "source_sha256": "75e9696d73881af76e1f0e49fcd61bed93a52d6aefb9f3922514f61bd678f65c",
+      "sha256": "28edb19147b59ab06de8f5dfcf7bf10adc98a43f42a29f04bb8604a5b7a4e101"
+    },
+    "startup-host16.json": {
+      "source": "diagnosed/startup-host16.json",
+      "source_sha256": "03a1a564ac696eaf95389163b739a7e49d9a53d1c0d485830374d95a44805be8",
+      "sha256": "87359c83a579502214ba0e2570a523a1ec024599efbbf0ff4a8f246d806b97d0"
+    },
+    "harmonic-six.json": {
+      "source": "harmonic-final/harmonic-r6.json",
+      "source_sha256": "a672a11d4ed0235ecea712c2627303441396bce12e10fbefa0074d8f58df5ac6",
+      "sha256": "cdc83458f62904c577f0c05402abeef75f2dbc842c0dbd4a44f1286c2583ff74"
+    },
+    "harmonic-eight.json": {
+      "source": "harmonic-final/harmonic-r8.json",
+      "source_sha256": "b3719b7088e382fa00afa2e8be535e1e0e153b17084ba00262b72b97750cbf8f",
+      "sha256": "2adb9a9bf2292a1a45f210b58f64678ef3d20da8d9f2015eb47e6f03f1f64c8f"
+    },
+    "temporal.json": {
+      "source": "temporal-final/temporal.json",
+      "source_sha256": "b612ce32ca85b4350852bd3844546d6f5abaad2a9dd3283ad9924f357d89bb35",
+      "sha256": "063b0d04d5dad6ec856daf4a229cf3c909a5a4888a0fe904eea66b48da471652"
+    },
+    "gpu-six.json": {
+      "source": "final-gpu/gpu-mass-r6.json",
+      "source_sha256": "7e79d9b8534c5e033b87c15e0805131c109b8c6ea65734221ee1bb8a89f8ce70",
+      "sha256": "b40b6c7418eba26a58f020caadf172e12d880b2258b9c6103fd6abc4f5b91395"
+    },
+    "gpu-eight.json": {
+      "source": "final-gpu/gpu-mass-r8.json",
+      "source_sha256": "363486ade08b6aded24f446d84a0d1862077ab17aaae7ebc856ebbefb9d833ff",
+      "sha256": "6aac98ec1da0f261af471e5efabab66bbeb7ddabf3d838c9c81f6e8aa2dd50bf"
+    },
+    "gpu-modes-six.json": {
+      "source": "mode-checks/gpu-mass-r6.json",
+      "source_sha256": "6f7627ea06b8e4fe63ca9430ba326a6b30e7f175a35e5acf9e238e66263ae323",
+      "sha256": "7b17cf622d90dae08ed6ad2f5c9d0b55be7f112b28190fb7157533707e41de39"
+    },
+    "gpu-modes-eight.json": {
+      "source": "mode-checks/gpu-mass-r8.json",
+      "source_sha256": "eb9bc71d26159aa2aaf8d3d4b049f7432c3ae2ad3d8d7a6c01adc97d49055a92",
+      "sha256": "2319ea3c222d197afce48933511352dc9d0c96692f2c6e9e9dd6fc87363ff570"
+    },
+    "profile.json": {
+      "source": "profile/gpu-mass-r6.json",
+      "source_sha256": "86a4ca653fc470dd088e7438a46c096c8aef852d3f2ea22ea84bc3b3d78f8981",
+      "sha256": "df1e6e705506f0a5284551f35314fd09eb0a688b49ff33ec37475f578fb737f7"
+    },
+    "before-sha256.json": {
+      "source": "before-sha256.json",
+      "source_sha256": "23a7e74c6dbafbb402b3e6a41f7e326885892778bcb427648863208e60f7bd2d",
+      "sha256": "f291022d73bb11cdd9c651b2243623a0020e4c7df5fed4fa6dd53709dc8e2658"
+    }
+  },
+  "full_plate_simulations": 0,
+  "runpod_actions": 0,
+  "precision": "FP64",
+  "waveforms_npz": "outputs\\gll-mass-remedies\\temporal-final\\temporal-waveforms.npz",
+  "cpu_tests": {
+    "modules": [
+      "tests.test_spectral_mass_remedies",
+      "tests.test_spectral_solver_optimization",
+      "tests.test_spectral_partial",
+      "tests.test_spectral_piezoelectric",
+      "tests.test_local_aluminum",
+      "tests.test_quadratic_mass"
+    ],
+    "run": 22,
+    "passed": 21,
+    "skipped": [
+      {
+        "test": "test_higher_rule_integrates_p2_mass_and_default_rule_exposes_old_error (tests.test_quadratic_mass.NativeMassQuadratureTests.test_higher_rule_integrates_p2_mass_and_default_rule_exposes_old_error)",
+        "reason": "set TRAXIS_ELMER_HOME for native mass quadrature regression"
+      }
+    ],
+    "failures": 0,
+    "errors": 0
+  }
+}

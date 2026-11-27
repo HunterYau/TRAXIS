@@ -1,0 +1,161 @@
+{
+  "rows": [
+    {
+      "rings": 6,
+      "variant": "gll_direct",
+      "mass_inverse_ms": 0.44620800018310547,
+      "samples_ms": [
+        0.44287999471028644,
+        0.44620800018310547,
+        0.46190933386484784
+      ],
+      "cpu_relative_error": 8.880498345258762e-17,
+      "graph_relative_error": 8.880498345258762e-17,
+      "setup_and_check_seconds": 0.46281870000530034,
+      "report": {
+        "approximation": true,
+        "mass": "GLL body quadrature; exact projected interface",
+        "scalar_rows": 1803,
+        "rhs_columns": 3,
+        "factor_bytes": 3337544,
+        "extra_gpu_bytes": 5249680,
+        "consistent_fallback_retained": true,
+        "consistent_to_gll_mass_bound": 1.7705420515013985
+      },
+      "pool_used_mib": 188.61572265625,
+      "stages": [
+        {
+          "operation": "gather",
+          "milliseconds": 0.024768000468611717
+        },
+        {
+          "operation": "divide",
+          "milliseconds": 0.015296000055968761
+        },
+        {
+          "operation": "native_triangular_pair",
+          "milliseconds": 0.4986880123615265
+        },
+        {
+          "operation": "scatter",
+          "milliseconds": 0.004095999989658594
+        }
+      ]
+    },
+    {
+      "rings": 6,
+      "variant": "xy_gll_z_consistent",
+      "mass_inverse_ms": 4.249685287475586,
+      "samples_ms": [
+        4.2508799235026045,
+        4.249685287475586,
+        4.248149236043294
+      ],
+      "cpu_relative_error": 3.6035951411845883e-16,
+      "graph_relative_error": 3.6035951411845883e-16,
+      "setup_and_check_seconds": 0.8595757000002777,
+      "report": {
+        "variant": "xy_gll_z_consistent",
+        "xy": {
+          "rows": 2625,
+          "rhs_columns": 18,
+          "diagonal": true,
+          "degree": 0,
+          "inverse_residual_bound": 0.0,
+          "spectral_interval": [
+            0.9999999999,
+            1.0000000001
+          ],
+          "tolerance": 1e-13
+        },
+        "mass_quadrature_approximation": true,
+        "host_schur": "exact sparse LU",
+        "thickness": "unchanged chosen small matrix",
+        "factor_bytes": 3337544,
+        "xy_bytes": 840004,
+        "physical_consistent_mass_retained": false,
+        "no_production_integration": true
+      },
+      "pool_used_mib": 197.47900390625,
+      "stages": [
+        {
+          "operation": "boundary_pack",
+          "milliseconds": 0.02643200010061264
+        },
+        {
+          "operation": "boundary_pack",
+          "milliseconds": 0.009216000325977802
+        },
+        {
+          "operation": "host_pack",
+          "milliseconds": 1.2644799947738647
+        },
+        {
+          "operation": "free_pack",
+          "milliseconds": 0.004095999989658594
+        },
+        {
+          "operation": "host_pack",
+          "milliseconds": 1.230847954750061
+        },
+        {
+          "operation": "free_pack",
+          "milliseconds": 0.004095999989658594
+        },
+        {
+          "operation": "host_pack",
+          "milliseconds": 1.260543942451477
+        },
+        {
+          "operation": "free_pack",
+          "milliseconds": 0.004095999989658594
+        },
+        {
+          "operation": "divide_mass",
+          "milliseconds": 0.011264000087976456
+        },
+        {
+          "operation": "native_triangular_pair",
+          "milliseconds": 0.5007359981536865
+        },
+        {
+          "operation": "diagonal_solve",
+          "milliseconds": 0.0071680000983178616
+        },
+        {
+          "operation": "boundary_scatter",
+          "milliseconds": 0.0030720001086592674
+        },
+        {
+          "operation": "boundary_scatter",
+          "milliseconds": 0.06451199948787689
+        },
+        {
+          "operation": "boundary_scatter",
+          "milliseconds": 0.003263999940827489
+        },
+        {
+          "operation": "free_scatter",
+          "milliseconds": 0.01740800030529499
+        },
+        {
+          "operation": "boundary_scatter",
+          "milliseconds": 0.005119999870657921
+        },
+        {
+          "operation": "free_scatter",
+          "milliseconds": 0.04710400104522705
+        },
+        {
+          "operation": "boundary_scatter",
+          "milliseconds": 0.004095999989658594
+        },
+        {
+          "operation": "free_scatter",
+          "milliseconds": 0.01740800030529499
+        }
+      ]
+    }
+  ],
+  "full_plate_simulations": 0
+}

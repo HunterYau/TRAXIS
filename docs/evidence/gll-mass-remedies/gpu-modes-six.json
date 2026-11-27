@@ -1,0 +1,1403 @@
+{
+  "rows": [
+    {
+      "rings": 6,
+      "variant": "condensed_warp",
+      "mass_inverse_ms": 2.0252559979756675,
+      "samples_ms": [
+        2.019925276438395,
+        2.0350680351257324,
+        2.0252559979756675
+      ],
+      "cpu_relative_error": 5.402890104132265e-16,
+      "graph_relative_error": 5.402890104132265e-16,
+      "setup_and_check_seconds": 1.3473092000058386,
+      "report": {
+        "scalar_rows": 9678,
+        "rhs_columns": 6,
+        "lower_nnz": 299094,
+        "upper_nnz": 299040,
+        "factor_bytes": 27881904,
+        "approximation": false,
+        "thickness_condensation": "verified consistent Kronecker mass",
+        "dense_spatial_inverse": false,
+        "extra_gpu_bytes": 35088696,
+        "interface_rhs": "separate free-plane contraction and warp-cooperative transpose projection"
+      },
+      "pool_used_mib": 217.076171875,
+      "actions_per_graph": 8,
+      "manufactured_modes": [
+        {
+          "frequency_hz": 50000,
+          "mode": "S0",
+          "inverse_relative_error": 6.566439234014945e-16,
+          "ports": [
+            {
+              "cpu_real_v_s2": 910962875.7934618,
+              "cpu_imag_v_s2": 2175051056.4264383,
+              "gpu_absolute_error_v_s2": 9.5367431640625e-07,
+              "gpu_relative_error": 4.0442252469951466e-16
+            },
+            {
+              "cpu_real_v_s2": -2189096988.290191,
+              "cpu_imag_v_s2": -876672592.8158531,
+              "gpu_absolute_error_v_s2": 5.960464477539062e-07,
+              "gpu_relative_error": 2.5276407793719677e-16
+            },
+            {
+              "cpu_real_v_s2": -2189096988.2901917,
+              "cpu_imag_v_s2": -876672592.8158534,
+              "gpu_absolute_error_v_s2": 7.633118912497578e-07,
+              "gpu_relative_error": 3.2369595875840596e-16
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 50000,
+          "mode": "A0",
+          "inverse_relative_error": 6.859774513660843e-16,
+          "ports": [
+            {
+              "cpu_real_v_s2": 452382901.06778014,
+              "cpu_imag_v_s2": 1858740218.144539,
+              "gpu_absolute_error_v_s2": 1.5497207641601562e-05,
+              "gpu_relative_error": 8.101001086426538e-15
+            },
+            {
+              "cpu_real_v_s2": 1255956043.218464,
+              "cpu_imag_v_s2": 1442962198.129287,
+              "gpu_absolute_error_v_s2": 1.7702479153486796e-05,
+              "gpu_relative_error": 9.25378340223413e-15
+            },
+            {
+              "cpu_real_v_s2": -1255956043.2184763,
+              "cpu_imag_v_s2": -1442962198.1292744,
+              "gpu_absolute_error_v_s2": 3.743171691894531e-05,
+              "gpu_relative_error": 1.9567033393367197e-14
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "S0",
+          "inverse_relative_error": 6.890878896576001e-16,
+          "ports": [
+            {
+              "cpu_real_v_s2": 12806637358.501972,
+              "cpu_imag_v_s2": -13003085023.594006,
+              "gpu_absolute_error_v_s2": 4.264961199760036e-06,
+              "gpu_relative_error": 2.3368679353518686e-16
+            },
+            {
+              "cpu_real_v_s2": -13196519625.004753,
+              "cpu_imag_v_s2": -12607222150.4127,
+              "gpu_absolute_error_v_s2": 4.264961199760036e-06,
+              "gpu_relative_error": 2.3368679353518715e-16
+            },
+            {
+              "cpu_real_v_s2": -13196519625.00476,
+              "cpu_imag_v_s2": -12607222150.412704,
+              "gpu_absolute_error_v_s2": 2.6973983046972182e-06,
+              "gpu_relative_error": 1.477965053345405e-16
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "A0",
+          "inverse_relative_error": 6.790040038005163e-16,
+          "ports": [
+            {
+              "cpu_real_v_s2": 2593165970.4352765,
+              "cpu_imag_v_s2": -3350787978.2229247,
+              "gpu_absolute_error_v_s2": 7.541266717326819e-05,
+              "gpu_relative_error": 1.7798539862154747e-14
+            },
+            {
+              "cpu_real_v_s2": 3894139548.2438674,
+              "cpu_imag_v_s2": 1669720636.5236552,
+              "gpu_absolute_error_v_s2": 0.00012694731520520165,
+              "gpu_relative_error": 2.9961502951244704e-14
+            },
+            {
+              "cpu_real_v_s2": -3894139548.243892,
+              "cpu_imag_v_s2": -1669720636.5237796,
+              "gpu_absolute_error_v_s2": 7.511963709410564e-05,
+              "gpu_relative_error": 1.7729380293339337e-14
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "S0",
+          "inverse_relative_error": 6.782092994888946e-16,
+          "ports": [
+            {
+              "cpu_real_v_s2": -54045447613.48451,
+              "cpu_imag_v_s2": -21705518301.35846,
+              "gpu_absolute_error_v_s2": 1.52587890625e-05,
+              "gpu_relative_error": 2.6199294169258204e-16
+            },
+            {
+              "cpu_real_v_s2": -24019378870.32105,
+              "cpu_imag_v_s2": -53057604272.681595,
+              "gpu_absolute_error_v_s2": 0.0,
+              "gpu_relative_error": 0.0
+            },
+            {
+              "cpu_real_v_s2": -24019378870.32107,
+              "cpu_imag_v_s2": -53057604272.6816,
+              "gpu_absolute_error_v_s2": 1.375408659158321e-05,
+              "gpu_relative_error": 2.3615724627056287e-16
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "A0",
+          "inverse_relative_error": 6.842310603592838e-16,
+          "ports": [
+            {
+              "cpu_real_v_s2": 3933935555.7425146,
+              "cpu_imag_v_s2": -4028318525.315148,
+              "gpu_absolute_error_v_s2": 9.713560320432359e-05,
+              "gpu_relative_error": 1.725150138623815e-14
+            },
+            {
+              "cpu_real_v_s2": 4120437695.248651,
+              "cpu_imag_v_s2": 3837341827.058538,
+              "gpu_absolute_error_v_s2": 0.00021179837683087954,
+              "gpu_relative_error": 3.761586762184276e-14
+            },
+            {
+              "cpu_real_v_s2": -4120437695.248601,
+              "cpu_imag_v_s2": -3837341827.058451,
+              "gpu_absolute_error_v_s2": 0.00011736492078992957,
+              "gpu_relative_error": 2.084427364335903e-14
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "S0",
+          "inverse_relative_error": 6.89783812957862e-16,
+          "ports": [
+            {
+              "cpu_real_v_s2": 1687324462.7857976,
+              "cpu_imag_v_s2": 127390513253.90677,
+              "gpu_absolute_error_v_s2": 3.219357165784984e-05,
+              "gpu_relative_error": 2.5269344807047816e-16
+            },
+            {
+              "cpu_real_v_s2": -5060789514.47276,
+              "cpu_imag_v_s2": -127301132518.24084,
+              "gpu_absolute_error_v_s2": 7.701178448952644e-05,
+              "gpu_relative_error": 6.044800984352393e-16
+            },
+            {
+              "cpu_real_v_s2": -5060789514.472754,
+              "cpu_imag_v_s2": -127301132518.24077,
+              "gpu_absolute_error_v_s2": 4.7959483950348504e-05,
+              "gpu_relative_error": 3.7644308298235393e-16
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "A0",
+          "inverse_relative_error": 7.040739490833724e-16,
+          "ports": [
+            {
+              "cpu_real_v_s2": -15135816948.4036,
+              "cpu_imag_v_s2": 27225955867.197037,
+              "gpu_absolute_error_v_s2": 0.00013352802752065383,
+              "gpu_relative_error": 4.286562960926713e-15
+            },
+            {
+              "cpu_real_v_s2": -31113537716.15282,
+              "cpu_imag_v_s2": 1514397029.779148,
+              "gpu_absolute_error_v_s2": 0.0004366810546790394,
+              "gpu_relative_error": 1.4018486376846438e-14
+            },
+            {
+              "cpu_real_v_s2": 31113537716.152523,
+              "cpu_imag_v_s2": -1514397029.7794373,
+              "gpu_absolute_error_v_s2": 0.00023256177302761859,
+              "gpu_relative_error": 7.465778540264759e-15
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "S0",
+          "inverse_relative_error": 6.931077756277428e-16,
+          "ports": [
+            {
+              "cpu_real_v_s2": -205336308894.72858,
+              "cpu_imag_v_s2": 88608109252.63132,
+              "gpu_absolute_error_v_s2": 8.631674575031098e-05,
+              "gpu_relative_error": 3.8596465972096443e-16
+            },
+            {
+              "cpu_real_v_s2": -76399283655.9157,
+              "cpu_imag_v_s2": 210184552792.77933,
+              "gpu_absolute_error_v_s2": 0.0,
+              "gpu_relative_error": 0.0
+            },
+            {
+              "cpu_real_v_s2": -76399283655.91566,
+              "cpu_imag_v_s2": 210184552792.77936,
+              "gpu_absolute_error_v_s2": 6.823937919616058e-05,
+              "gpu_relative_error": 3.051318552625238e-16
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "A0",
+          "inverse_relative_error": 6.82403010580768e-16,
+          "ports": [
+            {
+              "cpu_real_v_s2": 715169667.6072003,
+              "cpu_imag_v_s2": -59161335067.536125,
+              "gpu_absolute_error_v_s2": 0.00012361606722128282,
+              "gpu_relative_error": 2.0893212771921367e-15
+            },
+            {
+              "cpu_real_v_s2": 2145091030.1783788,
+              "cpu_imag_v_s2": -59126758909.13547,
+              "gpu_absolute_error_v_s2": 0.00012755393981933594,
+              "gpu_relative_error": 2.155878005544083e-15
+            },
+            {
+              "cpu_real_v_s2": -2145091030.1782918,
+              "cpu_imag_v_s2": 59126758909.13487,
+              "gpu_absolute_error_v_s2": 0.00036118486875446096,
+              "gpu_relative_error": 6.104637109492385e-15
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "S0",
+          "inverse_relative_error": 6.813516126857607e-16,
+          "ports": [
+            {
+              "cpu_real_v_s2": -241919453442.51187,
+              "cpu_imag_v_s2": -234833189923.01358,
+              "gpu_absolute_error_v_s2": 0.00017794652999405825,
+              "gpu_relative_error": 5.277927780853198e-16
+            },
+            {
+              "cpu_real_v_s2": 227539448471.83383,
+              "cpu_imag_v_s2": -248791978231.76535,
+              "gpu_absolute_error_v_s2": 8.631674575031098e-05,
+              "gpu_relative_error": 2.560171026451716e-16
+            },
+            {
+              "cpu_real_v_s2": 227539448471.8339,
+              "cpu_imag_v_s2": -248791978231.7654,
+              "gpu_absolute_error_v_s2": 0.0001220703125,
+              "gpu_relative_error": 3.6206285876026647e-16
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "A0",
+          "inverse_relative_error": 6.939537308252175e-16,
+          "ports": [
+            {
+              "cpu_real_v_s2": 39688081629.865746,
+              "cpu_imag_v_s2": 53733325127.25974,
+              "gpu_absolute_error_v_s2": 0.0006033013373861455,
+              "gpu_relative_error": 9.03128101260315e-15
+            },
+            {
+              "cpu_real_v_s2": 63027816260.54518,
+              "cpu_imag_v_s2": -22133875171.72523,
+              "gpu_absolute_error_v_s2": 0.0006272828610563497,
+              "gpu_relative_error": 9.390278856556985e-15
+            },
+            {
+              "cpu_real_v_s2": -63027816260.54538,
+              "cpu_imag_v_s2": 22133875171.724834,
+              "gpu_absolute_error_v_s2": 0.0010581780440891658,
+              "gpu_relative_error": 1.5840679748765992e-14
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        }
+      ],
+      "stages": []
+    },
+    {
+      "rings": 6,
+      "variant": "xy_gll_z_consistent",
+      "mass_inverse_ms": 0.5740373531977335,
+      "samples_ms": [
+        0.5740373531977335,
+        0.5791533390680949,
+        0.5654973189036051
+      ],
+      "cpu_relative_error": 3.600456230113469e-16,
+      "graph_relative_error": 3.600456230113469e-16,
+      "setup_and_check_seconds": 0.8978376000013668,
+      "report": {
+        "variant": "xy_gll_z_consistent",
+        "xy": {
+          "rows": 2625,
+          "rhs_columns": 18,
+          "diagonal": true,
+          "degree": 0,
+          "inverse_residual_bound": 0.0,
+          "spectral_interval": [
+            0.9999999999,
+            1.0000000001
+          ],
+          "tolerance": 1e-13
+        },
+        "mass_quadrature_approximation": true,
+        "host_schur": "exact sparse LU",
+        "thickness": "unchanged chosen small matrix",
+        "factor_bytes": 3337544,
+        "xy_bytes": 840004,
+        "physical_consistent_mass_retained": false,
+        "no_production_integration": true
+      },
+      "pool_used_mib": 194.47265625,
+      "actions_per_graph": 8,
+      "manufactured_modes": [
+        {
+          "frequency_hz": 50000,
+          "mode": "S0",
+          "inverse_relative_error": 4.914773649198033e-16,
+          "ports": [
+            {
+              "cpu_real_v_s2": 910482009.4195755,
+              "cpu_imag_v_s2": 2173902920.8192534,
+              "gpu_absolute_error_v_s2": 9.5367431640625e-07,
+              "gpu_relative_error": 4.0463611836853656e-16
+            },
+            {
+              "cpu_real_v_s2": -2187941438.312453,
+              "cpu_imag_v_s2": -876209827.1181555,
+              "gpu_absolute_error_v_s2": 3.5762786865234375e-07,
+              "gpu_relative_error": 1.5173854438820119e-16
+            },
+            {
+              "cpu_real_v_s2": -2187941438.3124533,
+              "cpu_imag_v_s2": -876209827.1181561,
+              "gpu_absolute_error_v_s2": 8.344650268554688e-07,
+              "gpu_relative_error": 3.5405660357246927e-16
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 50000,
+          "mode": "A0",
+          "inverse_relative_error": 5.014382828318721e-16,
+          "ports": [
+            {
+              "cpu_real_v_s2": 453013841.12711084,
+              "cpu_imag_v_s2": 1861332609.8126261,
+              "gpu_absolute_error_v_s2": 5.068960662055135e-05,
+              "gpu_relative_error": 2.6460550130003577e-14
+            },
+            {
+              "cpu_real_v_s2": 1257707729.6294894,
+              "cpu_imag_v_s2": 1444974702.697248,
+              "gpu_absolute_error_v_s2": 1.7702479153486796e-05,
+              "gpu_relative_error": 9.240895092609746e-15
+            },
+            {
+              "cpu_real_v_s2": -1257707729.6294894,
+              "cpu_imag_v_s2": -1444974702.6972356,
+              "gpu_absolute_error_v_s2": 0.0,
+              "gpu_relative_error": 0.0
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "S0",
+          "inverse_relative_error": 5.032791894474688e-16,
+          "ports": [
+            {
+              "cpu_real_v_s2": 12801055551.674648,
+              "cpu_imag_v_s2": -12997417594.531301,
+              "gpu_absolute_error_v_s2": 8.092194914091653e-06,
+              "gpu_relative_error": 4.435828527653907e-16
+            },
+            {
+              "cpu_real_v_s2": -13190767886.958485,
+              "cpu_imag_v_s2": -12601727259.23222,
+              "gpu_absolute_error_v_s2": 4.264961199760036e-06,
+              "gpu_relative_error": 2.33788690955626e-16
+            },
+            {
+              "cpu_real_v_s2": -13190767886.958483,
+              "cpu_imag_v_s2": -12601727259.232218,
+              "gpu_absolute_error_v_s2": 1.9073486328125e-06,
+              "gpu_relative_error": 1.04553481069494e-16
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "A0",
+          "inverse_relative_error": 5.005670054053005e-16,
+          "ports": [
+            {
+              "cpu_real_v_s2": 2607045539.5705433,
+              "cpu_imag_v_s2": -3368722616.395609,
+              "gpu_absolute_error_v_s2": 0.000122733475458467,
+              "gpu_relative_error": 2.881275612036087e-14
+            },
+            {
+              "cpu_real_v_s2": 3914982401.998135,
+              "cpu_imag_v_s2": 1678657589.7597415,
+              "gpu_absolute_error_v_s2": 1.7533088980531917e-05,
+              "gpu_relative_error": 4.116045886792807e-15
+            },
+            {
+              "cpu_real_v_s2": -3914982401.998247,
+              "cpu_imag_v_s2": -1678657589.75981,
+              "gpu_absolute_error_v_s2": 0.00010717624528381045,
+              "gpu_relative_error": 2.5160560358311046e-14
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "S0",
+          "inverse_relative_error": 5.020111622936822e-16,
+          "ports": [
+            {
+              "cpu_real_v_s2": -54030258151.229515,
+              "cpu_imag_v_s2": -21699417969.775993,
+              "gpu_absolute_error_v_s2": 8.529922399520072e-06,
+              "gpu_relative_error": 1.4649968051838126e-16
+            },
+            {
+              "cpu_real_v_s2": -24012628228.68794,
+              "cpu_imag_v_s2": -53042692443.600136,
+              "gpu_absolute_error_v_s2": 1.5728399755926745e-05,
+              "gpu_relative_error": 2.701320635036843e-16
+            },
+            {
+              "cpu_real_v_s2": -24012628228.68797,
+              "cpu_imag_v_s2": -53042692443.60017,
+              "gpu_absolute_error_v_s2": 7.62939453125e-06,
+              "gpu_relative_error": 1.3103329772844083e-16
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "A0",
+          "inverse_relative_error": 5.124244372551629e-16,
+          "ports": [
+            {
+              "cpu_real_v_s2": 3928394069.091888,
+              "cpu_imag_v_s2": -4022644087.3339806,
+              "gpu_absolute_error_v_s2": 4.470078142264544e-05,
+              "gpu_relative_error": 7.950158106098933e-15
+            },
+            {
+              "cpu_real_v_s2": 4114633494.808401,
+              "cpu_imag_v_s2": 3831936405.8948126,
+              "gpu_absolute_error_v_s2": 0.00013741268819575289,
+              "gpu_relative_error": 2.4439228178395692e-14
+            },
+            {
+              "cpu_real_v_s2": -4114633494.808426,
+              "cpu_imag_v_s2": -3831936405.8948126,
+              "gpu_absolute_error_v_s2": 7.541266717326819e-05,
+              "gpu_relative_error": 1.3412352271017354e-14
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "S0",
+          "inverse_relative_error": 4.985699515286398e-16,
+          "ports": [
+            {
+              "cpu_real_v_s2": 1687221418.5069091,
+              "cpu_imag_v_s2": 127382733562.52881,
+              "gpu_absolute_error_v_s2": 4.7959483950348504e-05,
+              "gpu_relative_error": 3.7646607362578764e-16
+            },
+            {
+              "cpu_real_v_s2": -5060480453.934863,
+              "cpu_imag_v_s2": -127293358285.31137,
+              "gpu_absolute_error_v_s2": 3.259278772475254e-05,
+              "gpu_relative_error": 2.558425948861191e-16
+            },
+            {
+              "cpu_real_v_s2": -5060480453.934842,
+              "cpu_imag_v_s2": -127293358285.31137,
+              "gpu_absolute_error_v_s2": 3.053247564999031e-05,
+              "gpu_relative_error": 2.3966982709669633e-16
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "A0",
+          "inverse_relative_error": 5.372940456588094e-16,
+          "ports": [
+            {
+              "cpu_real_v_s2": -15217847363.806402,
+              "cpu_imag_v_s2": 27373510272.561783,
+              "gpu_absolute_error_v_s2": 0.00019365929753644277,
+              "gpu_relative_error": 6.1834060784960335e-15
+            },
+            {
+              "cpu_real_v_s2": -31282161347.91374,
+              "cpu_imag_v_s2": 1522604490.1277301,
+              "gpu_absolute_error_v_s2": 0.00010705418992482045,
+              "gpu_relative_error": 3.418165495436638e-15
+            },
+            {
+              "cpu_real_v_s2": 31282161347.913937,
+              "cpu_imag_v_s2": -1522604490.128007,
+              "gpu_absolute_error_v_s2": 0.00023151315678570454,
+              "gpu_relative_error": 7.392053359333564e-15
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "S0",
+          "inverse_relative_error": 4.980006731827529e-16,
+          "ports": [
+            {
+              "cpu_real_v_s2": -205383114796.78998,
+              "cpu_imag_v_s2": 88628307251.25043,
+              "gpu_absolute_error_v_s2": 7.62939453125e-05,
+              "gpu_relative_error": 3.4107003916476816e-16
+            },
+            {
+              "cpu_real_v_s2": -76416698683.0368,
+              "cpu_imag_v_s2": 210232463840.00613,
+              "gpu_absolute_error_v_s2": 3.0517578125e-05,
+              "gpu_relative_error": 1.364280156659072e-16
+            },
+            {
+              "cpu_real_v_s2": -76416698683.03682,
+              "cpu_imag_v_s2": 210232463840.00616,
+              "gpu_absolute_error_v_s2": 6.291359902370698e-05,
+              "gpu_relative_error": 2.8125355944197807e-16
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "A0",
+          "inverse_relative_error": 5.016138697992006e-16,
+          "ports": [
+            {
+              "cpu_real_v_s2": 721936358.3009753,
+              "cpu_imag_v_s2": -59721099377.370575,
+              "gpu_absolute_error_v_s2": 0.00036148730594959624,
+              "gpu_relative_error": 6.052482294677825e-15
+            },
+            {
+              "cpu_real_v_s2": 2165387147.5441175,
+              "cpu_imag_v_s2": -59686196071.19053,
+              "gpu_absolute_error_v_s2": 0.00026794175350969404,
+              "gpu_relative_error": 4.4862231465147044e-15
+            },
+            {
+              "cpu_real_v_s2": -2165387147.544239,
+              "cpu_imag_v_s2": 59686196071.19083,
+              "gpu_absolute_error_v_s2": 0.00030994415283203125,
+              "gpu_relative_error": 5.1894809761765465e-15
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "S0",
+          "inverse_relative_error": 4.703183731115276e-16,
+          "ports": [
+            {
+              "cpu_real_v_s2": -242062693571.22897,
+              "cpu_imag_v_s2": -234972234286.2216,
+              "gpu_absolute_error_v_s2": 0.0,
+              "gpu_relative_error": 0.0
+            },
+            {
+              "cpu_real_v_s2": 227674174222.17563,
+              "cpu_imag_v_s2": -248939287571.62448,
+              "gpu_absolute_error_v_s2": 0.000152587890625,
+              "gpu_relative_error": 4.52310760958622e-16
+            },
+            {
+              "cpu_real_v_s2": 227674174222.1757,
+              "cpu_imag_v_s2": -248939287571.62454,
+              "gpu_absolute_error_v_s2": 0.0,
+              "gpu_relative_error": 0.0
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "A0",
+          "inverse_relative_error": 5.219020887030524e-16,
+          "ports": [
+            {
+              "cpu_real_v_s2": 40275990352.26751,
+              "cpu_imag_v_s2": 54529289286.490234,
+              "gpu_absolute_error_v_s2": 5.340576171875e-05,
+              "gpu_relative_error": 7.878019665234939e-16
+            },
+            {
+              "cpu_real_v_s2": 63961461864.258484,
+              "cpu_imag_v_s2": -22461749378.27954,
+              "gpu_absolute_error_v_s2": 0.00034351343581703875,
+              "gpu_relative_error": 5.067254010701538e-15
+            },
+            {
+              "cpu_real_v_s2": -63961461864.25858,
+              "cpu_imag_v_s2": 22461749378.279667,
+              "gpu_absolute_error_v_s2": 0.0004833087452609819,
+              "gpu_relative_error": 7.129410155401431e-15
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        }
+      ],
+      "stages": []
+    },
+    {
+      "rings": 6,
+      "variant": "xy_half_consistent_z_consistent",
+      "mass_inverse_ms": 2.209536075592041,
+      "samples_ms": [
+        2.2744320233662925,
+        2.207317352294922,
+        2.209536075592041
+      ],
+      "cpu_relative_error": 2.0027987626242506e-14,
+      "graph_relative_error": 2.0027987626242506e-14,
+      "setup_and_check_seconds": 1.0527629999996861,
+      "report": {
+        "variant": "xy_half_consistent_z_consistent",
+        "xy": {
+          "rows": 2625,
+          "rhs_columns": 18,
+          "diagonal": false,
+          "degree": 15,
+          "inverse_residual_bound": 4.3714729885407955e-14,
+          "spectral_interval": [
+            0.5799999998995656,
+            1.0042775190582582
+          ],
+          "tolerance": 1e-13
+        },
+        "mass_quadrature_approximation": true,
+        "host_schur": "exact sparse LU",
+        "thickness": "unchanged chosen small matrix",
+        "factor_bytes": 6780584,
+        "xy_bytes": 2815108,
+        "physical_consistent_mass_retained": false,
+        "no_production_integration": true
+      },
+      "pool_used_mib": 199.64111328125,
+      "actions_per_graph": 8,
+      "manufactured_modes": [
+        {
+          "frequency_hz": 50000,
+          "mode": "S0",
+          "inverse_relative_error": 2.2920884300510018e-14,
+          "ports": [
+            {
+              "cpu_real_v_s2": 910614358.4083898,
+              "cpu_imag_v_s2": 2174218922.508877,
+              "gpu_absolute_error_v_s2": 0.00013949911607778902,
+              "gpu_relative_error": 5.91797177916814e-14
+            },
+            {
+              "cpu_real_v_s2": -2188259480.6613884,
+              "cpu_imag_v_s2": -876337194.2527146,
+              "gpu_absolute_error_v_s2": 0.0001394180544858971,
+              "gpu_relative_error": 5.914532902803344e-14
+            },
+            {
+              "cpu_real_v_s2": -2188259480.6613894,
+              "cpu_imag_v_s2": -876337194.2527142,
+              "gpu_absolute_error_v_s2": 0.00013973301855594306,
+              "gpu_relative_error": 5.927894625303037e-14
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 50000,
+          "mode": "A0",
+          "inverse_relative_error": 2.2979875552924818e-14,
+          "ports": [
+            {
+              "cpu_real_v_s2": 452840072.4084737,
+              "cpu_imag_v_s2": 1860618632.9907293,
+              "gpu_absolute_error_v_s2": 0.002199281560094821,
+              "gpu_relative_error": 1.1484904848074948e-12
+            },
+            {
+              "cpu_real_v_s2": 1257225293.4637086,
+              "cpu_imag_v_s2": 1444420433.9758441,
+              "gpu_absolute_error_v_s2": 0.0021795172604318486,
+              "gpu_relative_error": 1.1381693369772647e-12
+            },
+            {
+              "cpu_real_v_s2": -1257225293.4637337,
+              "cpu_imag_v_s2": -1444420433.9758317,
+              "gpu_absolute_error_v_s2": 0.0021688871440174754,
+              "gpu_relative_error": 1.1326181661877523e-12
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "S0",
+          "inverse_relative_error": 2.2905446490391087e-14,
+          "ports": [
+            {
+              "cpu_real_v_s2": 12802574030.671364,
+              "cpu_imag_v_s2": -12998959366.266401,
+              "gpu_absolute_error_v_s2": 0.0010776519775390625,
+              "gpu_relative_error": 5.906571034763026e-14
+            },
+            {
+              "cpu_real_v_s2": -13192332594.173944,
+              "cpu_imag_v_s2": -12603222093.629934,
+              "gpu_absolute_error_v_s2": 0.0010708807157869136,
+              "gpu_relative_error": 5.869457997003493e-14
+            },
+            {
+              "cpu_real_v_s2": -13192332594.173939,
+              "cpu_imag_v_s2": -12603222093.629934,
+              "gpu_absolute_error_v_s2": 0.0010709520542742286,
+              "gpu_relative_error": 5.869849000640681e-14
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "A0",
+          "inverse_relative_error": 2.3047234965771656e-14,
+          "ports": [
+            {
+              "cpu_real_v_s2": 2603042790.6423187,
+              "cpu_imag_v_s2": -3363550420.268895,
+              "gpu_absolute_error_v_s2": 0.002367432142998611,
+              "gpu_relative_error": 5.566300146933259e-13
+            },
+            {
+              "cpu_real_v_s2": 3908971501.392359,
+              "cpu_imag_v_s2": 1676080248.9475918,
+              "gpu_absolute_error_v_s2": 0.0023705804298329073,
+              "gpu_relative_error": 5.573702390549303e-13
+            },
+            {
+              "cpu_real_v_s2": -3908971501.3922844,
+              "cpu_imag_v_s2": -1676080248.9476416,
+              "gpu_absolute_error_v_s2": 0.002271938265928697,
+              "gpu_relative_error": 5.341775197595777e-13
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "S0",
+          "inverse_relative_error": 2.2912653001027033e-14,
+          "ports": [
+            {
+              "cpu_real_v_s2": -54034242444.010635,
+              "cpu_imag_v_s2": -21701018125.639194,
+              "gpu_absolute_error_v_s2": 0.003415943720934873,
+              "gpu_relative_error": 5.866381194069823e-14
+            },
+            {
+              "cpu_real_v_s2": -24014398965.0231,
+              "cpu_imag_v_s2": -53046603911.429924,
+              "gpu_absolute_error_v_s2": 0.0034519363969486246,
+              "gpu_relative_error": 5.928193324169423e-14
+            },
+            {
+              "cpu_real_v_s2": -24014398965.023132,
+              "cpu_imag_v_s2": -53046603911.429985,
+              "gpu_absolute_error_v_s2": 0.003408190244224058,
+              "gpu_relative_error": 5.853065737586676e-14
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "A0",
+          "inverse_relative_error": 2.310494800776354e-14,
+          "ports": [
+            {
+              "cpu_real_v_s2": 3929847709.410772,
+              "cpu_imag_v_s2": -4024132603.386745,
+              "gpu_absolute_error_v_s2": 0.002109262422172371,
+              "gpu_relative_error": 3.7499941639236964e-13
+            },
+            {
+              "cpu_real_v_s2": 4116156050.0916824,
+              "cpu_imag_v_s2": 3833354353.575371,
+              "gpu_absolute_error_v_s2": 0.0016718045412033855,
+              "gpu_relative_error": 2.972250966420264e-13
+            },
+            {
+              "cpu_real_v_s2": -4116156050.0916824,
+              "cpu_imag_v_s2": -3833354353.575321,
+              "gpu_absolute_error_v_s2": 0.0017425193048344028,
+              "gpu_relative_error": 3.097972615908793e-13
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "S0",
+          "inverse_relative_error": 2.2905914447511285e-14,
+          "ports": [
+            {
+              "cpu_real_v_s2": 1687238641.9398992,
+              "cpu_imag_v_s2": 127384033906.3692,
+              "gpu_absolute_error_v_s2": 0.00732488061492904,
+              "gpu_relative_error": 5.749730122836586e-14
+            },
+            {
+              "cpu_real_v_s2": -5060532112.1494465,
+              "cpu_imag_v_s2": -127294657716.79408,
+              "gpu_absolute_error_v_s2": 0.007483307350380578,
+              "gpu_relative_error": 5.874088596506701e-14
+            },
+            {
+              "cpu_real_v_s2": -5060532112.149435,
+              "cpu_imag_v_s2": -127294657716.79408,
+              "gpu_absolute_error_v_s2": 0.007376389908080119,
+              "gpu_relative_error": 5.790162800173767e-14
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "A0",
+          "inverse_relative_error": 2.3161658076136993e-14,
+          "ports": [
+            {
+              "cpu_real_v_s2": -15193594853.757189,
+              "cpu_imag_v_s2": 27329885420.958652,
+              "gpu_absolute_error_v_s2": 0.0085488591319418,
+              "gpu_relative_error": 2.7339480597455487e-13
+            },
+            {
+              "cpu_real_v_s2": -31232307323.601803,
+              "cpu_imag_v_s2": 1520177932.690892,
+              "gpu_absolute_error_v_s2": 0.008570635058030287,
+              "gpu_relative_error": 2.7409120592639253e-13
+            },
+            {
+              "cpu_real_v_s2": 31232307323.602,
+              "cpu_imag_v_s2": -1520177932.6910691,
+              "gpu_absolute_error_v_s2": 0.008087514825033974,
+              "gpu_relative_error": 2.5864089140794347e-13
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "S0",
+          "inverse_relative_error": 2.290579082934109e-14,
+          "ports": [
+            {
+              "cpu_real_v_s2": -205368161028.181,
+              "cpu_imag_v_s2": 88621854300.13928,
+              "gpu_absolute_error_v_s2": 0.01299927038657869,
+              "gpu_relative_error": 5.811712156599132e-14
+            },
+            {
+              "cpu_real_v_s2": -76411134848.68214,
+              "cpu_imag_v_s2": 210217156994.4481,
+              "gpu_absolute_error_v_s2": 0.01349339470600993,
+              "gpu_relative_error": 6.032625194693547e-14
+            },
+            {
+              "cpu_real_v_s2": -76411134848.68214,
+              "cpu_imag_v_s2": 210217156994.44818,
+              "gpu_absolute_error_v_s2": 0.013383454225033444,
+              "gpu_relative_error": 5.983473018395014e-14
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "A0",
+          "inverse_relative_error": 2.3203622508977527e-14,
+          "ports": [
+            {
+              "cpu_real_v_s2": 719964076.238778,
+              "cpu_imag_v_s2": -59557945310.311195,
+              "gpu_absolute_error_v_s2": 0.012350190670894759,
+              "gpu_relative_error": 2.0734913423928975e-13
+            },
+            {
+              "cpu_real_v_s2": 2159471454.036953,
+              "cpu_imag_v_s2": -59523137357.638794,
+              "gpu_absolute_error_v_s2": 0.011559198064507312,
+              "gpu_relative_error": 1.940690451706529e-13
+            },
+            {
+              "cpu_real_v_s2": -2159471454.0366793,
+              "cpu_imag_v_s2": 59523137357.63929,
+              "gpu_absolute_error_v_s2": 0.011968662976163034,
+              "gpu_relative_error": 2.0094361068916314e-13
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "S0",
+          "inverse_relative_error": 2.2896093084137006e-14,
+          "ports": [
+            {
+              "cpu_real_v_s2": -242019941592.11453,
+              "cpu_imag_v_s2": -234930734590.8146,
+              "gpu_absolute_error_v_s2": 0.019709181918699525,
+              "gpu_relative_error": 5.843353480592031e-14
+            },
+            {
+              "cpu_real_v_s2": 227633963475.95312,
+              "cpu_imag_v_s2": -248895321080.6884,
+              "gpu_absolute_error_v_s2": 0.019590407427116454,
+              "gpu_relative_error": 5.808139368628352e-14
+            },
+            {
+              "cpu_real_v_s2": 227633963475.95303,
+              "cpu_imag_v_s2": -248895321080.6884,
+              "gpu_absolute_error_v_s2": 0.01969388956500508,
+              "gpu_relative_error": 5.838819622791357e-14
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "A0",
+          "inverse_relative_error": 2.3247110557923978e-14,
+          "ports": [
+            {
+              "cpu_real_v_s2": 40108082395.11171,
+              "cpu_imag_v_s2": 54301960262.69299,
+              "gpu_absolute_error_v_s2": 0.01188075812235651,
+              "gpu_relative_error": 1.759897728756488e-13
+            },
+            {
+              "cpu_real_v_s2": 63694810732.79186,
+              "cpu_imag_v_s2": -22368107821.131363,
+              "gpu_absolute_error_v_s2": 0.011069370710590064,
+              "gpu_relative_error": 1.6397068412388093e-13
+            },
+            {
+              "cpu_real_v_s2": -63694810732.79256,
+              "cpu_imag_v_s2": 22368107821.130592,
+              "gpu_absolute_error_v_s2": 0.011876978306499761,
+              "gpu_relative_error": 1.759337824306577e-13
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        }
+      ],
+      "stages": []
+    },
+    {
+      "rings": 6,
+      "variant": "consistent_polynomial",
+      "mass_inverse_ms": 2.4936960538228354,
+      "samples_ms": [
+        2.4657920201619468,
+        2.4936960538228354,
+        2.5080746014912925
+      ],
+      "cpu_relative_error": 6.929218808375496e-15,
+      "graph_relative_error": 6.929218808375496e-15,
+      "setup_and_check_seconds": 1.1376569000130985,
+      "report": {
+        "variant": "consistent",
+        "xy": {
+          "rows": 2625,
+          "rhs_columns": 18,
+          "diagonal": false,
+          "degree": 38,
+          "inverse_residual_bound": 4.5982307086187937e-14,
+          "spectral_interval": [
+            0.15999999989913719,
+            1.0085550380165116
+          ],
+          "tolerance": 1e-13
+        },
+        "mass_quadrature_approximation": false,
+        "host_schur": "exact sparse LU",
+        "thickness": "unchanged chosen small matrix",
+        "factor_bytes": 6780584,
+        "xy_bytes": 2815108,
+        "physical_consistent_mass_retained": true,
+        "no_production_integration": true
+      },
+      "pool_used_mib": 199.64111328125,
+      "actions_per_graph": 8,
+      "manufactured_modes": [
+        {
+          "frequency_hz": 50000,
+          "mode": "S0",
+          "inverse_relative_error": 1.691343592326171e-15,
+          "ports": [
+            {
+              "cpu_real_v_s2": 910962875.7934618,
+              "cpu_imag_v_s2": 2175051056.4264383,
+              "gpu_absolute_error_v_s2": 5.278966385241635e-06,
+              "gpu_relative_error": 2.238639414520885e-15
+            },
+            {
+              "cpu_real_v_s2": -2189096988.290191,
+              "cpu_imag_v_s2": -876672592.8158531,
+              "gpu_absolute_error_v_s2": 5.500446317224182e-06,
+              "gpu_relative_error": 2.3325619116687515e-15
+            },
+            {
+              "cpu_real_v_s2": -2189096988.2901917,
+              "cpu_imag_v_s2": -876672592.8158534,
+              "gpu_absolute_error_v_s2": 6.282001555564593e-06,
+              "gpu_relative_error": 2.6639942856398204e-15
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 50000,
+          "mode": "A0",
+          "inverse_relative_error": 1.737208509796724e-15,
+          "ports": [
+            {
+              "cpu_real_v_s2": 452382901.06778014,
+              "cpu_imag_v_s2": 1858740218.144539,
+              "gpu_absolute_error_v_s2": 6.346193049711604e-05,
+              "gpu_relative_error": 3.317405172553603e-14
+            },
+            {
+              "cpu_real_v_s2": 1255956043.218464,
+              "cpu_imag_v_s2": 1442962198.129287,
+              "gpu_absolute_error_v_s2": 7.971955792323524e-05,
+              "gpu_relative_error": 4.1672554196917266e-14
+            },
+            {
+              "cpu_real_v_s2": -1255956043.2184763,
+              "cpu_imag_v_s2": -1442962198.1292744,
+              "gpu_absolute_error_v_s2": 8.783419408867895e-05,
+              "gpu_relative_error": 4.591439426981812e-14
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "S0",
+          "inverse_relative_error": 1.6288486493206185e-15,
+          "ports": [
+            {
+              "cpu_real_v_s2": 12806637358.501972,
+              "cpu_imag_v_s2": -13003085023.594006,
+              "gpu_absolute_error_v_s2": 4.20049963866143e-05,
+              "gpu_relative_error": 2.3015479996857404e-15
+            },
+            {
+              "cpu_real_v_s2": -13196519625.004753,
+              "cpu_imag_v_s2": -12607222150.4127,
+              "gpu_absolute_error_v_s2": 4.8553169484549924e-05,
+              "gpu_relative_error": 2.6603370960217298e-15
+            },
+            {
+              "cpu_real_v_s2": -13196519625.00476,
+              "cpu_imag_v_s2": -12607222150.412704,
+              "gpu_absolute_error_v_s2": 4.055078816503391e-05,
+              "gpu_relative_error": 2.22186866838192e-15
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "A0",
+          "inverse_relative_error": 1.7179141357267414e-15,
+          "ports": [
+            {
+              "cpu_real_v_s2": 2593165970.4352765,
+              "cpu_imag_v_s2": -3350787978.2229247,
+              "gpu_absolute_error_v_s2": 3.7670135498046875e-05,
+              "gpu_relative_error": 8.890726629974216e-15
+            },
+            {
+              "cpu_real_v_s2": 3894139548.2438674,
+              "cpu_imag_v_s2": 1669720636.5236552,
+              "gpu_absolute_error_v_s2": 0.00014937870584741289,
+              "gpu_relative_error": 3.525565333040606e-14
+            },
+            {
+              "cpu_real_v_s2": -3894139548.243892,
+              "cpu_imag_v_s2": -1669720636.5237796,
+              "gpu_absolute_error_v_s2": 0.0001244547266610926,
+              "gpu_relative_error": 2.937321403075901e-14
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "S0",
+          "inverse_relative_error": 1.6972623434172e-15,
+          "ports": [
+            {
+              "cpu_real_v_s2": -54045447613.48451,
+              "cpu_imag_v_s2": -21705518301.35846,
+              "gpu_absolute_error_v_s2": 0.00012325664078829582,
+              "gpu_relative_error": 2.116312753980802e-15
+            },
+            {
+              "cpu_real_v_s2": -24019378870.32105,
+              "cpu_imag_v_s2": -53057604272.681595,
+              "gpu_absolute_error_v_s2": 0.0001211729444447982,
+              "gpu_relative_error": 2.0805357514682863e-15
+            },
+            {
+              "cpu_real_v_s2": -24019378870.32107,
+              "cpu_imag_v_s2": -53057604272.6816,
+              "gpu_absolute_error_v_s2": 0.00011645765321711538,
+              "gpu_relative_error": 1.9995743452506778e-15
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "A0",
+          "inverse_relative_error": 1.7185215409181892e-15,
+          "ports": [
+            {
+              "cpu_real_v_s2": 3933935555.7425146,
+              "cpu_imag_v_s2": -4028318525.315148,
+              "gpu_absolute_error_v_s2": 0.00015043437744367106,
+              "gpu_relative_error": 2.6717483449897898e-14
+            },
+            {
+              "cpu_real_v_s2": 4120437695.248651,
+              "cpu_imag_v_s2": 3837341827.058538,
+              "gpu_absolute_error_v_s2": 0.0002688659752249562,
+              "gpu_relative_error": 4.7751201323678285e-14
+            },
+            {
+              "cpu_real_v_s2": -4120437695.248601,
+              "cpu_imag_v_s2": -3837341827.058451,
+              "gpu_absolute_error_v_s2": 0.00016901371828037976,
+              "gpu_relative_error": 3.001721612903022e-14
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "S0",
+          "inverse_relative_error": 1.763413301370743e-15,
+          "ports": [
+            {
+              "cpu_real_v_s2": 1687324462.7857976,
+              "cpu_imag_v_s2": 127390513253.90677,
+              "gpu_absolute_error_v_s2": 0.0002294553089186063,
+              "gpu_relative_error": 1.8010382260454005e-15
+            },
+            {
+              "cpu_real_v_s2": -5060789514.47276,
+              "cpu_imag_v_s2": -127301132518.24084,
+              "gpu_absolute_error_v_s2": 0.0002748237217090822,
+              "gpu_relative_error": 2.1571435002085657e-15
+            },
+            {
+              "cpu_real_v_s2": -5060789514.472754,
+              "cpu_imag_v_s2": -127301132518.24077,
+              "gpu_absolute_error_v_s2": 0.0002899311087333729,
+              "gpu_relative_error": 2.275724245429248e-15
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "A0",
+          "inverse_relative_error": 1.7454929224872388e-15,
+          "ports": [
+            {
+              "cpu_real_v_s2": -15135816948.4036,
+              "cpu_imag_v_s2": 27225955867.197037,
+              "gpu_absolute_error_v_s2": 0.0004031324711188631,
+              "gpu_relative_error": 1.2941498134372463e-14
+            },
+            {
+              "cpu_real_v_s2": -31113537716.15282,
+              "cpu_imag_v_s2": 1514397029.779148,
+              "gpu_absolute_error_v_s2": 0.0006489024937705963,
+              "gpu_relative_error": 2.0831292476177627e-14
+            },
+            {
+              "cpu_real_v_s2": 31113537716.152523,
+              "cpu_imag_v_s2": -1514397029.7794373,
+              "gpu_absolute_error_v_s2": 0.00041275510282706425,
+              "gpu_relative_error": 1.3250407188395114e-14
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "S0",
+          "inverse_relative_error": 1.6714843216689837e-15,
+          "ports": [
+            {
+              "cpu_real_v_s2": -205336308894.72858,
+              "cpu_imag_v_s2": 88608109252.63132,
+              "gpu_absolute_error_v_s2": 0.000539263825899423,
+              "gpu_relative_error": 2.4113140185471637e-15
+            },
+            {
+              "cpu_real_v_s2": -76399283655.9157,
+              "cpu_imag_v_s2": 210184552792.77933,
+              "gpu_absolute_error_v_s2": 0.00033465137023103804,
+              "gpu_relative_error": 1.4963910086463339e-15
+            },
+            {
+              "cpu_real_v_s2": -76399283655.91566,
+              "cpu_imag_v_s2": 210184552792.77936,
+              "gpu_absolute_error_v_s2": 0.0004590334764554237,
+              "gpu_relative_error": 2.052564632744052e-15
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "A0",
+          "inverse_relative_error": 1.703251463454273e-15,
+          "ports": [
+            {
+              "cpu_real_v_s2": 715169667.6072003,
+              "cpu_imag_v_s2": -59161335067.536125,
+              "gpu_absolute_error_v_s2": 0.000729334484850631,
+              "gpu_relative_error": 1.2326990266246203e-14
+            },
+            {
+              "cpu_real_v_s2": 2145091030.1783788,
+              "cpu_imag_v_s2": -59126758909.13547,
+              "gpu_absolute_error_v_s2": 0.00032750938081521803,
+              "gpu_relative_error": 5.535464225636224e-15
+            },
+            {
+              "cpu_real_v_s2": -2145091030.1782918,
+              "cpu_imag_v_s2": 59126758909.13487,
+              "gpu_absolute_error_v_s2": 0.0002675056457519531,
+              "gpu_relative_error": 4.521299293870066e-15
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "S0",
+          "inverse_relative_error": 1.6870692322989688e-15,
+          "ports": [
+            {
+              "cpu_real_v_s2": -241919453442.51187,
+              "cpu_imag_v_s2": -234833189923.01358,
+              "gpu_absolute_error_v_s2": 0.0006965766730049638,
+              "gpu_relative_error": 2.066059604573325e-15
+            },
+            {
+              "cpu_real_v_s2": 227539448471.83383,
+              "cpu_imag_v_s2": -248791978231.76535,
+              "gpu_absolute_error_v_s2": 0.000677600198705277,
+              "gpu_relative_error": 2.009775022405691e-15
+            },
+            {
+              "cpu_real_v_s2": 227539448471.8339,
+              "cpu_imag_v_s2": -248791978231.7654,
+              "gpu_absolute_error_v_s2": 0.0005433500309681658,
+              "gpu_relative_error": 1.6115864823383116e-15
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "A0",
+          "inverse_relative_error": 1.81660009831945e-15,
+          "ports": [
+            {
+              "cpu_real_v_s2": 39688081629.865746,
+              "cpu_imag_v_s2": 53733325127.25974,
+              "gpu_absolute_error_v_s2": 0.0007746371901457711,
+              "gpu_relative_error": 1.1596138966524388e-14
+            },
+            {
+              "cpu_real_v_s2": 63027816260.54518,
+              "cpu_imag_v_s2": -22133875171.72523,
+              "gpu_absolute_error_v_s2": 0.0004163441055188676,
+              "gpu_relative_error": 6.232574638691984e-15
+            },
+            {
+              "cpu_real_v_s2": -63027816260.54538,
+              "cpu_imag_v_s2": 22133875171.724834,
+              "gpu_absolute_error_v_s2": 0.000722983260527474,
+              "gpu_relative_error": 1.082289162745975e-14
+            }
+          ],
+          "qualification": "manufactured inertia force M_cons*a_Lamb, not a propagated receiver pulse"
+        }
+      ],
+      "stages": []
+    }
+  ],
+  "full_plate_simulations": 0
+}

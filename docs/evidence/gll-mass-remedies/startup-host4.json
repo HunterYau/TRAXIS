@@ -1,0 +1,410 @@
+{
+  "cases": [
+    {
+      "rings": 6,
+      "diagnostics": {
+        "row_sum_vs_gll_relative": 1.6299133035090366e-15,
+        "consistent_mass_kg": 0.0003077738206348202,
+        "gll_mass_kg": 0.00030777382063482014,
+        "reference_reconstruction_relative": 9.675243078577425e-16
+      },
+      "rows": [
+        {
+          "rings": 6,
+          "variant": "consistent",
+          "voltage_curvature_per_unit_drive": -204643705602058.47,
+          "relative_curvature_error_percent": 0.0,
+          "mass_solve_residual": 1.007072087028325e-15,
+          "thickness_plane_curvature_contributions": [
+            -87211609681217.5,
+            -4175206144237.306,
+            -113256889776603.69
+          ],
+          "thickness_legendre_curvature_contributions": [
+            -4918762711265.08,
+            -199724942890793.4,
+            0.0012469846682167875
+          ],
+          "thickness_legendre_acceleration_norms": [
+            353539.40936536505,
+            2343014.046929599,
+            329997.64978411153
+          ],
+          "curvature_reconstruction_relative": 1.5270442796206708e-16,
+          "scalar_mass_relative_difference": 0.0
+        },
+        {
+          "rings": 6,
+          "variant": "gll",
+          "voltage_curvature_per_unit_drive": -202114293432417.25,
+          "relative_curvature_error_percent": 1.2360078030251298,
+          "mass_solve_residual": 3.07353729335774e-16,
+          "thickness_plane_curvature_contributions": [
+            -92705609577610.95,
+            -2535437628857.5977,
+            -106873246225948.81
+          ],
+          "thickness_legendre_curvature_contributions": [
+            -3291749772203.189,
+            -198822543660214.06,
+            0.0005706111632703884
+          ],
+          "thickness_legendre_acceleration_norms": [
+            235605.61890917819,
+            2330933.4092276026,
+            138629.71008812948
+          ],
+          "curvature_reconstruction_relative": 6.184619498066195e-16,
+          "scalar_mass_relative_difference": 0.6480799295867204
+        },
+        {
+          "rings": 6,
+          "variant": "xy_gll_z_consistent",
+          "voltage_curvature_per_unit_drive": -203169585317894.53,
+          "relative_curvature_error_percent": 0.7203350231697048,
+          "mass_solve_residual": 9.334909305617267e-16,
+          "thickness_plane_curvature_contributions": [
+            -87204729081658.28,
+            -2889734558287.9575,
+            -113075121677948.25
+          ],
+          "thickness_legendre_curvature_contributions": [
+            -3448859513856.034,
+            -199720725804038.5,
+            0.0014775621263560313
+          ],
+          "thickness_legendre_acceleration_norms": [
+            244704.01610656496,
+            2341253.37975251,
+            293671.0769350693
+          ],
+          "curvature_reconstruction_relative": 1.5381239249518515e-16,
+          "scalar_mass_relative_difference": 0.3949362885569686
+        },
+        {
+          "rings": 6,
+          "variant": "xy_consistent_z_gll",
+          "voltage_curvature_per_unit_drive": -203499638939719.53,
+          "relative_curvature_error_percent": 0.5590529447134007,
+          "mass_solve_residual": 4.833208310319425e-16,
+          "thickness_plane_curvature_contributions": [
+            -92713267693234.0,
+            -3637587542200.952,
+            -107148783704284.77
+          ],
+          "thickness_legendre_curvature_contributions": [
+            -4670173303482.121,
+            -198829465636237.44,
+            0.00047107013581061365
+          ],
+          "thickness_legendre_acceleration_norms": [
+            336703.86863655323,
+            2334823.0887471484,
+            164948.0386983007
+          ],
+          "curvature_reconstruction_relative": 9.21377556131886e-16,
+          "scalar_mass_relative_difference": 0.2899092774459842
+        },
+        {
+          "rings": 6,
+          "variant": "xy_gll_z_half",
+          "voltage_curvature_per_unit_drive": -202446020170623.44,
+          "relative_curvature_error_percent": 1.0739081492731395,
+          "mass_solve_residual": 1.5518926884994678e-15,
+          "thickness_plane_curvature_contributions": [
+            -91060777757227.33,
+            -2664972218045.0884,
+            -108720270195351.3
+          ],
+          "thickness_legendre_curvature_contributions": [
+            -3349785381130.1763,
+            -199096234789493.22,
+            0.0008398774191918494
+          ],
+          "thickness_legendre_acceleration_norms": [
+            238972.51993118852,
+            2333995.24936453,
+            187098.12922602144
+          ],
+          "curvature_reconstruction_relative": 1.3892592196327684e-15,
+          "scalar_mass_relative_difference": 0.5058147035286098
+        },
+        {
+          "rings": 6,
+          "variant": "xy_quarter_consistent_z_consistent",
+          "voltage_curvature_per_unit_drive": -203372009201944.12,
+          "relative_curvature_error_percent": 0.6214197482268147,
+          "mass_solve_residual": 1.2058234591681765e-15,
+          "thickness_plane_curvature_contributions": [
+            -87206424263475.67,
+            -3065778978059.5273,
+            -113099805960409.17
+          ],
+          "thickness_legendre_curvature_contributions": [
+            -3650240899405.77,
+            -199721768302538.38,
+            0.0014036840200382296
+          ],
+          "thickness_legendre_acceleration_norms": [
+            258468.3507755689,
+            2341437.277207705,
+            297607.2084952182
+          ],
+          "curvature_reconstruction_relative": 1.2292743774378275e-15,
+          "scalar_mass_relative_difference": 0.29620221641772626
+        },
+        {
+          "rings": 6,
+          "variant": "xy_half_consistent_z_consistent",
+          "voltage_curvature_per_unit_drive": -203643953759843.53,
+          "relative_curvature_error_percent": 0.4885329061422583,
+          "mass_solve_residual": 1.1851476789004284e-15,
+          "thickness_plane_curvature_contributions": [
+            -87208135442018.62,
+            -3302641604025.7026,
+            -113133176713799.38
+          ],
+          "thickness_legendre_curvature_contributions": [
+            -3921135346322.1367,
+            -199722818413521.44,
+            0.0014425672338897041
+          ],
+          "thickness_legendre_acceleration_norms": [
+            277622.1975242214,
+            2341711.3313196357,
+            303432.36355314945
+          ],
+          "curvature_reconstruction_relative": 7.6727050872458e-16,
+          "scalar_mass_relative_difference": 0.19746814427848394
+        }
+      ],
+      "seconds": 3.501883799995994
+    },
+    {
+      "rings": 8,
+      "diagnostics": {
+        "row_sum_vs_gll_relative": 1.7064723217710774e-15,
+        "consistent_mass_kg": 0.0003077738206348202,
+        "gll_mass_kg": 0.0003077738206348202,
+        "reference_reconstruction_relative": 1.126405200433726e-15
+      },
+      "rows": [
+        {
+          "rings": 8,
+          "variant": "consistent",
+          "voltage_curvature_per_unit_drive": -206238385157065.4,
+          "relative_curvature_error_percent": 0.0,
+          "mass_solve_residual": 1.3359216913513847e-15,
+          "thickness_plane_curvature_contributions": [
+            -87213940096658.08,
+            -5569274446185.393,
+            -113455170614222.7
+          ],
+          "thickness_legendre_curvature_contributions": [
+            -6511805555654.34,
+            -199726579601411.1,
+            -0.004951777283985276
+          ],
+          "thickness_legendre_acceleration_norms": [
+            466288.2579594,
+            2563582.3192578936,
+            392672.264725579
+          ],
+          "curvature_reconstruction_relative": 3.788092111975284e-15,
+          "scalar_mass_relative_difference": 0.0
+        },
+        {
+          "rings": 8,
+          "variant": "gll",
+          "voltage_curvature_per_unit_drive": -203175673216819.22,
+          "relative_curvature_error_percent": 1.4850348725886864,
+          "mass_solve_residual": 2.199390085314711e-16,
+          "thickness_plane_curvature_contributions": [
+            -92710557016655.64,
+            -3380583505143.4644,
+            -107084532695020.06
+          ],
+          "thickness_legendre_curvature_contributions": [
+            -4348469667027.115,
+            -198827203549792.12,
+            -0.0020876397516856656
+          ],
+          "thickness_legendre_acceleration_norms": [
+            307997.4349877969,
+            2550724.2650652477,
+            163609.31333402114
+          ],
+          "curvature_reconstruction_relative": 1.538077837037681e-16,
+          "scalar_mass_relative_difference": 0.6076698406704192
+        },
+        {
+          "rings": 8,
+          "variant": "xy_gll_z_consistent",
+          "voltage_curvature_per_unit_drive": -204300550905418.4,
+          "relative_curvature_error_percent": 0.9396089143013819,
+          "mass_solve_residual": 1.082931578155595e-15,
+          "thickness_plane_curvature_contributions": [
+            -87210885710372.42,
+            -3875603657960.0186,
+            -113214061537085.98
+          ],
+          "thickness_legendre_curvature_contributions": [
+            -4575855104898.639,
+            -199724695800519.72,
+            -0.004738697272079196
+          ],
+          "thickness_legendre_acceleration_norms": [
+            322132.30040127924,
+            2560731.8075727127,
+            337223.4383903291
+          ],
+          "curvature_reconstruction_relative": 1.5296091890847267e-16,
+          "scalar_mass_relative_difference": 0.36720107299421745
+        },
+        {
+          "rings": 8,
+          "variant": "xy_consistent_z_gll",
+          "voltage_curvature_per_unit_drive": -204993696652136.88,
+          "relative_curvature_error_percent": 0.6035193225454205,
+          "mass_solve_residual": 4.696167351648524e-16,
+          "thickness_plane_curvature_contributions": [
+            -92713769832483.25,
+            -4832432000735.895,
+            -107447494818918.27
+          ],
+          "thickness_legendre_curvature_contributions": [
+            -6163588409607.761,
+            -198830108242529.1,
+            -0.002181348297067719
+          ],
+          "thickness_legendre_acceleration_norms": [
+            442309.6894520132,
+            2557053.507775119,
+            202752.35550988268
+          ],
+          "curvature_reconstruction_relative": 2.5915430995007727e-15,
+          "scalar_mass_relative_difference": 0.2805675799775026
+        },
+        {
+          "rings": 8,
+          "variant": "xy_gll_z_half",
+          "voltage_curvature_per_unit_drive": -203533474021652.16,
+          "relative_curvature_error_percent": 1.311545924563584,
+          "mass_solve_residual": 1.1561238958797314e-15,
+          "thickness_plane_curvature_contributions": [
+            -91066047125269.89,
+            -3562874173108.229,
+            -108904552723274.03
+          ],
+          "thickness_legendre_curvature_contributions": [
+            -4432857919838.516,
+            -199100616101813.66,
+            -0.0029253785941156835
+          ],
+          "thickness_legendre_acceleration_norms": [
+            313249.0910197388,
+            2553549.887200598,
+            218611.6138576569
+          ],
+          "curvature_reconstruction_relative": 0.0,
+          "scalar_mass_relative_difference": 0.4720300090528242
+        },
+        {
+          "rings": 8,
+          "variant": "xy_quarter_consistent_z_consistent",
+          "voltage_curvature_per_unit_drive": -204566779085613.56,
+          "relative_curvature_error_percent": 0.8105213150203849,
+          "mass_solve_residual": 1.705809305109092e-15,
+          "thickness_plane_curvature_contributions": [
+            -87211638944416.66,
+            -4108076983945.6523,
+            -113247063157251.36
+          ],
+          "thickness_legendre_curvature_contributions": [
+            -4841618074223.484,
+            -199725161011390.1,
+            -0.004851847424386987
+          ],
+          "thickness_legendre_acceleration_norms": [
+            340459.263794727,
+            2561029.93196767,
+            343416.7409923477
+          ],
+          "curvature_reconstruction_relative": 6.110474073978847e-16,
+          "scalar_mass_relative_difference": 0.27540080474566325
+        },
+        {
+          "rings": 8,
+          "variant": "xy_half_consistent_z_consistent",
+          "voltage_curvature_per_unit_drive": -204924479386159.75,
+          "relative_curvature_error_percent": 0.6370810990907527,
+          "mass_solve_residual": 1.3233050473350079e-15,
+          "thickness_plane_curvature_contributions": [
+            -87212398923523.42,
+            -4420583727891.254,
+            -113291496734745.31
+          ],
+          "thickness_legendre_curvature_contributions": [
+            -5198849419917.89,
+            -199725629966241.8,
+            -0.004874399688420843
+          ],
+          "thickness_legendre_acceleration_norms": [
+            365908.6439908179,
+            2561474.911671368,
+            352478.2477583677
+          ],
+          "curvature_reconstruction_relative": 1.2199616207339482e-15,
+          "scalar_mass_relative_difference": 0.18360053649710886
+        }
+      ],
+      "seconds": 4.1436459999968065
+    }
+  ],
+  "host_cells_target": 4,
+  "host_scalar_nodes": 14286,
+  "line_q2": {
+    "consistent": [
+      [
+        0.2666666666666666,
+        0.1333333333333333,
+        -0.06666666666666665
+      ],
+      [
+        0.1333333333333333,
+        1.0666666666666669,
+        0.1333333333333333
+      ],
+      [
+        -0.06666666666666665,
+        0.1333333333333333,
+        0.2666666666666666
+      ]
+    ],
+    "gll": [
+      [
+        0.3333333333333333,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.3333333333333333,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.3333333333333333
+      ]
+    ],
+    "consistent_over_gll_eigenvalues": [
+      0.39999999999999997,
+      0.9999999999999998,
+      1.0
+    ]
+  },
+  "interpretation": "g^T M^-1(-g)/C: collocated mechanical-equivalent voltage, NOT imposed actuator terminal voltage",
+  "frequency_dependence": "Initial sin(omega*t) response is omega*t^3/6 times curvature; relative mass error is frequency independent in this limit",
+  "full_plate_simulations": 0
+}
