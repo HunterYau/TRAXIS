@@ -1,0 +1,199 @@
+{
+  "composition": [
+    {
+      "ratio": 2,
+      "H": 0.025,
+      "chebyshev_radius": 1.0000000000000002,
+      "fourth_composition_radius": 1.0000000000000002,
+      "naive_order4_defect_over_H4": 9830.369881474737
+    },
+    {
+      "ratio": 2,
+      "H": 0.05,
+      "chebyshev_radius": 0.9999999999999999,
+      "fourth_composition_radius": 1.0000000000000004,
+      "naive_order4_defect_over_H4": 8598.72567792809
+    },
+    {
+      "ratio": 2,
+      "H": 0.1,
+      "chebyshev_radius": 1.0000000000000007,
+      "fourth_composition_radius": 1.498702456017554,
+      "naive_order4_defect_over_H4": 4288.303519714307
+    },
+    {
+      "ratio": 2,
+      "H": 0.1414,
+      "chebyshev_radius": 0.9999999999999999,
+      "fourth_composition_radius": 40.60697627821602,
+      "naive_order4_defect_over_H4": 76.67498932189802
+    },
+    {
+      "ratio": 2,
+      "H": 0.18,
+      "chebyshev_radius": 1.0000000000000002,
+      "fourth_composition_radius": 3869.5442911270925,
+      "naive_order4_defect_over_H4": 2716.330337152607
+    },
+    {
+      "ratio": 4,
+      "H": 0.025,
+      "chebyshev_radius": 1.0000000000000004,
+      "fourth_composition_radius": 1.0000000000000002,
+      "naive_order4_defect_over_H4": 12225.719104157799
+    },
+    {
+      "ratio": 4,
+      "H": 0.05,
+      "chebyshev_radius": 0.9999999999999997,
+      "fourth_composition_radius": 1.0000000000000002,
+      "naive_order4_defect_over_H4": 10502.041382135809
+    },
+    {
+      "ratio": 4,
+      "H": 0.1,
+      "chebyshev_radius": 1.0000000000000002,
+      "fourth_composition_radius": 0.9999999999999999,
+      "naive_order4_defect_over_H4": 4957.694636529848
+    },
+    {
+      "ratio": 4,
+      "H": 0.1414,
+      "chebyshev_radius": 0.9999999999999998,
+      "fourth_composition_radius": 1.0000000000000004,
+      "naive_order4_defect_over_H4": 114.74273948724341
+    },
+    {
+      "ratio": 4,
+      "H": 0.18,
+      "chebyshev_radius": 1.0000000000000002,
+      "fourth_composition_radius": 0.9999999999999998,
+      "naive_order4_defect_over_H4": 3371.8516754393418
+    },
+    {
+      "ratio": 8,
+      "H": 0.025,
+      "chebyshev_radius": 1.0,
+      "fourth_composition_radius": 1.0000000000000004,
+      "naive_order4_defect_over_H4": 12820.809752445508
+    },
+    {
+      "ratio": 8,
+      "H": 0.05,
+      "chebyshev_radius": 1.0000000000000002,
+      "fourth_composition_radius": 0.9999999999999997,
+      "naive_order4_defect_over_H4": 10964.790878893878
+    },
+    {
+      "ratio": 8,
+      "H": 0.1,
+      "chebyshev_radius": 0.9999999999999998,
+      "fourth_composition_radius": 0.9999999999999992,
+      "naive_order4_defect_over_H4": 5113.646545658704
+    },
+    {
+      "ratio": 8,
+      "H": 0.1414,
+      "chebyshev_radius": 1.0,
+      "fourth_composition_radius": 1.0000000000000002,
+      "naive_order4_defect_over_H4": 135.494721876417
+    },
+    {
+      "ratio": 8,
+      "H": 0.18,
+      "chebyshev_radius": 1.0000000000000002,
+      "fourth_composition_radius": 1.0000000000000004,
+      "naive_order4_defect_over_H4": 3416.250618812381
+    }
+  ],
+  "multilevel": [
+    {
+      "H": 0.02,
+      "ratios": [
+        2,
+        2
+      ],
+      "symmetry_residual": 2.3545791233825294e-23,
+      "minimum": 0.0015933333981249277,
+      "maximum": 0.3966328778479166,
+      "stable": true
+    },
+    {
+      "H": 0.02,
+      "ratios": [
+        4,
+        2
+      ],
+      "symmetry_residual": 7.965234997877422e-19,
+      "minimum": 0.001593333387102578,
+      "maximum": 0.39601873499736806,
+      "stable": true
+    },
+    {
+      "H": 0.04,
+      "ratios": [
+        2,
+        2
+      ],
+      "symmetry_residual": 2.128396879523561e-19,
+      "minimum": 0.0063733330592134485,
+      "maximum": 1.43718561824099,
+      "stable": true
+    },
+    {
+      "H": 0.04,
+      "ratios": [
+        4,
+        2
+      ],
+      "symmetry_residual": 8.560901752780478e-19,
+      "minimum": 0.006373332882523355,
+      "maximum": 1.4292138716044076,
+      "stable": true
+    },
+    {
+      "H": 0.08,
+      "ratios": [
+        2,
+        2
+      ],
+      "symmetry_residual": 0.0,
+      "minimum": 0.025493323479832408,
+      "maximum": 3.719790651535104,
+      "stable": true
+    },
+    {
+      "H": 0.08,
+      "ratios": [
+        4,
+        2
+      ],
+      "symmetry_residual": 6.622198790811933e-19,
+      "minimum": 0.025493320632567873,
+      "maximum": 3.6832399717216906,
+      "stable": true
+    },
+    {
+      "H": 0.12,
+      "ratios": [
+        2,
+        2
+      ],
+      "symmetry_residual": 1.607689266092608e-18,
+      "minimum": 0.057359943081041975,
+      "maximum": 3.2992626604436137,
+      "stable": true
+    },
+    {
+      "H": 0.12,
+      "ratios": [
+        4,
+        2
+      ],
+      "symmetry_residual": 3.0592926135905305e-18,
+      "minimum": 0.057359928518114556,
+      "maximum": 3.481922920056534,
+      "stable": true
+    }
+  ]
+}

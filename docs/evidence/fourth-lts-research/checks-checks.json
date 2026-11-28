@@ -1,0 +1,138 @@
+{
+  "rows": [
+    {
+      "family": "me4",
+      "stages": 1,
+      "H_ns": 56.4,
+      "frequency_hz": 50000,
+      "difference_from_original_lts_at_exact_shared_nodes_percent": 7.652486509363369e-05,
+      "centered_source_vs_analytic_second_derivative_percent": 1.213237830260533e-07,
+      "lifting_vs_direct_centered_source_relative": 1.5462002399463118e-11
+    },
+    {
+      "family": "me4",
+      "stages": 1,
+      "H_ns": 56.4,
+      "frequency_hz": 100000,
+      "difference_from_original_lts_at_exact_shared_nodes_percent": 0.0007249728417162716,
+      "centered_source_vs_analytic_second_derivative_percent": 1.9749349484826187e-06,
+      "lifting_vs_direct_centered_source_relative": 2.0115273713354644e-12
+    },
+    {
+      "family": "me4",
+      "stages": 1,
+      "H_ns": 56.4,
+      "frequency_hz": 150000,
+      "difference_from_original_lts_at_exact_shared_nodes_percent": 0.021590450378462307,
+      "centered_source_vs_analytic_second_derivative_percent": 7.970048792991216e-06,
+      "lifting_vs_direct_centered_source_relative": 1.490688011445562e-12
+    },
+    {
+      "family": "me4",
+      "stages": 1,
+      "H_ns": 56.4,
+      "frequency_hz": 200000,
+      "difference_from_original_lts_at_exact_shared_nodes_percent": 0.10414342727467987,
+      "centered_source_vs_analytic_second_derivative_percent": 3.901160193147571e-05,
+      "lifting_vs_direct_centered_source_relative": 1.7457344604354941e-12
+    },
+    {
+      "family": "me4",
+      "stages": 1,
+      "H_ns": 56.4,
+      "frequency_hz": 250000,
+      "difference_from_original_lts_at_exact_shared_nodes_percent": 0.20895349525008988,
+      "centered_source_vs_analytic_second_derivative_percent": 6.35425586394563e-05,
+      "lifting_vs_direct_centered_source_relative": 1.180904330789644e-12
+    },
+    {
+      "family": "me4",
+      "stages": 1,
+      "H_ns": 56.4,
+      "frequency_hz": 300000,
+      "difference_from_original_lts_at_exact_shared_nodes_percent": 0.24227298500510724,
+      "centered_source_vs_analytic_second_derivative_percent": 8.069078000730384e-05,
+      "lifting_vs_direct_centered_source_relative": 8.254360953408939e-13
+    },
+    {
+      "family": "cheb4",
+      "stages": 3,
+      "H_ns": 94.0,
+      "frequency_hz": 50000,
+      "difference_from_original_lts_at_exact_shared_nodes_percent": 7.58797152530357e-05,
+      "centered_source_vs_analytic_second_derivative_percent": 1.8921547274670426e-06,
+      "lifting_vs_direct_centered_source_relative": 1.4576900806822176e-11
+    },
+    {
+      "family": "cheb4",
+      "stages": 3,
+      "H_ns": 94.0,
+      "frequency_hz": 100000,
+      "difference_from_original_lts_at_exact_shared_nodes_percent": 0.0007309804484499183,
+      "centered_source_vs_analytic_second_derivative_percent": 3.056641306385206e-05,
+      "lifting_vs_direct_centered_source_relative": 1.08766885608393e-11
+    },
+    {
+      "family": "cheb4",
+      "stages": 3,
+      "H_ns": 94.0,
+      "frequency_hz": 150000,
+      "difference_from_original_lts_at_exact_shared_nodes_percent": 0.022148518114995255,
+      "centered_source_vs_analytic_second_derivative_percent": 0.000111994935678525,
+      "lifting_vs_direct_centered_source_relative": 4.90646150831823e-12
+    },
+    {
+      "family": "cheb4",
+      "stages": 3,
+      "H_ns": 94.0,
+      "frequency_hz": 200000,
+      "difference_from_original_lts_at_exact_shared_nodes_percent": 0.11153078763485672,
+      "centered_source_vs_analytic_second_derivative_percent": 0.00041589674709597007,
+      "lifting_vs_direct_centered_source_relative": 3.0656800506308613e-12
+    },
+    {
+      "family": "cheb4",
+      "stages": 3,
+      "H_ns": 94.0,
+      "frequency_hz": 250000,
+      "difference_from_original_lts_at_exact_shared_nodes_percent": 0.22607248998455057,
+      "centered_source_vs_analytic_second_derivative_percent": 0.0006113113180350625,
+      "lifting_vs_direct_centered_source_relative": 1.3914227290496676e-12
+    },
+    {
+      "family": "cheb4",
+      "stages": 3,
+      "H_ns": 94.0,
+      "frequency_hz": 300000,
+      "difference_from_original_lts_at_exact_shared_nodes_percent": 0.26325017626416325,
+      "centered_source_vs_analytic_second_derivative_percent": 0.001184046261791453,
+      "lifting_vs_direct_centered_source_relative": 2.400808661811776e-12
+    }
+  ],
+  "observation_sampling": {
+    "all_native_nodes_error_percent": 0.009316126590628953,
+    "every_fifth_native_node_error_percent": 0.009316040806478354,
+    "qualification": "Diagnostic of the metric observation grid; solver and source time steps unchanged"
+  },
+  "independent_filter_spectra": [
+    {
+      "stages": 3,
+      "H_ns": 94.0,
+      "relative_matrix_difference": 3.497290259789549e-14,
+      "alternative_minimum": 0.000553298468819187,
+      "alternative_maximum": 3.5588270085204976,
+      "original_minimum": 0.0005532984688199889,
+      "original_maximum": 3.5588270085204967
+    },
+    {
+      "stages": 6,
+      "H_ns": 47.0,
+      "relative_matrix_difference": 1.5554111839147253e-14,
+      "alternative_minimum": 0.00013832940100348156,
+      "alternative_maximum": 3.801520982824795,
+      "original_minimum": 0.00013832940099569387,
+      "original_maximum": 3.8015209828248007
+    }
+  ],
+  "full_plate_simulations": 0
+}

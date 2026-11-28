@@ -1,0 +1,25 @@
+{
+  "executed": 75,
+  "passed": 74,
+  "failures": 0,
+  "errors": 0,
+  "skipped": [
+    {
+      "test": "test_higher_rule_integrates_p2_mass_and_default_rule_exposes_old_error (test_quadratic_mass.NativeMassQuadratureTests.test_higher_rule_integrates_p2_mass_and_default_rule_exposes_old_error)",
+      "reason": "set TRAXIS_ELMER_HOME for native mass quadrature regression"
+    }
+  ],
+  "seconds": 3.370328699995298,
+  "patterns": [
+    "test_fourth_lts_research.py",
+    "test_structured_wave_research.py",
+    "test_advanced_wave_optimization.py",
+    "test_component_lts_research.py",
+    "test_spectral_mass_remedies.py",
+    "test_spectral_solver_optimization.py",
+    "test_spectral_partial.py",
+    "test_quadratic_mass.py",
+    "test_local_time.py",
+    "test_lts_stability.py"
+  ]
+}

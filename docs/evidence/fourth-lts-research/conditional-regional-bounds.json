@@ -1,0 +1,46 @@
+[
+  {
+    "stages": 2,
+    "nu": 0.05,
+    "scalar_uniform_interval_end": 11.925925925925927,
+    "maximum_filter_on_interval": 3.000000000000001,
+    "scalar_fine_region_ceiling_ns": 13.443924069408265,
+    "monotone_scalar_ceiling_ns": 9.535766813810072,
+    "stability_ceiling_speedup_vs_global4": 0.996908802495909,
+    "monotone_ceiling_speedup_vs_global4": 1.0,
+    "qualification": "Scalar fine-region guides only, not coupled production certificates. s=6 scalar interval exceeds existing 3.8 margin."
+  },
+  {
+    "stages": 3,
+    "nu": 0.05,
+    "scalar_uniform_interval_end": 31.794817728397067,
+    "maximum_filter_on_interval": 3.5588295366348492,
+    "scalar_fine_region_ceiling_ns": 21.95119496054412,
+    "monotone_scalar_ceiling_ns": 11.021108100425861,
+    "stability_ceiling_speedup_vs_global4": 1.1006163648064011,
+    "monotone_ceiling_speedup_vs_global4": 0.781480343968506,
+    "qualification": "Scalar fine-region guides only, not coupled production certificates. s=6 scalar interval exceeds existing 3.8 margin."
+  },
+  {
+    "stages": 4,
+    "nu": 0.05,
+    "scalar_uniform_interval_end": 59.61025075414813,
+    "maximum_filter_on_interval": 3.754665618540191,
+    "scalar_fine_region_ceiling_ns": 30.056642898383075,
+    "monotone_scalar_ceiling_ns": 11.55435392622082,
+    "stability_ceiling_speedup_vs_global4": 1.1359970438361808,
+    "monotone_ceiling_speedup_vs_global4": 0.6175859310923035,
+    "qualification": "Scalar fine-region guides only, not coupled production certificates. s=6 scalar interval exceeds existing 3.8 margin."
+  },
+  {
+    "stages": 6,
+    "nu": 0.05,
+    "scalar_uniform_interval_end": 139.08218925321864,
+    "maximum_filter_on_interval": 3.8946268576231517,
+    "scalar_fine_region_ceiling_ns": 45.91089469769074,
+    "monotone_scalar_ceiling_ns": 11.9399024258579,
+    "stability_ceiling_speedup_vs_global4": 1.150064180763085,
+    "monotone_ceiling_speedup_vs_global4": 0.42298220482159066,
+    "qualification": "Scalar fine-region guides only, not coupled production certificates. s=6 scalar interval exceeds existing 3.8 margin."
+  }
+]

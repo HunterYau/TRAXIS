@@ -1,0 +1,11 @@
+{
+  "full_plate_simulations": 0,
+  "runpod_operations": 0,
+  "preliminary_full_system_solves": 0,
+  "separate_fixtures": "531-DOF accuracy, 90900-DOF fixed-input GPU snapshots; division by H is a conditional cost projection",
+  "source_lifting_initialization": "3 full + 3*(stages-2) local actions, plus vectors; separately timed in gpu-cost.json",
+  "source_lifting_storage": "Two additional source vectors and direct receiver/source scalar products; no extra propagation or static inverse",
+  "consistency": "Discrete central source curvature retains order four; differs from analytic source derivative at finite H, measured independently",
+  "stability": "Complete bounded component spectra per candidate, existing 3.8 upper margin; no interval certificate between sampled candidates",
+  "production": "Existing integrators, settings, precision, physical model and all prior files unchanged"
+}

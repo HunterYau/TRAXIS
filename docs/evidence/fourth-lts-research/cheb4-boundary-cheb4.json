@@ -1,0 +1,225 @@
+{
+  "cases": [],
+  "rows": [],
+  "boundary_rows": [
+    {
+      "stages": 3,
+      "H_ns": 94.0,
+      "frequency_hz": 50000,
+      "mode": "S0",
+      "raw_l2_error_percent": 1.1452438267104218e-06,
+      "envelope_l2_error_percent": 9.040941167403626e-07,
+      "pearson": 0.9999999999999999,
+      "absolute_rms_difference_v": 8.303877686752116e-11,
+      "carrier_phase_difference_deg": -5.508792768701208e-10,
+      "cumulative_raw_error_percent": {
+        "50": 8.796846078873028e-07,
+        "100": 8.408988792752763e-07,
+        "200": 8.829405714838869e-07,
+        "350": 1.1452438267104218e-06
+      },
+      "recording_s": 0.00034996200000000005
+    },
+    {
+      "stages": 3,
+      "H_ns": 94.0,
+      "frequency_hz": 50000,
+      "mode": "A0",
+      "raw_l2_error_percent": 4.360146429864356e-06,
+      "envelope_l2_error_percent": 3.0224505011670618e-06,
+      "pearson": 0.9999999999999989,
+      "absolute_rms_difference_v": 3.2940260274773375e-10,
+      "carrier_phase_difference_deg": -1.097133655848474e-07,
+      "cumulative_raw_error_percent": {
+        "50": 4.5077529633029215e-05,
+        "100": 1.086911890754274e-05,
+        "200": 6.061514392002188e-06,
+        "350": 4.360146429864356e-06
+      },
+      "recording_s": 0.00034996200000000005
+    },
+    {
+      "stages": 3,
+      "H_ns": 94.0,
+      "frequency_hz": 100000,
+      "mode": "S0",
+      "raw_l2_error_percent": 0.00028389580470245337,
+      "envelope_l2_error_percent": 0.0001211209216063579,
+      "pearson": 0.9999999999960592,
+      "absolute_rms_difference_v": 3.304737625216061e-08,
+      "carrier_phase_difference_deg": -1.5756915811540978e-06,
+      "cumulative_raw_error_percent": {
+        "50": 3.5259906389367135e-05,
+        "100": 5.719460533969906e-05,
+        "200": 0.0001266850461117195,
+        "350": 0.00028389580470245337
+      },
+      "recording_s": 0.00034996200000000005
+    },
+    {
+      "stages": 3,
+      "H_ns": 94.0,
+      "frequency_hz": 100000,
+      "mode": "A0",
+      "raw_l2_error_percent": 0.00014005056196043035,
+      "envelope_l2_error_percent": 9.095241106061573e-05,
+      "pearson": 0.9999999999990228,
+      "absolute_rms_difference_v": 4.898011686658856e-08,
+      "carrier_phase_difference_deg": 2.5975453822719956e-06,
+      "cumulative_raw_error_percent": {
+        "50": 6.0997087849012616e-05,
+        "100": 5.204662685483975e-05,
+        "200": 7.899088241837649e-05,
+        "350": 0.00014005056196043035
+      },
+      "recording_s": 0.00034996200000000005
+    },
+    {
+      "stages": 3,
+      "H_ns": 94.0,
+      "frequency_hz": 150000,
+      "mode": "S0",
+      "raw_l2_error_percent": 0.0012400471275693433,
+      "envelope_l2_error_percent": 0.0005320943631457291,
+      "pearson": 0.9999999999231137,
+      "absolute_rms_difference_v": 1.2318797125561737e-07,
+      "carrier_phase_difference_deg": -7.779217335413843e-07,
+      "cumulative_raw_error_percent": {
+        "50": 0.0001168622802839186,
+        "100": 0.0002703508096512134,
+        "200": 0.0006548902525518457,
+        "350": 0.0012400471275693433
+      },
+      "recording_s": 0.00034996200000000005
+    },
+    {
+      "stages": 3,
+      "H_ns": 94.0,
+      "frequency_hz": 150000,
+      "mode": "A0",
+      "raw_l2_error_percent": 0.0008197262035876849,
+      "envelope_l2_error_percent": 0.00012377224326732308,
+      "pearson": 0.9999999999664091,
+      "absolute_rms_difference_v": 3.1034840794863223e-07,
+      "carrier_phase_difference_deg": -7.340349035740106e-05,
+      "cumulative_raw_error_percent": {
+        "50": 0.00013043856341526017,
+        "100": 0.00023657104147180227,
+        "200": 0.0004575489958343026,
+        "350": 0.0008197262035876849
+      },
+      "recording_s": 0.00034996200000000005
+    },
+    {
+      "stages": 3,
+      "H_ns": 94.0,
+      "frequency_hz": 200000,
+      "mode": "S0",
+      "raw_l2_error_percent": 0.011042416905066155,
+      "envelope_l2_error_percent": 0.0048205623340725565,
+      "pearson": 0.9999999939062807,
+      "absolute_rms_difference_v": 1.4126653543581354e-05,
+      "carrier_phase_difference_deg": -3.780461359182409e-05,
+      "cumulative_raw_error_percent": {
+        "50": 0.0013420546432217867,
+        "100": 0.0027070637577507315,
+        "200": 0.006117995151082767,
+        "350": 0.011042416905066155
+      },
+      "recording_s": 0.00034996200000000005
+    },
+    {
+      "stages": 3,
+      "H_ns": 94.0,
+      "frequency_hz": 200000,
+      "mode": "A0",
+      "raw_l2_error_percent": 0.004002363424435462,
+      "envelope_l2_error_percent": 0.0022936028066162734,
+      "pearson": 0.9999999991991796,
+      "absolute_rms_difference_v": 8.173947582261427e-07,
+      "carrier_phase_difference_deg": 9.319189479823035e-05,
+      "cumulative_raw_error_percent": {
+        "50": 0.00043437992950272575,
+        "100": 0.0011098597887399177,
+        "200": 0.002092871754674248,
+        "350": 0.004002363424435462
+      },
+      "recording_s": 0.00034996200000000005
+    },
+    {
+      "stages": 3,
+      "H_ns": 94.0,
+      "frequency_hz": 250000,
+      "mode": "S0",
+      "raw_l2_error_percent": 0.025510868847260462,
+      "envelope_l2_error_percent": 0.005456882473469896,
+      "pearson": 0.9999999674625757,
+      "absolute_rms_difference_v": 4.768235356096346e-05,
+      "carrier_phase_difference_deg": -0.00034703692949430634,
+      "cumulative_raw_error_percent": {
+        "50": 0.0029754663994239826,
+        "100": 0.006678216145954085,
+        "200": 0.014422906293727557,
+        "350": 0.025510868847260462
+      },
+      "recording_s": 0.00034996200000000005
+    },
+    {
+      "stages": 3,
+      "H_ns": 94.0,
+      "frequency_hz": 250000,
+      "mode": "A0",
+      "raw_l2_error_percent": 0.008899645252443833,
+      "envelope_l2_error_percent": 0.004102250185030014,
+      "pearson": 0.9999999960400213,
+      "absolute_rms_difference_v": 1.2797315208654396e-06,
+      "carrier_phase_difference_deg": -0.006672316336971658,
+      "cumulative_raw_error_percent": {
+        "50": 0.004630546625956941,
+        "100": 0.0036879306435446562,
+        "200": 0.004694959483670111,
+        "350": 0.008899645252443833
+      },
+      "recording_s": 0.00034996200000000005
+    },
+    {
+      "stages": 3,
+      "H_ns": 94.0,
+      "frequency_hz": 300000,
+      "mode": "S0",
+      "raw_l2_error_percent": 0.029083451557457007,
+      "envelope_l2_error_percent": 0.010220644249762902,
+      "pearson": 0.9999999577094948,
+      "absolute_rms_difference_v": 2.441107118418151e-05,
+      "carrier_phase_difference_deg": -0.0003442989316810886,
+      "cumulative_raw_error_percent": {
+        "50": 0.0034733583956425493,
+        "100": 0.007682457926522645,
+        "200": 0.016524215588126685,
+        "350": 0.029083451557457007
+      },
+      "recording_s": 0.00034996200000000005
+    },
+    {
+      "stages": 3,
+      "H_ns": 94.0,
+      "frequency_hz": 300000,
+      "mode": "A0",
+      "raw_l2_error_percent": 0.017026413663366553,
+      "envelope_l2_error_percent": 0.011075596430429154,
+      "pearson": 0.9999999855068975,
+      "absolute_rms_difference_v": 8.801597173395363e-07,
+      "carrier_phase_difference_deg": 0.027880816563429833,
+      "cumulative_raw_error_percent": {
+        "50": 0.031190104599999657,
+        "100": 0.022561427506993997,
+        "200": 0.017644974656781574,
+        "350": 0.017026413663366553
+      },
+      "recording_s": 0.00034996200000000005
+    }
+  ],
+  "full_plate_simulations": 0,
+  "scope": "Independent fourth-moment local filter; not claimed to inherit LF-LTS(nu) theorem; stage degree is not a physical LTS ratio",
+  "stability_label_definition": "stable is an acceptance alias for passes_existing_3p8_margin; formal theoretical stability uses positive spectrum below 4. Fields derived from the saved complete spectra, with no new solve."
+}

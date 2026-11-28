@@ -1,0 +1,106 @@
+{
+  "dofs": 90900,
+  "available_before": {
+    "host_ram_bytes": 6878257152,
+    "gpu_free_bytes": 7486832640
+  },
+  "setup_and_validation_seconds": 1.0051633999974001,
+  "snapshot_buffers_bytes": 6635700,
+  "source_initialization": [
+    {
+      "stages": 2,
+      "median_ms": 3.183487892150879,
+      "samples_ms": [
+        3.3924479484558105,
+        3.3729279041290283,
+        3.183487892150879,
+        2.9366719722747803,
+        2.93068790435791
+      ],
+      "full_actions": 2,
+      "local_actions": 0,
+      "qualification": "One source vector, component matrix-free initialization only; excludes physical system assembly and graph build"
+    },
+    {
+      "stages": 3,
+      "median_ms": 8.699808120727539,
+      "samples_ms": [
+        8.537088394165039,
+        8.949760437011719,
+        8.925919532775879,
+        8.552448272705078,
+        8.699808120727539
+      ],
+      "full_actions": 3,
+      "local_actions": 3,
+      "qualification": "One source vector, component matrix-free initialization only; excludes physical system assembly and graph build"
+    },
+    {
+      "stages": 4,
+      "median_ms": 12.997535705566406,
+      "samples_ms": [
+        12.997535705566406,
+        12.984319686889648,
+        13.108223915100098,
+        13.272064208984375,
+        12.806143760681152
+      ],
+      "full_actions": 3,
+      "local_actions": 6,
+      "qualification": "One source vector, component matrix-free initialization only; excludes physical system assembly and graph build"
+    }
+  ],
+  "gpu_pool_used_bytes": 69488128,
+  "equivalence": [
+    {
+      "ratio": 1,
+      "relative_difference": 2.817524564930642e-17
+    },
+    {
+      "ratio": 2,
+      "relative_difference": 8.268659808952917e-17
+    },
+    {
+      "ratio": 4,
+      "relative_difference": 8.45011828039898e-17
+    },
+    {
+      "ratio": 8,
+      "relative_difference": 9.173455212455321e-17
+    },
+    {
+      "family": "lf2",
+      "ratio": 2,
+      "relative_difference": 6.320501508127355e-17
+    },
+    {
+      "family": "lf2",
+      "ratio": 4,
+      "relative_difference": 3.412401099432637e-17
+    },
+    {
+      "family": "lf2",
+      "ratio": 8,
+      "relative_difference": 6.273887554938405e-17
+    },
+    {
+      "family": "cheb4",
+      "stages": 3,
+      "relative_difference": 6.488382217693481e-17
+    },
+    {
+      "family": "cheb4",
+      "stages": 4,
+      "relative_difference": 7.24150260745125e-17
+    },
+    {
+      "family": "cheb4",
+      "stages": 6,
+      "relative_difference": 8.517703701038042e-17
+    }
+  ],
+  "H_ns_for_cost_only": 4.7,
+  "scope": "Same 160x80 mm regional action fixture; repeated fixed-input ONE-STEP snapshots; not propagated, no stability/accuracy certification",
+  "full_plate_simulations": 0,
+  "runpod_operations": 0
+}
