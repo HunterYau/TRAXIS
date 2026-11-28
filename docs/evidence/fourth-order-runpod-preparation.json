@@ -1,0 +1,26 @@
+{
+  "cpu_preflight": {
+    "scope": "Component validation and GPU-cost research; not a full-plate runner",
+    "target": "NVIDIA H100 PCIe 80 GB",
+    "plan_valid": true,
+    "full_plate_simulations": 0,
+    "pod_operations": 0,
+    "packaged_manifest_present": false
+  },
+  "queue_dry_run_passed": true,
+  "tests": 21,
+  "passed": 21,
+  "skipped": 0,
+  "old_tracked_git_diff_empty": true,
+  "protected_existing_files": 1022,
+  "target_gpu": "H100 PCIe",
+  "maximum_vram_requirement_bytes": 80000000000,
+  "maximum_host_requirement_bytes": 251000000000,
+  "linux_h100_runtime_executed": false,
+  "dependencies_installed_locally": false,
+  "full_plate_simulations": 0,
+  "runpod_operations": 0,
+  "archive_round_trip_source_files": 1026,
+  "archive_round_trip_preflight_passed": true,
+  "shell_syntax_checks_passed": true
+}
