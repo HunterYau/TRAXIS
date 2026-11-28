@@ -1,5 +1,23 @@
 # Full-plate optimized PZT convergence on H100 PCIe
 
+## Current requested default: two fixed-step runs
+
+The user-requested schedule is now `outputs/simulation-runs/optimized-pzt-fixed-step-001`, using `configs/optimized-pzt-fixed-step.json`:
+
+1. Q2 PZT 6/64/1 at 9.4 ns coarse / 4.7 ns fine.
+2. Q2 PZT 8/64/1 at the same 9.4 ns coarse / 4.7 ns fine.
+
+There is one broadband propagation per mesh, all six frequencies, no full-system stability screening, no automatic step changes and no smaller-step verification passes. Data is marked as a fixed-step mesh comparison with stability and temporal accuracy unverified. Previous results and the verified-convergence settings remain preserved. See [the fixed-step note](../../../docs/fixed-step-pzt-comparison.md).
+
+`setup.sh`, `run.sh` and the launcher's default root now select this fixed-step queue. Preparing or packaging it does not run it. For a future explicit launch, after transferring the matching new package:
+
+```bash
+export TRAXIS_STUDY_ROOT=outputs/simulation-runs/optimized-pzt-fixed-step-001
+bash tools/runpod/optimized_pzt/run.sh
+```
+
+The sections below describe the retained **verified-convergence alternatives**, which require their explicitly selected settings/root.
+
 This directory contains an actual full-size executor and prepared study queue, not the earlier component-only fourth-order package. Preparation is offline. Nothing here calls a pod start, stop, pause, terminate or release API.
 
 Target: Linux x86_64, CPython 3.12, H100 PCIe with 80 GB VRAM and 251 GB allocated host RAM. Use the pinned CuPy 14.2.0/CUDA 12.9 stack in a separate virtual environment. A CUDA-13-capable driver can load the pinned CUDA-12 runtime; the preflight verifies the runtime, driver and native cuSPARSE library identity instead of mixing libraries from different environments.
@@ -11,8 +29,8 @@ The full report, measured component accuracy, limitations and conditional runtim
 From this branch/worktree:
 
 ```powershell
-python -m examples.optimized_pzt_convergence --prepare --root outputs/simulation-runs/optimized-pzt-lts-002
-python -m examples.optimized_pzt_convergence --prepare --root outputs/simulation-runs/optimized-pzt-methods-002 --profiles exact-lts plain4 cheb4
+python -m examples.optimized_pzt_convergence --prepare --settings configs/optimized-pzt-convergence.json --root outputs/simulation-runs/optimized-pzt-lts-002
+python -m examples.optimized_pzt_convergence --prepare --settings configs/optimized-pzt-convergence.json --root outputs/simulation-runs/optimized-pzt-methods-002 --profiles exact-lts plain4 cheb4
 python tools/runpod/optimized_pzt/preflight.py --root outputs/simulation-runs/optimized-pzt-methods-002
 python tools/runpod/optimized_pzt/prepare.py --roots outputs/simulation-runs/optimized-pzt-lts-002 outputs/simulation-runs/optimized-pzt-methods-002 --destination outputs/runpod-transfer/optimized-pzt-full-001
 ```

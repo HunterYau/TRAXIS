@@ -11,6 +11,18 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 class FullPlateIntegrationTests(unittest.TestCase):
+    def test_fixed_policy_rejects_inconsistent_steps_and_other_integrators(self):
+        from examples.optimized_pzt_convergence import fixed_step_policy,load
+        import copy
+        s=load(ROOT/'configs/optimized-pzt-fixed-step.json')
+        self.assertTrue(fixed_step_policy(s,['exact-lts']))
+        self.assertFalse(fixed_step_policy(load(ROOT/'configs/optimized-pzt-convergence.json'),['exact-lts']))
+        for change in ('fine-step','levels','plain4'):
+            x=copy.deepcopy(s)
+            if change=='fine-step':x['execution_policy']['fine_dt_s']=2.35e-9
+            if change=='levels':x['maximum_temporal_level']=1
+            with self.assertRaises(ValueError):fixed_step_policy(x,['plain4'] if change=='plain4' else ['exact-lts'])
+
     def model(self):
         rng=np.random.default_rng(421);X=rng.normal(size=(9,9));K=X.T@X+np.eye(9)
         M=np.diag(np.linspace(1.,2.,9));M[5,6]=M[6,5]=.1;A=solve(M,K,assume_a='pos');fine=np.arange(9)>=4
@@ -144,6 +156,43 @@ class FullPlateIntegrationTests(unittest.TestCase):
                 study.run(root)
             self.assertEqual(len(calls),6)
             self.assertEqual(len(study.load(root/'all-results.json')['failures']),2)
+            self.assertEqual(study.load(root/'status.json')['status'],'completed')
+
+    def test_fixed_pair_runs_once_per_mesh_without_stability_or_temporal_checks(self):
+        import examples.optimized_pzt_convergence as study
+        settings=study.load(ROOT/'configs/optimized-pzt-fixed-step.json')
+        cfg=study.load(ROOT/settings['physical_configuration']);meshes=[dict(id=n,physical_identity=n) for n in ('six','eight')]
+        plan=dict(settings=settings,profiles=['exact-lts'],meshes=meshes,base_steps=32,configuration=cfg,sources=study.sources())
+        system=SimpleNamespace(close=lambda:None,screen={});calls=[]
+        def kernel(*args,**kw):
+            H=args[4];N=args[5];calls.append((H,N));self.assertEqual(H,9.4e-9)
+            t=np.arange(N+1)*H
+            return t,np.column_stack([t,t*.8]),np.zeros(2),dict(simulation_seconds=.01)
+        def comparisons(a,b,plan,folder):
+            self.assertEqual(Path(folder).name,'spatial-comparison')
+            rows=[dict(frequency_hz=f,channels={c:dict(raw_l2_percent=1e-6,envelope_l2_percent=1e-6,wiggle_l2_percent=1e-6,raw_pearson=1.,envelope_pearson=1.,arrivals={}) for c in settings['channels']}) for f in settings['frequencies_hz']]
+            study.save(Path(folder)/'metrics.json',rows);return rows
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);study.save(root/'plan.json',plan)
+            with mock.patch('builtins.print'),mock.patch.object(study,'build',return_value=(system,np.zeros(2),None,dict(checked=False))),\
+                 mock.patch.object(study,'equivalence',return_value={}),mock.patch.object(study,'compare_waves',side_effect=comparisons),\
+                 mock.patch('traxis.gpu_local_aluminum.fine_partition',return_value=np.ones(2,bool)),\
+                 mock.patch('traxis.convergence_time.PolynomialAction',side_effect=AssertionError('No screen operator should be constructed')),\
+                 mock.patch('traxis.convergence_time.run_kernel',side_effect=kernel),\
+                 mock.patch('traxis.convergence_stability.verify',side_effect=AssertionError('Stability screening must be bypassed')),\
+                 mock.patch('examples.pzt_mesh_metrics.temporal_pass',side_effect=AssertionError('Temporal verification must be bypassed')),\
+                 mock.patch.dict('sys.modules',{'cupy':SimpleNamespace(get_default_memory_pool=mock.Mock())}):
+                study.run(root);self.assertEqual(len(calls),2)
+                study.run(root);self.assertEqual(len(calls),2)
+            for row in meshes:
+                selection=study.load(root/'exact-lts'/row['id']/'fixed-step.json')
+                self.assertFalse(selection['stability_checked']);self.assertFalse(selection['temporal_accuracy_verified'])
+                self.assertEqual(selection['fine_dt_s'],4.7e-9)
+                screen=study.load(root/'exact-lts'/row['id']/'time-level-0/stability.json')['screen']
+                self.assertIsNone(screen['accepted']);self.assertFalse(screen['checked'])
+                self.assertFalse((root/'exact-lts'/row['id']/'converged.json').exists())
+            self.assertEqual(len(study.load(root/'all-results.json')['spatial']),24)
+            self.assertFalse(study.load(root/'exact-lts/spatial-results.json')['temporal_accuracy_verified'])
             self.assertEqual(study.load(root/'status.json')['status'],'completed')
 
 if __name__=='__main__':unittest.main()

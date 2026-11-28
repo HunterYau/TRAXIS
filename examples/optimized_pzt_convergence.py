@@ -27,6 +27,27 @@ def save(path,value):
 def load(path):return json.loads(Path(path).read_text())
 
 
+def fixed_step_policy(settings,profiles):
+    """Explicit user-selected comparison mode; never assert stability/accuracy."""
+    policy=settings.get('execution_policy',{})
+    if policy.get('mode','verified-convergence')!='fixed-step':
+        if policy.get('stability_screening') is False or policy.get('temporal_verification') is False:
+            raise ValueError('Disabled verification requires the explicit fixed-step mode')
+        return False
+    if policy.get('stability_screening') is not False or policy.get('temporal_verification') is not False:
+        raise ValueError('Fixed-step policy must explicitly record both disabled checks')
+    if settings['maximum_temporal_level']!=0:raise ValueError('Fixed-step mode has one pass per mesh')
+    if settings['base_coarse_dt_s']!=policy['coarse_dt_s'] or policy['fine_dt_s']!=policy['coarse_dt_s']/2:
+        raise ValueError('The requested fixed LTS pair must match the configured steps')
+    if any(settings['profiles'][p]['method']!='lts2' or settings['profiles'][p]['step_multiplier']!=1 or settings['profiles'][p]['experimental'] for p in profiles):
+        raise ValueError('Unchecked fixed-step mode is limited to the existing LTS2 pair')
+    return True
+
+
+def selection_path(case,settings):
+    return Path(case)/('fixed-step.json' if settings.get('execution_policy',{}).get('mode')=='fixed-step' else 'converged.json')
+
+
 def sources():
     return {p.relative_to(ROOT).as_posix():sha(p) for folder in ('traxis','examples','configs') for p in (ROOT/folder).rglob('*') if p.suffix in ('.py','.json')}
 
@@ -70,6 +91,7 @@ def prepare(root,settings_path,profiles):
     root=Path(root);s=load(settings_path)
     if root.exists():raise FileExistsError('Use a new run folder; existing studies are preserved')
     if any(p not in s['profiles'] for p in profiles):raise ValueError('Unknown integration profile')
+    fixed=fixed_step_policy(s,profiles)
     c=load(ROOT/s['physical_configuration']);c['local_aluminum_refinement']=load(ROOT/s['local_aluminum_configuration'])
     layout,mesh=layout_mesh(c);H=s['base_coarse_dt_s'];steps=2*int(np.floor(s['duration_s']/(2*H)))
     rows=[]
@@ -80,7 +102,8 @@ def prepare(root,settings_path,profiles):
         row['runtime_scenarios']=[]
         for cost in s['illustrative_step_seconds']:
             row['runtime_scenarios'].append(dict(assumed_seconds_per_step=cost,primary_seconds=cost*steps,
-                minimum_three_level_seconds=cost*steps*7,qualification='illustrative throughput only; not measured H100 speed; excludes initialization'))
+                scheduled_minimum_seconds=cost*steps*(1 if fixed else 7),qualification='illustrative throughput only; not measured H100 speed; excludes initialization'))
+            if not fixed:row['runtime_scenarios'][-1]['minimum_three_level_seconds']=cost*steps*7
         rows.append(row)
     schedule=[]
     for name in profiles:
@@ -90,10 +113,10 @@ def prepare(root,settings_path,profiles):
                 dt=H*profile['step_multiplier']/2**level
                 schedule.append(dict(order=len(schedule)+1,profile=name,mesh=row['id'],temporal_level=level,
                     coarse_dt_s=dt,fine_dt_s=dt/2 if profile['method']=='lts2' else None,
-                    steps=steps*2**level//profile['step_multiplier'],conditional_on_previous_temporal_checks=level>=s['temporal_confirmations'],
-                    required_for_temporal_acceptance=level<=s['temporal_confirmations'],frequencies_hz=s['frequencies_hz'],channels=s['channels']))
+                    steps=steps*2**level//profile['step_multiplier'],conditional_on_previous_temporal_checks=not fixed and level>s['temporal_confirmations'],
+                    required_for_temporal_acceptance=not fixed and level<=s['temporal_confirmations'],frequencies_hz=s['frequencies_hz'],channels=s['channels']))
     plan=dict(schema=1,settings=s,configuration=c,profiles=profiles,meshes=rows,schedule=schedule,base_steps=steps,recording_s=steps*H,
-        sources=sources(),simulation_started=False,scope='Full-plate numerical mesh convergence; no experimental ground truth',automatic_pod_actions=False)
+        sources=sources(),simulation_started=False,scope='Fixed-step mesh comparison; stability and temporal accuracy unverified' if fixed else 'Full-plate numerical mesh convergence; no experimental ground truth',automatic_pod_actions=False)
     root.mkdir(parents=True);save(root/'plan.json',plan);save(root/'status.json',dict(status='prepared',full_simulations_started=0))
     lines=['PZT convergence run: six rings, then eight rings.',f'Profiles: {profiles}',
         'Per profile/mesh: primary, half step, quarter step minimum; continue only as required by measured temporal error.',
@@ -103,6 +126,12 @@ def prepare(root,settings_path,profiles):
         'All rows reconstruct all six frequencies and retain top, bottom, S0-related and A0-related channels.',
         'Level 2 is required for the second temporal comparison; levels 3 and 4 only run if still necessary.',
         'order | profile | mesh | level | coarse ns | fine ns (LTS2 only) | steps']
+    if fixed:
+        lines=['Fixed-step PZT comparison: six rings, then eight rings.',
+            'ONE propagation per mesh; all six frequencies reconstructed from that propagation.',
+            'Stability screening DISABLED by user request. No step reduction or temporal verification passes.',
+            'Results are fixed-step comparisons, not certified spatial convergence.',
+            'order | profile | mesh | level | coarse ns | fine ns | steps']
     for r in schedule:
         fine='n/a' if r['fine_dt_s'] is None else f"{r['fine_dt_s']*1e9:g}"
         lines.append(f"{r['order']} | {r['profile']} | {r['mesh']} | {r['temporal_level']} | {r['coarse_dt_s']*1e9:g} | {fine} | {r['steps']}")
@@ -130,11 +159,16 @@ def build(plan,row,profile,event,bound_cache=None):
     event(phase='assembling_pzt',radial=row['radial']);material=PiezoMaterial.from_profile(read_profile(ROOT/c['material_profile']))
     def geo(center,surface):return DiskGeometry(tuple(center),c['disk_radius_m'],c['disk_thickness_m'],surface,1)
     data=component(geo(c['actuator_center_xy_m'],'top'),material,rings=row['radial'],sectors=row['angular'],layers=row['thickness'],max_workspace_mib=2048,max_factor_mib=2048)
-    if bound_cache is not None and Path(bound_cache).exists() and load(bound_cache).get('physical_identity')==row['physical_identity']:
+    unchecked=s.get('execution_policy',{}).get('mode')=='fixed-step'
+    if unchecked:
+        # Retained component builders still calculate descriptive element metadata;
+        # no assembled-bound construction or full-system screening is performed.
+        bound=dict(verification='disabled_by_user',checked=False,upper_s2=None)
+    elif bound_cache is not None and Path(bound_cache).exists() and load(bound_cache).get('physical_identity')==row['physical_identity']:
         bound=load(bound_cache)['bound'];bound['body_upper_s2']=data.body_eigenvalue_bound
         bound['upper_s2']=max(bound['host_upper_s2'],data.body_eigenvalue_bound)*(1+1e-10);bound['ordinary_dt_s']=2/np.sqrt(bound['upper_s2'])
     else:bound=assembled_upper(layout,mesh,data.body_eigenvalue_bound,progress=event)
-    if bound_cache is not None:save(bound_cache,dict(physical_identity=row['physical_identity'],bound=bound))
+    if bound_cache is not None and not unchecked:save(bound_cache,dict(physical_identity=row['physical_identity'],bound=bound))
     masses=[];ports=[];n=3*mesh.n;host=np.tile(mesh.diagonal,3)
     for center,surface,kind in ((c['actuator_center_xy_m'],'top','voltage'),(c['receiver_center_xy_m'],'top','open'),(c['receiver_center_xy_m'],'bottom','open')):
         a=LocalAttachment(data,mesh,geo(center,surface),first_dof=n,electrical=kind);ports.append(a)
@@ -206,12 +240,13 @@ def valid_stage(folder,identity):
 
 
 def verified_mesh(case,plan,row):
-    path=Path(case)/'converged.json'
+    path=selection_path(case,plan['settings'])
     if not path.exists():return False
     try:
         r=load(path)
         if r.get('physical_identity')!=row['physical_identity'] or r.get('source_identity')!=digest(plan['sources']):return False
         stage=Path(case)/r['selected_stage'];receipt=load(stage/'result.json');evidence=r.get('evidence',{})
+        if path.name=='fixed-step.json':return valid_stage(stage,receipt['identity']) and r.get('stability_checked') is False and r.get('temporal_accuracy_verified') is False
         return valid_stage(stage,receipt['identity']) and bool(evidence) and all(sha(Path(case)/name)==h for name,h in evidence.items()) and load(stage/'temporal.json')['consecutive']>=plan['settings']['temporal_confirmations']
     except (OSError,ValueError,KeyError):return False
 
@@ -284,6 +319,8 @@ def collect(root):
                 fields=list(dict.fromkeys(k for r in values for k in r));w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(values)
     save(root/'all-results.json',dict(runs=runs,spatial=rows,resources=resources,failures=failures,optimal_mesh_selected=False))
     text=['Optimized full-plate PZT convergence results','No optimal mesh is selected. Arrival candidates retain reliability labels.']
+    if (root/'plan.json').exists() and load(root/'plan.json')['settings'].get('execution_policy',{}).get('mode')=='fixed-step':
+        text.append('Fixed 9.4 ns coarse / 4.7 ns fine. Stability and temporal accuracy were not verified. Scores are mesh differences at these settings.')
     for r in runs:text.append(f"{r['stage']}: simulation {r.get('simulation_seconds','reused')} s; setup {r.get('initialization_seconds','see build receipt')} s; GPU sampled peak {r.get('peak_gpu_used_bytes','see original')} bytes")
     for r in rows:text.append(f"{r['profile']} | {r['frequency_hz']//1000} kHz | {r['channel']} | raw {r['raw_l2_percent']}% | envelope {r['envelope_l2_percent']}% | wiggles {r['wiggle_l2_percent']}% | Pearson {r['raw_pearson']}")
     for r in failures:text.append('UNSUCCESSFUL '+r['file']+': '+r['error'])
@@ -299,12 +336,13 @@ def run(root,allow_numerical=False,reuse_roots=()):
     from traxis.convergence_stability import verify
     from examples.pzt_mesh_metrics import temporal_pass
     root=Path(root);plan=load(root/'plan.json');s=plan['settings']
+    fixed=fixed_step_policy(s,plan['profiles'])
     if sources()!=plan['sources']:raise ValueError('Prepared source snapshot changed; prepare a new isolated study')
-    options=dict(allow_numerical_positivity=allow_numerical)
+    options=dict(allow_numerical_positivity=allow_numerical,execution_policy=s.get('execution_policy',{'mode':'verified-convergence'}))
     if (root/'execution-options.json').exists() and load(root/'execution-options.json')!=options:raise ValueError('Do not change verification policy during resume; use an isolated plan and reuse verified stages')
     save(root/'execution-options.json',options)
     started=time.perf_counter();before=load(root/'status.json').get('total_elapsed_seconds',0.) if (root/'status.json').exists() else 0.
-    state=dict(status='running',full_plate=True,automatic_pod_actions=False)
+    state=dict(status='running',full_plate=True,automatic_pod_actions=False,stability_screening_enabled=not fixed,temporal_verification_enabled=not fixed)
     def event(**extra):
         state.update(extra,total_elapsed_seconds=before+time.perf_counter()-started)
         from examples.local_aluminum_study import stopwatch
@@ -330,7 +368,7 @@ def run(root,allow_numerical=False,reuse_roots=()):
                         H=s['base_coarse_dt_s']*profile['step_multiplier']/2**level;steps=plan['base_steps']*2**level//profile['step_multiplier']
                         stage=case/f'time-level-{level}';stage.mkdir(exist_ok=True)
                         event(phase='time_level',temporal_level=level,H_s=H,requested_steps=steps,completed_steps=0,simulation_seconds=0.,eta_seconds=None,percent=0.)
-                        identity=digest(dict(physical=row['physical_identity'],sources=plan['sources'],profile=profile,H=H,steps=steps))
+                        identity=digest(dict(physical=row['physical_identity'],sources=plan['sources'],profile=profile,H=H,steps=steps,execution_policy=options['execution_policy']))
                         if not valid_stage(stage,identity):
                             other=reusable_stage(reuse_roots,row,identity)
                             if other is not None:
@@ -340,21 +378,26 @@ def run(root,allow_numerical=False,reuse_roots=()):
                                     dest=stage/filename;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(other/filename,dest)
                                 receipt['reused_from']=str(other);save(stage/'result.json',receipt)
                         if not valid_stage(stage,identity):
-                            actions=(FastReusable if profile['backend']=='exact' else HybridReusable)(system,fine)
-                            op=PolynomialAction(cp,actions,fine,len(force),H,profile['method'],profile.get('stages',3));cache=stage/'stability.json'
-                            if cache.exists() and load(cache).get('identity')==identity:screen=load(cache)['screen']
+                            cache=stage/'stability.json'
+                            if fixed:
+                                save(cache,dict(identity=identity,screen=dict(checked=False,accepted=None,verification='disabled_by_user'),seconds=0.))
+                                event(phase='stability_screening_disabled_by_user',H_s=H,fine_dt_s=H/2)
                             else:
-                                event(phase='checking_stability',temporal_level=level,H_s=H)
-                                tick=time.perf_counter()
-                                try:
-                                    screen=verify(system,op,bound,allow_numerical_positivity=allow_numerical,
-                                        ncv=s['stability']['ncv'],cycles=s['stability']['cycles'],progress=event)
-                                except ArithmeticError as exc:screen=dict(accepted=False,error=str(exc),not_propagated=True)
-                                save(cache,dict(identity=identity,screen=screen,seconds=time.perf_counter()-tick))
-                            del op,actions;gc.collect()
-                            if not screen['accepted']:
-                                save(stage/'failure.json',dict(error='Stability not established: '+screen.get('error','margin rejected'),completed=False,not_propagated=True))
-                                previous=None;confirm=0;event(phase='unverified_step_skipped',temporal_level=level,H_s=H);continue
+                                actions=(FastReusable if profile['backend']=='exact' else HybridReusable)(system,fine)
+                                op=PolynomialAction(cp,actions,fine,len(force),H,profile['method'],profile.get('stages',3))
+                                if cache.exists() and load(cache).get('identity')==identity:screen=load(cache)['screen']
+                                else:
+                                    event(phase='checking_stability',temporal_level=level,H_s=H)
+                                    tick=time.perf_counter()
+                                    try:
+                                        screen=verify(system,op,bound,allow_numerical_positivity=allow_numerical,
+                                            ncv=s['stability']['ncv'],cycles=s['stability']['cycles'],progress=event)
+                                    except ArithmeticError as exc:screen=dict(accepted=False,error=str(exc),not_propagated=True)
+                                    save(cache,dict(identity=identity,screen=screen,seconds=time.perf_counter()-tick))
+                                del op,actions;gc.collect()
+                                if not screen['accepted']:
+                                    save(stage/'failure.json',dict(error='Stability not established: '+screen.get('error','margin rejected'),completed=False,not_propagated=True))
+                                    previous=None;confirm=0;event(phase='unverified_step_skipped',temporal_level=level,H_s=H);continue
                             reused=None
                             if profile['method']=='lts2':
                                 for old_root in reuse_roots:
@@ -374,8 +417,12 @@ def run(root,allow_numerical=False,reuse_roots=()):
                             np.savez(stage/'kernel.npz',time_s=t,voltage_v=k,direct_v=d);values=waveform(stage,t,k,d,plan)
                             files={p.relative_to(stage).as_posix():sha(p) for p in stage.rglob('*') if p.is_file() and (p.name in ('kernel.npz','waveforms.npz','stability.json'))}
                             save(stage/'result.json',dict(completed=True,identity=identity,physical_identity=row['physical_identity'],stats=stats,
-                                configuration=profile,H_s=H,steps=steps,files=files,mesh_initialization_seconds_shared=initialization,stage_wall_seconds=time.perf_counter()-stage_started))
+                                configuration=profile,execution_policy=options['execution_policy'],H_s=H,steps=steps,files=files,mesh_initialization_seconds_shared=initialization,stage_wall_seconds=time.perf_counter()-stage_started))
                         else:values=read_waves(stage,plan);event(phase='reused_completed_time_level',temporal_level=level)
+                        if fixed:
+                            save(selection_path(case,s),dict(selected_stage=stage.name,physical_identity=row['physical_identity'],H_s=H,fine_dt_s=H/2,
+                                stability_checked=False,temporal_accuracy_verified=False,profile=profile,source_identity=digest(plan['sources'])))
+                            event(phase='fixed_step_mesh_completed',temporal_level=level,percent=100.);break
                         if previous is not None:
                             comparisons=compare_waves(values,previous,plan,stage/'temporal-comparison')
                             passed=temporal_pass(comparisons,s['temporal_target_percent']);confirm=confirm+1 if passed else 0
@@ -397,9 +444,10 @@ def run(root,allow_numerical=False,reuse_roots=()):
                     save(case/'resources.json',host_peak.finish())
                     if system is not None:system.close()
                     del system;gc.collect();cp.get_default_memory_pool().free_all_blocks()
-            a,b=plan['meshes'];ca=root/name/a['id'];cb=root/name/b['id'];ra=load(ca/'converged.json');rb=load(cb/'converged.json')
+            a,b=plan['meshes'];ca=root/name/a['id'];cb=root/name/b['id'];ra=load(selection_path(ca,s));rb=load(selection_path(cb,s))
             metrics=compare_waves(read_waves(ca/ra['selected_stage'],plan),read_waves(cb/rb['selected_stage'],plan),plan,root/name/'spatial-comparison')
-            save(root/name/'spatial-results.json',dict(reference=a['id'],candidate=b['id'],metrics=metrics,temporal_target_percent=s['temporal_target_percent']))
+            save(root/name/'spatial-results.json',dict(reference=a['id'],candidate=b['id'],metrics=metrics,temporal_target_percent=s['temporal_target_percent'] if not fixed else None,
+                temporal_accuracy_verified=not fixed,stability_screening_enabled=not fixed,interpretation='Fixed-step mesh differences; temporal accuracy and stability unverified' if fixed else 'Temporally screened mesh comparison'))
         collect(root);event(status='completed',phase='all_results_saved',percent=100.,pod_left_running=True)
     except BaseException as exc:
         if 'case' in locals():save(case/'failure.json',dict(error=str(exc),completed=False,last_status=state))
@@ -409,7 +457,7 @@ def run(root,allow_numerical=False,reuse_roots=()):
 
 
 def main():
-    p=argparse.ArgumentParser(__doc__);p.add_argument('--root',type=Path,required=True);p.add_argument('--settings',type=Path,default=ROOT/'configs/optimized-pzt-convergence.json')
+    p=argparse.ArgumentParser(__doc__);p.add_argument('--root',type=Path,required=True);p.add_argument('--settings',type=Path,default=ROOT/'configs/optimized-pzt-fixed-step.json')
     p.add_argument('--profiles',nargs='+',default=['exact-lts']);p.add_argument('--prepare',action='store_true');p.add_argument('--run',action='store_true');p.add_argument('--allow-numerical-positivity',action='store_true');p.add_argument('--reuse',type=Path,nargs='*',default=[]);a=p.parse_args()
     if a.prepare==a.run:raise ValueError('Choose exactly one of --prepare or --run')
     if a.prepare:
