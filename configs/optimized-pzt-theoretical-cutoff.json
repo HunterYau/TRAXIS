@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "physical_configuration": "configs/pzt/resolved-wandowski-ideal-restored.json",
+  "local_aluminum_configuration": "configs/local-aluminum-refinement.json",
+  "meshes": [
+    {
+      "id": "q2-r6-s64-z1",
+      "radial": 6,
+      "angular": 64,
+      "thickness": 1
+    },
+    {
+      "id": "q2-r8-s64-z1",
+      "radial": 8,
+      "angular": 64,
+      "thickness": 1
+    }
+  ],
+  "frequencies_hz": [
+    50000,
+    100000,
+    150000,
+    200000,
+    250000,
+    300000
+  ],
+  "channels": [
+    "top",
+    "bottom",
+    "S0-related",
+    "A0-related"
+  ],
+  "duration_s": 0.00035,
+  "base_coarse_dt_s": 9.4e-09,
+  "spatial_thresholds_percent": [
+    1.0,
+    0.1
+  ],
+  "temporal_target_percent": 0.005,
+  "temporal_confirmations": 2,
+  "maximum_temporal_level": 0,
+  "optimization_relative_tolerance": 1e-10,
+  "stability": {
+    "checker": "theoretical-cutoff",
+    "threshold": 4.0,
+    "ncv": 16,
+    "cycles": 120,
+    "relative_tolerance": 0.0001,
+    "on_failure": "halt",
+    "on_unresolved": "halt",
+    "positivity": "analytic-bound-or-numerical-lower-screen"
+  },
+  "profiles": {
+    "exact-lts": {
+      "backend": "exact",
+      "method": "lts2",
+      "step_multiplier": 1,
+      "experimental": false
+    },
+    "reference-lts": {
+      "backend": "reference",
+      "method": "lts2",
+      "engine": "original",
+      "step_multiplier": 1,
+      "experimental": false
+    },
+    "plain4": {
+      "backend": "exact",
+      "method": "plain4",
+      "step_multiplier": 1,
+      "experimental": true
+    },
+    "cheb4": {
+      "backend": "exact",
+      "method": "cheb4",
+      "stages": 3,
+      "step_multiplier": 1,
+      "experimental": true
+    },
+    "cheb4-large": {
+      "backend": "exact",
+      "method": "cheb4",
+      "stages": 3,
+      "step_multiplier": 2,
+      "experimental": true,
+      "requires_explicit_numerical_positivity": true
+    }
+  },
+  "default_profiles": [
+    "exact-lts"
+  ],
+  "maximum_device_requirement_bytes": 80000000000,
+  "device_budget_bytes": 68719476736,
+  "maximum_host_requirement_bytes": 251000000000,
+  "host_budget_bytes": 200000000000,
+  "checkpoint_seconds": 180,
+  "graph_steps": 16,
+  "illustrative_step_seconds": [
+    0.005,
+    0.025,
+    0.1,
+    0.25
+  ],
+  "runtime_estimate_qualification": "Conditional scenarios, not measured H100 full-plate predictions. Future initialization records actual one-step throughput/ETA.",
+  "auto_start": false,
+  "automatic_pod_actions": false,
+  "execution_policy": {
+    "mode": "fixed-step",
+    "stability_screening": true,
+    "temporal_verification": false,
+    "user_requested": true,
+    "coarse_dt_s": 9.4e-09,
+    "fine_dt_s": 4.7e-09
+  }
+}

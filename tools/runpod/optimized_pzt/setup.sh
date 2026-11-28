@@ -10,5 +10,5 @@ if [ ! -d .venv-runpod ]; then "$PYTHON_BIN" -m venv .venv-runpod; fi
 source tools/runpod/cuda12_env.sh
 export CUDA_PATH="$(pwd)/.venv-runpod/lib/python3.12/site-packages/nvidia/cuda_runtime"
 export CUPY_CACHE_DIR="${CUPY_CACHE_DIR:-/tmp/traxis-optimized-pzt-cupy}"
-.venv-runpod/bin/python tools/runpod/optimized_pzt/preflight.py --gpu --root "${TRAXIS_STUDY_ROOT:-outputs/simulation-runs/optimized-pzt-fixed-step-001}"
+.venv-runpod/bin/python tools/runpod/optimized_pzt/preflight.py --gpu --root "${TRAXIS_STUDY_ROOT:-outputs/simulation-runs/optimized-pzt-cutoff-001}"
 echo 'Environment and capacity checked. Full-plate propagation has not started.'

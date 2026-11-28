@@ -195,4 +195,40 @@ class FullPlateIntegrationTests(unittest.TestCase):
             self.assertFalse(study.load(root/'exact-lts/spatial-results.json')['temporal_accuracy_verified'])
             self.assertEqual(study.load(root/'status.json')['status'],'completed')
 
+    def test_theoretical_cutoff_halts_whole_queue_without_smaller_steps(self):
+        import examples.optimized_pzt_convergence as study
+        settings=study.load(ROOT/'configs/optimized-pzt-theoretical-cutoff.json')
+        cfg=study.load(ROOT/settings['physical_configuration']);meshes=[dict(id=n,physical_identity=n) for n in ('six','eight')]
+        plan=dict(settings=settings,profiles=['exact-lts'],meshes=meshes,base_steps=32,configuration=cfg,sources=study.sources())
+        system=SimpleNamespace(close=lambda:None,screen={})
+        for decision in ('accepted','limit_exceeded','unresolved','negative_mode'):
+            with self.subTest(decision=decision),tempfile.TemporaryDirectory() as tmp:
+                root=Path(tmp);study.save(root/'plan.json',plan);calls=[]
+                def kernel(*args,**kw):
+                    self.assertEqual(args[4],9.4e-9);calls.append(args[4]);t=np.arange(args[5]+1)*args[4]
+                    return t,np.column_stack([t,t*.8]),np.zeros(2),dict(simulation_seconds=.01)
+                def comparisons(a,b,plan,folder):
+                    rows=[dict(frequency_hz=f,channels={c:dict(raw_l2_percent=1e-6,envelope_l2_percent=1e-6,wiggle_l2_percent=1e-6,raw_pearson=1.,envelope_pearson=1.,arrivals={}) for c in settings['channels']}) for f in settings['frequencies_hz']]
+                    study.save(Path(folder)/'metrics.json',rows);return rows
+                screen=dict(accepted=decision=='accepted',checked=True,threshold=4.,decision=decision,maximum_estimated_score=4.01 if decision=='limit_exceeded' else 3.95,error=decision)
+                with mock.patch('builtins.print') as printing,mock.patch.object(study,'build',return_value=(system,np.zeros(2),None,dict(upper_s2=5.))) as build,\
+                     mock.patch.object(study,'equivalence',return_value={}),mock.patch.object(study,'compare_waves',side_effect=comparisons),\
+                     mock.patch('traxis.gpu_local_aluminum.fine_partition',return_value=np.ones(2,bool)),\
+                     mock.patch('traxis.gpu_spectral_solver_optimized.FastReusable'),mock.patch('traxis.convergence_time.PolynomialAction'),\
+                     mock.patch('traxis.convergence_time.run_kernel',side_effect=kernel),\
+                     mock.patch('traxis.convergence_cutoff.verify',return_value=screen) as checker,\
+                     mock.patch('examples.pzt_mesh_metrics.temporal_pass',side_effect=AssertionError('No temporal reruns')),\
+                     mock.patch.dict('sys.modules',{'cupy':SimpleNamespace(get_default_memory_pool=mock.Mock())}):
+                    if decision=='accepted':
+                        study.run(root);self.assertEqual(len(calls),2);self.assertEqual(checker.call_count,2)
+                        study.run(root);self.assertEqual(len(calls),2)
+                        self.assertTrue(study.load(root/'exact-lts/six/fixed-step.json')['stability_checked'])
+                    else:
+                        with self.assertRaises(ArithmeticError):study.run(root)
+                        self.assertEqual(calls,[]);self.assertEqual(build.call_count,1);self.assertEqual(checker.call_count,1)
+                        self.assertEqual(study.load(root/'status.json')['status'],'failed')
+                        self.assertEqual(study.load(root/'status.json')['decision'],decision)
+                        self.assertTrue(any('STABILITY STOP:' in str(c) for c in printing.call_args_list))
+                        self.assertFalse((root/'exact-lts/eight').exists())
+
 if __name__=='__main__':unittest.main()

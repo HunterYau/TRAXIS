@@ -34,14 +34,20 @@ def fixed_step_policy(settings,profiles):
         if policy.get('stability_screening') is False or policy.get('temporal_verification') is False:
             raise ValueError('Disabled verification requires the explicit fixed-step mode')
         return False
-    if policy.get('stability_screening') is not False or policy.get('temporal_verification') is not False:
-        raise ValueError('Fixed-step policy must explicitly record both disabled checks')
+    if not isinstance(policy.get('stability_screening'),bool) or policy.get('temporal_verification') is not False:
+        raise ValueError('Fixed-step policy must declare screening and disable temporal reruns')
+    if policy['stability_screening'] and (settings['stability'].get('checker')!='theoretical-cutoff' or settings['stability']['threshold']!=4.):
+        raise ValueError('Screened fixed steps require the theoretical 4.0 cutoff')
     if settings['maximum_temporal_level']!=0:raise ValueError('Fixed-step mode has one pass per mesh')
     if settings['base_coarse_dt_s']!=policy['coarse_dt_s'] or policy['fine_dt_s']!=policy['coarse_dt_s']/2:
         raise ValueError('The requested fixed LTS pair must match the configured steps')
     if any(settings['profiles'][p]['method']!='lts2' or settings['profiles'][p]['step_multiplier']!=1 or settings['profiles'][p]['experimental'] for p in profiles):
-        raise ValueError('Unchecked fixed-step mode is limited to the existing LTS2 pair')
+        raise ValueError('Fixed-step mode is limited to the existing LTS2 pair')
     return True
+
+
+def screening_enabled(settings):
+    return settings.get('execution_policy',{}).get('stability_screening',True)
 
 
 def selection_path(case,settings):
@@ -77,7 +83,7 @@ def forecast(c,row,mesh,layout,settings):
     # Includes retained reference/fallback, not just final optimized buffers.
     base=layout.screen['device_storage_screen_mib']*2**20
     setup=(18*3*mesh.n+6*3*mesh.old_n)*8
-    state=16*vector;stability=(3*settings['stability']['ncv']+12)*vector
+    state=16*vector;stability=(3*settings['stability']['ncv']+(16 if settings['stability'].get('checker')=='theoretical-cutoff' else 12))*vector
     gpu=int(1.2*(base+setup+max(state,stability)+4*2**30))
     return dict(total_mechanical_dofs=n,pzt_nodes_each=len(data.points_m),pzt_elements_each=len(data.hexahedra),host_scalar_dofs=mesh.n,
         estimated_gpu_peak_bytes=gpu,estimated_host_peak_bytes=int(max(32*2**30,12*vector+3*2**30)),
@@ -116,7 +122,7 @@ def prepare(root,settings_path,profiles):
                     steps=steps*2**level//profile['step_multiplier'],conditional_on_previous_temporal_checks=not fixed and level>s['temporal_confirmations'],
                     required_for_temporal_acceptance=not fixed and level<=s['temporal_confirmations'],frequencies_hz=s['frequencies_hz'],channels=s['channels']))
     plan=dict(schema=1,settings=s,configuration=c,profiles=profiles,meshes=rows,schedule=schedule,base_steps=steps,recording_s=steps*H,
-        sources=sources(),simulation_started=False,scope='Fixed-step mesh comparison; stability and temporal accuracy unverified' if fixed else 'Full-plate numerical mesh convergence; no experimental ground truth',automatic_pod_actions=False)
+        sources=sources(),simulation_started=False,scope='Fixed-step mesh comparison; temporal accuracy unverified' if fixed else 'Full-plate numerical mesh convergence; no experimental ground truth',automatic_pod_actions=False)
     root.mkdir(parents=True);save(root/'plan.json',plan);save(root/'status.json',dict(status='prepared',full_simulations_started=0))
     lines=['PZT convergence run: six rings, then eight rings.',f'Profiles: {profiles}',
         'Per profile/mesh: primary, half step, quarter step minimum; continue only as required by measured temporal error.',
@@ -129,7 +135,8 @@ def prepare(root,settings_path,profiles):
     if fixed:
         lines=['Fixed-step PZT comparison: six rings, then eight rings.',
             'ONE propagation per mesh; all six frequencies reconstructed from that propagation.',
-            'Stability screening DISABLED by user request. No step reduction or temporal verification passes.',
+            'Stability screening: '+('theoretical cutoff 4.0; failure/unresolved HALTS with no step changes.' if screening_enabled(s) else 'DISABLED by user request.'),
+            'No step reductions or temporal verification passes.',
             'Results are fixed-step comparisons, not certified spatial convergence.',
             'order | profile | mesh | level | coarse ns | fine ns | steps']
     for r in schedule:
@@ -159,7 +166,7 @@ def build(plan,row,profile,event,bound_cache=None):
     event(phase='assembling_pzt',radial=row['radial']);material=PiezoMaterial.from_profile(read_profile(ROOT/c['material_profile']))
     def geo(center,surface):return DiskGeometry(tuple(center),c['disk_radius_m'],c['disk_thickness_m'],surface,1)
     data=component(geo(c['actuator_center_xy_m'],'top'),material,rings=row['radial'],sectors=row['angular'],layers=row['thickness'],max_workspace_mib=2048,max_factor_mib=2048)
-    unchecked=s.get('execution_policy',{}).get('mode')=='fixed-step'
+    unchecked=not screening_enabled(s)
     if unchecked:
         # Retained component builders still calculate descriptive element metadata;
         # no assembled-bound construction or full-system screening is performed.
@@ -246,7 +253,7 @@ def verified_mesh(case,plan,row):
         r=load(path)
         if r.get('physical_identity')!=row['physical_identity'] or r.get('source_identity')!=digest(plan['sources']):return False
         stage=Path(case)/r['selected_stage'];receipt=load(stage/'result.json');evidence=r.get('evidence',{})
-        if path.name=='fixed-step.json':return valid_stage(stage,receipt['identity']) and r.get('stability_checked') is False and r.get('temporal_accuracy_verified') is False
+        if path.name=='fixed-step.json':return valid_stage(stage,receipt['identity']) and r.get('stability_checked') is screening_enabled(plan['settings']) and r.get('temporal_accuracy_verified') is False
         return valid_stage(stage,receipt['identity']) and bool(evidence) and all(sha(Path(case)/name)==h for name,h in evidence.items()) and load(stage/'temporal.json')['consecutive']>=plan['settings']['temporal_confirmations']
     except (OSError,ValueError,KeyError):return False
 
@@ -320,7 +327,8 @@ def collect(root):
     save(root/'all-results.json',dict(runs=runs,spatial=rows,resources=resources,failures=failures,optimal_mesh_selected=False))
     text=['Optimized full-plate PZT convergence results','No optimal mesh is selected. Arrival candidates retain reliability labels.']
     if (root/'plan.json').exists() and load(root/'plan.json')['settings'].get('execution_policy',{}).get('mode')=='fixed-step':
-        text.append('Fixed 9.4 ns coarse / 4.7 ns fine. Stability and temporal accuracy were not verified. Scores are mesh differences at these settings.')
+        settings=load(root/'plan.json')['settings']
+        text.append('Fixed 9.4 ns coarse / 4.7 ns fine. Temporal accuracy was not verified. Stability screening '+('enabled at theoretical cutoff 4.0.' if screening_enabled(settings) else 'disabled.'))
     for r in runs:text.append(f"{r['stage']}: simulation {r.get('simulation_seconds','reused')} s; setup {r.get('initialization_seconds','see build receipt')} s; GPU sampled peak {r.get('peak_gpu_used_bytes','see original')} bytes")
     for r in rows:text.append(f"{r['profile']} | {r['frequency_hz']//1000} kHz | {r['channel']} | raw {r['raw_l2_percent']}% | envelope {r['envelope_l2_percent']}% | wiggles {r['wiggle_l2_percent']}% | Pearson {r['raw_pearson']}")
     for r in failures:text.append('UNSUCCESSFUL '+r['file']+': '+r['error'])
@@ -336,13 +344,13 @@ def run(root,allow_numerical=False,reuse_roots=()):
     from traxis.convergence_stability import verify
     from examples.pzt_mesh_metrics import temporal_pass
     root=Path(root);plan=load(root/'plan.json');s=plan['settings']
-    fixed=fixed_step_policy(s,plan['profiles'])
+    fixed=fixed_step_policy(s,plan['profiles']);screening=screening_enabled(s);theoretical=s['stability'].get('checker')=='theoretical-cutoff'
     if sources()!=plan['sources']:raise ValueError('Prepared source snapshot changed; prepare a new isolated study')
-    options=dict(allow_numerical_positivity=allow_numerical,execution_policy=s.get('execution_policy',{'mode':'verified-convergence'}))
+    options=dict(allow_numerical_positivity=allow_numerical,execution_policy=s.get('execution_policy',{'mode':'verified-convergence'}),screening_policy=s['stability'] if screening else None)
     if (root/'execution-options.json').exists() and load(root/'execution-options.json')!=options:raise ValueError('Do not change verification policy during resume; use an isolated plan and reuse verified stages')
     save(root/'execution-options.json',options)
     started=time.perf_counter();before=load(root/'status.json').get('total_elapsed_seconds',0.) if (root/'status.json').exists() else 0.
-    state=dict(status='running',full_plate=True,automatic_pod_actions=False,stability_screening_enabled=not fixed,temporal_verification_enabled=not fixed)
+    state=dict(status='running',full_plate=True,automatic_pod_actions=False,stability_screening_enabled=screening,temporal_verification_enabled=not fixed)
     def event(**extra):
         state.update(extra,total_elapsed_seconds=before+time.perf_counter()-started)
         from examples.local_aluminum_study import stopwatch
@@ -368,7 +376,7 @@ def run(root,allow_numerical=False,reuse_roots=()):
                         H=s['base_coarse_dt_s']*profile['step_multiplier']/2**level;steps=plan['base_steps']*2**level//profile['step_multiplier']
                         stage=case/f'time-level-{level}';stage.mkdir(exist_ok=True)
                         event(phase='time_level',temporal_level=level,H_s=H,requested_steps=steps,completed_steps=0,simulation_seconds=0.,eta_seconds=None,percent=0.)
-                        identity=digest(dict(physical=row['physical_identity'],sources=plan['sources'],profile=profile,H=H,steps=steps,execution_policy=options['execution_policy']))
+                        identity=digest(dict(physical=row['physical_identity'],sources=plan['sources'],profile=profile,H=H,steps=steps,execution_policy=options['execution_policy'],screening_policy=options['screening_policy']))
                         if not valid_stage(stage,identity):
                             other=reusable_stage(reuse_roots,row,identity)
                             if other is not None:
@@ -379,7 +387,7 @@ def run(root,allow_numerical=False,reuse_roots=()):
                                 receipt['reused_from']=str(other);save(stage/'result.json',receipt)
                         if not valid_stage(stage,identity):
                             cache=stage/'stability.json'
-                            if fixed:
+                            if not screening:
                                 save(cache,dict(identity=identity,screen=dict(checked=False,accepted=None,verification='disabled_by_user'),seconds=0.))
                                 event(phase='stability_screening_disabled_by_user',H_s=H,fine_dt_s=H/2)
                             else:
@@ -390,14 +398,26 @@ def run(root,allow_numerical=False,reuse_roots=()):
                                     event(phase='checking_stability',temporal_level=level,H_s=H)
                                     tick=time.perf_counter()
                                     try:
-                                        screen=verify(system,op,bound,allow_numerical_positivity=allow_numerical,
-                                            ncv=s['stability']['ncv'],cycles=s['stability']['cycles'],progress=event)
-                                    except ArithmeticError as exc:screen=dict(accepted=False,error=str(exc),not_propagated=True)
+                                        if theoretical:
+                                            from traxis.convergence_cutoff import verify as cutoff_verify
+                                            screen=cutoff_verify(system,op,bound,ncv=s['stability']['ncv'],cycles=s['stability']['cycles'],
+                                                relative_tolerance=s['stability']['relative_tolerance'],progress=event)
+                                        else:
+                                            screen=verify(system,op,bound,allow_numerical_positivity=allow_numerical,
+                                                ncv=s['stability']['ncv'],cycles=s['stability']['cycles'],progress=event)
+                                    except (ArithmeticError,ValueError) as exc:screen=dict(accepted=False,checked=True,decision='unresolved',error=str(exc),not_propagated=True)
                                     save(cache,dict(identity=identity,screen=screen,seconds=time.perf_counter()-tick))
                                 del op,actions;gc.collect()
                                 if not screen['accepted']:
                                     save(stage/'failure.json',dict(error='Stability not established: '+screen.get('error','margin rejected'),completed=False,not_propagated=True))
+                                    if theoretical or fixed:
+                                        event(phase='stability_halt',decision=screen.get('decision','unresolved'),threshold=4. if theoretical else s['stability']['threshold'],
+                                            maximum_estimated_score=screen.get('maximum_estimated_score'),error=screen.get('error','Stability limit not resolved'),time_steps_changed=False)
+                                        print('STABILITY STOP: '+screen.get('decision','unresolved')+'; score='+str(screen.get('maximum_estimated_score'))+
+                                            '; cutoff='+str(4. if theoretical else s['stability']['threshold'])+'; '+screen.get('error','')+'; requested time steps unchanged; no propagation started.',flush=True)
+                                        raise ArithmeticError('Stability '+screen.get('decision','unresolved')+': '+screen.get('error','limit not resolved'))
                                     previous=None;confirm=0;event(phase='unverified_step_skipped',temporal_level=level,H_s=H);continue
+                                event(phase='stability_accepted',threshold=4. if theoretical else s['stability']['threshold'],stability_report=screen)
                             reused=None
                             if profile['method']=='lts2':
                                 for old_root in reuse_roots:
@@ -421,7 +441,7 @@ def run(root,allow_numerical=False,reuse_roots=()):
                         else:values=read_waves(stage,plan);event(phase='reused_completed_time_level',temporal_level=level)
                         if fixed:
                             save(selection_path(case,s),dict(selected_stage=stage.name,physical_identity=row['physical_identity'],H_s=H,fine_dt_s=H/2,
-                                stability_checked=False,temporal_accuracy_verified=False,profile=profile,source_identity=digest(plan['sources'])))
+                                stability_checked=screening,temporal_accuracy_verified=False,profile=profile,source_identity=digest(plan['sources'])))
                             event(phase='fixed_step_mesh_completed',temporal_level=level,percent=100.);break
                         if previous is not None:
                             comparisons=compare_waves(values,previous,plan,stage/'temporal-comparison')
@@ -447,7 +467,7 @@ def run(root,allow_numerical=False,reuse_roots=()):
             a,b=plan['meshes'];ca=root/name/a['id'];cb=root/name/b['id'];ra=load(selection_path(ca,s));rb=load(selection_path(cb,s))
             metrics=compare_waves(read_waves(ca/ra['selected_stage'],plan),read_waves(cb/rb['selected_stage'],plan),plan,root/name/'spatial-comparison')
             save(root/name/'spatial-results.json',dict(reference=a['id'],candidate=b['id'],metrics=metrics,temporal_target_percent=s['temporal_target_percent'] if not fixed else None,
-                temporal_accuracy_verified=not fixed,stability_screening_enabled=not fixed,interpretation='Fixed-step mesh differences; temporal accuracy and stability unverified' if fixed else 'Temporally screened mesh comparison'))
+                temporal_accuracy_verified=not fixed,stability_screening_enabled=screening,interpretation='Fixed-step mesh differences; temporal accuracy unverified' if fixed else 'Temporally screened mesh comparison'))
         collect(root);event(status='completed',phase='all_results_saved',percent=100.,pod_left_running=True)
     except BaseException as exc:
         if 'case' in locals():save(case/'failure.json',dict(error=str(exc),completed=False,last_status=state))
@@ -457,7 +477,7 @@ def run(root,allow_numerical=False,reuse_roots=()):
 
 
 def main():
-    p=argparse.ArgumentParser(__doc__);p.add_argument('--root',type=Path,required=True);p.add_argument('--settings',type=Path,default=ROOT/'configs/optimized-pzt-fixed-step.json')
+    p=argparse.ArgumentParser(__doc__);p.add_argument('--root',type=Path,required=True);p.add_argument('--settings',type=Path,default=ROOT/'configs/optimized-pzt-theoretical-cutoff.json')
     p.add_argument('--profiles',nargs='+',default=['exact-lts']);p.add_argument('--prepare',action='store_true');p.add_argument('--run',action='store_true');p.add_argument('--allow-numerical-positivity',action='store_true');p.add_argument('--reuse',type=Path,nargs='*',default=[]);a=p.parse_args()
     if a.prepare==a.run:raise ValueError('Choose exactly one of --prepare or --run')
     if a.prepare:

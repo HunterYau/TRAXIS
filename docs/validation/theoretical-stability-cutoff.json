@@ -1,0 +1,287 @@
+{
+  "original_tracked_files_unchanged": 1034,
+  "protected_traxis_files_unchanged": 150,
+  "protected_sha256": {
+    "traxis/convergence_stability.py": "5b75eb711d6037341add03feff699c1207e3fb8b235bbf3d0e6a222992e0ee3f",
+    "traxis/convergence_time.py": "6efac3fbe6edba89fdef73ffdb2ab7c2e91e864c954f487d4e79a79d9a50c383",
+    "traxis/local_time.py": "b024e7b5152f6396faeb08dd24905fe143ef06395ac0708596580efffd8e1af5",
+    "traxis/gpu_lts_optimized.py": "15758bfd44777528cb40f3d2dd7f2f1822b99b0ca62d9d494845fcd3967636d9"
+  },
+  "old_checker_sha256": "5b75eb711d6037341add03feff699c1207e3fb8b235bbf3d0e6a222992e0ee3f",
+  "lts_executor_sha256": "6efac3fbe6edba89fdef73ffdb2ab7c2e91e864c954f487d4e79a79d9a50c383",
+  "original_audit_branch_unchanged": true,
+  "regressions": {
+    "tests": 109,
+    "failures": 0,
+    "errors": 0,
+    "skipped": [
+      [
+        "test_higher_rule_integrates_p2_mass_and_default_rule_exposes_old_error (test_quadratic_mass.NativeMassQuadratureTests.test_higher_rule_integrates_p2_mass_and_default_rule_exposes_old_error)",
+        "set TRAXIS_ELMER_HOME for native mass quadrature regression"
+      ]
+    ],
+    "successful": true,
+    "seconds": 7.786650499998359,
+    "full_plate_simulations": 0,
+    "pod_operations": 0
+  },
+  "gpu_checks": {
+    "checks": [
+      {
+        "test": "GPU theoretical boundary",
+        "largest_exact_score": 3.2,
+        "result": {
+          "endpoints": [
+            {
+              "value": 1.5202856181016757e-32,
+              "residual": 1.3451071747851124e-16
+            },
+            {
+              "value": 3.2000000000000006,
+              "residual": 4.48320554678577e-16
+            }
+          ],
+          "cycles": 1,
+          "operator_evaluations": 6,
+          "weighted_symmetry_relative": 5.287925895679272e-17,
+          "weighted_orthogonality_error": 3.9242826953238906e-16,
+          "basis_bytes": 384,
+          "seed": 2718,
+          "decision": "accepted",
+          "converged": true,
+          "threshold": 4.0,
+          "residual_is_global_upper_bound": false
+        }
+      },
+      {
+        "test": "GPU theoretical boundary",
+        "largest_exact_score": 3.95,
+        "result": {
+          "endpoints": [
+            {
+              "value": 2.730979726990006e-33,
+              "residual": 3.9253503409008804e-17
+            },
+            {
+              "value": 3.95,
+              "residual": 8.568435698470594e-17
+            }
+          ],
+          "cycles": 1,
+          "operator_evaluations": 6,
+          "weighted_symmetry_relative": 1.3914729799525413e-17,
+          "weighted_orthogonality_error": 4.064482550488351e-16,
+          "basis_bytes": 384,
+          "seed": 2718,
+          "decision": "accepted",
+          "converged": true,
+          "threshold": 4.0,
+          "residual_is_global_upper_bound": false
+        }
+      },
+      {
+        "test": "GPU theoretical boundary",
+        "largest_exact_score": 3.999999,
+        "result": {
+          "endpoints": [
+            {
+              "value": 2.9644991686089806e-32,
+              "residual": 2.2463440813548915e-16
+            },
+            {
+              "value": 3.999999,
+              "residual": 3.4431211983993235e-17
+            }
+          ],
+          "cycles": 1,
+          "operator_evaluations": 6,
+          "weighted_symmetry_relative": 4.258022055340131e-17,
+          "weighted_orthogonality_error": 2.2676368186969095e-16,
+          "basis_bytes": 384,
+          "seed": 2718,
+          "decision": "accepted",
+          "converged": true,
+          "threshold": 4.0,
+          "residual_is_global_upper_bound": false
+        }
+      },
+      {
+        "test": "GPU theoretical boundary",
+        "largest_exact_score": 4.001,
+        "result": {
+          "endpoints": [
+            {
+              "value": 1.0892817428978266e-32,
+              "residual": 1.8641036558423499e-16
+            },
+            {
+              "value": 4.001,
+              "residual": 8.916143174925229e-16
+            }
+          ],
+          "cycles": 1,
+          "operator_evaluations": 6,
+          "weighted_symmetry_relative": 1.9098118617383494e-17,
+          "weighted_orthogonality_error": 2.401949583399861e-16,
+          "basis_bytes": 384,
+          "seed": 2718,
+          "decision": "limit_exceeded",
+          "converged": false,
+          "threshold": 4.0,
+          "residual_is_global_upper_bound": false
+        }
+      },
+      {
+        "test": "small bonded PZT AP/metric check",
+        "backend": "reference",
+        "method": "lts2",
+        "dofs": 8091,
+        "result": {
+          "accepted": true,
+          "positivity_proven_by_local_form_bound": true,
+          "scaled_full_upper": 0.11068513632285053,
+          "upper_of_effective_spectrum": 0.11068513632285053,
+          "threshold": 4.0,
+          "theoretical_limit": 4.0,
+          "method": "assembled-form inequality with roundoff-enclosed element upper",
+          "interval_arithmetic": false,
+          "checked": true,
+          "decision": "accepted",
+          "verification": "analytic assembled-form bound",
+          "local_action_relative": 9.772394120738547e-17,
+          "formal_interval_certificate": false
+        }
+      },
+      {
+        "test": "small bonded PZT AP/metric check",
+        "backend": "reference",
+        "method": "plain4",
+        "dofs": 8091,
+        "result": {
+          "accepted": true,
+          "positivity_proven_by_local_form_bound": true,
+          "scaled_full_upper": 0.11068513632285053,
+          "upper_of_effective_spectrum": 0.10966420303928319,
+          "threshold": 4.0,
+          "theoretical_limit": 4.0,
+          "method": "assembled-form inequality with roundoff-enclosed element upper",
+          "interval_arithmetic": false,
+          "checked": true,
+          "decision": "accepted",
+          "verification": "analytic assembled-form bound",
+          "local_action_relative": 9.61635710445857e-17,
+          "formal_interval_certificate": false
+        }
+      },
+      {
+        "test": "small bonded PZT AP/metric check",
+        "backend": "reference",
+        "method": "cheb4",
+        "dofs": 8091,
+        "result": {
+          "accepted": true,
+          "positivity_proven_by_local_form_bound": true,
+          "scaled_full_upper": 0.11068513632285053,
+          "upper_of_effective_spectrum": 0.10966656589770087,
+          "threshold": 4.0,
+          "theoretical_limit": 4.0,
+          "method": "assembled-form inequality with roundoff-enclosed element upper",
+          "interval_arithmetic": false,
+          "checked": true,
+          "decision": "accepted",
+          "verification": "analytic assembled-form bound",
+          "local_action_relative": 3.128796763965414e-17,
+          "formal_interval_certificate": false
+        }
+      },
+      {
+        "test": "small bonded PZT AP/metric check",
+        "backend": "exact",
+        "method": "lts2",
+        "dofs": 8091,
+        "result": {
+          "accepted": true,
+          "positivity_proven_by_local_form_bound": true,
+          "scaled_full_upper": 0.11068513632285053,
+          "upper_of_effective_spectrum": 0.11068513632285053,
+          "threshold": 4.0,
+          "theoretical_limit": 4.0,
+          "method": "assembled-form inequality with roundoff-enclosed element upper",
+          "interval_arithmetic": false,
+          "checked": true,
+          "decision": "accepted",
+          "verification": "analytic assembled-form bound",
+          "local_action_relative": 1.0712735344401487e-17,
+          "formal_interval_certificate": false
+        }
+      },
+      {
+        "test": "small bonded PZT AP/metric check",
+        "backend": "exact",
+        "method": "plain4",
+        "dofs": 8091,
+        "result": {
+          "accepted": true,
+          "positivity_proven_by_local_form_bound": true,
+          "scaled_full_upper": 0.11068513632285053,
+          "upper_of_effective_spectrum": 0.10966420303928319,
+          "threshold": 4.0,
+          "theoretical_limit": 4.0,
+          "method": "assembled-form inequality with roundoff-enclosed element upper",
+          "interval_arithmetic": false,
+          "checked": true,
+          "decision": "accepted",
+          "verification": "analytic assembled-form bound",
+          "local_action_relative": 1.541547367542573e-17,
+          "formal_interval_certificate": false
+        }
+      },
+      {
+        "test": "small bonded PZT AP/metric check",
+        "backend": "exact",
+        "method": "cheb4",
+        "dofs": 8091,
+        "result": {
+          "accepted": true,
+          "positivity_proven_by_local_form_bound": true,
+          "scaled_full_upper": 0.11068513632285053,
+          "upper_of_effective_spectrum": 0.10966656589770087,
+          "threshold": 4.0,
+          "theoretical_limit": 4.0,
+          "method": "assembled-form inequality with roundoff-enclosed element upper",
+          "interval_arithmetic": false,
+          "checked": true,
+          "decision": "accepted",
+          "verification": "analytic assembled-form bound",
+          "local_action_relative": 1.3302951636008757e-17,
+          "formal_interval_certificate": false
+        }
+      }
+    ],
+    "full_plate_simulations": 0,
+    "time_propagations": 0,
+    "pod_operations": 0
+  },
+  "plan_validation": {
+    "plan_valid": true,
+    "profiles": [
+      "exact-lts"
+    ],
+    "meshes": [
+      "q2-r6-s64-z1",
+      "q2-r8-s64-z1"
+    ],
+    "full_simulations_started": 0,
+    "projected_gpu_gib": [
+      31.257776820100844,
+      31.263050258159637
+    ],
+    "full_system_accuracy_validated": false,
+    "full_system_stability_already_verified": false,
+    "stability_screening_enabled": true,
+    "temporal_verification_enabled": false
+  },
+  "full_plate_simulations": 0,
+  "time_propagations": 0,
+  "pod_operations": 0
+}

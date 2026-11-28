@@ -8,10 +8,10 @@ from tools.runpod.quiet_watch import quiet_function
 
 
 def main():
-    p=argparse.ArgumentParser(__doc__);p.add_argument('action',choices=['launch','status','export','watch']);p.add_argument('--root',type=Path,default=Path('outputs/simulation-runs/optimized-pzt-fixed-step-001'))
+    p=argparse.ArgumentParser(__doc__);p.add_argument('action',choices=['launch','status','export','watch']);p.add_argument('--root',type=Path,default=Path('outputs/simulation-runs/optimized-pzt-cutoff-001'))
     p.add_argument('--python',type=Path,default=Path(sys.executable));p.add_argument('--reuse',type=Path,nargs='*',default=[]);p.add_argument('--allow-numerical-positivity',action='store_true')
     p.add_argument('--host');p.add_argument('--port',type=int);p.add_argument('--key',type=Path);p.add_argument('--known-hosts',type=Path)
-    p.add_argument('--remote-project');p.add_argument('--remote-root',default='outputs/simulation-runs/optimized-pzt-fixed-step-001');p.add_argument('--output',type=Path);a=p.parse_args()
+    p.add_argument('--remote-project');p.add_argument('--remote-root',default='outputs/simulation-runs/optimized-pzt-cutoff-001');p.add_argument('--output',type=Path);a=p.parse_args()
     if a.action=='watch':quiet_function(watch)(a);return
     root=study_root(a.root)
     if a.action=='export':print(json.dumps(export(root)));return

@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[3];sys.path.insert(0,str(ROOT))
 
 
 def validate(root,gpu=False):
-    from examples.optimized_pzt_convergence import load,sources,fixed_step_policy
+    from examples.optimized_pzt_convergence import load,sources,fixed_step_policy,screening_enabled
     p=load(Path(root)/'plan.json');s=p['settings']
     fixed=fixed_step_policy(s,p['profiles'])
     if p['sources']!=sources():raise ValueError('Source/configuration hashes differ from the prepared plan')
@@ -16,7 +16,7 @@ def validate(root,gpu=False):
     result=dict(plan_valid=True,profiles=p['profiles'],meshes=[r['id'] for r in p['meshes']],full_simulations_started=0,
         projected_gpu_gib=[r['estimate']['estimated_gpu_peak_bytes']/2**30 for r in p['meshes']],
         full_system_accuracy_validated=False,full_system_stability_already_verified=False,
-        stability_screening_enabled=not fixed,temporal_verification_enabled=not fixed)
+        stability_screening_enabled=screening_enabled(s),temporal_verification_enabled=not fixed)
     if gpu:
         from tools.runpod.fourth_order.preflight import check_gpu,plan
         import cupy as cp

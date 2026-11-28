@@ -1,18 +1,20 @@
 # Full-plate optimized PZT convergence on H100 PCIe
 
-## Current requested default: two fixed-step runs
+## Current requested default: two fixed-step runs with the theoretical cutoff
 
-The user-requested schedule is now `outputs/simulation-runs/optimized-pzt-fixed-step-001`, using `configs/optimized-pzt-fixed-step.json`:
+The user-requested schedule is now `outputs/simulation-runs/optimized-pzt-cutoff-001`, using `configs/optimized-pzt-theoretical-cutoff.json`:
 
 1. Q2 PZT 6/64/1 at 9.4 ns coarse / 4.7 ns fine.
 2. Q2 PZT 8/64/1 at the same 9.4 ns coarse / 4.7 ns fine.
 
-There is one broadband propagation per mesh, all six frequencies, no full-system stability screening, no automatic step changes and no smaller-step verification passes. Data is marked as a fixed-step mesh comparison with stability and temporal accuracy unverified. Previous results and the verified-convergence settings remain preserved. See [the fixed-step note](../../../docs/fixed-step-pzt-comparison.md).
+There is one broadband propagation per mesh, all six frequencies, stability screening at **4.0**, no automatic step changes and no smaller-step verification passes. A detected score at/above 4, a negative mode, or an unresolved check halts the scheduler and reports the reason. Numerical acceptance is not mislabeled as a rigorous global certificate. Temporal accuracy remains unverified. See [the checker review](../../../docs/theoretical-stability-review.md).
+
+The unchecked `configs/optimized-pzt-fixed-step.json` and its prepared outputs remain selectable references. The old 3.8 checker and verified-convergence configuration are also preserved.
 
 `setup.sh`, `run.sh` and the launcher's default root now select this fixed-step queue. Preparing or packaging it does not run it. For a future explicit launch, after transferring the matching new package:
 
 ```bash
-export TRAXIS_STUDY_ROOT=outputs/simulation-runs/optimized-pzt-fixed-step-001
+export TRAXIS_STUDY_ROOT=outputs/simulation-runs/optimized-pzt-cutoff-001
 bash tools/runpod/optimized_pzt/run.sh
 ```
 
