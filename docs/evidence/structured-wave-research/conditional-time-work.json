@@ -1,0 +1,25 @@
+{
+  "measured_two_full_over_full_local": 1.0188985691603318,
+  "scenarios": [
+    {
+      "assumed_step_ratio": 1.1,
+      "ideal_speedup_before_extra_probes_and_setup": 1.0795971584359996,
+      "qualification": "Requires actual full-system stability and voltage accuracy; not an approved timestep"
+    },
+    {
+      "assumed_step_ratio": 1.5,
+      "ideal_speedup_before_extra_probes_and_setup": 1.4721779433218176,
+      "qualification": "Requires actual full-system stability and voltage accuracy; not an approved timestep"
+    },
+    {
+      "assumed_step_ratio": 2.0,
+      "ideal_speedup_before_extra_probes_and_setup": 1.96290392442909,
+      "qualification": "Requires actual full-system stability and voltage accuracy; not an approved timestep"
+    },
+    {
+      "assumed_step_ratio": 3.0,
+      "ideal_speedup_before_extra_probes_and_setup": 2.9443558866436352,
+      "qualification": "Requires actual full-system stability and voltage accuracy; not an approved timestep"
+    }
+  ]
+}

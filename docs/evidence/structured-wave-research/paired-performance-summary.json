@@ -1,0 +1,38 @@
+[
+  {
+    "variant": "aligned",
+    "total_median_ms": 2.4524720509847007,
+    "paired_reduction_median_percent": 0.9396918950305477,
+    "paired_reduction_minimum_percent": -0.09308570241883807,
+    "paired_reduction_maximum_percent": 2.27149318458304,
+    "host_median_ms": 0.18660799662272134,
+    "host_speedup": 1.0661636440449869
+  },
+  {
+    "variant": "blocks",
+    "total_median_ms": 2.4728239377339682,
+    "paired_reduction_median_percent": 0.13813238004618533,
+    "paired_reduction_minimum_percent": -0.6488447209434423,
+    "paired_reduction_maximum_percent": 1.1261949881443023,
+    "host_median_ms": 0.19473065932591757,
+    "host_speedup": 1.021691511629034
+  },
+  {
+    "variant": "node",
+    "total_median_ms": 2.562602678934733,
+    "paired_reduction_median_percent": -3.530244441153796,
+    "paired_reduction_minimum_percent": -4.435323889344578,
+    "paired_reduction_maximum_percent": -1.0833626958885567,
+    "host_median_ms": 0.27127466599146527,
+    "host_speedup": 0.7334067151463182
+  },
+  {
+    "variant": "node_jump",
+    "total_median_ms": 2.5683959325154624,
+    "paired_reduction_median_percent": -3.390192287947813,
+    "paired_reduction_minimum_percent": -4.845472631139658,
+    "paired_reduction_maximum_percent": -2.614965165938399,
+    "host_median_ms": 0.27878399689992267,
+    "host_speedup": 0.7136516582716028
+  }
+]

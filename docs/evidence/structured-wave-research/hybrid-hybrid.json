@@ -1,0 +1,827 @@
+{
+  "cases": [
+    {
+      "variant": "previous_best",
+      "vector_dofs": 90900,
+      "regional_shape_m": [
+        0.16,
+        0.08,
+        0.001
+      ],
+      "mesh": {
+        "target_width_m": 0.012,
+        "target_cells_per_axis": 4,
+        "target_spacing_m": 0.003,
+        "order": 5,
+        "scalar_dofs": 29046,
+        "original_scalar_dofs": 19926,
+        "removed_parent_elements": 8,
+        "added_elements": 72,
+        "patches": [
+          {
+            "center": [
+              0.04,
+              0.04
+            ],
+            "outer_bounds_m": [
+              [
+                0.03,
+                0.05
+              ],
+              [
+                0.03,
+                0.05
+              ]
+            ],
+            "actual_cells": [
+              6,
+              6,
+              1
+            ],
+            "minimum_cell_width_m": 0.0029999999999999957,
+            "actual_max_inner_spacing_m": 0.0030000000000000027
+          },
+          {
+            "center": [
+              0.12,
+              0.04
+            ],
+            "outer_bounds_m": [
+              [
+                0.11,
+                0.13
+              ],
+              [
+                0.03,
+                0.05
+              ]
+            ],
+            "actual_cells": [
+              6,
+              6,
+              1
+            ],
+            "minimum_cell_width_m": 0.0029999999999999957,
+            "actual_max_inner_spacing_m": 0.0030000000000000027
+          }
+        ],
+        "constraint": "conforming coarse-face interpolation; identical P^T K P and P^T M P",
+        "mass": "original GLL element mass, exactly constrained; non-diagonal boundary blocks retained",
+        "unchanged_outside_transition": true
+      },
+      "action_pair_ms": 2.8282880783081055,
+      "samples_ms": [
+        2.8247039318084717,
+        2.8282880783081055,
+        2.907776117324829,
+        2.8280320167541504,
+        2.8295440673828125
+      ],
+      "full_local_relative_errors": [
+        0.0,
+        0.0
+      ],
+      "fields": [
+        {
+          "frequency_hz": 50000,
+          "mode": "S0",
+          "relative_acceleration_difference": 0.0
+        },
+        {
+          "frequency_hz": 50000,
+          "mode": "A0",
+          "relative_acceleration_difference": 0.0
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "S0",
+          "relative_acceleration_difference": 0.0
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "A0",
+          "relative_acceleration_difference": 0.0
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "S0",
+          "relative_acceleration_difference": 0.0
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "A0",
+          "relative_acceleration_difference": 0.0
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "S0",
+          "relative_acceleration_difference": 0.0
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "A0",
+          "relative_acceleration_difference": 0.0
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "S0",
+          "relative_acceleration_difference": 0.0
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "A0",
+          "relative_acceleration_difference": 0.0
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "S0",
+          "relative_acceleration_difference": 0.0
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "A0",
+          "relative_acceleration_difference": 0.0
+        }
+      ],
+      "host_only_pair_timing": {
+        "median_ms": 0.2273706595102946,
+        "samples_ms": [
+          0.2273706595102946,
+          0.24081067244211832,
+          0.22715733448664346
+        ]
+      },
+      "setup_and_checks_seconds": 0.7654838000016753,
+      "host_report": null,
+      "gpu_pool_used_bytes": 56217088,
+      "scope": "Independent random/manufactured small regional actions; no time simulation"
+    },
+    {
+      "variant": "aligned",
+      "vector_dofs": 90900,
+      "regional_shape_m": [
+        0.16,
+        0.08,
+        0.001
+      ],
+      "mesh": {
+        "target_width_m": 0.012,
+        "target_cells_per_axis": 4,
+        "target_spacing_m": 0.003,
+        "order": 5,
+        "scalar_dofs": 29046,
+        "original_scalar_dofs": 19926,
+        "removed_parent_elements": 8,
+        "added_elements": 72,
+        "patches": [
+          {
+            "center": [
+              0.04,
+              0.04
+            ],
+            "outer_bounds_m": [
+              [
+                0.03,
+                0.05
+              ],
+              [
+                0.03,
+                0.05
+              ]
+            ],
+            "actual_cells": [
+              6,
+              6,
+              1
+            ],
+            "minimum_cell_width_m": 0.0029999999999999957,
+            "actual_max_inner_spacing_m": 0.0030000000000000027
+          },
+          {
+            "center": [
+              0.12,
+              0.04
+            ],
+            "outer_bounds_m": [
+              [
+                0.11,
+                0.13
+              ],
+              [
+                0.03,
+                0.05
+              ]
+            ],
+            "actual_cells": [
+              6,
+              6,
+              1
+            ],
+            "minimum_cell_width_m": 0.0029999999999999957,
+            "actual_max_inner_spacing_m": 0.0030000000000000027
+          }
+        ],
+        "constraint": "conforming coarse-face interpolation; identical P^T K P and P^T M P",
+        "mass": "original GLL element mass, exactly constrained; non-diagonal boundary blocks retained",
+        "unchanged_outside_transition": true
+      },
+      "action_pair_ms": 2.4805119037628174,
+      "samples_ms": [
+        2.4805119037628174,
+        2.440063953399658,
+        2.4399359226226807,
+        2.5092880725860596,
+        2.4878079891204834
+      ],
+      "full_local_relative_errors": [
+        2.161332818454793e-16,
+        2.1599966193353047e-16
+      ],
+      "fields": [
+        {
+          "frequency_hz": 50000,
+          "mode": "S0",
+          "relative_acceleration_difference": 4.430521789239143e-16
+        },
+        {
+          "frequency_hz": 50000,
+          "mode": "A0",
+          "relative_acceleration_difference": 2.1616621172613829e-16
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "S0",
+          "relative_acceleration_difference": 4.1164262399913503e-16
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "A0",
+          "relative_acceleration_difference": 2.534824198736873e-16
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "S0",
+          "relative_acceleration_difference": 4.243410655946504e-16
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "A0",
+          "relative_acceleration_difference": 2.3838689066019205e-16
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "S0",
+          "relative_acceleration_difference": 4.1332721637163117e-16
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "A0",
+          "relative_acceleration_difference": 2.0344761463672218e-16
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "S0",
+          "relative_acceleration_difference": 3.9557622161120107e-16
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "A0",
+          "relative_acceleration_difference": 1.9786427972944267e-16
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "S0",
+          "relative_acceleration_difference": 3.797112441900043e-16
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "A0",
+          "relative_acceleration_difference": 1.9156504867656124e-16
+        }
+      ],
+      "host_only_pair_timing": {
+        "median_ms": 0.18312533696492514,
+        "samples_ms": [
+          0.18282665808995566,
+          0.18312533696492514,
+          0.18321067094802856
+        ]
+      },
+      "setup_and_checks_seconds": 1.0407008999900427,
+      "host_report": {
+        "method": "aligned six-stress exact tensor",
+        "element_shared_arrays": 9,
+        "previous_element_shared_arrays": 12,
+        "precision": "float64",
+        "additional_device_bytes": 81068
+      },
+      "gpu_pool_used_bytes": 56301056,
+      "scope": "Independent random/manufactured small regional actions; no time simulation"
+    },
+    {
+      "variant": "blocks",
+      "vector_dofs": 90900,
+      "regional_shape_m": [
+        0.16,
+        0.08,
+        0.001
+      ],
+      "mesh": {
+        "target_width_m": 0.012,
+        "target_cells_per_axis": 4,
+        "target_spacing_m": 0.003,
+        "order": 5,
+        "scalar_dofs": 29046,
+        "original_scalar_dofs": 19926,
+        "removed_parent_elements": 8,
+        "added_elements": 72,
+        "patches": [
+          {
+            "center": [
+              0.04,
+              0.04
+            ],
+            "outer_bounds_m": [
+              [
+                0.03,
+                0.05
+              ],
+              [
+                0.03,
+                0.05
+              ]
+            ],
+            "actual_cells": [
+              6,
+              6,
+              1
+            ],
+            "minimum_cell_width_m": 0.0029999999999999957,
+            "actual_max_inner_spacing_m": 0.0030000000000000027
+          },
+          {
+            "center": [
+              0.12,
+              0.04
+            ],
+            "outer_bounds_m": [
+              [
+                0.11,
+                0.13
+              ],
+              [
+                0.03,
+                0.05
+              ]
+            ],
+            "actual_cells": [
+              6,
+              6,
+              1
+            ],
+            "minimum_cell_width_m": 0.0029999999999999957,
+            "actual_max_inner_spacing_m": 0.0030000000000000027
+          }
+        ],
+        "constraint": "conforming coarse-face interpolation; identical P^T K P and P^T M P",
+        "mass": "original GLL element mass, exactly constrained; non-diagonal boundary blocks retained",
+        "unchanged_outside_transition": true
+      },
+      "action_pair_ms": 2.4472320079803467,
+      "samples_ms": [
+        2.445312023162842,
+        2.4472320079803467,
+        2.4459519386291504,
+        2.4477438926696777,
+        2.4499199390411377
+      ],
+      "full_local_relative_errors": [
+        1.28811988778523e-16,
+        2.1215802587047009e-16
+      ],
+      "fields": [
+        {
+          "frequency_hz": 50000,
+          "mode": "S0",
+          "relative_acceleration_difference": 3.9045234034510233e-16
+        },
+        {
+          "frequency_hz": 50000,
+          "mode": "A0",
+          "relative_acceleration_difference": 1.7900505676320175e-16
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "S0",
+          "relative_acceleration_difference": 3.59035305755411e-16
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "A0",
+          "relative_acceleration_difference": 1.365065474473756e-16
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "S0",
+          "relative_acceleration_difference": 3.8257705994428915e-16
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "A0",
+          "relative_acceleration_difference": 7.481395927323239e-17
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "S0",
+          "relative_acceleration_difference": 3.6778379271297695e-16
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "A0",
+          "relative_acceleration_difference": 4.504416334466188e-17
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "S0",
+          "relative_acceleration_difference": 3.4887426960225846e-16
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "A0",
+          "relative_acceleration_difference": 3.415401688027186e-17
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "S0",
+          "relative_acceleration_difference": 3.3796369440649147e-16
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "A0",
+          "relative_acceleration_difference": 3.30697087771874e-17
+        }
+      ],
+      "host_only_pair_timing": {
+        "median_ms": 0.19233334064483643,
+        "samples_ms": [
+          0.1918720006942749,
+          0.19233334064483643,
+          0.1925119956334432
+        ]
+      },
+      "setup_and_checks_seconds": 0.5578351999865845,
+      "host_report": {
+        "method": "exact six-stress refined blocks; original mapped parent",
+        "precision": "float64",
+        "fma": true
+      },
+      "gpu_pool_used_bytes": 56299520,
+      "scope": "Independent random/manufactured small regional actions; no time simulation"
+    },
+    {
+      "variant": "node",
+      "vector_dofs": 90900,
+      "regional_shape_m": [
+        0.16,
+        0.08,
+        0.001
+      ],
+      "mesh": {
+        "target_width_m": 0.012,
+        "target_cells_per_axis": 4,
+        "target_spacing_m": 0.003,
+        "order": 5,
+        "scalar_dofs": 29046,
+        "original_scalar_dofs": 19926,
+        "removed_parent_elements": 8,
+        "added_elements": 72,
+        "patches": [
+          {
+            "center": [
+              0.04,
+              0.04
+            ],
+            "outer_bounds_m": [
+              [
+                0.03,
+                0.05
+              ],
+              [
+                0.03,
+                0.05
+              ]
+            ],
+            "actual_cells": [
+              6,
+              6,
+              1
+            ],
+            "minimum_cell_width_m": 0.0029999999999999957,
+            "actual_max_inner_spacing_m": 0.0030000000000000027
+          },
+          {
+            "center": [
+              0.12,
+              0.04
+            ],
+            "outer_bounds_m": [
+              [
+                0.11,
+                0.13
+              ],
+              [
+                0.03,
+                0.05
+              ]
+            ],
+            "actual_cells": [
+              6,
+              6,
+              1
+            ],
+            "minimum_cell_width_m": 0.0029999999999999957,
+            "actual_max_inner_spacing_m": 0.0030000000000000027
+          }
+        ],
+        "constraint": "conforming coarse-face interpolation; identical P^T K P and P^T M P",
+        "mass": "original GLL element mass, exactly constrained; non-diagonal boundary blocks retained",
+        "unchanged_outside_transition": true
+      },
+      "action_pair_ms": 2.5283401012420654,
+      "samples_ms": [
+        2.550528049468994,
+        2.5668959617614746,
+        2.5241599082946777,
+        2.5240321159362793,
+        2.5283401012420654
+      ],
+      "full_local_relative_errors": [
+        6.584679392826006e-16,
+        2.1586048582239704e-16
+      ],
+      "fields": [
+        {
+          "frequency_hz": 50000,
+          "mode": "S0",
+          "relative_acceleration_difference": 5.422622348647883e-13
+        },
+        {
+          "frequency_hz": 50000,
+          "mode": "A0",
+          "relative_acceleration_difference": 2.5090542309587286e-13
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "S0",
+          "relative_acceleration_difference": 2.6855970455116363e-13
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "A0",
+          "relative_acceleration_difference": 9.988284660149082e-14
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "S0",
+          "relative_acceleration_difference": 1.7575784233459766e-13
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "A0",
+          "relative_acceleration_difference": 3.963047927785233e-14
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "S0",
+          "relative_acceleration_difference": 1.315065100110885e-13
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "A0",
+          "relative_acceleration_difference": 1.7748353351279386e-14
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "S0",
+          "relative_acceleration_difference": 1.0538944222272661e-13
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "A0",
+          "relative_acceleration_difference": 1.0723945085356849e-14
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "S0",
+          "relative_acceleration_difference": 8.992507940942334e-14
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "A0",
+          "relative_acceleration_difference": 8.207529303700211e-15
+        }
+      ],
+      "host_only_pair_timing": {
+        "median_ms": 0.2817280093828837,
+        "samples_ms": [
+          0.2817280093828837,
+          0.270797332127889,
+          0.285098671913147
+        ]
+      },
+      "setup_and_checks_seconds": 0.5951879000058398,
+      "host_report": {
+        "method": "node-centered full action, exact element local action",
+        "precision": "float64",
+        "global_sparse_stiffness": false,
+        "atomic_scatter": false,
+        "scratch_bytes": 318816,
+        "mapping_bytes": 79704,
+        "line_coefficients_bytes": 48404,
+        "sbp_relative_errors": [
+          5.09327231575635e-15,
+          5.083661247477947e-15,
+          4.954218279607752e-15
+        ]
+      },
+      "gpu_pool_used_bytes": 56753152,
+      "scope": "Independent random/manufactured small regional actions; no time simulation"
+    },
+    {
+      "variant": "node_jump",
+      "vector_dofs": 90900,
+      "regional_shape_m": [
+        0.16,
+        0.08,
+        0.001
+      ],
+      "mesh": {
+        "target_width_m": 0.012,
+        "target_cells_per_axis": 4,
+        "target_spacing_m": 0.003,
+        "order": 5,
+        "scalar_dofs": 29046,
+        "original_scalar_dofs": 19926,
+        "removed_parent_elements": 8,
+        "added_elements": 72,
+        "patches": [
+          {
+            "center": [
+              0.04,
+              0.04
+            ],
+            "outer_bounds_m": [
+              [
+                0.03,
+                0.05
+              ],
+              [
+                0.03,
+                0.05
+              ]
+            ],
+            "actual_cells": [
+              6,
+              6,
+              1
+            ],
+            "minimum_cell_width_m": 0.0029999999999999957,
+            "actual_max_inner_spacing_m": 0.0030000000000000027
+          },
+          {
+            "center": [
+              0.12,
+              0.04
+            ],
+            "outer_bounds_m": [
+              [
+                0.11,
+                0.13
+              ],
+              [
+                0.03,
+                0.05
+              ]
+            ],
+            "actual_cells": [
+              6,
+              6,
+              1
+            ],
+            "minimum_cell_width_m": 0.0029999999999999957,
+            "actual_max_inner_spacing_m": 0.0030000000000000027
+          }
+        ],
+        "constraint": "conforming coarse-face interpolation; identical P^T K P and P^T M P",
+        "mass": "original GLL element mass, exactly constrained; non-diagonal boundary blocks retained",
+        "unchanged_outside_transition": true
+      },
+      "action_pair_ms": 2.55731201171875,
+      "samples_ms": [
+        2.55731201171875,
+        2.5708799362182617,
+        2.5301599502563477,
+        2.5617918968200684,
+        2.5314478874206543
+      ],
+      "full_local_relative_errors": [
+        1.802989979845679e-15,
+        2.1594127342998882e-16
+      ],
+      "fields": [
+        {
+          "frequency_hz": 50000,
+          "mode": "S0",
+          "relative_acceleration_difference": 5.490979887310458e-13
+        },
+        {
+          "frequency_hz": 50000,
+          "mode": "A0",
+          "relative_acceleration_difference": 2.18699398900637e-12
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "S0",
+          "relative_acceleration_difference": 2.8066110760958813e-13
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "A0",
+          "relative_acceleration_difference": 7.879069903913003e-13
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "S0",
+          "relative_acceleration_difference": 1.9297508323238548e-13
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "A0",
+          "relative_acceleration_difference": 2.852085728949774e-13
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "S0",
+          "relative_acceleration_difference": 1.5295429776296084e-13
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "A0",
+          "relative_acceleration_difference": 1.1049269750103275e-13
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "S0",
+          "relative_acceleration_difference": 1.3044768246343767e-13
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "A0",
+          "relative_acceleration_difference": 5.990126156150596e-14
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "S0",
+          "relative_acceleration_difference": 1.166812857350185e-13
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "A0",
+          "relative_acceleration_difference": 4.284458375781211e-14
+        }
+      ],
+      "host_only_pair_timing": {
+        "median_ms": 0.27613866329193115,
+        "samples_ms": [
+          0.2760106722513835,
+          0.27613866329193115,
+          0.2769373257954915
+        ]
+      },
+      "setup_and_checks_seconds": 0.603235799993854,
+      "host_report": {
+        "precision": "float64",
+        "global_sparse_stiffness": false,
+        "atomic_scatter": false,
+        "scratch_bytes": 318816,
+        "mapping_bytes": 79704,
+        "line_coefficients_bytes": 48404,
+        "sbp_relative_errors": [
+          5.09327231575635e-15,
+          5.083661247477947e-15,
+          4.954218279607752e-15
+        ],
+        "method": "exact node/jump full, aligned element local",
+        "jump_scratch_bytes": 56736,
+        "jump_relative_errors": [
+          2.7470778574752953e-15,
+          2.9859255841750996e-15,
+          5.5794124287994255e-15
+        ]
+      },
+      "gpu_pool_used_bytes": 56817664,
+      "scope": "Independent random/manufactured small regional actions; no time simulation"
+    }
+  ],
+  "full_plate_simulations": 0
+}

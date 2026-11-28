@@ -1,0 +1,733 @@
+{
+  "cases": [
+    {
+      "cells": [
+        8,
+        4,
+        1
+      ],
+      "order": 5,
+      "vector_dofs": 15498,
+      "relative_action_error": 2.58613501658741e-15,
+      "original": {
+        "median_ms": 0.01910666624704997,
+        "samples_ms": [
+          0.018559999763965607,
+          0.0194560003777345,
+          0.01910666624704997
+        ]
+      },
+      "node": {
+        "median_ms": 0.041296000281969704,
+        "samples_ms": [
+          0.04113066693147024,
+          0.041296000281969704,
+          0.04155733436346054
+        ]
+      },
+      "aligned": {
+        "median_ms": 0.016810666769742966,
+        "samples_ms": [
+          0.016682667036851246,
+          0.01783466711640358,
+          0.016810666769742966
+        ]
+      },
+      "aligned_relative_error": 1.9616267130596288e-16,
+      "aligned_speedup": 1.1365799173081883,
+      "jump": {
+        "median_ms": 0.04496799906094869,
+        "samples_ms": [
+          0.04407466451327006,
+          0.04496799906094869,
+          0.04901599884033203
+        ]
+      },
+      "jump_relative_error": 4.240749078459667e-15,
+      "jump_speedup": 0.4248947395047129,
+      "paired": {
+        "results": {
+          "original": {
+            "median_ms": 0.016000000139077503,
+            "samples_ms": [
+              0.015991999457279842,
+              0.016554666062196095,
+              0.01617066686352094,
+              0.016000000139077503,
+              0.01621333385507266,
+              0.01594800005356471,
+              0.01595333342750867,
+              0.015998666485150654,
+              0.016000000139077503
+            ]
+          },
+          "node": {
+            "median_ms": 0.03541333228349686,
+            "samples_ms": [
+              0.03532800078392029,
+              0.0355679988861084,
+              0.03656533360481262,
+              0.035455999275048576,
+              0.03537066777547201,
+              0.03633733342091242,
+              0.03532800078392029,
+              0.0354000007112821,
+              0.03541333228349686
+            ]
+          },
+          "aligned": {
+            "median_ms": 0.0144213338692983,
+            "samples_ms": [
+              0.0145066666106383,
+              0.014371999849875769,
+              0.014450666805108389,
+              0.014378666877746582,
+              0.014411999533573786,
+              0.014405333747466406,
+              0.0144213338692983,
+              0.015615999698638916,
+              0.0145066666106383
+            ]
+          },
+          "jump": {
+            "median_ms": 0.037918666998545326,
+            "samples_ms": [
+              0.037802666425704956,
+              0.03784266610940298,
+              0.037845333417256675,
+              0.03822933385769526,
+              0.03814399987459183,
+              0.03797333439191183,
+              0.03809466709693273,
+              0.037918666998545326,
+              0.03783866763114929
+            ]
+          }
+        },
+        "random_order_seed": 967,
+        "orders": [
+          [
+            "aligned",
+            "original",
+            "node",
+            "jump"
+          ],
+          [
+            "node",
+            "original",
+            "aligned",
+            "jump"
+          ],
+          [
+            "aligned",
+            "jump",
+            "node",
+            "original"
+          ],
+          [
+            "original",
+            "aligned",
+            "node",
+            "jump"
+          ],
+          [
+            "original",
+            "jump",
+            "node",
+            "aligned"
+          ],
+          [
+            "aligned",
+            "node",
+            "jump",
+            "original"
+          ],
+          [
+            "aligned",
+            "original",
+            "jump",
+            "node"
+          ],
+          [
+            "jump",
+            "original",
+            "aligned",
+            "node"
+          ],
+          [
+            "original",
+            "jump",
+            "aligned",
+            "node"
+          ]
+        ],
+        "warmup_wall_seconds": 0.25,
+        "actions_per_graph": 8,
+        "qualification": "Same live factors/inputs, precompiled captured graphs, randomized alternating order; local component only"
+      },
+      "speedup": 0.4626759520677394,
+      "setup_seconds_excluding_compilation": 0.01523229997837916,
+      "report": {
+        "precision": "float64",
+        "global_sparse_stiffness": false,
+        "atomic_scatter": false,
+        "scratch_bytes": 82656,
+        "mapping_bytes": 20664,
+        "line_coefficients_bytes": 24404,
+        "sbp_relative_errors": [
+          5.083661247477947e-15,
+          5.0645903381568175e-15,
+          4.954218279607752e-15
+        ]
+      },
+      "scope": "Independent random bounded component actions, no simulation"
+    },
+    {
+      "cells": [
+        16,
+        8,
+        1
+      ],
+      "order": 5,
+      "vector_dofs": 59778,
+      "relative_action_error": 2.5723046705174387e-15,
+      "original": {
+        "median_ms": 0.05461333195368449,
+        "samples_ms": [
+          0.054570664962132774,
+          0.054655998945236206,
+          0.05461333195368449
+        ]
+      },
+      "node": {
+        "median_ms": 0.08080666760603587,
+        "samples_ms": [
+          0.08038400113582611,
+          0.08089600006739299,
+          0.08080666760603587
+        ]
+      },
+      "aligned": {
+        "median_ms": 0.047744000951449074,
+        "samples_ms": [
+          0.04753066599369049,
+          0.04778666794300079,
+          0.047744000951449074
+        ]
+      },
+      "aligned_relative_error": 1.918821793486086e-16,
+      "aligned_speedup": 1.1438784112211469,
+      "jump": {
+        "median_ms": 0.08712533116340637,
+        "samples_ms": [
+          0.08695466319719951,
+          0.08719467123349507,
+          0.08712533116340637
+        ]
+      },
+      "jump_relative_error": 4.338228937903685e-15,
+      "jump_speedup": 0.6268364346444253,
+      "paired": {
+        "results": {
+          "original": {
+            "median_ms": 0.05576533575852712,
+            "samples_ms": [
+              0.055805335442225136,
+              0.05533866584300995,
+              0.05507733424504598,
+              0.05580799778302511,
+              0.07226266463597615,
+              0.05576533575852712,
+              0.05525333185990652,
+              0.0715946654478709,
+              0.0551066646973292
+            ]
+          },
+          "node": {
+            "median_ms": 0.08115200201670329,
+            "samples_ms": [
+              0.08131333192189534,
+              0.08115200201670329,
+              0.08105200032393138,
+              0.081535999973615,
+              0.08102400104204814,
+              0.09736532966295879,
+              0.08105866611003876,
+              0.08114533126354218,
+              0.08122933407624562
+            ]
+          },
+          "aligned": {
+            "median_ms": 0.048281331857045494,
+            "samples_ms": [
+              0.04821333289146423,
+              0.04793866475423177,
+              0.04808533191680908,
+              0.048923999071121216,
+              0.0485373338063558,
+              0.04885333279768626,
+              0.048195997873942055,
+              0.0492799977461497,
+              0.048281331857045494
+            ]
+          },
+          "jump": {
+            "median_ms": 0.08800799647967021,
+            "samples_ms": [
+              0.089028000831604,
+              0.08849066495895386,
+              0.08757866422335307,
+              0.0877133309841156,
+              0.08800799647967021,
+              0.08819199601809184,
+              0.09877333045005798,
+              0.08797867099444072,
+              0.08776533603668213
+            ]
+          }
+        },
+        "random_order_seed": 967,
+        "orders": [
+          [
+            "node",
+            "jump",
+            "original",
+            "aligned"
+          ],
+          [
+            "node",
+            "aligned",
+            "jump",
+            "original"
+          ],
+          [
+            "aligned",
+            "jump",
+            "original",
+            "node"
+          ],
+          [
+            "jump",
+            "aligned",
+            "node",
+            "original"
+          ],
+          [
+            "jump",
+            "original",
+            "aligned",
+            "node"
+          ],
+          [
+            "node",
+            "aligned",
+            "jump",
+            "original"
+          ],
+          [
+            "original",
+            "node",
+            "jump",
+            "aligned"
+          ],
+          [
+            "node",
+            "aligned",
+            "original",
+            "jump"
+          ],
+          [
+            "node",
+            "jump",
+            "original",
+            "aligned"
+          ]
+        ],
+        "warmup_wall_seconds": 0.25,
+        "actions_per_graph": 8,
+        "qualification": "Same live factors/inputs, precompiled captured graphs, randomized alternating order; local component only"
+      },
+      "speedup": 0.6758518024768185,
+      "setup_seconds_excluding_compilation": 0.006811800005380064,
+      "report": {
+        "precision": "float64",
+        "global_sparse_stiffness": false,
+        "atomic_scatter": false,
+        "scratch_bytes": 318816,
+        "mapping_bytes": 79704,
+        "line_coefficients_bytes": 48404,
+        "sbp_relative_errors": [
+          5.09327231575635e-15,
+          5.083661247477947e-15,
+          4.954218279607752e-15
+        ]
+      },
+      "scope": "Independent random bounded component actions, no simulation"
+    },
+    {
+      "cells": [
+        4,
+        3,
+        2
+      ],
+      "order": 3,
+      "vector_dofs": 2730,
+      "relative_action_error": 7.225107359892517e-16,
+      "original": {
+        "median_ms": 0.006954666847983996,
+        "samples_ms": [
+          0.006911999856432279,
+          0.006954666847983996,
+          0.007040000210205714
+        ]
+      },
+      "node": {
+        "median_ms": 0.0264533335963885,
+        "samples_ms": [
+          0.02641066660483678,
+          0.0264533335963885,
+          0.027477333943049114
+        ]
+      },
+      "aligned": {
+        "median_ms": 0.006859999770919482,
+        "samples_ms": [
+          0.006826666494210561,
+          0.006954666847983996,
+          0.006859999770919482
+        ]
+      },
+      "aligned_relative_error": 1.418989019803745e-16,
+      "aligned_speedup": 1.0137998659221275,
+      "jump": {
+        "median_ms": 0.027593334515889485,
+        "samples_ms": [
+          0.027136000494162243,
+          0.027593334515889485,
+          0.028245332340399425
+        ]
+      },
+      "jump_relative_error": 7.43590293504839e-16,
+      "jump_speedup": 0.25204155170079884,
+      "paired": {
+        "results": {
+          "original": {
+            "median_ms": 0.007040000210205714,
+            "samples_ms": [
+              0.0069973332186539965,
+              0.007076000173886617,
+              0.007030666495362918,
+              0.007040000210205714,
+              0.007040000210205714,
+              0.006954666847983996,
+              0.007114666824539502,
+              0.00814933329820633,
+              0.008234666660428047
+            ]
+          },
+          "node": {
+            "median_ms": 0.026538667579491932,
+            "samples_ms": [
+              0.0264533335963885,
+              0.02658133457104365,
+              0.027263998985290527,
+              0.02648400018612544,
+              0.0275533323486646,
+              0.026496000587940216,
+              0.026538667579491932,
+              0.0264533335963885,
+              0.027508000532786053
+            ]
+          },
+          "aligned": {
+            "median_ms": 0.0069893331577380495,
+            "samples_ms": [
+              0.00702400008837382,
+              0.006911999856432279,
+              0.006911999856432279,
+              0.007424000029762586,
+              0.006911999856432279,
+              0.006954666847983996,
+              0.008320000022649765,
+              0.0069893331577380495,
+              0.007040000210205714
+            ]
+          },
+          "jump": {
+            "median_ms": 0.027302667498588562,
+            "samples_ms": [
+              0.02794666588306427,
+              0.027170665562152863,
+              0.02717866748571396,
+              0.02773333340883255,
+              0.02725466589132945,
+              0.02752000093460083,
+              0.027221334477265675,
+              0.027642667293548584,
+              0.027302667498588562
+            ]
+          }
+        },
+        "random_order_seed": 967,
+        "orders": [
+          [
+            "aligned",
+            "node",
+            "original",
+            "jump"
+          ],
+          [
+            "node",
+            "aligned",
+            "jump",
+            "original"
+          ],
+          [
+            "original",
+            "aligned",
+            "jump",
+            "node"
+          ],
+          [
+            "jump",
+            "node",
+            "aligned",
+            "original"
+          ],
+          [
+            "aligned",
+            "node",
+            "original",
+            "jump"
+          ],
+          [
+            "original",
+            "jump",
+            "aligned",
+            "node"
+          ],
+          [
+            "original",
+            "jump",
+            "node",
+            "aligned"
+          ],
+          [
+            "jump",
+            "original",
+            "aligned",
+            "node"
+          ],
+          [
+            "aligned",
+            "original",
+            "jump",
+            "node"
+          ]
+        ],
+        "warmup_wall_seconds": 0.25,
+        "actions_per_graph": 8,
+        "qualification": "Same live factors/inputs, precompiled captured graphs, randomized alternating order; local component only"
+      },
+      "speedup": 0.26290323004634364,
+      "setup_seconds_excluding_compilation": 0.004660899983718991,
+      "report": {
+        "precision": "float64",
+        "global_sparse_stiffness": false,
+        "atomic_scatter": false,
+        "scratch_bytes": 14560,
+        "mapping_bytes": 3640,
+        "line_coefficients_bytes": 7044,
+        "sbp_relative_errors": [
+          1.1521271065661076e-15,
+          1.1470066016516752e-15,
+          1.137013400289588e-15
+        ]
+      },
+      "scope": "Independent random bounded component actions, no simulation"
+    },
+    {
+      "cells": [
+        4,
+        3,
+        2
+      ],
+      "order": 2,
+      "vector_dofs": 945,
+      "relative_action_error": 5.663703267992299e-16,
+      "original": {
+        "median_ms": 0.00554666668176651,
+        "samples_ms": [
+          0.005503999690214793,
+          0.00554666668176651,
+          0.00554666668176651
+        ]
+      },
+      "node": {
+        "median_ms": 0.025045332809289295,
+        "samples_ms": [
+          0.024959998826185863,
+          0.025045332809289295,
+          0.025045332809289295
+        ]
+      },
+      "aligned": {
+        "median_ms": 0.005717333406209946,
+        "samples_ms": [
+          0.005589333052436511,
+          0.006180000180999438,
+          0.005717333406209946
+        ]
+      },
+      "aligned_relative_error": 1.3670649278928535e-16,
+      "aligned_speedup": 0.9701492440062942,
+      "jump": {
+        "median_ms": 0.0278613343834877,
+        "samples_ms": [
+          0.027349332968393963,
+          0.027903998891512554,
+          0.0278613343834877
+        ]
+      },
+      "jump_relative_error": 5.5600456588219225e-16,
+      "jump_speedup": 0.1990811568972733,
+      "paired": {
+        "results": {
+          "original": {
+            "median_ms": 0.005632000043988228,
+            "samples_ms": [
+              0.0057920000205437345,
+              0.005589333052436511,
+              0.005584000299374263,
+              0.005674666414658229,
+              0.005632000043988228,
+              0.005623999983072281,
+              0.005632000043988228,
+              0.0055773332715034485,
+              0.0064853330453236895
+            ]
+          },
+          "node": {
+            "median_ms": 0.025087999800841015,
+            "samples_ms": [
+              0.025173333783944447,
+              0.025045332809289295,
+              0.025045332809289295,
+              0.025045332809289295,
+              0.025117332736651104,
+              0.025029333929220837,
+              0.025173333783944447,
+              0.025087999800841015,
+              0.02511200060447057
+            ]
+          },
+          "aligned": {
+            "median_ms": 0.005742666622002919,
+            "samples_ms": [
+              0.005710666378339131,
+              0.005714666719237964,
+              0.005742666622002919,
+              0.005674666414658229,
+              0.006186666587988536,
+              0.005665333320697148,
+              0.0058026667684316635,
+              0.005747999995946884,
+              0.005759999776879947
+            ]
+          },
+          "jump": {
+            "median_ms": 0.02739199995994568,
+            "samples_ms": [
+              0.027434666951497395,
+              0.027377332250277202,
+              0.0273799995581309,
+              0.027377332250277202,
+              0.028330666323502857,
+              0.027434666951497395,
+              0.028193332254886627,
+              0.02739199995994568,
+              0.02739199995994568
+            ]
+          }
+        },
+        "random_order_seed": 967,
+        "orders": [
+          [
+            "node",
+            "jump",
+            "original",
+            "aligned"
+          ],
+          [
+            "aligned",
+            "original",
+            "node",
+            "jump"
+          ],
+          [
+            "aligned",
+            "original",
+            "node",
+            "jump"
+          ],
+          [
+            "original",
+            "aligned",
+            "node",
+            "jump"
+          ],
+          [
+            "jump",
+            "aligned",
+            "node",
+            "original"
+          ],
+          [
+            "jump",
+            "original",
+            "aligned",
+            "node"
+          ],
+          [
+            "jump",
+            "node",
+            "aligned",
+            "original"
+          ],
+          [
+            "node",
+            "jump",
+            "aligned",
+            "original"
+          ],
+          [
+            "node",
+            "aligned",
+            "jump",
+            "original"
+          ]
+        ],
+        "warmup_wall_seconds": 0.25,
+        "actions_per_graph": 8,
+        "qualification": "Same live factors/inputs, precompiled captured graphs, randomized alternating order; local component only"
+      },
+      "speedup": 0.221465081897784,
+      "setup_seconds_excluding_compilation": 0.004368499998236075,
+      "report": {
+        "precision": "float64",
+        "global_sparse_stiffness": false,
+        "atomic_scatter": false,
+        "scratch_bytes": 5040,
+        "mapping_bytes": 1260,
+        "line_coefficients_bytes": 3696,
+        "sbp_relative_errors": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "scope": "Independent random bounded component actions, no simulation"
+    }
+  ],
+  "full_plate_simulations": 0
+}

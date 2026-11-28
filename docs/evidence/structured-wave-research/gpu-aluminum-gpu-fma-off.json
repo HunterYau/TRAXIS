@@ -1,0 +1,253 @@
+{
+  "cases": [
+    {
+      "cells": [
+        8,
+        4,
+        1
+      ],
+      "order": 5,
+      "vector_dofs": 15498,
+      "relative_action_error": 2.586132026863331e-15,
+      "original": {
+        "median_ms": 0.018635999411344528,
+        "samples_ms": [
+          0.018602666755517323,
+          0.018723999460538227,
+          0.018635999411344528
+        ]
+      },
+      "node": {
+        "median_ms": 0.04130133241415024,
+        "samples_ms": [
+          0.04117333392302195,
+          0.04134399940570196,
+          0.04130133241415024
+        ]
+      },
+      "aligned": {
+        "median_ms": 0.02781199912230174,
+        "samples_ms": [
+          0.027306665976842243,
+          0.02781199912230174,
+          0.028406667212645214
+        ]
+      },
+      "aligned_relative_error": 2.2776546116437164e-16,
+      "aligned_speedup": 0.6700704731577815,
+      "jump": {
+        "median_ms": 0.0441599984963735,
+        "samples_ms": [
+          0.04411733150482178,
+          0.045141334335009255,
+          0.0441599984963735
+        ]
+      },
+      "jump_relative_error": 4.240752805304774e-15,
+      "jump_speedup": 0.4220108706044216,
+      "speedup": 0.45122029537622504,
+      "setup_seconds_excluding_compilation": 0.014704500004881993,
+      "report": {
+        "precision": "float64",
+        "global_sparse_stiffness": false,
+        "atomic_scatter": false,
+        "scratch_bytes": 82656,
+        "mapping_bytes": 20664,
+        "line_coefficients_bytes": 24404,
+        "sbp_relative_errors": [
+          5.083661247477947e-15,
+          5.0645903381568175e-15,
+          4.954218279607752e-15
+        ]
+      },
+      "scope": "Independent random bounded component actions, no simulation"
+    },
+    {
+      "cells": [
+        16,
+        8,
+        1
+      ],
+      "order": 5,
+      "vector_dofs": 59778,
+      "relative_action_error": 2.572305251820445e-15,
+      "original": {
+        "median_ms": 0.0641546646753947,
+        "samples_ms": [
+          0.06378666559855144,
+          0.0641546646753947,
+          0.06472533444563548
+        ]
+      },
+      "node": {
+        "median_ms": 0.09415599703788757,
+        "samples_ms": [
+          0.09408000111579895,
+          0.09416533509890239,
+          0.09415599703788757
+        ]
+      },
+      "aligned": {
+        "median_ms": 0.0985853374004364,
+        "samples_ms": [
+          0.09847467144330342,
+          0.09937066833178203,
+          0.0985853374004364
+        ]
+      },
+      "aligned_relative_error": 2.2634036280784397e-16,
+      "aligned_speedup": 0.6507526004076009,
+      "jump": {
+        "median_ms": 0.10069333513577779,
+        "samples_ms": [
+          0.10052266716957092,
+          0.10114799936612447,
+          0.10069333513577779
+        ]
+      },
+      "jump_relative_error": 4.3382262391822575e-15,
+      "jump_speedup": 0.6371292061077002,
+      "speedup": 0.6813656771068911,
+      "setup_seconds_excluding_compilation": 0.006516499997815117,
+      "report": {
+        "precision": "float64",
+        "global_sparse_stiffness": false,
+        "atomic_scatter": false,
+        "scratch_bytes": 318816,
+        "mapping_bytes": 79704,
+        "line_coefficients_bytes": 48404,
+        "sbp_relative_errors": [
+          5.09327231575635e-15,
+          5.083661247477947e-15,
+          4.954218279607752e-15
+        ]
+      },
+      "scope": "Independent random bounded component actions, no simulation"
+    },
+    {
+      "cells": [
+        4,
+        3,
+        2
+      ],
+      "order": 3,
+      "vector_dofs": 2730,
+      "relative_action_error": 7.226391957449608e-16,
+      "original": {
+        "median_ms": 0.008063999935984612,
+        "samples_ms": [
+          0.008063999935984612,
+          0.008063999935984612,
+          0.008063999935984612
+        ]
+      },
+      "node": {
+        "median_ms": 0.030720000465710957,
+        "samples_ms": [
+          0.030720000465710957,
+          0.030832000076770782,
+          0.030720000465710957
+        ]
+      },
+      "aligned": {
+        "median_ms": 0.009216000015536943,
+        "samples_ms": [
+          0.009173333023985228,
+          0.009250666946172714,
+          0.009216000015536943
+        ]
+      },
+      "aligned_relative_error": 2.0108146190717644e-16,
+      "aligned_speedup": 0.8749999915787529,
+      "jump": {
+        "median_ms": 0.03177866588036219,
+        "samples_ms": [
+          0.031701333820819855,
+          0.03182933231194814,
+          0.03177866588036219
+        ]
+      },
+      "jump_relative_error": 7.429429222971339e-16,
+      "jump_speedup": 0.2537551439806605,
+      "speedup": 0.2624999939367021,
+      "setup_seconds_excluding_compilation": 0.00509530000272207,
+      "report": {
+        "precision": "float64",
+        "global_sparse_stiffness": false,
+        "atomic_scatter": false,
+        "scratch_bytes": 14560,
+        "mapping_bytes": 3640,
+        "line_coefficients_bytes": 7044,
+        "sbp_relative_errors": [
+          1.1521271065661076e-15,
+          1.1470066016516752e-15,
+          1.137013400289588e-15
+        ]
+      },
+      "scope": "Independent random bounded component actions, no simulation"
+    },
+    {
+      "cells": [
+        4,
+        3,
+        2
+      ],
+      "order": 2,
+      "vector_dofs": 945,
+      "relative_action_error": 5.664920227776257e-16,
+      "original": {
+        "median_ms": 0.006442666674653689,
+        "samples_ms": [
+          0.006442666674653689,
+          0.006442666674653689,
+          0.006442666674653689
+        ]
+      },
+      "node": {
+        "median_ms": 0.028970666229724884,
+        "samples_ms": [
+          0.02888533224662145,
+          0.02900533378124237,
+          0.028970666229724884
+        ]
+      },
+      "aligned": {
+        "median_ms": 0.007381333038210869,
+        "samples_ms": [
+          0.007338666667540868,
+          0.00772266648709774,
+          0.007381333038210869
+        ]
+      },
+      "aligned_relative_error": 1.5436930954441292e-16,
+      "aligned_speedup": 0.8728324059220746,
+      "jump": {
+        "median_ms": 0.032069332897663116,
+        "samples_ms": [
+          0.031744000812371574,
+          0.032069332897663116,
+          0.03221333275238673
+        ]
+      },
+      "jump_relative_error": 5.55941597055205e-16,
+      "jump_speedup": 0.20089805719417272,
+      "speedup": 0.22238586519088385,
+      "setup_seconds_excluding_compilation": 0.004423000005772337,
+      "report": {
+        "precision": "float64",
+        "global_sparse_stiffness": false,
+        "atomic_scatter": false,
+        "scratch_bytes": 5040,
+        "mapping_bytes": 1260,
+        "line_coefficients_bytes": 3696,
+        "sbp_relative_errors": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "scope": "Independent random bounded component actions, no simulation"
+    }
+  ],
+  "full_plate_simulations": 0
+}
