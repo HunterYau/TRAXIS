@@ -1,0 +1,177 @@
+{
+  "dofs": 513,
+  "equivalence": {
+    "elastic": 1.3209810458578506e-15,
+    "coupling": 1.3115824148930625e-15,
+    "dielectric": 1.5136158726814693e-15,
+    "mass": 8.384686883768214e-16,
+    "open_stiffness": 1.2900796173788482e-15,
+    "port": 1.495736121125329e-15,
+    "capacitance": 1.1102230246251565e-15,
+    "symmetry": 0.0,
+    "fixed_interface_resonances": 4.228804072236922e-16,
+    "largest_body_eigenvalue": 2.220446049250313e-16
+  },
+  "rows": [
+    {
+      "frequency_hz": 50000,
+      "mode": "S0",
+      "voltage_error_percent": 1.6086502061554924e-13,
+      "phase_difference_deg": -4.460375684877219e-14,
+      "raw_l2_error_percent": 4.7793690949399136e-12,
+      "envelope_l2_error_percent": 4.1205406550782674e-13,
+      "pearson": 0.9999999999999998,
+      "cancellation_fraction_difference": 1.1102230246251565e-16,
+      "capacitance_f": 1.0299142204940568e-09
+    },
+    {
+      "frequency_hz": 50000,
+      "mode": "A0",
+      "voltage_error_percent": 1.826309914111688e-12,
+      "phase_difference_deg": -3.9824639099566065e-13,
+      "raw_l2_error_percent": 1.4021518714241377e-12,
+      "envelope_l2_error_percent": 7.279685379688181e-13,
+      "pearson": 1.0,
+      "cancellation_fraction_difference": 3.3306690738754696e-16,
+      "capacitance_f": 1.0299142204940568e-09
+    },
+    {
+      "frequency_hz": 100000,
+      "mode": "S0",
+      "voltage_error_percent": 1.1289972318206203e-13,
+      "phase_difference_deg": -1.0531515774337407e-14,
+      "raw_l2_error_percent": 2.3509800826962514e-12,
+      "envelope_l2_error_percent": 4.795565773098061e-13,
+      "pearson": 0.9999999999999999,
+      "cancellation_fraction_difference": 2.220446049250313e-16,
+      "capacitance_f": 1.0299142204940568e-09
+    },
+    {
+      "frequency_hz": 100000,
+      "mode": "A0",
+      "voltage_error_percent": 8.057471546592788e-13,
+      "phase_difference_deg": -2.529054393561934e-13,
+      "raw_l2_error_percent": 3.1246381329323717e-12,
+      "envelope_l2_error_percent": 3.0941234825485677e-12,
+      "pearson": 1.0,
+      "cancellation_fraction_difference": 1.1102230246251565e-16,
+      "capacitance_f": 1.0299142204940568e-09
+    },
+    {
+      "frequency_hz": 150000,
+      "mode": "S0",
+      "voltage_error_percent": 1.328185305416748e-13,
+      "phase_difference_deg": 1.2377287353883823e-14,
+      "raw_l2_error_percent": 1.562262684103544e-12,
+      "envelope_l2_error_percent": 4.725618598604262e-13,
+      "pearson": 0.9999999999999997,
+      "cancellation_fraction_difference": 2.220446049250313e-16,
+      "capacitance_f": 1.0299142204940568e-09
+    },
+    {
+      "frequency_hz": 150000,
+      "mode": "A0",
+      "voltage_error_percent": 1.0236506872736473e-12,
+      "phase_difference_deg": 3.397014410150634e-13,
+      "raw_l2_error_percent": 1.2987090949826686e-11,
+      "envelope_l2_error_percent": 1.2967345877297893e-11,
+      "pearson": 1.0,
+      "cancellation_fraction_difference": 1.1102230246251565e-16,
+      "capacitance_f": 1.0299142204940568e-09
+    },
+    {
+      "frequency_hz": 200000,
+      "mode": "S0",
+      "voltage_error_percent": 1.5371391763829273e-13,
+      "phase_difference_deg": -3.0400184494126023e-15,
+      "raw_l2_error_percent": 1.095667073350728e-12,
+      "envelope_l2_error_percent": 3.8327090668386684e-13,
+      "pearson": 1.0,
+      "cancellation_fraction_difference": 2.220446049250313e-16,
+      "capacitance_f": 1.0299142204940568e-09
+    },
+    {
+      "frequency_hz": 200000,
+      "mode": "A0",
+      "voltage_error_percent": 9.85247853837393e-13,
+      "phase_difference_deg": -5.205633105186395e-13,
+      "raw_l2_error_percent": 1.710819186924482e-11,
+      "envelope_l2_error_percent": 1.6954095696093416e-11,
+      "pearson": 1.0,
+      "cancellation_fraction_difference": 0.0,
+      "capacitance_f": 1.0299142204940568e-09
+    },
+    {
+      "frequency_hz": 250000,
+      "mode": "S0",
+      "voltage_error_percent": 1.4710612035861403e-13,
+      "phase_difference_deg": 1.6916564179125556e-14,
+      "raw_l2_error_percent": 8.718200503039758e-13,
+      "envelope_l2_error_percent": 4.311958630807486e-13,
+      "pearson": 1.0,
+      "cancellation_fraction_difference": 2.220446049250313e-16,
+      "capacitance_f": 1.0299142204940568e-09
+    },
+    {
+      "frequency_hz": 250000,
+      "mode": "A0",
+      "voltage_error_percent": 3.3771903540352e-13,
+      "phase_difference_deg": -1.5458152900106387e-13,
+      "raw_l2_error_percent": 6.781174586606032e-12,
+      "envelope_l2_error_percent": 6.72656288519534e-12,
+      "pearson": 1.0,
+      "cancellation_fraction_difference": 0.0,
+      "capacitance_f": 1.0299142204940568e-09
+    },
+    {
+      "frequency_hz": 300000,
+      "mode": "S0",
+      "voltage_error_percent": 1.413206827183663e-13,
+      "phase_difference_deg": -5.200149427142368e-16,
+      "raw_l2_error_percent": 7.660789563403411e-13,
+      "envelope_l2_error_percent": 5.552479256184549e-13,
+      "pearson": 1.0,
+      "cancellation_fraction_difference": 3.3306690738754696e-16,
+      "capacitance_f": 1.0299142204940568e-09
+    },
+    {
+      "frequency_hz": 300000,
+      "mode": "A0",
+      "voltage_error_percent": 5.922721969483995e-13,
+      "phase_difference_deg": -2.9697291517303583e-13,
+      "raw_l2_error_percent": 3.8594903088776795e-12,
+      "envelope_l2_error_percent": 3.84482478440299e-12,
+      "pearson": 1.0,
+      "cancellation_fraction_difference": 0.0,
+      "capacitance_f": 1.0299142204940568e-09
+    }
+  ],
+  "report": {
+    "inverse_relative_reconstruction": 6.13667930491924e-16,
+    "weight_relative_reconstruction": 1.5082739315329828e-15,
+    "original_geometry_bytes": 207360,
+    "compact_geometry_bytes": 17424,
+    "approximation": false,
+    "precision": "float64",
+    "quadrature": [
+      6,
+      6,
+      3
+    ],
+    "reference_quadrature": [
+      6,
+      6,
+      6
+    ],
+    "displacement_order": [
+      2,
+      2,
+      2
+    ],
+    "maximum_element_metric_reconstruction": 1.2073508478919684e-15,
+    "mass": "unchanged consistent bilinear form"
+  },
+  "component_seconds": 1.4505279999866616,
+  "scope": "One-ring/eight-sided isolated Q2 PZT; exact continuous component pulse solution",
+  "full_plate_simulations": 0
+}

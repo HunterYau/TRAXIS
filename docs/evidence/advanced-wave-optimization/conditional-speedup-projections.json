@@ -1,0 +1,50 @@
+[
+  {
+    "rings": 6,
+    "measured_eligible_kernel_speedup": 4.636926567621787,
+    "assumed_original_runtime_fraction": 0.2,
+    "projected_full_speedup": 1.1860538785111974,
+    "projected_runtime_reduction_percent": 15.686798203867669,
+    "qualification": "Amdahl scenario, not measured plate profile or H100 prediction; initialization excluded"
+  },
+  {
+    "rings": 6,
+    "measured_eligible_kernel_speedup": 4.636926567621787,
+    "assumed_original_runtime_fraction": 0.4,
+    "projected_full_speedup": 1.4571650963110019,
+    "projected_runtime_reduction_percent": 31.37359640773535,
+    "qualification": "Amdahl scenario, not measured plate profile or H100 prediction; initialization excluded"
+  },
+  {
+    "rings": 6,
+    "measured_eligible_kernel_speedup": 4.636926567621787,
+    "assumed_original_runtime_fraction": 0.6,
+    "projected_full_speedup": 1.888944945213314,
+    "projected_runtime_reduction_percent": 47.060394611603016,
+    "qualification": "Amdahl scenario, not measured plate profile or H100 prediction; initialization excluded"
+  },
+  {
+    "rings": 8,
+    "measured_eligible_kernel_speedup": 4.59455292261235,
+    "assumed_original_runtime_fraction": 0.2,
+    "projected_full_speedup": 1.185494563689999,
+    "projected_runtime_reduction_percent": 15.647019342933477,
+    "qualification": "Amdahl scenario, not measured plate profile or H100 prediction; initialization excluded"
+  },
+  {
+    "rings": 8,
+    "measured_eligible_kernel_speedup": 4.59455292261235,
+    "assumed_original_runtime_fraction": 0.4,
+    "projected_full_speedup": 1.4554777793266926,
+    "projected_runtime_reduction_percent": 31.294038685866965,
+    "qualification": "Amdahl scenario, not measured plate profile or H100 prediction; initialization excluded"
+  },
+  {
+    "rings": 8,
+    "measured_eligible_kernel_speedup": 4.59455292261235,
+    "assumed_original_runtime_fraction": 0.6,
+    "projected_full_speedup": 1.8846964580311476,
+    "projected_runtime_reduction_percent": 46.94105802880044,
+    "qualification": "Amdahl scenario, not measured plate profile or H100 prediction; initialization excluded"
+  }
+]

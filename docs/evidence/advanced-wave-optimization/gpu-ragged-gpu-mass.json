@@ -1,0 +1,306 @@
+{
+  "cases": [
+    {
+      "rings": 6,
+      "variant": "warp_padded",
+      "timing": {
+        "median_ms": 2.024610678354899,
+        "samples_ms": [
+          2.0173226992289224,
+          2.024610678354899,
+          2.0510692596435547
+        ]
+      },
+      "cpu_relative_error": 8.885771491749312e-16,
+      "graph_relative_error": 8.885771491749312e-16,
+      "setup_seconds": 0.12235629998031072,
+      "report": {
+        "scalar_rows": 9678,
+        "rhs_columns": 6,
+        "lower_nnz": 299094,
+        "upper_nnz": 299040,
+        "factor_bytes": 27881904,
+        "approximation": false,
+        "thickness_condensation": "verified consistent Kronecker mass",
+        "dense_spatial_inverse": false,
+        "extra_gpu_bytes": 35088696,
+        "shared_factors": true
+      },
+      "fields": [
+        {
+          "frequency_hz": 50000,
+          "mode": "S0",
+          "acceleration_relative_error": 1.9445160016737126e-15,
+          "port_curvature_relative_errors": [
+            1.4721202107563674e-15,
+            1.4154788364483037e-15,
+            1.0889409736121571e-15
+          ]
+        },
+        {
+          "frequency_hz": 50000,
+          "mode": "A0",
+          "acceleration_relative_error": 1.928121703822929e-15,
+          "port_curvature_relative_errors": [
+            3.792817063612465e-14,
+            6.480800869140755e-15,
+            1.296160173828139e-14
+          ]
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "S0",
+          "acceleration_relative_error": 1.883139553660445e-15,
+          "port_curvature_relative_errors": [
+            1.2584418964377965e-15,
+            1.1304258971124644e-15,
+            1.0450791115772743e-15
+          ]
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "A0",
+          "acceleration_relative_error": 1.890557238628782e-15,
+          "port_curvature_relative_errors": [
+            5.311760902885816e-14,
+            1.965384947812861e-14,
+            3.861479535604707e-14
+          ]
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "S0",
+          "acceleration_relative_error": 1.8550066031030226e-15,
+          "port_curvature_relative_errors": [
+            1.7575020817492603e-15,
+            1.7029541210017865e-15,
+            1.9039605885616977e-15
+          ]
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "A0",
+          "acceleration_relative_error": 1.8756596820442434e-15,
+          "port_curvature_relative_errors": [
+            8.21263415873327e-14,
+            5.1021229676819445e-14,
+            3.3146633398367667e-14
+          ]
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "S0",
+          "acceleration_relative_error": 1.854841193830943e-15,
+          "port_curvature_relative_errors": [
+            2.036454416229705e-15,
+            2.6383636420633516e-15,
+            2.1600508429482323e-15
+          ]
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "A0",
+          "acceleration_relative_error": 1.837300374348195e-15,
+          "port_curvature_relative_errors": [
+            9.80450937628286e-15,
+            5.752742787133088e-15,
+            6.371066664948342e-15
+          ]
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "S0",
+          "acceleration_relative_error": 1.959090503373339e-15,
+          "port_curvature_relative_errors": [
+            1.5573685976510187e-15,
+            1.8167520938343328e-15,
+            1.7098277988185919e-15
+          ]
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "A0",
+          "acceleration_relative_error": 1.888063210349569e-15,
+          "port_curvature_relative_errors": [
+            1.0320613235154577e-14,
+            6.751740481656634e-15,
+            1.1903427513479094e-14
+          ]
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "S0",
+          "acceleration_relative_error": 1.8673386435042538e-15,
+          "port_curvature_relative_errors": [
+            1.9201282698387882e-15,
+            1.7293003010282954e-15,
+            1.6641111671936184e-15
+          ]
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "A0",
+          "acceleration_relative_error": 1.90790291531804e-15,
+          "port_curvature_relative_errors": [
+            1.7948462098848797e-14,
+            1.704499732010358e-14,
+            1.1856021289280869e-14
+          ]
+        }
+      ],
+      "qualification": "Manufactured inertia M*a on bounded regional support; voltage curvature, not propagated voltage"
+    },
+    {
+      "rings": 6,
+      "variant": "ragged",
+      "timing": {
+        "median_ms": 2.587597370147705,
+        "samples_ms": [
+          2.5865813891092935,
+          2.621269385019938,
+          2.587597370147705
+        ]
+      },
+      "cpu_relative_error": 8.880115669849495e-16,
+      "graph_relative_error": 8.880115669849495e-16,
+      "setup_seconds": 0.2001923999923747,
+      "report": {
+        "approximation": false,
+        "mass": "unchanged full consistent mass",
+        "host_rhs_columns": 3,
+        "xy_rhs_columns": 18,
+        "shared_xy_factor_count": 1,
+        "original_duplicated_xy_factor_count": 3,
+        "host_scalar_rows": 1803,
+        "xy_scalar_rows": 2625,
+        "factor_bytes": 15953008,
+        "triangular_solves_per_action": 4,
+        "qualification": "Two sequential native solve groups; reduced padding and factor duplication, not an approximate inverse"
+      },
+      "fields": [
+        {
+          "frequency_hz": 50000,
+          "mode": "S0",
+          "acceleration_relative_error": 1.946205492266839e-15,
+          "port_curvature_relative_errors": [
+            1.5207913674317653e-15,
+            1.4163812776215525e-15,
+            1.0421729916969179e-15
+          ]
+        },
+        {
+          "frequency_hz": 50000,
+          "mode": "A0",
+          "acceleration_relative_error": 1.9285897375735803e-15,
+          "port_curvature_relative_errors": [
+            3.636811968482888e-14,
+            6.480800869140755e-15,
+            1.4491511292038313e-14
+          ]
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "S0",
+          "acceleration_relative_error": 1.8851509531188433e-15,
+          "port_curvature_relative_errors": [
+            1.3383542778750455e-15,
+            1.0759748000870904e-15,
+            1.1823720426763252e-15
+          ]
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "A0",
+          "acceleration_relative_error": 1.8904411849851073e-15,
+          "port_curvature_relative_errors": [
+            5.286904832464329e-14,
+            1.5589344330515375e-14,
+            3.572671069588874e-14
+          ]
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "S0",
+          "acceleration_relative_error": 1.854256824009559e-15,
+          "port_curvature_relative_errors": [
+            1.9474025412570707e-15,
+            1.75750208174926e-15,
+            1.9039605885616977e-15
+          ]
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "A0",
+          "acceleration_relative_error": 1.8770498842594426e-15,
+          "port_curvature_relative_errors": [
+            8.105446644090987e-14,
+            5.4570796653291224e-14,
+            3.3146633398367667e-14
+          ]
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "S0",
+          "acceleration_relative_error": 1.8566503491316498e-15,
+          "port_curvature_relative_errors": [
+            2.036656472094045e-15,
+            2.6405396474647444e-15,
+            1.9205266622093823e-15
+          ]
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "A0",
+          "acceleration_relative_error": 1.8391837541688835e-15,
+          "port_curvature_relative_errors": [
+            8.427798830663757e-15,
+            7.508623297798241e-15,
+            4.8131361828768565e-15
+          ]
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "S0",
+          "acceleration_relative_error": 1.960545164843353e-15,
+          "port_curvature_relative_errors": [
+            1.5573685976510187e-15,
+            1.8167520938343328e-15,
+            1.7435288678375155e-15
+          ]
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "A0",
+          "acceleration_relative_error": 1.887244356213962e-15,
+          "port_curvature_relative_errors": [
+            8.784473876829968e-15,
+            6.813489301358024e-15,
+            1.0254745647063433e-14
+          ]
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "S0",
+          "acceleration_relative_error": 1.8668668332169153e-15,
+          "port_curvature_relative_errors": [
+            1.9201282698387882e-15,
+            1.7293003010282954e-15,
+            1.6641111671936184e-15
+          ]
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "A0",
+          "acceleration_relative_error": 1.9082822145585364e-15,
+          "port_curvature_relative_errors": [
+            1.942313381875465e-14,
+            1.688352629166976e-14,
+            1.3008569304045312e-14
+          ]
+        }
+      ],
+      "qualification": "Manufactured inertia M*a on bounded regional support; voltage curvature, not propagated voltage"
+    }
+  ],
+  "full_plate_simulations": 0
+}

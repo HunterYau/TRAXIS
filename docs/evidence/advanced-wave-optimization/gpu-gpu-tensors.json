@@ -1,0 +1,417 @@
+{
+  "device": {
+    "gpu": "NVIDIA GeForce RTX 3060 Ti",
+    "cupy": "14.2.0",
+    "free_gpu_bytes": 7486832640,
+    "available_ram_bytes": 6296231936
+  },
+  "cases": [
+    {
+      "rings": 6,
+      "batches": 1,
+      "body_nodes": 7875,
+      "elements": 640,
+      "rows": [
+        {
+          "mode": 0,
+          "maximum_relative_error": 1.2298969918023283e-15,
+          "reference": {
+            "median_ms": 0.6852266788482666,
+            "samples_ms": [
+              0.6845866839090983,
+              0.7173853715260824,
+              0.6852266788482666
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.44198401769002277,
+            "samples_ms": [
+              0.4418986638387044,
+              0.44202665487925213,
+              0.44198401769002277
+            ]
+          },
+          "speedup": 1.550342662681612
+        },
+        {
+          "mode": 1,
+          "maximum_relative_error": 1.07389154589647e-15,
+          "reference": {
+            "median_ms": 0.46617599328358966,
+            "samples_ms": [
+              0.46617599328358966,
+              0.47837865352630615,
+              0.46617599328358966
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.2991360028584798,
+            "samples_ms": [
+              0.2990506688753764,
+              0.29947733879089355,
+              0.2991360028584798
+            ]
+          },
+          "speedup": 1.5584081783165897
+        },
+        {
+          "mode": 2,
+          "maximum_relative_error": 1.1532356250323374e-15,
+          "reference": {
+            "median_ms": 0.04113066693147024,
+            "samples_ms": [
+              0.04113066693147024,
+              0.04121600091457367,
+              0.04113066693147024
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.030537332097689312,
+            "samples_ms": [
+              0.03033600002527237,
+              0.030537332097689312,
+              0.030631999174753826
+            ]
+          },
+          "speedup": 1.3468978494877257
+        },
+        {
+          "mode": 3,
+          "maximum_relative_error": 1.060004630106011e-15,
+          "reference": {
+            "median_ms": 0.3630359967549642,
+            "samples_ms": [
+              0.36287999153137207,
+              0.3630359967549642,
+              0.3632213274637858
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.2338026762008667,
+            "samples_ms": [
+              0.23360000054041544,
+              0.2338026762008667,
+              0.23398133118947348
+            ]
+          },
+          "speedup": 1.5527452578988845
+        }
+      ],
+      "reference_device_tensor_bytes": 11129112,
+      "optimized_device_tensor_bytes": 996800,
+      "constructor_seconds_excluding_compilation": 0.03969679999863729,
+      "cpu_component_assembly_seconds": 1.6968608000024687,
+      "prior_compact_mode0": {
+        "median_ms": 0.5731840133666992,
+        "samples_ms": [
+          0.57314133644104,
+          0.5731840133666992,
+          0.5735679864883423
+        ]
+      },
+      "scope": "Fixed isolated PZT action snapshots; no time marching"
+    },
+    {
+      "rings": 6,
+      "batches": 3,
+      "body_nodes": 7875,
+      "elements": 640,
+      "rows": [
+        {
+          "mode": 0,
+          "maximum_relative_error": 1.2322989003935818e-15,
+          "reference": {
+            "median_ms": 1.7720319430033367,
+            "samples_ms": [
+              1.7404160499572754,
+              1.7722387313842773,
+              1.7720319430033367
+            ]
+          },
+          "optimized": {
+            "median_ms": 1.1282347043355305,
+            "samples_ms": [
+              1.1282347043355305,
+              1.1282347043355305,
+              1.165824015935262
+            ]
+          },
+          "speedup": 1.5706235025335158
+        },
+        {
+          "mode": 1,
+          "maximum_relative_error": 1.0647258422082976e-15,
+          "reference": {
+            "median_ms": 1.1901439825693767,
+            "samples_ms": [
+              1.1897173722585042,
+              1.1901439825693767,
+              1.2376320362091064
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.7621359825134277,
+            "samples_ms": [
+              0.7616853713989258,
+              0.7621359825134277,
+              0.7621479829152426
+            ]
+          },
+          "speedup": 1.5615900703761985
+        },
+        {
+          "mode": 2,
+          "maximum_relative_error": 1.1620401760741357e-15,
+          "reference": {
+            "median_ms": 0.09599066774050395,
+            "samples_ms": [
+              0.10995200276374817,
+              0.09599066774050395,
+              0.09560799598693848
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.07098933557669322,
+            "samples_ms": [
+              0.07082666456699371,
+              0.07125333448251088,
+              0.07098933557669322
+            ]
+          },
+          "speedup": 1.3521843381221759
+        },
+        {
+          "mode": 3,
+          "maximum_relative_error": 1.0666238804805497e-15,
+          "reference": {
+            "median_ms": 0.9241173267364502,
+            "samples_ms": [
+              0.9236053625742594,
+              0.9241600036621094,
+              0.9241173267364502
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.5937493244806925,
+            "samples_ms": [
+              0.6106453339258829,
+              0.5937493244806925,
+              0.5936093330383301
+            ]
+          },
+          "speedup": 1.5564098999939167
+        }
+      ],
+      "reference_device_tensor_bytes": 11129112,
+      "optimized_device_tensor_bytes": 996800,
+      "constructor_seconds_excluding_compilation": 0.0381317000137642,
+      "cpu_component_assembly_seconds": 1.6968608000024687,
+      "prior_compact_mode0": null,
+      "scope": "Fixed isolated PZT action snapshots; no time marching"
+    },
+    {
+      "rings": 8,
+      "batches": 1,
+      "body_nodes": 9411,
+      "elements": 768,
+      "rows": [
+        {
+          "mode": 0,
+          "maximum_relative_error": 1.4714896327552147e-15,
+          "reference": {
+            "median_ms": 0.8445320129394531,
+            "samples_ms": [
+              0.8593493302663168,
+              0.8445320129394531,
+              0.843989372253418
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.543989340464274,
+            "samples_ms": [
+              0.5437866846720377,
+              0.544154683748881,
+              0.543989340464274
+            ]
+          },
+          "speedup": 1.5524789736112796
+        },
+        {
+          "mode": 1,
+          "maximum_relative_error": 1.3332122299500336e-15,
+          "reference": {
+            "median_ms": 0.49352534612019855,
+            "samples_ms": [
+              0.4938240051269531,
+              0.49352534612019855,
+              0.4935213327407837
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.3296426733334859,
+            "samples_ms": [
+              0.3296426733334859,
+              0.31679999828338623,
+              0.33487868309020996
+            ]
+          },
+          "speedup": 1.4971524806829828
+        },
+        {
+          "mode": 2,
+          "maximum_relative_error": 1.525119333714467e-15,
+          "reference": {
+            "median_ms": 0.04125600059827169,
+            "samples_ms": [
+              0.04117333392302195,
+              0.04137066751718521,
+              0.04125600059827169
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.031317333380381264,
+            "samples_ms": [
+              0.03127466638882955,
+              0.0315733328461647,
+              0.031317333380381264
+            ]
+          },
+          "speedup": 1.3173535593588086
+        },
+        {
+          "mode": 3,
+          "maximum_relative_error": 1.2874788370819094e-15,
+          "reference": {
+            "median_ms": 0.3836453358332316,
+            "samples_ms": [
+              0.38357333342234295,
+              0.3837013244628906,
+              0.3836453358332316
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.2472920020421346,
+            "samples_ms": [
+              0.24699733654658,
+              0.2472920020421346,
+              0.24742400646209717
+            ]
+          },
+          "speedup": 1.5513859431970816
+        }
+      ],
+      "reference_device_tensor_bytes": 13354776,
+      "optimized_device_tensor_bytes": 1195968,
+      "constructor_seconds_excluding_compilation": 0.04718129997490905,
+      "cpu_component_assembly_seconds": 2.4645974000159185,
+      "prior_compact_mode0": {
+        "median_ms": 0.711286703745524,
+        "samples_ms": [
+          0.7109546661376953,
+          0.7114240328470866,
+          0.711286703745524
+        ]
+      },
+      "scope": "Fixed isolated PZT action snapshots; no time marching"
+    },
+    {
+      "rings": 8,
+      "batches": 3,
+      "body_nodes": 9411,
+      "elements": 768,
+      "rows": [
+        {
+          "mode": 0,
+          "maximum_relative_error": 1.4994440856990146e-15,
+          "reference": {
+            "median_ms": 2.1278719902038574,
+            "samples_ms": [
+              2.1278719902038574,
+              2.0976640383402505,
+              2.151850700378418
+            ]
+          },
+          "optimized": {
+            "median_ms": 1.3490346272786458,
+            "samples_ms": [
+              1.3484800656636555,
+              1.3494186401367188,
+              1.3490346272786458
+            ]
+          },
+          "speedup": 1.577329408138566
+        },
+        {
+          "mode": 1,
+          "maximum_relative_error": 1.3191819037107511e-15,
+          "reference": {
+            "median_ms": 1.441109339396159,
+            "samples_ms": [
+              1.441109339396159,
+              1.4568773905436199,
+              1.4365013440450032
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.9105426470438639,
+            "samples_ms": [
+              0.9102506637573242,
+              0.9107200304667155,
+              0.9105426470438639
+            ]
+          },
+          "speedup": 1.5826928525257047
+        },
+        {
+          "mode": 2,
+          "maximum_relative_error": 1.5032823321624464e-15,
+          "reference": {
+            "median_ms": 0.11396267016728719,
+            "samples_ms": [
+              0.11387733618418376,
+              0.11425999800364177,
+              0.11396267016728719
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.08447999755541484,
+            "samples_ms": [
+              0.08422399560610454,
+              0.08452266454696655,
+              0.08447999755541484
+            ]
+          },
+          "speedup": 1.3489899794626903
+        },
+        {
+          "mode": 3,
+          "maximum_relative_error": 1.304914147162254e-15,
+          "reference": {
+            "median_ms": 1.123413324356079,
+            "samples_ms": [
+              1.1367680231730144,
+              1.1129600207010906,
+              1.123413324356079
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.7088639736175537,
+            "samples_ms": [
+              0.7088639736175537,
+              0.7441066900889078,
+              0.7088212966918945
+            ]
+          },
+          "speedup": 1.5848080395776794
+        }
+      ],
+      "reference_device_tensor_bytes": 13354776,
+      "optimized_device_tensor_bytes": 1195968,
+      "constructor_seconds_excluding_compilation": 0.04666159997577779,
+      "cpu_component_assembly_seconds": 2.4645974000159185,
+      "prior_compact_mode0": null,
+      "scope": "Fixed isolated PZT action snapshots; no time marching"
+    }
+  ],
+  "full_plate_simulations": 0
+}

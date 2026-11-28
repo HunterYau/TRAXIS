@@ -1,0 +1,26 @@
+[
+  {
+    "tile_xy_cells": 1,
+    "thickness_nodes": 6,
+    "minimum_displacement_state_bytes": 15552,
+    "notes": "Three FP64 vector states only; excludes halos, fluxes, PZT factors and solver workspace"
+  },
+  {
+    "tile_xy_cells": 2,
+    "thickness_nodes": 6,
+    "minimum_displacement_state_bytes": 52272,
+    "notes": "Three FP64 vector states only; excludes halos, fluxes, PZT factors and solver workspace"
+  },
+  {
+    "tile_xy_cells": 4,
+    "thickness_nodes": 6,
+    "minimum_displacement_state_bytes": 190512,
+    "notes": "Three FP64 vector states only; excludes halos, fluxes, PZT factors and solver workspace"
+  },
+  {
+    "tile_xy_cells": 8,
+    "thickness_nodes": 6,
+    "minimum_displacement_state_bytes": 726192,
+    "notes": "Three FP64 vector states only; excludes halos, fluxes, PZT factors and solver workspace"
+  }
+]

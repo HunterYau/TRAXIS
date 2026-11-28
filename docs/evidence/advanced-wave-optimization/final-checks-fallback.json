@@ -1,0 +1,34 @@
+{
+  "injected_failure": "MemoryError in sparse setup",
+  "resulting_backend": "exact extruded tensor",
+  "relative_full_action_error": 3.0360122161636975e-16,
+  "reports": [
+    {
+      "inverse_relative_reconstruction": 8.643513641343681e-16,
+      "weight_relative_reconstruction": 1.6584378950276361e-15,
+      "original_geometry_bytes": 829440,
+      "compact_geometry_bytes": 69552,
+      "approximation": false,
+      "precision": "float64",
+      "quadrature": [
+        6,
+        6,
+        3
+      ],
+      "reference_quadrature": [
+        6,
+        6,
+        6
+      ],
+      "displacement_order": [
+        2,
+        2,
+        2
+      ],
+      "maximum_element_metric_reconstruction": 3.524291969370094e-15,
+      "mass": "unchanged consistent bilinear form",
+      "sparse_fallback_reason": "injected sparse setup budget"
+    }
+  ],
+  "original_implementations_retained": true
+}

@@ -1,0 +1,403 @@
+{
+  "cases": [
+    {
+      "rings": 6,
+      "assembly_seconds": 1.3974327000032645,
+      "rows": [
+        {
+          "batches": 1,
+          "mode": 0,
+          "maximum_relative_error": 3.803378419098791e-16,
+          "reference": {
+            "median_ms": 0.7024199962615967,
+            "samples_ms": [
+              0.6999039649963379,
+              0.7057066758473715,
+              0.7024199962615967
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.18068265914916992,
+            "samples_ms": [
+              0.18026665846506754,
+              0.18068265914916992,
+              0.18069332838058472
+            ]
+          },
+          "speedup": 3.8875894320422044,
+          "device_core_bytes": 75810752,
+          "constructor_seconds": 0.06535630000871606
+        },
+        {
+          "batches": 1,
+          "mode": 1,
+          "maximum_relative_error": 3.2781441473835455e-16,
+          "reference": {
+            "median_ms": 0.43886931737263996,
+            "samples_ms": [
+              0.4386560122172038,
+              0.4392106533050537,
+              0.43886931737263996
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.09070932865142822,
+            "samples_ms": [
+              0.09045333663622539,
+              0.09070932865142822,
+              0.09156266848246257
+            ]
+          },
+          "speedup": 4.838193864923174,
+          "device_core_bytes": 75810752,
+          "constructor_seconds": 0.06535630000871606
+        },
+        {
+          "batches": 1,
+          "mode": 2,
+          "maximum_relative_error": 4.0707675177458116e-16,
+          "reference": {
+            "median_ms": 0.03899733225504557,
+            "samples_ms": [
+              0.03874133278926214,
+              0.03950133423010508,
+              0.03899733225504557
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.026658666630585987,
+            "samples_ms": [
+              0.0264533335963885,
+              0.02739199995994568,
+              0.026658666630585987
+            ]
+          },
+          "speedup": 1.4628388131874233,
+          "device_core_bytes": 75810752,
+          "constructor_seconds": 0.06535630000871606
+        },
+        {
+          "batches": 1,
+          "mode": 3,
+          "maximum_relative_error": 3.229836113329233e-16,
+          "reference": {
+            "median_ms": 0.34175999959309894,
+            "samples_ms": [
+              0.3413333495457967,
+              0.3423573176066081,
+              0.34175999959309894
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.06748666862646739,
+            "samples_ms": [
+              0.06664533416430156,
+              0.06754133105278015,
+              0.06748666862646739
+            ]
+          },
+          "speedup": 5.064111276327917,
+          "device_core_bytes": 75810752,
+          "constructor_seconds": 0.06535630000871606
+        },
+        {
+          "batches": 3,
+          "mode": 0,
+          "maximum_relative_error": 3.8241493355529403e-16,
+          "reference": {
+            "median_ms": 1.7771520614624023,
+            "samples_ms": [
+              1.7771520614624023,
+              1.82121737798055,
+              1.768405278523763
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.4119466543197632,
+            "samples_ms": [
+              0.41122134526570636,
+              0.41198933124542236,
+              0.4119466543197632
+            ]
+          },
+          "speedup": 4.314034457682312,
+          "device_core_bytes": 75810752,
+          "constructor_seconds": 0.05109780002385378
+        },
+        {
+          "batches": 3,
+          "mode": 1,
+          "maximum_relative_error": 3.3435691005869183e-16,
+          "reference": {
+            "median_ms": 1.193002700805664,
+            "samples_ms": [
+              1.1908693313598633,
+              1.193002700805664,
+              1.2241493066151936
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.2330346703529358,
+            "samples_ms": [
+              0.23296000560124716,
+              0.2330346703529358,
+              0.23321600755055746
+            ]
+          },
+          "speedup": 5.119421496375784,
+          "device_core_bytes": 75810752,
+          "constructor_seconds": 0.05109780002385378
+        },
+        {
+          "batches": 3,
+          "mode": 2,
+          "maximum_relative_error": 4.07522302442609e-16,
+          "reference": {
+            "median_ms": 0.09574400385220845,
+            "samples_ms": [
+              0.09574400385220845,
+              0.0958666702111562,
+              0.09569999575614929
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.06284800171852112,
+            "samples_ms": [
+              0.06263466676076253,
+              0.06284800171852112,
+              0.0635560005903244
+            ]
+          },
+          "speedup": 1.5234216082321832,
+          "device_core_bytes": 75810752,
+          "constructor_seconds": 0.05109780002385378
+        },
+        {
+          "batches": 3,
+          "mode": 3,
+          "maximum_relative_error": 3.2199843402969945e-16,
+          "reference": {
+            "median_ms": 0.9392213026682535,
+            "samples_ms": [
+              0.9577813148498535,
+              0.9392213026682535,
+              0.9251346588134766
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.17386666933695474,
+            "samples_ms": [
+              0.17309866348902384,
+              0.1742080052693685,
+              0.17386666933695474
+            ]
+          },
+          "speedup": 5.4019629308481,
+          "device_core_bytes": 75810752,
+          "constructor_seconds": 0.05109780002385378
+        }
+      ],
+      "qualification": "FP64 sparse Ke/B/Bt/D/M actions, original quadrature, no dense electrical Schur or inverse"
+    },
+    {
+      "rings": 8,
+      "assembly_seconds": 1.6296849999926053,
+      "rows": [
+        {
+          "batches": 1,
+          "mode": 0,
+          "maximum_relative_error": 3.608709349890762e-16,
+          "reference": {
+            "median_ms": 0.8555520375569662,
+            "samples_ms": [
+              5.152170817057292,
+              0.8555520375569662,
+              0.8436053593953451
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.2164799968401591,
+            "samples_ms": [
+              0.21576533714930216,
+              0.23522132635116577,
+              0.2164799968401591
+            ]
+          },
+          "speedup": 3.952106661331275,
+          "device_core_bytes": 90901220,
+          "constructor_seconds": 0.07111029999214225
+        },
+        {
+          "batches": 1,
+          "mode": 1,
+          "maximum_relative_error": 3.356379825000541e-16,
+          "reference": {
+            "median_ms": 0.5887146790822347,
+            "samples_ms": [
+              0.5887146790822347,
+              0.5945599873860677,
+              0.5737386544545492
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.11315199732780457,
+            "samples_ms": [
+              0.11281067132949829,
+              0.1131879985332489,
+              0.11315199732780457
+            ]
+          },
+          "speedup": 5.202865994284763,
+          "device_core_bytes": 90901220,
+          "constructor_seconds": 0.07111029999214225
+        },
+        {
+          "batches": 1,
+          "mode": 2,
+          "maximum_relative_error": 4.0049434628344773e-16,
+          "reference": {
+            "median_ms": 0.048469334840774536,
+            "samples_ms": [
+              0.047872001926104225,
+              0.048895999789237976,
+              0.048469334840774536
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.032511999209721885,
+            "samples_ms": [
+              0.032255999743938446,
+              0.03268266717592875,
+              0.032511999209721885
+            ]
+          },
+          "speedup": 1.4908137308972687,
+          "device_core_bytes": 90901220,
+          "constructor_seconds": 0.07111029999214225
+        },
+        {
+          "batches": 1,
+          "mode": 3,
+          "maximum_relative_error": 3.2114716433431896e-16,
+          "reference": {
+            "median_ms": 0.4471840063730876,
+            "samples_ms": [
+              0.4569600025812785,
+              0.4471840063730876,
+              0.44633599122365314
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.08332799871762593,
+            "samples_ms": [
+              0.08332799871762593,
+              0.08422399560610454,
+              0.07346933086713155
+            ]
+          },
+          "speedup": 5.366551618363746,
+          "device_core_bytes": 90901220,
+          "constructor_seconds": 0.07111029999214225
+        },
+        {
+          "batches": 3,
+          "mode": 0,
+          "maximum_relative_error": 3.6353856666717237e-16,
+          "reference": {
+            "median_ms": 2.1120786666870117,
+            "samples_ms": [
+              2.1568427085876465,
+              2.1120786666870117,
+              2.0971946716308594
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.49399467309316,
+            "samples_ms": [
+              0.4936533371607463,
+              0.49399467309316,
+              0.49484801292419434
+            ]
+          },
+          "speedup": 4.275508991751224,
+          "device_core_bytes": 90901220,
+          "constructor_seconds": 0.0569213000126183
+        },
+        {
+          "batches": 3,
+          "mode": 1,
+          "maximum_relative_error": 3.300240352634412e-16,
+          "reference": {
+            "median_ms": 1.423317273457845,
+            "samples_ms": [
+              1.423232078552246,
+              1.4572374025980632,
+              1.423317273457845
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.2773759961128235,
+            "samples_ms": [
+              0.27690666913986206,
+              0.27818665901819867,
+              0.2773759961128235
+            ]
+          },
+          "speedup": 5.131364261523577,
+          "device_core_bytes": 90901220,
+          "constructor_seconds": 0.0569213000126183
+        },
+        {
+          "batches": 3,
+          "mode": 2,
+          "maximum_relative_error": 3.9854388116916533e-16,
+          "reference": {
+            "median_ms": 0.11443199714024861,
+            "samples_ms": [
+              0.11400533715883891,
+              0.11443199714024861,
+              0.11447466413180034
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.07392400006453197,
+            "samples_ms": [
+              0.07381333410739899,
+              0.07479199767112732,
+              0.07392400006453197
+            ]
+          },
+          "speedup": 1.547968143503533,
+          "device_core_bytes": 90901220,
+          "constructor_seconds": 0.0569213000126183
+        },
+        {
+          "batches": 3,
+          "mode": 3,
+          "maximum_relative_error": 3.274658374998122e-16,
+          "reference": {
+            "median_ms": 1.1055786609649658,
+            "samples_ms": [
+              1.105237325032552,
+              1.1055786609649658,
+              1.1383466720581055
+            ]
+          },
+          "optimized": {
+            "median_ms": 0.20632533232371011,
+            "samples_ms": [
+              0.20595200856526694,
+              0.20744532346725464,
+              0.20632533232371011
+            ]
+          },
+          "speedup": 5.358424234743942,
+          "device_core_bytes": 90901220,
+          "constructor_seconds": 0.0569213000126183
+        }
+      ],
+      "qualification": "FP64 sparse Ke/B/Bt/D/M actions, original quadrature, no dense electrical Schur or inverse"
+    }
+  ],
+  "full_plate_simulations": 0
+}

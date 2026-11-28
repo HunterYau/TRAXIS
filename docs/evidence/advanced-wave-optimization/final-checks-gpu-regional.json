@@ -1,0 +1,635 @@
+{
+  "cases": [
+    {
+      "variant": "original_reference",
+      "regional_dofs": 46620,
+      "pzt_mesh": [
+        2,
+        16,
+        1
+      ],
+      "action_pair_ms": 13.690832138061523,
+      "samples_ms": [
+        14.933504104614258,
+        13.660672187805176,
+        13.690832138061523,
+        13.623680114746094,
+        13.773183822631836
+      ],
+      "full_local_relative_errors": [
+        0.0,
+        0.0
+      ],
+      "graph_relative_errors": [
+        4.427985038820632e-17,
+        4.935717615197325e-17
+      ],
+      "fields": [
+        {
+          "frequency_hz": 50000,
+          "mode": "S0",
+          "acceleration_relative_error": 0.0
+        },
+        {
+          "frequency_hz": 50000,
+          "mode": "A0",
+          "acceleration_relative_error": 0.0
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "S0",
+          "acceleration_relative_error": 0.0
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "A0",
+          "acceleration_relative_error": 0.0
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "S0",
+          "acceleration_relative_error": 0.0
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "A0",
+          "acceleration_relative_error": 0.0
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "S0",
+          "acceleration_relative_error": 0.0
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "A0",
+          "acceleration_relative_error": 0.0
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "S0",
+          "acceleration_relative_error": 0.0
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "A0",
+          "acceleration_relative_error": 0.0
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "S0",
+          "acceleration_relative_error": 0.0
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "A0",
+          "acceleration_relative_error": 0.0
+        }
+      ],
+      "core_reports": [],
+      "ragged_report": null,
+      "component_setup_and_checks_seconds": 3.11626080001588,
+      "gpu_pool_used_bytes": 36248576,
+      "qualification": "Independent random and manufactured field operator actions on bounded regional support; no time integration"
+    },
+    {
+      "variant": "original_batched",
+      "regional_dofs": 46620,
+      "pzt_mesh": [
+        2,
+        16,
+        1
+      ],
+      "action_pair_ms": 6.901887893676758,
+      "samples_ms": [
+        6.938496112823486,
+        6.901887893676758,
+        6.983039855957031,
+        6.88972806930542,
+        6.7521281242370605
+      ],
+      "full_local_relative_errors": [
+        4.7683167055690336e-17,
+        4.5478612120587183e-17
+      ],
+      "graph_relative_errors": [
+        4.0398332057978794e-17,
+        4.7305905803919665e-17
+      ],
+      "fields": [
+        {
+          "frequency_hz": 50000,
+          "mode": "S0",
+          "acceleration_relative_error": 2.8656220922021357e-16
+        },
+        {
+          "frequency_hz": 50000,
+          "mode": "A0",
+          "acceleration_relative_error": 3.2718265932354067e-16
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "S0",
+          "acceleration_relative_error": 3.3480347743782613e-16
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "A0",
+          "acceleration_relative_error": 2.7115672024215974e-16
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "S0",
+          "acceleration_relative_error": 2.2366964375111063e-16
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "A0",
+          "acceleration_relative_error": 1.564332380725792e-16
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "S0",
+          "acceleration_relative_error": 2.9924713967325894e-16
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "A0",
+          "acceleration_relative_error": 8.484516285965813e-17
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "S0",
+          "acceleration_relative_error": 2.233473958407286e-16
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "A0",
+          "acceleration_relative_error": 6.89283072438852e-17
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "S0",
+          "acceleration_relative_error": 1.9301774143658517e-16
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "A0",
+          "acceleration_relative_error": 6.453283856815084e-17
+        }
+      ],
+      "core_reports": [],
+      "ragged_report": null,
+      "component_setup_and_checks_seconds": 0.6753580999793485,
+      "gpu_pool_used_bytes": 58866688,
+      "qualification": "Independent random and manufactured field operator actions on bounded regional support; no time integration"
+    },
+    {
+      "variant": "prior_exact_warp",
+      "regional_dofs": 46620,
+      "pzt_mesh": [
+        2,
+        16,
+        1
+      ],
+      "action_pair_ms": 2.733556032180786,
+      "samples_ms": [
+        2.732032060623169,
+        2.8153600692749023,
+        2.734463930130005,
+        2.7335479259490967,
+        2.733556032180786
+      ],
+      "full_local_relative_errors": [
+        2.8874015539560063e-16,
+        3.36121073957701e-16
+      ],
+      "graph_relative_errors": [
+        2.96308559823307e-17,
+        3.841849314060758e-17
+      ],
+      "fields": [
+        {
+          "frequency_hz": 50000,
+          "mode": "S0",
+          "acceleration_relative_error": 1.7725037892518444e-14
+        },
+        {
+          "frequency_hz": 50000,
+          "mode": "A0",
+          "acceleration_relative_error": 4.720104705752019e-15
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "S0",
+          "acceleration_relative_error": 8.596057413674668e-15
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "A0",
+          "acceleration_relative_error": 2.535768735600307e-15
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "S0",
+          "acceleration_relative_error": 5.744719332269115e-15
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "A0",
+          "acceleration_relative_error": 1.3102018115545391e-15
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "S0",
+          "acceleration_relative_error": 4.220168839387225e-15
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "A0",
+          "acceleration_relative_error": 6.825022800781706e-16
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "S0",
+          "acceleration_relative_error": 3.625650809204908e-15
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "A0",
+          "acceleration_relative_error": 4.551522951036943e-16
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "S0",
+          "acceleration_relative_error": 3.079304620054359e-15
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "A0",
+          "acceleration_relative_error": 3.602316080165086e-16
+        }
+      ],
+      "core_reports": [],
+      "ragged_report": null,
+      "component_setup_and_checks_seconds": 1.0389033999817912,
+      "gpu_pool_used_bytes": 46328320,
+      "qualification": "Independent random and manufactured field operator actions on bounded regional support; no time integration"
+    },
+    {
+      "variant": "new_extruded_warp",
+      "regional_dofs": 46620,
+      "pzt_mesh": [
+        2,
+        16,
+        1
+      ],
+      "action_pair_ms": 2.582871913909912,
+      "samples_ms": [
+        2.579200029373169,
+        2.5799639225006104,
+        2.582871913909912,
+        2.6136279106140137,
+        2.636672019958496
+      ],
+      "full_local_relative_errors": [
+        3.0425398685402146e-16,
+        3.515760000439331e-16
+      ],
+      "graph_relative_errors": [
+        3.585942347076647e-17,
+        3.858394081211428e-17
+      ],
+      "fields": [
+        {
+          "frequency_hz": 50000,
+          "mode": "S0",
+          "acceleration_relative_error": 1.7990406182847854e-14
+        },
+        {
+          "frequency_hz": 50000,
+          "mode": "A0",
+          "acceleration_relative_error": 1.0876874524097744e-14
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "S0",
+          "acceleration_relative_error": 8.844071948615177e-15
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "A0",
+          "acceleration_relative_error": 6.2858749298848985e-15
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "S0",
+          "acceleration_relative_error": 5.990501774677287e-15
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "A0",
+          "acceleration_relative_error": 3.3979846590740674e-15
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "S0",
+          "acceleration_relative_error": 4.509937951076916e-15
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "A0",
+          "acceleration_relative_error": 1.7508383792665066e-15
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "S0",
+          "acceleration_relative_error": 3.937324755158962e-15
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "A0",
+          "acceleration_relative_error": 1.1260873083238408e-15
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "S0",
+          "acceleration_relative_error": 3.419046514048505e-15
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "A0",
+          "acceleration_relative_error": 8.723343786746045e-16
+        }
+      ],
+      "core_reports": [
+        {
+          "inverse_relative_reconstruction": 8.643513641343681e-16,
+          "weight_relative_reconstruction": 1.6584378950276361e-15,
+          "original_geometry_bytes": 829440,
+          "compact_geometry_bytes": 69552,
+          "approximation": false,
+          "precision": "float64",
+          "quadrature": [
+            6,
+            6,
+            3
+          ],
+          "reference_quadrature": [
+            6,
+            6,
+            6
+          ],
+          "displacement_order": [
+            2,
+            2,
+            2
+          ],
+          "maximum_element_metric_reconstruction": 3.524291969370094e-15,
+          "mass": "unchanged consistent bilinear form"
+        }
+      ],
+      "ragged_report": null,
+      "component_setup_and_checks_seconds": 0.5200069000129588,
+      "gpu_pool_used_bytes": 46407680,
+      "qualification": "Independent random and manufactured field operator actions on bounded regional support; no time integration"
+    },
+    {
+      "variant": "new_sparse_warp",
+      "regional_dofs": 46620,
+      "pzt_mesh": [
+        2,
+        16,
+        1
+      ],
+      "action_pair_ms": 2.4128000736236572,
+      "samples_ms": [
+        2.412031888961792,
+        2.417407989501953,
+        2.4128000736236572,
+        2.442751884460449,
+        2.412031888961792
+      ],
+      "full_local_relative_errors": [
+        2.876680344056102e-16,
+        3.3481747817292946e-16
+      ],
+      "graph_relative_errors": [
+        1.948084582682405e-17,
+        2.0127013145969588e-17
+      ],
+      "fields": [
+        {
+          "frequency_hz": 50000,
+          "mode": "S0",
+          "acceleration_relative_error": 4.502831172127913e-14
+        },
+        {
+          "frequency_hz": 50000,
+          "mode": "A0",
+          "acceleration_relative_error": 4.497007093813173e-14
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "S0",
+          "acceleration_relative_error": 2.2711842430814322e-14
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "A0",
+          "acceleration_relative_error": 2.102122983049825e-14
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "S0",
+          "acceleration_relative_error": 1.4993166681767035e-14
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "A0",
+          "acceleration_relative_error": 9.233538291826293e-15
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "S0",
+          "acceleration_relative_error": 1.1259378478443057e-14
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "A0",
+          "acceleration_relative_error": 4.1573685800943424e-15
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "S0",
+          "acceleration_relative_error": 8.94596248270529e-15
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "A0",
+          "acceleration_relative_error": 2.3489165621269813e-15
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "S0",
+          "acceleration_relative_error": 7.384113434580581e-15
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "A0",
+          "acceleration_relative_error": 1.654338563198198e-15
+        }
+      ],
+      "core_reports": [
+        {
+          "precision": "float64",
+          "electrical_schur": "unchanged implicit LU",
+          "stored_dense_inverse": false,
+          "stored_dense_schur": false,
+          "device_bytes": 5078832,
+          "nnz": [
+            253216,
+            84278,
+            84278
+          ],
+          "assembly_seconds": 0.0956871000234969,
+          "quadrature": [
+            6,
+            6,
+            6
+          ],
+          "includes_diagnostic_dielectric_and_mass": false
+        }
+      ],
+      "ragged_report": null,
+      "component_setup_and_checks_seconds": 0.5046351999917533,
+      "gpu_pool_used_bytes": 51408896,
+      "qualification": "Independent random and manufactured field operator actions on bounded regional support; no time integration"
+    },
+    {
+      "variant": "new_sparse_ragged",
+      "regional_dofs": 46620,
+      "pzt_mesh": [
+        2,
+        16,
+        1
+      ],
+      "action_pair_ms": 2.8481199741363525,
+      "samples_ms": [
+        2.958336114883423,
+        2.8481199741363525,
+        2.846719980239868,
+        2.846683979034424,
+        2.8738160133361816
+      ],
+      "full_local_relative_errors": [
+        2.874664132020388e-16,
+        3.3480672084740835e-16
+      ],
+      "graph_relative_errors": [
+        1.760693027598706e-17,
+        1.9151044652634222e-17
+      ],
+      "fields": [
+        {
+          "frequency_hz": 50000,
+          "mode": "S0",
+          "acceleration_relative_error": 4.502781230801471e-14
+        },
+        {
+          "frequency_hz": 50000,
+          "mode": "A0",
+          "acceleration_relative_error": 4.4969615008136504e-14
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "S0",
+          "acceleration_relative_error": 2.2711574075624753e-14
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "A0",
+          "acceleration_relative_error": 2.101947086702312e-14
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "S0",
+          "acceleration_relative_error": 1.4992283943359282e-14
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "A0",
+          "acceleration_relative_error": 9.232764229535118e-15
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "S0",
+          "acceleration_relative_error": 1.1260521941560886e-14
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "A0",
+          "acceleration_relative_error": 4.158459872199001e-15
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "S0",
+          "acceleration_relative_error": 8.943281180992293e-15
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "A0",
+          "acceleration_relative_error": 2.3490777478001777e-15
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "S0",
+          "acceleration_relative_error": 7.383931672526715e-15
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "A0",
+          "acceleration_relative_error": 1.6547512204748062e-15
+        }
+      ],
+      "core_reports": [
+        {
+          "precision": "float64",
+          "electrical_schur": "unchanged implicit LU",
+          "stored_dense_inverse": false,
+          "stored_dense_schur": false,
+          "device_bytes": 5078832,
+          "nnz": [
+            253216,
+            84278,
+            84278
+          ],
+          "assembly_seconds": 0.09338029997888952,
+          "quadrature": [
+            6,
+            6,
+            6
+          ],
+          "includes_diagnostic_dielectric_and_mass": false
+        }
+      ],
+      "ragged_report": {
+        "approximation": false,
+        "mass": "unchanged full consistent mass",
+        "host_rhs_columns": 3,
+        "xy_rhs_columns": 18,
+        "shared_xy_factor_count": 1,
+        "original_duplicated_xy_factor_count": 3,
+        "host_scalar_rows": 1803,
+        "xy_scalar_rows": 209,
+        "factor_bytes": 7325888,
+        "triangular_solves_per_action": 4,
+        "qualification": "Two sequential native solve groups; reduced padding and factor duplication, not an approximate inverse"
+      },
+      "component_setup_and_checks_seconds": 0.5600411000195891,
+      "gpu_pool_used_bytes": 59322880,
+      "qualification": "Independent random and manufactured field operator actions on bounded regional support; no time integration"
+    }
+  ],
+  "full_plate_simulations": 0
+}
