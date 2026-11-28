@@ -1,0 +1,554 @@
+{
+  "regressions": {
+    "tests": 92,
+    "failures": 0,
+    "errors": 0,
+    "skipped": [
+      [
+        "test_higher_rule_integrates_p2_mass_and_default_rule_exposes_old_error (test_quadratic_mass.NativeMassQuadratureTests.test_higher_rule_integrates_p2_mass_and_default_rule_exposes_old_error)",
+        "set TRAXIS_ELMER_HOME for native mass quadrature regression"
+      ]
+    ],
+    "seconds": 5.103416800004197,
+    "successful": true,
+    "full_simulations_started": 0
+  },
+  "preservation": {
+    "preexisting_tracked_files": 1034,
+    "prior_snapshot_files": 1022,
+    "sha256_changes": [],
+    "git_diff_preexisting": "",
+    "original_audit_branch": "5a0e5d7fcd498edef6bb20a30a41125bb6859535",
+    "preparation_head": "33524992c294a15bd19628c79baaf06cf34a8b32",
+    "full_plate_simulations": 0,
+    "pod_operations": 0,
+    "protected_solver_sha256": {
+      "traxis/local_time.py": "b024e7b5152f6396faeb08dd24905fe143ef06395ac0708596580efffd8e1af5",
+      "traxis/gpu_lts_optimized.py": "15758bfd44777528cb40f3d2dd7f2f1822b99b0ca62d9d494845fcd3967636d9",
+      "traxis/gpu_local_aluminum.py": "9d449af0da4bd38c4874f7199d2b938f3a1b04e9e061dd09487edd07f1c7096b",
+      "traxis/gpu_spectral_solver_optimized.py": "275c3d15d1393ba6d51102c8c63a6d5291c7b1c176f277a7d1e48fd292643255",
+      "traxis/gpu_native_cusparse.py": "ee1794e3c83363011a0db0b59f224876c2c08ab15fcf9341dea7ff2c71a72203",
+      "traxis/spectral_partial.py": "d8635d4052f032eebd5b39db9667d0ac76374dcb48a7086285b9dcf451a4effe",
+      "traxis/spectral_extruded_quadrature.py": "1c656f5b27b4dfef423615f1911bfe18caf2b47814a60124d1a7e3938081dd32",
+      "traxis/gpu_extruded_pzt.py": "d4f01770f54db58c61cddc003da3b35652cafe8317b2e135cdbd0275fc33296c"
+    }
+  },
+  "operator_equivalence": [
+    {
+      "acceleration_relative": 1.2108563365866466e-15,
+      "inverse_mass_relative": 4.939504962017803e-16,
+      "local_acceleration_relative": 1.373788486643466e-15,
+      "limit": 1e-10,
+      "full_trajectory_equivalence_not_claimed": true
+    }
+  ],
+  "gpu_component": {
+    "cases": [
+      {
+        "backend": "reference",
+        "method": "lts2",
+        "screen": {
+          "accepted": true,
+          "positivity_proven_by_local_form_bound": true,
+          "scaled_full_upper": 0.11068513632285053,
+          "upper_of_effective_spectrum": 0.11068513632285053,
+          "threshold": 3.8,
+          "theoretical_limit": 4.0,
+          "method": "assembled-form inequality with roundoff-enclosed element upper",
+          "interval_arithmetic": false,
+          "verification": "analytic per-mesh upper",
+          "formal_global_ritz_bound": null
+        },
+        "statistics": {
+          "method": "lts2",
+          "stages": 3,
+          "H_s": 4.7e-09,
+          "steps": 256,
+          "total_dofs": 8091,
+          "initialization_seconds": 0.09574580000480637,
+          "simulation_seconds": 1.154371300013736,
+          "checkpoint_io_seconds": 0.04000220005400479,
+          "graph_capture_seconds": 0.10522219998529181,
+          "full_actions_per_step": 1,
+          "local_actions_per_step": 1,
+          "peak_gpu_used_bytes": 1196949504,
+          "peak_process_rss_bytes": 624123904,
+          "workspace_forecast_bytes": 918395,
+          "precision": "float64",
+          "graphs": true,
+          "kernel_convention": "unit-source-at-node-zero; G0=0; source lifting direct term retained",
+          "resumed_step": null
+        },
+        "errors": null,
+        "operator_configuration": null
+      },
+      {
+        "backend": "reference",
+        "method": "plain4",
+        "screen": {
+          "accepted": true,
+          "positivity_proven_by_local_form_bound": true,
+          "scaled_full_upper": 0.11068513632285053,
+          "upper_of_effective_spectrum": 0.10966420303928319,
+          "threshold": 3.8,
+          "theoretical_limit": 4.0,
+          "method": "assembled-form inequality with roundoff-enclosed element upper",
+          "interval_arithmetic": false,
+          "verification": "analytic per-mesh upper",
+          "formal_global_ritz_bound": null
+        },
+        "statistics": {
+          "method": "plain4",
+          "stages": 3,
+          "H_s": 4.7e-09,
+          "steps": 256,
+          "total_dofs": 8091,
+          "initialization_seconds": 0.01570640000863932,
+          "simulation_seconds": 1.056397600012133,
+          "checkpoint_io_seconds": 0.03810999990673736,
+          "graph_capture_seconds": 0.08067209998262115,
+          "full_actions_per_step": 2,
+          "local_actions_per_step": 0,
+          "peak_gpu_used_bytes": 1196949504,
+          "peak_process_rss_bytes": 624955392,
+          "workspace_forecast_bytes": 918395,
+          "precision": "float64",
+          "graphs": true,
+          "kernel_convention": "unit-source-at-node-zero; G0=0; source lifting direct term retained",
+          "resumed_step": null
+        },
+        "errors": null,
+        "operator_configuration": null
+      },
+      {
+        "backend": "reference",
+        "method": "cheb4",
+        "screen": {
+          "accepted": true,
+          "positivity_proven_by_local_form_bound": true,
+          "scaled_full_upper": 0.11068513632285053,
+          "upper_of_effective_spectrum": 0.10966656589770087,
+          "threshold": 3.8,
+          "theoretical_limit": 4.0,
+          "method": "assembled-form inequality with roundoff-enclosed element upper",
+          "interval_arithmetic": false,
+          "verification": "analytic per-mesh upper",
+          "formal_global_ritz_bound": null
+        },
+        "statistics": {
+          "method": "cheb4",
+          "stages": 3,
+          "H_s": 4.7e-09,
+          "steps": 256,
+          "total_dofs": 8091,
+          "initialization_seconds": 0.0321807999862358,
+          "simulation_seconds": 1.5688377000042237,
+          "checkpoint_io_seconds": 0.040061900042928755,
+          "graph_capture_seconds": 0.1364233000203967,
+          "full_actions_per_step": 2,
+          "local_actions_per_step": 1,
+          "peak_gpu_used_bytes": 1240989696,
+          "peak_process_rss_bytes": 682999808,
+          "workspace_forecast_bytes": 918395,
+          "precision": "float64",
+          "graphs": true,
+          "kernel_convention": "unit-source-at-node-zero; G0=0; source lifting direct term retained",
+          "resumed_step": null
+        },
+        "errors": null,
+        "operator_configuration": null
+      },
+      {
+        "backend": "exact",
+        "method": "lts2",
+        "screen": {
+          "accepted": true,
+          "positivity_proven_by_local_form_bound": true,
+          "scaled_full_upper": 0.11068513632285053,
+          "upper_of_effective_spectrum": 0.11068513632285053,
+          "threshold": 3.8,
+          "theoretical_limit": 4.0,
+          "method": "assembled-form inequality with roundoff-enclosed element upper",
+          "interval_arithmetic": false,
+          "verification": "analytic per-mesh upper",
+          "formal_global_ritz_bound": null
+        },
+        "statistics": {
+          "method": "lts2",
+          "stages": 3,
+          "H_s": 4.7e-09,
+          "steps": 256,
+          "total_dofs": 8091,
+          "initialization_seconds": 0.004000699991593137,
+          "simulation_seconds": 0.2900147000036668,
+          "checkpoint_io_seconds": 0.03447800001595169,
+          "graph_capture_seconds": 0.025928400020347908,
+          "full_actions_per_step": 1,
+          "local_actions_per_step": 1,
+          "peak_gpu_used_bytes": 1245184000,
+          "peak_process_rss_bytes": 690077696,
+          "workspace_forecast_bytes": 918395,
+          "precision": "float64",
+          "graphs": true,
+          "kernel_convention": "unit-source-at-node-zero; G0=0; source lifting direct term retained",
+          "resumed_step": null
+        },
+        "errors": {
+          "kernel": 4.841282177202002e-15,
+          "state": 2.4576248701240236e-14,
+          "frequencies": {
+            "50000": 1.248818191732335e-13,
+            "100000": 1.3396384553731702e-13,
+            "150000": 1.098215430564701e-13,
+            "200000": 8.723976373685387e-14,
+            "250000": 7.940509206312147e-14,
+            "300000": 5.826569948929562e-14
+          }
+        },
+        "operator_configuration": {
+          "mass": "consistent exact thickness Schur and shared warp RHS",
+          "electrical": "grouped exact native SpSM",
+          "pzt": [
+            {
+              "precision": "float64",
+              "electrical_schur": "unchanged implicit LU",
+              "stored_dense_inverse": false,
+              "stored_dense_schur": false,
+              "device_bytes": 1297872,
+              "nnz": [
+                64666,
+                21545,
+                21545
+              ],
+              "assembly_seconds": 0.012887999997474253,
+              "quadrature": [
+                6,
+                6,
+                3
+              ],
+              "includes_diagnostic_dielectric_and_mass": false
+            }
+          ],
+          "aluminum": "aligned six-stress mapped tensor",
+          "precision": "float64",
+          "approximation": false
+        }
+      },
+      {
+        "backend": "exact",
+        "method": "plain4",
+        "screen": {
+          "accepted": true,
+          "positivity_proven_by_local_form_bound": true,
+          "scaled_full_upper": 0.11068513632285053,
+          "upper_of_effective_spectrum": 0.10966420303928319,
+          "threshold": 3.8,
+          "theoretical_limit": 4.0,
+          "method": "assembled-form inequality with roundoff-enclosed element upper",
+          "interval_arithmetic": false,
+          "verification": "analytic per-mesh upper",
+          "formal_global_ritz_bound": null
+        },
+        "statistics": {
+          "method": "plain4",
+          "stages": 3,
+          "H_s": 4.7e-09,
+          "steps": 256,
+          "total_dofs": 8091,
+          "initialization_seconds": 0.00519890000578016,
+          "simulation_seconds": 0.28497440001228824,
+          "checkpoint_io_seconds": 0.03206070006126538,
+          "graph_capture_seconds": 0.02487779999501072,
+          "full_actions_per_step": 2,
+          "local_actions_per_step": 0,
+          "peak_gpu_used_bytes": 1245184000,
+          "peak_process_rss_bytes": 690122752,
+          "workspace_forecast_bytes": 918395,
+          "precision": "float64",
+          "graphs": true,
+          "kernel_convention": "unit-source-at-node-zero; G0=0; source lifting direct term retained",
+          "resumed_step": null
+        },
+        "errors": {
+          "kernel": 5.734112051244923e-15,
+          "state": 2.4399382958323474e-14,
+          "frequencies": {
+            "50000": 1.1001466776217383e-13,
+            "100000": 1.5133983269850126e-13,
+            "150000": 1.025982009763326e-13,
+            "200000": 7.921457323617987e-14,
+            "250000": 7.329593691420717e-14,
+            "300000": 6.609516432045392e-14
+          }
+        },
+        "operator_configuration": {
+          "mass": "consistent exact thickness Schur and shared warp RHS",
+          "electrical": "grouped exact native SpSM",
+          "pzt": [
+            {
+              "precision": "float64",
+              "electrical_schur": "unchanged implicit LU",
+              "stored_dense_inverse": false,
+              "stored_dense_schur": false,
+              "device_bytes": 1297872,
+              "nnz": [
+                64666,
+                21545,
+                21545
+              ],
+              "assembly_seconds": 0.012887999997474253,
+              "quadrature": [
+                6,
+                6,
+                3
+              ],
+              "includes_diagnostic_dielectric_and_mass": false
+            }
+          ],
+          "aluminum": "aligned six-stress mapped tensor",
+          "precision": "float64",
+          "approximation": false
+        }
+      },
+      {
+        "backend": "exact",
+        "method": "cheb4",
+        "screen": {
+          "accepted": true,
+          "positivity_proven_by_local_form_bound": true,
+          "scaled_full_upper": 0.11068513632285053,
+          "upper_of_effective_spectrum": 0.10966656589770087,
+          "threshold": 3.8,
+          "theoretical_limit": 4.0,
+          "method": "assembled-form inequality with roundoff-enclosed element upper",
+          "interval_arithmetic": false,
+          "verification": "analytic per-mesh upper",
+          "formal_global_ritz_bound": null
+        },
+        "statistics": {
+          "method": "cheb4",
+          "stages": 3,
+          "H_s": 4.7e-09,
+          "steps": 256,
+          "total_dofs": 8091,
+          "initialization_seconds": 0.009152499987976626,
+          "simulation_seconds": 0.4138464000134263,
+          "checkpoint_io_seconds": 0.03780340001685545,
+          "graph_capture_seconds": 0.03837080000084825,
+          "full_actions_per_step": 2,
+          "local_actions_per_step": 1,
+          "peak_gpu_used_bytes": 1245184000,
+          "peak_process_rss_bytes": 691712000,
+          "workspace_forecast_bytes": 918395,
+          "precision": "float64",
+          "graphs": true,
+          "kernel_convention": "unit-source-at-node-zero; G0=0; source lifting direct term retained",
+          "resumed_step": null
+        },
+        "errors": {
+          "kernel": 2.8706998043835706e-15,
+          "state": 2.3101130557092466e-14,
+          "frequencies": {
+            "50000": 1.228168675436463e-13,
+            "100000": 1.2583776920987955e-13,
+            "150000": 1.0458243514240071e-13,
+            "200000": 1.1625538839426046e-13,
+            "250000": 7.968233616021455e-14,
+            "300000": 6.260969315961342e-14
+          }
+        },
+        "operator_configuration": {
+          "mass": "consistent exact thickness Schur and shared warp RHS",
+          "electrical": "grouped exact native SpSM",
+          "pzt": [
+            {
+              "precision": "float64",
+              "electrical_schur": "unchanged implicit LU",
+              "stored_dense_inverse": false,
+              "stored_dense_schur": false,
+              "device_bytes": 1297872,
+              "nnz": [
+                64666,
+                21545,
+                21545
+              ],
+              "assembly_seconds": 0.012887999997474253,
+              "quadrature": [
+                6,
+                6,
+                3
+              ],
+              "includes_diagnostic_dielectric_and_mass": false
+            }
+          ],
+          "aluminum": "aligned six-stress mapped tensor",
+          "precision": "float64",
+          "approximation": false
+        }
+      },
+      {
+        "test": "interrupted/resumed",
+        "resumed_step": 32,
+        "kernel_relative_error": 7.026204168512895e-15
+      }
+    ],
+    "dofs": 8091,
+    "scope": "Independently small Q2 bonded model, 256 steps; no full plate or shortened production run",
+    "full_plate_simulations": 0
+  },
+  "original_executor": {
+    "cases": [
+      {
+        "backend": "reference",
+        "method": "lts2",
+        "screen": {
+          "accepted": true,
+          "positivity_proven_by_local_form_bound": true,
+          "scaled_full_upper": 0.11068513632285053,
+          "upper_of_effective_spectrum": 0.11068513632285053,
+          "threshold": 3.8,
+          "theoretical_limit": 4.0,
+          "method": "assembled-form inequality with roundoff-enclosed element upper",
+          "interval_arithmetic": false,
+          "verification": "analytic per-mesh upper",
+          "formal_global_ritz_bound": null
+        },
+        "statistics": {
+          "method": "lts2",
+          "stages": 3,
+          "H_s": 4.7e-09,
+          "steps": 256,
+          "total_dofs": 8091,
+          "initialization_seconds": 2.0370750000001863,
+          "simulation_seconds": 4.560155899991514,
+          "checkpoint_io_seconds": 0.04407199993147515,
+          "graph_capture_seconds": 0.10893699998268858,
+          "full_actions_per_step": 1,
+          "local_actions_per_step": 1,
+          "peak_gpu_used_bytes": 1196949504,
+          "peak_process_rss_bytes": 651124736,
+          "workspace_forecast_bytes": 918395,
+          "precision": "float64",
+          "graphs": true,
+          "kernel_convention": "unit-source-at-node-zero; G0=0; source lifting direct term retained",
+          "resumed_step": null
+        },
+        "errors": null,
+        "operator_configuration": null
+      },
+      {
+        "test": "actual_original_lts_executor",
+        "relative_error": 8.507347876787223e-15
+      }
+    ],
+    "dofs": 8091,
+    "scope": "Independently small Q2 bonded model, 256 steps; no full plate or shortened production run",
+    "full_plate_simulations": 0
+  },
+  "plans": [
+    {
+      "plan_valid": true,
+      "profiles": [
+        "exact-lts"
+      ],
+      "meshes": [
+        "q2-r6-s64-z1",
+        "q2-r8-s64-z1"
+      ],
+      "full_simulations_started": 0,
+      "projected_gpu_gib": [
+        30.237071191892028,
+        30.242015039548278
+      ],
+      "full_system_accuracy_validated": false,
+      "full_system_stability_already_verified": false
+    },
+    {
+      "plan_valid": true,
+      "profiles": [
+        "exact-lts",
+        "plain4",
+        "cheb4"
+      ],
+      "meshes": [
+        "q2-r6-s64-z1",
+        "q2-r8-s64-z1"
+      ],
+      "full_simulations_started": 0,
+      "projected_gpu_gib": [
+        30.237071191892028,
+        30.242015039548278
+      ],
+      "full_system_accuracy_validated": false,
+      "full_system_stability_already_verified": false
+    }
+  ],
+  "full_plate_simulations": 0,
+  "pod_operations": 0,
+  "full_system_validated": false,
+  "gpu_weighted_ritz": [
+    {
+      "method": "lts2",
+      "max_absolute_eigenvalue_error": 8.326672684688674e-17,
+      "screen": {
+        "endpoints": [
+          {
+            "value": 0.00765951628381661,
+            "residual": 6.99218323103791e-16
+          },
+          {
+            "value": 0.20318943799175498,
+            "residual": 1.2366041182587028e-15
+          }
+        ],
+        "operator_evaluations": 9,
+        "cycles": 1,
+        "weighted_symmetry_relative": 2.465710711945091e-14,
+        "basis_bytes": 1944,
+        "converged": true
+      }
+    },
+    {
+      "method": "plain4",
+      "max_absolute_eigenvalue_error": 1.1475195793586579e-15,
+      "screen": {
+        "endpoints": [
+          {
+            "value": 0.007656493282265971,
+            "residual": 5.50334345664805e-15
+          },
+          {
+            "value": 0.2000510557701824,
+            "residual": 3.514424991941104e-15
+          }
+        ],
+        "operator_evaluations": 9,
+        "cycles": 1,
+        "weighted_symmetry_relative": 1.782146430797137e-13,
+        "basis_bytes": 1944,
+        "converged": true
+      }
+    },
+    {
+      "method": "cheb4",
+      "max_absolute_eigenvalue_error": 7.225123277443402e-16,
+      "screen": {
+        "endpoints": [
+          {
+            "value": 0.007656493680652679,
+            "residual": 8.063258050093964e-15
+          },
+          {
+            "value": 0.20005283428564355,
+            "residual": 1.8352848433883346e-14
+          }
+        ],
+        "operator_evaluations": 9,
+        "cycles": 1,
+        "weighted_symmetry_relative": 2.421391945965865e-13,
+        "basis_bytes": 1944,
+        "converged": true
+      }
+    }
+  ]
+}
