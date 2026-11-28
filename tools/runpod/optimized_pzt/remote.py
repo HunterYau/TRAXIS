@@ -4,6 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3];sys.path.insert(0,str(ROOT))
 from tools.runpod.fourth_order.remote import alive,export,watch,study_root
 from examples.optimized_pzt_convergence import save
+from tools.runpod.quiet_watch import quiet_function
 
 
 def main():
@@ -11,7 +12,7 @@ def main():
     p.add_argument('--python',type=Path,default=Path(sys.executable));p.add_argument('--reuse',type=Path,nargs='*',default=[]);p.add_argument('--allow-numerical-positivity',action='store_true')
     p.add_argument('--host');p.add_argument('--port',type=int);p.add_argument('--key',type=Path);p.add_argument('--known-hosts',type=Path)
     p.add_argument('--remote-project');p.add_argument('--remote-root',default='outputs/simulation-runs/optimized-pzt-methods-001');p.add_argument('--output',type=Path);a=p.parse_args()
-    if a.action=='watch':watch(a);return
+    if a.action=='watch':quiet_function(watch)(a);return
     root=study_root(a.root)
     if a.action=='export':print(json.dumps(export(root)));return
     if a.action=='status':
