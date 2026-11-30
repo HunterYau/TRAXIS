@@ -150,6 +150,8 @@ def main():
     if not evidence.is_relative_to(ROOT/'docs/evidence'):
         raise ValueError('Evidence destination must be in docs/evidence')
     save(evidence, report)
+    # Repository JSON is literal-text; keep Windows newline translation out of it.
+    evidence.write_bytes(evidence.read_bytes().replace(b'\r\n', b'\n'))
     os.environ.setdefault('MPLCONFIGDIR', str(folder/'matplotlib'))
     import matplotlib
     matplotlib.use('Agg')
