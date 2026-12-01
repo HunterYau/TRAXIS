@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "scope": "small harmonic component accuracy verification only",
+  "production_default": false,
+  "case": "defect-floor2p5um-deep16-angular4",
+  "implementation": "traxis.defect_component_transfer_research.SparsePortDefectComponent",
+  "mesh": {
+    "host": {
+      "angular": 4,
+      "grading": "edge3",
+      "z_m": [
+        0.0,
+        0.00012343750000000028,
+        0.00024687500000000013,
+        0.0003703125,
+        0.00049125,
+        0.0004937499999999998,
+        0.0004962500000000001,
+        0.0006171875000000001,
+        0.0007406249999999995,
+        0.0008640625000000002,
+        0.0009874999999999997,
+        0.0011109375,
+        0.001234375,
+        0.0013578124999999999,
+        0.00148125,
+        0.0016046874999999998,
+        0.0017281249999999998,
+        0.0018515624999999997,
+        0.001975,
+        0.0027749999999999997,
+        0.003055,
+        0.0031349999999999998,
+        0.003165,
+        0.0031725,
+        0.003175
+      ],
+      "stacked_component": true,
+      "streamed_component": true
+    },
+    "pzt": {
+      "angular": 4,
+      "grading": "edge3",
+      "z_m": [
+        0.0,
+        2.5e-06,
+        1e-05,
+        4e-05,
+        0.0001,
+        0.0002
+      ]
+    },
+    "method": "nested"
+  },
+  "fixture": {
+    "aluminum_dimensions_m": [
+      0.006,
+      0.006,
+      0.003175
+    ],
+    "pzt_radius_m": 0.0008,
+    "pzt_thickness_m": 0.0002,
+    "backside_recess_radius_m": 0.0008,
+    "backside_recess_depth_m": 0.00049375,
+    "aluminum": {
+      "young_pa": 68900000000.0,
+      "poisson": 0.33,
+      "density_kg_m3": 2700.0
+    },
+    "pzt_profile": "configs/pzt/nce51-noliac-ver1404.json"
+  },
+  "frequencies_hz": [
+    50000,
+    100000,
+    150000,
+    200000,
+    250000,
+    300000
+  ],
+  "incident_modes": [
+    "S0",
+    "A0"
+  ],
+  "precision": "FP64/complex128",
+  "mass": "full consistent",
+  "element_quadrature_per_axis": 6,
+  "threshold_percent": 1,
+  "reference_case": "defect-floor2p5um-deep16-angular5",
+  "transient_timestep_selected": false,
+  "limitations": [
+    "Fixed polynomial disk geometry and finite reflective fixture",
+    "Not a production full-plate configuration",
+    "Recalculate coupled stability and temporal accuracy before any transient use"
+  ],
+  "recommended_launcher_flag": "--isolate-frequencies",
+  "evidence": "docs/evidence/defect-resolution-transfer.json",
+  "validated_scope": "Reference voltage agreement for the stated harmonic component; not a proof of complete PZT edge-strain or full-plate accuracy"
+}
