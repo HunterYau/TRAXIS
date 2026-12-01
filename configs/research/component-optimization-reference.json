@@ -1,0 +1,553 @@
+{
+  "schema": 1,
+  "id": "component-voltage-reference-03d712d",
+  "status": "component_voltage_accuracy_closed",
+  "purpose": "Frozen reference for subsequent component computational optimization",
+  "source_commit": "03d712d",
+  "configuration_path": "configs\\research\\defect-component-accuracy.json",
+  "configuration_sha256": "9e85d089458009415e116f1173b770821a62cd4cd4a56aa81f69286a084d07f5",
+  "case": "defect-floor2p5um-deep16-angular4",
+  "production_default": false,
+  "physical_fixture": {
+    "aluminum_dimensions_m": [
+      0.006,
+      0.006,
+      0.003175
+    ],
+    "pzt_radius_m": 0.0008,
+    "pzt_thickness_m": 0.0002,
+    "backside_recess_radius_m": 0.0008,
+    "backside_recess_depth_m": 0.00049375,
+    "aluminum": {
+      "young_pa": 68900000000.0,
+      "poisson": 0.33,
+      "density_kg_m3": 2700.0
+    },
+    "pzt_profile": "configs/pzt/nce51-noliac-ver1404.json"
+  },
+  "frequencies_hz": [
+    50000,
+    100000,
+    150000,
+    200000,
+    250000,
+    300000
+  ],
+  "incident_modes": [
+    "S0",
+    "A0"
+  ],
+  "nominal_incident_displacement_m": 1e-09,
+  "precision": "FP64/complex128",
+  "mass": "full consistent",
+  "element_quadrature_per_axis": 6,
+  "receiver": "Grounded lower electrode, connected equipotential open upper electrode",
+  "reference_responses": [
+    {
+      "frequency_hz": 50000,
+      "mode": "S0",
+      "intact_voltage_v": {
+        "real": -0.006378035796479795,
+        "imag": 0.0
+      },
+      "recessed_voltage_v": {
+        "real": -0.006011722538130399,
+        "imag": 0.0
+      },
+      "defect_voltage_v": {
+        "real": 0.00036631325834939575,
+        "imag": 0.0
+      }
+    },
+    {
+      "frequency_hz": 50000,
+      "mode": "A0",
+      "intact_voltage_v": {
+        "real": 0.0,
+        "imag": 0.010835168832230513
+      },
+      "recessed_voltage_v": {
+        "real": 0.0,
+        "imag": 0.011292733200090211
+      },
+      "defect_voltage_v": {
+        "real": 0.0,
+        "imag": 0.00045756436785969815
+      }
+    },
+    {
+      "frequency_hz": 100000,
+      "mode": "S0",
+      "intact_voltage_v": {
+        "real": 0.012719880076752378,
+        "imag": 0.0
+      },
+      "recessed_voltage_v": {
+        "real": 0.011934746550770703,
+        "imag": 0.0
+      },
+      "defect_voltage_v": {
+        "real": -0.0007851335259816752,
+        "imag": 0.0
+      }
+    },
+    {
+      "frequency_hz": 100000,
+      "mode": "A0",
+      "intact_voltage_v": {
+        "real": 0.0,
+        "imag": 0.02041739179468391
+      },
+      "recessed_voltage_v": {
+        "real": 0.0,
+        "imag": 0.021235055901712502
+      },
+      "defect_voltage_v": {
+        "real": 0.0,
+        "imag": 0.0008176641070285935
+      }
+    },
+    {
+      "frequency_hz": 150000,
+      "mode": "S0",
+      "intact_voltage_v": {
+        "real": 0.01897034091668942,
+        "imag": 0.0
+      },
+      "recessed_voltage_v": {
+        "real": 0.017631087616699858,
+        "imag": 0.0
+      },
+      "defect_voltage_v": {
+        "real": -0.001339253299989563,
+        "imag": 0.0
+      }
+    },
+    {
+      "frequency_hz": 150000,
+      "mode": "A0",
+      "intact_voltage_v": {
+        "real": 0.0,
+        "imag": 0.02903745597211213
+      },
+      "recessed_voltage_v": {
+        "real": 0.0,
+        "imag": 0.03015948312656504
+      },
+      "defect_voltage_v": {
+        "real": 0.0,
+        "imag": 0.00112202715445291
+      }
+    },
+    {
+      "frequency_hz": 200000,
+      "mode": "S0",
+      "intact_voltage_v": {
+        "real": 0.025010802377305873,
+        "imag": 0.0
+      },
+      "recessed_voltage_v": {
+        "real": 0.022784330504790215,
+        "imag": 0.0
+      },
+      "defect_voltage_v": {
+        "real": -0.0022264718725156576,
+        "imag": 0.0
+      }
+    },
+    {
+      "frequency_hz": 200000,
+      "mode": "A0",
+      "intact_voltage_v": {
+        "real": 0.0,
+        "imag": 0.03702645477244636
+      },
+      "recessed_voltage_v": {
+        "real": 0.0,
+        "imag": 0.038432286487164416
+      },
+      "defect_voltage_v": {
+        "real": 0.0,
+        "imag": 0.0014058317147180588
+      }
+    },
+    {
+      "frequency_hz": 250000,
+      "mode": "S0",
+      "intact_voltage_v": {
+        "real": 0.030429797540497745,
+        "imag": 0.0
+      },
+      "recessed_voltage_v": {
+        "real": 0.026189046474194094,
+        "imag": 0.0
+      },
+      "defect_voltage_v": {
+        "real": -0.004240751066303651,
+        "imag": 0.0
+      }
+    },
+    {
+      "frequency_hz": 250000,
+      "mode": "A0",
+      "intact_voltage_v": {
+        "real": 0.0,
+        "imag": 0.0450752584293256
+      },
+      "recessed_voltage_v": {
+        "real": 0.0,
+        "imag": 0.04679719856768807
+      },
+      "defect_voltage_v": {
+        "real": 0.0,
+        "imag": 0.0017219401383624655
+      }
+    },
+    {
+      "frequency_hz": 300000,
+      "mode": "S0",
+      "intact_voltage_v": {
+        "real": 0.026467054287056303,
+        "imag": 0.0
+      },
+      "recessed_voltage_v": {
+        "real": 0.003819973348867971,
+        "imag": 0.0
+      },
+      "defect_voltage_v": {
+        "real": -0.022647080938188333,
+        "imag": 0.0
+      }
+    },
+    {
+      "frequency_hz": 300000,
+      "mode": "A0",
+      "intact_voltage_v": {
+        "real": 0.0,
+        "imag": 0.06573449095117923
+      },
+      "recessed_voltage_v": {
+        "real": 0.0,
+        "imag": 0.06679336921800161
+      },
+      "defect_voltage_v": {
+        "real": 0.0,
+        "imag": 0.0010588782668223828
+      }
+    }
+  ],
+  "reference_archives": [
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\candidates\\defect-floor2p5um-deep16-angular4\\configuration.json",
+      "sha256": "0140f09498b0c00d54784a0cc375fe745a9584eb43b65a10d85fb08ddcba8dc6",
+      "size_bytes": 2317
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\candidates\\defect-floor2p5um-deep16-angular4\\mesh.npz",
+      "sha256": "96706ae69e1e07b8e3a14e80d95e0693a4e1bbb709104f721a3296e88a57c4c8",
+      "size_bytes": 204109
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\candidates\\defect-floor2p5um-deep16-angular4\\50000.json",
+      "sha256": "a6b1573bb59fcbd6fd903ebc39791a73cd68d741de7ef2fff7abb97a03e3bba1",
+      "size_bytes": 2130
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\candidates\\defect-floor2p5um-deep16-angular4\\50000.npz",
+      "sha256": "8b1643d5e30ee854cf7fb3072e69603dc0a893c702f5d102dbb4d36d95c66402",
+      "size_bytes": 2388148
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\candidates\\defect-floor2p5um-deep16-angular4\\100000.json",
+      "sha256": "3967edc8a5e86fdf1a6f3cc77fe0dd3343123f33c1684a2236d1f11c3821863b",
+      "size_bytes": 2127
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\candidates\\defect-floor2p5um-deep16-angular4\\100000.npz",
+      "sha256": "f066e47a8b5de6d1b7d105e1e4caa9c06c0731804e83dce966556a4fabe6c9e8",
+      "size_bytes": 2405168
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\candidates\\defect-floor2p5um-deep16-angular4\\150000.json",
+      "sha256": "014e750029e1bc280b6fd888b9cc0c4fc27b63532f6c8ef00e338ca409c6136f",
+      "size_bytes": 2125
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\candidates\\defect-floor2p5um-deep16-angular4\\150000.npz",
+      "sha256": "bc263e1ff54504317c5b93369c2ed7fbdb29e640820a9a822c0f0f345fbe224a",
+      "size_bytes": 2416110
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\candidates\\defect-floor2p5um-deep16-angular4\\200000.json",
+      "sha256": "7549613767be8db855c0e4ccaf0fed73e6411cd8960d86f5e9f836f9467f008c",
+      "size_bytes": 2122
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\candidates\\defect-floor2p5um-deep16-angular4\\200000.npz",
+      "sha256": "5c07d066f31806e78f3a7b5a4ce3d4a88bf724ca147525adc8b272c35653b9f6",
+      "size_bytes": 2421972
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\candidates\\defect-floor2p5um-deep16-angular4\\250000.json",
+      "sha256": "146955472a50b83ec8cbecd8b4ce74e13f16eec4e4fe8fa2628f527be438ef63",
+      "size_bytes": 2118
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\candidates\\defect-floor2p5um-deep16-angular4\\250000.npz",
+      "sha256": "a027c9174199be3a386d197193b1647cdf50e9598d450486d9cf6fbd6c2df3e5",
+      "size_bytes": 2425504
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\candidates\\defect-floor2p5um-deep16-angular4\\300000.json",
+      "sha256": "0a0a23f8fc0be3f86463c0023bc55cfc0940125b519337096d367b57a2b3e416",
+      "size_bytes": 2113
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\candidates\\defect-floor2p5um-deep16-angular4\\300000.npz",
+      "sha256": "b012772863a5eaec6853842e9f30774f61d867e3af3ccb30b9ffd8e03af1ef6d",
+      "size_bytes": 2436509
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\defect-candidates\\defect-floor2p5um-deep16-angular4\\configuration.json",
+      "sha256": "ef4d866b8f47d8ba46849e3d70146359162ec6b85f0aa76e4820a84a0288ef80",
+      "size_bytes": 2335
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\defect-candidates\\defect-floor2p5um-deep16-angular4\\mesh.npz",
+      "sha256": "7b23f036e3c175851d8b144f9e3b11711469b86975496ca06cb8d0c98469410a",
+      "size_bytes": 184818
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\defect-candidates\\defect-floor2p5um-deep16-angular4\\50000.json",
+      "sha256": "fffc0ba11401a3c5ff70dedce41139993a5370126c99efe95c0fb6b16ce281d8",
+      "size_bytes": 1064
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\defect-candidates\\defect-floor2p5um-deep16-angular4\\50000.npz",
+      "sha256": "189ac2abbe9c3dbb968a292439a6bebe47ceb9ca554cc4603c1c6ef703c5b040",
+      "size_bytes": 2190091
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\defect-candidates\\defect-floor2p5um-deep16-angular4\\100000.json",
+      "sha256": "2ceb32950f0a5929e601495b9774a9f7f55aa0aa9aa16c304ea94b6e275b728f",
+      "size_bytes": 1063
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\defect-candidates\\defect-floor2p5um-deep16-angular4\\100000.npz",
+      "sha256": "6841f81a9e328dd8ec5ebb77edf693bb392f8ca410fa8461b54a0808585d5ea0",
+      "size_bytes": 2198060
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\defect-candidates\\defect-floor2p5um-deep16-angular4\\150000.json",
+      "sha256": "8399b7655f15f5358e51c5900be9665d776ea983b46b293f9bec139375a72494",
+      "size_bytes": 1061
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\defect-candidates\\defect-floor2p5um-deep16-angular4\\150000.npz",
+      "sha256": "ac6db3ca26cf7d2fbf06da045e3af998b4227b35098f6a51558b22ca377f06ae",
+      "size_bytes": 2205531
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\defect-candidates\\defect-floor2p5um-deep16-angular4\\200000.json",
+      "sha256": "121f409e42acc777834a3eeaa615475b56263d51c6fa4222e723b071398e7c1c",
+      "size_bytes": 1060
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\defect-candidates\\defect-floor2p5um-deep16-angular4\\200000.npz",
+      "sha256": "cc019d70c57d9e3400b55ff4b676d713c47fdd9ab686a2f812a048af35a7fcc8",
+      "size_bytes": 2209836
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\defect-candidates\\defect-floor2p5um-deep16-angular4\\250000.json",
+      "sha256": "b71e0efa2b14b80ff8db82ff3786028da762ee0c347421ea312163850a22b4a6",
+      "size_bytes": 1062
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\defect-candidates\\defect-floor2p5um-deep16-angular4\\250000.npz",
+      "sha256": "8cb5f56dac9c283bb83c141e22a5ea616c6b6743e550b6101058218a0295af41",
+      "size_bytes": 2211474
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\defect-candidates\\defect-floor2p5um-deep16-angular4\\300000.json",
+      "sha256": "6a06999c4d8906a1c2bb2cd7f98ea454ba490f75785bcd0a3bf3d8c80dd75a9d",
+      "size_bytes": 1064
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\defect-candidates\\defect-floor2p5um-deep16-angular4\\300000.npz",
+      "sha256": "e815df371cf827bc915fd0d436daa1db10f5f20439cd4d6d913f23d029ff59fc",
+      "size_bytes": 2206756
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-intact\\defect-floor2p5um-deep16-angular4\\configuration.json",
+      "sha256": "e7d17864e86b1ed72c0e572d605170bf31cc964fde5baa3ec4ef7554e29aa652",
+      "size_bytes": 2296
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-intact\\defect-floor2p5um-deep16-angular4\\mesh.npz",
+      "sha256": "96706ae69e1e07b8e3a14e80d95e0693a4e1bbb709104f721a3296e88a57c4c8",
+      "size_bytes": 204109
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-intact\\defect-floor2p5um-deep16-angular4\\50000.json",
+      "sha256": "175a95c7fe1ed9f1cf21f32facce57bd813712cb3cd1e98983671884e919ff32",
+      "size_bytes": 1022
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-intact\\defect-floor2p5um-deep16-angular4\\50000.npz",
+      "sha256": "7b5ea1a8f925913b5d235fb47c4ddd487d5e151473d862ef1cc02a886c239fde",
+      "size_bytes": 2305156
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-intact\\defect-floor2p5um-deep16-angular4\\100000.json",
+      "sha256": "ddf12d46ccdbbef9f2644149f7dd4961c60e96f27626fd306506c189303bbb89",
+      "size_bytes": 1023
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-intact\\defect-floor2p5um-deep16-angular4\\100000.npz",
+      "sha256": "e9c56e59fc113d1e3ff771c9e07eb051dcc94a39d071532b2b91402f1e440c9d",
+      "size_bytes": 2325721
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-intact\\defect-floor2p5um-deep16-angular4\\150000.json",
+      "sha256": "72e11273355c7f154db58e5b06be639153286c2073db038b93e1a20b26219029",
+      "size_bytes": 1026
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-intact\\defect-floor2p5um-deep16-angular4\\150000.npz",
+      "sha256": "431dd7f13987da0b2a879bb0f0a009d5be33952f1aa257a462db7aa49ac17c7c",
+      "size_bytes": 2341092
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-intact\\defect-floor2p5um-deep16-angular4\\200000.json",
+      "sha256": "89605c1217d688712694bdc43b0bc585aa34daef1a1f469031dfcf5f828f1caa",
+      "size_bytes": 1026
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-intact\\defect-floor2p5um-deep16-angular4\\200000.npz",
+      "sha256": "14baefd8b807aa7319442467162c13dda5a4386a52b38a1095e97e390906ab91",
+      "size_bytes": 2351625
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-intact\\defect-floor2p5um-deep16-angular4\\250000.json",
+      "sha256": "3d4c67f7c73095b2d6be292bf7e922c31d841321f98dd70d614d1074a446dd35",
+      "size_bytes": 1025
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-intact\\defect-floor2p5um-deep16-angular4\\250000.npz",
+      "sha256": "611ba8b201243e805676916ac01d30725163cc141be1098141f34c46a504d083",
+      "size_bytes": 2357107
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-intact\\defect-floor2p5um-deep16-angular4\\300000.json",
+      "sha256": "9c3087619f1e918c88d33b15c6b61d4b9bd731eff340548c428a12de598a8635",
+      "size_bytes": 1021
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-intact\\defect-floor2p5um-deep16-angular4\\300000.npz",
+      "sha256": "fcdc091bf0d87806f18b559446b603c489cb44083d5310a99881f15b28657049",
+      "size_bytes": 2368551
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-defect\\defect-floor2p5um-deep16-angular4\\configuration.json",
+      "sha256": "38cbf4d0907abfdfb55b7fd39ba6b4b908d4e97900e5ff75602b838defb9faf8",
+      "size_bytes": 2310
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-defect\\defect-floor2p5um-deep16-angular4\\mesh.npz",
+      "sha256": "7b23f036e3c175851d8b144f9e3b11711469b86975496ca06cb8d0c98469410a",
+      "size_bytes": 184818
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-defect\\defect-floor2p5um-deep16-angular4\\50000.json",
+      "sha256": "78f1f111a502ddb9e2a68f5669e5598bdb1263e04550736548d1b0c21eace66c",
+      "size_bytes": 1021
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-defect\\defect-floor2p5um-deep16-angular4\\50000.npz",
+      "sha256": "841e5e20c31baac3bfb994b9550036029f81dfb7fe6d261e4827307cea8c8fd4",
+      "size_bytes": 2098701
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-defect\\defect-floor2p5um-deep16-angular4\\100000.json",
+      "sha256": "888f377e349d39486258931205640cb23669b88e98232bf621f737c3cf7f191d",
+      "size_bytes": 1022
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-defect\\defect-floor2p5um-deep16-angular4\\100000.npz",
+      "sha256": "62de2e8273381e1ce5b2d7e7318d331ddbe2a7232ece4fee4736b893230a9156",
+      "size_bytes": 2115328
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-defect\\defect-floor2p5um-deep16-angular4\\150000.json",
+      "sha256": "c6c3a37791a7e8b6f43dca0462cf0ecab6eeddd4cbc949c5f01179dd44e7d03b",
+      "size_bytes": 1027
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-defect\\defect-floor2p5um-deep16-angular4\\150000.npz",
+      "sha256": "7fe109c39b2b5050bbb80f11ae9db3129147f01a0dd0f500abd54bcceb53c511",
+      "size_bytes": 2129555
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-defect\\defect-floor2p5um-deep16-angular4\\200000.json",
+      "sha256": "19cbac1bba9b6cfb98994685a0338175d846b3ff5e081ddd4f91f4c7ca484fad",
+      "size_bytes": 1025
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-defect\\defect-floor2p5um-deep16-angular4\\200000.npz",
+      "sha256": "360741e719417736de972fbd0ac5a74d87788e4d79645d8574f2f9c8d3a249d1",
+      "size_bytes": 2139694
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-defect\\defect-floor2p5um-deep16-angular4\\250000.json",
+      "sha256": "f526d98157b03fc5a44ebb1b49e979f2ff9aec802e704a6e5d9376d91838bcd4",
+      "size_bytes": 1024
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-defect\\defect-floor2p5um-deep16-angular4\\250000.npz",
+      "sha256": "3fa21d182a65c4ccd361b4742cf91e3367d729df060807b3b46bed20dbb5b266",
+      "size_bytes": 2145871
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-defect\\defect-floor2p5um-deep16-angular4\\300000.json",
+      "sha256": "a829c43f5be2e25b4d2da3d5309f1067009132cdb147ce5569ce95741b690c98",
+      "size_bytes": 1023
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-defect\\defect-floor2p5um-deep16-angular4\\300000.npz",
+      "sha256": "fe9eacc5cdfc2501fe2e5975aacd667094b633a0ec98b277ce1671ca1120aec2",
+      "size_bytes": 2153238
+    }
+  ],
+  "acceptance": {
+    "existing_voltage_requirement_percent": 1.0,
+    "compare_complex_voltages_without_gain_or_phase_fit": true,
+    "defect_observable": "complex V_recessed - V_intact; normalize its error by its own reference magnitude",
+    "exact_optimization": "Preserve existing FP64 numerical-equivalence tests and all physics/discretization choices",
+    "approximations": "Require a separately justified optimization error budget; do not spend the full spatial 1% allowance again"
+  },
+  "edge_assessment": {
+    "local_even_strain_change_percent": 2.423027478524763,
+    "defect_voltage_change_maximum_percent": 0.1267181452718842,
+    "componentwise_unsigned_diagnostic_maximum_percent": 0.1703949106762176,
+    "diagnostic_q4_q6_variation_percentage_points": 0.0001948693563304238,
+    "consequential_for_verified_voltage_goal": false,
+    "further_edge_refinement_required_for_this_goal": false,
+    "local_peak_strain_or_stress_convergence_certified": false,
+    "all_edge_contributions_retained": true
+  },
+  "scope": {
+    "component_measurement_accuracy_closed": true,
+    "full_plate_accuracy_certified": false,
+    "production_transient_stability_certified": false,
+    "arbitrary_geometry_or_experimental_accuracy_certified": false
+  },
+  "optimization_rules": [
+    "Freeze this configuration, geometry, material profile and input/receiver definitions",
+    "Preserve the entire edge region and its electromechanical coupling; no clipping or fitted corrections",
+    "Compare intact and defect-induced complex voltages at all six frequencies and both modes",
+    "Production non-nested mapping and transient stability remain separate transfer gates",
+    "Changes to physical assumptions or an intended local-stress observable reopen the relevant accuracy validation"
+  ],
+  "evidence": "docs\\evidence\\defect-edge-voltage-impact.json",
+  "report": "docs/defect-component-accuracy-closure.md"
+}
