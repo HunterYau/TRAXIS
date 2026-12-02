@@ -1,0 +1,4413 @@
+{
+  "scope": {
+    "full_plate_simulations": 0,
+    "shortened_full_plate_simulations": 0,
+    "runpod_operations": 0
+  },
+  "registry": {
+    "schema": 1,
+    "parent_commit": "d617c4d",
+    "production_settings_changed": false,
+    "status_meaning": "Verified means component-level verification in the stated scope, not full-plate or production validation.",
+    "preferred_additional_voltage_error_percent": 0.1,
+    "overall_requirement_percent": 1.0,
+    "frozen_reference": "configs/research/component-optimization-reference.json",
+    "recommended_reference_component": {
+      "mass": "full consistent aluminum and PZT mass",
+      "stiffness": "original sparse Q2 / exact separated Gauss forms",
+      "electrical": "full interior equations, exact separated solves",
+      "mass_inverse": "exact region and protected-leaf Schur inverses",
+      "gpu": "persistent FP64 native factors, direct-sum Cartesian batching, CUDA graphs",
+      "fallback": "original sparse/tensor/native and ordinary CuPy implementations"
+    },
+    "recommended_accelerated_component_experiment": {
+      "class": "traxis.fine_pzt_reduction_research.FineCoupledCMS",
+      "degree": 4,
+      "full_static": true,
+      "host_degree": 7,
+      "host_hi_m": 0.001975,
+      "basis_cache": "outputs/defect-optimization-audit/basis-full-static-v2",
+      "mass_batching": "traxis.grouped_component_mass_research.attach_grouped_cms_mass",
+      "precision": "FP64 / complex128",
+      "time_integration": "No integration algorithm or production time step changed",
+      "full_fine_xy_transient_validated": false,
+      "full_plate_validated": false,
+      "production_enabled": false
+    },
+    "methods": [
+      {
+        "id": "mapped-aluminum",
+        "status": "verified",
+        "scope": "Original rectangular/local-refinement operators; frozen curved defect uses its separate exact extrusion forms",
+        "evidence": "docs/spectral-solver-optimization.md"
+      },
+      {
+        "id": "exact-extruded-assembly",
+        "status": "verified",
+        "scope": "Frozen curved Q2 host/PZT, same quadrature and geometry",
+        "evidence": "docs/defect-solver-optimization.md"
+      },
+      {
+        "id": "sparse-pzt-actions",
+        "status": "verified",
+        "scope": "Full 3D mechanics and implicit electrical feedback; unchanged CSR kernels",
+        "evidence": "docs/advanced-wave-optimization.md"
+      },
+      {
+        "id": "exact-thickness-quadrature",
+        "status": "verified",
+        "scope": "Eligible affine extrusions; original Gauss-6 reference retained",
+        "evidence": "docs/advanced-wave-optimization.md"
+      },
+      {
+        "id": "consistent-region-mass",
+        "status": "verified",
+        "scope": "Full consistent host/body and contact inertia",
+        "evidence": "docs/defect-solver-optimization.md"
+      },
+      {
+        "id": "leaf-mass-elimination",
+        "status": "verified",
+        "scope": "Exact endpoint elimination, no dropped states",
+        "evidence": "docs/defect-workload-reduction.md"
+      },
+      {
+        "id": "parallel-interface-mass",
+        "status": "verified",
+        "scope": "Original eligible host mass assumptions; consistent-host equivalent uses exact region Schur",
+        "evidence": "docs/gll-mass-remedies.md"
+      },
+      {
+        "id": "electrical-fast-diagonalization",
+        "status": "verified",
+        "scope": "All interior electric modes retained; full LU fallback for ineligible permittivity",
+        "evidence": "docs/defect-solver-optimization.md"
+      },
+      {
+        "id": "identical-body-electrical-grouping",
+        "status": "verified",
+        "scope": "Original multi-PZT implementations; frozen fixture has one physical PZT",
+        "evidence": "docs/spectral-solver-optimization.md"
+      },
+      {
+        "id": "persistent-native-spsm",
+        "status": "verified",
+        "scope": "Local CUDA 12 ABI, analysis before capture, ordinary CuPy fallback retained",
+        "evidence": "docs/defect-optimization-audit.md"
+      },
+      {
+        "id": "memory-reuse-arithmetic-fusion-graphs",
+        "status": "verified",
+        "scope": "Existing unchanged implementations and new fixed-input component graph tests",
+        "evidence": "docs/defect-optimization-audit.md"
+      },
+      {
+        "id": "free-cartesian-direct-sum",
+        "status": "verified",
+        "scope": "Restores exact batching despite different free Cartesian supports",
+        "evidence": "docs/defect-optimization-audit.md"
+      },
+      {
+        "id": "broadband-reconstruction",
+        "status": "verified",
+        "scope": "Prior linear discrete reconstruction; new constant Galerkin operators preserve LTI structure, no new plate propagation",
+        "evidence": "docs/advanced-wave-optimization.md"
+      },
+      {
+        "id": "gll-diagonal-pzt-mass",
+        "status": "unsuccessful",
+        "scope": "Changes reference inertia; startup discrepancy above 1%",
+        "evidence": "docs/gll-mass-remedies.md"
+      },
+      {
+        "id": "selective-hybrid-mass",
+        "status": "experimental",
+        "scope": "Some limited component gates passed; not equivalent to frozen consistent mass; disabled",
+        "evidence": "docs/gll-mass-remedies.md"
+      },
+      {
+        "id": "ragged-mass-scheduling",
+        "status": "unsuccessful",
+        "scope": "Exact memory optimization was slower on tested GPU",
+        "evidence": "docs/advanced-wave-optimization.md"
+      },
+      {
+        "id": "aligned-six-stress-host",
+        "status": "verified",
+        "scope": "Small gain on original aligned geometry; not interchangeable with curved defect host",
+        "evidence": "docs/structured-time-workload-research.md"
+      },
+      {
+        "id": "node-centered-stiffness-jumps",
+        "status": "unsuccessful",
+        "scope": "Equivalent algebra but slower tested GPU execution",
+        "evidence": "docs/structured-time-workload-research.md"
+      },
+      {
+        "id": "exact-lazy-support-planner",
+        "status": "unsuccessful",
+        "scope": "Implemented exact planner; support expands too quickly for useful gain",
+        "evidence": "docs/advanced-wave-optimization.md"
+      },
+      {
+        "id": "approximate-travel-front-masks",
+        "status": "unimplemented",
+        "scope": "No certified treatment of nonlocal mass/electrical tails"
+      },
+      {
+        "id": "bulk-hp7",
+        "status": "verified",
+        "scope": "Frozen fine harmonic reference and separate long component/proxy transients; production not enabled",
+        "evidence": "docs/defect-optimization-audit.md"
+      },
+      {
+        "id": "bulk-wide-hp9",
+        "status": "experimental",
+        "scope": "Fine harmonic accuracy passes, but 350-us fine-z proxy reaches 0.249% defect-voltage error and misses preferred 0.1%; disabled",
+        "evidence": "docs/defect-optimization-audit.md"
+      },
+      {
+        "id": "aggressive-low-thickness-orders",
+        "status": "unsuccessful",
+        "scope": "Earlier p3/p5 or near-contact restrictions failed voltage/transient gates",
+        "evidence": "docs/defect-workload-reduction.md"
+      },
+      {
+        "id": "q1-pzt-thickness",
+        "status": "unsuccessful",
+        "scope": "About 36% errors in previous component tests",
+        "evidence": "docs/component-reduction-and-lts-research.md"
+      },
+      {
+        "id": "static-only-cms",
+        "status": "unsuccessful",
+        "scope": "Omitted dynamic/force content; voltage alone hid errors",
+        "evidence": "docs/component-reduction-and-lts-research.md"
+      },
+      {
+        "id": "dense-coupled-cms-d617",
+        "status": "partially implemented",
+        "scope": "Coarse components verified; dense builder deliberately rejects frozen fine PZT",
+        "evidence": "docs/defect-component-reduction.md"
+      },
+      {
+        "id": "response-only-small-interior-basis",
+        "status": "unsuccessful",
+        "scope": "Fine local voltage looked excellent but physical contact forces failed badly",
+        "evidence": "docs/defect-optimization-audit.md"
+      },
+      {
+        "id": "sparse-full-static-mass-lift-cms",
+        "status": "verified",
+        "scope": "Frozen fine all-port harmonic and coupled voltage verification; fine-z/coarse-XY transient proxy; full fine-XY transient not certified",
+        "evidence": "docs/defect-optimization-audit.md"
+      },
+      {
+        "id": "generic-cartesian-modal-mass-core",
+        "status": "unsuccessful",
+        "scope": "Correct retained fallback; first GPU version slower than existing optimized path",
+        "evidence": "docs/defect-component-reduction.md"
+      },
+      {
+        "id": "response-dependent-shared-port",
+        "status": "experimental",
+        "scope": "Equation-derived oversampled transfer space; rank32 small test passes, fine/GPU benefit not established",
+        "evidence": "docs/defect-optimization-audit.md"
+      },
+      {
+        "id": "circular-fourier-trace-screen",
+        "status": "partially implemented",
+        "scope": "Regular vector harmonics and true discrete port tested; compact radial basis loses contact forces",
+        "evidence": "docs/defect-optimization-audit.md"
+      },
+      {
+        "id": "full-cylindrical-defect-fourier-solver",
+        "status": "unimplemented",
+        "scope": "Requires axis regularity, radial/z convergence and energy-consistent noncircular exterior coupling"
+      },
+      {
+        "id": "observable-diagonal-symmetry",
+        "status": "verified",
+        "scope": "Eligible centered scalar voltage only; not a general field or asymmetric-layout reduction",
+        "evidence": "docs/defect-workload-reduction.md"
+      },
+      {
+        "id": "exact-dynamic-pzt-port",
+        "status": "verified",
+        "scope": "Frozen fine frequency-domain mixed mechanical/electrical port; not transient replacement",
+        "evidence": "docs/defect-optimization-audit.md"
+      },
+      {
+        "id": "causal-transient-dynamic-condensation",
+        "status": "unimplemented",
+        "scope": "Needs a verified passive realization or convolution"
+      },
+      {
+        "id": "stable-modal-charge-norm",
+        "status": "verified",
+        "scope": "Given FP64 modal series; independent positive quadrature resolves old cancellation floor",
+        "evidence": "docs/defect-optimization-audit.md"
+      },
+      {
+        "id": "fourth-order-chebyshev-integration",
+        "status": "experimental",
+        "scope": "Separate implementations retained; no frozen-defect temporal certificate or default change",
+        "evidence": "docs/fourth-order-lts-research.md"
+      },
+      {
+        "id": "larger-step-higher-lts-ratio",
+        "status": "experimental",
+        "scope": "Actual operator/mass/projector certificate needed; old step gains cannot transfer automatically",
+        "evidence": "docs/component-reduction-and-lts-research.md"
+      },
+      {
+        "id": "multi-region-lts",
+        "status": "unsuccessful",
+        "scope": "Tested coupled component cost at matched accuracy was worse",
+        "evidence": "docs/defect-workload-reduction.md"
+      },
+      {
+        "id": "thickness-imex-prototype",
+        "status": "unsuccessful",
+        "scope": "Tested conservative prototype had unacceptable phase errors; exact published method not reproduced",
+        "evidence": "docs/structured-time-workload-research.md"
+      },
+      {
+        "id": "global-anisotropic-hp",
+        "status": "partially implemented",
+        "scope": "SAFE dispersion diagnostics and local bulk restrictions exist; general nonconforming hp solver not implemented",
+        "evidence": "docs/advanced-wave-optimization.md"
+      },
+      {
+        "id": "dependent-action-macro-graphs",
+        "status": "verified",
+        "scope": "Fixed dependent operator pipeline, same mathematical work; not spatial temporal tiling",
+        "evidence": "docs/defect-optimization-audit.md"
+      },
+      {
+        "id": "gpu-spatial-temporal-blocking",
+        "status": "unimplemented",
+        "scope": "Exact mass/electrical feedback is nonlocal; no frozen tiles or artificial truncation added"
+      },
+      {
+        "id": "randomized-local-reduction",
+        "status": "unimplemented",
+        "scope": "Literature reviewed; proper transfer estimator and fine electromechanical qualification absent"
+      },
+      {
+        "id": "adaptive-frequency-evaluation",
+        "status": "unimplemented",
+        "scope": "Finite-plate poles and inverse-transform errors require certification"
+      },
+      {
+        "id": "hierarchical-direct-solvers",
+        "status": "unimplemented",
+        "scope": "Potential frequency-domain architecture; no measured advantage over present structured mass path"
+      },
+      {
+        "id": "hdg-local-dg-ader",
+        "status": "unimplemented",
+        "scope": "Would be a new spatial/flux formulation and accuracy study"
+      },
+      {
+        "id": "modal-pencil-hybrid-fem-sbfem",
+        "status": "unimplemented",
+        "scope": "Credible literature; near-field/port/scattering coupling not implemented"
+      },
+      {
+        "id": "fourier-kspace-bulk-propagation",
+        "status": "unimplemented",
+        "scope": "Finite boundaries, defects and full PZT feedback not qualified"
+      }
+    ]
+  },
+  "harmonic_and_proxy_rows": [
+    {
+      "variant": "cms",
+      "frequency_hz": 50000,
+      "mode": "S0",
+      "intact_voltage_error_percent": 1.1094226003583722e-10,
+      "recessed_voltage_error_percent": 8.891878088713251e-11,
+      "defect_voltage_error_percent": 4.723789346539003e-10,
+      "defect_absolute_error_v": 1.730386667286865e-15,
+      "defect_phase_error_deg": 0.0,
+      "finer_control_defect_error_percent": 0.0014503764754822447,
+      "proxy_defect_waveform_upper_percent": 0.0008748637892873122,
+      "proxy_intact_waveform_upper_percent": 0.0001526472011447174,
+      "proxy_recessed_waveform_upper_percent": 0.00017141466719529003
+    },
+    {
+      "variant": "cms",
+      "frequency_hz": 50000,
+      "mode": "A0",
+      "intact_voltage_error_percent": 1.2253344944561763e-09,
+      "recessed_voltage_error_percent": 1.256840154129707e-09,
+      "defect_voltage_error_percent": 2.0028972462286604e-09,
+      "defect_absolute_error_v": 9.164544123585472e-15,
+      "defect_phase_error_deg": 0.0,
+      "finer_control_defect_error_percent": 0.0017267495850619688,
+      "proxy_defect_waveform_upper_percent": 0.0021349235898211368,
+      "proxy_intact_waveform_upper_percent": 0.00017551864764771456,
+      "proxy_recessed_waveform_upper_percent": 0.00017803169706381549
+    },
+    {
+      "variant": "cms",
+      "frequency_hz": 100000,
+      "mode": "S0",
+      "intact_voltage_error_percent": 3.0671618552459946e-11,
+      "recessed_voltage_error_percent": 1.603217953446073e-11,
+      "defect_voltage_error_percent": 7.40611997711326e-10,
+      "defect_absolute_error_v": 5.814793091474257e-15,
+      "defect_phase_error_deg": -0.0,
+      "finer_control_defect_error_percent": 0.0014524306756120505,
+      "proxy_defect_waveform_upper_percent": 0.007461362686563726,
+      "proxy_intact_waveform_upper_percent": 0.0004817890479967232,
+      "proxy_recessed_waveform_upper_percent": 0.00046919421144766106
+    },
+    {
+      "variant": "cms",
+      "frequency_hz": 100000,
+      "mode": "A0",
+      "intact_voltage_error_percent": 1.7898311945232067e-10,
+      "recessed_voltage_error_percent": 6.688246128597171e-10,
+      "defect_voltage_error_percent": 1.2900357833189938e-08,
+      "defect_absolute_error_v": 1.0548159568024573e-13,
+      "defect_phase_error_deg": 0.0,
+      "finer_control_defect_error_percent": 0.002149320270302265,
+      "proxy_defect_waveform_upper_percent": 0.007644122332195932,
+      "proxy_intact_waveform_upper_percent": 0.00038986084126742645,
+      "proxy_recessed_waveform_upper_percent": 0.0004827831705471211
+    },
+    {
+      "variant": "cms",
+      "frequency_hz": 150000,
+      "mode": "S0",
+      "intact_voltage_error_percent": 6.38827644500174e-11,
+      "recessed_voltage_error_percent": 4.277999087477144e-11,
+      "defect_voltage_error_percent": 3.4169790954873737e-10,
+      "defect_absolute_error_v": 4.576200529626817e-15,
+      "defect_phase_error_deg": -0.0,
+      "finer_control_defect_error_percent": 0.001458829771623101,
+      "proxy_defect_waveform_upper_percent": 0.03668725976110561,
+      "proxy_intact_waveform_upper_percent": 0.001612085321600434,
+      "proxy_recessed_waveform_upper_percent": 0.0028863597872947804
+    },
+    {
+      "variant": "cms",
+      "frequency_hz": 150000,
+      "mode": "A0",
+      "intact_voltage_error_percent": 2.491314613258898e-10,
+      "recessed_voltage_error_percent": 7.58666935773182e-11,
+      "defect_voltage_error_percent": 4.4081317952743464e-09,
+      "defect_absolute_error_v": 4.9460435747050724e-14,
+      "defect_phase_error_deg": 0.0,
+      "finer_control_defect_error_percent": 0.0028514672835202775,
+      "proxy_defect_waveform_upper_percent": 0.004227297248390754,
+      "proxy_intact_waveform_upper_percent": 0.0008076488790757265,
+      "proxy_recessed_waveform_upper_percent": 0.0010859972521136746
+    },
+    {
+      "variant": "cms",
+      "frequency_hz": 200000,
+      "mode": "S0",
+      "intact_voltage_error_percent": 5.294308849859666e-10,
+      "recessed_voltage_error_percent": 3.2767708027845445e-10,
+      "defect_voltage_error_percent": 2.594054033295031e-09,
+      "defect_absolute_error_v": 5.775588340917182e-14,
+      "defect_phase_error_deg": -0.0,
+      "finer_control_defect_error_percent": 0.0014824886491373243,
+      "proxy_defect_waveform_upper_percent": 0.06976825151184458,
+      "proxy_intact_waveform_upper_percent": 0.004150851953097605,
+      "proxy_recessed_waveform_upper_percent": 0.007908143671077162
+    },
+    {
+      "variant": "cms",
+      "frequency_hz": 200000,
+      "mode": "A0",
+      "intact_voltage_error_percent": 1.7756498736802263e-10,
+      "recessed_voltage_error_percent": 1.5983963835148618e-10,
+      "defect_voltage_error_percent": 3.0700630545213396e-10,
+      "defect_absolute_error_v": 4.315992008230296e-15,
+      "defect_phase_error_deg": 0.0,
+      "finer_control_defect_error_percent": 0.004032598091979032,
+      "proxy_defect_waveform_upper_percent": 0.006401274780576852,
+      "proxy_intact_waveform_upper_percent": 0.0016353853932515316,
+      "proxy_recessed_waveform_upper_percent": 0.0017087139140442055
+    },
+    {
+      "variant": "cms",
+      "frequency_hz": 250000,
+      "mode": "S0",
+      "intact_voltage_error_percent": 1.0305226721767996e-09,
+      "recessed_voltage_error_percent": 1.209515233880284e-09,
+      "defect_voltage_error_percent": 7.485805960793101e-11,
+      "defect_absolute_error_v": 3.174543961037557e-15,
+      "defect_phase_error_deg": -0.0,
+      "finer_control_defect_error_percent": 0.0016112927288603803,
+      "proxy_defect_waveform_upper_percent": 0.009897024591455276,
+      "proxy_intact_waveform_upper_percent": 0.008680020345226488,
+      "proxy_recessed_waveform_upper_percent": 0.007162467706085328
+    },
+    {
+      "variant": "cms",
+      "frequency_hz": 250000,
+      "mode": "A0",
+      "intact_voltage_error_percent": 1.2961764104471049e-11,
+      "recessed_voltage_error_percent": 1.997275558075098e-10,
+      "defect_voltage_error_percent": 5.767299764971027e-09,
+      "defect_absolute_error_v": 9.930944955272025e-14,
+      "defect_phase_error_deg": 0.0,
+      "finer_control_defect_error_percent": 0.005434185345402951,
+      "proxy_defect_waveform_upper_percent": 0.000541116226343026,
+      "proxy_intact_waveform_upper_percent": 0.0005286305061896138,
+      "proxy_recessed_waveform_upper_percent": 0.0004936234348190043
+    },
+    {
+      "variant": "cms",
+      "frequency_hz": 300000,
+      "mode": "S0",
+      "intact_voltage_error_percent": 4.951177853877971e-09,
+      "recessed_voltage_error_percent": 4.050319210695059e-08,
+      "defect_voltage_error_percent": 1.0455334893851968e-09,
+      "defect_absolute_error_v": 2.3678281557693026e-13,
+      "defect_phase_error_deg": -0.0,
+      "finer_control_defect_error_percent": 0.004321177680930064,
+      "proxy_defect_waveform_upper_percent": 0.006150604673800609,
+      "proxy_intact_waveform_upper_percent": 0.00935223898348939,
+      "proxy_recessed_waveform_upper_percent": 0.005006935423750751
+    },
+    {
+      "variant": "cms",
+      "frequency_hz": 300000,
+      "mode": "A0",
+      "intact_voltage_error_percent": 3.0507724303480785e-09,
+      "recessed_voltage_error_percent": 3.010012851641024e-09,
+      "defect_voltage_error_percent": 4.796840672632383e-10,
+      "defect_absolute_error_v": 5.079270337660091e-15,
+      "defect_phase_error_deg": 0.0,
+      "finer_control_defect_error_percent": 0.3680143055690887,
+      "proxy_defect_waveform_upper_percent": 0.0020243888997028303,
+      "proxy_intact_waveform_upper_percent": 0.0022200985224054685,
+      "proxy_recessed_waveform_upper_percent": 0.0016665880017617599
+    },
+    {
+      "variant": "hp7",
+      "frequency_hz": 50000,
+      "mode": "S0",
+      "intact_voltage_error_percent": 9.872895192131614e-07,
+      "recessed_voltage_error_percent": 1.4699021842779943e-06,
+      "defect_voltage_error_percent": 6.933072000953529e-06,
+      "defect_absolute_error_v": 2.5396761950402524e-11,
+      "defect_phase_error_deg": 0.0,
+      "finer_control_defect_error_percent": 0.0014573089745555023,
+      "proxy_defect_waveform_upper_percent": 0.0009269632129181171,
+      "proxy_intact_waveform_upper_percent": 0.0001618816791314262,
+      "proxy_recessed_waveform_upper_percent": 0.00015347546679274555
+    },
+    {
+      "variant": "hp7",
+      "frequency_hz": 50000,
+      "mode": "A0",
+      "intact_voltage_error_percent": 1.0513012456465989e-06,
+      "recessed_voltage_error_percent": 7.022413326938128e-07,
+      "defect_voltage_error_percent": 7.563531430815662e-06,
+      "defect_absolute_error_v": 3.4608024779281266e-11,
+      "defect_phase_error_deg": 0.0,
+      "finer_control_defect_error_percent": 0.001734310983027027,
+      "proxy_defect_waveform_upper_percent": 0.0026124571914460898,
+      "proxy_intact_waveform_upper_percent": 0.00019937901652257537,
+      "proxy_recessed_waveform_upper_percent": 0.00018367065370778152
+    },
+    {
+      "variant": "hp7",
+      "frequency_hz": 100000,
+      "mode": "S0",
+      "intact_voltage_error_percent": 9.775499656358948e-07,
+      "recessed_voltage_error_percent": 1.4666209349392227e-06,
+      "defect_voltage_error_percent": 6.456775369888258e-06,
+      "defect_absolute_error_v": 5.069430812632003e-11,
+      "defect_phase_error_deg": -0.0,
+      "finer_control_defect_error_percent": 0.0014588866166005596,
+      "proxy_defect_waveform_upper_percent": 0.010226583833805881,
+      "proxy_intact_waveform_upper_percent": 0.000546312422513212,
+      "proxy_recessed_waveform_upper_percent": 0.0006489465039787737
+    },
+    {
+      "variant": "hp7",
+      "frequency_hz": 100000,
+      "mode": "A0",
+      "intact_voltage_error_percent": 1.0935582952829207e-06,
+      "recessed_voltage_error_percent": 7.389641957671626e-07,
+      "defect_voltage_error_percent": 8.115388827268486e-06,
+      "defect_absolute_error_v": 6.635662158638311e-11,
+      "defect_phase_error_deg": 0.0,
+      "finer_control_defect_error_percent": 0.0021574225846243186,
+      "proxy_defect_waveform_upper_percent": 0.009739234664116234,
+      "proxy_intact_waveform_upper_percent": 0.0005061615636049051,
+      "proxy_recessed_waveform_upper_percent": 0.0005767797618597791
+    },
+    {
+      "variant": "hp7",
+      "frequency_hz": 150000,
+      "mode": "S0",
+      "intact_voltage_error_percent": 9.59883654321259e-07,
+      "recessed_voltage_error_percent": 1.4668368047506092e-06,
+      "defect_voltage_error_percent": 5.714085648462279e-06,
+      "defect_absolute_error_v": 7.65260806112611e-11,
+      "defect_phase_error_deg": -0.0,
+      "finer_control_defect_error_percent": 0.001464544115605686,
+      "proxy_defect_waveform_upper_percent": 0.03859829033198847,
+      "proxy_intact_waveform_upper_percent": 0.0018443063601346994,
+      "proxy_recessed_waveform_upper_percent": 0.002872752679501106
+    },
+    {
+      "variant": "hp7",
+      "frequency_hz": 150000,
+      "mode": "A0",
+      "intact_voltage_error_percent": 1.1428167450660209e-06,
+      "recessed_voltage_error_percent": 7.786443789978635e-07,
+      "defect_voltage_error_percent": 8.64593951275306e-06,
+      "defect_absolute_error_v": 9.700978909066293e-11,
+      "defect_phase_error_deg": 0.0,
+      "finer_control_defect_error_percent": 0.0028601173845026117,
+      "proxy_defect_waveform_upper_percent": 0.004800533343889429,
+      "proxy_intact_waveform_upper_percent": 0.0011005814824284299,
+      "proxy_recessed_waveform_upper_percent": 0.0010858714064189991
+    },
+    {
+      "variant": "hp7",
+      "frequency_hz": 200000,
+      "mode": "S0",
+      "intact_voltage_error_percent": 9.313295880449251e-07,
+      "recessed_voltage_error_percent": 1.4891068304375375e-06,
+      "defect_voltage_error_percent": 4.776616331058255e-06,
+      "defect_absolute_error_v": 1.0635001906900143e-10,
+      "defect_phase_error_deg": -0.0,
+      "finer_control_defect_error_percent": 0.0014872677886710404,
+      "proxy_defect_waveform_upper_percent": 0.07394512285317045,
+      "proxy_intact_waveform_upper_percent": 0.004826929939272242,
+      "proxy_recessed_waveform_upper_percent": 0.007876761197612232
+    },
+    {
+      "variant": "hp7",
+      "frequency_hz": 200000,
+      "mode": "A0",
+      "intact_voltage_error_percent": 1.1996388558708563e-06,
+      "recessed_voltage_error_percent": 8.12506082921528e-07,
+      "defect_voltage_error_percent": 9.383703007022626e-06,
+      "defect_absolute_error_v": 1.3191907288767624e-10,
+      "defect_phase_error_deg": 0.0,
+      "finer_control_defect_error_percent": 0.00404198110958513,
+      "proxy_defect_waveform_upper_percent": 0.007566898991903552,
+      "proxy_intact_waveform_upper_percent": 0.0018596118668257353,
+      "proxy_recessed_waveform_upper_percent": 0.0020451091965655154
+    },
+    {
+      "variant": "hp7",
+      "frequency_hz": 250000,
+      "mode": "S0",
+      "intact_voltage_error_percent": 8.799617420684177e-07,
+      "recessed_voltage_error_percent": 1.6306391873903846e-06,
+      "defect_voltage_error_percent": 3.7558978486719654e-06,
+      "defect_absolute_error_v": 1.5927827806683226e-10,
+      "defect_phase_error_deg": -0.0,
+      "finer_control_defect_error_percent": 0.0016150484913336927,
+      "proxy_defect_waveform_upper_percent": 0.011665501873708555,
+      "proxy_intact_waveform_upper_percent": 0.009995629377748465,
+      "proxy_recessed_waveform_upper_percent": 0.008330728743864526
+    },
+    {
+      "variant": "hp7",
+      "frequency_hz": 250000,
+      "mode": "A0",
+      "intact_voltage_error_percent": 1.261453814845675e-06,
+      "recessed_voltage_error_percent": 8.035587894190593e-07,
+      "defect_voltage_error_percent": 1.1182767648290526e-05,
+      "defect_absolute_error_v": 1.925605647157269e-10,
+      "defect_phase_error_deg": 0.0,
+      "finer_control_defect_error_percent": 0.005445373272344635,
+      "proxy_defect_waveform_upper_percent": 0.0006316952740333087,
+      "proxy_intact_waveform_upper_percent": 0.0006017112547262337,
+      "proxy_recessed_waveform_upper_percent": 0.0005782751940246402
+    },
+    {
+      "variant": "hp7",
+      "frequency_hz": 300000,
+      "mode": "S0",
+      "intact_voltage_error_percent": 5.637694097038709e-07,
+      "recessed_voltage_error_percent": 2.7695433306341635e-05,
+      "defect_voltage_error_percent": 4.012636415337295e-06,
+      "defect_absolute_error_v": 9.087450167366562e-10,
+      "defect_phase_error_deg": -0.0,
+      "finer_control_defect_error_percent": 0.0043251890984639845,
+      "proxy_defect_waveform_upper_percent": 0.0066143993521344605,
+      "proxy_intact_waveform_upper_percent": 0.011430048227653268,
+      "proxy_recessed_waveform_upper_percent": 0.004872640406656534
+    },
+    {
+      "variant": "hp7",
+      "frequency_hz": 300000,
+      "mode": "A0",
+      "intact_voltage_error_percent": 1.1911771935980115e-06,
+      "recessed_voltage_error_percent": 4.723811376276522e-08,
+      "defect_voltage_error_percent": 7.692727462617899e-05,
+      "defect_absolute_error_v": 8.145661922753789e-10,
+      "defect_phase_error_deg": 0.0,
+      "finer_control_defect_error_percent": 0.367937095672536,
+      "proxy_defect_waveform_upper_percent": 0.002622876438968006,
+      "proxy_intact_waveform_upper_percent": 0.0025283259462450425,
+      "proxy_recessed_waveform_upper_percent": 0.0024317751748444
+    },
+    {
+      "variant": "wide9",
+      "frequency_hz": 50000,
+      "mode": "S0",
+      "intact_voltage_error_percent": 0.0014711604170288646,
+      "recessed_voltage_error_percent": 0.0015216520799594551,
+      "defect_voltage_error_percent": 0.0006425202815468153,
+      "defect_absolute_error_v": 2.3536369788898504e-09,
+      "defect_phase_error_deg": 0.0,
+      "finer_control_defect_error_percent": 0.0008078650405233247,
+      "proxy_defect_waveform_upper_percent": 0.002910185485066054,
+      "proxy_intact_waveform_upper_percent": 0.00046428698235748714,
+      "proxy_recessed_waveform_upper_percent": 0.00048064282858298546
+    },
+    {
+      "variant": "wide9",
+      "frequency_hz": 50000,
+      "mode": "A0",
+      "intact_voltage_error_percent": 0.0015102071357707377,
+      "recessed_voltage_error_percent": 0.0014637891342123297,
+      "defect_voltage_error_percent": 0.00036460633269158935,
+      "defect_absolute_error_v": 1.6683086613566989e-09,
+      "defect_phase_error_deg": 0.0,
+      "finer_control_defect_error_percent": 0.0013621475453387524,
+      "proxy_defect_waveform_upper_percent": 0.013331124611346399,
+      "proxy_intact_waveform_upper_percent": 0.0006961459204697187,
+      "proxy_recessed_waveform_upper_percent": 0.000578036171576228
+    },
+    {
+      "variant": "wide9",
+      "frequency_hz": 100000,
+      "mode": "S0",
+      "intact_voltage_error_percent": 0.0014697066715418268,
+      "recessed_voltage_error_percent": 0.0015197223649742382,
+      "defect_voltage_error_percent": 0.0007094224588271509,
+      "defect_absolute_error_v": 5.569913565095508e-09,
+      "defect_phase_error_deg": -0.0,
+      "finer_control_defect_error_percent": 0.0007430177800478165,
+      "proxy_defect_waveform_upper_percent": 0.03546694436149712,
+      "proxy_intact_waveform_upper_percent": 0.0017272718284560612,
+      "proxy_recessed_waveform_upper_percent": 0.0021675646536710993
+    },
+    {
+      "variant": "wide9",
+      "frequency_hz": 100000,
+      "mode": "A0",
+      "intact_voltage_error_percent": 0.0015162161881924496,
+      "recessed_voltage_error_percent": 0.0014717221815806216,
+      "defect_voltage_error_percent": 0.0003606894754853566,
+      "defect_absolute_error_v": 2.9492283788734586e-09,
+      "defect_phase_error_deg": 0.0,
+      "finer_control_defect_error_percent": 0.001788625647061824,
+      "proxy_defect_waveform_upper_percent": 0.04165989172971815,
+      "proxy_intact_waveform_upper_percent": 0.002357075674893029,
+      "proxy_recessed_waveform_upper_percent": 0.0017088414133202433
+    },
+    {
+      "variant": "wide9",
+      "frequency_hz": 150000,
+      "mode": "S0",
+      "intact_voltage_error_percent": 0.0014671344127972538,
+      "recessed_voltage_error_percent": 0.0015164664519572793,
+      "defect_voltage_error_percent": 0.0008176848241737578,
+      "defect_absolute_error_v": 1.0950870991260908e-08,
+      "defect_phase_error_deg": -0.0,
+      "finer_control_defect_error_percent": 0.000641157217774715,
+      "proxy_defect_waveform_upper_percent": 0.13195756226679212,
+      "proxy_intact_waveform_upper_percent": 0.007562496830064356,
+      "proxy_recessed_waveform_upper_percent": 0.008927645124079822
+    },
+    {
+      "variant": "wide9",
+      "frequency_hz": 150000,
+      "mode": "A0",
+      "intact_voltage_error_percent": 0.00151997139755009,
+      "recessed_voltage_error_percent": 0.0014777129757857614,
+      "defect_voltage_error_percent": 0.00038408787360991555,
+      "defect_absolute_error_v": 4.3095702388640245e-09,
+      "defect_phase_error_deg": 0.0,
+      "finer_control_defect_error_percent": 0.002467394770073447,
+      "proxy_defect_waveform_upper_percent": 0.022348914347413908,
+      "proxy_intact_waveform_upper_percent": 0.005859941869781656,
+      "proxy_recessed_waveform_upper_percent": 0.003464015117741285
+    },
+    {
+      "variant": "wide9",
+      "frequency_hz": 200000,
+      "mode": "S0",
+      "intact_voltage_error_percent": 0.0014629754702504012,
+      "recessed_voltage_error_percent": 0.0015120134954926955,
+      "defect_voltage_error_percent": 0.0009611507725234705,
+      "defect_absolute_error_v": 2.1399751602702022e-08,
+      "defect_phase_error_deg": -0.0,
+      "finer_control_defect_error_percent": 0.0005213547196054667,
+      "proxy_defect_waveform_upper_percent": 0.24880783407259663,
+      "proxy_intact_waveform_upper_percent": 0.024472046386912843,
+      "proxy_recessed_waveform_upper_percent": 0.017936117866019254
+    },
+    {
+      "variant": "wide9",
+      "frequency_hz": 200000,
+      "mode": "A0",
+      "intact_voltage_error_percent": 0.0015189177863720944,
+      "recessed_voltage_error_percent": 0.0014792259828580873,
+      "defect_voltage_error_percent": 0.00043383288760915863,
+      "defect_absolute_error_v": 6.098960322886704e-09,
+      "defect_phase_error_deg": 0.0,
+      "finer_control_defect_error_percent": 0.0035987823921113647,
+      "proxy_defect_waveform_upper_percent": 0.023340416666653617,
+      "proxy_intact_waveform_upper_percent": 0.006733206477061554,
+      "proxy_recessed_waveform_upper_percent": 0.004821502186877842
+    },
+    {
+      "variant": "wide9",
+      "frequency_hz": 250000,
+      "mode": "S0",
+      "intact_voltage_error_percent": 0.0014555308431481188,
+      "recessed_voltage_error_percent": 0.0015102805649256017,
+      "defect_voltage_error_percent": 0.0011174202147094948,
+      "defect_absolute_error_v": 4.738700967038545e-08,
+      "defect_phase_error_deg": -0.0,
+      "finer_control_defect_error_percent": 0.0004938904442038659,
+      "proxy_defect_waveform_upper_percent": 0.03530370371864863,
+      "proxy_intact_waveform_upper_percent": 0.03110343630598411,
+      "proxy_recessed_waveform_upper_percent": 0.025981913042589594
+    },
+    {
+      "variant": "wide9",
+      "frequency_hz": 250000,
+      "mode": "A0",
+      "intact_voltage_error_percent": 0.0015037478607527349,
+      "recessed_voltage_error_percent": 0.0014668902899502762,
+      "defect_voltage_error_percent": 0.0005020689863607603,
+      "defect_absolute_error_v": 8.645327398415503e-09,
+      "defect_phase_error_deg": 0.0,
+      "finer_control_defect_error_percent": 0.004932149409416785,
+      "proxy_defect_waveform_upper_percent": 0.007413857824629791,
+      "proxy_intact_waveform_upper_percent": 0.005853028500266463,
+      "proxy_recessed_waveform_upper_percent": 0.00586175782718345
+    },
+    {
+      "variant": "wide9",
+      "frequency_hz": 300000,
+      "mode": "S0",
+      "intact_voltage_error_percent": 0.001665633257374076,
+      "recessed_voltage_error_percent": 0.007044020774635734,
+      "defect_voltage_error_percent": 0.0007584392118431963,
+      "defect_absolute_error_v": 1.7176434217308634e-07,
+      "defect_phase_error_deg": -0.0,
+      "finer_control_defect_error_percent": 0.003562770197096574,
+      "proxy_defect_waveform_upper_percent": 0.021807873409223643,
+      "proxy_intact_waveform_upper_percent": 0.04001080171934261,
+      "proxy_recessed_waveform_upper_percent": 0.015517852937488431
+    },
+    {
+      "variant": "wide9",
+      "frequency_hz": 300000,
+      "mode": "A0",
+      "intact_voltage_error_percent": 0.0011527467908016159,
+      "recessed_voltage_error_percent": 0.0011718996827413785,
+      "defect_voltage_error_percent": 0.0023608990619442606,
+      "defect_absolute_error_v": 2.499904706854128e-08,
+      "defect_phase_error_deg": 0.0,
+      "finer_control_defect_error_percent": 0.3703838935587817,
+      "proxy_defect_waveform_upper_percent": 0.013987247312671678,
+      "proxy_intact_waveform_upper_percent": 0.015198971702126328,
+      "proxy_recessed_waveform_upper_percent": 0.0104268700727709
+    }
+  ],
+  "gpu": {
+    "intact": {
+      "records": [
+        {
+          "name": "exact-sequential-free-reference",
+          "dofs": 74378,
+          "timing": {
+            "graph_median_ms": 5.115519841512044,
+            "graph_event_samples_ms": [
+              5.212629318237305,
+              5.007357279459636,
+              5.115519841512044
+            ],
+            "graph_wall_samples_ms": [
+              5.213795831271757,
+              5.0084749988551875,
+              5.116712498420384
+            ],
+            "ordinary_event_median_ms": 6.175061543782552,
+            "ordinary_samples": [
+              {
+                "event_ms": 6.175061543782552,
+                "wall_ms": 6.179183333491285
+              },
+              {
+                "event_ms": 6.0434614817301435,
+                "wall_ms": 6.047383329132572
+              },
+              {
+                "event_ms": 6.184602737426758,
+                "wall_ms": 6.186300005841379
+              }
+            ],
+            "graph_capture_success": true
+          },
+          "gpu_cpu_relative_error": 6.315966152418137e-16,
+          "replay": {
+            "changed_input_relative_error": 4.630023055459321e-16,
+            "restored_input_relative_error": 1.8429432683788848e-16
+          },
+          "cpu_setup_s": 4.07820950000314,
+          "device_setup_s": 0.1572491999831982,
+          "graph_setup_s": 0.10695889999624342,
+          "extra_cold_basis_setup_s": 0.0,
+          "owned_device_bytes": 176443392,
+          "host_peak_bytes": 1181376512,
+          "configuration": {
+            "setup_s": 4.07820950000314,
+            "host_degree": null,
+            "reference_commit": "3d753a1",
+            "exact_leaf_mass": true,
+            "separated_electrical": true,
+            "graph_supported": true,
+            "precision": "FP64"
+          },
+          "total_cold_setup_s": 7.982584200042766,
+          "speedup_vs_grouped_exact": 0.5085032755958632,
+          "cold_break_even_actions": null,
+          "cost_for_fixed_actions_s": {
+            "1000": 13.098104041554809,
+            "10000": 59.137782615163204,
+            "100000": 519.5345683512471
+          }
+        },
+        {
+          "name": "exact-grouped-free-reference",
+          "dofs": 74378,
+          "timing": {
+            "graph_median_ms": 2.6012585957845054,
+            "graph_event_samples_ms": [
+              2.5852959950764975,
+              2.6012585957845054,
+              2.616490681966146
+            ],
+            "graph_wall_samples_ms": [
+              2.586133331836512,
+              2.6023250005285568,
+              2.6174541659808406
+            ],
+            "ordinary_event_median_ms": 2.745855967203776,
+            "ordinary_samples": [
+              {
+                "event_ms": 2.803200085957845,
+                "wall_ms": 2.805833336121092
+              },
+              {
+                "event_ms": 2.745855967203776,
+                "wall_ms": 2.74840000201948
+              },
+              {
+                "event_ms": 2.7042134602864585,
+                "wall_ms": 2.7091833374773464
+              }
+            ],
+            "graph_capture_success": true
+          },
+          "gpu_cpu_relative_error": 6.281835797162926e-16,
+          "replay": {
+            "changed_input_relative_error": 4.696042460453702e-16,
+            "restored_input_relative_error": 1.8253524314001476e-16
+          },
+          "cpu_setup_s": 4.07820950000314,
+          "device_setup_s": 0.0888464999734424,
+          "graph_setup_s": 0.012710100039839745,
+          "extra_cold_basis_setup_s": 0.0,
+          "owned_device_bytes": 187448832,
+          "host_peak_bytes": 1181376512,
+          "configuration": {
+            "setup_s": 4.07820950000314,
+            "host_degree": null,
+            "reference_commit": "3d753a1",
+            "exact_leaf_mass": true,
+            "separated_electrical": true,
+            "graph_supported": true,
+            "precision": "FP64",
+            "grouping": {
+              "approximation": false,
+              "full_consistent_mass": true,
+              "direct_sum": true,
+              "scalar_inputs": 3,
+              "original_parts": 6,
+              "grouped_parts": 2,
+              "core_schur_dofs": 1352,
+              "preprocessing_s": 0.01424849999602884,
+              "restored_intermediate_surface_factors": 0
+            },
+            "fallback_preserved": true
+          },
+          "total_cold_setup_s": 7.819932700076606,
+          "speedup_vs_grouped_exact": 1.0,
+          "cold_break_even_actions": null,
+          "cost_for_fixed_actions_s": {
+            "1000": 10.421191295861112,
+            "10000": 33.83251865792166,
+            "100000": 267.94579227852716
+          }
+        },
+        {
+          "name": "hp7-exact-grouped",
+          "dofs": 56802,
+          "timing": {
+            "graph_median_ms": 2.6983668009440103,
+            "graph_event_samples_ms": [
+              2.8599465688069663,
+              2.6983668009440103,
+              2.4980907440185547
+            ],
+            "graph_wall_samples_ms": [
+              2.8610916657877774,
+              2.6993791664911746,
+              2.4992041653604247
+            ],
+            "ordinary_event_median_ms": 2.9346132278442383,
+            "ordinary_samples": [
+              {
+                "event_ms": 3.375957489013672,
+                "wall_ms": 3.486933341870705
+              },
+              {
+                "event_ms": 2.9346132278442383,
+                "wall_ms": 2.9383499932009727
+              },
+              {
+                "event_ms": 2.922666549682617,
+                "wall_ms": 2.9257000035916767
+              }
+            ],
+            "graph_capture_success": true
+          },
+          "gpu_cpu_relative_error": 3.77391208776198e-15,
+          "replay": {
+            "changed_input_relative_error": 1.8572568441258414e-15,
+            "restored_input_relative_error": 9.486922333774561e-16
+          },
+          "cpu_setup_s": 3.296835200046189,
+          "device_setup_s": 0.21773340000072494,
+          "graph_setup_s": 0.06472969998139888,
+          "extra_cold_basis_setup_s": 0.0,
+          "owned_device_bytes": 173450752,
+          "host_peak_bytes": 1586106368,
+          "configuration": {
+            "setup_s": 3.296835200046189,
+            "host_degree": 7,
+            "reference_commit": "3d753a1",
+            "exact_leaf_mass": true,
+            "separated_electrical": true,
+            "graph_supported": true,
+            "precision": "FP64",
+            "grouping": {
+              "approximation": false,
+              "full_consistent_mass": true,
+              "direct_sum": true,
+              "scalar_inputs": 3,
+              "original_parts": 6,
+              "grouped_parts": 2,
+              "core_schur_dofs": 1352,
+              "preprocessing_s": 0.013431100000161678,
+              "restored_intermediate_surface_factors": 0
+            },
+            "fallback_preserved": true
+          },
+          "total_cold_setup_s": 7.2194649000884965,
+          "speedup_vs_grouped_exact": 0.9640122294991429,
+          "cold_break_even_actions": null,
+          "cost_for_fixed_actions_s": {
+            "1000": 9.917831701032506,
+            "10000": 34.2031329095286,
+            "100000": 277.0561449944895
+          }
+        },
+        {
+          "name": "cms-static-grouped",
+          "dofs": 67142,
+          "timing": {
+            "graph_median_ms": 1.9728213946024578,
+            "graph_event_samples_ms": [
+              1.9728213946024578,
+              2.058154741923014,
+              1.960960070292155
+            ],
+            "graph_wall_samples_ms": [
+              1.9741583334204431,
+              2.0595250001254803,
+              1.9623249997190821
+            ],
+            "ordinary_event_median_ms": 9.915733337402344,
+            "ordinary_samples": [
+              {
+                "event_ms": 10.29922103881836,
+                "wall_ms": 10.306866664905101
+              },
+              {
+                "event_ms": 9.915733337402344,
+                "wall_ms": 9.923250006977469
+              },
+              {
+                "event_ms": 9.263615926106771,
+                "wall_ms": 9.271599992644042
+              }
+            ],
+            "graph_capture_success": true
+          },
+          "gpu_cpu_relative_error": 7.012778093411385e-16,
+          "replay": {
+            "changed_input_relative_error": 3.7797661959618057e-16,
+            "restored_input_relative_error": 1.8236809882231361e-16
+          },
+          "cpu_setup_s": 5.792090900009498,
+          "device_setup_s": 0.34665209997911006,
+          "graph_setup_s": 0.06998159998329356,
+          "extra_cold_basis_setup_s": 10.746982600016054,
+          "owned_device_bytes": 179074048,
+          "host_peak_bytes": 1939693568,
+          "configuration": {
+            "approximation": true,
+            "local_dense_bytes": 23310792,
+            "coupled_mass": true,
+            "graph_supported": true,
+            "cpu_preprocessing_s": 5.792090900009498,
+            "full_spatial_dense_inverse": false
+          },
+          "total_cold_setup_s": 20.59587380004814,
+          "speedup_vs_grouped_exact": 1.3185474381519893,
+          "cold_break_even_actions": 20329.702118112767,
+          "cost_for_fixed_actions_s": {
+            "1000": 22.568695194650598,
+            "10000": 40.32408774607272,
+            "100000": 217.87801326029393
+          }
+        },
+        {
+          "name": "cms-static-hp7-grouped",
+          "dofs": 49566,
+          "timing": {
+            "graph_median_ms": 1.9159386952718098,
+            "graph_event_samples_ms": [
+              1.9420587221781414,
+              1.9159386952718098,
+              1.8836053212483723
+            ],
+            "graph_wall_samples_ms": [
+              1.943387498613447,
+              1.917150000129671,
+              1.8849458332018305
+            ],
+            "ordinary_event_median_ms": 1.9449067115783691,
+            "ordinary_samples": [
+              {
+                "event_ms": 1.989583969116211,
+                "wall_ms": 1.993433329820012
+              },
+              {
+                "event_ms": 1.9449067115783691,
+                "wall_ms": 1.9489666641068955
+              },
+              {
+                "event_ms": 1.8834773699442546,
+                "wall_ms": 1.9206333381589502
+              }
+            ],
+            "graph_capture_success": true
+          },
+          "gpu_cpu_relative_error": 6.472668114021623e-16,
+          "replay": {
+            "changed_input_relative_error": 3.6824431406491535e-16,
+            "restored_input_relative_error": 2.584268058550583e-16
+          },
+          "cpu_setup_s": 5.127706500003114,
+          "device_setup_s": 0.3423877999885008,
+          "graph_setup_s": 0.039267699990887195,
+          "extra_cold_basis_setup_s": 10.732846900005825,
+          "owned_device_bytes": 164604928,
+          "host_peak_bytes": 2064760832,
+          "configuration": {
+            "approximation": true,
+            "local_dense_bytes": 23310792,
+            "coupled_mass": true,
+            "graph_supported": true,
+            "cpu_preprocessing_s": 5.127706500003114,
+            "full_spatial_dense_inverse": false
+          },
+          "total_cold_setup_s": 19.88237550004851,
+          "dependent_two_action_error": 6.269738214861231e-16,
+          "dependent_two_action_timing": {
+            "graph_median_ms": 3.2404054005940757,
+            "graph_event_samples_ms": [
+              3.24232546488444,
+              3.2404054005940757,
+              3.1442346572875977
+            ],
+            "graph_wall_samples_ms": [
+              3.2434625002982407,
+              3.241583333874587,
+              3.145137498601495
+            ],
+            "ordinary_event_median_ms": 3.442485491434733,
+            "ordinary_samples": [
+              {
+                "event_ms": 3.4090665181477866,
+                "wall_ms": 3.4129499981645495
+              },
+              {
+                "event_ms": 3.442485491434733,
+                "wall_ms": 3.4470666626778743
+              },
+              {
+                "event_ms": 3.5733493169148765,
+                "wall_ms": 3.5831166605930775
+              }
+            ],
+            "graph_capture_success": true
+          },
+          "per_action_pipeline_ratio": 0.8456443331383228,
+          "speedup_vs_grouped_exact": 1.357694065161866,
+          "cold_break_even_actions": 17601.185652055126,
+          "cost_for_fixed_actions_s": {
+            "1000": 21.79831419532032,
+            "10000": 39.041762452766605,
+            "100000": 211.47624502722948
+          }
+        },
+        {
+          "name": "cms-static-wide9-grouped",
+          "dofs": 46862,
+          "timing": {
+            "graph_median_ms": 1.8326613108317058,
+            "graph_event_samples_ms": [
+              1.8326613108317058,
+              1.8528000513712566,
+              1.8155946731567383
+            ],
+            "graph_wall_samples_ms": [
+              1.8335333346234013,
+              1.8540916668522793,
+              1.8169708321996343
+            ],
+            "ordinary_event_median_ms": 1.9967999458312988,
+            "ordinary_samples": [
+              {
+                "event_ms": 8.77943483988444,
+                "wall_ms": 8.786533338328203
+              },
+              {
+                "event_ms": 1.9967999458312988,
+                "wall_ms": 1.999866673334812
+              },
+              {
+                "event_ms": 1.8783574104309082,
+                "wall_ms": 1.881350006442517
+              }
+            ],
+            "graph_capture_success": true
+          },
+          "gpu_cpu_relative_error": 4.891031022854975e-16,
+          "replay": {
+            "changed_input_relative_error": 3.5140645772799e-16,
+            "restored_input_relative_error": 1.7564490453922367e-16
+          },
+          "cpu_setup_s": 5.06006259995047,
+          "device_setup_s": 0.33702090004226193,
+          "graph_setup_s": 0.07282140001188964,
+          "extra_cold_basis_setup_s": 10.7433232999756,
+          "owned_device_bytes": 178647552,
+          "host_peak_bytes": 2133790720,
+          "configuration": {
+            "approximation": true,
+            "local_dense_bytes": 23310792,
+            "coupled_mass": true,
+            "graph_supported": true,
+            "cpu_preprocessing_s": 5.06006259995047,
+            "full_spatial_dense_inverse": false
+          },
+          "total_cold_setup_s": 19.853394800040405,
+          "speedup_vs_grouped_exact": 1.4193886128386655,
+          "cold_break_even_actions": 15656.394233428484,
+          "cost_for_fixed_actions_s": {
+            "1000": 21.686056110872112,
+            "10000": 38.18000790835747,
+            "100000": 203.119525883211
+          }
+        }
+      ],
+      "model_s": 2.512592000013683,
+      "common_startup_s": 1.1275746000465006,
+      "geometry": "intact",
+      "small": false,
+      "comparison": "All variants use same frozen geometry and homogeneous constraints; no speedup multiplication",
+      "full_plate_simulations": 0,
+      "shortened_full_plate_simulations": 0,
+      "runpod_operations": 0
+    },
+    "recessed": {
+      "records": [
+        {
+          "name": "exact-sequential-free-reference",
+          "dofs": 66738,
+          "timing": {
+            "graph_median_ms": 6.950565338134766,
+            "graph_event_samples_ms": [
+              6.950565338134766,
+              7.017030715942383,
+              6.930761337280273
+            ],
+            "graph_wall_samples_ms": [
+              6.951650000701193,
+              7.018212500649194,
+              6.931904167383133
+            ],
+            "ordinary_event_median_ms": 8.560469309488932,
+            "ordinary_samples": [
+              {
+                "event_ms": 9.545557022094727,
+                "wall_ms": 9.553149992522473
+              },
+              {
+                "event_ms": 8.333653132120768,
+                "wall_ms": 8.337066664050022
+              },
+              {
+                "event_ms": 8.560469309488932,
+                "wall_ms": 8.564166666474193
+              }
+            ],
+            "graph_capture_success": true
+          },
+          "gpu_cpu_relative_error": 6.091931971990781e-16,
+          "replay": {
+            "changed_input_relative_error": 3.990325770936207e-16,
+            "restored_input_relative_error": 1.822174733298081e-16
+          },
+          "cpu_setup_s": 3.7117683999822475,
+          "device_setup_s": 0.16206820000661537,
+          "graph_setup_s": 0.10051230003591627,
+          "extra_cold_basis_setup_s": 0.0,
+          "owned_device_bytes": 164806144,
+          "host_peak_bytes": 1146585088,
+          "configuration": {
+            "setup_s": 3.7117683999822475,
+            "host_degree": null,
+            "reference_commit": "3d753a1",
+            "exact_leaf_mass": true,
+            "separated_electrical": true,
+            "graph_supported": true,
+            "precision": "FP64"
+          },
+          "total_cold_setup_s": 7.542553699982818,
+          "speedup_vs_grouped_exact": 0.4807608997708989,
+          "cold_break_even_actions": null,
+          "cost_for_fixed_actions_s": {
+            "1000": 14.493119038117584,
+            "10000": 77.04820708133047,
+            "100000": 702.5990875134594
+          }
+        },
+        {
+          "name": "exact-grouped-free-reference",
+          "dofs": 66738,
+          "timing": {
+            "graph_median_ms": 3.3415600458780923,
+            "graph_event_samples_ms": [
+              3.289801279703776,
+              3.3793586095174155,
+              3.3415600458780923
+            ],
+            "graph_wall_samples_ms": [
+              3.2912041666956307,
+              3.3805333344692676,
+              3.34264999886121
+            ],
+            "ordinary_event_median_ms": 3.443882624308268,
+            "ordinary_samples": [
+              {
+                "event_ms": 3.611776034037272,
+                "wall_ms": 3.6171833344269544
+              },
+              {
+                "event_ms": 3.443882624308268,
+                "wall_ms": 3.450616670306772
+              },
+              {
+                "event_ms": 3.4347893397013345,
+                "wall_ms": 3.4381166624370962
+              }
+            ],
+            "graph_capture_success": true
+          },
+          "gpu_cpu_relative_error": 6.083453019369109e-16,
+          "replay": {
+            "changed_input_relative_error": 3.988721928296947e-16,
+            "restored_input_relative_error": 1.841928843997722e-16
+          },
+          "cpu_setup_s": 3.7117683999822475,
+          "device_setup_s": 0.12634680001065135,
+          "graph_setup_s": 0.016286500031128526,
+          "extra_cold_basis_setup_s": 0.0,
+          "owned_device_bytes": 180586496,
+          "host_peak_bytes": 1151049728,
+          "configuration": {
+            "setup_s": 3.7117683999822475,
+            "host_degree": null,
+            "reference_commit": "3d753a1",
+            "exact_leaf_mass": true,
+            "separated_electrical": true,
+            "graph_supported": true,
+            "precision": "FP64",
+            "grouping": {
+              "approximation": false,
+              "full_consistent_mass": true,
+              "direct_sum": true,
+              "scalar_inputs": 3,
+              "original_parts": 9,
+              "grouped_parts": 3,
+              "core_schur_dofs": 2704,
+              "preprocessing_s": 0.01987300004111603,
+              "restored_intermediate_surface_factors": 0
+            },
+            "fallback_preserved": true
+          },
+          "total_cold_setup_s": 7.4226064999820665,
+          "speedup_vs_grouped_exact": 1.0,
+          "cold_break_even_actions": null,
+          "cost_for_fixed_actions_s": {
+            "1000": 10.764166545860158,
+            "10000": 40.83820695876299,
+            "100000": 341.5786110877913
+          }
+        },
+        {
+          "name": "hp7-exact-grouped",
+          "dofs": 49162,
+          "timing": {
+            "graph_median_ms": 3.1989720662434897,
+            "graph_event_samples_ms": [
+              3.3137388229370117,
+              3.1989720662434897,
+              3.1976105372111
+            ],
+            "graph_wall_samples_ms": [
+              3.3149624990376956,
+              3.201070833407963,
+              3.198754166078288
+            ],
+            "ordinary_event_median_ms": 3.8442665735880532,
+            "ordinary_samples": [
+              {
+                "event_ms": 3.9177865982055664,
+                "wall_ms": 3.9217333348157504
+              },
+              {
+                "event_ms": 3.7922134399414062,
+                "wall_ms": 3.794966663311546
+              },
+              {
+                "event_ms": 3.8442665735880532,
+                "wall_ms": 3.8494499943529568
+              }
+            ],
+            "graph_capture_success": true
+          },
+          "gpu_cpu_relative_error": 2.893691755769287e-15,
+          "replay": {
+            "changed_input_relative_error": 2.0381213203607294e-15,
+            "restored_input_relative_error": 8.488488444855393e-16
+          },
+          "cpu_setup_s": 2.9176762999850325,
+          "device_setup_s": 0.24191229999996722,
+          "graph_setup_s": 0.017207900003995746,
+          "extra_cold_basis_setup_s": 0.0,
+          "owned_device_bytes": 166533632,
+          "host_peak_bytes": 1515814912,
+          "configuration": {
+            "setup_s": 2.9176762999850325,
+            "host_degree": 7,
+            "reference_commit": "3d753a1",
+            "exact_leaf_mass": true,
+            "separated_electrical": true,
+            "graph_supported": true,
+            "precision": "FP64",
+            "grouping": {
+              "approximation": false,
+              "full_consistent_mass": true,
+              "direct_sum": true,
+              "scalar_inputs": 3,
+              "original_parts": 9,
+              "grouped_parts": 3,
+              "core_schur_dofs": 2704,
+              "preprocessing_s": 0.019870300020556897,
+              "restored_intermediate_surface_factors": 0
+            },
+            "fallback_preserved": true
+          },
+          "total_cold_setup_s": 6.745001299947035,
+          "speedup_vs_grouped_exact": 1.0445730618092086,
+          "cold_break_even_actions": 0.0,
+          "cost_for_fixed_actions_s": {
+            "1000": 9.943973366190525,
+            "10000": 38.73472196238193,
+            "100000": 326.64220792429603
+          }
+        },
+        {
+          "name": "cms-static-grouped",
+          "dofs": 59502,
+          "timing": {
+            "graph_median_ms": 2.851242701212565,
+            "graph_event_samples_ms": [
+              2.851242701212565,
+              2.8715521494547525,
+              2.4829866091410318
+            ],
+            "graph_wall_samples_ms": [
+              2.85309166793013,
+              2.8728958326003826,
+              2.4844541670366502
+            ],
+            "ordinary_event_median_ms": 7.7506561279296875,
+            "ordinary_samples": [
+              {
+                "event_ms": 11.105280558268229,
+                "wall_ms": 11.113800001718724
+              },
+              {
+                "event_ms": 7.7506561279296875,
+                "wall_ms": 7.7565499911239995
+              },
+              {
+                "event_ms": 3.0800212224324546,
+                "wall_ms": 3.0835500025811293
+              }
+            ],
+            "graph_capture_success": true
+          },
+          "gpu_cpu_relative_error": 6.55630822663148e-16,
+          "replay": {
+            "changed_input_relative_error": 3.1670147611002864e-16,
+            "restored_input_relative_error": 2.3054081459430826e-16
+          },
+          "cpu_setup_s": 5.2674887999892235,
+          "device_setup_s": 0.4288207000354305,
+          "graph_setup_s": 0.046251900028437376,
+          "extra_cold_basis_setup_s": 10.749378799984697,
+          "owned_device_bytes": 172008960,
+          "host_peak_bytes": 1845026816,
+          "configuration": {
+            "approximation": true,
+            "local_dense_bytes": 23310792,
+            "coupled_mass": true,
+            "graph_supported": true,
+            "cpu_preprocessing_s": 5.2674887999892235,
+            "full_spatial_dense_inverse": false
+          },
+          "total_cold_setup_s": 20.060144999995828,
+          "speedup_vs_grouped_exact": 1.1719661902008578,
+          "cold_break_even_actions": 25774.202437473483,
+          "cost_for_fixed_actions_s": {
+            "1000": 22.911387701208394,
+            "10000": 48.572572012121476,
+            "100000": 305.1844151212523
+          }
+        },
+        {
+          "name": "cms-static-hp7-grouped",
+          "dofs": 41926,
+          "timing": {
+            "graph_median_ms": 2.3722480138142905,
+            "graph_event_samples_ms": [
+              2.5005653699239097,
+              2.3722480138142905,
+              2.2977587381998696
+            ],
+            "graph_wall_samples_ms": [
+              2.5016791672290615,
+              2.374154166318476,
+              2.2987708337799027
+            ],
+            "ordinary_event_median_ms": 2.720426559448242,
+            "ordinary_samples": [
+              {
+                "event_ms": 2.720426559448242,
+                "wall_ms": 2.723083336604759
+              },
+              {
+                "event_ms": 2.76531187693278,
+                "wall_ms": 2.7679833389508226
+              },
+              {
+                "event_ms": 2.7180000940958657,
+                "wall_ms": 2.7207666619991264
+              }
+            ],
+            "graph_capture_success": true
+          },
+          "gpu_cpu_relative_error": 6.257150219602406e-16,
+          "replay": {
+            "changed_input_relative_error": 4.2213324263933495e-16,
+            "restored_input_relative_error": 2.278871189435657e-16
+          },
+          "cpu_setup_s": 4.5662728999741375,
+          "device_setup_s": 0.3626401000074111,
+          "graph_setup_s": 0.011768099968321621,
+          "extra_cold_basis_setup_s": 10.751093099999707,
+          "owned_device_bytes": 157485056,
+          "host_peak_bytes": 1976135680,
+          "configuration": {
+            "approximation": true,
+            "local_dense_bytes": 23310792,
+            "coupled_mass": true,
+            "graph_supported": true,
+            "cpu_preprocessing_s": 4.5662728999741375,
+            "full_spatial_dense_inverse": false
+          },
+          "total_cold_setup_s": 19.259978999907617,
+          "dependent_two_action_error": 6.860637147054842e-16,
+          "dependent_two_action_timing": {
+            "graph_median_ms": 4.677290598551433,
+            "graph_event_samples_ms": [
+              4.685098648071289,
+              4.677290598551433,
+              4.6275787353515625
+            ],
+            "graph_wall_samples_ms": [
+              4.6862500021234155,
+              4.67849583219504,
+              4.6287666652157595
+            ],
+            "ordinary_event_median_ms": 4.755386670430501,
+            "ordinary_samples": [
+              {
+                "event_ms": 4.755045255025228,
+                "wall_ms": 4.75758333535244
+              },
+              {
+                "event_ms": 4.817066510518392,
+                "wall_ms": 4.820033335514988
+              },
+              {
+                "event_ms": 4.755386670430501,
+                "wall_ms": 4.758483332504208
+              }
+            ],
+            "graph_capture_success": true
+          },
+          "per_action_pipeline_ratio": 0.9858350752775865,
+          "speedup_vs_grouped_exact": 1.408604845032735,
+          "cold_break_even_actions": 12212.138205611785,
+          "cost_for_fixed_actions_s": {
+            "1000": 21.632227013721906,
+            "10000": 42.98245913805052,
+            "100000": 256.4847803813367
+          }
+        },
+        {
+          "name": "cms-static-wide9-grouped",
+          "dofs": 39222,
+          "timing": {
+            "graph_median_ms": 2.377130667368571,
+            "graph_event_samples_ms": [
+              2.57369597752889,
+              2.3684693972269693,
+              2.377130667368571
+            ],
+            "graph_wall_samples_ms": [
+              2.5757291659829207,
+              2.3700791668185652,
+              2.3789208353264257
+            ],
+            "ordinary_event_median_ms": 2.9106880823771157,
+            "ordinary_samples": [
+              {
+                "event_ms": 2.9106880823771157,
+                "wall_ms": 2.9145166627131402
+              },
+              {
+                "event_ms": 2.934581438700358,
+                "wall_ms": 2.9420166683848947
+              },
+              {
+                "event_ms": 2.7468798955281577,
+                "wall_ms": 2.7515666636948786
+              }
+            ],
+            "graph_capture_success": true
+          },
+          "gpu_cpu_relative_error": 5.52029026580095e-16,
+          "replay": {
+            "changed_input_relative_error": 3.817861521268581e-16,
+            "restored_input_relative_error": 2.4486121422145353e-16
+          },
+          "cpu_setup_s": 4.567599100002553,
+          "device_setup_s": 0.3792564999894239,
+          "graph_setup_s": 0.011833299999125302,
+          "extra_cold_basis_setup_s": 10.750846899987664,
+          "owned_device_bytes": 171521536,
+          "host_peak_bytes": 2040074240,
+          "configuration": {
+            "approximation": true,
+            "local_dense_bytes": 23310792,
+            "coupled_mass": true,
+            "graph_supported": true,
+            "cpu_preprocessing_s": 4.567599100002553,
+            "full_spatial_dense_inverse": false
+          },
+          "total_cold_setup_s": 19.277740599936806,
+          "speedup_vs_grouped_exact": 1.4057115545848906,
+          "cold_break_even_actions": 12292.381758710286,
+          "cost_for_fixed_actions_s": {
+            "1000": 21.654871267305378,
+            "10000": 43.04904727362251,
+            "100000": 256.99080733679386
+          }
+        }
+      ],
+      "model_s": 2.3773807999677956,
+      "common_startup_s": 1.1908239999902435,
+      "geometry": "recessed",
+      "small": false,
+      "comparison": "All variants use same frozen geometry and homogeneous constraints; no speedup multiplication",
+      "full_plate_simulations": 0,
+      "shortened_full_plate_simulations": 0,
+      "runpod_operations": 0
+    }
+  },
+  "response_port_summary": [
+    {
+      "rank": 8,
+      "voltage_error_percent": 138.89322208273862,
+      "defect_error_percent": 33.91550921820831,
+      "omitted_reaction_percent": 4.834591614131098
+    },
+    {
+      "rank": 16,
+      "voltage_error_percent": 67.96988781771913,
+      "defect_error_percent": 4.135277961457047,
+      "omitted_reaction_percent": 1.7978172140114412
+    },
+    {
+      "rank": 24,
+      "voltage_error_percent": 5.150163801736265,
+      "defect_error_percent": 0.5030970048179094,
+      "omitted_reaction_percent": 0.4120280893321901
+    },
+    {
+      "rank": 32,
+      "voltage_error_percent": 0.03918082470089275,
+      "defect_error_percent": 0.0031353939951092326,
+      "omitted_reaction_percent": 0.09791124503176157
+    },
+    {
+      "rank": 40,
+      "voltage_error_percent": 0.04133831561130938,
+      "defect_error_percent": 0.0031565817914630924,
+      "omitted_reaction_percent": 0.016907439095151123
+    },
+    {
+      "rank": 47,
+      "voltage_error_percent": 3.2474709537892685e-09,
+      "defect_error_percent": 2.4455596030373716e-08,
+      "omitted_reaction_percent": 3.9409564426403505e-11
+    }
+  ],
+  "dynamic_ports": [
+    {
+      "frequency_hz": 50000,
+      "physical_contact_dofs": 813,
+      "internal_mechanical_dofs": 8130,
+      "electric_internal_dofs": 2565,
+      "setup_s": 3.6523669000016525,
+      "factor_s": 0.6921607000404038,
+      "residual": 1.1302749379313555e-15,
+      "reciprocity": 1.0992861158816327e-14,
+      "factor_nnz": 11358998,
+      "port_storage_bytes": 5294256,
+      "full_consistent_mass": true,
+      "all_physical_ports_retained": true,
+      "frequency_dependent": true,
+      "precision": "FP64",
+      "rows": [
+        {
+          "geometry": "intact",
+          "mode": "S0",
+          "voltage_error_percent": 2.7062404691266162e-11,
+          "physical_contact_force_error_percent": 1.0466667822936647e-09,
+          "internal_field_error_percent": 5.727005325013878e-12
+        },
+        {
+          "geometry": "intact",
+          "mode": "A0",
+          "voltage_error_percent": 2.0379281086959568e-10,
+          "physical_contact_force_error_percent": 1.133063192903146e-08,
+          "internal_field_error_percent": 2.704044811008842e-12
+        },
+        {
+          "geometry": "recessed",
+          "mode": "S0",
+          "voltage_error_percent": 3.100542919462609e-11,
+          "physical_contact_force_error_percent": 1.1718421832735054e-09,
+          "internal_field_error_percent": 4.885501467916364e-12
+        },
+        {
+          "geometry": "recessed",
+          "mode": "A0",
+          "voltage_error_percent": 1.9363062092422418e-10,
+          "physical_contact_force_error_percent": 1.1042203534050515e-08,
+          "internal_field_error_percent": 2.1647781755129967e-12
+        }
+      ],
+      "fourier": {
+        "physical_ports": 813,
+        "geometric_basis_rank": 69,
+        "angular_orders": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "radial_degree": 4,
+        "cross_harmonic_energy_scaled_stiffness_relative": 0.03800183930106491,
+        "cross_harmonic_mass_relative": 0.036311429249699,
+        "results": [
+          {
+            "mode": "intact-S0",
+            "contact_mass_norm_error_percent": 0.1471767646332287,
+            "voltage_error_percent": 0.3462188712575889,
+            "physical_contact_force_error_percent": 7.270371714685346
+          },
+          {
+            "mode": "intact-A0",
+            "contact_mass_norm_error_percent": 0.012726096493463875,
+            "voltage_error_percent": 0.29950015812531444,
+            "physical_contact_force_error_percent": 6.775779805432608
+          },
+          {
+            "mode": "recessed-S0",
+            "contact_mass_norm_error_percent": 0.13074600344882223,
+            "voltage_error_percent": 0.3544568857979582,
+            "physical_contact_force_error_percent": 7.346122021301695
+          },
+          {
+            "mode": "recessed-A0",
+            "contact_mass_norm_error_percent": 0.012996135329025691,
+            "voltage_error_percent": 0.2958710703413542,
+            "physical_contact_force_error_percent": 6.741297667062441
+          }
+        ],
+        "production_fourier_decoupling_selected": false,
+        "scope": "Nodal Fourier/radial trace restriction and discrete cross-harmonic screen; not a cylindrical defect solver"
+      },
+      "cms_mixed_port_scaled_relative_error": 6.455485799885114e-11,
+      "cms_driven_charge_per_voltage_relative_error": 1.2816578502086356e-15,
+      "rhs_count": 4,
+      "direct_rhs_s": 0.033863166657586895,
+      "port_rhs_s": 0.0026837099983822556,
+      "local_after_setup_speedup": 12.618042440502014,
+      "break_even_rhs_groups": 117.14017148927512
+    },
+    {
+      "frequency_hz": 100000,
+      "physical_contact_dofs": 813,
+      "internal_mechanical_dofs": 8130,
+      "electric_internal_dofs": 2565,
+      "setup_s": 3.7106898999772966,
+      "factor_s": 0.6885323000024073,
+      "residual": 1.1029485150327e-15,
+      "reciprocity": 1.1735840373101375e-14,
+      "factor_nnz": 11358998,
+      "port_storage_bytes": 5294256,
+      "full_consistent_mass": true,
+      "all_physical_ports_retained": true,
+      "frequency_dependent": true,
+      "precision": "FP64",
+      "rows": [
+        {
+          "geometry": "intact",
+          "mode": "S0",
+          "voltage_error_percent": 2.3225329655334317e-11,
+          "physical_contact_force_error_percent": 1.0466302482615422e-09,
+          "internal_field_error_percent": 5.303420472632104e-12
+        },
+        {
+          "geometry": "intact",
+          "mode": "A0",
+          "voltage_error_percent": 7.85228325252507e-11,
+          "physical_contact_force_error_percent": 5.6855290021513975e-09,
+          "internal_field_error_percent": 2.2834965735043332e-12
+        },
+        {
+          "geometry": "recessed",
+          "mode": "S0",
+          "voltage_error_percent": 2.7500347850593807e-11,
+          "physical_contact_force_error_percent": 1.2416207209556461e-09,
+          "internal_field_error_percent": 4.761496441784287e-12
+        },
+        {
+          "geometry": "recessed",
+          "mode": "A0",
+          "voltage_error_percent": 8.709947261950687e-11,
+          "physical_contact_force_error_percent": 5.749336124183049e-09,
+          "internal_field_error_percent": 1.84259075941433e-12
+        }
+      ],
+      "fourier": {
+        "physical_ports": 813,
+        "geometric_basis_rank": 69,
+        "angular_orders": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "radial_degree": 4,
+        "cross_harmonic_energy_scaled_stiffness_relative": 0.03786368632095045,
+        "cross_harmonic_mass_relative": 0.036311429249699,
+        "results": [
+          {
+            "mode": "intact-S0",
+            "contact_mass_norm_error_percent": 0.1444511246789077,
+            "voltage_error_percent": 0.3470310417555496,
+            "physical_contact_force_error_percent": 7.27165633806781
+          },
+          {
+            "mode": "intact-A0",
+            "contact_mass_norm_error_percent": 0.024587333131241534,
+            "voltage_error_percent": 0.2863715572681043,
+            "physical_contact_force_error_percent": 6.64691939551231
+          },
+          {
+            "mode": "recessed-S0",
+            "contact_mass_norm_error_percent": 0.12690979996883126,
+            "voltage_error_percent": 0.35610118348421327,
+            "physical_contact_force_error_percent": 7.350976017550177
+          },
+          {
+            "mode": "recessed-A0",
+            "contact_mass_norm_error_percent": 0.024950281515108138,
+            "voltage_error_percent": 0.28325914455512596,
+            "physical_contact_force_error_percent": 6.6197877798187905
+          }
+        ],
+        "production_fourier_decoupling_selected": false,
+        "scope": "Nodal Fourier/radial trace restriction and discrete cross-harmonic screen; not a cylindrical defect solver"
+      },
+      "cms_mixed_port_scaled_relative_error": 1.0330822614163899e-09,
+      "cms_driven_charge_per_voltage_relative_error": 1.3025376243289121e-14,
+      "rhs_count": 4,
+      "direct_rhs_s": 0.03335603332379833,
+      "port_rhs_s": 0.0028709999984130262,
+      "local_after_setup_speedup": 11.61826309377785,
+      "break_even_rhs_groups": 121.72169406445603
+    },
+    {
+      "frequency_hz": 150000,
+      "physical_contact_dofs": 813,
+      "internal_mechanical_dofs": 8130,
+      "electric_internal_dofs": 2565,
+      "setup_s": 3.6749421999556944,
+      "factor_s": 0.7187403000425547,
+      "residual": 1.0972779239293329e-15,
+      "reciprocity": 1.1326492290224241e-14,
+      "factor_nnz": 11358998,
+      "port_storage_bytes": 5294256,
+      "full_consistent_mass": true,
+      "all_physical_ports_retained": true,
+      "frequency_dependent": true,
+      "precision": "FP64",
+      "rows": [
+        {
+          "geometry": "intact",
+          "mode": "S0",
+          "voltage_error_percent": 2.8713409729900674e-11,
+          "physical_contact_force_error_percent": 1.0753477208933803e-09,
+          "internal_field_error_percent": 4.928561844377855e-12
+        },
+        {
+          "geometry": "intact",
+          "mode": "A0",
+          "voltage_error_percent": 7.830835919279061e-11,
+          "physical_contact_force_error_percent": 3.6664099486691445e-09,
+          "internal_field_error_percent": 2.442769160605522e-12
+        },
+        {
+          "geometry": "recessed",
+          "mode": "S0",
+          "voltage_error_percent": 2.8690536658430636e-11,
+          "physical_contact_force_error_percent": 1.3652001727119891e-09,
+          "internal_field_error_percent": 4.3600382201432844e-12
+        },
+        {
+          "geometry": "recessed",
+          "mode": "A0",
+          "voltage_error_percent": 5.840412483575579e-11,
+          "physical_contact_force_error_percent": 4.160808627901001e-09,
+          "internal_field_error_percent": 2.140529674520953e-12
+        }
+      ],
+      "fourier": {
+        "physical_ports": 813,
+        "geometric_basis_rank": 69,
+        "angular_orders": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "radial_degree": 4,
+        "cross_harmonic_energy_scaled_stiffness_relative": 0.037513051260039385,
+        "cross_harmonic_mass_relative": 0.036311429249699,
+        "results": [
+          {
+            "mode": "intact-S0",
+            "contact_mass_norm_error_percent": 0.139625456777609,
+            "voltage_error_percent": 0.34861791177189005,
+            "physical_contact_force_error_percent": 7.26149705854713
+          },
+          {
+            "mode": "intact-A0",
+            "contact_mass_norm_error_percent": 0.035326221020570474,
+            "voltage_error_percent": 0.27159387931740586,
+            "physical_contact_force_error_percent": 6.464712639584594
+          },
+          {
+            "mode": "recessed-S0",
+            "contact_mass_norm_error_percent": 0.11988263050045345,
+            "voltage_error_percent": 0.3594717079971135,
+            "physical_contact_force_error_percent": 7.342303099311753
+          },
+          {
+            "mode": "recessed-A0",
+            "contact_mass_norm_error_percent": 0.03565862556348636,
+            "voltage_error_percent": 0.2688995894542817,
+            "physical_contact_force_error_percent": 6.44440096740454
+          }
+        ],
+        "production_fourier_decoupling_selected": false,
+        "scope": "Nodal Fourier/radial trace restriction and discrete cross-harmonic screen; not a cylindrical defect solver"
+      },
+      "cms_mixed_port_scaled_relative_error": 5.23170279910503e-09,
+      "cms_driven_charge_per_voltage_relative_error": 9.176154853254827e-15,
+      "rhs_count": 4,
+      "direct_rhs_s": 0.032968933325416096,
+      "port_rhs_s": 0.0026707700046245007,
+      "local_after_setup_speedup": 12.34435509921469,
+      "break_even_rhs_groups": 121.2925734489598
+    },
+    {
+      "frequency_hz": 200000,
+      "physical_contact_dofs": 813,
+      "internal_mechanical_dofs": 8130,
+      "electric_internal_dofs": 2565,
+      "setup_s": 3.6616046000272036,
+      "factor_s": 0.6823726000147872,
+      "residual": 1.0891042553656762e-15,
+      "reciprocity": 1.1569846781989087e-14,
+      "factor_nnz": 11358998,
+      "port_storage_bytes": 5294256,
+      "full_consistent_mass": true,
+      "all_physical_ports_retained": true,
+      "frequency_dependent": true,
+      "precision": "FP64",
+      "rows": [
+        {
+          "geometry": "intact",
+          "mode": "S0",
+          "voltage_error_percent": 3.040697217128923e-11,
+          "physical_contact_force_error_percent": 1.1305811095367534e-09,
+          "internal_field_error_percent": 4.877490863919884e-12
+        },
+        {
+          "geometry": "intact",
+          "mode": "A0",
+          "voltage_error_percent": 4.595138248297568e-11,
+          "physical_contact_force_error_percent": 2.9748349257375747e-09,
+          "internal_field_error_percent": 2.0849455702893213e-12
+        },
+        {
+          "geometry": "recessed",
+          "mode": "S0",
+          "voltage_error_percent": 3.6515155839393316e-11,
+          "physical_contact_force_error_percent": 1.4928587957022745e-09,
+          "internal_field_error_percent": 4.553579275009131e-12
+        },
+        {
+          "geometry": "recessed",
+          "mode": "A0",
+          "voltage_error_percent": 4.185115573235951e-11,
+          "physical_contact_force_error_percent": 2.908004348113412e-09,
+          "internal_field_error_percent": 2.040837359390985e-12
+        }
+      ],
+      "fourier": {
+        "physical_ports": 813,
+        "geometric_basis_rank": 69,
+        "angular_orders": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "radial_degree": 4,
+        "cross_harmonic_energy_scaled_stiffness_relative": 0.03616726461396631,
+        "cross_harmonic_mass_relative": 0.036311429249699,
+        "results": [
+          {
+            "mode": "intact-S0",
+            "contact_mass_norm_error_percent": 0.13192877441056383,
+            "voltage_error_percent": 0.35153977876294923,
+            "physical_contact_force_error_percent": 7.214709237517069
+          },
+          {
+            "mode": "intact-A0",
+            "contact_mass_norm_error_percent": 0.04469145064754028,
+            "voltage_error_percent": 0.25494650478914155,
+            "physical_contact_force_error_percent": 6.229546490004634
+          },
+          {
+            "mode": "recessed-S0",
+            "contact_mass_norm_error_percent": 0.1080417147256195,
+            "voltage_error_percent": 0.3663388807963982,
+            "physical_contact_force_error_percent": 7.276841541649061
+          },
+          {
+            "mode": "recessed-A0",
+            "contact_mass_norm_error_percent": 0.04490129043639149,
+            "voltage_error_percent": 0.25259023457961993,
+            "physical_contact_force_error_percent": 6.214296692944301
+          }
+        ],
+        "production_fourier_decoupling_selected": false,
+        "scope": "Nodal Fourier/radial trace restriction and discrete cross-harmonic screen; not a cylindrical defect solver"
+      },
+      "cms_mixed_port_scaled_relative_error": 1.654240175132894e-08,
+      "cms_driven_charge_per_voltage_relative_error": 2.7717782379071198e-14,
+      "rhs_count": 4,
+      "direct_rhs_s": 0.03286483332825204,
+      "port_rhs_s": 0.002794729999732226,
+      "local_after_setup_speedup": 11.759573673092195,
+      "break_even_rhs_groups": 121.76893973471572
+    },
+    {
+      "frequency_hz": 250000,
+      "physical_contact_dofs": 813,
+      "internal_mechanical_dofs": 8130,
+      "electric_internal_dofs": 2565,
+      "setup_s": 3.752650899987202,
+      "factor_s": 0.7180841999943368,
+      "residual": 1.058748352120416e-15,
+      "reciprocity": 1.016522525806075e-14,
+      "factor_nnz": 11358998,
+      "port_storage_bytes": 5294256,
+      "full_consistent_mass": true,
+      "all_physical_ports_retained": true,
+      "frequency_dependent": true,
+      "precision": "FP64",
+      "rows": [
+        {
+          "geometry": "intact",
+          "mode": "S0",
+          "voltage_error_percent": 2.6257605952576223e-11,
+          "physical_contact_force_error_percent": 1.074708798364004e-09,
+          "internal_field_error_percent": 4.246852063554719e-12
+        },
+        {
+          "geometry": "intact",
+          "mode": "A0",
+          "voltage_error_percent": 4.274919111413536e-11,
+          "physical_contact_force_error_percent": 2.1372493259285707e-09,
+          "internal_field_error_percent": 2.1722724212790433e-12
+        },
+        {
+          "geometry": "recessed",
+          "mode": "S0",
+          "voltage_error_percent": 3.653716336300892e-11,
+          "physical_contact_force_error_percent": 1.4560822962171255e-09,
+          "internal_field_error_percent": 3.231065734854052e-12
+        },
+        {
+          "geometry": "recessed",
+          "mode": "A0",
+          "voltage_error_percent": 4.378585540455446e-11,
+          "physical_contact_force_error_percent": 2.1324076713087857e-09,
+          "internal_field_error_percent": 2.2124929079355496e-12
+        }
+      ],
+      "fourier": {
+        "physical_ports": 813,
+        "geometric_basis_rank": 69,
+        "angular_orders": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "radial_degree": 4,
+        "cross_harmonic_energy_scaled_stiffness_relative": 0.034703897303725716,
+        "cross_harmonic_mass_relative": 0.036311429249699,
+        "results": [
+          {
+            "mode": "intact-S0",
+            "contact_mass_norm_error_percent": 0.1182358666020755,
+            "voltage_error_percent": 0.3578966149407113,
+            "physical_contact_force_error_percent": 7.067665628288383
+          },
+          {
+            "mode": "intact-A0",
+            "contact_mass_norm_error_percent": 0.052182915682725664,
+            "voltage_error_percent": 0.23592323704648585,
+            "physical_contact_force_error_percent": 5.937604071876549
+          },
+          {
+            "mode": "recessed-S0",
+            "contact_mass_norm_error_percent": 0.08579451165072756,
+            "voltage_error_percent": 0.38495201673354684,
+            "physical_contact_force_error_percent": 6.978470164801322
+          },
+          {
+            "mode": "recessed-A0",
+            "contact_mass_norm_error_percent": 0.052196057006929586,
+            "voltage_error_percent": 0.23383256502757244,
+            "physical_contact_force_error_percent": 5.924696089822441
+          }
+        ],
+        "production_fourier_decoupling_selected": false,
+        "scope": "Nodal Fourier/radial trace restriction and discrete cross-harmonic screen; not a cylindrical defect solver"
+      },
+      "cms_mixed_port_scaled_relative_error": 4.041074239406332e-08,
+      "cms_driven_charge_per_voltage_relative_error": 6.602203967791958e-15,
+      "rhs_count": 4,
+      "direct_rhs_s": 0.03313686665690815,
+      "port_rhs_s": 0.0026560200029052796,
+      "local_after_setup_speedup": 12.476135955550593,
+      "break_even_rhs_groups": 123.11504803605541
+    },
+    {
+      "frequency_hz": 300000,
+      "physical_contact_dofs": 813,
+      "internal_mechanical_dofs": 8130,
+      "electric_internal_dofs": 2565,
+      "setup_s": 3.7086859999690205,
+      "factor_s": 0.6971372000407428,
+      "residual": 1.1249466759343238e-15,
+      "reciprocity": 1.204593555367792e-14,
+      "factor_nnz": 11358998,
+      "port_storage_bytes": 5294256,
+      "full_consistent_mass": true,
+      "all_physical_ports_retained": true,
+      "frequency_dependent": true,
+      "precision": "FP64",
+      "rows": [
+        {
+          "geometry": "intact",
+          "mode": "S0",
+          "voltage_error_percent": 3.3793840996178995e-11,
+          "physical_contact_force_error_percent": 2.3322984863503584e-09,
+          "internal_field_error_percent": 3.446902554386103e-12
+        },
+        {
+          "geometry": "intact",
+          "mode": "A0",
+          "voltage_error_percent": 1.3680499185943838e-11,
+          "physical_contact_force_error_percent": 2.0988526318216304e-09,
+          "internal_field_error_percent": 2.3808770409368585e-12
+        },
+        {
+          "geometry": "recessed",
+          "mode": "S0",
+          "voltage_error_percent": 3.8597866627829534e-10,
+          "physical_contact_force_error_percent": 3.3438769614581494e-09,
+          "internal_field_error_percent": 2.5790442679069666e-12
+        },
+        {
+          "geometry": "recessed",
+          "mode": "A0",
+          "voltage_error_percent": 1.5728335751747536e-11,
+          "physical_contact_force_error_percent": 2.158818606084945e-09,
+          "internal_field_error_percent": 2.0720028332555623e-12
+        }
+      ],
+      "fourier": {
+        "physical_ports": 813,
+        "geometric_basis_rank": 69,
+        "angular_orders": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "radial_degree": 4,
+        "cross_harmonic_energy_scaled_stiffness_relative": 0.03741697344214465,
+        "cross_harmonic_mass_relative": 0.036311429249699,
+        "results": [
+          {
+            "mode": "intact-S0",
+            "contact_mass_norm_error_percent": 0.0553610507836941,
+            "voltage_error_percent": 0.43183938927616683,
+            "physical_contact_force_error_percent": 5.624541581186054
+          },
+          {
+            "mode": "intact-A0",
+            "contact_mass_norm_error_percent": 0.051162438901143574,
+            "voltage_error_percent": 0.2070523058949578,
+            "physical_contact_force_error_percent": 5.441128628301075
+          },
+          {
+            "mode": "recessed-S0",
+            "contact_mass_norm_error_percent": 0.018276307953996644,
+            "voltage_error_percent": 1.9602716425053268,
+            "physical_contact_force_error_percent": 2.9026176236910204
+          },
+          {
+            "mode": "recessed-A0",
+            "contact_mass_norm_error_percent": 0.051641837303398865,
+            "voltage_error_percent": 0.20609557940510723,
+            "physical_contact_force_error_percent": 5.444895617527247
+          }
+        ],
+        "production_fourier_decoupling_selected": false,
+        "scope": "Nodal Fourier/radial trace restriction and discrete cross-harmonic screen; not a cylindrical defect solver"
+      },
+      "cms_mixed_port_scaled_relative_error": 8.385671902108258e-08,
+      "cms_driven_charge_per_voltage_relative_error": 6.80575504515444e-15,
+      "rhs_count": 4,
+      "direct_rhs_s": 0.03268736666844537,
+      "port_rhs_s": 0.002690140000777319,
+      "local_after_setup_speedup": 12.150805035797513,
+      "break_even_rhs_groups": 123.63429596531196
+    }
+  ],
+  "circular_screens": [
+    {
+      "physical_ports": 813,
+      "geometric_basis_rank": 70,
+      "angular_orders": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "radial_degree": 4,
+      "cross_harmonic_energy_scaled_stiffness_relative": 0.01357497821316153,
+      "cross_harmonic_mass_relative": 0.031591293259933234,
+      "results": [
+        {
+          "mode": "intact-S0",
+          "contact_mass_norm_error_percent": 0.09305059692275712,
+          "voltage_error_percent": 0.20722283972536365,
+          "physical_contact_force_error_percent": 6.150626233752784
+        },
+        {
+          "mode": "intact-A0",
+          "contact_mass_norm_error_percent": 0.008152591205456803,
+          "voltage_error_percent": 0.18371181570098455,
+          "physical_contact_force_error_percent": 5.824327963213468
+        },
+        {
+          "mode": "recessed-S0",
+          "contact_mass_norm_error_percent": 0.08245913967677729,
+          "voltage_error_percent": 0.21169395168568128,
+          "physical_contact_force_error_percent": 6.202989160238142
+        },
+        {
+          "mode": "recessed-A0",
+          "contact_mass_norm_error_percent": 0.008338257389948867,
+          "voltage_error_percent": 0.1816665652358752,
+          "physical_contact_force_error_percent": 5.80001126473723
+        }
+      ],
+      "production_fourier_decoupling_selected": false,
+      "scope": "Nodal Fourier/radial trace restriction and discrete cross-harmonic screen; not a cylindrical defect solver"
+    },
+    {
+      "physical_ports": 813,
+      "geometric_basis_rank": 70,
+      "angular_orders": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "radial_degree": 4,
+      "cross_harmonic_energy_scaled_stiffness_relative": 0.013556320730382211,
+      "cross_harmonic_mass_relative": 0.031591293259933234,
+      "results": [
+        {
+          "mode": "intact-S0",
+          "contact_mass_norm_error_percent": 0.09124940769958173,
+          "voltage_error_percent": 0.20743363364698947,
+          "physical_contact_force_error_percent": 6.1456312462107014
+        },
+        {
+          "mode": "intact-A0",
+          "contact_mass_norm_error_percent": 0.01583460665591498,
+          "voltage_error_percent": 0.17773484345254492,
+          "physical_contact_force_error_percent": 5.745998978062936
+        },
+        {
+          "mode": "recessed-S0",
+          "contact_mass_norm_error_percent": 0.07994070186188468,
+          "voltage_error_percent": 0.2123042414702491,
+          "physical_contact_force_error_percent": 6.1989078964896365
+        },
+        {
+          "mode": "recessed-A0",
+          "contact_mass_norm_error_percent": 0.016091128153393863,
+          "voltage_error_percent": 0.17594884133157485,
+          "physical_contact_force_error_percent": 5.727122008393585
+        }
+      ],
+      "production_fourier_decoupling_selected": false,
+      "scope": "Nodal Fourier/radial trace restriction and discrete cross-harmonic screen; not a cylindrical defect solver"
+    },
+    {
+      "physical_ports": 813,
+      "geometric_basis_rank": 70,
+      "angular_orders": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "radial_degree": 4,
+      "cross_harmonic_energy_scaled_stiffness_relative": 0.013519122472505201,
+      "cross_harmonic_mass_relative": 0.031591293259933234,
+      "results": [
+        {
+          "mode": "intact-S0",
+          "contact_mass_norm_error_percent": 0.0880614056411363,
+          "voltage_error_percent": 0.20788627610819763,
+          "physical_contact_force_error_percent": 6.1259699405087495
+        },
+        {
+          "mode": "intact-A0",
+          "contact_mass_norm_error_percent": 0.02288030006081711,
+          "voltage_error_percent": 0.17096065979158395,
+          "physical_contact_force_error_percent": 5.621600044327559
+        },
+        {
+          "mode": "recessed-S0",
+          "contact_mass_norm_error_percent": 0.07533119755255759,
+          "voltage_error_percent": 0.2136073374078695,
+          "physical_contact_force_error_percent": 6.175915253423897
+        },
+        {
+          "mode": "recessed-A0",
+          "contact_mass_norm_error_percent": 0.023127638895202956,
+          "voltage_error_percent": 0.169390453110809,
+          "physical_contact_force_error_percent": 5.608069491097697
+        }
+      ],
+      "production_fourier_decoupling_selected": false,
+      "scope": "Nodal Fourier/radial trace restriction and discrete cross-harmonic screen; not a cylindrical defect solver"
+    },
+    {
+      "physical_ports": 813,
+      "geometric_basis_rank": 70,
+      "angular_orders": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "radial_degree": 4,
+      "cross_harmonic_energy_scaled_stiffness_relative": 0.013446366769478076,
+      "cross_harmonic_mass_relative": 0.031591293259933234,
+      "results": [
+        {
+          "mode": "intact-S0",
+          "contact_mass_norm_error_percent": 0.08298378023212409,
+          "voltage_error_percent": 0.2088279502955643,
+          "physical_contact_force_error_percent": 6.068392748299937
+        },
+        {
+          "mode": "intact-A0",
+          "contact_mass_norm_error_percent": 0.029126998110364562,
+          "voltage_error_percent": 0.16328761034673805,
+          "physical_contact_force_error_percent": 5.450795143556446
+        },
+        {
+          "mode": "recessed-S0",
+          "contact_mass_norm_error_percent": 0.0675786581660779,
+          "voltage_error_percent": 0.2164124268758268,
+          "physical_contact_force_error_percent": 6.092418936887051
+        },
+        {
+          "mode": "recessed-A0",
+          "contact_mass_norm_error_percent": 0.029305492350732206,
+          "voltage_error_percent": 0.1618991621644305,
+          "physical_contact_force_error_percent": 5.441371237102702
+        }
+      ],
+      "production_fourier_decoupling_selected": false,
+      "scope": "Nodal Fourier/radial trace restriction and discrete cross-harmonic screen; not a cylindrical defect solver"
+    },
+    {
+      "physical_ports": 813,
+      "geometric_basis_rank": 70,
+      "angular_orders": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "radial_degree": 4,
+      "cross_harmonic_energy_scaled_stiffness_relative": 0.013267986215147168,
+      "cross_harmonic_mass_relative": 0.031591293259933234,
+      "results": [
+        {
+          "mode": "intact-S0",
+          "contact_mass_norm_error_percent": 0.0739928881712651,
+          "voltage_error_percent": 0.21120336988253718,
+          "physical_contact_force_error_percent": 5.912966670082728
+        },
+        {
+          "mode": "intact-A0",
+          "contact_mass_norm_error_percent": 0.03426286539222136,
+          "voltage_error_percent": 0.1544863156070064,
+          "physical_contact_force_error_percent": 5.230551775088
+        },
+        {
+          "mode": "recessed-S0",
+          "contact_mass_norm_error_percent": 0.05306954852056012,
+          "voltage_error_percent": 0.2245152424686878,
+          "physical_contact_force_error_percent": 5.7806041762155065
+        },
+        {
+          "mode": "recessed-A0",
+          "contact_mass_norm_error_percent": 0.03432412552127136,
+          "voltage_error_percent": 0.15325116066552863,
+          "physical_contact_force_error_percent": 5.223065426045563
+        }
+      ],
+      "production_fourier_decoupling_selected": false,
+      "scope": "Nodal Fourier/radial trace restriction and discrete cross-harmonic screen; not a cylindrical defect solver"
+    },
+    {
+      "physical_ports": 813,
+      "geometric_basis_rank": 70,
+      "angular_orders": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "radial_degree": 4,
+      "cross_harmonic_energy_scaled_stiffness_relative": 0.012000827832522886,
+      "cross_harmonic_mass_relative": 0.031591293259933234,
+      "results": [
+        {
+          "mode": "intact-S0",
+          "contact_mass_norm_error_percent": 0.03324105665671664,
+          "voltage_error_percent": 0.24428236835322892,
+          "physical_contact_force_error_percent": 4.533067252668549
+        },
+        {
+          "mode": "intact-A0",
+          "contact_mass_norm_error_percent": 0.03431872491915197,
+          "voltage_error_percent": 0.1412162545637817,
+          "physical_contact_force_error_percent": 4.856044841658036
+        },
+        {
+          "mode": "recessed-S0",
+          "contact_mass_norm_error_percent": 0.009791050552752334,
+          "voltage_error_percent": 0.9513799826731669,
+          "physical_contact_force_error_percent": 2.2970565681373962
+        },
+        {
+          "mode": "recessed-A0",
+          "contact_mass_norm_error_percent": 0.03464675809490969,
+          "voltage_error_percent": 0.14054669551680962,
+          "physical_contact_force_error_percent": 4.859843087300185
+        }
+      ],
+      "production_fourier_decoupling_selected": false,
+      "scope": "Nodal Fourier/radial trace restriction and discrete cross-harmonic screen; not a cylindrical defect solver"
+    }
+  ],
+  "driven_charge": [
+    {
+      "frequency_hz": 100000,
+      "order": 16,
+      "records": {
+        "mechanical_charge": {
+          "relative_l2_percent": 0.02418709757456702,
+          "lower_percent": 0.024182089811494157,
+          "upper_percent": 0.024192105338614135,
+          "reference_norm": 1.3322976320536235e-17,
+          "reference_norm_uncertainty": 1.2959859501172888e-24,
+          "error_norm": 3.222441282484558e-21,
+          "error_norm_uncertainty": 6.668696918993099e-25,
+          "denominator_segments": [
+            {
+              "norm": 1.2909793362818363e-17,
+              "absolute_uncertainty": 1.274777759164652e-24,
+              "tail_bound": 1.2725671596612129e-24,
+              "quadrature_squared_norm_bound": 1.935627425632636e-48,
+              "floating_norm_bound": 2.209504034486704e-27,
+              "retained_terms": 1894,
+              "input_terms": 2435,
+              "max_frequency_hz": 37650006.69490394,
+              "samples": 21712,
+              "workspace_bound_bytes": 1939456,
+              "elapsed_s": 0.8017496999818832,
+              "order": 16
+            },
+            {
+              "norm": 3.2922535392797766e-18,
+              "absolute_uncertainty": 2.334978536101781e-25,
+              "tail_bound": 2.261242042163379e-25,
+              "quadrature_squared_norm_bound": 1.0656042506982886e-49,
+              "floating_norm_bound": 7.370917269621108e-27,
+              "retained_terms": 2048,
+              "input_terms": 2432,
+              "max_frequency_hz": 65290684.66572592,
+              "samples": 236720,
+              "workspace_bound_bytes": 2097152,
+              "elapsed_s": 12.239106599998195,
+              "order": 16
+            }
+          ],
+          "numerator_segments": [
+            {
+              "norm": 4.359899152609289e-22,
+              "absolute_uncertainty": 6.215801936244474e-25,
+              "tail_bound": 6.190544155704573e-25,
+              "quadrature_squared_norm_bound": 4.4312882267509475e-49,
+              "floating_norm_bound": 2.0175906972935983e-27,
+              "retained_terms": 3774,
+              "input_terms": 4271,
+              "max_frequency_hz": 58935011.06771565,
+              "samples": 32544,
+              "workspace_bound_bytes": 3864576,
+              "elapsed_s": 2.6103301999974065,
+              "order": 16
+            },
+            {
+              "norm": 3.1928107699723595e-21,
+              "absolute_uncertainty": 2.4156417132446405e-25,
+              "tail_bound": 2.2670057839770987e-25,
+              "quadrature_squared_norm_bound": 4.431979969792141e-49,
+              "floating_norm_bound": 1.479418467941619e-26,
+              "retained_terms": 3790,
+              "input_terms": 4268,
+              "max_frequency_hz": 65290684.66572592,
+              "samples": 236432,
+              "workspace_bound_bytes": 3880960,
+              "elapsed_s": 20.55312919995049,
+              "order": 16
+            }
+          ],
+          "finite_FP64_series_only": true,
+          "underlying_eigensystem_error_included": false
+        },
+        "full_electrode_charge": {
+          "relative_l2_percent": 0.024187097574560067,
+          "lower_percent": 0.024182076950115587,
+          "upper_percent": 0.02419211819998198,
+          "reference_norm": 1.3322976320540113e-17,
+          "reference_norm_uncertainty": 1.2968898123580096e-24,
+          "error_norm": 3.2224412824845697e-21,
+          "error_norm_uncertainty": 6.685829909888957e-25,
+          "denominator_segments": [
+            {
+              "norm": 1.2909793362822364e-17,
+              "absolute_uncertainty": 1.2756966480152846e-24,
+              "tail_bound": 1.2725671596612129e-24,
+              "quadrature_squared_norm_bound": 1.935627425632966e-48,
+              "floating_norm_bound": 3.1283928851195055e-27,
+              "retained_terms": 1894,
+              "input_terms": 2435,
+              "max_frequency_hz": 37650006.69490394,
+              "samples": 21712,
+              "workspace_bound_bytes": 1939456,
+              "elapsed_s": 0.8115087000187486,
+              "order": 16
+            },
+            {
+              "norm": 3.2922535392797766e-18,
+              "absolute_uncertainty": 2.334978536101781e-25,
+              "tail_bound": 2.261242042163379e-25,
+              "quadrature_squared_norm_bound": 1.0656042506982886e-49,
+              "floating_norm_bound": 7.370917269621108e-27,
+              "retained_terms": 2048,
+              "input_terms": 2432,
+              "max_frequency_hz": 65290684.66572592,
+              "samples": 236720,
+              "workspace_bound_bytes": 2097152,
+              "elapsed_s": 12.360387699969579,
+              "order": 16
+            }
+          ],
+          "numerator_segments": [
+            {
+              "norm": 4.359899152610153e-22,
+              "absolute_uncertainty": 6.234179713258054e-25,
+              "tail_bound": 6.190544155704573e-25,
+              "quadrature_squared_norm_bound": 4.431288226729033e-49,
+              "floating_norm_bound": 3.855368398557568e-27,
+              "retained_terms": 3774,
+              "input_terms": 4271,
+              "max_frequency_hz": 58935011.06771565,
+              "samples": 32544,
+              "workspace_bound_bytes": 3864576,
+              "elapsed_s": 2.6802521000499837,
+              "order": 16
+            },
+            {
+              "norm": 3.1928107699723595e-21,
+              "absolute_uncertainty": 2.4156417132446405e-25,
+              "tail_bound": 2.2670057839770987e-25,
+              "quadrature_squared_norm_bound": 4.431979969792141e-49,
+              "floating_norm_bound": 1.479418467941619e-26,
+              "retained_terms": 3790,
+              "input_terms": 4268,
+              "max_frequency_hz": 65290684.66572592,
+              "samples": 236432,
+              "workspace_bound_bytes": 3880960,
+              "elapsed_s": 20.93155179999303,
+              "order": 16
+            }
+          ],
+          "finite_FP64_series_only": true,
+          "underlying_eigensystem_error_included": false
+        }
+      },
+      "elapsed_s": 72.99071039998671,
+      "reference": "same full small eigensystems as d617c4d, all eigenmodes retained",
+      "full_plate_simulations": 0,
+      "runpod_operations": 0
+    },
+    {
+      "frequency_hz": 150000,
+      "order": 16,
+      "records": {
+        "mechanical_charge": {
+          "relative_l2_percent": 0.03649255783990622,
+          "lower_percent": 0.03648864439128198,
+          "upper_percent": 0.03649647128888299,
+          "reference_norm": 3.102818878549979e-17,
+          "reference_norm_uncertainty": 1.3974784190997804e-24,
+          "error_norm": 1.1322979739223808e-20,
+          "error_norm_uncertainty": 1.2137623062226485e-24,
+          "denominator_segments": [
+            {
+              "norm": 1.2075246078661308e-17,
+              "absolute_uncertainty": 1.2439111871543777e-24,
+              "tail_bound": 1.2419235714525683e-24,
+              "quadrature_squared_norm_bound": 1.703332955128582e-48,
+              "floating_norm_bound": 1.9868268409042753e-27,
+              "retained_terms": 1930,
+              "input_terms": 2435,
+              "max_frequency_hz": 41081199.210059196,
+              "samples": 16096,
+              "workspace_bound_bytes": 1976320,
+              "elapsed_s": 0.5978942000074312,
+              "order": 16
+            },
+            {
+              "norm": 2.8582108589962176e-17,
+              "absolute_uncertainty": 6.368915844331816e-25,
+              "tail_bound": 5.958495958851155e-25,
+              "quadrature_squared_norm_bound": 8.061999205631093e-48,
+              "floating_norm_bound": 4.101773107523048e-26,
+              "retained_terms": 2048,
+              "input_terms": 2432,
+              "max_frequency_hz": 65290684.66572592,
+              "samples": 242176,
+              "workspace_bound_bytes": 2097152,
+              "elapsed_s": 12.655583599989768,
+              "order": 16
+            }
+          ],
+          "numerator_segments": [
+            {
+              "norm": 1.0954724799764178e-21,
+              "absolute_uncertainty": 1.0058164548618942e-24,
+              "tail_bound": 1.0020940723826612e-24,
+              "quadrature_squared_norm_bound": 2.399181118232207e-48,
+              "floating_norm_bound": 2.6273378494811532e-27,
+              "retained_terms": 3775,
+              "input_terms": 4271,
+              "max_frequency_hz": 58935011.35337399,
+              "samples": 22352,
+              "workspace_bound_bytes": 3865600,
+              "elapsed_s": 1.785584099998232,
+              "order": 16
+            },
+            {
+              "norm": 1.1269862919329906e-20,
+              "absolute_uncertainty": 6.793763280656557e-25,
+              "tail_bound": 5.969594941781101e-25,
+              "quadrature_squared_norm_bound": 2.4052364624914032e-48,
+              "floating_norm_bound": 8.231011258732475e-26,
+              "retained_terms": 3790,
+              "input_terms": 4268,
+              "max_frequency_hz": 65290684.66572592,
+              "samples": 262640,
+              "workspace_bound_bytes": 3880960,
+              "elapsed_s": 23.064331100031268,
+              "order": 16
+            }
+          ],
+          "finite_FP64_series_only": true,
+          "underlying_eigensystem_error_included": false
+        },
+        "full_electrode_charge": {
+          "relative_l2_percent": 0.03649255783990875,
+          "lower_percent": 0.0364886403820408,
+          "upper_percent": 0.03649647529812975,
+          "reference_norm": 3.1028188785497584e-17,
+          "reference_norm_uncertainty": 1.3981462829147252e-24,
+          "error_norm": 1.1322979739223786e-20,
+          "error_norm_uncertainty": 1.2150060582897523e-24,
+          "denominator_segments": [
+            {
+              "norm": 1.207524607865564e-17,
+              "absolute_uncertainty": 1.2446614552184278e-24,
+              "tail_bound": 1.2419235714525683e-24,
+              "quadrature_squared_norm_bound": 1.7033329551276136e-48,
+              "floating_norm_bound": 2.7370964456980866e-27,
+              "retained_terms": 1930,
+              "input_terms": 2435,
+              "max_frequency_hz": 41081199.210059196,
+              "samples": 16096,
+              "workspace_bound_bytes": 1976320,
+              "elapsed_s": 0.5902479999931529,
+              "order": 16
+            },
+            {
+              "norm": 2.8582108589962176e-17,
+              "absolute_uncertainty": 6.368915844331816e-25,
+              "tail_bound": 5.958495958851155e-25,
+              "quadrature_squared_norm_bound": 8.061999205631093e-48,
+              "floating_norm_bound": 4.101773107523048e-26,
+              "retained_terms": 2048,
+              "input_terms": 2432,
+              "max_frequency_hz": 65290684.66572592,
+              "samples": 242176,
+              "workspace_bound_bytes": 2097152,
+              "elapsed_s": 12.51089299999876,
+              "order": 16
+            }
+          ],
+          "numerator_segments": [
+            {
+              "norm": 1.0954724799761852e-21,
+              "absolute_uncertainty": 1.007316994071294e-24,
+              "tail_bound": 1.0020940723826612e-24,
+              "quadrature_squared_norm_bound": 2.399181118231116e-48,
+              "floating_norm_bound": 4.127877059069198e-27,
+              "retained_terms": 3775,
+              "input_terms": 4271,
+              "max_frequency_hz": 58935011.35337399,
+              "samples": 22352,
+              "workspace_bound_bytes": 3865600,
+              "elapsed_s": 1.7571062999777496,
+              "order": 16
+            },
+            {
+              "norm": 1.1269862919329906e-20,
+              "absolute_uncertainty": 6.793763280656557e-25,
+              "tail_bound": 5.969594941781101e-25,
+              "quadrature_squared_norm_bound": 2.4052364624914032e-48,
+              "floating_norm_bound": 8.231011258732475e-26,
+              "retained_terms": 3790,
+              "input_terms": 4268,
+              "max_frequency_hz": 65290684.66572592,
+              "samples": 262640,
+              "workspace_bound_bytes": 3880960,
+              "elapsed_s": 22.76874329999555,
+              "order": 16
+            }
+          ],
+          "finite_FP64_series_only": true,
+          "underlying_eigensystem_error_included": false
+        }
+      },
+      "elapsed_s": 75.73412910004845,
+      "reference": "same full small eigensystems as d617c4d, all eigenmodes retained",
+      "full_plate_simulations": 0,
+      "runpod_operations": 0
+    },
+    {
+      "frequency_hz": 200000,
+      "order": 12,
+      "records": {
+        "mechanical_charge": {
+          "relative_l2_percent": 0.051062787308245,
+          "lower_percent": 0.05105768144121708,
+          "upper_percent": 0.05106789317569069,
+          "reference_norm": 5.975801307328146e-17,
+          "reference_norm_uncertainty": 2.4447022311253426e-24,
+          "error_norm": 3.0514107115242953e-20,
+          "error_norm_uncertainty": 3.0499164777769868e-24,
+          "denominator_segments": [
+            {
+              "norm": 1.3201114036094844e-17,
+              "absolute_uncertainty": 1.1922465763987775e-24,
+              "tail_bound": 1.1882303925772368e-24,
+              "quadrature_squared_norm_bound": 2.03152913429547e-48,
+              "floating_norm_bound": 4.0147493889181316e-27,
+              "retained_terms": 2050,
+              "input_terms": 2435,
+              "max_frequency_hz": 65290684.46145297,
+              "samples": 28584,
+              "workspace_bound_bytes": 2099200,
+              "elapsed_s": 1.3839147000107914,
+              "order": 12
+            },
+            {
+              "norm": 5.828164989662267e-17,
+              "absolute_uncertainty": 2.1342720304437816e-24,
+              "tail_bound": 2.0281201941028847e-24,
+              "quadrature_squared_norm_bound": 2.672199522580266e-47,
+              "floating_norm_bound": 1.0607869414384083e-25,
+              "retained_terms": 2048,
+              "input_terms": 2432,
+              "max_frequency_hz": 65290684.66572592,
+              "samples": 359556,
+              "workspace_bound_bytes": 2097152,
+              "elapsed_s": 18.87296960002277,
+              "order": 12
+            }
+          ],
+          "numerator_segments": [
+            {
+              "norm": 2.140107279581348e-21,
+              "absolute_uncertainty": 2.0646815828584894e-24,
+              "tail_bound": 2.05712785997421e-24,
+              "quadrature_squared_norm_bound": 8.878295854201885e-48,
+              "floating_norm_bound": 5.479457480794677e-27,
+              "retained_terms": 3775,
+              "input_terms": 4271,
+              "max_frequency_hz": 58935011.35337399,
+              "samples": 24864,
+              "workspace_bound_bytes": 3865600,
+              "elapsed_s": 1.8967429000185803,
+              "order": 12
+            },
+            {
+              "norm": 3.043896637325919e-20,
+              "absolute_uncertainty": 2.2447896299699318e-24,
+              "tail_bound": 2.031797698593538e-24,
+              "quadrature_squared_norm_bound": 8.923835476186791e-48,
+              "floating_norm_bound": 2.128453034385097e-25,
+              "retained_terms": 3790,
+              "input_terms": 4268,
+              "max_frequency_hz": 65290684.66572592,
+              "samples": 398748,
+              "workspace_bound_bytes": 3880960,
+              "elapsed_s": 35.17908950004494,
+              "order": 12
+            }
+          ],
+          "finite_FP64_series_only": true,
+          "underlying_eigensystem_error_included": false
+        },
+        "full_electrode_charge": {
+          "relative_l2_percent": 0.051062787308246184,
+          "lower_percent": 0.0510576799685639,
+          "upper_percent": 0.051067894648346414,
+          "reference_norm": 5.975801307328006e-17,
+          "reference_norm_uncertainty": 2.445019172015656e-24,
+          "error_norm": 3.051410711524295e-20,
+          "error_norm_uncertainty": 3.0507963449759943e-24,
+          "denominator_segments": [
+            {
+              "norm": 1.3201114036088495e-17,
+              "absolute_uncertainty": 1.1928963289362161e-24,
+              "tail_bound": 1.1882303925772368e-24,
+              "quadrature_squared_norm_bound": 2.0315291342949505e-48,
+              "floating_norm_bound": 4.664501926356745e-27,
+              "retained_terms": 2050,
+              "input_terms": 2435,
+              "max_frequency_hz": 65290684.46145297,
+              "samples": 28584,
+              "workspace_bound_bytes": 2099200,
+              "elapsed_s": 1.3785434999736026,
+              "order": 12
+            },
+            {
+              "norm": 5.828164989662267e-17,
+              "absolute_uncertainty": 2.1342720304437816e-24,
+              "tail_bound": 2.0281201941028847e-24,
+              "quadrature_squared_norm_bound": 2.672199522580266e-47,
+              "floating_norm_bound": 1.0607869414384083e-25,
+              "retained_terms": 2048,
+              "input_terms": 2432,
+              "max_frequency_hz": 65290684.66572592,
+              "samples": 359556,
+              "workspace_bound_bytes": 2097152,
+              "elapsed_s": 18.7382770999684,
+              "order": 12
+            }
+          ],
+          "numerator_segments": [
+            {
+              "norm": 2.1401072795812353e-21,
+              "absolute_uncertainty": 2.065981087933368e-24,
+              "tail_bound": 2.05712785997421e-24,
+              "quadrature_squared_norm_bound": 8.878295854204661e-48,
+              "floating_norm_bound": 6.778962555673565e-27,
+              "retained_terms": 3775,
+              "input_terms": 4271,
+              "max_frequency_hz": 58935011.35337399,
+              "samples": 24864,
+              "workspace_bound_bytes": 3865600,
+              "elapsed_s": 1.8880945999990217,
+              "order": 12
+            },
+            {
+              "norm": 3.043896637325919e-20,
+              "absolute_uncertainty": 2.2447896299699318e-24,
+              "tail_bound": 2.031797698593538e-24,
+              "quadrature_squared_norm_bound": 8.923835476186791e-48,
+              "floating_norm_bound": 2.128453034385097e-25,
+              "retained_terms": 3790,
+              "input_terms": 4268,
+              "max_frequency_hz": 65290684.66572592,
+              "samples": 398748,
+              "workspace_bound_bytes": 3880960,
+              "elapsed_s": 34.80343540001195,
+              "order": 12
+            }
+          ],
+          "finite_FP64_series_only": true,
+          "underlying_eigensystem_error_included": false
+        }
+      },
+      "elapsed_s": 114.14429179998115,
+      "reference": "same full small eigensystems as d617c4d, all eigenmodes retained",
+      "full_plate_simulations": 0,
+      "runpod_operations": 0
+    },
+    {
+      "frequency_hz": 200000,
+      "order": 16,
+      "records": {
+        "mechanical_charge": {
+          "relative_l2_percent": 0.05106278730824369,
+          "lower_percent": 0.051057681482111164,
+          "upper_percent": 0.05106789313479397,
+          "reference_norm": 5.975801307328146e-17,
+          "reference_norm_uncertainty": 2.444683347291198e-24,
+          "error_norm": 3.051410711524217e-20,
+          "error_norm_uncertainty": 3.049892049136174e-24,
+          "denominator_segments": [
+            {
+              "norm": 1.3201114036094844e-17,
+              "absolute_uncertainty": 1.1922461819683249e-24,
+              "tail_bound": 1.1882303925772368e-24,
+              "quadrature_squared_norm_bound": 2.0298872715354178e-48,
+              "floating_norm_bound": 4.0147493889181316e-27,
+              "retained_terms": 2050,
+              "input_terms": 2435,
+              "max_frequency_hz": 65290684.46145297,
+              "samples": 20000,
+              "workspace_bound_bytes": 2099200,
+              "elapsed_s": 0.9455372000229545,
+              "order": 16
+            },
+            {
+              "norm": 5.828164989662267e-17,
+              "absolute_uncertainty": 2.134250620265776e-24,
+              "tail_bound": 2.0281201941028847e-24,
+              "quadrature_squared_norm_bound": 2.6733952759772854e-47,
+              "floating_norm_bound": 1.0607869414384083e-25,
+              "retained_terms": 2048,
+              "input_terms": 2432,
+              "max_frequency_hz": 65290684.66572592,
+              "samples": 253648,
+              "workspace_bound_bytes": 2097152,
+              "elapsed_s": 13.044155800016597,
+              "order": 16
+            }
+          ],
+          "numerator_segments": [
+            {
+              "norm": 2.140107279580402e-21,
+              "absolute_uncertainty": 2.0646457097173494e-24,
+              "tail_bound": 2.05712785997421e-24,
+              "quadrature_squared_norm_bound": 8.72475149289916e-48,
+              "floating_norm_bound": 5.479457480794677e-27,
+              "retained_terms": 3775,
+              "input_terms": 4271,
+              "max_frequency_hz": 58935011.35337399,
+              "samples": 17568,
+              "workspace_bound_bytes": 3865600,
+              "elapsed_s": 1.336394299985841,
+              "order": 16
+            },
+            {
+              "norm": 3.0438966373258466e-20,
+              "absolute_uncertainty": 2.2447894343857274e-24,
+              "tail_bound": 2.031797698593538e-24,
+              "quadrature_squared_norm_bound": 8.912729779059905e-48,
+              "floating_norm_bound": 2.128453034385097e-25,
+              "retained_terms": 3790,
+              "input_terms": 4268,
+              "max_frequency_hz": 65290684.66572592,
+              "samples": 274128,
+              "workspace_bound_bytes": 3880960,
+              "elapsed_s": 23.976560900046024,
+              "order": 16
+            }
+          ],
+          "finite_FP64_series_only": true,
+          "underlying_eigensystem_error_included": false
+        },
+        "full_electrode_charge": {
+          "relative_l2_percent": 0.05106278730824487,
+          "lower_percent": 0.05105768000947177,
+          "upper_percent": 0.0510678946074359,
+          "reference_norm": 5.975801307328006e-17,
+          "reference_norm_uncertainty": 2.4450002905245693e-24,
+          "error_norm": 3.051410711524216e-20,
+          "error_norm_uncertainty": 3.050771908100096e-24,
+          "denominator_segments": [
+            {
+              "norm": 1.3201114036088495e-17,
+              "absolute_uncertainty": 1.1928959345057635e-24,
+              "tail_bound": 1.1882303925772368e-24,
+              "quadrature_squared_norm_bound": 2.0298872715348408e-48,
+              "floating_norm_bound": 4.664501926356745e-27,
+              "retained_terms": 2050,
+              "input_terms": 2435,
+              "max_frequency_hz": 65290684.46145297,
+              "samples": 20000,
+              "workspace_bound_bytes": 2099200,
+              "elapsed_s": 0.9590370000223629,
+              "order": 16
+            },
+            {
+              "norm": 5.828164989662267e-17,
+              "absolute_uncertainty": 2.134250620265776e-24,
+              "tail_bound": 2.0281201941028847e-24,
+              "quadrature_squared_norm_bound": 2.6733952759772854e-47,
+              "floating_norm_bound": 1.0607869414384083e-25,
+              "retained_terms": 2048,
+              "input_terms": 2432,
+              "max_frequency_hz": 65290684.66572592,
+              "samples": 253648,
+              "workspace_bound_bytes": 2097152,
+              "elapsed_s": 13.07757700001821,
+              "order": 16
+            }
+          ],
+          "numerator_segments": [
+            {
+              "norm": 2.140107279580299e-21,
+              "absolute_uncertainty": 2.065945214792228e-24,
+              "tail_bound": 2.05712785997421e-24,
+              "quadrature_squared_norm_bound": 8.724751492902137e-48,
+              "floating_norm_bound": 6.778962555673565e-27,
+              "retained_terms": 3775,
+              "input_terms": 4271,
+              "max_frequency_hz": 58935011.35337399,
+              "samples": 17568,
+              "workspace_bound_bytes": 3865600,
+              "elapsed_s": 1.3553845999995247,
+              "order": 16
+            },
+            {
+              "norm": 3.0438966373258466e-20,
+              "absolute_uncertainty": 2.2447894343857274e-24,
+              "tail_bound": 2.031797698593538e-24,
+              "quadrature_squared_norm_bound": 8.912729779059905e-48,
+              "floating_norm_bound": 2.128453034385097e-25,
+              "retained_terms": 3790,
+              "input_terms": 4268,
+              "max_frequency_hz": 65290684.66572592,
+              "samples": 274128,
+              "workspace_bound_bytes": 3880960,
+              "elapsed_s": 23.953832099970896,
+              "order": 16
+            }
+          ],
+          "finite_FP64_series_only": true,
+          "underlying_eigensystem_error_included": false
+        }
+      },
+      "elapsed_s": 78.65132950001862,
+      "reference": "same full small eigensystems as d617c4d, all eigenmodes retained",
+      "full_plate_simulations": 0,
+      "runpod_operations": 0
+    },
+    {
+      "frequency_hz": 250000,
+      "order": 16,
+      "records": {
+        "mechanical_charge": {
+          "relative_l2_percent": 0.0018858615280918875,
+          "lower_percent": 0.001878884011483723,
+          "upper_percent": 0.0018928390459248537,
+          "reference_norm": 2.599094947315698e-15,
+          "reference_norm_uncertainty": 2.281166646451753e-22,
+          "error_norm": 4.9015331690006863e-20,
+          "error_norm_uncertainty": 1.8134799556337647e-22,
+          "denominator_segments": [
+            {
+              "norm": 2.709363562328801e-17,
+              "absolute_uncertainty": 2.1025836296870343e-24,
+              "tail_bound": 2.075788318853115e-24,
+              "quadrature_squared_norm_bound": 8.32216452372712e-48,
+              "floating_norm_bound": 2.6793406474390443e-26,
+              "retained_terms": 2050,
+              "input_terms": 2435,
+              "max_frequency_hz": 65290684.46145297,
+              "samples": 17600,
+              "workspace_bound_bytes": 2099200,
+              "elapsed_s": 0.8246456999913789,
+              "order": 16
+            },
+            {
+              "norm": 2.598953727958754e-15,
+              "absolute_uncertainty": 2.2810697453370323e-22,
+              "tail_bound": 2.2646583923237958e-22,
+              "quadrature_squared_norm_bound": 6.254453909866048e-44,
+              "floating_norm_bound": 1.6400979492332974e-24,
+              "retained_terms": 1801,
+              "input_terms": 2432,
+              "max_frequency_hz": 29194769.21824425,
+              "samples": 112640,
+              "workspace_bound_bytes": 1844224,
+              "elapsed_s": 4.189696499961428,
+              "order": 16
+            }
+          ],
+          "numerator_segments": [
+            {
+              "norm": 3.21736172930286e-21,
+              "absolute_uncertainty": 1.3140352593526173e-22,
+              "tail_bound": 1.2891962911666955e-22,
+              "quadrature_squared_norm_bound": 1.5791305393794247e-44,
+              "floating_norm_bound": 2.888339231008937e-26,
+              "retained_terms": 3504,
+              "input_terms": 4271,
+              "max_frequency_hz": 31307021.91855899,
+              "samples": 6944,
+              "workspace_bound_bytes": 3588096,
+              "elapsed_s": 0.4840035999659449,
+              "order": 16
+            },
+            {
+              "norm": 4.890962404460096e-20,
+              "absolute_uncertainty": 1.24980833997199e-22,
+              "tail_bound": 1.195466444305482e-22,
+              "quadrature_squared_norm_bound": 1.6882791945205184e-44,
+              "floating_norm_bound": 5.2615975120570815e-24,
+              "retained_terms": 3657,
+              "input_terms": 4268,
+              "max_frequency_hz": 46738048.60217214,
+              "samples": 196176,
+              "workspace_bound_bytes": 3744768,
+              "elapsed_s": 16.61890240001958,
+              "order": 16
+            }
+          ],
+          "finite_FP64_series_only": true,
+          "underlying_eigensystem_error_included": false
+        },
+        "full_electrode_charge": {
+          "relative_l2_percent": 0.0018858615280918868,
+          "lower_percent": 0.0018788839790799172,
+          "upper_percent": 0.0018928390783286638,
+          "reference_norm": 2.599094947315698e-15,
+          "reference_norm_uncertainty": 2.2811667000251585e-22,
+          "error_norm": 4.9015331690006845e-20,
+          "error_norm_uncertainty": 1.8134883776901532e-22,
+          "denominator_segments": [
+            {
+              "norm": 2.709363562328936e-17,
+              "absolute_uncertainty": 2.1031647860239407e-24,
+              "tail_bound": 2.075788318853115e-24,
+              "quadrature_squared_norm_bound": 8.322164523726884e-48,
+              "floating_norm_bound": 2.7374562811296915e-26,
+              "retained_terms": 2050,
+              "input_terms": 2435,
+              "max_frequency_hz": 65290684.46145297,
+              "samples": 17600,
+              "workspace_bound_bytes": 2099200,
+              "elapsed_s": 0.8248118000337854,
+              "order": 16
+            },
+            {
+              "norm": 2.598953727958754e-15,
+              "absolute_uncertainty": 2.2810697453370323e-22,
+              "tail_bound": 2.2646583923237958e-22,
+              "quadrature_squared_norm_bound": 6.254453909866048e-44,
+              "floating_norm_bound": 1.6400979492332974e-24,
+              "retained_terms": 1801,
+              "input_terms": 2432,
+              "max_frequency_hz": 29194769.21824425,
+              "samples": 112640,
+              "workspace_bound_bytes": 1844224,
+              "elapsed_s": 4.146968300046865,
+              "order": 16
+            }
+          ],
+          "numerator_segments": [
+            {
+              "norm": 3.2173617293025853e-21,
+              "absolute_uncertainty": 1.314046882479359e-22,
+              "tail_bound": 1.2891962911666955e-22,
+              "quadrature_squared_norm_bound": 1.5791305393794695e-44,
+              "floating_norm_bound": 3.00457049839029e-26,
+              "retained_terms": 3504,
+              "input_terms": 4271,
+              "max_frequency_hz": 31307021.91855899,
+              "samples": 6944,
+              "workspace_bound_bytes": 3588096,
+              "elapsed_s": 0.48908520000986755,
+              "order": 16
+            },
+            {
+              "norm": 4.890962404460096e-20,
+              "absolute_uncertainty": 1.24980833997199e-22,
+              "tail_bound": 1.195466444305482e-22,
+              "quadrature_squared_norm_bound": 1.6882791945205184e-44,
+              "floating_norm_bound": 5.2615975120570815e-24,
+              "retained_terms": 3657,
+              "input_terms": 4268,
+              "max_frequency_hz": 46738048.60217214,
+              "samples": 196176,
+              "workspace_bound_bytes": 3744768,
+              "elapsed_s": 16.744035899988376,
+              "order": 16
+            }
+          ],
+          "finite_FP64_series_only": true,
+          "underlying_eigensystem_error_included": false
+        }
+      },
+      "elapsed_s": 44.3246529000462,
+      "reference": "same full small eigensystems as d617c4d, all eigenmodes retained",
+      "full_plate_simulations": 0,
+      "runpod_operations": 0
+    },
+    {
+      "frequency_hz": 300000,
+      "order": 16,
+      "records": {
+        "mechanical_charge": {
+          "relative_l2_percent": 0.0013542665419498294,
+          "lower_percent": 0.0013473282291895387,
+          "upper_percent": 0.001361204855783259,
+          "reference_norm": 7.501905050773083e-15,
+          "reference_norm_uncertainty": 5.801544777655983e-22,
+          "error_norm": 1.0159579011146422e-19,
+          "error_norm_uncertainty": 5.204978188176126e-22,
+          "denominator_segments": [
+            {
+              "norm": 6.175113397889471e-17,
+              "absolute_uncertainty": 5.9198427896859966e-24,
+              "tail_bound": 5.8687544463818294e-24,
+              "quadrature_squared_norm_bound": 3.3851755615889034e-47,
+              "floating_norm_bound": 5.1085335771966123e-26,
+              "retained_terms": 1974,
+              "input_terms": 2435,
+              "max_frequency_hz": 50921174.100139126,
+              "samples": 11696,
+              "workspace_bound_bytes": 2021376,
+              "elapsed_s": 0.39757299999473616,
+              "order": 16
+            },
+            {
+              "norm": 7.501650897520292e-15,
+              "absolute_uncertainty": 5.801242742144303e-22,
+              "tail_bound": 5.739196891296288e-22,
+              "quadrature_squared_norm_bound": 6.789980010189361e-43,
+              "floating_norm_bound": 6.2007464876366766e-24,
+              "retained_terms": 1883,
+              "input_terms": 2432,
+              "max_frequency_hz": 37398528.04358233,
+              "samples": 144672,
+              "workspace_bound_bytes": 1928192,
+              "elapsed_s": 5.56657050002832,
+              "order": 16
+            }
+          ],
+          "numerator_segments": [
+            {
+              "norm": 4.4741808117930675e-21,
+              "absolute_uncertainty": 3.8785452551806985e-22,
+              "tail_bound": 3.7285811660179e-22,
+              "quadrature_squared_norm_bound": 1.3360068724934218e-43,
+              "floating_norm_bound": 4.1230500310328346e-26,
+              "retained_terms": 2764,
+              "input_terms": 4271,
+              "max_frequency_hz": 15915125.566172238,
+              "samples": 2944,
+              "workspace_bound_bytes": 2830336,
+              "elapsed_s": 0.16509929997846484,
+              "order": 16
+            },
+            {
+              "norm": 1.0149722298878958e-19,
+              "absolute_uncertainty": 3.471121525228484e-22,
+              "tail_bound": 3.339520088529243e-22,
+              "quadrature_squared_norm_bound": 1.40417192762194e-43,
+              "floating_norm_bound": 1.24684120218128e-23,
+              "retained_terms": 3584,
+              "input_terms": 4268,
+              "max_frequency_hz": 37398529.74722113,
+              "samples": 158704,
+              "workspace_bound_bytes": 3670016,
+              "elapsed_s": 13.326105799991637,
+              "order": 16
+            }
+          ],
+          "finite_FP64_series_only": true,
+          "underlying_eigensystem_error_included": false
+        },
+        "full_electrode_charge": {
+          "relative_l2_percent": 0.0013542665419498305,
+          "lower_percent": 0.0013473282186502588,
+          "upper_percent": 0.0013612048663225432,
+          "reference_norm": 7.501905050773083e-15,
+          "reference_norm_uncertainty": 5.801544831792254e-22,
+          "error_norm": 1.015957901114643e-19,
+          "error_norm_uncertainty": 5.20498609464493e-22,
+          "denominator_segments": [
+            {
+              "norm": 6.175113397889657e-17,
+              "absolute_uncertainty": 5.9203733104112645e-24,
+              "tail_bound": 5.8687544463818294e-24,
+              "quadrature_squared_norm_bound": 3.385175561588807e-47,
+              "floating_norm_bound": 5.16158564972339e-26,
+              "retained_terms": 1974,
+              "input_terms": 2435,
+              "max_frequency_hz": 50921174.100139126,
+              "samples": 11696,
+              "workspace_bound_bytes": 2021376,
+              "elapsed_s": 0.40284529997734353,
+              "order": 16
+            },
+            {
+              "norm": 7.501650897520292e-15,
+              "absolute_uncertainty": 5.801242742144303e-22,
+              "tail_bound": 5.739196891296288e-22,
+              "quadrature_squared_norm_bound": 6.789980010189361e-43,
+              "floating_norm_bound": 6.2007464876366766e-24,
+              "retained_terms": 1883,
+              "input_terms": 2432,
+              "max_frequency_hz": 37398528.04358233,
+              "samples": 144672,
+              "workspace_bound_bytes": 1928192,
+              "elapsed_s": 5.559813599975314,
+              "order": 16
+            }
+          ],
+          "numerator_segments": [
+            {
+              "norm": 4.474180811794787e-21,
+              "absolute_uncertainty": 3.8785558655951513e-22,
+              "tail_bound": 3.7285811660179e-22,
+              "quadrature_squared_norm_bound": 1.3360068724934218e-43,
+              "floating_norm_bound": 4.2291541760864585e-26,
+              "retained_terms": 2764,
+              "input_terms": 4271,
+              "max_frequency_hz": 15915125.566172238,
+              "samples": 2944,
+              "workspace_bound_bytes": 2830336,
+              "elapsed_s": 0.16388589999405667,
+              "order": 16
+            },
+            {
+              "norm": 1.0149722298878958e-19,
+              "absolute_uncertainty": 3.471121525228484e-22,
+              "tail_bound": 3.339520088529243e-22,
+              "quadrature_squared_norm_bound": 1.40417192762194e-43,
+              "floating_norm_bound": 1.24684120218128e-23,
+              "retained_terms": 3584,
+              "input_terms": 4268,
+              "max_frequency_hz": 37398529.74722113,
+              "samples": 158704,
+              "workspace_bound_bytes": 3670016,
+              "elapsed_s": 13.272040100011509,
+              "order": 16
+            }
+          ],
+          "finite_FP64_series_only": true,
+          "underlying_eigensystem_error_included": false
+        }
+      },
+      "elapsed_s": 38.85724029998528,
+      "reference": "same full small eigensystems as d617c4d, all eigenmodes retained",
+      "full_plate_simulations": 0,
+      "runpod_operations": 0
+    },
+    {
+      "frequency_hz": 50000,
+      "order": 16,
+      "records": {
+        "mechanical_charge": {
+          "relative_l2_percent": 0.002363983515332505,
+          "lower_percent": 0.0023571265577933286,
+          "upper_percent": 0.002370840474318935,
+          "reference_norm": 1.6969878721483053e-17,
+          "reference_norm_uncertainty": 1.79086100997041e-24,
+          "error_norm": 4.0116513554777786e-22,
+          "error_norm_uncertainty": 1.1635751655213859e-24,
+          "denominator_segments": [
+            {
+              "norm": 1.6964561725535323e-17,
+              "absolute_uncertainty": 1.7905747308522354e-24,
+              "tail_bound": 1.7880198035382967e-24,
+              "quadrature_squared_norm_bound": 3.3436257963242494e-48,
+              "floating_norm_bound": 2.5536515779434336e-27,
+              "retained_terms": 1451,
+              "input_terms": 2435,
+              "max_frequency_hz": 16582249.24835296,
+              "samples": 18992,
+              "workspace_bound_bytes": 1485824,
+              "elapsed_s": 0.5753725999966264,
+              "order": 16
+            },
+            {
+              "norm": 4.2476968152786093e-19,
+              "absolute_uncertainty": 3.202015405461605e-26,
+              "tail_bound": 3.13319372285814e-26,
+              "quadrature_squared_norm_bound": 1.7862037143472053e-51,
+              "floating_norm_bound": 6.879246624620853e-28,
+              "retained_terms": 2051,
+              "input_terms": 2432,
+              "max_frequency_hz": 65397213.09677997,
+              "samples": 195776,
+              "workspace_bound_bytes": 2100224,
+              "elapsed_s": 10.17129730002489,
+              "order": 16
+            }
+          ],
+          "numerator_segments": [
+            {
+              "norm": 9.042695894663483e-23,
+              "absolute_uncertainty": 8.339473938649987e-25,
+              "tail_bound": 8.278202543554775e-25,
+              "quadrature_squared_norm_bound": 7.165336674026575e-49,
+              "floating_norm_bound": 2.1651055343866365e-27,
+              "retained_terms": 3587,
+              "input_terms": 4271,
+              "max_frequency_hz": 37398529.74722113,
+              "samples": 36192,
+              "workspace_bound_bytes": 3673088,
+              "elapsed_s": 2.9345776999834925,
+              "order": 16
+            },
+            {
+              "norm": 3.908406722370774e-22,
+              "absolute_uncertainty": 8.114424872311637e-25,
+              "tail_bound": 8.096062761062723e-25,
+              "quadrature_squared_norm_bound": 7.19889311227505e-49,
+              "floating_norm_bound": 9.152600441649854e-28,
+              "retained_terms": 3648,
+              "input_terms": 4268,
+              "max_frequency_hz": 43139437.80974206,
+              "samples": 111808,
+              "workspace_bound_bytes": 3735552,
+              "elapsed_s": 9.470077899983153,
+              "order": 16
+            }
+          ],
+          "finite_FP64_series_only": true,
+          "underlying_eigensystem_error_included": false
+        },
+        "full_electrode_charge": {
+          "relative_l2_percent": 0.002363983515332635,
+          "lower_percent": 0.0023571155725672353,
+          "upper_percent": 0.002370851459548659,
+          "reference_norm": 1.6969878721484227e-17,
+          "reference_norm_uncertainty": 1.792160310543768e-24,
+          "error_norm": 4.011651355478277e-22,
+          "error_norm_uncertainty": 1.1654393146595642e-24,
+          "denominator_segments": [
+            {
+              "norm": 1.6964561725536497e-17,
+              "absolute_uncertainty": 1.7918742390086013e-24,
+              "tail_bound": 1.7880198035382967e-24,
+              "quadrature_squared_norm_bound": 3.3436257963235845e-48,
+              "floating_norm_bound": 3.853156652821434e-27,
+              "retained_terms": 1451,
+              "input_terms": 2435,
+              "max_frequency_hz": 16582249.24835296,
+              "samples": 18992,
+              "workspace_bound_bytes": 1485824,
+              "elapsed_s": 0.5677678000065498,
+              "order": 16
+            },
+            {
+              "norm": 4.2476968152786093e-19,
+              "absolute_uncertainty": 3.202015405461605e-26,
+              "tail_bound": 3.13319372285814e-26,
+              "quadrature_squared_norm_bound": 1.7862037143472053e-51,
+              "floating_norm_bound": 6.879246624620853e-28,
+              "retained_terms": 2051,
+              "input_terms": 2432,
+              "max_frequency_hz": 65397213.09677997,
+              "samples": 195776,
+              "workspace_bound_bytes": 2100224,
+              "elapsed_s": 10.13689580000937,
+              "order": 16
+            }
+          ],
+          "numerator_segments": [
+            {
+              "norm": 9.042695894685599e-23,
+              "absolute_uncertainty": 8.365464040148983e-25,
+              "tail_bound": 8.278202543554775e-25,
+              "quadrature_squared_norm_bound": 7.165336674305576e-49,
+              "floating_norm_bound": 4.764115684145048e-27,
+              "retained_terms": 3587,
+              "input_terms": 4271,
+              "max_frequency_hz": 37398529.74722113,
+              "samples": 36192,
+              "workspace_bound_bytes": 3673088,
+              "elapsed_s": 2.9211490000016056,
+              "order": 16
+            },
+            {
+              "norm": 3.908406722370774e-22,
+              "absolute_uncertainty": 8.114424872311637e-25,
+              "tail_bound": 8.096062761062723e-25,
+              "quadrature_squared_norm_bound": 7.19889311227505e-49,
+              "floating_norm_bound": 9.152600441649854e-28,
+              "retained_terms": 3648,
+              "input_terms": 4268,
+              "max_frequency_hz": 43139437.80974206,
+              "samples": 111808,
+              "workspace_bound_bytes": 3735552,
+              "elapsed_s": 9.44083579996368,
+              "order": 16
+            }
+          ],
+          "finite_FP64_series_only": true,
+          "underlying_eigensystem_error_included": false
+        }
+      },
+      "elapsed_s": 46.22068530000979,
+      "reference": "same full small eigensystems as d617c4d, all eigenmodes retained",
+      "full_plate_simulations": 0,
+      "runpod_operations": 0
+    }
+  ],
+  "resonance_quality": {
+    "resonances": [
+      {
+        "open_circuit": false,
+        "reference_hz": [
+          2047956.804905988,
+          2202420.21098023,
+          2362989.7833005334,
+          2472739.240701667,
+          2747498.769211508,
+          3083550.76028552,
+          3193130.6729617594,
+          3202746.32679732,
+          3297410.975968932,
+          3462474.8939503115,
+          3573286.920281525,
+          3717888.1192941675
+        ],
+        "reduced_hz": [
+          2047956.804961719,
+          2202420.210924875,
+          2362989.7832625327,
+          2472739.2406989294,
+          2747498.769252146,
+          3083550.76029333,
+          3193130.6730024056,
+          3202746.326812778,
+          3297995.6938057677,
+          3467550.492625219,
+          3576503.6676543206,
+          3808218.98221552
+        ],
+        "relative_frequency_shift_percent": [
+          2.7212898601192137e-09,
+          -2.5133672920674144e-09,
+          -1.6081802556300318e-09,
+          -1.1070033778537436e-10,
+          1.479105726787111e-09,
+          2.532640763774907e-10,
+          1.2729373111142195e-09,
+          4.826583577255406e-10,
+          0.017732634515299495,
+          0.14658875025419515,
+          0.0900220845557742,
+          2.4296283272370767
+        ],
+        "reference_eigen_residuals": [
+          6.178121600849219e-13,
+          7.118210484786088e-13,
+          5.598055839248992e-13,
+          7.902975180379467e-13,
+          6.425576274285214e-13,
+          3.26516891085941e-13,
+          4.605617987684468e-13,
+          3.4094511420195226e-13,
+          3.445643387120024e-13,
+          4.627650506098289e-12,
+          9.17000451864756e-11,
+          4.478642840126323e-08
+        ]
+      },
+      {
+        "open_circuit": true,
+        "reference_hz": [
+          2047956.8049060153,
+          2362989.408575018,
+          2414358.334116595,
+          2472739.2407016465,
+          2747498.769211532,
+          3083550.7602855293,
+          3193132.381060643,
+          3202747.4457272817,
+          3427589.423380578,
+          3462474.8939503124,
+          3573286.930722962,
+          3717888.1192941633
+        ],
+        "reduced_hz": [
+          2047956.8048959293,
+          2362989.4085941315,
+          2414359.1222938723,
+          2472739.2407398843,
+          2747498.769164015,
+          3083550.760310557,
+          3193132.384769906,
+          3202747.44860726,
+          3428572.979866839,
+          3467550.4926141896,
+          3576503.725166607,
+          3808218.982252758
+        ],
+        "relative_frequency_shift_percent": [
+          -4.924949337237194e-10,
+          8.08864086820904e-10,
+          3.264541414971234e-05,
+          1.5463852420793955e-09,
+          -1.7294610188400839e-09,
+          8.116618488429594e-10,
+          1.1616376749401525e-07,
+          8.992211419922569e-08,
+          0.02869528303337532,
+          0.14658874993564996,
+          0.09002340159105504,
+          2.4296283282387643
+        ],
+        "reference_eigen_residuals": [
+          6.344631025356737e-13,
+          5.17922599960088e-13,
+          4.636042459550557e-13,
+          5.22647972225949e-13,
+          5.397390024104404e-13,
+          3.098044827149291e-13,
+          4.812079361682301e-13,
+          3.437557548518734e-13,
+          1.389001942339775e-12,
+          2.7761897175655812e-11,
+          2.1078212210206325e-10,
+          7.104950718441611e-08
+        ]
+      }
+    ],
+    "initial_charge_acceleration_moment_reference": 1467234.1107973712,
+    "initial_charge_acceleration_moment_reduced": 1467234.1107973712,
+    "initial_moment_relative_error": 0.0,
+    "material_inplane_TI_coefficient_defect": 0.00019193810582060407,
+    "scope": "Original fine PZT, full electrical equations, fixed interface eigenproblem; not full-plate resonance or LTS certification",
+    "full_plate_simulations": 0,
+    "runpod_operations": 0
+  },
+  "local_force_check": {
+    "results": [
+      {
+        "geometry": "intact",
+        "frequency_hz": 50000,
+        "mode": "S0",
+        "voltage_v": {
+          "real": -0.006378035796478858,
+          "imag": 0.0
+        },
+        "reference_voltage_v": {
+          "real": -0.006378035796478834,
+          "imag": 0.0
+        },
+        "voltage_error_percent": 3.80777553444951e-13,
+        "physical_contact_force_error_percent": 1.778065158398461e-05,
+        "displacement_error_percent": 5.502485963013828e-07,
+        "charge_contribution_error_percent": 1.5424142111792306e-07,
+        "reference_input": "saved frozen fine contact displacements; not used to construct basis"
+      },
+      {
+        "geometry": "intact",
+        "frequency_hz": 50000,
+        "mode": "A0",
+        "voltage_v": {
+          "real": 0.0,
+          "imag": 0.010835168832247985
+        },
+        "reference_voltage_v": {
+          "real": 0.0,
+          "imag": 0.010835168832250077
+        },
+        "voltage_error_percent": 1.930820409370197e-11,
+        "physical_contact_force_error_percent": 4.1308787280483466e-05,
+        "displacement_error_percent": 9.315839066469063e-08,
+        "charge_contribution_error_percent": 3.737917451416376e-08,
+        "reference_input": "saved frozen fine contact displacements; not used to construct basis"
+      },
+      {
+        "geometry": "intact",
+        "frequency_hz": 100000,
+        "mode": "S0",
+        "voltage_v": {
+          "real": 0.012719880076750036,
+          "imag": 0.0
+        },
+        "reference_voltage_v": {
+          "real": 0.01271988007675053,
+          "imag": 0.0
+        },
+        "voltage_error_percent": 3.8867991496008695e-12,
+        "physical_contact_force_error_percent": 7.138111946826433e-05,
+        "displacement_error_percent": 2.1557696183934335e-06,
+        "charge_contribution_error_percent": 6.021012396269376e-07,
+        "reference_input": "saved frozen fine contact displacements; not used to construct basis"
+      },
+      {
+        "geometry": "intact",
+        "frequency_hz": 100000,
+        "mode": "A0",
+        "voltage_v": {
+          "real": 0.0,
+          "imag": 0.020417391794725456
+        },
+        "reference_voltage_v": {
+          "real": 0.0,
+          "imag": 0.020417391794701388
+        },
+        "voltage_error_percent": 1.178777081211132e-10,
+        "physical_contact_force_error_percent": 8.913283913456175e-05,
+        "displacement_error_percent": 4.430670922905432e-07,
+        "charge_contribution_error_percent": 1.37066987962334e-07,
+        "reference_input": "saved frozen fine contact displacements; not used to construct basis"
+      },
+      {
+        "geometry": "intact",
+        "frequency_hz": 150000,
+        "mode": "S0",
+        "voltage_v": {
+          "real": 0.0189703409167002,
+          "imag": 0.0
+        },
+        "reference_voltage_v": {
+          "real": 0.018970340916686444,
+          "imag": 0.0
+        },
+        "voltage_error_percent": 7.251507616500393e-11,
+        "physical_contact_force_error_percent": 0.0001598511883756856,
+        "displacement_error_percent": 4.6430188335766154e-06,
+        "charge_contribution_error_percent": 1.2619314330674225e-06,
+        "reference_input": "saved frozen fine contact displacements; not used to construct basis"
+      },
+      {
+        "geometry": "intact",
+        "frequency_hz": 150000,
+        "mode": "A0",
+        "voltage_v": {
+          "real": 0.0,
+          "imag": 0.029037455972128756
+        },
+        "reference_voltage_v": {
+          "real": 0.0,
+          "imag": 0.029037455972129998
+        },
+        "voltage_error_percent": 4.277447755724602e-12,
+        "physical_contact_force_error_percent": 0.000139308919979362,
+        "displacement_error_percent": 1.1893741474618853e-06,
+        "charge_contribution_error_percent": 2.734186876532989e-07,
+        "reference_input": "saved frozen fine contact displacements; not used to construct basis"
+      },
+      {
+        "geometry": "intact",
+        "frequency_hz": 200000,
+        "mode": "S0",
+        "voltage_v": {
+          "real": 0.025010802377295038,
+          "imag": 0.0
+        },
+        "reference_voltage_v": {
+          "real": 0.025010802377301862,
+          "imag": 0.0
+        },
+        "voltage_error_percent": 2.7285818549692478e-11,
+        "physical_contact_force_error_percent": 0.00028151624624519903,
+        "displacement_error_percent": 7.694932649798634e-06,
+        "charge_contribution_error_percent": 1.9998688871898866e-06,
+        "reference_input": "saved frozen fine contact displacements; not used to construct basis"
+      },
+      {
+        "geometry": "intact",
+        "frequency_hz": 200000,
+        "mode": "A0",
+        "voltage_v": {
+          "real": 0.0,
+          "imag": 0.03702645477252217
+        },
+        "reference_voltage_v": {
+          "real": 0.0,
+          "imag": 0.03702645477246311
+        },
+        "voltage_error_percent": 1.59518012926219e-10,
+        "physical_contact_force_error_percent": 0.0001999239531390681,
+        "displacement_error_percent": 2.554749407101211e-06,
+        "charge_contribution_error_percent": 5.397216950171839e-07,
+        "reference_input": "saved frozen fine contact displacements; not used to construct basis"
+      },
+      {
+        "geometry": "intact",
+        "frequency_hz": 250000,
+        "mode": "S0",
+        "voltage_v": {
+          "real": 0.030429797540493433,
+          "imag": 0.0
+        },
+        "reference_voltage_v": {
+          "real": 0.0304297975404922,
+          "imag": 0.0
+        },
+        "voltage_error_percent": 4.047525016571671e-12,
+        "physical_contact_force_error_percent": 0.0004329901855754156,
+        "displacement_error_percent": 1.0631489360649422e-05,
+        "charge_contribution_error_percent": 2.5842898443955665e-06,
+        "reference_input": "saved frozen fine contact displacements; not used to construct basis"
+      },
+      {
+        "geometry": "intact",
+        "frequency_hz": 250000,
+        "mode": "A0",
+        "voltage_v": {
+          "real": 0.0,
+          "imag": 0.045075258429380816
+        },
+        "reference_voltage_v": {
+          "real": 0.0,
+          "imag": 0.04507525842934329
+        },
+        "voltage_error_percent": 8.325085543580988e-11,
+        "physical_contact_force_error_percent": 0.0002828363505782298,
+        "displacement_error_percent": 4.763703345156019e-06,
+        "charge_contribution_error_percent": 1.1579395525376682e-06,
+        "reference_input": "saved frozen fine contact displacements; not used to construct basis"
+      },
+      {
+        "geometry": "intact",
+        "frequency_hz": 300000,
+        "mode": "S0",
+        "voltage_v": {
+          "real": 0.026467054287074424,
+          "imag": 0.0
+        },
+        "reference_voltage_v": {
+          "real": 0.02646705428704516,
+          "imag": 0.0
+        },
+        "voltage_error_percent": 1.105706162927734e-10,
+        "physical_contact_force_error_percent": 0.0005594607712030639,
+        "displacement_error_percent": 7.687330096890656e-06,
+        "charge_contribution_error_percent": 1.6486579109933136e-06,
+        "reference_input": "saved frozen fine contact displacements; not used to construct basis"
+      },
+      {
+        "geometry": "intact",
+        "frequency_hz": 300000,
+        "mode": "A0",
+        "voltage_v": {
+          "real": 0.0,
+          "imag": 0.06573449095122831
+        },
+        "reference_voltage_v": {
+          "real": 0.0,
+          "imag": 0.06573449095120384
+        },
+        "voltage_error_percent": 3.7220247013609547e-11,
+        "physical_contact_force_error_percent": 0.00038703312945667374,
+        "displacement_error_percent": 6.813120444381833e-06,
+        "charge_contribution_error_percent": 2.1414302914276617e-06,
+        "reference_input": "saved frozen fine contact displacements; not used to construct basis"
+      },
+      {
+        "geometry": "recessed",
+        "frequency_hz": 50000,
+        "mode": "S0",
+        "voltage_v": {
+          "real": -0.0060117225381281945,
+          "imag": 0.0
+        },
+        "reference_voltage_v": {
+          "real": -0.006011722538129367,
+          "imag": 0.0
+        },
+        "voltage_error_percent": 1.9506440330914133e-11,
+        "physical_contact_force_error_percent": 1.823721558387973e-05,
+        "displacement_error_percent": 4.96158313660155e-07,
+        "charge_contribution_error_percent": 1.3964877197324048e-07,
+        "reference_input": "saved frozen fine contact displacements; not used to construct basis"
+      },
+      {
+        "geometry": "recessed",
+        "frequency_hz": 50000,
+        "mode": "A0",
+        "voltage_v": {
+          "real": 0.0,
+          "imag": 0.011292733200091746
+        },
+        "reference_voltage_v": {
+          "real": 0.0,
+          "imag": 0.011292733200109302
+        },
+        "voltage_error_percent": 1.554575076361086e-10,
+        "physical_contact_force_error_percent": 4.0221320172341656e-05,
+        "displacement_error_percent": 9.320318867252588e-08,
+        "charge_contribution_error_percent": 3.725026790904362e-08,
+        "reference_input": "saved frozen fine contact displacements; not used to construct basis"
+      },
+      {
+        "geometry": "recessed",
+        "frequency_hz": 100000,
+        "mode": "S0",
+        "voltage_v": {
+          "real": 0.011934746550774233,
+          "imag": 0.0
+        },
+        "reference_voltage_v": {
+          "real": 0.011934746550768628,
+          "imag": 0.0
+        },
+        "voltage_error_percent": 4.696280333259439e-11,
+        "physical_contact_force_error_percent": 7.334491182532921e-05,
+        "displacement_error_percent": 1.924739311947583e-06,
+        "charge_contribution_error_percent": 5.400100925317163e-07,
+        "reference_input": "saved frozen fine contact displacements; not used to construct basis"
+      },
+      {
+        "geometry": "recessed",
+        "frequency_hz": 100000,
+        "mode": "A0",
+        "voltage_v": {
+          "real": 0.0,
+          "imag": 0.021235055901741223
+        },
+        "reference_voltage_v": {
+          "real": 0.0,
+          "imag": 0.02123505590173048
+        },
+        "voltage_error_percent": 5.0583374081784514e-11,
+        "physical_contact_force_error_percent": 8.767858968060282e-05,
+        "displacement_error_percent": 4.4387503466422266e-07,
+        "charge_contribution_error_percent": 1.3657370794152274e-07,
+        "reference_input": "saved frozen fine contact displacements; not used to construct basis"
+      },
+      {
+        "geometry": "recessed",
+        "frequency_hz": 150000,
+        "mode": "S0",
+        "voltage_v": {
+          "real": 0.01763108761670565,
+          "imag": 0.0
+        },
+        "reference_voltage_v": {
+          "real": 0.017631087616696624,
+          "imag": 0.0
+        },
+        "voltage_error_percent": 5.118250058201515e-11,
+        "physical_contact_force_error_percent": 0.00016445254250670578,
+        "displacement_error_percent": 4.056174185344827e-06,
+        "charge_contribution_error_percent": 1.105317714413671e-06,
+        "reference_input": "saved frozen fine contact displacements; not used to construct basis"
+      },
+      {
+        "geometry": "recessed",
+        "frequency_hz": 150000,
+        "mode": "A0",
+        "voltage_v": {
+          "real": 0.0,
+          "imag": 0.030159483126558886
+        },
+        "reference_voltage_v": {
+          "real": 0.0,
+          "imag": 0.030159483126583446
+        },
+        "voltage_error_percent": 8.143446911804515e-11,
+        "physical_contact_force_error_percent": 0.00013803261378296153,
+        "displacement_error_percent": 1.1894195588556106e-06,
+        "charge_contribution_error_percent": 2.7304847763022105e-07,
+        "reference_input": "saved frozen fine contact displacements; not used to construct basis"
+      },
+      {
+        "geometry": "recessed",
+        "frequency_hz": 200000,
+        "mode": "S0",
+        "voltage_v": {
+          "real": 0.022784330504788525,
+          "imag": 0.0
+        },
+        "reference_voltage_v": {
+          "real": 0.022784330504785257,
+          "imag": 0.0
+        },
+        "voltage_error_percent": 1.4344152127067767e-11,
+        "physical_contact_force_error_percent": 0.0002896679095665638,
+        "displacement_error_percent": 6.42943141694534e-06,
+        "charge_contribution_error_percent": 1.665908059989067e-06,
+        "reference_input": "saved frozen fine contact displacements; not used to construct basis"
+      },
+      {
+        "geometry": "recessed",
+        "frequency_hz": 200000,
+        "mode": "A0",
+        "voltage_v": {
+          "real": 0.0,
+          "imag": 0.03843228648715527
+        },
+        "reference_voltage_v": {
+          "real": 0.0,
+          "imag": 0.03843228648718166
+        },
+        "voltage_error_percent": 6.86626165876459e-11,
+        "physical_contact_force_error_percent": 0.00019871202828255341,
+        "displacement_error_percent": 2.544968320767992e-06,
+        "charge_contribution_error_percent": 5.396728972872507e-07,
+        "reference_input": "saved frozen fine contact displacements; not used to construct basis"
+      },
+      {
+        "geometry": "recessed",
+        "frequency_hz": 250000,
+        "mode": "S0",
+        "voltage_v": {
+          "real": 0.02618904647416417,
+          "imag": 0.0
+        },
+        "reference_voltage_v": {
+          "real": 0.0261890464741871,
+          "imag": 0.0
+        },
+        "voltage_error_percent": 8.755406550620955e-11,
+        "physical_contact_force_error_percent": 0.00044133538592639935,
+        "displacement_error_percent": 7.95475651078587e-06,
+        "charge_contribution_error_percent": 1.8943321023153957e-06,
+        "reference_input": "saved frozen fine contact displacements; not used to construct basis"
+      },
+      {
+        "geometry": "recessed",
+        "frequency_hz": 250000,
+        "mode": "A0",
+        "voltage_v": {
+          "real": 0.0,
+          "imag": 0.04679719856756658
+        },
+        "reference_voltage_v": {
+          "real": 0.0,
+          "imag": 0.04679719856770615
+        },
+        "voltage_error_percent": 2.9824202357169263e-10,
+        "physical_contact_force_error_percent": 0.0002811619715179432,
+        "displacement_error_percent": 4.725462703565557e-06,
+        "charge_contribution_error_percent": 1.1555940595438243e-06,
+        "reference_input": "saved frozen fine contact displacements; not used to construct basis"
+      },
+      {
+        "geometry": "recessed",
+        "frequency_hz": 300000,
+        "mode": "S0",
+        "voltage_v": {
+          "real": 0.0038199733488089908,
+          "imag": 0.0
+        },
+        "reference_voltage_v": {
+          "real": 0.003819973348846712,
+          "imag": 0.0
+        },
+        "voltage_error_percent": 9.874709810641758e-10,
+        "physical_contact_force_error_percent": 0.0003550604999114175,
+        "displacement_error_percent": 3.644039170073025e-06,
+        "charge_contribution_error_percent": 1.0186656961129097e-06,
+        "reference_input": "saved frozen fine contact displacements; not used to construct basis"
+      },
+      {
+        "geometry": "recessed",
+        "frequency_hz": 300000,
+        "mode": "A0",
+        "voltage_v": {
+          "real": 0.0,
+          "imag": 0.06679336921802882
+        },
+        "reference_voltage_v": {
+          "real": 0.0,
+          "imag": 0.06679336921802617
+        },
+        "voltage_error_percent": 3.968444027191254e-12,
+        "physical_contact_force_error_percent": 0.0003866180771933882,
+        "displacement_error_percent": 6.867443709812267e-06,
+        "charge_contribution_error_percent": 2.1570354749520104e-06,
+        "reference_input": "saved frozen fine contact displacements; not used to construct basis"
+      }
+    ],
+    "defect_voltage": [
+      {
+        "frequency_hz": 50000,
+        "mode": "S0",
+        "error_percent": 3.2675836081316083e-10
+      },
+      {
+        "frequency_hz": 50000,
+        "mode": "A0",
+        "error_percent": 3.379486286750096e-09
+      },
+      {
+        "frequency_hz": 100000,
+        "mode": "S0",
+        "error_percent": 7.768471909165478e-10
+      },
+      {
+        "frequency_hz": 100000,
+        "mode": "A0",
+        "error_percent": 1.6297824042776134e-09
+      },
+      {
+        "frequency_hz": 150000,
+        "mode": "S0",
+        "error_percent": 3.5335553345291006e-10
+      },
+      {
+        "frequency_hz": 150000,
+        "mode": "A0",
+        "error_percent": 2.078216455950104e-09
+      },
+      {
+        "frequency_hz": 200000,
+        "mode": "S0",
+        "error_percent": 4.533010862529005e-10
+      },
+      {
+        "frequency_hz": 200000,
+        "mode": "A0",
+        "error_percent": 6.078428700388593e-09
+      },
+      {
+        "frequency_hz": 250000,
+        "mode": "S0",
+        "error_percent": 5.697393738901129e-10
+      },
+      {
+        "frequency_hz": 250000,
+        "mode": "A0",
+        "error_percent": 1.0284588080041695e-08
+      },
+      {
+        "frequency_hz": 300000,
+        "mode": "S0",
+        "error_percent": 2.9579124096003353e-10
+      },
+      {
+        "frequency_hz": 300000,
+        "mode": "A0",
+        "error_percent": 2.0602823872618857e-09
+      }
+    ],
+    "scope": "Local PZT solves on frozen contact fields, not a coupled host rerun",
+    "full_plate_simulations": 0,
+    "runpod_operations": 0
+  },
+  "support_check": {
+    "scalar_dofs": 374,
+    "direct_mass_column_support": 70,
+    "inverse_support_above_report_threshold": 374,
+    "outside_direct_support_norm_fraction": 0.015682815043531813,
+    "diagnostic_neighbor_only_charge_error_percent": 9.325765864332968,
+    "report_threshold_relative_to_max": 1e-12,
+    "production_truncation_selected": false,
+    "dense_two_state_map_bytes": 207022959648,
+    "scope": "One tiny component algebra solve, no time integration",
+    "full_plate_simulations": 0,
+    "runpod_operations": 0
+  },
+  "source_sha256": {
+    "outputs/defect-optimization-audit/basis-degree4.json": "abddcb536262905c7b40464c3a42d4fac1dcc6d64b8774e5aaf11da7de391051",
+    "outputs/defect-optimization-audit/basis-degree6.json": "d202d6c81b51a3fcc97a3b9615bf8f6d9875cc95675301e2f7db4d61b0f63593",
+    "outputs/defect-optimization-audit/basis-full-static-v2.json": "1bf2348c51871f9b4383246b9ea71c6db67ad9db778b1576c67d8e3c108923ae",
+    "outputs/defect-optimization-audit/basis-full-static.json": "8c2671b8900daac6b45e0664416dd4a080e22d20f0735c7236510b46abe81a02",
+    "outputs/defect-optimization-audit/gpu-small-basis.json": "e06c6a64cb8a046fcfe2114e2493d2325929c25de77f4e0d030e7e5b272ed328",
+    "outputs/defect-optimization-audit/small-basis.json": "7e873b34d4bf8c56a2265f20e2ea6a01b456505d919c126ac53a12a847866ce0",
+    "outputs/defect-optimization-audit/small-sector-basis.json": "174b476a1182394210c70c0b4f8997a0b78d957a47beae84308a44396135f08e",
+    "outputs/defect-optimization-audit/audit/preservation.json": "bab15835f069b46da3672f176788a9ec90ab58429b257607567704427835580e",
+    "outputs/defect-optimization-audit/charge/100000-order16.json": "fd1683144c960e141ead806a2df8cdc7dcb059badbd4e2ec97e35af5d7ce8416",
+    "outputs/defect-optimization-audit/charge/150000-order16.json": "1bd1e9251dacf169ac93fc7d7615e296d58459d6f70c2ccb1d15c3885e72ebf0",
+    "outputs/defect-optimization-audit/charge/200000-order12.json": "0f8297021fb661c93ea1370a1376819d7f2e75969aa468bd296aec9cb107277d",
+    "outputs/defect-optimization-audit/charge/200000-order16.json": "fbfddbbfbda55924b9ed807098c2e640ada0fbaec691b5586dd178b5f929af6c",
+    "outputs/defect-optimization-audit/charge/250000-order16.json": "00a6febbc689afc7e44abca4a515a90677fef92db383a5ab18f0031af0cebdfe",
+    "outputs/defect-optimization-audit/charge/300000-order16.json": "f1b3c24c011088ffc8b9ad43421bf46d8267c15ed56c245fd8d5fbe25348336f",
+    "outputs/defect-optimization-audit/charge/50000-order16.json": "2cad16cff3d7575556c828dc58f0b7a07dfe477deeff9419719cbb00161886ef",
+    "outputs/defect-optimization-audit/dynamic-mixed-port/100000.json": "4eb12f43595b7d637480ece559df236c728a927c055bfbb1f1d10913790fd079",
+    "outputs/defect-optimization-audit/dynamic-mixed-port/150000.json": "2b9fa8b57d53911f4eeddb89264d20eb70e036148bfe79d0837e0222765260b7",
+    "outputs/defect-optimization-audit/dynamic-mixed-port/200000.json": "faf5d317603967e5a8206fa9ae067028bda5a8d7dc9b4b0cbf4f220fa5df5e9d",
+    "outputs/defect-optimization-audit/dynamic-mixed-port/250000.json": "b5fa68e8ffbcdedbd1563a52a814cf6c132eca326f543a8e18e7934ef88743c0",
+    "outputs/defect-optimization-audit/dynamic-mixed-port/300000.json": "fe0ef8563f87102475e5250c5a04ac69ba04f584c7d6de8f9d11be37cdb76374",
+    "outputs/defect-optimization-audit/dynamic-mixed-port/50000.json": "25eb170ae8235332713ffbfd76e923d46b4e1432776732976efbef8b3e12c140",
+    "outputs/defect-optimization-audit/dynamic-mixed-port/dynamic-port.json": "fbb29f7bf0082f65eff31efe839ffeb8791d6fdc0f8b7432a1838a94fc4b51e4",
+    "outputs/defect-optimization-audit/dynamic-port/100000.json": "22c3148035038b80cc1a9ae5d13479d77ff1b9ef7fad37a012b1dea0d3dd73d6",
+    "outputs/defect-optimization-audit/dynamic-port/150000.json": "094267496e91e565f534a61e6126b9cfe3e7744bb18beeeca6e103714262bcc4",
+    "outputs/defect-optimization-audit/dynamic-port/200000.json": "de8d9bd2b75eec0144881222a944028687807581ad0e52620a00f71b54c25682",
+    "outputs/defect-optimization-audit/dynamic-port/250000.json": "c475e74595944b9ae52dfec8d4bb61b733717868c8a0bd2a70745c4145cfc28f",
+    "outputs/defect-optimization-audit/dynamic-port/300000.json": "29325a22d573339281cbcdc77689d021a4f45c2ecb8d21032f44b84fc9b8db13",
+    "outputs/defect-optimization-audit/dynamic-port/50000.json": "9f39d6e43fc6adf0dcef1f1602b2f144e5fc49b2c6c822398da87b4d93cc1c20",
+    "outputs/defect-optimization-audit/dynamic-port/dynamic-port.json": "42d645d2c34b7a1b81877883e4a0f6f39bb15885786a08cceeede17d56d1102f",
+    "outputs/defect-optimization-audit/dynamic-regular-port/100000.json": "fd89755812b96daab110315da08e44f4ab8cf46a79e2ec40a1be0562bdd09340",
+    "outputs/defect-optimization-audit/dynamic-regular-port/150000.json": "05247354ff307288f9fc09c4b81e4503b8b6b9467b5a2b493694e60f87768995",
+    "outputs/defect-optimization-audit/dynamic-regular-port/200000.json": "5066b11277943a419768ceb9c616656d17e14a48052e0f242fd0b1918a91c140",
+    "outputs/defect-optimization-audit/dynamic-regular-port/250000.json": "5e3586a0ca5c972ee7c3d78164a115fe85823669e24e99ed9142c47b93c1d1ad",
+    "outputs/defect-optimization-audit/dynamic-regular-port/300000.json": "cff8a677b9ffadf020b581ba3c343b40dec52fb789d912c84b656b12c0f07c01",
+    "outputs/defect-optimization-audit/dynamic-regular-port/50000.json": "7fdfe30ba80327c95ab62d14fbbf62b762759f2bbb093a74f9c6e31ac195ec43",
+    "outputs/defect-optimization-audit/dynamic-regular-port/dynamic-port.json": "e8f9a734f25be26e32b3b22221b0183de444427b1372df2d57fb200f9e636489",
+    "outputs/defect-optimization-audit/fine-basis/basis.json": "5d49238df3beb94064a753d18fd360b3a025c1b56f165950089db767a2eb2f94",
+    "outputs/defect-optimization-audit/fine-cms-intact/300000.json": "97c29c3a24215c0287e92ca7a8c86b6c4de2d25ef541ca8a3a3e63219b4425f8",
+    "outputs/defect-optimization-audit/fine-cms-intact/50000.json": "191994a7f555688fb880caa7f84d5dd72db863b101f7d39604bedbd77a238765",
+    "outputs/defect-optimization-audit/fine-cms-intact/algebra.json": "92106714c5da69d67df7e652a7fedaa79b3e8a0bb90a3beb55a3d27d6e42e2ae",
+    "outputs/defect-optimization-audit/fine-cms-intact/configuration.json": "4c1375f7dfe456bbceb5233ed0e7342de9806fcd2128f052e0d9dd71f7141b2a",
+    "outputs/defect-optimization-audit/fine-combined-intact/100000.json": "7b5a29eb337f4c506a8bb1c73a62592208eaaab239bc6b1c9c93e7f375f3e67d",
+    "outputs/defect-optimization-audit/fine-combined-intact/150000.json": "525b7913b7843110028e443f3a18dae50606b7fb3ff8ec05bf61bdefbafdb2ed",
+    "outputs/defect-optimization-audit/fine-combined-intact/200000.json": "17903b58ac0e959c76a2c7e3d7b644c5f952357eadf07997fa48170c657c841e",
+    "outputs/defect-optimization-audit/fine-combined-intact/250000.json": "e48b0cc15637fba25f6efc5012938ed4a57ff76524f00fc4aed0151a0cf2dd0e",
+    "outputs/defect-optimization-audit/fine-combined-intact/300000.json": "e8c871103d851defbf4b73bfc8a1c167140d147cd7b85e265b09f2278ce5b723",
+    "outputs/defect-optimization-audit/fine-combined-intact/50000.json": "f07f46c84a9f326076a0e223de3cbf9bfb0ec67925467c52c1a6db0713308420",
+    "outputs/defect-optimization-audit/fine-combined-intact/algebra.json": "8962ce035324e320276a703cc88b5e2765f9bd88ce7818d499a926c8b6f79c9e",
+    "outputs/defect-optimization-audit/fine-combined-intact/configuration.json": "27b3b5a6b2e5bdf266b43d3f754163f524cf0a9bbebefadd25b7a22dc0f055e9",
+    "outputs/defect-optimization-audit/fine-combined-intact/voltage-symmetry.json": "44a3f553843af6ccc1b140aa317ca7d96c52a58638e8cb7f86926a076fe1f360",
+    "outputs/defect-optimization-audit/fine-combined-recessed/100000.json": "ab2650e8ea7ddf84512622471ff6baa974c1a5b791a7e0a0eddb3a5d6b85ed92",
+    "outputs/defect-optimization-audit/fine-combined-recessed/150000.json": "c3b80946185a8d021077b0598bfe53360298a3568e5cec488f6db49bfffe66cf",
+    "outputs/defect-optimization-audit/fine-combined-recessed/200000.json": "c8abaf78941325c241807b4d91bee99364d717f5033253c26b26cca71c09999d",
+    "outputs/defect-optimization-audit/fine-combined-recessed/250000.json": "b19634c70174a6e9190875218dfe257d921472791944760fe957261649f1604b",
+    "outputs/defect-optimization-audit/fine-combined-recessed/300000.json": "3a1bc48c3416a1e9c2d56eeb36424eca8e90f61c6b868d1dd9c94213820ed92f",
+    "outputs/defect-optimization-audit/fine-combined-recessed/50000.json": "aaa306c21e1c2e7593c337055a15a6f050e4d2d7d82c7bea7f5856a8fed6e4ca",
+    "outputs/defect-optimization-audit/fine-combined-recessed/algebra.json": "5fbb23149d1f9fbe8059dbc2529fef641aeffa7ebebd8930097234efb23428b4",
+    "outputs/defect-optimization-audit/fine-combined-recessed/configuration.json": "7e55c921915d088c27db5f3ad8e044b831c1e23368419a29a10d8a2179675638",
+    "outputs/defect-optimization-audit/fine-combined-recessed/voltage-symmetry.json": "d29ee612974ad34e79236534eb7d84e57b9ed5976ed0e1d11e0953ced6e37a9c",
+    "outputs/defect-optimization-audit/fine-quality/quality.json": "90f45c2014da3716f33caf5922abd4b23bba7ab7385ecad4247795ec16667fee",
+    "outputs/defect-optimization-audit/fine-static-intact/100000.json": "5c305c518ce65168371abbd707587b1f15fcedb0653fe66971bdf0ed34ca8a12",
+    "outputs/defect-optimization-audit/fine-static-intact/150000.json": "569179cece9fb638ba90f82b829580a29a7380f003e05c46d5a9bd6168decc18",
+    "outputs/defect-optimization-audit/fine-static-intact/200000.json": "7178695b82b0ce1b55de3eb1638966a865a58b5b095aba79e4624f45963ad6f0",
+    "outputs/defect-optimization-audit/fine-static-intact/250000.json": "3722a853e7cefe7698072b6d5c1735c6a95ed2727dffb7afe8afb51cd51fdb23",
+    "outputs/defect-optimization-audit/fine-static-intact/300000.json": "b1260e17000e545971bf30190792f01015a32290d563fa85fe2904f7a19a8181",
+    "outputs/defect-optimization-audit/fine-static-intact/50000.json": "ae5a7110a5227b607147a142b51a7c682e9f46597904e73189e862a6b0275e48",
+    "outputs/defect-optimization-audit/fine-static-intact/algebra.json": "4c05900cf3597b03b2663154b8145f4cdada8a99fb1250b0c7f8390b5b67e968",
+    "outputs/defect-optimization-audit/fine-static-intact/configuration.json": "e410237800e6cc00ad88b2bb22968afff69c6bed7fa81a45cfe58bdacb6c6213",
+    "outputs/defect-optimization-audit/fine-static-intact/voltage-symmetry.json": "c39b4df1a10b82698c2857929cdbdb9a86a33bbe8bf0128923e2bb361fb5d8cb",
+    "outputs/defect-optimization-audit/fine-static-recessed/100000.json": "320be4f81e021cb9aed433640108081e7bd5bc58fc7c173a044dfe05372d33d1",
+    "outputs/defect-optimization-audit/fine-static-recessed/150000.json": "47a9e8a676fe0876f51bdc1e647f6040e46acba126647ca43e909ec2a705d175",
+    "outputs/defect-optimization-audit/fine-static-recessed/200000.json": "7ceb14315cce751ac5837830f66b2c63f72558db4dfcecd226f26ca91645bc16",
+    "outputs/defect-optimization-audit/fine-static-recessed/250000.json": "f4a7525e67d9a233c7ea3c24e33e9fa302a84549645251497d769eda7365c4d1",
+    "outputs/defect-optimization-audit/fine-static-recessed/300000.json": "77c7d3c672a49e83bda47bedf85dec32803ee12b16aa7b6c4c89500b4e03812a",
+    "outputs/defect-optimization-audit/fine-static-recessed/50000.json": "2e0d9420e1072d7704e0927f048a32c8b4123beb136453da534c62001c7eac45",
+    "outputs/defect-optimization-audit/fine-static-recessed/algebra.json": "4823c4aa1d974b5d52b5fc65a833ed5ba6786e1dffed21a4b40556905a04ea07",
+    "outputs/defect-optimization-audit/fine-static-recessed/configuration.json": "42074c5b2ddc024157c55fe37261128f1b3e5f44c6715c64e20a9f34d73f07c5",
+    "outputs/defect-optimization-audit/fine-static-recessed/voltage-symmetry.json": "ad31de2fb5a58ec080165d23fd3f177eb1e41a890c27f61bd1bcf8b27e604f81",
+    "outputs/defect-optimization-audit/fine-wide9-intact/100000.json": "47c7f7859cd9152ce67223c2a38cb348fb534fb6edb236353c577cb837506687",
+    "outputs/defect-optimization-audit/fine-wide9-intact/150000.json": "526635438cf462a6efb75de5a3ffad77243c9721d8d5d1f86d2cda743644592d",
+    "outputs/defect-optimization-audit/fine-wide9-intact/200000.json": "412774b92d3605d8ed93fd4cdcc45837be2473ef4ab214a7dd30755877575193",
+    "outputs/defect-optimization-audit/fine-wide9-intact/250000.json": "190919bb8adfc7f1eff2dc38acc628b1a599ee94bf9c30b3edcda14de94486dc",
+    "outputs/defect-optimization-audit/fine-wide9-intact/300000.json": "e1bebf293beff02ad1576756b11aa93f8d58ca58a8a922516a68cf67a1124a27",
+    "outputs/defect-optimization-audit/fine-wide9-intact/50000.json": "4c1e6afe7c8515b6e448483b1a52b775baf250d4f9698f78e7f72db6658dc60c",
+    "outputs/defect-optimization-audit/fine-wide9-intact/algebra.json": "d445bf8e68ebf1199eff789481402c0dd247f283c391b58d3cae0b2fa1cf04b2",
+    "outputs/defect-optimization-audit/fine-wide9-intact/configuration.json": "1d2d23f3ff2ad46eb72bb9fc6310eea33b968d1d01da805999f222941e1730e9",
+    "outputs/defect-optimization-audit/fine-wide9-intact/voltage-symmetry.json": "793e42c5b741806318d38d7c6502504e55eb48fe65abfccdf0ea07e48daf4c15",
+    "outputs/defect-optimization-audit/fine-wide9-recessed/100000.json": "745408d8a2cdfa50aacca5f5a68f34f8c4b6825563dafbbf43bd4f8b35062da4",
+    "outputs/defect-optimization-audit/fine-wide9-recessed/150000.json": "0af9fb2283146f1f0401fca3e41a0df2077e20860417d40b0a43e9b54ba86598",
+    "outputs/defect-optimization-audit/fine-wide9-recessed/200000.json": "280b4abc440184e72e0df9852b31e2f998b8570b0f10ca4bc0f5abac40d60117",
+    "outputs/defect-optimization-audit/fine-wide9-recessed/250000.json": "d2ca66bfe3da43d78023ebba232b30136ba27334bfd2d6806989dd81bc3434fe",
+    "outputs/defect-optimization-audit/fine-wide9-recessed/300000.json": "e4072d0945b835c1d18f1b3adf75d9e53e93fab76cb6273f0974045b9e381060",
+    "outputs/defect-optimization-audit/fine-wide9-recessed/50000.json": "e870682eaafaa059fcf1541e2ab33648c594804c4cfbaa574b013e2e96aedd61",
+    "outputs/defect-optimization-audit/fine-wide9-recessed/algebra.json": "4a52fc8aca560c232b6e793fd4ab59e685deae7918ca826a58c04ceaa3b4c1e8",
+    "outputs/defect-optimization-audit/fine-wide9-recessed/configuration.json": "1588787276d00c35ea2eec0aa4f63e1b1cddec39429a3c30f1d5b5aae867600f",
+    "outputs/defect-optimization-audit/fine-wide9-recessed/voltage-symmetry.json": "7130efdef9b61a15102fb8791d246485d43c347f74c00242ee7843ee3f676e2f",
+    "outputs/defect-optimization-audit/frozen-z-transient/body-basis.json": "d7f90cc0c1c00990ea28a34d8e9ba6c6d7e35e2128c18fde20eca526075c9298",
+    "outputs/defect-optimization-audit/frozen-z-transient/cms-100000.json": "31c88f61b5003b82226cf755d03eb975e693b8eee01d1a98359ec22dc71ddeeb",
+    "outputs/defect-optimization-audit/frozen-z-transient/cms-150000.json": "b665a76e865bbd5239b127e53e8e6566cd211861ffb741235005eb29b444059d",
+    "outputs/defect-optimization-audit/frozen-z-transient/cms-200000.json": "5bcde0c8245bc909e5b68c2797ab6c54dffcf66b235f93b74822dcdb3f109858",
+    "outputs/defect-optimization-audit/frozen-z-transient/cms-250000.json": "86e181eacb109502a02898fa612d792193cb5a665bdaf70185c0b55f69951e02",
+    "outputs/defect-optimization-audit/frozen-z-transient/cms-300000.json": "e1824d05051048bcf35ba31cff8e82b0096900579f971fb30846a4b59557192f",
+    "outputs/defect-optimization-audit/frozen-z-transient/cms-50000.json": "fbb2ac4581f94c9d6783aab8b38c3486b03df0281a44a29e96923f8b521cb873",
+    "outputs/defect-optimization-audit/frozen-z-transient/hp7-100000.json": "d28f6212949b1e880c4dbad3d39afa0d56e3f3f0ce4f90cb317de97fa7c53a30",
+    "outputs/defect-optimization-audit/frozen-z-transient/hp7-150000.json": "79bc1fa04ba2be3f867e3d0e901b4b0c44467fd75a8e38c4360989ee00a80662",
+    "outputs/defect-optimization-audit/frozen-z-transient/hp7-200000.json": "b617adfe8c143bfec6927d4ad32525f2931c2af7de3afac1727d70a1971cce18",
+    "outputs/defect-optimization-audit/frozen-z-transient/hp7-250000.json": "db07b41495974b3a093b165f9b0116d8136b53951c3fef5b53b330f6ee375155",
+    "outputs/defect-optimization-audit/frozen-z-transient/hp7-300000.json": "9ddc1d39a54631961b18f1fb8297eea3fdfad930127aede50ab2bf7637d9ac79",
+    "outputs/defect-optimization-audit/frozen-z-transient/hp7-50000.json": "6828f6ddfba04d6fef15821e560bda371f3078472f45f46f8d3ffe2c2977ea84",
+    "outputs/defect-optimization-audit/frozen-z-transient/intact-cms.json": "7356f0cf9f147fa16cd31735a1bc934d4d8e5d0a7701d11e4b15115bbf801ebd",
+    "outputs/defect-optimization-audit/frozen-z-transient/intact-hp7.json": "210b8c7013e73caca5bfd1ed6d246ee5ef13f78eeb0c88647ccad2f636d26168",
+    "outputs/defect-optimization-audit/frozen-z-transient/intact-reference.json": "b9554292ea03d6f2ce596aa4479c805841d6bfad3c7c3432f86936150a2ec403",
+    "outputs/defect-optimization-audit/frozen-z-transient/intact-wide9.json": "570836c7e759d4a9f500fe55099b4d06c014993c5a4efae17c77384babb0a27a",
+    "outputs/defect-optimization-audit/frozen-z-transient/recessed-cms.json": "864a4d5a8fc54c02e46bfc44a8011ee8855b48d96ac95ba041cd3b8d8920f131",
+    "outputs/defect-optimization-audit/frozen-z-transient/recessed-hp7.json": "fd52368fdc46130b8c2d27330c156f6c05c37f22b8c9621f547732d24f90c1e6",
+    "outputs/defect-optimization-audit/frozen-z-transient/recessed-reference.json": "8aa174a55384fd712cea71dd796b4c7ae3c37c0fcdc86c8a25d1e2cc783d7718",
+    "outputs/defect-optimization-audit/frozen-z-transient/recessed-wide9.json": "a297cf6d82c3e286484e6a1975bac56c4b59c4e6562864b182d7411df5933be8",
+    "outputs/defect-optimization-audit/frozen-z-transient/wide9-100000.json": "cfa5904f0f2ca55bb344813aa2a71dba62653cb4cc92fcd30adaeb64c5709563",
+    "outputs/defect-optimization-audit/frozen-z-transient/wide9-150000.json": "0a120cb4d138b180aad66f202ac0bcb1ec75a2fdec1d342ae22a42f54ae9fcc7",
+    "outputs/defect-optimization-audit/frozen-z-transient/wide9-200000.json": "c9a2aa5cd172665852b763ad5ff891bfb7cfac71da2aecdbce8bb9f05fea8457",
+    "outputs/defect-optimization-audit/frozen-z-transient/wide9-250000.json": "71c86cacbdb272f6f3bb92c309c5f55aa36b33901ae0462ce0be16426185c07c",
+    "outputs/defect-optimization-audit/frozen-z-transient/wide9-300000.json": "7c27944e2c95dfbb3d5d2ab6014ad71f37af3638796f82924beea7db151119e4",
+    "outputs/defect-optimization-audit/frozen-z-transient/wide9-50000.json": "c5241194555696095dca85aa95a7197a2ce0fb598d672bedd46c0435670c674c",
+    "outputs/defect-optimization-audit/gpu-fallback/fallbacks.json": "b620980095371d88489812517e1e3d6a3afce44f41a1e86eb0bc7ab7e67ad42f",
+    "outputs/defect-optimization-audit/gpu-fine-intact/checkpoint.json": "bfaf8c66fb538699b6b191e009ab68cbe38b42cf1c764068a11ab22b6812ccd9",
+    "outputs/defect-optimization-audit/gpu-fine-intact/gpu.json": "67e1d736fa28d1bace705f4c9353f986a2e12d87091b465f9c8358d1dfa71122",
+    "outputs/defect-optimization-audit/gpu-fine-recessed/checkpoint.json": "439ec51d56936b5e6d458a781923741e8aa7d451ce371b260f6a40662f5488b9",
+    "outputs/defect-optimization-audit/gpu-fine-recessed/gpu.json": "33bf60495abd2bfbe5f1a608b5ff47d43950f79bf0ebdd6d5b10a9d22ce35caa",
+    "outputs/defect-optimization-audit/gpu-small/checkpoint.json": "85a1e489bac582e89483959029dd37cb03893debc47e1b4590f003f86fc97b5e",
+    "outputs/defect-optimization-audit/gpu-small/gpu.json": "957538054b055b73231146a6838bb355c20dfce329499cbf78b31a0a3e5d97cf",
+    "outputs/defect-optimization-audit/local-degree6/intact.json": "a9dd4792873c63bb8534c210ca29442a458020e42757ed3ed2883644843419eb",
+    "outputs/defect-optimization-audit/local-degree6/local-port.json": "4664b1e623d33c682d5247072d5a25bd081fd6c879009690c041eb93a86c3f51",
+    "outputs/defect-optimization-audit/local-degree6/recessed.json": "9646ef5f86e9f55e5cb1d45fffbe085226f0c8453069c094c6f1478a400676fa",
+    "outputs/defect-optimization-audit/local-full-static/intact.json": "54baf76695948b986686fade51a627caedf38ff0e28d4f15d4ba25dda09399a8",
+    "outputs/defect-optimization-audit/local-full-static/local-port.json": "97caf6c00f082d7f1ebbef71ba1d24d94491f9b61a15a92d7ce9185804743a85",
+    "outputs/defect-optimization-audit/local-full-static/recessed.json": "d84ecfcd45e28a72d18bbb1d2db8ea33df21d259644472462ca224b19085bf85",
+    "outputs/defect-optimization-audit/response-ports/response-port.json": "e9617bb4ac54dbf24c135ca0041113386aca771e616e6b1b80468f822ce1f6c0",
+    "outputs/defect-optimization-audit/small/300000.json": "513c282e8a011827dba3f09fb41b7a93a1b07a9f22eb251d2b62895e6c5af733",
+    "outputs/defect-optimization-audit/small/50000.json": "e722b7fa021d3830a6ddb06ec545099d4ab34c552c85ee26ff28745546da3eb6",
+    "outputs/defect-optimization-audit/small/algebra.json": "d43de4fe3971145d0c2e8f3919b7e58ed220d7f9b3cecdfab419028bcf566d6b",
+    "outputs/defect-optimization-audit/small/configuration.json": "42f3f526fc3e4264e843f5ae63f6b7a56b625975ca4f76af395ec980fecae8ae",
+    "outputs/defect-optimization-audit/small-sector/50000.json": "5211ab379e531ca0ae36eafe869505b45f3897716ebdba4cdcc14529f13420a0",
+    "outputs/defect-optimization-audit/small-sector/algebra.json": "a28160fac2f869d28cc5dc01f54027dd6057f7dfd18c4b3ef46a1428ff49aa59",
+    "outputs/defect-optimization-audit/small-sector/configuration.json": "35c9d7342ce998ec6f7af763fffd67b654a9fffcdbfeb3c7dea014c2c2a0b6c2",
+    "outputs/defect-optimization-audit/small-sector/voltage-symmetry.json": "90574a6c3b76be360b584760bcdd5eea140a0f7f10906b0d5d0e30dc925723c9",
+    "outputs/defect-optimization-audit/temporal-support/support.json": "78293858dfaa69325f4988e44eb47f921f5859e6478651da0c699ce06dd0e588"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "selected_tests": 61,
+  "passed": 61,
+  "failed": 0,
+  "runner": "unittest",
+  "test_files": [
+    "test_defect_optimization_audit.py",
+    "test_stable_modal_norm_research.py",
+    "test_defect_coupled_cms_research.py",
+    "test_defect_workload_research.py",
+    "test_defect_modal_validation.py",
+    "test_defect_extruded_optimization.py",
+    "test_advanced_wave_optimization.py",
+    "test_spectral_solver_optimization.py",
+    "test_spectral_mass_remedies.py",
+    "test_spectral_partial.py",
+    "test_fourth_lts_research.py"
+  ],
+  "preserved_branch_heads": {
+    "research/defect-component-reduction": "d617c4d19e83923199cefe88b6ee8e0bef1f5f3b",
+    "research/defect-workload-reduction": "3d753a1d83b8ec007bc5e2a0785b29b915e09c55",
+    "research/defect-solver-optimization": "da2a85cc123d2161a17b9b47157595fa2970e72c",
+    "research/defect-physics-accuracy": "f1cb82ab2759f2d699afac88a534a8cbea26b02c",
+    "research/spectral-solver-optimization": "a2b6c8fffd742dacda4424803e860fd86662366f"
+  },
+  "new_python_ast_parse": "passed",
+  "source_sha256": {
+    "examples/defect_basis_cache_audit.py": "aa499777a29880ed71316eab2433fe312af0957ec651ebea4cbb458f222b09ea",
+    "examples/defect_charge_norm_audit.py": "2fbab9fe70a979aaf130a45b0c2042c93e0c72b371f7ef1e0b6ba7e724e25314",
+    "examples/defect_dynamic_port_audit.py": "bcf2ed8037e4aec1fd690956ae236a9fc2402cc29a7c12a24614b1632886914d",
+    "examples/defect_fine_basis_quality.py": "9e53113e4ff948749d7a537e77316ffa899df875b0046418cc94d7db96c633cb",
+    "examples/defect_fine_gpu_audit.py": "33d04785710af28392e58f376c7183ca4ca97fd8d611ffa8bb3995f0e89d7a2f",
+    "examples/defect_fine_local_port_check.py": "083c1445bb27b803633310b22efbdb2812f4fedf59d85ba890d93eada64fe8f5",
+    "examples/defect_fine_reduction_audit.py": "267d887ab601fe381142d583e682251ef1a906c6b8dfae542073170b1f6e4ce4",
+    "examples/defect_frozen_z_transient_audit.py": "c272fb19fbf9089f6565a3e642c9e14a69bab12384ff8b622a67994ae2d35fd9",
+    "examples/defect_gpu_fallback_audit.py": "112fcf6b2403fa9876ef5fc714a23f7556f845c33136ce17e503101ee6c4e615",
+    "examples/defect_optimization_audit_report.py": "edfb973b55eb0a3733abcec80007eebe7d2f1118f40677bbe5039dcd1dcffd96",
+    "examples/defect_response_port_audit.py": "6f1e2059d1e9ec31d00e7aa2f8466312d82306b97ab9271454578562d2afcd69",
+    "examples/defect_temporal_support_audit.py": "08416a0c81af24c605498dfa648dfa140022ddf948a5af91fd9fdb0979bf9c08",
+    "tests/test_defect_optimization_audit.py": "d6fd08fa6f842777b86d46ae4bd087c170d5f97e94e9288056d378c03eab7e3a",
+    "tests/test_stable_modal_norm_research.py": "e5c33ec3c9892566ed3f7b62ec9b07abbb5cb76319d6872a0d729d40589f57c7",
+    "traxis/circular_port_research.py": "5e21c37a1f2c2c9c283591c5e694f21245c285fd063604d5398379798335b774",
+    "traxis/dynamic_pzt_port_research.py": "b8981c07cf98ce35af867ad7917d7a83bdb3ff45918d3a359047730536fa0217",
+    "traxis/fine_pzt_reduction_research.py": "1e67c01a3f533bccf8ca14aa607391b755896ec52cecc15cc6359e11e2fcd8b0",
+    "traxis/grouped_component_mass_research.py": "5c06348dd7c9172961aa8e2716abeded00eb4d1aab7942ac92a354c9b0bac9a6",
+    "traxis/stable_modal_norm_research.py": "d03e31f5b58d8c4a03d1d984d03c9332b693e5d61a5157b59e7ed7b74e78bbf7"
+  },
+  "scope": {
+    "full_plate_simulations": 0,
+    "shortened_full_plate_simulations": 0,
+    "runpod_operations": 0
+  },
+  "gpu_fallbacks": {
+    "results": [
+      {
+        "name": "exact",
+        "native": false,
+        "relative_error": 4.575896635440586e-16,
+        "graph_capture_supported": false
+      },
+      {
+        "name": "cms",
+        "native": false,
+        "relative_error": 4.615264537722611e-16,
+        "graph_capture_supported": false
+      },
+      {
+        "name": "exact",
+        "native": true,
+        "relative_error": 4.575896635440586e-16,
+        "graph_capture_supported": true,
+        "replay": {
+          "changed_input_relative_error": 4.633105457918356e-16,
+          "restored_input_relative_error": 2.923810247909864e-16
+        }
+      },
+      {
+        "name": "cms",
+        "native": true,
+        "relative_error": 4.615264537722611e-16,
+        "graph_capture_supported": true,
+        "replay": {
+          "changed_input_relative_error": 4.0000706857155735e-16,
+          "restored_input_relative_error": 1.7766709308151403e-16
+        }
+      }
+    ],
+    "full_plate_simulations": 0,
+    "runpod_operations": 0
+  }
+}
