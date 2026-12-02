@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "branch": "research/defect-unified-transient",
+  "parent_commit": "a1f5160",
+  "frozen_reference": "configs/research/component-optimization-reference.json",
+  "production_settings_changed": false,
+  "full_plate_ready": false,
+  "full_plate_runs_authorized": false,
+  "full_plate_simulations": 0,
+  "shortened_full_plate_simulations": 0,
+  "runpod_operations": 0,
+  "preferred_optimization_error_percent": 0.1,
+  "component_acceptance_percent": 1.0,
+  "default_selection": {
+    "frontend": "traxis.defect_unified_solver.UnifiedDefectSolver",
+    "multi_pzt_assembly": "traxis.defect_plate_unified.UnifiedDefectivePlate",
+    "precision": "FP64 / complex128",
+    "mechanical_mass": "full consistent, exact regional/leaf inverse",
+    "electrical": "full interior potentials, identical-body batching, exact separated or full sparse fallback",
+    "pzt_modes": false,
+    "thickness_degree": null,
+    "dynamic_condensation": false,
+    "gll_mass": false,
+    "time_integration": "existing LF2, no production step changes",
+    "automatic_non_nested_contact": false
+  },
+  "optional_component_selection": {
+    "pzt_modes": true,
+    "full_static_contact_space": true,
+    "fixed_interface_modes": 8,
+    "thickness_degree": 7,
+    "thickness_interval_m": [0.000740625, 0.001975],
+    "dynamic_condensation": true,
+    "modal_auxiliary_substep_fusion": true,
+    "source_contract": "For LTS ratios above 1, force must lie in the mass-closed modal region; ratio 1 supports general forces",
+    "fine_component_qualification": "Numerically checked 350-us voltage bounds below 1%; not certified below 0.1% for all cases",
+    "production_enabled": false,
+    "basis_cache_policy": "Checksum/fingerprint verified; mismatched existing caches cannot be overwritten"
+  },
+  "implementations": [
+    {"method":"transient dynamic condensation","status":"implemented and integrated for eligible components","qualification":"Exact causal realization of every supplied internal state; physical reduction error belongs to the supplied basis"},
+    {"method":"modal LTS temporal blocking","status":"implemented and component verified","qualification":"Same LF2 recurrence and all host reactions; fine region must be mass closed"},
+    {"method":"whole-component shared-state temporal blocking","status":"unsuccessful performance experiment","qualification":"Numerically equivalent, slower; disabled; <=1536 DOFs and 18 MiB dense operator cap"},
+    {"method":"fine PZT reduction","status":"component 1% qualified, optional","qualification":"Full frozen spatial mesh, both S0/A0 voltage observables, 50-300 kHz, complete 350 us"},
+    {"method":"narrow HP7 thickness reduction","status":"component 1% qualified, optional","qualification":"Full frozen spatial mesh; preferred 0.1% not certified for every transient"},
+    {"method":"combined reductions","status":"component 1% qualified, optional","qualification":"Maximum numerical modal-tail upper estimate 0.745444%; no global plate certificate"},
+    {"method":"multi-PZT exact electromechanical assembly","status":"implemented and component algebra verified","qualification":"Two physical PZTs compared to independent 3D FEM; all transducer bodies active"},
+    {"method":"full-plate production scheduler integration","status":"partial","qualification":"Unified operators/frontend exist; bounded assembly, complete-layout interfaces and global LTS certification remain"},
+    {"method":"fourth-order and Chebyshev time options","status":"retained optional component implementations","qualification":"Not enabled or qualified on the complete defective plate"}
+  ],
+  "full_plate_requirements": [
+    "Scalable host/attachment assembly beyond the retained component resource guards, without merely deleting those guards",
+    "Verified nested/shared-node or independently qualified contact maps for the complete physical transducer layout",
+    "An actual full-system stability certificate and a mass-compatible aluminum LTS projector, or a qualified uniform-step reference",
+    "Actual configuration memory/runtime estimates; component measurements do not establish an 80-GB H100 fit",
+    "Rebuild and verify local bases for another PZT material, geometry, constraints or electrode loading",
+    "Fine-grid driven multi-transducer transient qualification before enabling approximate reductions in production"
+  ],
+  "evidence": "docs/defect-unified-transient.md"
+}
