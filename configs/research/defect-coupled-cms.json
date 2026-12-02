@@ -1,0 +1,31 @@
+{
+  "status": "component_research_only_not_production_qualified",
+  "parent_commit": "3d753a1",
+  "frozen_reference": "configs/research/component-optimization-reference.json",
+  "candidate": "response-closed",
+  "local_basis": {
+    "modes": 8,
+    "degree": 4,
+    "shifts_hz": [100000, 250000],
+    "mass_attachment": true,
+    "interface_mass_closure": true,
+    "mass_decouple": true
+  },
+  "retain_all_physical_contact_coordinates": true,
+  "precision": "FP64_and_complex128",
+  "preferred_additional_voltage_error_percent": 0.1,
+  "overall_requirement_percent": 1.0,
+  "driven_defect_charge_certified": false,
+  "unresolved": "Very weak driven defect-only charge requires a more accurate norm evaluation; do not infer certification from its raw error estimate",
+  "validated_scope": "small centered mirror-even bonded 6-mm aluminum coupons",
+  "reference_scope_limitations": [
+    "full frozen-mesh PZT basis has not been built or certified",
+    "new basis currently bounded to 3000 physical body DOFs",
+    "HP7 composition verified numerically on a second small coupon, not timed as a combined GPU executor",
+    "no production LTS integration changes or larger time-step selection",
+    "no full-plate, shortened full-plate, or RunPod runs"
+  ],
+  "driver": "examples.defect_coupled_cms_study",
+  "gpu_check": "examples.defect_cms_gpu_check",
+  "thickness_composition_check": "examples.defect_cms_thickness_check"
+}
