@@ -1,0 +1,273 @@
+{
+  "preexisting_files_checked": 1266,
+  "changed": [
+    "traxis/defect_scientific_post.py"
+  ],
+  "expected_modifications": [
+    "traxis/defect_scientific_post.py"
+  ],
+  "modification_reason": "One-line numeric snapshot selector excludes state-layout metadata; no solver/integration change",
+  "unexpected_changes": [],
+  "all_unchanged": false,
+  "frozen_archives": [
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\candidates\\defect-floor2p5um-deep16-angular4\\configuration.json",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\candidates\\defect-floor2p5um-deep16-angular4\\mesh.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\candidates\\defect-floor2p5um-deep16-angular4\\50000.json",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\candidates\\defect-floor2p5um-deep16-angular4\\50000.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\candidates\\defect-floor2p5um-deep16-angular4\\100000.json",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\candidates\\defect-floor2p5um-deep16-angular4\\100000.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\candidates\\defect-floor2p5um-deep16-angular4\\150000.json",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\candidates\\defect-floor2p5um-deep16-angular4\\150000.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\candidates\\defect-floor2p5um-deep16-angular4\\200000.json",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\candidates\\defect-floor2p5um-deep16-angular4\\200000.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\candidates\\defect-floor2p5um-deep16-angular4\\250000.json",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\candidates\\defect-floor2p5um-deep16-angular4\\250000.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\candidates\\defect-floor2p5um-deep16-angular4\\300000.json",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\candidates\\defect-floor2p5um-deep16-angular4\\300000.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\defect-candidates\\defect-floor2p5um-deep16-angular4\\configuration.json",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\defect-candidates\\defect-floor2p5um-deep16-angular4\\mesh.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\defect-candidates\\defect-floor2p5um-deep16-angular4\\50000.json",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\defect-candidates\\defect-floor2p5um-deep16-angular4\\50000.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\defect-candidates\\defect-floor2p5um-deep16-angular4\\100000.json",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\defect-candidates\\defect-floor2p5um-deep16-angular4\\100000.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\defect-candidates\\defect-floor2p5um-deep16-angular4\\150000.json",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\defect-candidates\\defect-floor2p5um-deep16-angular4\\150000.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\defect-candidates\\defect-floor2p5um-deep16-angular4\\200000.json",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\defect-candidates\\defect-floor2p5um-deep16-angular4\\200000.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\defect-candidates\\defect-floor2p5um-deep16-angular4\\250000.json",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\defect-candidates\\defect-floor2p5um-deep16-angular4\\250000.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\defect-candidates\\defect-floor2p5um-deep16-angular4\\300000.json",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\defect-candidates\\defect-floor2p5um-deep16-angular4\\300000.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-intact\\defect-floor2p5um-deep16-angular4\\configuration.json",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-intact\\defect-floor2p5um-deep16-angular4\\mesh.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-intact\\defect-floor2p5um-deep16-angular4\\50000.json",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-intact\\defect-floor2p5um-deep16-angular4\\50000.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-intact\\defect-floor2p5um-deep16-angular4\\100000.json",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-intact\\defect-floor2p5um-deep16-angular4\\100000.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-intact\\defect-floor2p5um-deep16-angular4\\150000.json",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-intact\\defect-floor2p5um-deep16-angular4\\150000.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-intact\\defect-floor2p5um-deep16-angular4\\200000.json",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-intact\\defect-floor2p5um-deep16-angular4\\200000.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-intact\\defect-floor2p5um-deep16-angular4\\250000.json",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-intact\\defect-floor2p5um-deep16-angular4\\250000.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-intact\\defect-floor2p5um-deep16-angular4\\300000.json",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-intact\\defect-floor2p5um-deep16-angular4\\300000.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-defect\\defect-floor2p5um-deep16-angular4\\configuration.json",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-defect\\defect-floor2p5um-deep16-angular4\\mesh.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-defect\\defect-floor2p5um-deep16-angular4\\50000.json",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-defect\\defect-floor2p5um-deep16-angular4\\50000.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-defect\\defect-floor2p5um-deep16-angular4\\100000.json",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-defect\\defect-floor2p5um-deep16-angular4\\100000.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-defect\\defect-floor2p5um-deep16-angular4\\150000.json",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-defect\\defect-floor2p5um-deep16-angular4\\150000.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-defect\\defect-floor2p5um-deep16-angular4\\200000.json",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-defect\\defect-floor2p5um-deep16-angular4\\200000.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-defect\\defect-floor2p5um-deep16-angular4\\250000.json",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-defect\\defect-floor2p5um-deep16-angular4\\250000.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-defect\\defect-floor2p5um-deep16-angular4\\300000.json",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-resolution-transfer\\run-001\\odd-defect\\defect-floor2p5um-deep16-angular4\\300000.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-unified-transient\\fine-transient-v3\\intact-cms-512.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-unified-transient\\fine-transient-v3\\intact-combined-512.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-unified-transient\\fine-transient-v3\\intact-hp7-512.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-unified-transient\\fine-transient-v3\\intact-reference-512.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-unified-transient\\fine-transient-v3\\recessed-cms-512.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-unified-transient\\fine-transient-v3\\recessed-combined-512.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-unified-transient\\fine-transient-v3\\recessed-hp7-512.npz",
+      "matches": true
+    },
+    {
+      "path": "outputs\\defect-unified-transient\\fine-transient-v3\\recessed-reference-512.npz",
+      "matches": true
+    }
+  ],
+  "original_solver_and_LTS_unchanged": true,
+  "full_plate_simulations": 0,
+  "runpod_operations": 0
+}

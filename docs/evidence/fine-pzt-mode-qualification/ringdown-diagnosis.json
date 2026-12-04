@@ -1,0 +1,46 @@
+{
+  "excitation_hz": 200000,
+  "mode": "S0",
+  "resolved_defect_percent": 0.11082628640463,
+  "harmonic_voltage_error_percent": {
+    "intact": 3.5983433308556524e-10,
+    "recessed": 8.994027021076463e-10
+  },
+  "bands": [
+    {
+      "frequency_band_hz": [
+        0.0,
+        1000000.0
+      ],
+      "error_as_percent_of_complete_reference": 5.226401444483439e-08,
+      "note": "Band error norms are diagnostic and must not be added as independent energies"
+    },
+    {
+      "frequency_band_hz": [
+        1000000.0,
+        3000000.0
+      ],
+      "error_as_percent_of_complete_reference": 0.0004849675709733977,
+      "note": "Band error norms are diagnostic and must not be added as independent energies"
+    },
+    {
+      "frequency_band_hz": [
+        3000000.0,
+        6000000.0
+      ],
+      "error_as_percent_of_complete_reference": 0.10997428557588616,
+      "note": "Band error norms are diagnostic and must not be added as independent energies"
+    },
+    {
+      "frequency_band_hz": [
+        6000000.0,
+        7000000.0
+      ],
+      "error_as_percent_of_complete_reference": 0.013614422701506349,
+      "note": "Band error norms are diagnostic and must not be added as independent energies"
+    }
+  ],
+  "full_plate_simulations": 0,
+  "runpod_operations": 0,
+  "scope": "Retained finite series only, not an omitted-tail or full-waveform certificate"
+}

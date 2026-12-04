@@ -1,0 +1,41 @@
+{
+  "rows": [
+    {
+      "name": "pzt32",
+      "step_s": 0.0003220039904117584,
+      "samples": [
+        0.0003724159896373749,
+        0.0003295552432537079,
+        0.00032115074992179873,
+        0.0003220039904117584,
+        0.00031877198815345763
+      ],
+      "initialization_s": 1.3823307000566274,
+      "owned_pool_bytes": 1955328
+    },
+    {
+      "name": "pzt32-causal",
+      "step_s": 0.00032876399159431456,
+      "samples": [
+        0.00032791951298713685,
+        0.00032876399159431456,
+        0.00032765600085258483,
+        0.0003289588689804077,
+        0.0003305000066757202
+      ],
+      "initialization_s": 0.10358859994448721,
+      "owned_pool_bytes": 1803264
+    }
+  ],
+  "causal_over_pzt32_speedup": 0.9794381338729523,
+  "rotation_action_relative_error": 7.61732756067518e-15,
+  "basis_setup_s": 0.3194668999640271,
+  "rotation_setup_s": 0.0037971000419929624,
+  "actual_electrode_force_host_norm_fraction": 6.467674005015256e-05,
+  "modal_only_fusion_rejects_physical_host_drive": true,
+  "full_plate_qualified": false,
+  "production_enabled": false,
+  "full_plate_simulations": 0,
+  "runpod_operations": 0,
+  "scope": "6-mm component, source-free changing-state uniform LF2, 5x256 steps; no larger-step multiplier"
+}

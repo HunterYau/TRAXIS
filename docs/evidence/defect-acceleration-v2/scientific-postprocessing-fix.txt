@@ -1,0 +1,11 @@
+--- original-bundle/traxis/defect_scientific_post.py
++++ traxis/defect_scientific_post.py
+@@ -185,7 +185,7 @@
+         # Geometry-only VTK preserves the COMPLETE connectivity, not the
+         # thinned plot. No displacement data is fabricated for this file.
+         vtu(run/'vtk'/mid/'geometry.vtu',xyz,cells)
+-        snapshots=sorted((run/'runs'/mid/'phase-0'/'science').glob('state-*.npz'));selected=np.linspace(0,len(snapshots)-1,min(len(snapshots),config['recording']['vtk_snapshot_count'])).astype(int)
++        snapshots=sorted((run/'runs'/mid/'phase-0'/'science').glob('state-[0-9]*.npz'));selected=np.linspace(0,len(snapshots)-1,min(len(snapshots),config['recording']['vtk_snapshot_count'])).astype(int)
+         collection=[];nh=len(xyz)
+         layout=run/'runs'/mid/'phase-0'/'science'/'state-layout.npz'
+         with np.load(layout) as z:free=z['free_indices'];physical_dofs=int(z['physical_dofs'])

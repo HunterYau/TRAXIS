@@ -1,0 +1,118 @@
+{
+  "rows": [
+    {
+      "frequency_hz": 50000,
+      "observable": "intact",
+      "receiver_voltage_error_percent": 9.952923675303616e-05,
+      "driven_charge_error_percent": 8.931884748821818e-06
+    },
+    {
+      "frequency_hz": 50000,
+      "observable": "defective",
+      "receiver_voltage_error_percent": 8.137605005025973e-05,
+      "driven_charge_error_percent": 8.650704869048564e-06
+    },
+    {
+      "frequency_hz": 50000,
+      "observable": "defect-induced",
+      "receiver_voltage_error_percent": 0.00011259349860366314,
+      "driven_charge_error_percent": 9.74099859026486e-05
+    },
+    {
+      "frequency_hz": 100000,
+      "observable": "intact",
+      "receiver_voltage_error_percent": 0.0011142211443738762,
+      "driven_charge_error_percent": 6.439440586073703e-05
+    },
+    {
+      "frequency_hz": 100000,
+      "observable": "defective",
+      "receiver_voltage_error_percent": 0.0010450033731557694,
+      "driven_charge_error_percent": 6.335053590957866e-05
+    },
+    {
+      "frequency_hz": 100000,
+      "observable": "defect-induced",
+      "receiver_voltage_error_percent": 0.0007784183892869005,
+      "driven_charge_error_percent": 0.0012086944913075794
+    },
+    {
+      "frequency_hz": 150000,
+      "observable": "intact",
+      "receiver_voltage_error_percent": 0.0031258147570468594,
+      "driven_charge_error_percent": 6.635731171743118e-05
+    },
+    {
+      "frequency_hz": 150000,
+      "observable": "defective",
+      "receiver_voltage_error_percent": 0.003145125827083997,
+      "driven_charge_error_percent": 8.96061172431788e-05
+    },
+    {
+      "frequency_hz": 150000,
+      "observable": "defect-induced",
+      "receiver_voltage_error_percent": 0.003370962971706357,
+      "driven_charge_error_percent": 0.0029458146134191763
+    },
+    {
+      "frequency_hz": 200000,
+      "observable": "intact",
+      "receiver_voltage_error_percent": 0.00980224902378431,
+      "driven_charge_error_percent": 0.0002408181012563802
+    },
+    {
+      "frequency_hz": 200000,
+      "observable": "defective",
+      "receiver_voltage_error_percent": 0.006800854503776315,
+      "driven_charge_error_percent": 0.0002689070894759878
+    },
+    {
+      "frequency_hz": 200000,
+      "observable": "defect-induced",
+      "receiver_voltage_error_percent": 0.008995758992581595,
+      "driven_charge_error_percent": 0.008846326932150114
+    },
+    {
+      "frequency_hz": 250000,
+      "observable": "intact",
+      "receiver_voltage_error_percent": 0.023942001050267,
+      "driven_charge_error_percent": 0.0009212851054910142
+    },
+    {
+      "frequency_hz": 250000,
+      "observable": "defective",
+      "receiver_voltage_error_percent": 0.020768424591175717,
+      "driven_charge_error_percent": 0.0010247572821000853
+    },
+    {
+      "frequency_hz": 250000,
+      "observable": "defect-induced",
+      "receiver_voltage_error_percent": 0.02513551709621376,
+      "driven_charge_error_percent": 0.023499843643425833
+    },
+    {
+      "frequency_hz": 300000,
+      "observable": "intact",
+      "receiver_voltage_error_percent": 0.02927732381401873,
+      "driven_charge_error_percent": 0.002989857222719589
+    },
+    {
+      "frequency_hz": 300000,
+      "observable": "defective",
+      "receiver_voltage_error_percent": 0.024347125816173855,
+      "driven_charge_error_percent": 0.0031011723977600173
+    },
+    {
+      "frequency_hz": 300000,
+      "observable": "defect-induced",
+      "receiver_voltage_error_percent": 0.029577092035419514,
+      "driven_charge_error_percent": 0.03068516713014976
+    }
+  ],
+  "worst_percent": 0.03068516713014976,
+  "passed": true,
+  "reference": "Saved original LF2 1.9936-ns same component, not continuum/full plate",
+  "comparison_transform": "Cubic spline onto reference time grid; no amplitude or phase fitting",
+  "full_plate_simulations": 0,
+  "runpod_operations": 0
+}

@@ -1,0 +1,17 @@
+{
+  "modules": [
+    "tests.test_fine_pzt_qualification",
+    "tests.test_defect_method_qualification"
+  ],
+  "tests_run": 15,
+  "failures": 0,
+  "errors": 0,
+  "elapsed_s": 6.909075099974871,
+  "observed_result": "OK",
+  "source_sha256": {
+    "tests/test_fine_pzt_qualification.py": "51c9dec34c1ba1ba998cc9ad33605186f4e03a32383a60f25bc940c625252059",
+    "tests/test_defect_method_qualification.py": "b85107d41bf48f0e8a4267883a16366393dc37a36b852a6f0810340e9edae5dc"
+  },
+  "full_plate_simulations": 0,
+  "runpod_operations": 0
+}

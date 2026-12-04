@@ -1,0 +1,136 @@
+{
+  "rows": [
+    {
+      "frequency_hz": 50000,
+      "observable": "intact",
+      "receiver_voltage_error_percent": 2.991640973196671e-10,
+      "driven_charge_error_percent": 3.363947165451564e-11
+    },
+    {
+      "frequency_hz": 50000,
+      "observable": "defective",
+      "receiver_voltage_error_percent": 4.3601184157218854e-10,
+      "driven_charge_error_percent": 5.861302143761964e-11
+    },
+    {
+      "frequency_hz": 50000,
+      "observable": "defect-induced",
+      "receiver_voltage_error_percent": 4.1352205775345114e-10,
+      "driven_charge_error_percent": 7.619741657122721e-10
+    },
+    {
+      "frequency_hz": 100000,
+      "observable": "intact",
+      "receiver_voltage_error_percent": 3.472494783741644e-10,
+      "driven_charge_error_percent": 1.5841613755853892e-11
+    },
+    {
+      "frequency_hz": 100000,
+      "observable": "defective",
+      "receiver_voltage_error_percent": 2.1681869209377222e-10,
+      "driven_charge_error_percent": 1.535011246789592e-11
+    },
+    {
+      "frequency_hz": 100000,
+      "observable": "defect-induced",
+      "receiver_voltage_error_percent": 5.383748132113833e-10,
+      "driven_charge_error_percent": 3.812860355147176e-10
+    },
+    {
+      "frequency_hz": 150000,
+      "observable": "intact",
+      "receiver_voltage_error_percent": 3.74120802372963e-10,
+      "driven_charge_error_percent": 7.487548402848162e-12
+    },
+    {
+      "frequency_hz": 150000,
+      "observable": "defective",
+      "receiver_voltage_error_percent": 4.843797849154911e-10,
+      "driven_charge_error_percent": 9.35614068788814e-12
+    },
+    {
+      "frequency_hz": 150000,
+      "observable": "defect-induced",
+      "receiver_voltage_error_percent": 6.402377957748232e-10,
+      "driven_charge_error_percent": 4.394786160999712e-10
+    },
+    {
+      "frequency_hz": 200000,
+      "observable": "intact",
+      "receiver_voltage_error_percent": 3.9471973268541326e-10,
+      "driven_charge_error_percent": 7.018760022851131e-12
+    },
+    {
+      "frequency_hz": 200000,
+      "observable": "defective",
+      "receiver_voltage_error_percent": 2.912894700538453e-10,
+      "driven_charge_error_percent": 9.002231890090676e-12
+    },
+    {
+      "frequency_hz": 200000,
+      "observable": "defect-induced",
+      "receiver_voltage_error_percent": 4.253158325253137e-10,
+      "driven_charge_error_percent": 4.482120733702613e-10
+    },
+    {
+      "frequency_hz": 250000,
+      "observable": "intact",
+      "receiver_voltage_error_percent": 1.6527045311945022e-10,
+      "driven_charge_error_percent": 1.0891914221748456e-11
+    },
+    {
+      "frequency_hz": 250000,
+      "observable": "defective",
+      "receiver_voltage_error_percent": 1.7982349855231423e-10,
+      "driven_charge_error_percent": 1.3560419327387009e-11
+    },
+    {
+      "frequency_hz": 250000,
+      "observable": "defect-induced",
+      "receiver_voltage_error_percent": 1.8389646493735973e-10,
+      "driven_charge_error_percent": 3.7832809558737766e-10
+    },
+    {
+      "frequency_hz": 300000,
+      "observable": "intact",
+      "receiver_voltage_error_percent": 1.5449769370371446e-10,
+      "driven_charge_error_percent": 1.937032483945331e-11
+    },
+    {
+      "frequency_hz": 300000,
+      "observable": "defective",
+      "receiver_voltage_error_percent": 1.4082266907398978e-10,
+      "driven_charge_error_percent": 2.0273691626679774e-11
+    },
+    {
+      "frequency_hz": 300000,
+      "observable": "defect-induced",
+      "receiver_voltage_error_percent": 1.1783032556851262e-10,
+      "driven_charge_error_percent": 2.386413930484099e-10
+    }
+  ],
+  "worst_percent": 7.619741657122721e-10,
+  "passed": true,
+  "schedule": [
+    {
+      "case": "intact-reference",
+      "propagation_s": 291.48198809998576
+    },
+    {
+      "case": "intact-accelerated",
+      "propagation_s": 85.57814709993545
+    },
+    {
+      "case": "defective-reference",
+      "propagation_s": 530.574015900027
+    },
+    {
+      "case": "defective-accelerated",
+      "propagation_s": 130.63182949996553
+    }
+  ],
+  "recording_s": 0.00035,
+  "scope": "Independent 150x50-mm component; PZT physical geometry retained, n=1 PZT discretization; not plate or fine spatial qualification",
+  "full_plate_simulations": 0,
+  "runpod_operations": 0
+}

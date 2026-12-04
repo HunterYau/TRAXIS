@@ -1,0 +1,91 @@
+{
+  "rows": {
+    "reference": {
+      "seconds": 0.01794156837463379,
+      "samples": [
+        0.017973760604858398,
+        0.017916032791137695,
+        0.01794156837463379
+      ],
+      "cuda_graph": true,
+      "error": 0.0,
+      "initialization_s": 0.6996336999582127,
+      "report": {
+        "approximation": false,
+        "full_consistent_mass": true,
+        "direct_sum": true,
+        "scalar_inputs": 3,
+        "original_parts": 12,
+        "grouped_parts": 3,
+        "core_schur_dofs": 51654,
+        "preprocessing_s": 0.8062759999884292,
+        "restored_intermediate_surface_factors": 0,
+        "forecast_bytes": 635714400,
+        "budget_bytes": 4863714918,
+        "factor_bytes": 388487564,
+        "graph_supported": true
+      }
+    },
+    "spsv_single": {
+      "seconds": 0.014591533660888672,
+      "samples": [
+        0.014591533660888672,
+        0.014548600196838379,
+        0.01461228847503662
+      ],
+      "cuda_graph": true,
+      "error": 1.839962354552591e-17,
+      "initialization_s": 0.5080850999802351,
+      "report": {
+        "approximation": false,
+        "full_consistent_mass": true,
+        "direct_sum": true,
+        "scalar_inputs": 3,
+        "original_parts": 12,
+        "grouped_parts": 3,
+        "core_schur_dofs": 51654,
+        "preprocessing_s": 0.8062759999884292,
+        "restored_intermediate_surface_factors": 0,
+        "forecast_bytes": 635714400,
+        "budget_bytes": 4862351769,
+        "factor_bytes": 388487564,
+        "graph_supported": true,
+        "single_rhs_SpSV": true,
+        "all_rhs_SpSV": false,
+        "reference_SpSM_preserved": true
+      }
+    },
+    "spsv_all": {
+      "seconds": 0.018480127334594726,
+      "samples": [
+        0.018480127334594726,
+        0.01849374771118164,
+        0.018403127670288087
+      ],
+      "cuda_graph": true,
+      "error": 9.414941689169734e-17,
+      "initialization_s": 0.5674999000038952,
+      "report": {
+        "approximation": false,
+        "full_consistent_mass": true,
+        "direct_sum": true,
+        "scalar_inputs": 3,
+        "original_parts": 12,
+        "grouped_parts": 3,
+        "core_schur_dofs": 51654,
+        "preprocessing_s": 0.8062759999884292,
+        "restored_intermediate_surface_factors": 0,
+        "forecast_bytes": 635714400,
+        "budget_bytes": 4862351769,
+        "factor_bytes": 417642124,
+        "graph_supported": true,
+        "single_rhs_SpSV": true,
+        "all_rhs_SpSV": true,
+        "reference_SpSM_preserved": true
+      }
+    }
+  },
+  "n": 143937,
+  "no_full_plate": true,
+  "runpod_operations": 0
+}

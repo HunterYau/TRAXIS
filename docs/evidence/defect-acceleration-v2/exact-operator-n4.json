@@ -1,0 +1,770 @@
+{
+  "rows": {
+    "reference": {
+      "seconds": 0.019932575225830078,
+      "samples": [
+        0.019856884002685548,
+        0.019979991912841798,
+        0.019890174865722657,
+        0.019965248107910158,
+        0.019932575225830078
+      ],
+      "cuda_graph": true
+    },
+    "compact": {
+      "seconds": 0.01962236785888672,
+      "samples": [
+        0.01962236785888672,
+        0.01959231948852539,
+        0.01960334777832031,
+        0.019685728073120117,
+        0.019625919342041016
+      ],
+      "cuda_graph": true,
+      "error": 7.341562678702746e-17,
+      "initialization_s": 0.5440890999743715,
+      "report": {
+        "options": {
+          "compact": true,
+          "shared_mass": false,
+          "tensor": false
+        },
+        "mechanical": {
+          "csr_bytes": 276134092
+        },
+        "mass": {
+          "approximation": false,
+          "full_consistent_mass": true,
+          "direct_sum": true,
+          "scalar_inputs": 3,
+          "original_parts": 12,
+          "grouped_parts": 3,
+          "core_schur_dofs": 51654,
+          "preprocessing_s": 0.8440399001119658,
+          "restored_intermediate_surface_factors": 0,
+          "forecast_bytes": 635714400,
+          "budget_bytes": 4059457126,
+          "factor_bytes": 388487564,
+          "graph_supported": true
+        },
+        "electrical": {
+          "compact_rows": 24030,
+          "global_rows": 143937,
+          "empty_global_rows_removed": 119907,
+          "batched_electrical": true
+        },
+        "setup_s": 0.5440739000914618,
+        "no_implicit_fallback": true,
+        "fp64": true
+      },
+      "active_pool_bytes": 1406740480,
+      "changed_input_error": 3.085543606901944e-16
+    },
+    "shared": {
+      "seconds": 0.02338764762878418,
+      "samples": [
+        0.023199424743652344,
+        0.02338764762878418,
+        0.023298912048339844,
+        0.023420576095581055,
+        0.023389055252075196
+      ],
+      "cuda_graph": true,
+      "error": 1.2470607712440015e-16,
+      "initialization_s": 0.9335846999892965,
+      "report": {
+        "options": {
+          "compact": false,
+          "shared_mass": true,
+          "tensor": false
+        },
+        "mechanical": {
+          "csr_bytes": 276134092
+        },
+        "mass": {
+          "shared_scalar_factors": true,
+          "Cartesian_rhs": 3,
+          "exact_identity_sha256": "06a50af7a495efa987fc2d07e7824aff0f83db42caa5db0fa9b0b32be2e23fc9",
+          "factor_bytes": 136406428,
+          "setup_s": 0.4034364999970421
+        },
+        "electrical": {
+          "mechanical_dofs": 143937,
+          "electrical_ports": 2,
+          "full_electrical_interior_dofs": 4806,
+          "preprocessing_s": 4.934091900009662,
+          "full_consistent_mass": true,
+          "quadrature": 6,
+          "sparse_pzt": true,
+          "electrical_batching": "Identical PZT factors, one RHS per physical body",
+          "exact_leaf_mass": true,
+          "cartesian_mass_batching": true,
+          "fp64": true,
+          "driven_ports": [
+            0
+          ],
+          "receiver_ports": [
+            1
+          ],
+          "electrical_backend": "exact separated",
+          "assembly_s": 5.440676799975336,
+          "physical_transducers": 2,
+          "contact_checks": [
+            {
+              "surface": "top",
+              "center_xy_m": [
+                0.025,
+                0.025
+              ],
+              "trace_nodes": 801,
+              "matched_faces": 192,
+              "maximum_coordinate_error_m": 0.0,
+              "relative_work_residual": 1.0844796004311634e-18,
+              "contact": "Complete shared Q2 faces; identical displacement map and force transpose",
+              "parametric_face_orientation_verified": true,
+              "accuracy_reference": "Conforming shared-node formulation"
+            },
+            {
+              "surface": "top",
+              "center_xy_m": [
+                0.125,
+                0.025
+              ],
+              "trace_nodes": 801,
+              "matched_faces": 192,
+              "maximum_coordinate_error_m": 0.0,
+              "relative_work_residual": 1.522407054582908e-17,
+              "contact": "Complete shared Q2 faces; identical displacement map and force transpose",
+              "parametric_face_orientation_verified": true,
+              "accuracy_reference": "Conforming shared-node formulation"
+            }
+          ],
+          "complete_layout_contacts_verified": true,
+          "all_transducers_active": true,
+          "production_defaults_changed": false,
+          "shared_interface": true,
+          "top_bottom_rotations": "proper local-to-world diag(1,1,1) / diag(1,-1,-1)",
+          "host_assembly": {
+            "regions": 2,
+            "nodes": 41571,
+            "elements": 4032,
+            "quadrature": [
+              6,
+              6,
+              6
+            ],
+            "precision": "FP64",
+            "full_consistent_mass": true,
+            "preprocessing_s": 0.4115484000649303,
+            "tensor_factor_bytes": 28544568,
+            "assembly_forecast_bytes": 2249561808,
+            "assembly_budget_bytes": 3000000000,
+            "topology_workspace_bytes": 2406960,
+            "discovery": "Sorted sparse (XY,Z) keys; no Cartesian-product topology allocation",
+            "planar_batch_elements": 256
+          },
+          "body_assembly": {
+            "regions": 1,
+            "nodes": 4005,
+            "elements": 384,
+            "quadrature": [
+              6,
+              6,
+              6
+            ],
+            "precision": "FP64",
+            "full_consistent_mass": true,
+            "preprocessing_s": 0.022940199938602746,
+            "tensor_factor_bytes": 1367660,
+            "assembly_forecast_bytes": 219421872,
+            "assembly_budget_bytes": 3000000000,
+            "topology_workspace_bytes": 229968,
+            "discovery": "Sorted sparse (XY,Z) keys; no Cartesian-product topology allocation",
+            "planar_batch_elements": 256
+          },
+          "assembled_sparse_bytes": 383417704,
+          "backend": "budgeted persistent exact sparse + electrical batching + region/leaf mass",
+          "cuda_graphs": true
+        },
+        "setup_s": 0.933552399976179,
+        "no_implicit_fallback": true,
+        "fp64": true
+      },
+      "active_pool_bytes": 1553503744,
+      "changed_input_error": 3.1314424248454727e-16
+    },
+    "tensor": {
+      "seconds": 0.022325305938720702,
+      "samples": [
+        0.022325305938720702,
+        0.022300500869750977,
+        0.022405920028686525,
+        0.022300928115844727,
+        0.022444061279296875
+      ],
+      "cuda_graph": true,
+      "error": 2.955125542162158e-16,
+      "initialization_s": 0.8832921999273822,
+      "report": {
+        "options": {
+          "compact": false,
+          "shared_mass": false,
+          "tensor": true
+        },
+        "mechanical": {
+          "matrix_free_in_thickness": true,
+          "full_3d_stiffness_stored": false,
+          "regions": 4,
+          "planar_operator_sets": 3,
+          "stored_bytes": 55685080,
+          "setup_s": 0.09649939998053014,
+          "quadrature": 6
+        },
+        "mass": {
+          "approximation": false,
+          "full_consistent_mass": true,
+          "direct_sum": true,
+          "scalar_inputs": 3,
+          "original_parts": 12,
+          "grouped_parts": 3,
+          "core_schur_dofs": 51654,
+          "preprocessing_s": 0.8440399001119658,
+          "restored_intermediate_surface_factors": 0,
+          "forecast_bytes": 635714400,
+          "budget_bytes": 4308913356,
+          "factor_bytes": 388487564,
+          "graph_supported": true
+        },
+        "electrical": {
+          "mechanical_dofs": 143937,
+          "electrical_ports": 2,
+          "full_electrical_interior_dofs": 4806,
+          "preprocessing_s": 4.934091900009662,
+          "full_consistent_mass": true,
+          "quadrature": 6,
+          "sparse_pzt": true,
+          "electrical_batching": "Identical PZT factors, one RHS per physical body",
+          "exact_leaf_mass": true,
+          "cartesian_mass_batching": true,
+          "fp64": true,
+          "driven_ports": [
+            0
+          ],
+          "receiver_ports": [
+            1
+          ],
+          "electrical_backend": "exact separated",
+          "assembly_s": 5.440676799975336,
+          "physical_transducers": 2,
+          "contact_checks": [
+            {
+              "surface": "top",
+              "center_xy_m": [
+                0.025,
+                0.025
+              ],
+              "trace_nodes": 801,
+              "matched_faces": 192,
+              "maximum_coordinate_error_m": 0.0,
+              "relative_work_residual": 1.0844796004311634e-18,
+              "contact": "Complete shared Q2 faces; identical displacement map and force transpose",
+              "parametric_face_orientation_verified": true,
+              "accuracy_reference": "Conforming shared-node formulation"
+            },
+            {
+              "surface": "top",
+              "center_xy_m": [
+                0.125,
+                0.025
+              ],
+              "trace_nodes": 801,
+              "matched_faces": 192,
+              "maximum_coordinate_error_m": 0.0,
+              "relative_work_residual": 1.522407054582908e-17,
+              "contact": "Complete shared Q2 faces; identical displacement map and force transpose",
+              "parametric_face_orientation_verified": true,
+              "accuracy_reference": "Conforming shared-node formulation"
+            }
+          ],
+          "complete_layout_contacts_verified": true,
+          "all_transducers_active": true,
+          "production_defaults_changed": false,
+          "shared_interface": true,
+          "top_bottom_rotations": "proper local-to-world diag(1,1,1) / diag(1,-1,-1)",
+          "host_assembly": {
+            "regions": 2,
+            "nodes": 41571,
+            "elements": 4032,
+            "quadrature": [
+              6,
+              6,
+              6
+            ],
+            "precision": "FP64",
+            "full_consistent_mass": true,
+            "preprocessing_s": 0.4115484000649303,
+            "tensor_factor_bytes": 28544568,
+            "assembly_forecast_bytes": 2249561808,
+            "assembly_budget_bytes": 3000000000,
+            "topology_workspace_bytes": 2406960,
+            "discovery": "Sorted sparse (XY,Z) keys; no Cartesian-product topology allocation",
+            "planar_batch_elements": 256
+          },
+          "body_assembly": {
+            "regions": 1,
+            "nodes": 4005,
+            "elements": 384,
+            "quadrature": [
+              6,
+              6,
+              6
+            ],
+            "precision": "FP64",
+            "full_consistent_mass": true,
+            "preprocessing_s": 0.022940199938602746,
+            "tensor_factor_bytes": 1367660,
+            "assembly_forecast_bytes": 219421872,
+            "assembly_budget_bytes": 3000000000,
+            "topology_workspace_bytes": 229968,
+            "discovery": "Sorted sparse (XY,Z) keys; no Cartesian-product topology allocation",
+            "planar_batch_elements": 256
+          },
+          "assembled_sparse_bytes": 383417704,
+          "backend": "budgeted persistent exact sparse + electrical batching + region/leaf mass",
+          "cuda_graphs": true
+        },
+        "setup_s": 0.8832759000360966,
+        "no_implicit_fallback": true,
+        "fp64": true
+      },
+      "active_pool_bytes": 1586170368,
+      "changed_input_error": 3.3226527334646154e-16
+    },
+    "combined": {
+      "seconds": 0.024953786849975585,
+      "samples": [
+        0.025042911529541016,
+        0.024908063888549804,
+        0.02494562530517578,
+        0.02495622444152832,
+        0.024953786849975585
+      ],
+      "cuda_graph": true,
+      "error": 2.9796502914379103e-16,
+      "initialization_s": 0.5282004999462515,
+      "report": {
+        "options": {
+          "compact": true,
+          "shared_mass": true,
+          "tensor": true
+        },
+        "mechanical": {
+          "matrix_free_in_thickness": true,
+          "full_3d_stiffness_stored": false,
+          "regions": 4,
+          "planar_operator_sets": 3,
+          "stored_bytes": 55685080,
+          "setup_s": 0.09432080003898591,
+          "quadrature": 6
+        },
+        "mass": {
+          "shared_scalar_factors": true,
+          "Cartesian_rhs": 3,
+          "exact_identity_sha256": "06a50af7a495efa987fc2d07e7824aff0f83db42caa5db0fa9b0b32be2e23fc9",
+          "factor_bytes": 136406428,
+          "setup_s": 0.39931270002853125
+        },
+        "electrical": {
+          "compact_rows": 24030,
+          "global_rows": 143937,
+          "empty_global_rows_removed": 119907,
+          "batched_electrical": true
+        },
+        "setup_s": 0.5281889999751002,
+        "no_implicit_fallback": true,
+        "fp64": true
+      },
+      "active_pool_bytes": 933193728,
+      "changed_input_error": 3.336487654489651e-16
+    }
+  },
+  "parts": {
+    "reference_mass": {
+      "seconds": 0.0180084114074707,
+      "samples": [
+        0.017982912063598634,
+        0.0180084114074707,
+        0.018062431335449217,
+        0.01797532844543457,
+        0.01802792739868164
+      ],
+      "cuda_graph": true
+    },
+    "reference_stiffness": {
+      "seconds": 0.0019058879613876342,
+      "samples": [
+        0.001906816005706787,
+        0.0018975969552993775,
+        0.0019629440307617186,
+        0.0019058879613876342,
+        0.0018858879804611206
+      ],
+      "cuda_graph": true
+    },
+    "tensor_mechanical": {
+      "seconds": 0.002911263942718506,
+      "samples": [
+        0.002952415943145752,
+        0.002911263942718506,
+        0.0029291839599609377,
+        0.0029112000465393068,
+        0.00289465594291687
+      ],
+      "cuda_graph": true,
+      "error": 3.6817244657412774e-16,
+      "report": {
+        "matrix_free_in_thickness": true,
+        "full_3d_stiffness_stored": false,
+        "regions": 4,
+        "planar_operator_sets": 3,
+        "stored_bytes": 55685080,
+        "setup_s": 0.2502408999716863,
+        "quadrature": 6
+      },
+      "initialization_s": 0.7254046999150887
+    },
+    "shared_mass": {
+      "seconds": 0.021245023727416993,
+      "samples": [
+        0.021258047103881836,
+        0.02117308807373047,
+        0.021209760665893553,
+        0.021245023727416993,
+        0.021299039840698242
+      ],
+      "cuda_graph": true,
+      "error": 2.8437151622377116e-16,
+      "report": {
+        "shared_scalar_factors": true,
+        "Cartesian_rhs": 3,
+        "exact_identity_sha256": "06a50af7a495efa987fc2d07e7824aff0f83db42caa5db0fa9b0b32be2e23fc9",
+        "factor_bytes": 136406428,
+        "setup_s": 0.43964160000905395
+      },
+      "initialization_s": 3.8828466000268236
+    },
+    "polynomial_mass": {
+      "seconds": 0.029972343444824218,
+      "samples": [
+        0.02993244743347168,
+        0.030027156829833986,
+        0.029978080749511717,
+        0.029972343444824218,
+        0.029900190353393554
+      ],
+      "cuda_graph": true,
+      "error": 8.308311672520666e-16,
+      "report": {
+        "shared_scalar_factors": true,
+        "Cartesian_rhs": 3,
+        "exact_identity_sha256": "06a50af7a495efa987fc2d07e7824aff0f83db42caa5db0fa9b0b32be2e23fc9",
+        "factor_bytes": 16111436,
+        "setup_s": 0.22813120007049292,
+        "polynomial": {
+          "original_scalar_dofs": 47979,
+          "old_schur_dofs": 26692,
+          "core_schur_dofs": 17218,
+          "leaf_planes": 3,
+          "eliminated_endpoint_dofs": 9474,
+          "preprocessing_s": 0.07075760001316667,
+          "reference_schur_factor_nnz": 5808762,
+          "new_schur_factor_nnz": 2195046,
+          "approximation": false,
+          "full_consistent_mass": true,
+          "reuses_existing_planar_factors": true,
+          "nrhs": 3,
+          "forecast_bytes": 225584096,
+          "factor_bytes": 16111436,
+          "graph_supported": true,
+          "shared": true,
+          "polynomial_factors": [
+            {
+              "degree": 70,
+              "analytic_residual_upper": 1.2466019529334621e-15,
+              "lower": 0.1244530254330958,
+              "upper": 2.0734227433352754,
+              "n": 17218,
+              "nrhs": 3,
+              "linear_fixed_polynomial": true,
+              "fp64": true
+            },
+            {
+              "degree": 43,
+              "analytic_residual_upper": 1.086865333218037e-15,
+              "lower": 0.2489060508661916,
+              "upper": 1.6587381946682203,
+              "n": 7872,
+              "nrhs": 6,
+              "linear_fixed_polynomial": true,
+              "fp64": true
+            },
+            {
+              "degree": 43,
+              "analytic_residual_upper": 1.086865333218037e-15,
+              "lower": 0.2489060508661916,
+              "upper": 1.6587381946682203,
+              "n": 8609,
+              "nrhs": 3,
+              "linear_fixed_polynomial": true,
+              "fp64": true
+            },
+            {
+              "degree": 43,
+              "analytic_residual_upper": 1.086865333218037e-15,
+              "lower": 0.2489060508661916,
+              "upper": 1.6587381946682203,
+              "n": 801,
+              "nrhs": 12,
+              "linear_fixed_polynomial": true,
+              "fp64": true
+            },
+            {
+              "degree": 43,
+              "analytic_residual_upper": 1.086865333218037e-15,
+              "lower": 0.2489060508661916,
+              "upper": 1.6587381946682203,
+              "n": 801,
+              "nrhs": 12,
+              "linear_fixed_polynomial": true,
+              "fp64": true
+            }
+          ],
+          "exact_LU_reference_preserved": true,
+          "approximate_linear_algebra": true
+        },
+        "enclosure": {
+          "planar_lower": 0.2489060508661916,
+          "planar_upper": 1.6587381946682203,
+          "full_lower": 0.1244530254330958,
+          "full_upper": 2.0734227433352754,
+          "parts": [
+            {
+              "lower": 0.2489060508661916,
+              "upper": 1.6587381946682203,
+              "elements": 2112,
+              "scope": "Actual Gauss-Q2 planar element/diagonal eigenvalue enclosure, numerical padding 1e-10"
+            },
+            {
+              "lower": 0.24954959458517703,
+              "upper": 1.625269484040178,
+              "elements": 192,
+              "scope": "Actual Gauss-Q2 planar element/diagonal eigenvalue enclosure, numerical padding 1e-10"
+            }
+          ],
+          "preprocessing_s": 0.07173279998824,
+          "consistent_mass_unchanged": true
+        },
+        "mass_model": "Original full consistent mass, fixed FP64 solve residual <=2e-15 analytically plus floating-point error"
+      },
+      "initialization_s": 5.156688699964434
+    },
+    "dense_planar_mass": {
+      "seconds": 0.020004415512084962,
+      "samples": [
+        0.020224735260009764,
+        0.01995375633239746,
+        0.020004415512084962,
+        0.020096351623535156,
+        0.019954133987426757
+      ],
+      "cuda_graph": true,
+      "error": 6.882947225119119e-16,
+      "report": {
+        "shared_scalar_factors": true,
+        "Cartesian_rhs": 3,
+        "exact_identity_sha256": "06a50af7a495efa987fc2d07e7824aff0f83db42caa5db0fa9b0b32be2e23fc9",
+        "factor_bytes": 142679196,
+        "setup_s": 0.42356250004377216,
+        "substructure": {
+          "original_scalar_dofs": 47979,
+          "old_schur_dofs": 26692,
+          "core_schur_dofs": 17218,
+          "leaf_planes": 3,
+          "eliminated_endpoint_dofs": 9474,
+          "preprocessing_s": 0.07075760001316667,
+          "reference_schur_factor_nnz": 5808762,
+          "new_schur_factor_nnz": 2195046,
+          "approximation": false,
+          "full_consistent_mass": true,
+          "reuses_existing_planar_factors": true,
+          "nrhs": 3,
+          "forecast_bytes": 225584096,
+          "factor_bytes": 142679196,
+          "graph_supported": true,
+          "shared": true,
+          "inner_factors": [
+            {
+              "backend": "native sparse LU"
+            },
+            {
+              "backend": "native sparse LU"
+            },
+            {
+              "backend": "native sparse LU"
+            },
+            {
+              "backend": "bounded FP64 dense planar inverse",
+              "n": 801,
+              "nrhs": 12,
+              "inverse_bytes": 5132808
+            },
+            {
+              "backend": "bounded FP64 dense planar inverse",
+              "n": 801,
+              "nrhs": 12,
+              "inverse_bytes": 5132808
+            }
+          ],
+          "exact_substructure": true
+        }
+      },
+      "initialization_s": 3.6867143999552354
+    },
+    "substructured_mass": {
+      "seconds": 0.01626316833496094,
+      "samples": [
+        0.01625026512145996,
+        0.01626316833496094,
+        0.016324991226196288,
+        0.016369728088378905,
+        0.016262815475463866
+      ],
+      "cuda_graph": true,
+      "error": 6.900067131586322e-16,
+      "report": {
+        "shared_scalar_factors": true,
+        "Cartesian_rhs": 3,
+        "exact_identity_sha256": "06a50af7a495efa987fc2d07e7824aff0f83db42caa5db0fa9b0b32be2e23fc9",
+        "factor_bytes": 143253776,
+        "setup_s": 0.8817190999398008,
+        "substructure": {
+          "original_scalar_dofs": 47979,
+          "old_schur_dofs": 26692,
+          "core_schur_dofs": 17218,
+          "leaf_planes": 3,
+          "eliminated_endpoint_dofs": 9474,
+          "preprocessing_s": 0.07075760001316667,
+          "reference_schur_factor_nnz": 5808762,
+          "new_schur_factor_nnz": 2195046,
+          "approximation": false,
+          "full_consistent_mass": true,
+          "reuses_existing_planar_factors": true,
+          "nrhs": 3,
+          "forecast_bytes": 225584096,
+          "factor_bytes": 143253776,
+          "graph_supported": true,
+          "shared": true,
+          "inner_factors": [
+            {
+              "n": 17218,
+              "retained": 12958,
+              "eliminated": 4260,
+              "blocks": 67,
+              "maximum_dense_block": 230,
+              "dense_block_bytes": 3870208,
+              "schur_factor_nnz": 2132764,
+              "original_nnz": 543236,
+              "preprocessing_s": 0.24054530006833375,
+              "target": 256,
+              "exact_block_elimination": true,
+              "nrhs": 3,
+              "backend": "exact GPU block interiors + native sparse Schur"
+            },
+            {
+              "n": 7872,
+              "retained": 4812,
+              "eliminated": 3060,
+              "blocks": 34,
+              "maximum_dense_block": 234,
+              "dense_block_bytes": 2956592,
+              "schur_factor_nnz": 424720,
+              "original_nnz": 123648,
+              "preprocessing_s": 0.04324790008831769,
+              "target": 256,
+              "exact_block_elimination": true,
+              "nrhs": 6,
+              "backend": "exact GPU block interiors + native sparse Schur"
+            },
+            {
+              "n": 8609,
+              "retained": 5149,
+              "eliminated": 3460,
+              "blocks": 36,
+              "maximum_dense_block": 200,
+              "dense_block_bytes": 3286432,
+              "schur_factor_nnz": 463054,
+              "original_nnz": 135809,
+              "preprocessing_s": 0.04940829996485263,
+              "target": 256,
+              "exact_block_elimination": true,
+              "nrhs": 3,
+              "backend": "exact GPU block interiors + native sparse Schur"
+            },
+            {
+              "backend": "bounded FP64 dense planar inverse",
+              "n": 801,
+              "nrhs": 12,
+              "inverse_bytes": 5132808
+            },
+            {
+              "backend": "bounded FP64 dense planar inverse",
+              "n": 801,
+              "nrhs": 12,
+              "inverse_bytes": 5132808
+            }
+          ],
+          "exact_substructure": true
+        }
+      },
+      "initialization_s": 3.622206400032155
+    },
+    "compact_electrical": {
+      "seconds": 0.0008263360261917114,
+      "samples": [
+        0.0008559899926185608,
+        0.0008194879889488221,
+        0.0008192960023880005,
+        0.000863647997379303,
+        0.0008263360261917114
+      ],
+      "cuda_graph": true,
+      "error": 4.501384326030702e-16,
+      "report": {
+        "compact_rows": 24030,
+        "global_rows": 143937,
+        "empty_global_rows_removed": 119907,
+        "batched_electrical": true
+      },
+      "initialization_s": 0.17407029995229095
+    }
+  },
+  "errors": {
+    "reference_CPU": 4.454103344137849e-16,
+    "tensor_mechanical": 3.6817244657412774e-16,
+    "shared_mass": 2.8437151622377116e-16,
+    "polynomial_mass": 8.308311672520666e-16,
+    "dense_planar_mass": 6.882947225119119e-16,
+    "substructured_mass": 6.900067131586322e-16,
+    "compact_electrical": 4.501384326030702e-16,
+    "compact": 7.341562678702746e-17,
+    "shared": 1.2470607712440015e-16,
+    "tensor": 2.955125542162158e-16,
+    "combined": 2.9796502914379103e-16
+  },
+  "n": 143937,
+  "pzt_nodes": 4005,
+  "assembly_s": 5.441698299953714,
+  "scope": "Independent 150x50-mm component with current physical body/recess geometry; no plate transients",
+  "full_plate_simulations": 0,
+  "runpod_operations": 0
+}

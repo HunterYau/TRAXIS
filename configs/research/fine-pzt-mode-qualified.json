@@ -1,0 +1,22 @@
+{
+  "scope": "Frozen 6-mm component only",
+  "production_enabled": false,
+  "full_plate_qualified": false,
+  "component_qualified": true,
+  "variant": "modal32",
+  "basis_options": {
+    "degree": 6,
+    "modes": 32,
+    "shifts": [
+      0.0,
+      100000.0,
+      250000.0
+    ],
+    "tolerance": 1e-09,
+    "full_static": true
+  },
+  "preferred_error_percent": 0.1,
+  "other_approximate_methods_enabled": false,
+  "numerical_reference": "component-voltage-reference-03d712d",
+  "evidence": "docs/evidence/fine-pzt-mode-qualification/summary.json"
+}

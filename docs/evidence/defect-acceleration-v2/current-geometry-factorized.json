@@ -1,0 +1,1207 @@
+{
+  "rows": [
+    {
+      "method": "fourth",
+      "requested_ns": 6,
+      "H_s": 5.9523809523809525e-09,
+      "stages": 2,
+      "stability": {
+        "H_s": 5.9523809523809525e-09,
+        "method": "fourth",
+        "stages": null,
+        "effective_min": 4.8114459253718666e-05,
+        "effective_max": 2.480707873812234,
+        "stable": true,
+        "preprocessing_s": 6.889994256198406e-05,
+        "full_operator_calls": 2,
+        "exact_boundary_mass_lift": true,
+        "region": "whole component; no invalid consistent-mass nodal mask"
+      },
+      "metrics": [
+        {
+          "frequency_hz": 50000,
+          "mode": "S0",
+          "metric": {
+            "error_percent": 7.868146111336196e-07,
+            "upper_percent": 7.070938005507753e-05,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 7.476866191489422e-05,
+            "absolute_error_l2_v_sqrt_s": 5.882907564954857e-13,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                60,
+                136
+              ],
+              [
+                141,
+                296
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 50000,
+          "mode": "A0",
+          "metric": {
+            "error_percent": 1.5544052295903446e-06,
+            "upper_percent": 6.991076877116431e-05,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.00012019554437137697,
+            "absolute_error_l2_v_sqrt_s": 1.8683258274432665e-12,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                61,
+                135
+              ],
+              [
+                121,
+                253
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "S0",
+          "metric": {
+            "error_percent": 1.487693941993642e-06,
+            "upper_percent": 7.459581548752076e-05,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.00010291191694722361,
+            "absolute_error_l2_v_sqrt_s": 1.531014354013374e-12,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                90,
+                190
+              ],
+              [
+                136,
+                284
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "A0",
+          "metric": {
+            "error_percent": 2.1703741030663826e-06,
+            "upper_percent": 7.083179825204258e-05,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.00014706389357005908,
+            "absolute_error_l2_v_sqrt_s": 3.191836661005669e-12,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                82,
+                177
+              ],
+              [
+                119,
+                248
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "S0",
+          "metric": {
+            "error_percent": 4.269022691801417e-06,
+            "upper_percent": 9.38900923821486e-05,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.0001476662724028382,
+            "absolute_error_l2_v_sqrt_s": 6.303906677014456e-12,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                101,
+                212
+              ],
+              [
+                110,
+                233
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "A0",
+          "metric": {
+            "error_percent": 2.580826243047222e-07,
+            "upper_percent": 0.00011943782759782522,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.0006065035578495114,
+            "absolute_error_l2_v_sqrt_s": 1.565280298599528e-12,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                91,
+                197
+              ],
+              [
+                91,
+                201
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "S0",
+          "metric": {
+            "error_percent": 5.747334844355387e-06,
+            "upper_percent": 0.0001046274506289438,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.0002752747010927281,
+            "absolute_error_l2_v_sqrt_s": 1.58209588135975e-11,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                108,
+                225
+              ],
+              [
+                115,
+                241
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "A0",
+          "metric": {
+            "error_percent": 4.518565439669621e-06,
+            "upper_percent": 0.00011307770069389703,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.000383507109003706,
+            "absolute_error_l2_v_sqrt_s": 1.732901968611756e-11,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                110,
+                229
+              ],
+              [
+                108,
+                232
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "S0",
+          "metric": {
+            "error_percent": 2.371505550319728e-05,
+            "upper_percent": 8.730265654209333e-05,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.00018122450873602015,
+            "absolute_error_l2_v_sqrt_s": 4.2977492832143777e-11,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                114,
+                231
+              ],
+              [
+                128,
+                269
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "A0",
+          "metric": {
+            "error_percent": 1.1786094625451862e-05,
+            "upper_percent": 0.00011446556635846158,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.00041566049528034407,
+            "absolute_error_l2_v_sqrt_s": 4.899013929436322e-11,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                113,
+                236
+              ],
+              [
+                115,
+                243
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "S0",
+          "metric": {
+            "error_percent": 3.423183909567447e-05,
+            "upper_percent": 0.00011029091094697308,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.00017720706247262568,
+            "absolute_error_l2_v_sqrt_s": 6.066123649180056e-11,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                116,
+                237
+              ],
+              [
+                137,
+                286
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "A0",
+          "metric": {
+            "error_percent": 7.64579941588017e-05,
+            "upper_percent": 0.00014377233662690167,
+            "lower_percent": 9.143715574027289e-06,
+            "reference_l2_v_sqrt_s": 0.00010839078819225709,
+            "absolute_error_l2_v_sqrt_s": 8.287342250471506e-11,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                121,
+                252
+              ],
+              [
+                138,
+                285
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        }
+      ],
+      "worst_upper_percent": 0.00014377233662690167,
+      "preferred_pass": true
+    },
+    {
+      "method": "cheb4",
+      "requested_ns": 8,
+      "H_s": 7.861635220125786e-09,
+      "stages": 3,
+      "stability": {
+        "H_s": 7.861635220125786e-09,
+        "method": "cheb4",
+        "stages": 3,
+        "effective_min": 8.393027649398014e-05,
+        "effective_max": 3.3967755381891154,
+        "stable": true,
+        "preprocessing_s": 0.0005627999780699611,
+        "full_operator_calls": 3,
+        "exact_boundary_mass_lift": true,
+        "region": "whole component; no invalid consistent-mass nodal mask"
+      },
+      "metrics": [
+        {
+          "frequency_hz": 50000,
+          "mode": "S0",
+          "metric": {
+            "error_percent": 1.274070121272826e-06,
+            "upper_percent": 6.988744070456296e-05,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 7.476866191489422e-05,
+            "absolute_error_l2_v_sqrt_s": 9.526051815331621e-13,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                60,
+                137
+              ],
+              [
+                141,
+                298
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 50000,
+          "mode": "A0",
+          "metric": {
+            "error_percent": 3.108504964110168e-06,
+            "upper_percent": 6.967366963912495e-05,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.00012019554437137697,
+            "absolute_error_l2_v_sqrt_s": 3.736284463423492e-12,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                61,
+                136
+              ],
+              [
+                121,
+                253
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "S0",
+          "metric": {
+            "error_percent": 2.414748626990359e-06,
+            "upper_percent": 7.38993989358241e-05,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.00010291191694722361,
+            "absolute_error_l2_v_sqrt_s": 2.4850641014925406e-12,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                90,
+                191
+              ],
+              [
+                136,
+                284
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "A0",
+          "metric": {
+            "error_percent": 2.754151135799337e-06,
+            "upper_percent": 7.093918644037568e-05,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.00014706389357005908,
+            "absolute_error_l2_v_sqrt_s": 4.05036189511051e-12,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                82,
+                178
+              ],
+              [
+                119,
+                248
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "S0",
+          "metric": {
+            "error_percent": 5.503569414619061e-06,
+            "upper_percent": 9.299828982571392e-05,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.0001476662724028382,
+            "absolute_error_l2_v_sqrt_s": 8.12691580367067e-12,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                101,
+                213
+              ],
+              [
+                110,
+                233
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "A0",
+          "metric": {
+            "error_percent": 1.4900535153814486e-06,
+            "upper_percent": 0.00011933543155545312,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.0006065035578495114,
+            "absolute_error_l2_v_sqrt_s": 9.037227584650201e-12,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                91,
+                198
+              ],
+              [
+                91,
+                201
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "S0",
+          "metric": {
+            "error_percent": 7.087265678463779e-06,
+            "upper_percent": 0.00010445886247214905,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.0002752747010927281,
+            "absolute_error_l2_v_sqrt_s": 1.9509449412038675e-11,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                108,
+                226
+              ],
+              [
+                115,
+                241
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "A0",
+          "metric": {
+            "error_percent": 7.413854514880549e-06,
+            "upper_percent": 0.00011433306258428398,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.000383507109003706,
+            "absolute_error_l2_v_sqrt_s": 2.8432659115759128e-11,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                110,
+                229
+              ],
+              [
+                108,
+                232
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "S0",
+          "metric": {
+            "error_percent": 2.73609027468819e-05,
+            "upper_percent": 8.804383176146097e-05,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.00018122450873602015,
+            "absolute_error_l2_v_sqrt_s": 4.958466158877696e-11,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                114,
+                232
+              ],
+              [
+                128,
+                270
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "A0",
+          "metric": {
+            "error_percent": 1.5516321965710307e-05,
+            "upper_percent": 0.00011756645784719987,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.00041566049528034407,
+            "absolute_error_l2_v_sqrt_s": 6.449522073196428e-11,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                113,
+                236
+              ],
+              [
+                115,
+                243
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "S0",
+          "metric": {
+            "error_percent": 3.905540310964598e-05,
+            "upper_percent": 0.00011149445688315766,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.00017720706247262568,
+            "absolute_error_l2_v_sqrt_s": 6.920893258744615e-11,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                116,
+                238
+              ],
+              [
+                137,
+                286
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "A0",
+          "metric": {
+            "error_percent": 9.209336419629183e-05,
+            "upper_percent": 0.00015339870385290826,
+            "lower_percent": 3.0788082720277416e-05,
+            "reference_l2_v_sqrt_s": 0.00010839078819225709,
+            "absolute_error_l2_v_sqrt_s": 9.982072332512662e-11,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                121,
+                252
+              ],
+              [
+                138,
+                284
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        }
+      ],
+      "worst_upper_percent": 0.00015339870385290826,
+      "preferred_pass": true
+    },
+    {
+      "method": "cheb4",
+      "requested_ns": 10,
+      "H_s": 9.92063492063492e-09,
+      "stages": 4,
+      "stability": {
+        "H_s": 9.92063492063492e-09,
+        "method": "cheb4",
+        "stages": 4,
+        "effective_min": 0.0001336503230270729,
+        "effective_max": 3.7361020340485425,
+        "stable": true,
+        "preprocessing_s": 0.0010001999326050282,
+        "full_operator_calls": 4,
+        "exact_boundary_mass_lift": true,
+        "region": "whole component; no invalid consistent-mass nodal mask"
+      },
+      "metrics": [
+        {
+          "frequency_hz": 50000,
+          "mode": "S0",
+          "metric": {
+            "error_percent": 1.6710764528547857e-06,
+            "upper_percent": 7.020929427193633e-05,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 7.476866191489422e-05,
+            "absolute_error_l2_v_sqrt_s": 1.2494415033744016e-12,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                60,
+                138
+              ],
+              [
+                141,
+                296
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 50000,
+          "mode": "A0",
+          "metric": {
+            "error_percent": 9.18441740275056e-06,
+            "upper_percent": 7.142051724661327e-05,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.00012019554437137697,
+            "absolute_error_l2_v_sqrt_s": 1.1039260494575517e-11,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                61,
+                136
+              ],
+              [
+                121,
+                252
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "S0",
+          "metric": {
+            "error_percent": 5.5094715846974315e-06,
+            "upper_percent": 7.351981441252384e-05,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.00010291191694722361,
+            "absolute_error_l2_v_sqrt_s": 5.669902821474705e-12,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                90,
+                192
+              ],
+              [
+                136,
+                281
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "A0",
+          "metric": {
+            "error_percent": 5.900391325189545e-06,
+            "upper_percent": 7.173844184197823e-05,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.00014706389357005908,
+            "absolute_error_l2_v_sqrt_s": 8.67734521869375e-12,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                82,
+                178
+              ],
+              [
+                119,
+                248
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "S0",
+          "metric": {
+            "error_percent": 1.0771896592209477e-05,
+            "upper_percent": 9.621250666135562e-05,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.0001476662724028382,
+            "absolute_error_l2_v_sqrt_s": 1.5906458164804092e-11,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                101,
+                213
+              ],
+              [
+                110,
+                232
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "A0",
+          "metric": {
+            "error_percent": 3.3488963561279707e-06,
+            "upper_percent": 0.0001201416269782707,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.0006065035578495114,
+            "absolute_error_l2_v_sqrt_s": 2.0311175548608786e-11,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                91,
+                198
+              ],
+              [
+                91,
+                201
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "S0",
+          "metric": {
+            "error_percent": 1.1792395506359901e-05,
+            "upper_percent": 0.00010580533788479055,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.0002752747010927281,
+            "absolute_error_l2_v_sqrt_s": 3.246148148180452e-11,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                108,
+                226
+              ],
+              [
+                115,
+                241
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "A0",
+          "metric": {
+            "error_percent": 1.7394514088954315e-05,
+            "upper_percent": 0.00012303863797631312,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.000383507109003706,
+            "absolute_error_l2_v_sqrt_s": 6.670919810779103e-11,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                110,
+                229
+              ],
+              [
+                108,
+                232
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "S0",
+          "metric": {
+            "error_percent": 3.958072681594377e-05,
+            "upper_percent": 9.260698097589314e-05,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.00018122450873602015,
+            "absolute_error_l2_v_sqrt_s": 7.172997772634029e-11,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                114,
+                233
+              ],
+              [
+                128,
+                269
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "A0",
+          "metric": {
+            "error_percent": 3.1323957102362776e-05,
+            "upper_percent": 0.0001286705560887105,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.00041566049528034407,
+            "absolute_error_l2_v_sqrt_s": 1.3020131523308364e-10,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                113,
+                236
+              ],
+              [
+                115,
+                243
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "S0",
+          "metric": {
+            "error_percent": 5.4179051193253844e-05,
+            "upper_percent": 0.00012166379452657816,
+            "lower_percent": 0.0,
+            "reference_l2_v_sqrt_s": 0.00017720706247262568,
+            "absolute_error_l2_v_sqrt_s": 9.600910509510519e-11,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                116,
+                238
+              ],
+              [
+                137,
+                285
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "A0",
+          "metric": {
+            "error_percent": 0.00016257510419725023,
+            "upper_percent": 0.00021686017559518936,
+            "lower_percent": 0.00010829008431746841,
+            "reference_l2_v_sqrt_s": 0.00010839078819225709,
+            "absolute_error_l2_v_sqrt_s": 1.7621643684378275e-10,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                121,
+                252
+              ],
+              [
+                138,
+                282
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        }
+      ],
+      "worst_upper_percent": 0.00021686017559518936,
+      "preferred_pass": true
+    },
+    {
+      "method": "cheb4",
+      "requested_ns": 20,
+      "H_s": 1.984126984126984e-08,
+      "stages": 8,
+      "stability": {
+        "H_s": 1.984126984126984e-08,
+        "method": "cheb4",
+        "stages": 8,
+        "effective_min": 0.0005345834296859855,
+        "effective_max": 3.3620081788916085,
+        "stable": true,
+        "preprocessing_s": 0.0007689999183639884,
+        "full_operator_calls": 8,
+        "exact_boundary_mass_lift": true,
+        "region": "whole component; no invalid consistent-mass nodal mask"
+      },
+      "metrics": [
+        {
+          "frequency_hz": 50000,
+          "mode": "S0",
+          "metric": {
+            "error_percent": 0.0008237325331420857,
+            "upper_percent": 0.0008737514416989971,
+            "lower_percent": 0.0007737136710224394,
+            "reference_l2_v_sqrt_s": 7.476866191489422e-05,
+            "absolute_error_l2_v_sqrt_s": 6.15893792788e-10,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                60,
+                139
+              ],
+              [
+                141,
+                307
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 50000,
+          "mode": "A0",
+          "metric": {
+            "error_percent": 0.005459672320929094,
+            "upper_percent": 0.00550965939517433,
+            "lower_percent": 0.005409685293657364,
+            "reference_l2_v_sqrt_s": 0.00012019554437137697,
+            "absolute_error_l2_v_sqrt_s": 6.562282867034115e-09,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                61,
+                139
+              ],
+              [
+                121,
+                261
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "S0",
+          "metric": {
+            "error_percent": 0.003177672323468889,
+            "upper_percent": 0.003226265514002998,
+            "lower_percent": 0.0031290791791063455,
+            "reference_l2_v_sqrt_s": 0.00010291191694722361,
+            "absolute_error_l2_v_sqrt_s": 3.2702035023832145e-09,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                90,
+                195
+              ],
+              [
+                136,
+                294
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "A0",
+          "metric": {
+            "error_percent": 0.0031428323484558817,
+            "upper_percent": 0.003191620651629955,
+            "lower_percent": 0.003094044090249509,
+            "reference_l2_v_sqrt_s": 0.00014706389357005908,
+            "absolute_error_l2_v_sqrt_s": 4.621971620018546e-09,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                82,
+                182
+              ],
+              [
+                119,
+                255
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "S0",
+          "metric": {
+            "error_percent": 0.0054528211375326615,
+            "upper_percent": 0.0055100084236836995,
+            "lower_percent": 0.005395633907348719,
+            "reference_l2_v_sqrt_s": 0.0001476662724028382,
+            "absolute_error_l2_v_sqrt_s": 8.05197771458852e-09,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                101,
+                218
+              ],
+              [
+                110,
+                237
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "A0",
+          "metric": {
+            "error_percent": 0.001886882307298851,
+            "upper_percent": 0.0019736598929622476,
+            "lower_percent": 0.0018001048090641241,
+            "reference_l2_v_sqrt_s": 0.0006065035578495114,
+            "absolute_error_l2_v_sqrt_s": 1.144400832620048e-08,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                91,
+                203
+              ],
+              [
+                91,
+                205
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "S0",
+          "metric": {
+            "error_percent": 0.005038704504344281,
+            "upper_percent": 0.0050961612416272825,
+            "lower_percent": 0.00498124782229648,
+            "reference_l2_v_sqrt_s": 0.0002752747010927281,
+            "absolute_error_l2_v_sqrt_s": 1.3870278763279546e-08,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                108,
+                231
+              ],
+              [
+                115,
+                247
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "A0",
+          "metric": {
+            "error_percent": 0.009849053102335378,
+            "upper_percent": 0.009906310776566228,
+            "lower_percent": 0.009791795485683878,
+            "reference_l2_v_sqrt_s": 0.000383507109003706,
+            "absolute_error_l2_v_sqrt_s": 3.777181881700623e-08,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                110,
+                235
+              ],
+              [
+                108,
+                239
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "S0",
+          "metric": {
+            "error_percent": 0.010224921028158291,
+            "upper_percent": 0.010274216357291427,
+            "lower_percent": 0.01017562574400095,
+            "reference_l2_v_sqrt_s": 0.00018122450873602015,
+            "absolute_error_l2_v_sqrt_s": 1.853006290192588e-08,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                114,
+                237
+              ],
+              [
+                128,
+                279
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "A0",
+          "metric": {
+            "error_percent": 0.015673084290332876,
+            "upper_percent": 0.01573094355834628,
+            "lower_percent": 0.015615225079069017,
+            "reference_l2_v_sqrt_s": 0.00041566049528034407,
+            "absolute_error_l2_v_sqrt_s": 6.514681978690344e-08,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                113,
+                243
+              ],
+              [
+                115,
+                253
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "S0",
+          "metric": {
+            "error_percent": 0.010689185051319322,
+            "upper_percent": 0.01073641707424308,
+            "lower_percent": 0.010641953074662916,
+            "reference_l2_v_sqrt_s": 0.00017720706247262568,
+            "absolute_error_l2_v_sqrt_s": 1.8941990831705997e-08,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                116,
+                242
+              ],
+              [
+                137,
+                295
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "A0",
+          "metric": {
+            "error_percent": 0.07577524153765793,
+            "upper_percent": 0.07582417014464284,
+            "lower_percent": 0.07572631297710775,
+            "reference_l2_v_sqrt_s": 0.00010839078819225709,
+            "absolute_error_l2_v_sqrt_s": 8.213338155725402e-08,
+            "all_modes_included_or_bounded": true,
+            "retained_verification_terms": [
+              [
+                121,
+                260
+              ],
+              [
+                138,
+                295
+              ]
+            ],
+            "recording_s": 0.00035
+          }
+        }
+      ],
+      "worst_upper_percent": 0.07582417014464284,
+      "preferred_pass": true
+    }
+  ],
+  "geometry": "9x9-mm coupon, full-circle 7x0.2-mm PZT, 3.175-mm host",
+  "modal": {
+    "free_dofs": 1341,
+    "retained_all_modes": true,
+    "preprocessing_s": 0.3017175999702886,
+    "ordinary_cfl_s": 6.360000588996922e-09,
+    "mass_orthogonality_relative": 2.6316495524209007e-15
+  },
+  "scope": "All-mode 350-us analytical discrete/continuous component qualification; not current production mesh qualification",
+  "full_plate_simulations": 0,
+  "runpod_operations": 0
+}

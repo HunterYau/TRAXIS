@@ -1,0 +1,272 @@
+{
+  "rows": [
+    {
+      "method": "fourth",
+      "mass_lift": false,
+      "H_s": 7.936507936507937e-08,
+      "error_percent": 0.02623852388425477,
+      "upper_percent": 0.026240430691133798,
+      "lower_percent": 0.02623661707737574,
+      "reference_l2_v_sqrt_s": 2.0983905370270827e-12,
+      "absolute_error_l2_v_sqrt_s": 5.50586702242793e-16,
+      "all_modes_included_or_bounded": true,
+      "retained_verification_terms": [
+        [
+          5,
+          7
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "recording_s": 0.00035
+    },
+    {
+      "method": "fourth",
+      "mass_lift": false,
+      "H_s": 3.9682539682539686e-08,
+      "error_percent": 0.006535006660395613,
+      "upper_percent": 0.006541394515346307,
+      "lower_percent": 0.006528618805444917,
+      "reference_l2_v_sqrt_s": 2.0983905370270827e-12,
+      "absolute_error_l2_v_sqrt_s": 1.3712996135583112e-16,
+      "all_modes_included_or_bounded": true,
+      "retained_verification_terms": [
+        [
+          5,
+          6
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "recording_s": 0.00035
+    },
+    {
+      "method": "fourth",
+      "mass_lift": false,
+      "H_s": 1.9841269841269843e-08,
+      "error_percent": 0.001632836801432894,
+      "upper_percent": 0.0016373015803303264,
+      "lower_percent": 0.0016283720225354612,
+      "reference_l2_v_sqrt_s": 2.0983905370270827e-12,
+      "absolute_error_l2_v_sqrt_s": 3.426329292636354e-17,
+      "all_modes_included_or_bounded": true,
+      "retained_verification_terms": [
+        [
+          5,
+          6
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "recording_s": 0.00035
+    },
+    {
+      "method": "fourth",
+      "mass_lift": true,
+      "H_s": 7.936507936507937e-08,
+      "error_percent": 0.001474424444296792,
+      "upper_percent": 0.0014798344769279977,
+      "lower_percent": 0.0014690144116655864,
+      "reference_l2_v_sqrt_s": 2.0983905370270827e-12,
+      "absolute_error_l2_v_sqrt_s": 3.0939183014738036e-17,
+      "all_modes_included_or_bounded": true,
+      "retained_verification_terms": [
+        [
+          5,
+          6
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "recording_s": 0.00035
+    },
+    {
+      "method": "fourth",
+      "mass_lift": true,
+      "H_s": 3.9682539682539686e-08,
+      "error_percent": 9.208465261585871e-05,
+      "upper_percent": 9.64844621266334e-05,
+      "lower_percent": 8.768484310508408e-05,
+      "reference_l2_v_sqrt_s": 2.0983905370270827e-12,
+      "absolute_error_l2_v_sqrt_s": 1.9322956365454413e-18,
+      "all_modes_included_or_bounded": true,
+      "retained_verification_terms": [
+        [
+          5,
+          6
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "recording_s": 0.00035
+    },
+    {
+      "method": "fourth",
+      "mass_lift": true,
+      "H_s": 1.9841269841269843e-08,
+      "error_percent": 5.812578679888198e-06,
+      "upper_percent": 2.0055996203695986e-05,
+      "lower_percent": 0.0,
+      "reference_l2_v_sqrt_s": 2.0983905370270827e-12,
+      "absolute_error_l2_v_sqrt_s": 1.2197060097602768e-19,
+      "all_modes_included_or_bounded": true,
+      "retained_verification_terms": [
+        [
+          5,
+          6
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "recording_s": 0.00035
+    },
+    {
+      "method": "cheb4",
+      "mass_lift": false,
+      "H_s": 7.936507936507937e-08,
+      "error_percent": 0.026356949286294444,
+      "upper_percent": 0.02636267716388949,
+      "lower_percent": 0.0263512214086994,
+      "reference_l2_v_sqrt_s": 2.0983905370270827e-12,
+      "absolute_error_l2_v_sqrt_s": 5.530717296726298e-16,
+      "all_modes_included_or_bounded": true,
+      "retained_verification_terms": [
+        [
+          5,
+          7
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "recording_s": 0.00035
+    },
+    {
+      "method": "cheb4",
+      "mass_lift": false,
+      "H_s": 3.9682539682539686e-08,
+      "error_percent": 0.006544264236163503,
+      "upper_percent": 0.006548346565400221,
+      "lower_percent": 0.006540181906926785,
+      "reference_l2_v_sqrt_s": 2.0983905370270827e-12,
+      "absolute_error_l2_v_sqrt_s": 1.3732422144970264e-16,
+      "all_modes_included_or_bounded": true,
+      "retained_verification_terms": [
+        [
+          5,
+          6
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "recording_s": 0.00035
+    },
+    {
+      "method": "cheb4",
+      "mass_lift": false,
+      "H_s": 1.9841269841269843e-08,
+      "error_percent": 0.0016334446199260614,
+      "upper_percent": 0.0016382809896225026,
+      "lower_percent": 0.0016286082502296204,
+      "reference_l2_v_sqrt_s": 2.0983905370270827e-12,
+      "absolute_error_l2_v_sqrt_s": 3.427604733210647e-17,
+      "all_modes_included_or_bounded": true,
+      "retained_verification_terms": [
+        [
+          5,
+          6
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "recording_s": 0.00035
+    },
+    {
+      "method": "cheb4",
+      "mass_lift": true,
+      "H_s": 7.936507936507937e-08,
+      "error_percent": 0.0005495325528988597,
+      "upper_percent": 0.0005523546327321507,
+      "lower_percent": 0.0005467104730655689,
+      "reference_l2_v_sqrt_s": 2.0983905370270827e-12,
+      "absolute_error_l2_v_sqrt_s": 1.153133908791302e-17,
+      "all_modes_included_or_bounded": true,
+      "retained_verification_terms": [
+        [
+          5,
+          6
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "recording_s": 0.00035
+    },
+    {
+      "method": "cheb4",
+      "mass_lift": true,
+      "H_s": 3.9682539682539686e-08,
+      "error_percent": 3.430961679506082e-05,
+      "upper_percent": 4.118501833414096e-05,
+      "lower_percent": 2.743421525598074e-05,
+      "reference_l2_v_sqrt_s": 2.0983905370270827e-12,
+      "absolute_error_l2_v_sqrt_s": 7.199497521178109e-19,
+      "all_modes_included_or_bounded": true,
+      "retained_verification_terms": [
+        [
+          5,
+          6
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "recording_s": 0.00035
+    },
+    {
+      "method": "cheb4",
+      "mass_lift": true,
+      "H_s": 1.9841269841269843e-08,
+      "error_percent": 2.3313787950661775e-06,
+      "upper_percent": 1.923985893354191e-05,
+      "lower_percent": 0.0,
+      "reference_l2_v_sqrt_s": 2.0983905370270827e-12,
+      "absolute_error_l2_v_sqrt_s": 4.892143201792469e-20,
+      "all_modes_included_or_bounded": true,
+      "retained_verification_terms": [
+        [
+          5,
+          6
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "recording_s": 0.00035
+    }
+  ],
+  "scope": "Manufactured three-oscillator source regularity check",
+  "full_plate_simulations": 0,
+  "shortened_full_plate_simulations": 0,
+  "runpod_operations": 0
+}

@@ -1,0 +1,174 @@
+{
+  "rows": [
+    {
+      "mesh": "coarse",
+      "counts": {
+        "host_nodes": 430211,
+        "pzt_nodes_each": 4005,
+        "mechanical_dofs": 1309857,
+        "host_elements": 42688,
+        "pzt_elements_each": 384,
+        "exterior_max_requested_edge_m": 0.004,
+        "patch_square_edge_m": 0.004375,
+        "count_method": "Exact Euler/topological count for this atlas; verified on actual component mesh"
+      },
+      "contacts": [
+        {
+          "surface": "top",
+          "center_xy_m": [
+            0.15,
+            0.25
+          ],
+          "trace_nodes": 801,
+          "matched_faces": 192,
+          "maximum_coordinate_error_m": 0.0,
+          "relative_work_residual": 4.421850067848068e-18,
+          "contact": "Complete shared Q2 faces; identical displacement map and force transpose",
+          "parametric_face_orientation_verified": true,
+          "accuracy_reference": "Conforming shared-node formulation"
+        },
+        {
+          "surface": "top",
+          "center_xy_m": [
+            0.35,
+            0.25
+          ],
+          "trace_nodes": 801,
+          "matched_faces": 192,
+          "maximum_coordinate_error_m": 0.0,
+          "relative_work_residual": 0.0,
+          "contact": "Complete shared Q2 faces; identical displacement map and force transpose",
+          "parametric_face_orientation_verified": true,
+          "accuracy_reference": "Conforming shared-node formulation"
+        }
+      ],
+      "certificate": {
+        "lambda_upper_s2": 1.3102011219635206e+17,
+        "safe_lts2_coarse_cutoff_s": 5.5253655064782045e-09,
+        "uniform_dt_cutoff_s": 5.5253655064782045e-09,
+        "threshold": 4.0,
+        "method": "Complete 81-DOF cD/consistent-mass pencils + checked geometry perturbation enclosure",
+        "unique_element_pencils": 1045,
+        "elements_checked": 43072,
+        "maximum_local_eigen_residual": 2.8415419626910925e-15,
+        "maximum_reuse_inflation": 1.5936807429284272e-11,
+        "preprocessing_s": 6.443815200007521,
+        "cache_reused": false,
+        "numerical_padding_relative": 1e-10,
+        "scope": "Sufficient numerical certificate, not maximal assembled cutoff or interval arithmetic",
+        "automatic_halving": false
+      },
+      "geometry_and_stability_s": 7.293553399969824,
+      "memory": {
+        "rss_before_bytes": 99155968,
+        "peak_rss_bytes": 181063680,
+        "sampled_increment_bytes": 81907712
+      },
+      "propagation_steps": 0,
+      "assembly_of_global_solver": false,
+      "final_certificate": {
+        "lambda_upper_s2": 1.3102011219635206e+17,
+        "safe_lts2_coarse_cutoff_s": 5.5253655064782045e-09,
+        "uniform_dt_cutoff_s": 5.5253655064782045e-09,
+        "threshold": 4.0,
+        "method": "Complete 81-DOF cD/consistent-mass pencils + checked geometry perturbation enclosure",
+        "unique_element_pencils": 1045,
+        "elements_checked": 43072,
+        "maximum_local_eigen_residual": 3.5464026258300664e-15,
+        "maximum_reuse_inflation": 1.5936807429284272e-11,
+        "preprocessing_s": 7.291371800005436,
+        "cache_reused": false,
+        "numerical_padding_relative": 1e-10,
+        "scope": "Sufficient numerical certificate, not maximal assembled cutoff or interval arithmetic",
+        "automatic_halving": false
+      },
+      "cached_read_s": 0.022393499966710806
+    },
+    {
+      "mesh": "fine",
+      "counts": {
+        "host_nodes": 1350051,
+        "pzt_nodes_each": 12439,
+        "mechanical_dofs": 4114125,
+        "host_elements": 143856,
+        "pzt_elements_each": 1296,
+        "exterior_max_requested_edge_m": 0.0026666666666666666,
+        "patch_square_edge_m": 0.002916666666666667,
+        "count_method": "Exact Euler/topological count for this atlas; verified on actual component mesh"
+      },
+      "contacts": [
+        {
+          "surface": "top",
+          "center_xy_m": [
+            0.15,
+            0.25
+          ],
+          "trace_nodes": 1777,
+          "matched_faces": 432,
+          "maximum_coordinate_error_m": 0.0,
+          "relative_work_residual": 1.9877146189020576e-18,
+          "contact": "Complete shared Q2 faces; identical displacement map and force transpose",
+          "parametric_face_orientation_verified": true,
+          "accuracy_reference": "Conforming shared-node formulation"
+        },
+        {
+          "surface": "top",
+          "center_xy_m": [
+            0.35,
+            0.25
+          ],
+          "trace_nodes": 1777,
+          "matched_faces": 432,
+          "maximum_coordinate_error_m": 0.0,
+          "relative_work_residual": 7.939004017464472e-18,
+          "contact": "Complete shared Q2 faces; identical displacement map and force transpose",
+          "parametric_face_orientation_verified": true,
+          "accuracy_reference": "Conforming shared-node formulation"
+        }
+      ],
+      "certificate": {
+        "lambda_upper_s2": 2.977710516414438e+17,
+        "safe_lts2_coarse_cutoff_s": 3.665124724422383e-09,
+        "uniform_dt_cutoff_s": 3.665124724422383e-09,
+        "threshold": 4.0,
+        "method": "Complete 81-DOF cD/consistent-mass pencils + checked geometry perturbation enclosure",
+        "unique_element_pencils": 2336,
+        "elements_checked": 145152,
+        "maximum_local_eigen_residual": 3.456124049832217e-15,
+        "maximum_reuse_inflation": 2.3961943540484754e-11,
+        "preprocessing_s": 17.637090099975467,
+        "cache_reused": false,
+        "numerical_padding_relative": 1e-10,
+        "scope": "Sufficient numerical certificate, not maximal assembled cutoff or interval arithmetic",
+        "automatic_halving": false
+      },
+      "geometry_and_stability_s": 19.3380535999313,
+      "memory": {
+        "rss_before_bytes": 109342720,
+        "peak_rss_bytes": 435593216,
+        "sampled_increment_bytes": 326250496
+      },
+      "propagation_steps": 0,
+      "assembly_of_global_solver": false,
+      "final_certificate": {
+        "lambda_upper_s2": 2.977710516414438e+17,
+        "safe_lts2_coarse_cutoff_s": 3.665124724422383e-09,
+        "uniform_dt_cutoff_s": 3.665124724422383e-09,
+        "threshold": 4.0,
+        "method": "Complete 81-DOF cD/consistent-mass pencils + checked geometry perturbation enclosure",
+        "unique_element_pencils": 2336,
+        "elements_checked": 145152,
+        "maximum_local_eigen_residual": 3.2814184547093228e-15,
+        "maximum_reuse_inflation": 2.3961943540484754e-11,
+        "preprocessing_s": 19.745723300031386,
+        "cache_reused": false,
+        "numerical_padding_relative": 1e-10,
+        "scope": "Sufficient numerical certificate, not maximal assembled cutoff or interval arithmetic",
+        "automatic_halving": false
+      },
+      "cached_read_s": 0.04917989997193217
+    }
+  ],
+  "full_plate_simulations": 0,
+  "runpod_operations": 0
+}

@@ -1,0 +1,1428 @@
+{
+  "qualified": true,
+  "H_s": 1.9936204146730464e-09,
+  "worst_upper_percent": 0.028492448930843517,
+  "rows": [
+    {
+      "H_s": 9.992006394884092e-10,
+      "requested_H_s": 1e-09,
+      "frequency_hz": 50000,
+      "metric": {
+        "relative_l2_percent": 8.62426975404661e-05,
+        "lower_percent": 6.517239683056547e-05,
+        "upper_percent": 0.00010731300154510325,
+        "reference_norm": 2.2922227915259943e-05,
+        "reference_norm_uncertainty": 1.7921598783113385e-12,
+        "error_norm": 1.9768747690493922e-11,
+        "error_norm_uncertainty": 4.829781183160509e-12,
+        "denominator_segments": [
+          {
+            "norm": 2.1530470301463472e-05,
+            "absolute_uncertainty": 9.87629603560076e-13,
+            "tail_bound": 9.86619171988666e-13,
+            "quadrature_squared_norm_bound": 2.12413492891069e-23,
+            "floating_norm_bound": 1.009164410120901e-15,
+            "retained_terms": 860,
+            "input_terms": 1442,
+            "max_frequency_hz": 8494893.298266742,
+            "samples": 9328,
+            "workspace_bound_bytes": 880640,
+            "elapsed_s": 0.1720679000718519,
+            "order": 16
+          },
+          {
+            "norm": 7.86558206345351e-06,
+            "absolute_uncertainty": 1.4954680857847416e-12,
+            "tail_bound": 1.494645778995909e-12,
+            "quadrature_squared_norm_bound": 2.227447683662438e-24,
+            "floating_norm_bound": 8.214004635790087e-16,
+            "retained_terms": 982,
+            "input_terms": 1439,
+            "max_frequency_hz": 9915531.20995165,
+            "samples": 27008,
+            "workspace_bound_bytes": 1005568,
+            "elapsed_s": 0.5732707999413833,
+            "order": 16
+          }
+        ],
+        "numerator_segments": [
+          {
+            "norm": 2.2565748005641044e-12,
+            "absolute_uncertainty": 4.230266448481172e-12,
+            "tail_bound": 1.9729788490596226e-12,
+            "quadrature_squared_norm_bound": 5.133312346381858e-24,
+            "floating_norm_bound": 7.127988574454159e-16,
+            "retained_terms": 1718,
+            "input_terms": 2882,
+            "max_frequency_hz": 8495900.384575473,
+            "samples": 9520,
+            "workspace_bound_bytes": 1759232,
+            "elapsed_s": 0.27679410006385297,
+            "order": 16
+          },
+          {
+            "norm": 1.9639532973568078e-11,
+            "absolute_uncertainty": 2.3305862035260184e-12,
+            "tail_bound": 2.1969928744985476e-12,
+            "quadrature_squared_norm_bound": 5.162462811772634e-24,
+            "floating_norm_bound": 1.7201999414200207e-15,
+            "retained_terms": 2006,
+            "input_terms": 2878,
+            "max_frequency_hz": 10227171.183808275,
+            "samples": 28336,
+            "workspace_bound_bytes": 2054144,
+            "elapsed_s": 1.0140173999825493,
+            "order": 16
+          }
+        ],
+        "finite_FP64_series_only": true,
+        "underlying_eigensystem_error_included": false
+      },
+      "upper_percent": 0.00010731300154510325
+    },
+    {
+      "H_s": 9.992006394884092e-10,
+      "requested_H_s": 1e-09,
+      "frequency_hz": 100000,
+      "metric": {
+        "relative_l2_percent": 0.000753371456186797,
+        "lower_percent": 0.0007414348371469179,
+        "upper_percent": 0.0007653080802618673,
+        "reference_norm": 1.791479344052972e-05,
+        "reference_norm_uncertainty": 3.778473246685482e-12,
+        "error_norm": 1.3496494021577554e-10,
+        "error_norm_uncertainty": 2.1383926298602924e-12,
+        "denominator_segments": [
+          {
+            "norm": 1.7897730257307896e-05,
+            "absolute_uncertainty": 3.775838125102396e-12,
+            "tail_bound": 3.775378485577551e-12,
+            "quadrature_squared_norm_bound": 1.4547838913074375e-23,
+            "floating_norm_bound": 4.588602545338861e-16,
+            "retained_terms": 920,
+            "input_terms": 1442,
+            "max_frequency_hz": 9068640.556658452,
+            "samples": 4976,
+            "workspace_bound_bytes": 942080,
+            "elapsed_s": 0.09723539999686182,
+            "order": 16
+          },
+          {
+            "norm": 7.817132808723327e-07,
+            "absolute_uncertainty": 1.4109049911722854e-13,
+            "tail_bound": 1.4078085548215382e-13,
+            "quadrature_squared_norm_bound": 2.2193009827352835e-26,
+            "floating_norm_bound": 3.0943124156320653e-16,
+            "retained_terms": 1389,
+            "input_terms": 1439,
+            "max_frequency_hz": 21523204.1396793,
+            "samples": 72032,
+            "workspace_bound_bytes": 1422336,
+            "elapsed_s": 2.1027505000820383,
+            "order": 16
+          }
+        ],
+        "numerator_segments": [
+          {
+            "norm": 6.4074919209950985e-12,
+            "absolute_uncertainty": 2.0244227415782403e-12,
+            "tail_bound": 1.7774930074117675e-12,
+            "quadrature_squared_norm_bound": 3.0962314359172024e-24,
+            "floating_norm_bound": 5.839144821285834e-16,
+            "retained_terms": 2634,
+            "input_terms": 2882,
+            "max_frequency_hz": 20501262.52217335,
+            "samples": 11376,
+            "workspace_bound_bytes": 2697216,
+            "elapsed_s": 0.6534252000274137,
+            "order": 16
+          },
+          {
+            "norm": 1.3481275583093112e-10,
+            "absolute_uncertainty": 6.887928591540854e-13,
+            "tail_bound": 6.763285323547065e-13,
+            "quadrature_squared_norm_bound": 3.1942531209156356e-24,
+            "floating_norm_bound": 6.168073524996287e-16,
+            "retained_terms": 2746,
+            "input_terms": 2878,
+            "max_frequency_hz": 21271315.548996914,
+            "samples": 63648,
+            "workspace_bound_bytes": 2811904,
+            "elapsed_s": 3.9716007000533864,
+            "order": 16
+          }
+        ],
+        "finite_FP64_series_only": true,
+        "underlying_eigensystem_error_included": false
+      },
+      "upper_percent": 0.0007653080802618673
+    },
+    {
+      "H_s": 9.992006394884092e-10,
+      "requested_H_s": 1e-09,
+      "frequency_hz": 150000,
+      "metric": {
+        "relative_l2_percent": 0.004379904393868759,
+        "lower_percent": 0.00436818948592922,
+        "upper_percent": 0.004391619306813967,
+        "reference_norm": 1.2790586647622744e-05,
+        "reference_norm_uncertainty": 2.732647119671726e-12,
+        "error_norm": 5.602154665808194e-10,
+        "error_norm_uncertainty": 1.4982860834918087e-12,
+        "denominator_segments": [
+          {
+            "norm": 1.2713788036752123e-05,
+            "absolute_uncertainty": 2.728934450919314e-12,
+            "tail_bound": 2.72844161224674e-12,
+            "quadrature_squared_norm_bound": 7.209442804732214e-24,
+            "floating_norm_bound": 4.921796809408664e-16,
+            "retained_terms": 1313,
+            "input_terms": 1442,
+            "max_frequency_hz": 20354720.02741333,
+            "samples": 7456,
+            "workspace_bound_bytes": 1344512,
+            "elapsed_s": 0.18962800002191216,
+            "order": 16
+          },
+          {
+            "norm": 1.399535832654458e-06,
+            "absolute_uncertainty": 1.4239748324981492e-13,
+            "tail_bound": 1.4166794744289644e-13,
+            "quadrature_squared_norm_bound": 9.947905839577303e-26,
+            "floating_norm_bound": 7.291247841808108e-16,
+            "retained_terms": 1389,
+            "input_terms": 1439,
+            "max_frequency_hz": 21523204.1396793,
+            "samples": 76288,
+            "workspace_bound_bytes": 1422336,
+            "elapsed_s": 2.2056097999447957,
+            "order": 16
+          }
+        ],
+        "numerator_segments": [
+          {
+            "norm": 1.2070541727029593e-11,
+            "absolute_uncertainty": 1.2694426689171458e-12,
+            "tail_bound": 1.2031642393731133e-12,
+            "quadrature_squared_norm_bound": 1.589140618192486e-24,
+            "floating_norm_bound": 2.707195332226878e-16,
+            "retained_terms": 2747,
+            "input_terms": 2882,
+            "max_frequency_hz": 21255512.527334835,
+            "samples": 7808,
+            "workspace_bound_bytes": 2812928,
+            "elapsed_s": 0.4342252000933513,
+            "order": 16
+          },
+          {
+            "norm": 5.600854140385922e-10,
+            "absolute_uncertainty": 7.958495450257772e-13,
+            "tail_bound": 7.929197356147547e-13,
+            "quadrature_squared_norm_bound": 1.6352722113530407e-24,
+            "floating_norm_bound": 1.469965552747094e-15,
+            "retained_terms": 2775,
+            "input_terms": 2878,
+            "max_frequency_hz": 21523204.1396793,
+            "samples": 72992,
+            "workspace_bound_bytes": 2841600,
+            "elapsed_s": 4.51834119996056,
+            "order": 16
+          }
+        ],
+        "finite_FP64_series_only": true,
+        "underlying_eigensystem_error_included": false
+      },
+      "upper_percent": 0.004391619306813967
+    },
+    {
+      "H_s": 9.992006394884092e-10,
+      "requested_H_s": 1e-09,
+      "frequency_hz": 200000,
+      "metric": {
+        "relative_l2_percent": 0.0031470460059726834,
+        "lower_percent": 0.003135134575238017,
+        "upper_percent": 0.003158957438258542,
+        "reference_norm": 5.23775901635944e-05,
+        "reference_norm_uncertainty": 3.4104939326829858e-12,
+        "error_norm": 1.6483468592681386e-09,
+        "error_norm_uncertainty": 6.238813449249425e-12,
+        "denominator_segments": [
+          {
+            "norm": 9.040001963381402e-06,
+            "absolute_uncertainty": 1.7938450090267446e-12,
+            "tail_bound": 1.7931462197223695e-12,
+            "quadrature_squared_norm_bound": 3.251562821398824e-24,
+            "floating_norm_bound": 6.983827285604465e-16,
+            "retained_terms": 1374,
+            "input_terms": 1442,
+            "max_frequency_hz": 21212412.15274655,
+            "samples": 6192,
+            "workspace_bound_bytes": 1406976,
+            "elapsed_s": 0.15841889998409897,
+            "order": 16
+          },
+          {
+            "norm": 5.159157213971602e-05,
+            "absolute_uncertainty": 2.900618718214667e-12,
+            "tail_bound": 2.8796839790783183e-12,
+            "quadrature_squared_norm_bound": 1.1244767101796773e-22,
+            "floating_norm_bound": 2.0919770370104795e-14,
+            "retained_terms": 1372,
+            "input_terms": 1439,
+            "max_frequency_hz": 21255512.527334835,
+            "samples": 76496,
+            "workspace_bound_bytes": 1404928,
+            "elapsed_s": 2.169431500020437,
+            "order": 16
+          }
+        ],
+        "numerator_segments": [
+          {
+            "norm": 2.0426725359579975e-11,
+            "absolute_uncertainty": 5.695596721127721e-12,
+            "tail_bound": 5.054526454394116e-12,
+            "quadrature_squared_norm_bound": 2.5747952336134093e-23,
+            "floating_norm_bound": 7.836109617002989e-16,
+            "retained_terms": 2695,
+            "input_terms": 2882,
+            "max_frequency_hz": 20940146.981362317,
+            "samples": 5744,
+            "workspace_bound_bytes": 2759680,
+            "elapsed_s": 0.31161809992045164,
+            "order": 16
+          },
+          {
+            "norm": 1.6482202878711998e-09,
+            "absolute_uncertainty": 2.5461679529863424e-12,
+            "tail_bound": 2.4951430719972156e-12,
+            "quadrature_squared_norm_bound": 2.734041951940934e-23,
+            "floating_norm_bound": 4.273093808475873e-14,
+            "retained_terms": 2780,
+            "input_terms": 2878,
+            "max_frequency_hz": 21539612.617423903,
+            "samples": 84608,
+            "workspace_bound_bytes": 2846720,
+            "elapsed_s": 5.294467599946074,
+            "order": 16
+          }
+        ],
+        "finite_FP64_series_only": true,
+        "underlying_eigensystem_error_included": false
+      },
+      "upper_percent": 0.003158957438258542
+    },
+    {
+      "H_s": 9.992006394884092e-10,
+      "requested_H_s": 1e-09,
+      "frequency_hz": 250000,
+      "metric": {
+        "relative_l2_percent": 0.0056135831338749165,
+        "lower_percent": 0.005601234918812735,
+        "upper_percent": 0.005625931351989511,
+        "reference_norm": 7.514858858120831e-05,
+        "reference_norm_uncertainty": 9.288165954672805e-12,
+        "error_norm": 4.218528493939761e-09,
+        "error_norm_uncertainty": 9.27898908220638e-12,
+        "denominator_segments": [
+          {
+            "norm": 1.0937150209116249e-05,
+            "absolute_uncertainty": 1.1857847482539045e-12,
+            "tail_bound": 1.185270326982294e-12,
+            "quadrature_squared_norm_bound": 4.5084902261321644e-24,
+            "floating_norm_bound": 5.139909788734028e-16,
+            "retained_terms": 1375,
+            "input_terms": 1442,
+            "max_frequency_hz": 21255512.527334835,
+            "samples": 4880,
+            "workspace_bound_bytes": 1408000,
+            "elapsed_s": 0.12263500003609806,
+            "order": 16
+          },
+          {
+            "norm": 7.434843045452231e-05,
+            "absolute_uncertainty": 9.212162684861324e-12,
+            "tail_bound": 9.179814376228809e-12,
+            "quadrature_squared_norm_bound": 2.1186687967870606e-22,
+            "floating_norm_bound": 3.2326448406213234e-14,
+            "retained_terms": 1372,
+            "input_terms": 1439,
+            "max_frequency_hz": 21255512.527334835,
+            "samples": 78176,
+            "workspace_bound_bytes": 1404928,
+            "elapsed_s": 2.2408462000312284,
+            "order": 16
+          }
+        ],
+        "numerator_segments": [
+          {
+            "norm": 3.9260645525660606e-11,
+            "absolute_uncertainty": 8.043688426548748e-12,
+            "tail_bound": 7.378461747415263e-12,
+            "quadrature_squared_norm_bound": 5.175105711804392e-23,
+            "floating_norm_bound": 5.295156192803833e-16,
+            "retained_terms": 2732,
+            "input_terms": 2881,
+            "max_frequency_hz": 21156501.196914602,
+            "samples": 4480,
+            "workspace_bound_bytes": 2797568,
+            "elapsed_s": 0.24031130003277212,
+            "order": 16
+          },
+          {
+            "norm": 4.2183457961497864e-09,
+            "absolute_uncertainty": 4.625874499412076e-12,
+            "tail_bound": 4.553172797255054e-12,
+            "quadrature_squared_norm_bound": 5.634980629293141e-23,
+            "floating_norm_bound": 6.60225600947127e-14,
+            "retained_terms": 2780,
+            "input_terms": 2878,
+            "max_frequency_hz": 21539612.617423903,
+            "samples": 86224,
+            "workspace_bound_bytes": 2846720,
+            "elapsed_s": 5.49415919999592,
+            "order": 16
+          }
+        ],
+        "finite_FP64_series_only": true,
+        "underlying_eigensystem_error_included": false
+      },
+      "upper_percent": 0.005625931351989511
+    },
+    {
+      "H_s": 9.992006394884092e-10,
+      "requested_H_s": 1e-09,
+      "frequency_hz": 300000,
+      "metric": {
+        "relative_l2_percent": 0.007287312743758812,
+        "lower_percent": 0.007272253086115918,
+        "upper_percent": 0.007302372404197526,
+        "reference_norm": 0.0002020102307675643,
+        "reference_norm_uncertainty": 1.875155983356422e-11,
+        "error_norm": 1.4721117290421297e-08,
+        "error_norm_uncertainty": 3.042068549632914e-11,
+        "denominator_segments": [
+          {
+            "norm": 2.7149312333807398e-05,
+            "absolute_uncertainty": 5.168587376254032e-12,
+            "tail_bound": 5.167823076183723e-12,
+            "quadrature_squared_norm_bound": 2.6106466158738573e-23,
+            "floating_norm_bound": 7.633480052762315e-16,
+            "retained_terms": 1368,
+            "input_terms": 1442,
+            "max_frequency_hz": 21156501.196914602,
+            "samples": 3968,
+            "workspace_bound_bytes": 1400832,
+            "elapsed_s": 0.09794609993696213,
+            "order": 16
+          },
+          {
+            "norm": 0.00020017754163383552,
+            "absolute_uncertainty": 1.8025168535294376e-11,
+            "tail_bound": 1.7960042244302017e-11,
+            "quadrature_squared_norm_bound": 1.7349445541206642e-21,
+            "floating_norm_bound": 6.506763565482614e-14,
+            "retained_terms": 1372,
+            "input_terms": 1439,
+            "max_frequency_hz": 21255512.527334835,
+            "samples": 77200,
+            "workspace_bound_bytes": 1404928,
+            "elapsed_s": 2.196614900021814,
+            "order": 16
+          }
+        ],
+        "numerator_segments": [
+          {
+            "norm": 6.241529434697572e-11,
+            "absolute_uncertainty": 2.2849397104273475e-11,
+            "tail_bound": 1.961982898688272e-11,
+            "quadrature_squared_norm_bound": 3.9257652904905844e-22,
+            "floating_norm_bound": 1.2017137576897162e-15,
+            "retained_terms": 2651,
+            "input_terms": 2882,
+            "max_frequency_hz": 20613597.66531494,
+            "samples": 3632,
+            "workspace_bound_bytes": 2714624,
+            "elapsed_s": 0.1926737999310717,
+            "order": 16
+          },
+          {
+            "norm": 1.4720984974157554e-08,
+            "absolute_uncertainty": 2.0082907111217472e-11,
+            "tail_bound": 1.9936745949808697e-11,
+            "quadrature_squared_norm_bound": 4.0584697684953684e-22,
+            "floating_norm_bound": 1.3237650986637198e-13,
+            "retained_terms": 2762,
+            "input_terms": 2878,
+            "max_frequency_hz": 21458533.20790204,
+            "samples": 85168,
+            "workspace_bound_bytes": 2828288,
+            "elapsed_s": 5.311226599966176,
+            "order": 16
+          }
+        ],
+        "finite_FP64_series_only": true,
+        "underlying_eigensystem_error_included": false
+      },
+      "upper_percent": 0.007302372404197526
+    },
+    {
+      "H_s": 1.9936204146730464e-09,
+      "requested_H_s": 2e-09,
+      "frequency_hz": 50000,
+      "metric": {
+        "relative_l2_percent": 0.00026023228871443544,
+        "lower_percent": 0.0002472851356620052,
+        "upper_percent": 0.0002731794437913958,
+        "reference_norm": 2.2922227915259943e-05,
+        "reference_norm_uncertainty": 1.7921598783113385e-12,
+        "error_norm": 5.965103832822018e-11,
+        "error_norm_uncertainty": 2.9677714994706105e-12,
+        "denominator_segments": [
+          {
+            "norm": 2.1530470301463472e-05,
+            "absolute_uncertainty": 9.87629603560076e-13,
+            "tail_bound": 9.86619171988666e-13,
+            "quadrature_squared_norm_bound": 2.12413492891069e-23,
+            "floating_norm_bound": 1.009164410120901e-15,
+            "retained_terms": 860,
+            "input_terms": 1442,
+            "max_frequency_hz": 8494893.298266742,
+            "samples": 9328,
+            "workspace_bound_bytes": 880640,
+            "elapsed_s": 0.1720679000718519,
+            "order": 16,
+            "cache_reused": true
+          },
+          {
+            "norm": 7.86558206345351e-06,
+            "absolute_uncertainty": 1.4954680857847416e-12,
+            "tail_bound": 1.494645778995909e-12,
+            "quadrature_squared_norm_bound": 2.227447683662438e-24,
+            "floating_norm_bound": 8.214004635790087e-16,
+            "retained_terms": 982,
+            "input_terms": 1439,
+            "max_frequency_hz": 9915531.20995165,
+            "samples": 27008,
+            "workspace_bound_bytes": 1005568,
+            "elapsed_s": 0.5732707999413833,
+            "order": 16,
+            "cache_reused": true
+          }
+        ],
+        "numerator_segments": [
+          {
+            "norm": 8.657853632796148e-12,
+            "absolute_uncertainty": 2.278129017092189e-12,
+            "tail_bound": 1.9722074214962587e-12,
+            "quadrature_squared_norm_bound": 5.191749358008606e-24,
+            "floating_norm_bound": 7.130629406556227e-16,
+            "retained_terms": 1719,
+            "input_terms": 2883,
+            "max_frequency_hz": 8498906.223091336,
+            "samples": 9520,
+            "workspace_bound_bytes": 1760256,
+            "elapsed_s": 0.29048860003240407,
+            "order": 16
+          },
+          {
+            "norm": 5.901938617190007e-11,
+            "absolute_uncertainty": 1.90205043428207e-12,
+            "tail_bound": 1.8558877283601345e-12,
+            "quadrature_squared_norm_bound": 5.241000957020025e-24,
+            "floating_norm_bound": 1.745318669223932e-15,
+            "retained_terms": 2036,
+            "input_terms": 2879,
+            "max_frequency_hz": 10376436.671434326,
+            "samples": 28736,
+            "workspace_bound_bytes": 2084864,
+            "elapsed_s": 1.090460899984464,
+            "order": 16
+          }
+        ],
+        "finite_FP64_series_only": true,
+        "underlying_eigensystem_error_included": false
+      },
+      "upper_percent": 0.0002731794437913958
+    },
+    {
+      "H_s": 1.9936204146730464e-09,
+      "requested_H_s": 2e-09,
+      "frequency_hz": 100000,
+      "metric": {
+        "relative_l2_percent": 0.0023322612522363906,
+        "lower_percent": 0.0023200544330276604,
+        "upper_percent": 0.0023444680765942897,
+        "reference_norm": 1.791479344052972e-05,
+        "reference_norm_uncertainty": 3.778473246685482e-12,
+        "error_norm": 4.1781978583166123e-10,
+        "error_norm_uncertainty": 2.1867387842668137e-12,
+        "denominator_segments": [
+          {
+            "norm": 1.7897730257307896e-05,
+            "absolute_uncertainty": 3.775838125102396e-12,
+            "tail_bound": 3.775378485577551e-12,
+            "quadrature_squared_norm_bound": 1.4547838913074375e-23,
+            "floating_norm_bound": 4.588602545338861e-16,
+            "retained_terms": 920,
+            "input_terms": 1442,
+            "max_frequency_hz": 9068640.556658452,
+            "samples": 4976,
+            "workspace_bound_bytes": 942080,
+            "elapsed_s": 0.09723539999686182,
+            "order": 16,
+            "cache_reused": true
+          },
+          {
+            "norm": 7.817132808723327e-07,
+            "absolute_uncertainty": 1.4109049911722854e-13,
+            "tail_bound": 1.4078085548215382e-13,
+            "quadrature_squared_norm_bound": 2.2193009827352835e-26,
+            "floating_norm_bound": 3.0943124156320653e-16,
+            "retained_terms": 1389,
+            "input_terms": 1439,
+            "max_frequency_hz": 21523204.1396793,
+            "samples": 72032,
+            "workspace_bound_bytes": 1422336,
+            "elapsed_s": 2.1027505000820383,
+            "order": 16,
+            "cache_reused": true
+          }
+        ],
+        "numerator_segments": [
+          {
+            "norm": 2.521209803677907e-11,
+            "absolute_uncertainty": 1.8344405529174805e-12,
+            "tail_bound": 1.7709472451756533e-12,
+            "quadrature_squared_norm_bound": 3.1681788690519853e-24,
+            "floating_norm_bound": 5.842946082766449e-16,
+            "retained_terms": 2634,
+            "input_terms": 2883,
+            "max_frequency_hz": 20515984.63657234,
+            "samples": 11376,
+            "workspace_bound_bytes": 2697216,
+            "elapsed_s": 0.6702160999411717,
+            "order": 16
+          },
+          {
+            "norm": 4.170584174249443e-10,
+            "absolute_uncertainty": 1.1902329051192083e-12,
+            "tail_bound": 1.1857859758099603e-12,
+            "quadrature_squared_norm_bound": 3.195162069293482e-24,
+            "floating_norm_bound": 6.163186712323502e-16,
+            "retained_terms": 2742,
+            "input_terms": 2879,
+            "max_frequency_hz": 21255512.527334835,
+            "samples": 63600,
+            "workspace_bound_bytes": 2807808,
+            "elapsed_s": 4.086849199957214,
+            "order": 16
+          }
+        ],
+        "finite_FP64_series_only": true,
+        "underlying_eigensystem_error_included": false
+      },
+      "upper_percent": 0.0023444680765942897
+    },
+    {
+      "H_s": 1.9936204146730464e-09,
+      "requested_H_s": 2e-09,
+      "frequency_hz": 150000,
+      "metric": {
+        "relative_l2_percent": 0.014652605472099418,
+        "lower_percent": 0.01464154521627934,
+        "upper_percent": 0.014663665732645437,
+        "reference_norm": 1.2790586647622744e-05,
+        "reference_norm_uncertainty": 2.732647119671726e-12,
+        "error_norm": 1.8741541990431877e-09,
+        "error_norm_uncertainty": 1.4142715023519334e-12,
+        "denominator_segments": [
+          {
+            "norm": 1.2713788036752123e-05,
+            "absolute_uncertainty": 2.728934450919314e-12,
+            "tail_bound": 2.72844161224674e-12,
+            "quadrature_squared_norm_bound": 7.209442804732214e-24,
+            "floating_norm_bound": 4.921796809408664e-16,
+            "retained_terms": 1313,
+            "input_terms": 1442,
+            "max_frequency_hz": 20354720.02741333,
+            "samples": 7456,
+            "workspace_bound_bytes": 1344512,
+            "elapsed_s": 0.18962800002191216,
+            "order": 16,
+            "cache_reused": true
+          },
+          {
+            "norm": 1.399535832654458e-06,
+            "absolute_uncertainty": 1.4239748324981492e-13,
+            "tail_bound": 1.4166794744289644e-13,
+            "quadrature_squared_norm_bound": 9.947905839577303e-26,
+            "floating_norm_bound": 7.291247841808108e-16,
+            "retained_terms": 1389,
+            "input_terms": 1439,
+            "max_frequency_hz": 21523204.1396793,
+            "samples": 76288,
+            "workspace_bound_bytes": 1422336,
+            "elapsed_s": 2.2056097999447957,
+            "order": 16,
+            "cache_reused": true
+          }
+        ],
+        "numerator_segments": [
+          {
+            "norm": 4.766003908209719e-11,
+            "absolute_uncertainty": 1.257736957986921e-12,
+            "tail_bound": 1.240791710313822e-12,
+            "quadrature_squared_norm_bound": 1.5891405398071854e-24,
+            "floating_norm_bound": 2.707063709436434e-16,
+            "retained_terms": 2746,
+            "input_terms": 2883,
+            "max_frequency_hz": 21255512.527334835,
+            "samples": 7808,
+            "workspace_bound_bytes": 2811904,
+            "elapsed_s": 0.44945249997545034,
+            "order": 16
+          },
+          {
+            "norm": 1.873548099853832e-09,
+            "absolute_uncertainty": 6.467314951961136e-13,
+            "tail_bound": 6.448207839252098e-13,
+            "quadrature_squared_norm_bound": 1.6345434067346719e-24,
+            "floating_norm_bound": 1.4744947132426541e-15,
+            "retained_terms": 2785,
+            "input_terms": 2879,
+            "max_frequency_hz": 21588929.006614406,
+            "samples": 73216,
+            "workspace_bound_bytes": 2851840,
+            "elapsed_s": 4.811222899938002,
+            "order": 16
+          }
+        ],
+        "finite_FP64_series_only": true,
+        "underlying_eigensystem_error_included": false
+      },
+      "upper_percent": 0.014663665732645437
+    },
+    {
+      "H_s": 1.9936204146730464e-09,
+      "requested_H_s": 2e-09,
+      "frequency_hz": 200000,
+      "metric": {
+        "relative_l2_percent": 0.01134555717517382,
+        "lower_percent": 0.011331728752754414,
+        "upper_percent": 0.011359385599394065,
+        "reference_norm": 5.23775901635944e-05,
+        "reference_norm_uncertainty": 3.4104939326829858e-12,
+        "error_norm": 5.942529438988822e-09,
+        "error_norm_uncertainty": 7.242607953005913e-12,
+        "denominator_segments": [
+          {
+            "norm": 9.040001963381402e-06,
+            "absolute_uncertainty": 1.7938450090267446e-12,
+            "tail_bound": 1.7931462197223695e-12,
+            "quadrature_squared_norm_bound": 3.251562821398824e-24,
+            "floating_norm_bound": 6.983827285604465e-16,
+            "retained_terms": 1374,
+            "input_terms": 1442,
+            "max_frequency_hz": 21212412.15274655,
+            "samples": 6192,
+            "workspace_bound_bytes": 1406976,
+            "elapsed_s": 0.15841889998409897,
+            "order": 16,
+            "cache_reused": true
+          },
+          {
+            "norm": 5.159157213971602e-05,
+            "absolute_uncertainty": 2.900618718214667e-12,
+            "tail_bound": 2.8796839790783183e-12,
+            "quadrature_squared_norm_bound": 1.1244767101796773e-22,
+            "floating_norm_bound": 2.0919770370104795e-14,
+            "retained_terms": 1372,
+            "input_terms": 1439,
+            "max_frequency_hz": 21255512.527334835,
+            "samples": 76496,
+            "workspace_bound_bytes": 1404928,
+            "elapsed_s": 2.169431500020437,
+            "order": 16,
+            "cache_reused": true
+          }
+        ],
+        "numerator_segments": [
+          {
+            "norm": 8.098329943077838e-11,
+            "absolute_uncertainty": 5.21424268122463e-12,
+            "tail_bound": 5.054331029019881e-12,
+            "quadrature_squared_norm_bound": 2.574812940289166e-23,
+            "floating_norm_bound": 7.834655035415728e-16,
+            "retained_terms": 2692,
+            "input_terms": 2883,
+            "max_frequency_hz": 20940146.981362317,
+            "samples": 5744,
+            "workspace_bound_bytes": 2756608,
+            "elapsed_s": 0.32408950000535697,
+            "order": 16
+          },
+          {
+            "norm": 5.941977603328887e-09,
+            "absolute_uncertainty": 5.026633388485765e-12,
+            "tail_bound": 4.981636543168938e-12,
+            "quadrature_squared_norm_bound": 2.7335593046677256e-23,
+            "floating_norm_bound": 4.269663307064738e-14,
+            "retained_terms": 2771,
+            "input_terms": 2879,
+            "max_frequency_hz": 21523204.1396793,
+            "samples": 84544,
+            "workspace_bound_bytes": 2837504,
+            "elapsed_s": 5.525930400006473,
+            "order": 16
+          }
+        ],
+        "finite_FP64_series_only": true,
+        "underlying_eigensystem_error_included": false
+      },
+      "upper_percent": 0.011359385599394065
+    },
+    {
+      "H_s": 1.9936204146730464e-09,
+      "requested_H_s": 2e-09,
+      "frequency_hz": 250000,
+      "metric": {
+        "relative_l2_percent": 0.021207558984020755,
+        "lower_percent": 0.021195635586892365,
+        "upper_percent": 0.021219482384096548,
+        "reference_norm": 7.514858858120831e-05,
+        "reference_norm_uncertainty": 9.288165954672805e-12,
+        "error_norm": 1.593718124901884e-08,
+        "error_norm_uncertainty": 8.958295967109012e-12,
+        "denominator_segments": [
+          {
+            "norm": 1.0937150209116249e-05,
+            "absolute_uncertainty": 1.1857847482539045e-12,
+            "tail_bound": 1.185270326982294e-12,
+            "quadrature_squared_norm_bound": 4.5084902261321644e-24,
+            "floating_norm_bound": 5.139909788734028e-16,
+            "retained_terms": 1375,
+            "input_terms": 1442,
+            "max_frequency_hz": 21255512.527334835,
+            "samples": 4880,
+            "workspace_bound_bytes": 1408000,
+            "elapsed_s": 0.12263500003609806,
+            "order": 16,
+            "cache_reused": true
+          },
+          {
+            "norm": 7.434843045452231e-05,
+            "absolute_uncertainty": 9.212162684861324e-12,
+            "tail_bound": 9.179814376228809e-12,
+            "quadrature_squared_norm_bound": 2.1186687967870606e-22,
+            "floating_norm_bound": 3.2326448406213234e-14,
+            "retained_terms": 1372,
+            "input_terms": 1439,
+            "max_frequency_hz": 21255512.527334835,
+            "samples": 78176,
+            "workspace_bound_bytes": 1404928,
+            "elapsed_s": 2.2408462000312284,
+            "order": 16,
+            "cache_reused": true
+          }
+        ],
+        "numerator_segments": [
+          {
+            "norm": 1.5598271459694553e-10,
+            "absolute_uncertainty": 7.5358525263304e-12,
+            "tail_bound": 7.369347014132456e-12,
+            "quadrature_squared_norm_bound": 5.1751261640949013e-23,
+            "floating_norm_bound": 5.293979657619179e-16,
+            "retained_terms": 2729,
+            "input_terms": 2882,
+            "max_frequency_hz": 21156501.196914602,
+            "samples": 4480,
+            "workspace_bound_bytes": 2794496,
+            "elapsed_s": 0.2528826000634581,
+            "order": 16
+          },
+          {
+            "norm": 1.5936417902302408e-08,
+            "absolute_uncertainty": 4.843758183035289e-12,
+            "tail_bound": 4.775813743546201e-12,
+            "quadrature_squared_norm_bound": 5.646245471934108e-23,
+            "floating_norm_bound": 6.617294314642366e-14,
+            "retained_terms": 2785,
+            "input_terms": 2879,
+            "max_frequency_hz": 21588929.006614406,
+            "samples": 86416,
+            "workspace_bound_bytes": 2851840,
+            "elapsed_s": 5.642643700004555,
+            "order": 16
+          }
+        ],
+        "finite_FP64_series_only": true,
+        "underlying_eigensystem_error_included": false
+      },
+      "upper_percent": 0.021219482384096548
+    },
+    {
+      "H_s": 1.9936204146730464e-09,
+      "requested_H_s": 2e-09,
+      "frequency_hz": 300000,
+      "metric": {
+        "relative_l2_percent": 0.02847838033923356,
+        "lower_percent": 0.028464311750235432,
+        "upper_percent": 0.028492448930843517,
+        "reference_norm": 0.0002020102307675643,
+        "reference_norm_uncertainty": 1.875155983356422e-11,
+        "error_norm": 5.752924184215037e-08,
+        "error_norm_uncertainty": 2.8414651598411143e-11,
+        "denominator_segments": [
+          {
+            "norm": 2.7149312333807398e-05,
+            "absolute_uncertainty": 5.168587376254032e-12,
+            "tail_bound": 5.167823076183723e-12,
+            "quadrature_squared_norm_bound": 2.6106466158738573e-23,
+            "floating_norm_bound": 7.633480052762315e-16,
+            "retained_terms": 1368,
+            "input_terms": 1442,
+            "max_frequency_hz": 21156501.196914602,
+            "samples": 3968,
+            "workspace_bound_bytes": 1400832,
+            "elapsed_s": 0.09794609993696213,
+            "order": 16,
+            "cache_reused": true
+          },
+          {
+            "norm": 0.00020017754163383552,
+            "absolute_uncertainty": 1.8025168535294376e-11,
+            "tail_bound": 1.7960042244302017e-11,
+            "quadrature_squared_norm_bound": 1.7349445541206642e-21,
+            "floating_norm_bound": 6.506763565482614e-14,
+            "retained_terms": 1372,
+            "input_terms": 1439,
+            "max_frequency_hz": 21255512.527334835,
+            "samples": 77200,
+            "workspace_bound_bytes": 1404928,
+            "elapsed_s": 2.196614900021814,
+            "order": 16,
+            "cache_reused": true
+          }
+        ],
+        "numerator_segments": [
+          {
+            "norm": 2.4804179802399974e-10,
+            "absolute_uncertainty": 2.038744467814361e-11,
+            "tail_bound": 1.9593621434330267e-11,
+            "quadrature_squared_norm_bound": 3.9257834126425102e-22,
+            "floating_norm_bound": 1.2016101757909671e-15,
+            "retained_terms": 2650,
+            "input_terms": 2883,
+            "max_frequency_hz": 20613597.66531494,
+            "samples": 3632,
+            "workspace_bound_bytes": 2713600,
+            "elapsed_s": 0.1995953000150621,
+            "order": 16
+          },
+          {
+            "norm": 5.752870711391886e-08,
+            "absolute_uncertainty": 1.979253710252232e-11,
+            "tail_bound": 1.965623339140079e-11,
+            "quadrature_squared_norm_bound": 4.0594706862633173e-22,
+            "floating_norm_bound": 1.3277548072493144e-13,
+            "retained_terms": 2771,
+            "input_terms": 2879,
+            "max_frequency_hz": 21523204.1396793,
+            "samples": 85424,
+            "workspace_bound_bytes": 2837504,
+            "elapsed_s": 5.508700999896973,
+            "order": 16
+          }
+        ],
+        "finite_FP64_series_only": true,
+        "underlying_eigensystem_error_included": false
+      },
+      "upper_percent": 0.028492448930843517
+    },
+    {
+      "H_s": 2.997601918465228e-09,
+      "requested_H_s": 3e-09,
+      "frequency_hz": 50000,
+      "metric": {
+        "relative_l2_percent": 0.0005063576859939113,
+        "lower_percent": 0.0004937397771387184,
+        "upper_percent": 0.0005189755968221509,
+        "reference_norm": 2.2922227915259943e-05,
+        "reference_norm_uncertainty": 1.7921598783113385e-12,
+        "error_norm": 1.1606846284996062e-10,
+        "error_norm_uncertainty": 2.8922969773209016e-12,
+        "denominator_segments": [
+          {
+            "norm": 2.1530470301463472e-05,
+            "absolute_uncertainty": 9.87629603560076e-13,
+            "tail_bound": 9.86619171988666e-13,
+            "quadrature_squared_norm_bound": 2.12413492891069e-23,
+            "floating_norm_bound": 1.009164410120901e-15,
+            "retained_terms": 860,
+            "input_terms": 1442,
+            "max_frequency_hz": 8494893.298266742,
+            "samples": 9328,
+            "workspace_bound_bytes": 880640,
+            "elapsed_s": 0.1720679000718519,
+            "order": 16,
+            "cache_reused": true
+          },
+          {
+            "norm": 7.86558206345351e-06,
+            "absolute_uncertainty": 1.4954680857847416e-12,
+            "tail_bound": 1.494645778995909e-12,
+            "quadrature_squared_norm_bound": 2.227447683662438e-24,
+            "floating_norm_bound": 8.214004635790087e-16,
+            "retained_terms": 982,
+            "input_terms": 1439,
+            "max_frequency_hz": 9915531.20995165,
+            "samples": 27008,
+            "workspace_bound_bytes": 1005568,
+            "elapsed_s": 0.5732707999413833,
+            "order": 16,
+            "cache_reused": true
+          }
+        ],
+        "numerator_segments": [
+          {
+            "norm": 1.7534041710935557e-11,
+            "absolute_uncertainty": 2.1152250045086186e-12,
+            "tail_bound": 1.9709159757182173e-12,
+            "quadrature_squared_norm_bound": 5.015001815272086e-24,
+            "floating_norm_bound": 7.1345662694165685e-16,
+            "retained_terms": 1719,
+            "input_terms": 2882,
+            "max_frequency_hz": 8503980.368619848,
+            "samples": 9536,
+            "workspace_bound_bytes": 1760256,
+            "elapsed_s": 0.296501100063324,
+            "order": 16
+          },
+          {
+            "norm": 1.1473641727730504e-10,
+            "absolute_uncertainty": 1.9726137445838546e-12,
+            "tail_bound": 1.948187231530936e-12,
+            "quadrature_squared_norm_bound": 5.203846453492051e-24,
+            "floating_norm_bound": 1.746875036951904e-15,
+            "retained_terms": 2038,
+            "input_terms": 2878,
+            "max_frequency_hz": 10385683.767964005,
+            "samples": 28768,
+            "workspace_bound_bytes": 2086912,
+            "elapsed_s": 1.129787900019437,
+            "order": 16
+          }
+        ],
+        "finite_FP64_series_only": true,
+        "underlying_eigensystem_error_included": false
+      },
+      "upper_percent": 0.0005189755968221509
+    },
+    {
+      "H_s": 2.997601918465228e-09,
+      "requested_H_s": 3e-09,
+      "frequency_hz": 100000,
+      "metric": {
+        "relative_l2_percent": 0.004487223412639228,
+        "lower_percent": 0.004475182597894138,
+        "upper_percent": 0.004499264232463461,
+        "reference_norm": 1.791479344052972e-05,
+        "reference_norm_uncertainty": 3.778473246685482e-12,
+        "error_norm": 8.038768055894063e-10,
+        "error_norm_uncertainty": 2.1569179965624508e-12,
+        "denominator_segments": [
+          {
+            "norm": 1.7897730257307896e-05,
+            "absolute_uncertainty": 3.775838125102396e-12,
+            "tail_bound": 3.775378485577551e-12,
+            "quadrature_squared_norm_bound": 1.4547838913074375e-23,
+            "floating_norm_bound": 4.588602545338861e-16,
+            "retained_terms": 920,
+            "input_terms": 1442,
+            "max_frequency_hz": 9068640.556658452,
+            "samples": 4976,
+            "workspace_bound_bytes": 942080,
+            "elapsed_s": 0.09723539999686182,
+            "order": 16,
+            "cache_reused": true
+          },
+          {
+            "norm": 7.817132808723327e-07,
+            "absolute_uncertainty": 1.4109049911722854e-13,
+            "tail_bound": 1.4078085548215382e-13,
+            "quadrature_squared_norm_bound": 2.2193009827352835e-26,
+            "floating_norm_bound": 3.0943124156320653e-16,
+            "retained_terms": 1389,
+            "input_terms": 1439,
+            "max_frequency_hz": 21523204.1396793,
+            "samples": 72032,
+            "workspace_bound_bytes": 1422336,
+            "elapsed_s": 2.1027505000820383,
+            "order": 16,
+            "cache_reused": true
+          }
+        ],
+        "numerator_segments": [
+          {
+            "norm": 5.440134021589491e-11,
+            "absolute_uncertainty": 1.797547968385144e-12,
+            "tail_bound": 1.767837342695674e-12,
+            "quadrature_squared_norm_bound": 3.1681790165213938e-24,
+            "floating_norm_bound": 5.842535288229891e-16,
+            "retained_terms": 2632,
+            "input_terms": 2882,
+            "max_frequency_hz": 20515984.63657234,
+            "samples": 11376,
+            "workspace_bound_bytes": 2695168,
+            "elapsed_s": 0.6618838000576943,
+            "order": 16
+          },
+          {
+            "norm": 8.020339224417771e-10,
+            "absolute_uncertainty": 1.1921059287032413e-12,
+            "tail_bound": 1.189497952928001e-12,
+            "quadrature_squared_norm_bound": 3.1948567422031007e-24,
+            "floating_norm_bound": 6.162514178122926e-16,
+            "retained_terms": 2732,
+            "input_terms": 2878,
+            "max_frequency_hz": 21255512.527334835,
+            "samples": 63600,
+            "workspace_bound_bytes": 2797568,
+            "elapsed_s": 4.093559399945661,
+            "order": 16
+          }
+        ],
+        "finite_FP64_series_only": true,
+        "underlying_eigensystem_error_included": false
+      },
+      "upper_percent": 0.004499264232463461
+    },
+    {
+      "H_s": 2.997601918465228e-09,
+      "requested_H_s": 3e-09,
+      "frequency_hz": 150000,
+      "metric": {
+        "relative_l2_percent": 0.029519135893726053,
+        "lower_percent": 0.029508181233353577,
+        "upper_percent": 0.02953009055877935,
+        "reference_norm": 1.2790586647622744e-05,
+        "reference_norm_uncertainty": 2.732647119671726e-12,
+        "error_norm": 3.775670654116537e-09,
+        "error_norm_uncertainty": 1.4003589724290798e-12,
+        "denominator_segments": [
+          {
+            "norm": 1.2713788036752123e-05,
+            "absolute_uncertainty": 2.728934450919314e-12,
+            "tail_bound": 2.72844161224674e-12,
+            "quadrature_squared_norm_bound": 7.209442804732214e-24,
+            "floating_norm_bound": 4.921796809408664e-16,
+            "retained_terms": 1313,
+            "input_terms": 1442,
+            "max_frequency_hz": 20354720.02741333,
+            "samples": 7456,
+            "workspace_bound_bytes": 1344512,
+            "elapsed_s": 0.18962800002191216,
+            "order": 16,
+            "cache_reused": true
+          },
+          {
+            "norm": 1.399535832654458e-06,
+            "absolute_uncertainty": 1.4239748324981492e-13,
+            "tail_bound": 1.4166794744289644e-13,
+            "quadrature_squared_norm_bound": 9.947905839577303e-26,
+            "floating_norm_bound": 7.291247841808108e-16,
+            "retained_terms": 1389,
+            "input_terms": 1439,
+            "max_frequency_hz": 21523204.1396793,
+            "samples": 76288,
+            "workspace_bound_bytes": 1422336,
+            "elapsed_s": 2.2056097999447957,
+            "order": 16,
+            "cache_reused": true
+          }
+        ],
+        "numerator_segments": [
+          {
+            "norm": 1.0558236370497375e-10,
+            "absolute_uncertainty": 1.2451974788272544e-12,
+            "tail_bound": 1.2374008964297225e-12,
+            "quadrature_squared_norm_bound": 1.589047207578403e-24,
+            "floating_norm_bound": 2.711596636151477e-16,
+            "retained_terms": 2744,
+            "input_terms": 2882,
+            "max_frequency_hz": 21299029.862308994,
+            "samples": 7824,
+            "workspace_bound_bytes": 2809856,
+            "elapsed_s": 0.4448116000276059,
+            "order": 16
+          },
+          {
+            "norm": 3.774194119654058e-09,
+            "absolute_uncertainty": 6.406937570984109e-13,
+            "tail_bound": 6.389971232920108e-13,
+            "quadrature_squared_norm_bound": 1.6334686563526583e-24,
+            "floating_norm_bound": 1.4802331623279193e-15,
+            "retained_terms": 2788,
+            "input_terms": 2878,
+            "max_frequency_hz": 21673369.96355265,
+            "samples": 73504,
+            "workspace_bound_bytes": 2854912,
+            "elapsed_s": 4.823234699899331,
+            "order": 16
+          }
+        ],
+        "finite_FP64_series_only": true,
+        "underlying_eigensystem_error_included": false
+      },
+      "upper_percent": 0.02953009055877935
+    },
+    {
+      "H_s": 2.997601918465228e-09,
+      "requested_H_s": 3e-09,
+      "frequency_hz": 200000,
+      "metric": {
+        "relative_l2_percent": 0.025042181807831587,
+        "lower_percent": 0.0250290616446919,
+        "upper_percent": 0.025055301972679873,
+        "reference_norm": 5.23775901635944e-05,
+        "reference_norm_uncertainty": 3.4104939326829858e-12,
+        "error_norm": 1.3116491355328223e-08,
+        "error_norm_uncertainty": 6.871171663470369e-12,
+        "denominator_segments": [
+          {
+            "norm": 9.040001963381402e-06,
+            "absolute_uncertainty": 1.7938450090267446e-12,
+            "tail_bound": 1.7931462197223695e-12,
+            "quadrature_squared_norm_bound": 3.251562821398824e-24,
+            "floating_norm_bound": 6.983827285604465e-16,
+            "retained_terms": 1374,
+            "input_terms": 1442,
+            "max_frequency_hz": 21212412.15274655,
+            "samples": 6192,
+            "workspace_bound_bytes": 1406976,
+            "elapsed_s": 0.15841889998409897,
+            "order": 16,
+            "cache_reused": true
+          },
+          {
+            "norm": 5.159157213971602e-05,
+            "absolute_uncertainty": 2.900618718214667e-12,
+            "tail_bound": 2.8796839790783183e-12,
+            "quadrature_squared_norm_bound": 1.1244767101796773e-22,
+            "floating_norm_bound": 2.0919770370104795e-14,
+            "retained_terms": 1372,
+            "input_terms": 1439,
+            "max_frequency_hz": 21255512.527334835,
+            "samples": 76496,
+            "workspace_bound_bytes": 1404928,
+            "elapsed_s": 2.169431500020437,
+            "order": 16,
+            "cache_reused": true
+          }
+        ],
+        "numerator_segments": [
+          {
+            "norm": 1.8160575764892286e-10,
+            "absolute_uncertainty": 5.1160350381020866e-12,
+            "tail_bound": 5.044346874344515e-12,
+            "quadrature_squared_norm_bound": 2.5748427560030392e-23,
+            "floating_norm_bound": 7.833218858329194e-16,
+            "retained_terms": 2689,
+            "input_terms": 2882,
+            "max_frequency_hz": 20940146.981362317,
+            "samples": 5744,
+            "workspace_bound_bytes": 2753536,
+            "elapsed_s": 0.3287558000301942,
+            "order": 16
+          },
+          {
+            "norm": 1.3115234074281281e-08,
+            "absolute_uncertainty": 4.586849192832695e-12,
+            "tail_bound": 4.5431115204235305e-12,
+            "quadrature_squared_norm_bound": 2.733542258397666e-23,
+            "floating_norm_bound": 4.2695543628755234e-14,
+            "retained_terms": 2767,
+            "input_terms": 2878,
+            "max_frequency_hz": 21523204.1396793,
+            "samples": 84544,
+            "workspace_bound_bytes": 2833408,
+            "elapsed_s": 5.508154699928127,
+            "order": 16
+          }
+        ],
+        "finite_FP64_series_only": true,
+        "underlying_eigensystem_error_included": false
+      },
+      "upper_percent": 0.025055301972679873
+    },
+    {
+      "H_s": 2.997601918465228e-09,
+      "requested_H_s": 3e-09,
+      "frequency_hz": 250000,
+      "metric": {
+        "relative_l2_percent": 0.046719750512413845,
+        "lower_percent": 0.046708265675518376,
+        "upper_percent": 0.0467312353521483,
+        "reference_norm": 7.514858858120831e-05,
+        "reference_norm_uncertainty": 9.288165954672805e-12,
+        "error_norm": 3.510923309874084e-08,
+        "error_norm_uncertainty": 8.626354486564528e-12,
+        "denominator_segments": [
+          {
+            "norm": 1.0937150209116249e-05,
+            "absolute_uncertainty": 1.1857847482539045e-12,
+            "tail_bound": 1.185270326982294e-12,
+            "quadrature_squared_norm_bound": 4.5084902261321644e-24,
+            "floating_norm_bound": 5.139909788734028e-16,
+            "retained_terms": 1375,
+            "input_terms": 1442,
+            "max_frequency_hz": 21255512.527334835,
+            "samples": 4880,
+            "workspace_bound_bytes": 1408000,
+            "elapsed_s": 0.12263500003609806,
+            "order": 16,
+            "cache_reused": true
+          },
+          {
+            "norm": 7.434843045452231e-05,
+            "absolute_uncertainty": 9.212162684861324e-12,
+            "tail_bound": 9.179814376228809e-12,
+            "quadrature_squared_norm_bound": 2.1186687967870606e-22,
+            "floating_norm_bound": 3.2326448406213234e-14,
+            "retained_terms": 1372,
+            "input_terms": 1439,
+            "max_frequency_hz": 21255512.527334835,
+            "samples": 78176,
+            "workspace_bound_bytes": 1404928,
+            "elapsed_s": 2.2408462000312284,
+            "order": 16,
+            "cache_reused": true
+          }
+        ],
+        "numerator_segments": [
+          {
+            "norm": 3.5168429073110545e-10,
+            "absolute_uncertainty": 7.428265105065626e-12,
+            "tail_bound": 7.35415148896374e-12,
+            "quadrature_squared_norm_bound": 5.1751606016730733e-23,
+            "floating_norm_bound": 5.291227605819469e-16,
+            "retained_terms": 2722,
+            "input_terms": 2881,
+            "max_frequency_hz": 21156501.196914602,
+            "samples": 4480,
+            "workspace_bound_bytes": 2787328,
+            "elapsed_s": 0.25184220005758107,
+            "order": 16
+          },
+          {
+            "norm": 3.510747166831261e-08,
+            "absolute_uncertainty": 4.385757546506228e-12,
+            "tail_bound": 4.3185289851590655e-12,
+            "quadrature_squared_norm_bound": 5.617111684701723e-23,
+            "floating_norm_bound": 6.642856257775242e-14,
+            "retained_terms": 2788,
+            "input_terms": 2878,
+            "max_frequency_hz": 21673369.96355265,
+            "samples": 86768,
+            "workspace_bound_bytes": 2854912,
+            "elapsed_s": 5.666551399976015,
+            "order": 16
+          }
+        ],
+        "finite_FP64_series_only": true,
+        "underlying_eigensystem_error_included": false
+      },
+      "upper_percent": 0.0467312353521483
+    },
+    {
+      "H_s": 2.997601918465228e-09,
+      "requested_H_s": 3e-09,
+      "frequency_hz": 300000,
+      "metric": {
+        "relative_l2_percent": 0.06402060929851637,
+        "lower_percent": 0.0640077695074052,
+        "upper_percent": 0.06403344909201125,
+        "reference_norm": 0.0002020102307675643,
+        "reference_norm_uncertainty": 1.875155983356422e-11,
+        "error_norm": 1.2932818058273365e-07,
+        "error_norm_uncertainty": 2.5925689198571163e-11,
+        "denominator_segments": [
+          {
+            "norm": 2.7149312333807398e-05,
+            "absolute_uncertainty": 5.168587376254032e-12,
+            "tail_bound": 5.167823076183723e-12,
+            "quadrature_squared_norm_bound": 2.6106466158738573e-23,
+            "floating_norm_bound": 7.633480052762315e-16,
+            "retained_terms": 1368,
+            "input_terms": 1442,
+            "max_frequency_hz": 21156501.196914602,
+            "samples": 3968,
+            "workspace_bound_bytes": 1400832,
+            "elapsed_s": 0.09794609993696213,
+            "order": 16,
+            "cache_reused": true
+          },
+          {
+            "norm": 0.00020017754163383552,
+            "absolute_uncertainty": 1.8025168535294376e-11,
+            "tail_bound": 1.7960042244302017e-11,
+            "quadrature_squared_norm_bound": 1.7349445541206642e-21,
+            "floating_norm_bound": 6.506763565482614e-14,
+            "retained_terms": 1372,
+            "input_terms": 1439,
+            "max_frequency_hz": 21255512.527334835,
+            "samples": 77200,
+            "workspace_bound_bytes": 1404928,
+            "elapsed_s": 2.196614900021814,
+            "order": 16,
+            "cache_reused": true
+          }
+        ],
+        "numerator_segments": [
+          {
+            "norm": 5.601248429463748e-10,
+            "absolute_uncertainty": 1.9975211214940536e-11,
+            "tail_bound": 1.9653857950494625e-11,
+            "quadrature_squared_norm_bound": 3.5854580002135325e-22,
+            "floating_norm_bound": 1.2029436952548146e-15,
+            "retained_terms": 2649,
+            "input_terms": 2882,
+            "max_frequency_hz": 20645813.58063262,
+            "samples": 3648,
+            "workspace_bound_bytes": 2712576,
+            "elapsed_s": 0.20218479994218796,
+            "order": 16
+          },
+          {
+            "norm": 1.2932696761696873e-07,
+            "absolute_uncertainty": 1.652671465656206e-11,
+            "tail_bound": 1.639237336333188e-11,
+            "quadrature_squared_norm_bound": 4.059423741480697e-22,
+            "floating_norm_bound": 1.3277181232968646e-13,
+            "retained_terms": 2767,
+            "input_terms": 2878,
+            "max_frequency_hz": 21523204.1396793,
+            "samples": 85424,
+            "workspace_bound_bytes": 2833408,
+            "elapsed_s": 5.608013999997638,
+            "order": 16
+          }
+        ],
+        "finite_FP64_series_only": true,
+        "underlying_eigensystem_error_included": false
+      },
+      "upper_percent": 0.06403344909201125
+    }
+  ],
+  "recording_s": 0.00035,
+  "component_dofs": 1440,
+  "all_modes": true,
+  "analytical_discrete_vs_continuous": true,
+  "full_layout_temporal_qualified": false,
+  "propagation_steps": 0,
+  "full_plate_simulations": 0,
+  "runpod_operations": 0,
+  "elapsed_s": 105.28996949992143,
+  "scope": "Physical two-body 6-mm component driven by electrode voltage; not a whole-plate temporal convergence certificate",
+  "selection": "Existing measured all-mode two-ns request rows; no repeated calculation"
+}

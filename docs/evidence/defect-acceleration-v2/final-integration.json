@@ -1,0 +1,445 @@
+{
+  "rows": [
+    {
+      "method": "lf2",
+      "stages": 2,
+      "H_s": 1.9936204146730464e-09,
+      "n": 143937,
+      "pzt_nodes": 4005,
+      "steps": 512,
+      "propagation_s": 5.3283654999686405,
+      "seconds_per_simulated_us": 5.220133075750526,
+      "initialization_s": 47.76019270007964,
+      "modified_energy_relative_drift": 2.220446049250313e-16,
+      "static": {
+        "action_relative_error": 8.006888148827783e-16,
+        "projection_relative_error": null,
+        "target": 1e-10,
+        "time_steps": 0,
+        "cupy_version": "14.2.0",
+        "cuda_runtime": 12090,
+        "cuda_driver": 13030,
+        "device_name": "NVIDIA GeForce RTX 3060 Ti",
+        "device_total_bytes": 8589410304
+      },
+      "device_pool_bytes": 551393792,
+      "host_rss_bytes": 2615738368,
+      "actual_backend": {
+        "options": {
+          "compact": true,
+          "shared_mass": true,
+          "tensor": false,
+          "mass_backend": "local_inverse",
+          "mass_halo": 4,
+          "mass_target": 16,
+          "mass_storage": "float64"
+        },
+        "mechanical": {
+          "csr_bytes": 276134092
+        },
+        "mass": {
+          "shared_scalar_factors": true,
+          "Cartesian_rhs": 3,
+          "exact_identity_sha256": "06a50af7a495efa987fc2d07e7824aff0f83db42caa5db0fa9b0b32be2e23fc9",
+          "factor_bytes": 236527824,
+          "setup_s": 46.65145880007185,
+          "local_inverse": {
+            "original_scalar_dofs": 47979,
+            "old_schur_dofs": 26692,
+            "core_schur_dofs": 17218,
+            "leaf_planes": 3,
+            "eliminated_endpoint_dofs": 9474,
+            "preprocessing_s": 0.1232142000226304,
+            "reference_schur_factor_nnz": 5808762,
+            "new_schur_factor_nnz": 2195046,
+            "approximation": false,
+            "full_consistent_mass": true,
+            "reuses_existing_planar_factors": true,
+            "nrhs": 3,
+            "forecast_bytes": 13817952,
+            "factor_bytes": 236527824,
+            "graph_supported": true,
+            "shared": true,
+            "inner_factors": [
+              {
+                "n": 17218,
+                "halo": 4,
+                "target": 16,
+                "maximum_patch": 910,
+                "approximate_inverse_nnz": 11526760,
+                "contraction_infinity_upper": 0.0017376393397455624,
+                "fixed_applications": 6,
+                "analytic_relative_energy_error_upper": 2.7526934031179958e-17,
+                "preprocessing_s": 31.53765630000271,
+                "symmetric_positive": true,
+                "preconditioner_storage": "float64",
+                "physical_matrix_precision": "FP64",
+                "state_and_accumulation_precision": "FP64",
+                "full_consistent_mass_preserved": true,
+                "numerical_certificate_not_interval_arithmetic": true,
+                "cache_reused": false
+              },
+              {
+                "n": 7872,
+                "halo": 4,
+                "target": 16,
+                "maximum_patch": 463,
+                "approximate_inverse_nnz": 2813354,
+                "contraction_infinity_upper": 0.001500594142490211,
+                "fixed_applications": 5,
+                "analytic_relative_energy_error_upper": 7.608801150432281e-15,
+                "preprocessing_s": 8.233268700074404,
+                "symmetric_positive": true,
+                "preconditioner_storage": "float64",
+                "physical_matrix_precision": "FP64",
+                "state_and_accumulation_precision": "FP64",
+                "full_consistent_mass_preserved": true,
+                "numerical_certificate_not_interval_arithmetic": true,
+                "cache_reused": false
+              },
+              {
+                "n": 8609,
+                "halo": 4,
+                "target": 16,
+                "maximum_patch": 471,
+                "approximate_inverse_nnz": 3142959,
+                "contraction_infinity_upper": 0.0015476763339643312,
+                "fixed_applications": 5,
+                "analytic_relative_energy_error_upper": 8.87974937968798e-15,
+                "preprocessing_s": 5.389425699948333,
+                "symmetric_positive": true,
+                "preconditioner_storage": "float64",
+                "physical_matrix_precision": "FP64",
+                "state_and_accumulation_precision": "FP64",
+                "full_consistent_mass_preserved": true,
+                "numerical_certificate_not_interval_arithmetic": true,
+                "cache_reused": false
+              },
+              {
+                "backend": "bounded FP64 dense planar inverse",
+                "n": 801,
+                "nrhs": 12,
+                "inverse_bytes": 5132808
+              },
+              {
+                "backend": "bounded FP64 dense planar inverse",
+                "n": 801,
+                "nrhs": 12,
+                "inverse_bytes": 5132808
+              }
+            ],
+            "FP64_residual_correction": true,
+            "original_LU_preserved": true
+          },
+          "additional_error_target": 1e-14
+        },
+        "electrical": {
+          "compact_rows": 24030,
+          "global_rows": 143937,
+          "empty_global_rows_removed": 119907,
+          "batched_electrical": true
+        },
+        "setup_s": 47.27608430001419,
+        "no_implicit_fallback": true,
+        "fp64": true
+      }
+    },
+    {
+      "method": "fourth",
+      "stages": 2,
+      "H_s": 5.9523809523809525e-09,
+      "n": 143937,
+      "pzt_nodes": 4005,
+      "steps": 512,
+      "propagation_s": 10.458488499978557,
+      "seconds_per_simulated_us": 3.4316915390554636,
+      "initialization_s": 1.3474993000272661,
+      "modified_energy_relative_drift": 1.1102230246251565e-16,
+      "static": {
+        "action_relative_error": 8.006888148827783e-16,
+        "projection_relative_error": null,
+        "target": 1e-10,
+        "time_steps": 0,
+        "cupy_version": "14.2.0",
+        "cuda_runtime": 12090,
+        "cuda_driver": 13030,
+        "device_name": "NVIDIA GeForce RTX 3060 Ti",
+        "device_total_bytes": 8589410304
+      },
+      "device_pool_bytes": 554849792,
+      "host_rss_bytes": 2631802880,
+      "actual_backend": {
+        "options": {
+          "compact": true,
+          "shared_mass": true,
+          "tensor": false,
+          "mass_backend": "local_inverse",
+          "mass_halo": 4,
+          "mass_target": 16,
+          "mass_storage": "float64"
+        },
+        "mechanical": {
+          "csr_bytes": 276134092
+        },
+        "mass": {
+          "shared_scalar_factors": true,
+          "Cartesian_rhs": 3,
+          "exact_identity_sha256": "06a50af7a495efa987fc2d07e7824aff0f83db42caa5db0fa9b0b32be2e23fc9",
+          "factor_bytes": 236527824,
+          "setup_s": 0.73755209997762,
+          "local_inverse": {
+            "original_scalar_dofs": 47979,
+            "old_schur_dofs": 26692,
+            "core_schur_dofs": 17218,
+            "leaf_planes": 3,
+            "eliminated_endpoint_dofs": 9474,
+            "preprocessing_s": 0.1232142000226304,
+            "reference_schur_factor_nnz": 5808762,
+            "new_schur_factor_nnz": 2195046,
+            "approximation": false,
+            "full_consistent_mass": true,
+            "reuses_existing_planar_factors": true,
+            "nrhs": 3,
+            "forecast_bytes": 13817952,
+            "factor_bytes": 236527824,
+            "graph_supported": true,
+            "shared": true,
+            "inner_factors": [
+              {
+                "n": 17218,
+                "halo": 4,
+                "target": 16,
+                "maximum_patch": 910,
+                "approximate_inverse_nnz": 11526760,
+                "contraction_infinity_upper": 0.0017376393397455624,
+                "fixed_applications": 6,
+                "analytic_relative_energy_error_upper": 2.7526934031179958e-17,
+                "preprocessing_s": 31.53765630000271,
+                "symmetric_positive": true,
+                "preconditioner_storage": "float64",
+                "physical_matrix_precision": "FP64",
+                "state_and_accumulation_precision": "FP64",
+                "full_consistent_mass_preserved": true,
+                "numerical_certificate_not_interval_arithmetic": true,
+                "cache_reused": true,
+                "cache_read_s": 0.2872220000717789
+              },
+              {
+                "n": 7872,
+                "halo": 4,
+                "target": 16,
+                "maximum_patch": 463,
+                "approximate_inverse_nnz": 2813354,
+                "contraction_infinity_upper": 0.001500594142490211,
+                "fixed_applications": 5,
+                "analytic_relative_energy_error_upper": 7.608801150432281e-15,
+                "preprocessing_s": 8.233268700074404,
+                "symmetric_positive": true,
+                "preconditioner_storage": "float64",
+                "physical_matrix_precision": "FP64",
+                "state_and_accumulation_precision": "FP64",
+                "full_consistent_mass_preserved": true,
+                "numerical_certificate_not_interval_arithmetic": true,
+                "cache_reused": true,
+                "cache_read_s": 0.07726649998221546
+              },
+              {
+                "n": 8609,
+                "halo": 4,
+                "target": 16,
+                "maximum_patch": 471,
+                "approximate_inverse_nnz": 3142959,
+                "contraction_infinity_upper": 0.0015476763339643312,
+                "fixed_applications": 5,
+                "analytic_relative_energy_error_upper": 8.87974937968798e-15,
+                "preprocessing_s": 5.389425699948333,
+                "symmetric_positive": true,
+                "preconditioner_storage": "float64",
+                "physical_matrix_precision": "FP64",
+                "state_and_accumulation_precision": "FP64",
+                "full_consistent_mass_preserved": true,
+                "numerical_certificate_not_interval_arithmetic": true,
+                "cache_reused": true,
+                "cache_read_s": 0.08312960003968328
+              },
+              {
+                "backend": "bounded FP64 dense planar inverse",
+                "n": 801,
+                "nrhs": 12,
+                "inverse_bytes": 5132808
+              },
+              {
+                "backend": "bounded FP64 dense planar inverse",
+                "n": 801,
+                "nrhs": 12,
+                "inverse_bytes": 5132808
+              }
+            ],
+            "FP64_residual_correction": true,
+            "original_LU_preserved": true
+          },
+          "additional_error_target": 1e-14
+        },
+        "electrical": {
+          "compact_rows": 24030,
+          "global_rows": 143937,
+          "empty_global_rows_removed": 119907,
+          "batched_electrical": true
+        },
+        "setup_s": 0.9662452000193298,
+        "no_implicit_fallback": true,
+        "fp64": true
+      }
+    },
+    {
+      "method": "cheb4",
+      "stages": 3,
+      "H_s": 7.861635220125786e-09,
+      "n": 143937,
+      "pzt_nodes": 4005,
+      "steps": 512,
+      "propagation_s": 15.579912399989553,
+      "seconds_per_simulated_us": 3.8706344868724045,
+      "initialization_s": 1.041568799992092,
+      "modified_energy_relative_drift": 2.220446049250313e-16,
+      "static": {
+        "action_relative_error": 8.006888148827783e-16,
+        "projection_relative_error": null,
+        "target": 1e-10,
+        "time_steps": 0,
+        "cupy_version": "14.2.0",
+        "cuda_runtime": 12090,
+        "cuda_driver": 13030,
+        "device_name": "NVIDIA GeForce RTX 3060 Ti",
+        "device_total_bytes": 8589410304
+      },
+      "device_pool_bytes": 554849792,
+      "host_rss_bytes": 2644725760,
+      "actual_backend": {
+        "options": {
+          "compact": true,
+          "shared_mass": true,
+          "tensor": false,
+          "mass_backend": "local_inverse",
+          "mass_halo": 4,
+          "mass_target": 16,
+          "mass_storage": "float64"
+        },
+        "mechanical": {
+          "csr_bytes": 276134092
+        },
+        "mass": {
+          "shared_scalar_factors": true,
+          "Cartesian_rhs": 3,
+          "exact_identity_sha256": "06a50af7a495efa987fc2d07e7824aff0f83db42caa5db0fa9b0b32be2e23fc9",
+          "factor_bytes": 236527824,
+          "setup_s": 0.7566516998922452,
+          "local_inverse": {
+            "original_scalar_dofs": 47979,
+            "old_schur_dofs": 26692,
+            "core_schur_dofs": 17218,
+            "leaf_planes": 3,
+            "eliminated_endpoint_dofs": 9474,
+            "preprocessing_s": 0.1232142000226304,
+            "reference_schur_factor_nnz": 5808762,
+            "new_schur_factor_nnz": 2195046,
+            "approximation": false,
+            "full_consistent_mass": true,
+            "reuses_existing_planar_factors": true,
+            "nrhs": 3,
+            "forecast_bytes": 13817952,
+            "factor_bytes": 236527824,
+            "graph_supported": true,
+            "shared": true,
+            "inner_factors": [
+              {
+                "n": 17218,
+                "halo": 4,
+                "target": 16,
+                "maximum_patch": 910,
+                "approximate_inverse_nnz": 11526760,
+                "contraction_infinity_upper": 0.0017376393397455624,
+                "fixed_applications": 6,
+                "analytic_relative_energy_error_upper": 2.7526934031179958e-17,
+                "preprocessing_s": 31.53765630000271,
+                "symmetric_positive": true,
+                "preconditioner_storage": "float64",
+                "physical_matrix_precision": "FP64",
+                "state_and_accumulation_precision": "FP64",
+                "full_consistent_mass_preserved": true,
+                "numerical_certificate_not_interval_arithmetic": true,
+                "cache_reused": true,
+                "cache_read_s": 0.2965544000035152
+              },
+              {
+                "n": 7872,
+                "halo": 4,
+                "target": 16,
+                "maximum_patch": 463,
+                "approximate_inverse_nnz": 2813354,
+                "contraction_infinity_upper": 0.001500594142490211,
+                "fixed_applications": 5,
+                "analytic_relative_energy_error_upper": 7.608801150432281e-15,
+                "preprocessing_s": 8.233268700074404,
+                "symmetric_positive": true,
+                "preconditioner_storage": "float64",
+                "physical_matrix_precision": "FP64",
+                "state_and_accumulation_precision": "FP64",
+                "full_consistent_mass_preserved": true,
+                "numerical_certificate_not_interval_arithmetic": true,
+                "cache_reused": true,
+                "cache_read_s": 0.07703539996873587
+              },
+              {
+                "n": 8609,
+                "halo": 4,
+                "target": 16,
+                "maximum_patch": 471,
+                "approximate_inverse_nnz": 3142959,
+                "contraction_infinity_upper": 0.0015476763339643312,
+                "fixed_applications": 5,
+                "analytic_relative_energy_error_upper": 8.87974937968798e-15,
+                "preprocessing_s": 5.389425699948333,
+                "symmetric_positive": true,
+                "preconditioner_storage": "float64",
+                "physical_matrix_precision": "FP64",
+                "state_and_accumulation_precision": "FP64",
+                "full_consistent_mass_preserved": true,
+                "numerical_certificate_not_interval_arithmetic": true,
+                "cache_reused": true,
+                "cache_read_s": 0.0819644998991862
+              },
+              {
+                "backend": "bounded FP64 dense planar inverse",
+                "n": 801,
+                "nrhs": 12,
+                "inverse_bytes": 5132808
+              },
+              {
+                "backend": "bounded FP64 dense planar inverse",
+                "n": 801,
+                "nrhs": 12,
+                "inverse_bytes": 5132808
+              }
+            ],
+            "FP64_residual_correction": true,
+            "original_LU_preserved": true
+          },
+          "additional_error_target": 1e-14
+        },
+        "electrical": {
+          "compact_rows": 24030,
+          "global_rows": 143937,
+          "empty_global_rows_removed": 119907,
+          "batched_electrical": true
+        },
+        "setup_s": 0.9722169999731705,
+        "no_implicit_fallback": true,
+        "fp64": true
+      }
+    }
+  ],
+  "full_plate_simulations": 0,
+  "runpod_operations": 0,
+  "scope": "143937-DOF 150x50-mm component; current coarse PZT discretization; zero-source random IC, no plate"
+}

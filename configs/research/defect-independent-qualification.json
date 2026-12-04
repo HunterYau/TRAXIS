@@ -1,0 +1,55 @@
+{
+  "scope": "Bounded 6-mm component research only",
+  "production_default": false,
+  "full_plate_qualified": false,
+  "precision": "FP64",
+  "preferred_error_percent": 0.1,
+  "overall_error_percent": 1.0,
+  "reference_commit": "12e6455b784f93b50ef98af0bffeaec5626feab3",
+  "exact_reference": {
+    "method": "uniform LF2",
+    "dt_s": 2.703871944624703e-10
+  },
+  "methods": {
+    "plain_fourth": {
+      "dt_s": 4.682963379226375e-10,
+      "exact_boundary_mass_lift": true,
+      "production_enabled": false
+    },
+    "chebyshev_fourth": {
+      "dt_s": 2.139495079161318e-09,
+      "stages": 8,
+      "nu": 0.05,
+      "projector": "identity (whole component)",
+      "exact_boundary_mass_lift": true,
+      "regional_qualified": false,
+      "production_enabled": false
+    },
+    "pzt_reduction": {
+      "dt_s": 5.304476978569913e-10,
+      "time_method": "LF2",
+      "degree": 6,
+      "modes": 8,
+      "shifts_hz": [
+        0,
+        100000,
+        250000
+      ],
+      "full_static": true,
+      "tolerance": 1e-09,
+      "all_contact_coordinates": true,
+      "production_enabled": false
+    },
+    "thickness_reduction": {
+      "dt_s": 2.703871944624703e-10,
+      "time_method": "LF2",
+      "degree": 7,
+      "slab_m": [
+        0.000740625,
+        0.001975
+      ],
+      "production_enabled": false
+    }
+  },
+  "warning": "Absolute steps and enriched basis require separate recertification on other meshes; do not transplant to full plate"
+}

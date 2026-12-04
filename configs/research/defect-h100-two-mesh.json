@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "auto_start": false,
+  "production_settings_changed": false,
+  "study_type": "two defective spatial meshes, no automatic temporal or intact runs",
+  "material_profile": "configs/pzt/nce51-noliac-ver1404.json",
+  "material_note": "Validated NCE51 numerical reference, not a calibrated STEMINC/salol experiment",
+  "host_material": {"young_pa": 68900000000.0, "poisson": 0.33, "density_kg_m3": 2700.0},
+  "geometry": {
+    "dimensions_m": [0.5, 0.5],
+    "thickness_m": 0.003175,
+    "defect_center_xy_m": [0.25, 0.25],
+    "defect_diameter_m": 0.03,
+    "defect_depth_m": 0.0015,
+    "defect_surface": "bottom",
+    "pzt_radius_m": 0.0035,
+    "patch_halfwidth_m": 0.0175,
+    "bulk_parent_spacing_m": 0.032,
+    "host_z_m": [0.0, 0.0015, 0.003175]
+  },
+  "mechanical_boundary": {"type": "free"},
+  "ports": [
+    {"id": "actuator", "center_xy_m": [0.15, 0.25], "surface": "top", "driven": true},
+    {"id": "receiver", "center_xy_m": [0.35, 0.25], "surface": "top", "driven": false}
+  ],
+  "receiver_pairs": [],
+  "meshes": [
+    {"id": "coarse", "subdivisions": 4, "host_z_m": [0.0, 0.0015, 0.003175], "pzt_z_m": [0.0, 0.0001, 0.0002]},
+    {"id": "fine", "subdivisions": 6, "host_z_m": [0.0, 0.00075, 0.0015, 0.003175], "pzt_z_m": [0.0, 0.00006666666666666667, 0.00013333333333333334, 0.0002]}
+  ],
+  "frequencies_hz": [50000, 100000, 150000, 200000, 250000, 300000],
+  "recording_s": 0.00035,
+  "requested_dt_s": 2e-9,
+  "lts_ratio": 1,
+  "drive_peak_parameter_v": 1.0,
+  "enabled": {"exact_sparse_electromechanics": true, "consistent_mass": true, "grouped_mass": true, "native_cuda_graphs": true, "broadband": true, "pzt_reduction": false, "thickness_reduction": false, "causal_condensation": false, "modal_fusion": false},
+  "temporal_receipt": "docs/evidence/defect-launch-preparation/component-temporal.json",
+  "temporal_target_percent": 0.1,
+  "convergence_thresholds_percent": [1.0, 0.1],
+  "host_budget_bytes": 210000000000,
+  "device_budget_bytes": 68000000000,
+  "target_host_ram_bytes": 251000000000,
+  "target_device_bytes": 80000000000,
+  "target_gpu": "H100 PCIe 80GB",
+  "checkpoint_seconds": 180,
+  "recording": {"buffer_steps": 4096, "roi_halfwidth_m": 0.025, "roi_grid": 25, "line_nodes": 201, "full_state_interval_s": 5e-6, "field_interval_s": 1.25e-7, "animations": true, "vtk_snapshot_count": 3},
+  "compatible_intact_references": {},
+  "automatic_additional_runs": false,
+  "automatic_pod_actions": false
+}

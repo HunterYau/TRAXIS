@@ -1,0 +1,484 @@
+{
+  "rows": {
+    "reference": {
+      "errors": {
+        "state": 0.0,
+        "receiver_voltage": 0.0,
+        "charge_observation": 0.0,
+        "energy_drift": 4.440892098500626e-16
+      },
+      "elapsed_s": 10.459231999935582,
+      "step_s": 0.020428187499874184,
+      "initialization_s": 1.193984300014563,
+      "active_pool_bytes": 715470848,
+      "host_rss_bytes": 2464845824,
+      "actual_backend": {
+        "mechanical_dofs": 143937,
+        "electrical_ports": 2,
+        "full_electrical_interior_dofs": 4806,
+        "preprocessing_s": 4.81656120007392,
+        "full_consistent_mass": true,
+        "quadrature": 6,
+        "sparse_pzt": true,
+        "electrical_batching": "Identical PZT factors, one RHS per physical body",
+        "exact_leaf_mass": true,
+        "cartesian_mass_batching": true,
+        "fp64": true,
+        "driven_ports": [
+          0
+        ],
+        "receiver_ports": [
+          1
+        ],
+        "electrical_backend": "exact separated",
+        "assembly_s": 5.331786500057206,
+        "physical_transducers": 2,
+        "contact_checks": [
+          {
+            "surface": "top",
+            "center_xy_m": [
+              0.025,
+              0.025
+            ],
+            "trace_nodes": 801,
+            "matched_faces": 192,
+            "maximum_coordinate_error_m": 0.0,
+            "relative_work_residual": 1.0844796004311634e-18,
+            "contact": "Complete shared Q2 faces; identical displacement map and force transpose",
+            "parametric_face_orientation_verified": true,
+            "accuracy_reference": "Conforming shared-node formulation"
+          },
+          {
+            "surface": "top",
+            "center_xy_m": [
+              0.125,
+              0.025
+            ],
+            "trace_nodes": 801,
+            "matched_faces": 192,
+            "maximum_coordinate_error_m": 0.0,
+            "relative_work_residual": 1.522407054582908e-17,
+            "contact": "Complete shared Q2 faces; identical displacement map and force transpose",
+            "parametric_face_orientation_verified": true,
+            "accuracy_reference": "Conforming shared-node formulation"
+          }
+        ],
+        "complete_layout_contacts_verified": true,
+        "all_transducers_active": true,
+        "production_defaults_changed": false,
+        "shared_interface": true,
+        "top_bottom_rotations": "proper local-to-world diag(1,1,1) / diag(1,-1,-1)",
+        "host_assembly": {
+          "regions": 2,
+          "nodes": 41571,
+          "elements": 4032,
+          "quadrature": [
+            6,
+            6,
+            6
+          ],
+          "precision": "FP64",
+          "full_consistent_mass": true,
+          "preprocessing_s": 0.4232901999494061,
+          "tensor_factor_bytes": 28544568,
+          "assembly_forecast_bytes": 2249561808,
+          "assembly_budget_bytes": 3000000000,
+          "topology_workspace_bytes": 2406960,
+          "discovery": "Sorted sparse (XY,Z) keys; no Cartesian-product topology allocation",
+          "planar_batch_elements": 256
+        },
+        "body_assembly": {
+          "regions": 1,
+          "nodes": 4005,
+          "elements": 384,
+          "quadrature": [
+            6,
+            6,
+            6
+          ],
+          "precision": "FP64",
+          "full_consistent_mass": true,
+          "preprocessing_s": 0.022733399993740022,
+          "tensor_factor_bytes": 1367660,
+          "assembly_forecast_bytes": 219421872,
+          "assembly_budget_bytes": 3000000000,
+          "topology_workspace_bytes": 229968,
+          "discovery": "Sorted sparse (XY,Z) keys; no Cartesian-product topology allocation",
+          "planar_batch_elements": 256
+        },
+        "assembled_sparse_bytes": 383417704,
+        "backend": "budgeted persistent exact sparse + electrical batching + region/leaf mass",
+        "cuda_graphs": true
+      },
+      "features": null,
+      "readout": false,
+      "fused_update": false
+    },
+    "sparse_observation": {
+      "errors": {
+        "state": 0.0,
+        "receiver_voltage": 9.848772777560138e-16,
+        "charge_observation": 0.0,
+        "energy_drift": 4.440892098500626e-16
+      },
+      "elapsed_s": 10.264714999939315,
+      "step_s": 0.020048271484256475,
+      "initialization_s": 0.5050227000610903,
+      "active_pool_bytes": 713167872,
+      "host_rss_bytes": 2483134464,
+      "actual_backend": {
+        "mechanical_dofs": 143937,
+        "electrical_ports": 2,
+        "full_electrical_interior_dofs": 4806,
+        "preprocessing_s": 4.81656120007392,
+        "full_consistent_mass": true,
+        "quadrature": 6,
+        "sparse_pzt": true,
+        "electrical_batching": "Identical PZT factors, one RHS per physical body",
+        "exact_leaf_mass": true,
+        "cartesian_mass_batching": true,
+        "fp64": true,
+        "driven_ports": [
+          0
+        ],
+        "receiver_ports": [
+          1
+        ],
+        "electrical_backend": "exact separated",
+        "assembly_s": 5.331786500057206,
+        "physical_transducers": 2,
+        "contact_checks": [
+          {
+            "surface": "top",
+            "center_xy_m": [
+              0.025,
+              0.025
+            ],
+            "trace_nodes": 801,
+            "matched_faces": 192,
+            "maximum_coordinate_error_m": 0.0,
+            "relative_work_residual": 1.0844796004311634e-18,
+            "contact": "Complete shared Q2 faces; identical displacement map and force transpose",
+            "parametric_face_orientation_verified": true,
+            "accuracy_reference": "Conforming shared-node formulation"
+          },
+          {
+            "surface": "top",
+            "center_xy_m": [
+              0.125,
+              0.025
+            ],
+            "trace_nodes": 801,
+            "matched_faces": 192,
+            "maximum_coordinate_error_m": 0.0,
+            "relative_work_residual": 1.522407054582908e-17,
+            "contact": "Complete shared Q2 faces; identical displacement map and force transpose",
+            "parametric_face_orientation_verified": true,
+            "accuracy_reference": "Conforming shared-node formulation"
+          }
+        ],
+        "complete_layout_contacts_verified": true,
+        "all_transducers_active": true,
+        "production_defaults_changed": false,
+        "shared_interface": true,
+        "top_bottom_rotations": "proper local-to-world diag(1,1,1) / diag(1,-1,-1)",
+        "host_assembly": {
+          "regions": 2,
+          "nodes": 41571,
+          "elements": 4032,
+          "quadrature": [
+            6,
+            6,
+            6
+          ],
+          "precision": "FP64",
+          "full_consistent_mass": true,
+          "preprocessing_s": 0.4232901999494061,
+          "tensor_factor_bytes": 28544568,
+          "assembly_forecast_bytes": 2249561808,
+          "assembly_budget_bytes": 3000000000,
+          "topology_workspace_bytes": 2406960,
+          "discovery": "Sorted sparse (XY,Z) keys; no Cartesian-product topology allocation",
+          "planar_batch_elements": 256
+        },
+        "body_assembly": {
+          "regions": 1,
+          "nodes": 4005,
+          "elements": 384,
+          "quadrature": [
+            6,
+            6,
+            6
+          ],
+          "precision": "FP64",
+          "full_consistent_mass": true,
+          "preprocessing_s": 0.022733399993740022,
+          "tensor_factor_bytes": 1367660,
+          "assembly_forecast_bytes": 219421872,
+          "assembly_budget_bytes": 3000000000,
+          "topology_workspace_bytes": 229968,
+          "discovery": "Sorted sparse (XY,Z) keys; no Cartesian-product topology allocation",
+          "planar_batch_elements": 256
+        },
+        "assembled_sparse_bytes": 383417704,
+        "backend": "budgeted persistent exact sparse + electrical batching + region/leaf mass",
+        "cuda_graphs": true
+      },
+      "features": {},
+      "readout": true,
+      "fused_update": false
+    },
+    "fused_uniform": {
+      "errors": {
+        "state": 0.0,
+        "receiver_voltage": 0.0,
+        "charge_observation": 0.0,
+        "energy_drift": 4.440892098500626e-16
+      },
+      "elapsed_s": 10.51236599998083,
+      "step_s": 0.020531964843712558,
+      "initialization_s": 0.5570742000127211,
+      "active_pool_bytes": 712015360,
+      "host_rss_bytes": 2486370304,
+      "actual_backend": {
+        "mechanical_dofs": 143937,
+        "electrical_ports": 2,
+        "full_electrical_interior_dofs": 4806,
+        "preprocessing_s": 4.81656120007392,
+        "full_consistent_mass": true,
+        "quadrature": 6,
+        "sparse_pzt": true,
+        "electrical_batching": "Identical PZT factors, one RHS per physical body",
+        "exact_leaf_mass": true,
+        "cartesian_mass_batching": true,
+        "fp64": true,
+        "driven_ports": [
+          0
+        ],
+        "receiver_ports": [
+          1
+        ],
+        "electrical_backend": "exact separated",
+        "assembly_s": 5.331786500057206,
+        "physical_transducers": 2,
+        "contact_checks": [
+          {
+            "surface": "top",
+            "center_xy_m": [
+              0.025,
+              0.025
+            ],
+            "trace_nodes": 801,
+            "matched_faces": 192,
+            "maximum_coordinate_error_m": 0.0,
+            "relative_work_residual": 1.0844796004311634e-18,
+            "contact": "Complete shared Q2 faces; identical displacement map and force transpose",
+            "parametric_face_orientation_verified": true,
+            "accuracy_reference": "Conforming shared-node formulation"
+          },
+          {
+            "surface": "top",
+            "center_xy_m": [
+              0.125,
+              0.025
+            ],
+            "trace_nodes": 801,
+            "matched_faces": 192,
+            "maximum_coordinate_error_m": 0.0,
+            "relative_work_residual": 1.522407054582908e-17,
+            "contact": "Complete shared Q2 faces; identical displacement map and force transpose",
+            "parametric_face_orientation_verified": true,
+            "accuracy_reference": "Conforming shared-node formulation"
+          }
+        ],
+        "complete_layout_contacts_verified": true,
+        "all_transducers_active": true,
+        "production_defaults_changed": false,
+        "shared_interface": true,
+        "top_bottom_rotations": "proper local-to-world diag(1,1,1) / diag(1,-1,-1)",
+        "host_assembly": {
+          "regions": 2,
+          "nodes": 41571,
+          "elements": 4032,
+          "quadrature": [
+            6,
+            6,
+            6
+          ],
+          "precision": "FP64",
+          "full_consistent_mass": true,
+          "preprocessing_s": 0.4232901999494061,
+          "tensor_factor_bytes": 28544568,
+          "assembly_forecast_bytes": 2249561808,
+          "assembly_budget_bytes": 3000000000,
+          "topology_workspace_bytes": 2406960,
+          "discovery": "Sorted sparse (XY,Z) keys; no Cartesian-product topology allocation",
+          "planar_batch_elements": 256
+        },
+        "body_assembly": {
+          "regions": 1,
+          "nodes": 4005,
+          "elements": 384,
+          "quadrature": [
+            6,
+            6,
+            6
+          ],
+          "precision": "FP64",
+          "full_consistent_mass": true,
+          "preprocessing_s": 0.022733399993740022,
+          "tensor_factor_bytes": 1367660,
+          "assembly_forecast_bytes": 219421872,
+          "assembly_budget_bytes": 3000000000,
+          "topology_workspace_bytes": 229968,
+          "discovery": "Sorted sparse (XY,Z) keys; no Cartesian-product topology allocation",
+          "planar_batch_elements": 256
+        },
+        "assembled_sparse_bytes": 383417704,
+        "backend": "budgeted persistent exact sparse + electrical batching + region/leaf mass",
+        "cuda_graphs": true
+      },
+      "features": {
+        "reference_operator": true
+      },
+      "readout": false,
+      "fused_update": true
+    },
+    "combined": {
+      "errors": {
+        "state": 2.864139971135284e-14,
+        "receiver_voltage": 1.2482214857777086e-14,
+        "charge_observation": 6.149213901689706e-15,
+        "energy_drift": 7.771561172376096e-16
+      },
+      "elapsed_s": 5.512570400023833,
+      "step_s": 0.010766739062546549,
+      "initialization_s": 13.305170699954033,
+      "active_pool_bytes": 551393792,
+      "host_rss_bytes": 2622525440,
+      "actual_backend": {
+        "options": {
+          "compact": true,
+          "shared_mass": false,
+          "tensor": false,
+          "mass_backend": "local_inverse",
+          "mass_halo": 4,
+          "mass_target": 16
+        },
+        "mechanical": {
+          "csr_bytes": 276134092
+        },
+        "mass": {
+          "shared_scalar_factors": true,
+          "Cartesian_rhs": 3,
+          "exact_identity_sha256": "06a50af7a495efa987fc2d07e7824aff0f83db42caa5db0fa9b0b32be2e23fc9",
+          "factor_bytes": 236527824,
+          "setup_s": 13.103211599984206,
+          "local_inverse": {
+            "original_scalar_dofs": 47979,
+            "old_schur_dofs": 26692,
+            "core_schur_dofs": 17218,
+            "leaf_planes": 3,
+            "eliminated_endpoint_dofs": 9474,
+            "preprocessing_s": 0.0656639999942854,
+            "reference_schur_factor_nnz": 5808762,
+            "new_schur_factor_nnz": 2195046,
+            "approximation": false,
+            "full_consistent_mass": true,
+            "reuses_existing_planar_factors": true,
+            "nrhs": 3,
+            "forecast_bytes": 225584096,
+            "factor_bytes": 236527824,
+            "graph_supported": true,
+            "shared": true,
+            "inner_factors": [
+              {
+                "n": 17218,
+                "halo": 4,
+                "target": 16,
+                "maximum_patch": 910,
+                "approximate_inverse_nnz": 11526760,
+                "contraction_infinity_upper": 0.0017376393397455624,
+                "fixed_applications": 6,
+                "analytic_relative_energy_error_upper": 2.7526934031179958e-17,
+                "preprocessing_s": 9.807457999908365,
+                "symmetric_positive": true,
+                "full_consistent_mass_preserved": true,
+                "numerical_certificate_not_interval_arithmetic": true
+              },
+              {
+                "n": 7872,
+                "halo": 4,
+                "target": 16,
+                "maximum_patch": 463,
+                "approximate_inverse_nnz": 2813354,
+                "contraction_infinity_upper": 0.001500594142490211,
+                "fixed_applications": 5,
+                "analytic_relative_energy_error_upper": 7.608801150432281e-15,
+                "preprocessing_s": 1.4489217998925596,
+                "symmetric_positive": true,
+                "full_consistent_mass_preserved": true,
+                "numerical_certificate_not_interval_arithmetic": true
+              },
+              {
+                "n": 8609,
+                "halo": 4,
+                "target": 16,
+                "maximum_patch": 471,
+                "approximate_inverse_nnz": 3142959,
+                "contraction_infinity_upper": 0.0015476763339643312,
+                "fixed_applications": 5,
+                "analytic_relative_energy_error_upper": 8.87974937968798e-15,
+                "preprocessing_s": 1.4907179999863729,
+                "symmetric_positive": true,
+                "full_consistent_mass_preserved": true,
+                "numerical_certificate_not_interval_arithmetic": true
+              },
+              {
+                "backend": "bounded FP64 dense planar inverse",
+                "n": 801,
+                "nrhs": 12,
+                "inverse_bytes": 5132808
+              },
+              {
+                "backend": "bounded FP64 dense planar inverse",
+                "n": 801,
+                "nrhs": 12,
+                "inverse_bytes": 5132808
+              }
+            ],
+            "FP64_residual_correction": true,
+            "original_LU_preserved": true
+          },
+          "additional_error_target": 1e-14
+        },
+        "electrical": {
+          "compact_rows": 24030,
+          "global_rows": 143937,
+          "empty_global_rows_removed": 119907,
+          "batched_electrical": true
+        },
+        "setup_s": 13.268568999948911,
+        "no_implicit_fallback": true,
+        "fp64": true
+      },
+      "features": {
+        "compact": true,
+        "shared_mass": false,
+        "tensor": false,
+        "mass_backend": "local_inverse",
+        "mass_halo": 4,
+        "mass_target": 16
+      },
+      "readout": true,
+      "fused_update": true
+    }
+  },
+  "n": 143937,
+  "pzt_nodes": 4005,
+  "steps": 512,
+  "H_s": 2e-09,
+  "scope": "Random-initial-state 150x50-mm component, not full-plate signals",
+  "full_plate_simulations": 0,
+  "runpod_operations": 0
+}

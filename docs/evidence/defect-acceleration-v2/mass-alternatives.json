@@ -1,0 +1,246 @@
+{
+  "rows": {
+    "core": {
+      "seconds": 0.009149696350097656,
+      "samples": [
+        0.009119420051574708,
+        0.00919206428527832,
+        0.009149696350097656
+      ],
+      "cuda_graph": true,
+      "n": 51654,
+      "nrhs": 1,
+      "nnz": 6512319
+    },
+    "part-0": {
+      "seconds": 0.003848191976547241,
+      "samples": [
+        0.003912575960159302,
+        0.0037943038940429687,
+        0.003848191976547241
+      ],
+      "cuda_graph": true,
+      "n": 23616,
+      "nrhs": 2,
+      "nnz": 1460718
+    },
+    "part-1": {
+      "seconds": 0.0040202240943908694,
+      "samples": [
+        0.003996351957321167,
+        0.004052864074707031,
+        0.0040202240943908694
+      ],
+      "cuda_graph": true,
+      "n": 25827,
+      "nrhs": 1,
+      "nnz": 1658370
+    },
+    "part-2": {
+      "seconds": 0.0007530879974365234,
+      "samples": [
+        0.0007530879974365234,
+        0.0007692800164222718,
+        0.0007331820130348206
+      ],
+      "cuda_graph": true,
+      "n": 4806,
+      "nrhs": 4,
+      "nnz": 213048
+    },
+    "512": {
+      "seconds": 0.03334841537475586,
+      "samples": [
+        0.03334841537475586,
+        0.03325881576538086,
+        0.033371002197265624
+      ],
+      "cuda_graph": true,
+      "error": 6.8222528381752285e-16,
+      "setup_s": 1.106526300078258,
+      "report": {
+        "shared_scalar_factors": true,
+        "Cartesian_rhs": 3,
+        "exact_identity_sha256": "06a50af7a495efa987fc2d07e7824aff0f83db42caa5db0fa9b0b32be2e23fc9",
+        "factor_bytes": 168285084,
+        "setup_s": 1.1064426000230014,
+        "substructure": {
+          "original_scalar_dofs": 47979,
+          "old_schur_dofs": 26692,
+          "core_schur_dofs": 17218,
+          "leaf_planes": 3,
+          "eliminated_endpoint_dofs": 9474,
+          "preprocessing_s": 0.06637230003252625,
+          "reference_schur_factor_nnz": 5808762,
+          "new_schur_factor_nnz": 2195046,
+          "approximation": false,
+          "full_consistent_mass": true,
+          "reuses_existing_planar_factors": true,
+          "nrhs": 3,
+          "forecast_bytes": 225584096,
+          "factor_bytes": 168285084,
+          "graph_supported": true,
+          "shared": true,
+          "inner_factors": [
+            {
+              "n": 17218,
+              "retained": 9102,
+              "eliminated": 8116,
+              "blocks": 38,
+              "maximum_dense_block": 652,
+              "dense_block_bytes": 18914048,
+              "schur_factor_nnz": 1813118,
+              "original_nnz": 543236,
+              "preprocessing_s": 0.20774580002762377,
+              "target": 512,
+              "exact_block_elimination": true,
+              "nrhs": 3,
+              "backend": "exact GPU block interiors + native sparse Schur"
+            },
+            {
+              "n": 7872,
+              "retained": 1897,
+              "eliminated": 5975,
+              "blocks": 21,
+              "maximum_dense_block": 863,
+              "dense_block_bytes": 20866120,
+              "schur_factor_nnz": 262186,
+              "original_nnz": 123648,
+              "preprocessing_s": 0.11633679992519319,
+              "target": 512,
+              "exact_block_elimination": true,
+              "nrhs": 6,
+              "backend": "exact GPU block interiors + native sparse Schur"
+            },
+            {
+              "n": 8609,
+              "retained": 2259,
+              "eliminated": 6350,
+              "blocks": 24,
+              "maximum_dense_block": 859,
+              "dense_block_bytes": 20688144,
+              "schur_factor_nnz": 334852,
+              "original_nnz": 135809,
+              "preprocessing_s": 0.11252710002008826,
+              "target": 512,
+              "exact_block_elimination": true,
+              "nrhs": 3,
+              "backend": "exact GPU block interiors + native sparse Schur"
+            },
+            {
+              "backend": "bounded FP64 dense planar inverse",
+              "n": 801,
+              "nrhs": 12,
+              "inverse_bytes": 5132808
+            },
+            {
+              "backend": "bounded FP64 dense planar inverse",
+              "n": 801,
+              "nrhs": 12,
+              "inverse_bytes": 5132808
+            }
+          ],
+          "exact_substructure": true
+        }
+      }
+    },
+    "1024": {
+      "seconds": 0.03567756652832031,
+      "samples": [
+        0.03567756652832031,
+        0.035804542541503906,
+        0.03566732788085938
+      ],
+      "cuda_graph": true,
+      "error": 6.712605348818641e-16,
+      "setup_s": 0.9679212000919506,
+      "report": {
+        "shared_scalar_factors": true,
+        "Cartesian_rhs": 3,
+        "exact_identity_sha256": "06a50af7a495efa987fc2d07e7824aff0f83db42caa5db0fa9b0b32be2e23fc9",
+        "factor_bytes": 187206520,
+        "setup_s": 0.9678740999661386,
+        "substructure": {
+          "original_scalar_dofs": 47979,
+          "old_schur_dofs": 26692,
+          "core_schur_dofs": 17218,
+          "leaf_planes": 3,
+          "eliminated_endpoint_dofs": 9474,
+          "preprocessing_s": 0.06637230003252625,
+          "reference_schur_factor_nnz": 5808762,
+          "new_schur_factor_nnz": 2195046,
+          "approximation": false,
+          "full_consistent_mass": true,
+          "reuses_existing_planar_factors": true,
+          "nrhs": 3,
+          "forecast_bytes": 225584096,
+          "factor_bytes": 187206520,
+          "graph_supported": true,
+          "shared": true,
+          "inner_factors": [
+            {
+              "n": 17218,
+              "retained": 7602,
+              "eliminated": 9616,
+              "blocks": 22,
+              "maximum_dense_block": 964,
+              "dense_block_bytes": 44212736,
+              "schur_factor_nnz": 1658582,
+              "original_nnz": 543236,
+              "preprocessing_s": 0.3098708000034094,
+              "target": 1024,
+              "exact_block_elimination": true,
+              "nrhs": 3,
+              "backend": "exact GPU block interiors + native sparse Schur"
+            },
+            {
+              "n": 7872,
+              "retained": 3827,
+              "eliminated": 4045,
+              "blocks": 8,
+              "maximum_dense_block": 876,
+              "dense_block_bytes": 18142456,
+              "schur_factor_nnz": 317742,
+              "original_nnz": 123648,
+              "preprocessing_s": 0.09767940000165254,
+              "target": 1024,
+              "exact_block_elimination": true,
+              "nrhs": 6,
+              "backend": "exact GPU block interiors + native sparse Schur"
+            },
+            {
+              "n": 8609,
+              "retained": 4413,
+              "eliminated": 4196,
+              "blocks": 8,
+              "maximum_dense_block": 756,
+              "dense_block_bytes": 18350336,
+              "schur_factor_nnz": 400920,
+              "original_nnz": 135809,
+              "preprocessing_s": 0.10411080007907003,
+              "target": 1024,
+              "exact_block_elimination": true,
+              "nrhs": 3,
+              "backend": "exact GPU block interiors + native sparse Schur"
+            },
+            {
+              "backend": "bounded FP64 dense planar inverse",
+              "n": 801,
+              "nrhs": 12,
+              "inverse_bytes": 5132808
+            },
+            {
+              "backend": "bounded FP64 dense planar inverse",
+              "n": 801,
+              "nrhs": 12,
+              "inverse_bytes": 5132808
+            }
+          ],
+          "exact_substructure": true
+        }
+      }
+    }
+  },
+  "scope": "current PZT geometry independent component",
+  "no_full_plate": true
+}

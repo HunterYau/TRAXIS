@@ -1,0 +1,229 @@
+{
+  "schedule": [
+    {
+      "mesh": "coarse",
+      "counts": {
+        "host_nodes": 430211,
+        "pzt_nodes_each": 4005,
+        "mechanical_dofs": 1309857,
+        "host_elements": 42688,
+        "pzt_elements_each": 384,
+        "exterior_max_requested_edge_m": 0.004,
+        "patch_square_edge_m": 0.004375,
+        "count_method": "Exact Euler/topological count for this atlas; verified on actual component mesh"
+      },
+      "H_s": 5.9523809523809525e-09,
+      "steps": 58800,
+      "operator_actions_per_step": 2,
+      "conditional_propagation_h": {
+        "optimistic": 0.693107799545233,
+        "realistic": 1.0396616993178496,
+        "conservative": 2.079323398635699
+      },
+      "projected_device_gb_range": [
+        2.619714,
+        8.5140705
+      ],
+      "projected_host_gb_range": [
+        23.577426,
+        58.943565
+      ],
+      "raw_probe_gb": 1.16661184,
+      "full_state_gb": 1.487997552
+    },
+    {
+      "mesh": "fine",
+      "counts": {
+        "host_nodes": 1350051,
+        "pzt_nodes_each": 12439,
+        "mechanical_dofs": 4114125,
+        "host_elements": 143856,
+        "pzt_elements_each": 1296,
+        "exterior_max_requested_edge_m": 0.0026666666666666666,
+        "patch_square_edge_m": 0.002916666666666667,
+        "count_method": "Exact Euler/topological count for this atlas; verified on actual component mesh"
+      },
+      "H_s": 5.9523809523809525e-09,
+      "steps": 58800,
+      "operator_actions_per_step": 2,
+      "conditional_propagation_h": {
+        "optimistic": 2.176979720537457,
+        "realistic": 3.2654695808061858,
+        "conservative": 6.5309391616123715
+      },
+      "projected_device_gb_range": [
+        8.22825,
+        26.7418125
+      ],
+      "projected_host_gb_range": [
+        74.05425,
+        185.135625
+      ],
+      "raw_probe_gb": 1.16661184,
+      "full_state_gb": 4.673646
+    }
+  ],
+  "launch_inactive": true,
+  "exactly_two_meshes": true,
+  "automatic_extra_runs": false,
+  "full_plate_accuracy_verified": false,
+  "prediction_basis": "Measured RTX3060Ti n=4 component action, linear DOF extrapolation, conditional H100 speed ratios 4.5/3/1.5. H100 PCIe bandwidth is approximately 4.46 times the RTX3060Ti; the selected mass solve is bandwidth-sensitive. These are scenarios, not measured plate rates; CPU initialization/recording/postprocessing are additional. Destination preparation verifies memory.",
+  "source_configuration": {
+    "schema": 1,
+    "auto_start": false,
+    "production_settings_changed": false,
+    "study_type": "two defective spatial meshes, no automatic temporal or intact runs",
+    "material_profile": "configs/pzt/nce51-noliac-ver1404.json",
+    "material_note": "Validated NCE51 numerical reference, not a calibrated STEMINC/salol experiment",
+    "host_material": {
+      "young_pa": 68900000000.0,
+      "poisson": 0.33,
+      "density_kg_m3": 2700.0
+    },
+    "geometry": {
+      "dimensions_m": [
+        0.5,
+        0.5
+      ],
+      "thickness_m": 0.003175,
+      "defect_center_xy_m": [
+        0.25,
+        0.25
+      ],
+      "defect_diameter_m": 0.03,
+      "defect_depth_m": 0.0015,
+      "defect_surface": "bottom",
+      "pzt_radius_m": 0.0035,
+      "patch_halfwidth_m": 0.0175,
+      "bulk_parent_spacing_m": 0.032,
+      "host_z_m": [
+        0.0,
+        0.0015,
+        0.003175
+      ]
+    },
+    "mechanical_boundary": {
+      "type": "free"
+    },
+    "ports": [
+      {
+        "id": "actuator",
+        "center_xy_m": [
+          0.15,
+          0.25
+        ],
+        "surface": "top",
+        "driven": true
+      },
+      {
+        "id": "receiver",
+        "center_xy_m": [
+          0.35,
+          0.25
+        ],
+        "surface": "top",
+        "driven": false
+      }
+    ],
+    "receiver_pairs": [],
+    "meshes": [
+      {
+        "id": "coarse",
+        "subdivisions": 4,
+        "host_z_m": [
+          0.0,
+          0.0015,
+          0.003175
+        ],
+        "pzt_z_m": [
+          0.0,
+          0.0001,
+          0.0002
+        ]
+      },
+      {
+        "id": "fine",
+        "subdivisions": 6,
+        "host_z_m": [
+          0.0,
+          0.00075,
+          0.0015,
+          0.003175
+        ],
+        "pzt_z_m": [
+          0.0,
+          6.666666666666667e-05,
+          0.00013333333333333334,
+          0.0002
+        ]
+      }
+    ],
+    "frequencies_hz": [
+      50000,
+      100000,
+      150000,
+      200000,
+      250000,
+      300000
+    ],
+    "recording_s": 0.00035,
+    "requested_dt_s": 6e-09,
+    "lts_ratio": 1,
+    "drive_peak_parameter_v": 1.0,
+    "enabled": {
+      "exact_sparse_electromechanics": true,
+      "consistent_mass": true,
+      "grouped_mass": true,
+      "native_cuda_graphs": true,
+      "broadband": true,
+      "pzt_reduction": false,
+      "thickness_reduction": false,
+      "causal_condensation": false,
+      "modal_fusion": false,
+      "compact_electrical": true,
+      "certified_fixed_mass_corrections": true,
+      "sparse_readout": true,
+      "fused_uniform": true,
+      "polynomial_uniform_fourth": true,
+      "optimized_configuration_sha256": "fd1fcfc5458e9e7a1d38ce8532073a5f7a9e6f39a8176e635a58b28d9198c9d7"
+    },
+    "temporal_receipt": "docs/evidence/defect-acceleration-v2/fourth-temporal-receipt.json",
+    "temporal_target_percent": 0.1,
+    "convergence_thresholds_percent": [
+      1.0,
+      0.1
+    ],
+    "host_budget_bytes": 210000000000,
+    "device_budget_bytes": 68000000000,
+    "target_host_ram_bytes": 251000000000,
+    "target_device_bytes": 80000000000,
+    "target_gpu": "H100 PCIe 80GB",
+    "checkpoint_seconds": 180,
+    "recording": {
+      "buffer_steps": 4096,
+      "roi_halfwidth_m": 0.025,
+      "roi_grid": 25,
+      "line_nodes": 201,
+      "full_state_interval_s": 5e-06,
+      "field_interval_s": 1.25e-07,
+      "animations": true,
+      "vtk_snapshot_count": 3
+    },
+    "compatible_intact_references": {},
+    "automatic_additional_runs": false,
+    "automatic_pod_actions": false,
+    "integration": {
+      "method": "fourth",
+      "stages": 2,
+      "nu": 0.05
+    },
+    "optimization": {
+      "compact": true,
+      "tensor": false,
+      "mass_backend": "local_inverse",
+      "mass_halo": 4,
+      "mass_target": 16,
+      "mass_storage": "float64"
+    }
+  }
+}
