@@ -1,0 +1,191 @@
+"""Compact set-to-spatial reconstruction with a bounded hurdle-Beta output."""
+from dataclasses import asdict, dataclass
+import math
+
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+
+@dataclass(frozen=True)
+class ModelConfig:
+    output_size: int = 64
+    width: int = 16
+    embedding: int = 64
+    heads: int = 4
+    dropout: float = .1
+    aggregation: str = "attention"
+
+    def __post_init__(self):
+        if self.output_size not in (16, 32, 64, 128, 256, 512):
+            raise ValueError("output grid must be an explicit supported power of two")
+        if self.width < 4 or self.embedding < 8 or self.heads < 1 or self.embedding % self.heads:
+            raise ValueError("invalid model width, embedding, or attention heads")
+        if not 0 <= self.dropout < 1 or self.aggregation not in ("attention", "mean"):
+            raise ValueError("invalid dropout or aggregation")
+
+
+class Residual1D(nn.Module):
+    def __init__(self, incoming, outgoing, stride=1):
+        super().__init__()
+        self.main = nn.Sequential(nn.Conv1d(incoming, outgoing, 7, stride, 3),
+                                  nn.GroupNorm(1, outgoing), nn.GELU(),
+                                  nn.Conv1d(outgoing, outgoing, 5, padding=2), nn.GroupNorm(1, outgoing))
+        self.skip = nn.Conv1d(incoming, outgoing, 1, stride) if (incoming != outgoing or stride != 1) else nn.Identity()
+
+    def forward(self, x):
+        return F.gelu(self.main(x) + self.skip(x))
+
+
+class WaveEncoder(nn.Module):
+    def __init__(self, cfg):
+        super().__init__()
+        w, e = cfg.width, cfg.embedding
+        self.temporal = nn.Sequential(Residual1D(2, w, 4), Residual1D(w, 2*w, 4),
+                                      Residual1D(2*w, 2*w, 2), nn.AdaptiveAvgPool1d(8),
+                                      nn.Flatten(), nn.Linear(16*w, e))
+        self.amplitude = nn.Linear(2, e)
+
+    def forward(self, wave):
+        # Explicit amplitude bypass: normalization in the residual blocks must
+        # not erase size/depth evidence. Fixed training-domain RMS only upstream.
+        return self.temporal(wave) + self.amplitude(torch.log1p(wave.square().mean(-1).clamp_min(1e-12).sqrt()))
+
+
+class Residual2D(nn.Module):
+    def __init__(self, incoming, outgoing, dropout):
+        super().__init__()
+        self.main = nn.Sequential(nn.Conv2d(incoming, outgoing, 3, padding=1), nn.GroupNorm(1, outgoing), nn.GELU(),
+                                  nn.Dropout2d(dropout), nn.Conv2d(outgoing, outgoing, 3, padding=1), nn.GroupNorm(1, outgoing))
+        self.skip = nn.Conv2d(incoming, outgoing, 1) if incoming != outgoing else nn.Identity()
+
+    def forward(self, x):
+        return F.gelu(self.main(x) + self.skip(x))
+
+
+class Reconstructor(nn.Module):
+    """Inference consumes observations only. No simulator or labels are needed.
+
+    P(loss>0) and conditional Beta(loss/thickness) define a bounded mixture;
+    expected loss, remaining thickness, and variance are derived consistently.
+    A distinct surrogate head prevents magnet locations becoming hole masks.
+    """
+    def __init__(self, config=ModelConfig()):
+        super().__init__()
+        self.config = config
+        w, e = config.width, config.embedding
+        self.encoder = WaveEncoder(config)
+        self.geometry = nn.Sequential(nn.Linear(11, e), nn.GELU(), nn.Linear(e, e))
+        self.norm = nn.LayerNorm(e)
+        self.dropout = nn.Dropout(config.dropout)
+        self.null = nn.Parameter(torch.zeros(1, 1, e))
+        xy = torch.linspace(1/16, 15/16, 8)
+        yy, xx = torch.meshgrid(xy, xy, indexing="ij")
+        self.register_buffer("grid", torch.stack([xx, yy], -1).reshape(1, 64, 2))
+        self.query = nn.Sequential(nn.Linear(2, e), nn.GELU(), nn.Linear(e, e))
+        self.attention = nn.MultiheadAttention(e, config.heads, dropout=config.dropout, batch_first=True)
+        self.project = nn.Conv2d(e, w*4, 1)
+        blocks, ch = [], w*4
+        for _ in range(int(math.log2(config.output_size // 8))):
+            nxt = max(w, ch // 2)
+            blocks += [nn.Upsample(scale_factor=2, mode="bilinear", align_corners=False), Residual2D(ch, nxt, config.dropout)]
+            ch = nxt
+        self.decoder = nn.Sequential(*blocks)
+        self.head = nn.Conv2d(ch, 5, 1)  # footprint, beta a,b, target center, surrogate center
+
+    def forward(self, obs):
+        x, c, mask = obs["signals"], obs["context"], obs["observed"]
+        if (x.ndim != 4 or x.shape[2] != 2 or x.shape[-1] < 64 or mask.dtype != torch.bool
+                or x.shape[:2] != mask.shape or c.shape != (*mask.shape, 11)):
+            raise ValueError("invalid observed waveform/context/mask shapes")
+        x = torch.where(mask[..., None, None], x, 0.)
+        c = torch.where(mask[..., None], c, 0.)
+        h = obs["thickness_mm"].reshape(-1, 1, 1, 1)
+        if len(h) != len(x) or not torch.isfinite(h).all() or (h <= 0).any():
+            raise ValueError("positive finite thickness per plate required")
+        if not torch.isfinite(x).all() or not torch.isfinite(c).all():
+            raise ValueError("acquired data must be finite")
+        b, m, _, t = x.shape
+        tokens = self.dropout(self.norm(self.encoder(x.reshape(b*m, 2, t)).reshape(b, m, -1) + self.geometry(c)))
+        tokens = torch.cat([tokens, self.null.expand(b, -1, -1)], 1)
+        valid = torch.cat([mask, ~mask.any(1, keepdim=True)], 1)
+        q = self.query(self.grid).expand(b, -1, -1)
+        if self.config.aggregation == "attention":
+            latent = self.attention(q, tokens, tokens, key_padding_mask=~valid, need_weights=False)[0] + q
+        else:
+            mean = torch.where(valid[..., None], tokens, 0).sum(1) / valid.sum(1, keepdim=True)
+            latent = mean[:, None] + q
+        z = self.project(latent.transpose(1, 2).reshape(b, -1, 8, 8))
+        out = self.head(self.decoder(z))
+        p = out[:, :1].sigmoid()
+        a, beta = F.softplus(out[:, 1:2]) + .05, F.softplus(out[:, 2:3]) + .05
+        conditional = a / (a + beta)
+        mean = p * conditional * h
+        second = p * a * (a + 1) / ((a + beta) * (a + beta + 1)) * h.square()
+        return {"footprint_logits": out[:, :1], "footprint": p,
+                "center_logits": out[:, 3:4], "center": out[:, 3:4].sigmoid(),
+                "surrogate_center_logits": out[:, 4:5], "surrogate_center": out[:, 4:5].sigmoid(),
+                "alpha": a, "beta": beta, "depth_mm": mean,
+                "conditional_depth_mm": conditional*h, "remaining_thickness_mm": h - mean,
+                "aleatoric_variance_mm2": (second - mean.square()).clamp_min(0)}
+
+
+def masked_loss(pred, labels, thickness_mm, weights=None):
+    """Task means are separately normalized; unknown entries have zero gradient.
+
+    Depth-map supervision anchors the expected mixture loss; conditional Beta
+    likelihood uses only explicitly known positive depth pixels. No fabricated
+    zeros or per-pixel depth inferred from a region-average label are accepted.
+    """
+    weights = weights or {"footprint": 1., "center": .25, "surrogate_center": .25, "depth_mm": 1., "beta_nll": .05}
+    losses = {}
+    for name in ("footprint", "center", "surrogate_center"):
+        if name not in labels:
+            continue
+        value, valid = labels[name]
+        if not valid.any():
+            continue
+        target = torch.where(valid, value, 0.)
+        logits = pred[name + "_logits"]
+        raw = F.binary_cross_entropy_with_logits(logits, target, reduction="none")
+        # Balance known foreground/background without allowing localization-only
+        # datasets to increase depth-loss weight by their pixel/sample count.
+        pos, neg = valid & (target > 0), valid & (target == 0)
+        terms = [raw[v].mean() for v in (pos, neg) if v.any()]
+        losses[name] = sum(terms) / len(terms)
+    if "depth_mm" in labels:
+        value, valid = labels["depth_mm"]
+        h = thickness_mm.reshape(-1, 1, 1, 1)
+        if valid.any():
+            target = torch.where(valid, value, 0.)
+            raw = F.smooth_l1_loss(pred["depth_mm"] / h, target / h, reduction="none", beta=.05)
+            regions = [v for v in (valid & (target > 0), valid & (target == 0)) if v.any()]
+            losses["depth_mm"] = sum(raw[v].mean() for v in regions) / len(regions)
+            pos = valid & (target > 0)
+            if pos.any():
+                y = (target / h).clamp(1e-5, 1-1e-5)
+                a, b = pred["alpha"], pred["beta"]
+                nll = torch.lgamma(a) + torch.lgamma(b) - torch.lgamma(a+b) - (a-1)*y.log() - (b-1)*torch.log1p(-y)
+                losses["beta_nll"] = nll[pos].mean()
+    total = sum((weights.get(k, 0.)*v for k, v in losses.items()), pred["depth_mm"].sum()*0.)
+    return total, losses
+
+
+class MaskedWavePretrainer(nn.Module):
+    """Reconstruct masked time segments using only acquired training traces."""
+    def __init__(self, encoder, embedding, n_time):
+        super().__init__()
+        self.encoder = encoder
+        self.decoder = nn.Sequential(nn.Linear(embedding, embedding*2), nn.GELU(), nn.Linear(embedding*2, 2*n_time))
+        self.n_time = n_time
+
+    def forward(self, signals, generator):
+        n, ch, t = signals.shape
+        if t != self.n_time:
+            raise ValueError("pretrain in compatible time-length buckets")
+        blocks = torch.rand(n, 1, 8, generator=generator, device="cpu") < .4
+        blocks[:, :, 0] = True  # nonempty masked target
+        hidden = F.interpolate(blocks.float(), size=t, mode="nearest").bool().to(signals.device).expand(-1, ch, -1)
+        masked = torch.where(hidden, 0., signals)
+        prediction = self.decoder(self.encoder(masked)).reshape(n, ch, t)
+        return F.mse_loss(prediction[hidden], signals[hidden])

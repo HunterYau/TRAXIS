@@ -1,0 +1,4 @@
+{
+  "model": {"output_size": 16, "width": 4, "embedding": 16, "heads": 2, "dropout": 0.1, "aggregation": "attention"},
+  "training": {"mode": "debug", "stage": "target", "max_steps": 2, "seed": 2026, "min_measurements": 5, "max_measurements": 6, "validation_budget": 5, "max_seconds": 60, "max_rss_mib": 1536, "min_free_ram_mib": 1024, "device": "cpu"}
+}

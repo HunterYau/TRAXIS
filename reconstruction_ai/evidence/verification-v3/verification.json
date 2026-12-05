@@ -1,0 +1,89 @@
+{
+  "purpose": "software plumbing only; random waveforms have no physical relationship to fixture labels",
+  "full_training_run": false,
+  "simulation_invoked": false,
+  "adaptive_selection_modified": false,
+  "optimizer_updates": 7,
+  "unit_tests": {
+    "tests": 24,
+    "failures": 0,
+    "errors": 0,
+    "passed": true,
+    "log": "reconstruction_ai\\runs\\verification-v3\\unit-tests.txt"
+  },
+  "small_runs": {
+    "scratch": {
+      "updates": 2,
+      "stop_reason": "max_steps",
+      "elapsed_s": 0.39526360004674643,
+      "peak_sampled_rss_mib": 323.4921875,
+      "best_validation_loss": 1.0196565389633179,
+      "cuda_peak_allocated_mib": 0.0,
+      "accuracy_claim": "none; debug checks are plumbing only"
+    },
+    "ssl": {
+      "updates": 1,
+      "stop_reason": "max_steps",
+      "elapsed_s": 0.12588760000653565,
+      "peak_sampled_rss_mib": 325.375,
+      "best_validation_loss": 1.6467435359954834,
+      "cuda_peak_allocated_mib": 0.0,
+      "accuracy_claim": "none; debug checks are plumbing only"
+    },
+    "ssl_target": {
+      "updates": 1,
+      "stop_reason": "max_steps",
+      "elapsed_s": 0.20916890003718436,
+      "peak_sampled_rss_mib": 325.9140625,
+      "best_validation_loss": 1.0593299865722656,
+      "cuda_peak_allocated_mib": 0.0,
+      "accuracy_claim": "none; debug checks are plumbing only"
+    },
+    "surrogate": {
+      "updates": 1,
+      "stop_reason": "max_steps",
+      "elapsed_s": 0.22315259999595582,
+      "peak_sampled_rss_mib": 326.19921875,
+      "best_validation_loss": 0.1790473312139511,
+      "cuda_peak_allocated_mib": 0.0,
+      "accuracy_claim": "none; debug checks are plumbing only"
+    },
+    "surrogate_target": {
+      "updates": 1,
+      "stop_reason": "max_steps",
+      "elapsed_s": 0.256099299993366,
+      "peak_sampled_rss_mib": 326.375,
+      "best_validation_loss": 1.0579559803009033,
+      "cuda_peak_allocated_mib": 0.0,
+      "accuracy_claim": "none; debug checks are plumbing only"
+    }
+  },
+  "evaluation_rows": 2,
+  "checkpoint_roundtrip_identical": true,
+  "initial_available_ram_mib": 2177.9765625,
+  "elapsed_s": 12.452689599944279,
+  "torch": "2.15.0+cpu",
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "torch": "2.15.0+cpu",
+    "psutil": "7.2.2",
+    "matplotlib": "3.11.2"
+  },
+  "cpu_probe": {
+    "parameters": 118485,
+    "record_tensor_count": 100,
+    "n_time": 128,
+    "output_shape": [
+      1,
+      1,
+      128,
+      128
+    ],
+    "single_forward_s": 0.016125600086525083,
+    "process_rss_mib": 393.55078125
+  },
+  "calibration_status": "one fixture group gives vacuous [0,h] intervals; physical calibration unvalidated",
+  "accuracy_claim": "none",
+  "checkpoint_sha256": "783d61d7ee8b3c66b0b06798e19d21bda42be029dd31f01dc935c9ebdc252134"
+}

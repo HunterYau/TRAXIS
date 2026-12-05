@@ -1,0 +1,30 @@
+test_conformal_quantile_grouping_clipping_and_holdouts (test_reconstruction.ReconstructionTests.test_conformal_quantile_grouping_clipping_and_holdouts) ... ok
+test_domain_units_hash_and_unavailable_checks (test_reconstruction.ReconstructionTests.test_domain_units_hash_and_unavailable_checks) ... ok
+test_ensemble_variance_law (test_reconstruction.ReconstructionTests.test_ensemble_variance_law) ... ok
+test_independent_groups_geometry_and_duplicate_recordings (test_reconstruction.ReconstructionTests.test_independent_groups_geometry_and_duplicate_recordings) ... ok
+test_instance_association_not_list_order (test_reconstruction.ReconstructionTests.test_instance_association_not_list_order) ... ok
+test_known_map_errors (test_reconstruction.ReconstructionTests.test_known_map_errors) ... ok
+test_known_overlap_and_empty (test_reconstruction.ReconstructionTests.test_known_overlap_and_empty) ... ok
+test_masked_loss_known_gradient_and_no_surrogate_depth (test_reconstruction.ReconstructionTests.test_masked_loss_known_gradient_and_no_surrogate_depth) ... ok
+test_missing_baseline_and_zero_waveform_are_not_unavailable (test_reconstruction.ReconstructionTests.test_missing_baseline_and_zero_waveform_are_not_unavailable) ... ok
+test_missing_labels_nan_zero_gradient (test_reconstruction.ReconstructionTests.test_missing_labels_nan_zero_gradient) ... ok
+test_nested_subsets_and_invalid_budget (test_reconstruction.ReconstructionTests.test_nested_subsets_and_invalid_budget) ... ok
+test_nonzero_instance_dimensions_and_depth (test_reconstruction.ReconstructionTests.test_nonzero_instance_dimensions_and_depth) ... ok
+test_output_bounds_and_both_aggregators (test_reconstruction.ReconstructionTests.test_output_bounds_and_both_aggregators) ... ok
+test_output_cannot_touch_simulation_directory (test_reconstruction.ReconstructionTests.test_output_cannot_touch_simulation_directory) ... ok
+test_overlap_unknown_is_not_perfect (test_reconstruction.ReconstructionTests.test_overlap_unknown_is_not_perfect) ... ok
+test_padding_permutation_nan_and_full_scan (test_reconstruction.ReconstructionTests.test_padding_permutation_nan_and_full_scan) ... ok
+test_pretraining_and_same_target_subsets_plan (test_reconstruction.ReconstructionTests.test_pretraining_and_same_target_subsets_plan) ... ok
+test_read_only_existing_bank_adapter (test_reconstruction.ReconstructionTests.test_read_only_existing_bank_adapter) ... ok
+test_real_forward_backward_and_checkpoint (test_reconstruction.ReconstructionTests.test_real_forward_backward_and_checkpoint) ... ok
+test_research_rejects_fixtures_and_debug_large_run (test_reconstruction.ReconstructionTests.test_research_rejects_fixtures_and_debug_large_run) ... ok
+test_scale_train_only (test_reconstruction.ReconstructionTests.test_scale_train_only) ... ok
+test_sparse_reader_does_not_open_hidden_record_or_labels (test_reconstruction.ReconstructionTests.test_sparse_reader_does_not_open_hidden_record_or_labels) ... ok
+test_surrogate_labels_cannot_be_depth (test_reconstruction.ReconstructionTests.test_surrogate_labels_cannot_be_depth) ... ok
+test_transfer_ancestors_cannot_use_target_holdouts (test_reconstruction.ReconstructionTests.test_transfer_ancestors_cannot_use_target_holdouts) ... ok
+test_volume_thickness_and_missed_metrics (test_reconstruction.ReconstructionTests.test_volume_thickness_and_missed_metrics) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 3.580s
+
+OK

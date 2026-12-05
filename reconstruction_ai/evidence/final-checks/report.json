@@ -1,0 +1,317 @@
+{
+  "branch": "research/ai-reconstruction-v2",
+  "base": "54a25d9d12216871bba2a4ec1c1cecec3814b226",
+  "tests": 25,
+  "failures": 0,
+  "errors": 0,
+  "test_elapsed_and_audit_s": 5.8767484000418335,
+  "protected": {
+    "base": "54a25d9d12216871bba2a4ec1c1cecec3814b226",
+    "protected_files": 1389,
+    "changed_protected_files": [],
+    "outside_allowlist": [],
+    "simulation_imports": [],
+    "passed": true,
+    "simulation_runtime_regression_measured": false
+  },
+  "selected_source_files": [
+    {
+      "path": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\outputs\\pzt-development\\pzt-randomization-reference-20261111\\cache\\11d632c9522815cccc63e52ad0688df98d404c62600cd13f85fcaf30b31e8a13.npz",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\outputs\\pzt-development\\pzt-randomization-reference-20261111\\cache\\2369d714aad9766b6f2a3007433ae73c1878d394aafd240a3f0d2d658e08d4d9.npz",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\outputs\\pzt-development\\pzt-randomization-reference-20261111\\cache\\2380bdf825094d94faab3c945321af4b92a29173164a9375daa9edd249c2595d.npz",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\outputs\\pzt-development\\pzt-randomization-reference-20261111\\cache\\26722e7699e5b83f81c5b27051a97ec6c111d0ef3a7770115e04924aaa3887bf.npz",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\outputs\\pzt-development\\pzt-randomization-reference-20261111\\cache\\347b2b3a056a82da705202c71dcdcf9f5fbc399023607f0d31124e45b224ff83.npz",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\outputs\\pzt-development\\pzt-randomization-reference-20261111\\cache\\47e87a3756547711502c09075e5c8db5be6392a7404a4f6daeed5ee09806c6de.npz",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\outputs\\pzt-development\\pzt-randomization-reference-20261111\\cache\\501c2af87a19bcf339c375926b421d8ede8ba335db7bd729d6e35ac5162685cf.npz",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\outputs\\pzt-development\\pzt-randomization-reference-20261111\\cache\\63520f37bb7fe5f68dacd367c7bafb8f2cf8afcd61b393f31543d69fd1bf3906.npz",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\outputs\\pzt-development\\pzt-randomization-reference-20261111\\cache\\6b54feef30c4071050f1df9bfc1055d37e316ae3a38b56b567526e7ed32094d1.npz",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\outputs\\pzt-development\\pzt-randomization-reference-20261111\\cache\\7826922a36760d13dded1e67dbb8fbb22748c110d2259aee44d51fbcfd24a3a9.npz",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\outputs\\pzt-development\\pzt-randomization-reference-20261111\\cache\\79f83a19e920392839ad1a7b606939a98c2d9b8004957841c0682c33cf2f5bba.npz",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\outputs\\pzt-development\\pzt-randomization-reference-20261111\\cache\\7c6669d6186f230a2f9406ad68ed15bb11961bb297486df3dd1d9de624cee642.npz",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\outputs\\pzt-development\\pzt-randomization-reference-20261111\\cache\\8df0d7723a71131f095bbac7b9bb871c169413fb0ceb72e50f7a3d4dc9f5d05f.npz",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\outputs\\pzt-development\\pzt-randomization-reference-20261111\\cache\\943ced78c4647bacd64f5e484d58092236abf5f22781ed718550b8c881aedb00.npz",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\outputs\\pzt-development\\pzt-randomization-reference-20261111\\cache\\ae5fedd839dbb1123934d7be00d4bd0f5b89ad518fa558448a638a05b000972b.npz",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\outputs\\pzt-development\\pzt-randomization-reference-20261111\\cache\\b2f28aceb7f8ddc652473a58798ca17b28bbd81abe08e6fd793a75398e6ab6b9.npz",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\outputs\\pzt-development\\pzt-randomization-reference-20261111\\cache\\b693894752dba8060884b14a8700459bb79d6b91de8865637866dff9fa516151.npz",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\outputs\\pzt-development\\pzt-randomization-reference-20261111\\cache\\bbd6ad20f16d036c0e4b2f64ed050a322f3f77f135eabf5896b12058272ff582.npz",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\outputs\\pzt-development\\pzt-randomization-reference-20261111\\cache\\c74a172405378d7bc62713c00fa78ed7e33833a2c8c31a2aa2b408946bead2a6.npz",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\outputs\\pzt-development\\pzt-randomization-reference-20261111\\cache\\ea0e846993607dfe048cdd6550f337188f6e8098050fa0556465e0229d83edb7.npz",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\outputs\\pzt-development\\pzt-randomization-reference-20261111\\cache\\ec7d13a4d168b80f9d6ae95a17b312590abac63039c7469f0f97e66a3674590d.npz",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\outputs\\runpod-results\\lts-six-frequency-20261124T211750130998Z\\lts-005\\normal-broadband\\100khz\\waveforms.npz",
+      "unchanged": true
+    }
+  ],
+  "existing_files_modified_or_deleted": [],
+  "new_ai_files": [
+    {
+      "path": "reconstruction_ai/.gitignore",
+      "sha256": "7ebcc439aeff8dc92c2234d46eac0494551776c42a7486e990a7c61013a88bfd",
+      "bytes": 36
+    },
+    {
+      "path": "reconstruction_ai/__init__.py",
+      "sha256": "b59fbb7f52650875b742f0a0c508755ccdd29f49388bb6be2b9a2ec082ea470d",
+      "bytes": 103
+    },
+    {
+      "path": "reconstruction_ai/__main__.py",
+      "sha256": "3a052f30edd6f213695d297aa85794c086ca5252c48207b9b54ebd9da17b9ec5",
+      "bytes": 2889
+    },
+    {
+      "path": "reconstruction_ai/adapters.py",
+      "sha256": "7c768b84ffd6d25fda9196411887a3758a43f2645a5c66e55f7d555792354975",
+      "bytes": 4362
+    },
+    {
+      "path": "reconstruction_ai/aggregate.py",
+      "sha256": "a33b2f5953a3200df7cff58d767239cad0a78b000df63be8ce4be60b9f727dbe",
+      "bytes": 3315
+    },
+    {
+      "path": "reconstruction_ai/audit.py",
+      "sha256": "fa30dfd37b3af3ee5c3f2eb1ea40eb05a326716ed4f4a1440a9f4912b273eb9a",
+      "bytes": 2959
+    },
+    {
+      "path": "reconstruction_ai/configs/debug.json",
+      "sha256": "83d94d1ea5584f1ac284afb76e5e5652ca6ff7d321f921f07cbc0695f2fe88b0",
+      "bytes": 355
+    },
+    {
+      "path": "reconstruction_ai/configs/future-target.json",
+      "sha256": "6bc80dced26908d2328f1bf48cfbf058cfd1d47438882d6ed8972998185424e8",
+      "bytes": 450
+    },
+    {
+      "path": "reconstruction_ai/data.py",
+      "sha256": "d16b7f93e3f1c2dcec80c60e254b949e40e22df56b2e757b6b27dd1e3a891565",
+      "bytes": 11443
+    },
+    {
+      "path": "reconstruction_ai/DATASETS.md",
+      "sha256": "46a27cf210c47af3dd77592f8ed213d13b2c1387d6b41c398ac03025722f9fd0",
+      "bytes": 13306
+    },
+    {
+      "path": "reconstruction_ai/DEVELOPMENT_REPORT.md",
+      "sha256": "e41d0482772e71bb81e5ded56644b886bda08ba646110b9b0c0e6ac89c1ce7e5",
+      "bytes": 9524
+    },
+    {
+      "path": "reconstruction_ai/evaluate.py",
+      "sha256": "d8d20de393126a0bd06b663395545b6fd2f81ee0096f3212b7b86cc458603288",
+      "bytes": 10504
+    },
+    {
+      "path": "reconstruction_ai/evidence/debug-failures.json",
+      "sha256": "c186ba43a6f9a437d36ae1213803276d74e4939c531bc9289d8711d0c332f593",
+      "bytes": 653
+    },
+    {
+      "path": "reconstruction_ai/evidence/local-data-inventory.json",
+      "sha256": "0ff9b4567dea42749d160b9014827b2bfa867365c9808558b7ab5dad79509f5d",
+      "bytes": 15141
+    },
+    {
+      "path": "reconstruction_ai/evidence/protected-before.json",
+      "sha256": "68b806ec0edccc858e03686b7315e30a25a37373c750fb0923db102fb6cecda2",
+      "bytes": 306462
+    },
+    {
+      "path": "reconstruction_ai/evidence/unit-tests.json",
+      "sha256": "6e14e2e4f7f53c7fc6bdc52c9c6568c6fdc386c224a34ef216d9ab819f8c68e3",
+      "bytes": 139
+    },
+    {
+      "path": "reconstruction_ai/evidence/verification-v2/fixture-learning-curve.png",
+      "sha256": "af481bc6889304d409882fbfe746ecdb8d818e96ee641eb2d6b09b642279c9cf",
+      "bytes": 23239
+    },
+    {
+      "path": "reconstruction_ai/evidence/verification-v2/fixture-measurement-curve.png",
+      "sha256": "edd79eb7d342397f2223ff9c0dd1319879fd6b515e2ce663552884533d87108a",
+      "bytes": 24198
+    },
+    {
+      "path": "reconstruction_ai/evidence/verification-v2/fixture-reconstruction.png",
+      "sha256": "6473097e5ff26d47dc5e5d9791755bbf96ad603b762e17480035681e66c464fd",
+      "bytes": 35027
+    },
+    {
+      "path": "reconstruction_ai/evidence/verification-v2/protected-after.json",
+      "sha256": "381bd711d3a9964b65a24bcb03d6c1e0ed80cc80d8ed55f6feb438bc84cbc846",
+      "bytes": 248
+    },
+    {
+      "path": "reconstruction_ai/evidence/verification-v2/unit-tests.json",
+      "sha256": "9ad3e451ceb931c1007a06881bcaacbc2ea1cda0c1ccef550eba691e7c13c80b",
+      "bytes": 142
+    },
+    {
+      "path": "reconstruction_ai/evidence/verification-v2/verification.json",
+      "sha256": "5ed7154a5a8676fd147e3e3bfb150629fa782326c52faf408aed266f2c958640",
+      "bytes": 2870
+    },
+    {
+      "path": "reconstruction_ai/evidence/verification-v3/fixture-learning-curve.png",
+      "sha256": "b0a14f4e3f3729cea8604faaf644b0ff5aad7b3ed39b2ceeaf98d1391f577196",
+      "bytes": 27140
+    },
+    {
+      "path": "reconstruction_ai/evidence/verification-v3/fixture-measurement-curve.png",
+      "sha256": "69e9545a2f1766e5c21062010590dfe308185b3f2f3f212b88ff830409c9abf6",
+      "bytes": 23612
+    },
+    {
+      "path": "reconstruction_ai/evidence/verification-v3/fixture-reconstruction.png",
+      "sha256": "c98fac3e3dd06c4089fa6b098b97faefc9811d884e739932cc79cd54571db549",
+      "bytes": 37763
+    },
+    {
+      "path": "reconstruction_ai/evidence/verification-v3/protected-after.json",
+      "sha256": "381bd711d3a9964b65a24bcb03d6c1e0ed80cc80d8ed55f6feb438bc84cbc846",
+      "bytes": 248
+    },
+    {
+      "path": "reconstruction_ai/evidence/verification-v3/unit-tests.json",
+      "sha256": "952b222bb8d744ca14d352c701325a3e19c9f85943341105deef039d22b45eb6",
+      "bytes": 142
+    },
+    {
+      "path": "reconstruction_ai/evidence/verification-v3/verification.json",
+      "sha256": "6de92d0d2f14ed3e777a1aec2189a3c0dacbf80c69cb0f30a3bfe8b2cd1ea99c",
+      "bytes": 2862
+    },
+    {
+      "path": "reconstruction_ai/final_checks.py",
+      "sha256": "adcb0ee12e4db4e0491e40fdf7a0f648c26e10a3f9da0e18c6b02b8d273cc658",
+      "bytes": 2163
+    },
+    {
+      "path": "reconstruction_ai/fixtures.py",
+      "sha256": "4ebb52e6aa1040c72cbdc8b4946f35206fdf15028d53d7eec6d69de53f1cd2e0",
+      "bytes": 2590
+    },
+    {
+      "path": "reconstruction_ai/inventory.py",
+      "sha256": "fddc590d7185c69420a18402a24b46c3e488dad3e81746bcf9eb9e921f41d12c",
+      "bytes": 3095
+    },
+    {
+      "path": "reconstruction_ai/metrics.py",
+      "sha256": "22a7df6bbd6ae4912ba70b58f8d19c7cadb3d0b7dd454170e4798e30923f93a8",
+      "bytes": 6460
+    },
+    {
+      "path": "reconstruction_ai/model.py",
+      "sha256": "89b836e89f4ed51f3a816c29c53bd27d5b567d3124fe79e9fa50cd7d055d7b92",
+      "bytes": 9733
+    },
+    {
+      "path": "reconstruction_ai/plan.py",
+      "sha256": "51e44990bd7c4f038d64676a408ef8bc1b6c983868da28f0ed9a8861ee0f7b7f",
+      "bytes": 3336
+    },
+    {
+      "path": "reconstruction_ai/README.md",
+      "sha256": "b03bb3d635509412a9bbde8978bac21d2e7c4fe4eb4c428715a3ae130cbd1b99",
+      "bytes": 16826
+    },
+    {
+      "path": "reconstruction_ai/requirements.txt",
+      "sha256": "b072d4baa18385bf979eda116382a4d927d3cfafb743d73cb035dfeda806610f",
+      "bytes": 144
+    },
+    {
+      "path": "reconstruction_ai/setup_environment.py",
+      "sha256": "d663948da722b0bcb6259855673590e4732404d8e0667092baff3b69c4549adb",
+      "bytes": 954
+    },
+    {
+      "path": "reconstruction_ai/tests/test_reconstruction.py",
+      "sha256": "b3bd3f3794af538bc69e43906f5313316251c0d711a8766eb647735ca24d48e2",
+      "bytes": 16258
+    },
+    {
+      "path": "reconstruction_ai/train.py",
+      "sha256": "5fbe0e67b07fe396bc4093d0b7d7280c7f6c5c7933f0f6ab88124a4d96cfab4f",
+      "bytes": 14822
+    },
+    {
+      "path": "reconstruction_ai/uncertainty.py",
+      "sha256": "f115aa5262c87c429807c1e8aa015df70d00e879e112e81dd3f2f7cce6e426a1",
+      "bytes": 3857
+    },
+    {
+      "path": "reconstruction_ai/verify.py",
+      "sha256": "88b56ee8a1b7797046603aa1a79f7a3f592a8f2631f2983d856ff28a8d231a66",
+      "bytes": 5991
+    }
+  ],
+  "other_worktrees_accessed_by_this_check": false,
+  "passed": true
+}

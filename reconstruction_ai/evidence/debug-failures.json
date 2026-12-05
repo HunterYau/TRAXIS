@@ -1,0 +1,16 @@
+[
+  {
+    "attempt": "initial unit checks",
+    "tests_run": 19,
+    "passed": 18,
+    "error": "NumPy rejects unary minus on a Boolean array in instance matching",
+    "resolution": "convert threshold indicators to float; all 19 tests then passed"
+  },
+  {
+    "attempt": "runs/verification",
+    "optimizer_updates_executed": 4,
+    "error": "pretrained initialization erroneously treated source-validation groups as target holdouts",
+    "resolution": "check against genuine target holdouts and geometry IDs; retain source-validation lineage for later evaluation checks",
+    "retained_partial_artifacts": "reconstruction_ai/runs/verification"
+  }
+]

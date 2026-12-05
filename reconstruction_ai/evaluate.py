@@ -1,0 +1,175 @@
+"""Frozen, nonadaptive measurement and training-size evaluation artifacts."""
+import json
+import os
+from pathlib import Path
+import time
+
+import numpy as np
+import psutil
+import torch
+
+from .audit import sha
+from .data import Dataset, get_scale
+from .metrics import evaluate
+from .train import ai_output, load_checkpoint, save_json
+from .uncertainty import conformal_from_scores, intervals, predict
+
+
+def arrays(prediction):
+    return {k: v.detach().cpu().numpy()[0,0] for k,v in prediction.items()}
+
+
+def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10, 25, 50, 100, "full"),
+                 seeds=(11, 23, 47), calibration_path=None, alpha=.1, threshold=.5, min_iou=.1, mc_passes=1):
+    torch.set_num_threads(1)
+    dataset = Dataset(manifest)
+    if split not in ("validation", "uncertainty_calibration", "test", "physical_holdout"):
+        raise ValueError("evaluate only declared holdout/development splits")
+    loaded = [load_checkpoint(p) for p in checkpoints]
+    models, metas = [x[0] for x in loaded], [x[1] for x in loaded]
+    if any(m["model_config"] != metas[0]["model_config"] or m["scales"] != metas[0]["scales"] for m in metas):
+        raise ValueError("ensemble members need the same architecture and frozen normalization")
+    used = set().union(*(set(m["provenance"]["training_groups"]) | set(m["provenance"].get("pretraining_groups",[])) for m in metas))
+    tuned = set().union(*(set(m["provenance"]["validation_groups"]) for m in metas))
+    samples = dataset.select(split)
+    if not samples:
+        raise ValueError("no requested evaluation specimens")
+    if any(s["group_id"] in used or (split != "validation" and s["group_id"] in tuned) for s in samples):
+        raise ValueError("evaluation specimen was used for training or model selection")
+    used_geometry = set().union(*(set(m["provenance"]["training_geometry_ids"]) | set(m["provenance"].get("pretraining_geometry_ids",[])) for m in metas))
+    tuned_geometry = set().union(*(set(m["provenance"]["validation_geometry_ids"]) for m in metas))
+    if any(s["geometry_id"] in used_geometry or (split != "validation" and s["geometry_id"] in tuned_geometry) for s in samples):
+        raise ValueError("evaluation geometry was used for training or selection")
+    if any(s["damage_kind"] != "material_loss" for s in samples):
+        raise ValueError("quantitative evaluation requires genuine material-loss labels")
+    out = ai_output(output)
+    if out.exists():
+        raise FileExistsError("use a fresh evaluation directory")
+    calibration = json.loads(Path(calibration_path).read_text()) if calibration_path else None
+    checkpoint_hashes = [sha(p) for p in checkpoints]
+    if calibration is not None:
+        if calibration["checkpoint_sha256"] != checkpoint_hashes or calibration["mc_passes"] != mc_passes:
+            raise ValueError("calibration belongs to different model/pass settings")
+        if set(calibration["groups"]) & {s["group_id"] for s in samples}:
+            raise ValueError("calibration and evaluation groups must be independent")
+    out.mkdir(parents=True)
+    save_json(out / "provenance.json", {"manifest_sha256": sha(manifest), "checkpoint_sha256": checkpoint_hashes,
+              "split": split, "budgets": list(budgets), "seeds": list(seeds), "mc_passes": mc_passes,
+              "footprint_threshold": threshold, "matching_min_iou": min_iou,
+              "calibration_sha256": sha(calibration_path) if calibration_path else None,
+              "training_group_count": len(metas[0]["provenance"]["training_groups"]),
+              "training_seeds": [m["train_config"]["seed"] for m in metas],
+              "aggregation": metas[0]["model_config"]["aggregation"],
+              "fixture_only": any(m["provenance"]["fixture_only"] for m in metas)})
+    rows, skipped, scores = [], [], {}
+    shape = (models[0].config.output_size,)*2
+    for si, s in enumerate(samples):
+        labels_t = dataset.labels(s, shape)
+        labels = {k: (v[0].numpy()[0,0], v[1].numpy()[0,0]) for k,v in labels_t.items()}
+        for budget in budgets:
+            available = sum(r["valid"] for r in s["records"])
+            if budget != "full" and int(budget) > available:
+                skipped.append({"sample_id": s["id"], "budget": budget, "reason": "insufficient available measurements"})
+                continue
+            for seed in seeds[:1] if budget == "full" else seeds:
+                indices = dataset.indices(s, budget, seed)
+                obs = dataset.observe(s, indices, get_scale(metas[0]["scales"], s))
+                torch.manual_seed(seed)
+                begin = time.perf_counter()
+                prediction = arrays(predict(models, obs, mc_passes))
+                elapsed = time.perf_counter()-begin
+                if calibration is not None:
+                    if str(budget) not in calibration["budgets"]:
+                        raise ValueError("this measurement budget was not covered by calibration")
+                    prediction["lower_mm"], prediction["upper_mm"] = intervals(prediction, calibration, s["plate_m"][2]*1000)
+                row = {"sample_id": s["id"], "group_id": s["group_id"], "budget": str(budget), "count": len(indices),
+                       "seed": seed, "indices": indices.tolist(), "inference_s": elapsed,
+                       "rss_mib": psutil.Process().memory_info().rss/1024**2,
+                       "metrics": evaluate(prediction, labels, s["plate_m"], threshold, min_iou)}
+                rows.append(row)
+                stem = f"case-{si:04d}-budget-{budget}-seed-{seed}"
+                np.savez_compressed(out / (stem+".npz"), **prediction,
+                                    **{f"truth_{k}": v[0] for k,v in labels.items()},
+                                    **{f"valid_{k}": v[1] for k,v in labels.items()})
+                fixture_only=any(m["provenance"]["fixture_only"] for m in metas)
+                plot_maps(out / (stem+".png"), prediction, labels, s["plate_m"],fixture_only=fixture_only)
+                if split == "uncertainty_calibration" and "depth_mm" in labels:
+                    truth, valid = labels["depth_mm"]
+                    if not np.all(valid):
+                        raise ValueError("simultaneous calibration requires complete depth labels")
+                    std = np.maximum(np.sqrt(prediction["total_variance_mm2"].clip(0)), .01)
+                    score = float((np.abs(prediction["depth_mm"]-truth)/std).max())
+                    scores[s["group_id"]] = max(score, scores.get(s["group_id"], 0.))
+    with (out / "metrics.jsonl").open("x") as f:
+        for row in rows:
+            f.write(json.dumps(row, allow_nan=False)+"\n")
+    save_json(out / "skipped.json", skipped)
+    if split == "uncertainty_calibration":
+        calibration = conformal_from_scores(scores, alpha=alpha)
+        calibration.update({"checkpoint_sha256": checkpoint_hashes, "mc_passes": mc_passes,
+                            "budgets": sorted({r["budget"] for r in rows}),
+                            "subset_seeds": list(seeds), "manifest_sha256": sha(manifest)})
+        save_json(out / "calibration.json", calibration)
+    plot_budget_curve(out / "measurement-curve.png", rows,fixture_only=any(m["provenance"]["fixture_only"] for m in metas))
+    return rows
+
+
+def plot_maps(path, pred, labels, plate,fixture_only=False):
+    os.environ["MPLCONFIGDIR"] = str(Path(__file__).parent / "runs/matplotlib-cache")
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig, axes = plt.subplots(1, 4, figsize=(12,3), constrained_layout=True)
+    if fixture_only: fig.suptitle("Random plumbing fixture; no reconstruction-accuracy claim",fontsize=11)
+    truth = labels.get("depth_mm")
+    maps = [truth[0] if truth else np.full_like(pred["depth_mm"], np.nan), pred["depth_mm"],
+            np.abs(pred["depth_mm"]-truth[0]) if truth else np.full_like(pred["depth_mm"], np.nan),
+            np.sqrt(pred["total_variance_mm2"])]
+    if truth:
+        maps[0] = np.where(truth[1], maps[0], np.nan)
+        maps[2] = np.where(truth[1], maps[2], np.nan)
+    for ax, values, title in zip(axes, maps, ("True loss (mm)", "Predicted loss (mm)", "Absolute error (mm)", "Predictive std (mm)")):
+        image = ax.imshow(values, origin="lower", extent=[0,plate[0]*1000,0,plate[1]*1000], vmin=0,
+                          vmax=plate[2]*1000 if "loss" in title else None)
+        ax.set_title(title); ax.set_xlabel("x (mm)"); ax.set_ylabel("y (mm)")
+        fig.colorbar(image, ax=ax, shrink=.7)
+    fig.savefig(path, dpi=120)
+    plt.close(fig)
+
+
+def plot_budget_curve(path, rows,fixture_only=False):
+    os.environ["MPLCONFIGDIR"] = str(Path(__file__).parent / "runs/matplotlib-cache")
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    grouped = {}
+    for r in rows:
+        value = r["metrics"].get("material_loss_whole_known", {}).get("mae_mm")
+        if value is not None:
+            grouped.setdefault(r["count"], {}).setdefault(r["group_id"], []).append(value)
+    fig, ax = plt.subplots(figsize=(5,3), constrained_layout=True)
+    if fixture_only: fig.suptitle("Random fixture; no physical accuracy claim",fontsize=10)
+    for n, groups in sorted(grouped.items()):
+        vals = np.array([np.mean(v) for v in groups.values()])
+        ax.errorbar(n, vals.mean(), yerr=vals.std(), marker="o", color="tab:blue")
+    ax.set(xlabel="Acquired measurements", ylabel="Loss-map MAE (mm)", title="Group means; bars show group standard deviation")
+    fig.savefig(path, dpi=120)
+    plt.close(fig)
+
+
+def plot_learning(run):
+    os.environ["MPLCONFIGDIR"] = str(Path(__file__).parent / "runs/matplotlib-cache")
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    run = Path(run)
+    rows = [json.loads(x) for x in (run / "history.jsonl").read_text().splitlines()]
+    fig, ax = plt.subplots(figsize=(5,3), constrained_layout=True)
+    if json.loads((run/"config.json").read_text())["provenance"]["fixture_only"]:
+        fig.suptitle("Random fixture; software debugging only",fontsize=10)
+    ax.plot([r["step"] for r in rows], [r["training_loss"] for r in rows], label="Training")
+    val = [r for r in rows if "validation_loss" in r]
+    ax.plot([r["step"] for r in val], [r["validation_loss"] for r in val], label="Validation")
+    ax.set(xlabel="Optimizer step", ylabel="Loss"); ax.legend()
+    fig.savefig(run / "learning-curve.png", dpi=120)
+    plt.close(fig)
