@@ -1,0 +1,1005 @@
+{
+  "document_id": "1sER_SaOLuuthx7hU7C40QxHHgPvBV71T_ILr1cGGZl8",
+  "document_url": "https://docs.google.com/document/d/1sER_SaOLuuthx7hU7C40QxHHgPvBV71T_ILr1cGGZl8/edit",
+  "document_title": "Science Log Info",
+  "tab_id": "t.0",
+  "previous_revision_id": "AHj4eMRQ9Z3bJmtyOuEJD_n9TlES2W6uP15hK9GKMipMfuHrloRaqVe2rCa-lt-fqyka8qlT2wyXQgF-FJ7NgdZDMy7URpopybsQxZdMxAU",
+  "previous_end_index": 883030,
+  "code_commit": "926002cea8bfb4ec2e54278065f885eea426ddca",
+  "github_branch": "research/defect-unified-transient",
+  "scope": "Catch-up November 27 through December 4; supporting science information only",
+  "text_blocks": [
+    {
+      "style": "NORMAL_TEXT",
+      "text": "",
+      "links": []
+    },
+    {
+      "style": "HEADING_1",
+      "text": "Defect physics, numerical accuracy and solver optimization — November 27–December 4, 2026",
+      "links": []
+    },
+    {
+      "style": "HEADING_2",
+      "text": "Coverage and interpretation",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Record added December 4, 2026. This continues the November 24–26 entry and covers the subsequent committed research through 926002c, including prerequisite work that had remained uncommitted until that preservation commit. This document is supporting information for a later formal science log, not the formal journal itself.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Results below distinguish mathematical identities, local component measurements, conditional numerical bounds, historical production preparations and projected H100 performance. The later defect-accuracy and optimization investigations did not run a full production plate or a shortened production-plate transient, and did not connect to RunPod. A 350-microsecond duration does not make a small coupon a full-plate test. No experimental calibration, fitted phase correction, amplitude correction or dataset-generation acceptance is implied.",
+      "links": []
+    },
+    {
+      "style": "HEADING_2",
+      "text": "Earlier spectral solver acceleration and GLL mass diagnosis",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "On research/spectral-solver-optimization, separate exact adapters retained mapped aluminum actions, grouped PZT/electrical operations, consistent-mass thickness condensation, persistent buffers and cached native CUDA Graph solves. The initial exact adapter reduced tested component operation-pair cost by about 23–24% relative to the preceding batched version. These were local component gains, not measured full-plate savings.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "The GLL diagonal PZT mass discrepancy of approximately 1.24–1.48% was traced to a real change in mass quadrature and initial acceleration. In-plane and through-thickness lumping both contributed; this was not evidence that every receiver waveform has that percentage error. Directionally blended mass could satisfy the provisional 1% gate in tested windows, but an exact parallel interface reduction recovered about 69–70% of the GLL mass-operation saving without changing the consistent-mass model. GLL/hybrid implementations were preserved as experimental alternatives.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Evidence: GLL discrepancy and remedies.",
+      "links": [
+        {
+          "text": "GLL discrepancy and remedies",
+          "url": "https://github.com/HunterYau/TRAXIS/blob/926002cea8bfb4ec2e54278065f885eea426ddca/docs/gll-mass-remedies.md"
+        }
+      ]
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "The next exact sparse PZT core used implicit electrical elimination instead of a dense global electrical Schur matrix. Eligible PZT kernels improved about 4–5 times. A small regional full/local operator pair improved 11.7% beyond its preceding best, or 2.86 times relative to an older batched implementation. Exact 6-by-6-by-3 tensor evaluation remained a lower-memory alternative. A proposed alternative mass scheduling reduced storage but was slower.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Professional-software research covered CIVA, COMSOL, Salvus, SeisSol, Pogo, MFEM and Devito. Their published architectures motivated tensor operations, sparse assembly, local stepping and memory reuse; none of their advertised speedups was transferred to TRAXIS. Strict algebraic lazy activation had little long-record benefit because discrete support filled rapidly. Arbitrary physical travel-time cutoffs were not treated as exact support. An aligned six-stress aluminum specialization later saved about 6% of host work but only about 0.5–1% of complete coupled work; node-centered and derivative-jump alternatives were exact but slower.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Evidence: Advanced wave optimization.",
+      "links": [
+        {
+          "text": "Advanced wave optimization",
+          "url": "https://github.com/HunterYau/TRAXIS/blob/926002cea8bfb4ec2e54278065f885eea426ddca/docs/advanced-wave-optimization.md"
+        }
+      ]
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Evidence: Structured operators and temporal-workload research.",
+      "links": [
+        {
+          "text": "Structured operators and temporal-workload research",
+          "url": "https://github.com/HunterYau/TRAXIS/blob/926002cea8bfb4ec2e54278065f885eea426ddca/docs/structured-time-workload-research.md"
+        }
+      ]
+    },
+    {
+      "style": "HEADING_2",
+      "text": "Earlier time integration and PZT convergence preparation",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "The earlier fourth-order/LTS research compared cost at comparable voltage accuracy rather than equal step size. In one 531-DOF bonded fixture, a separately derived degree-three fourth-moment Chebyshev local filter at 94 ns produced 0.02664% worst fixed-load voltage error and 0.02908% over twelve S0/A0 frequency cases for 350 microseconds. Estimated GPU cost was 39.60 ms per simulated microsecond versus 44.63 for plain fourth order, a component-only 1.127-times advantage. Those steps and gains do not transfer automatically to the later three-dimensional consistent-mass defective plate.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Published modified-equation LTS4, stabilized LTS2 at several ratios, alternative polynomial filters and multilevel possibilities remained separately selectable. More local stages often increased cost; an extra local action could negate a larger step. Thickness IMEX and major DG, Fourier, hybrid-modal or layerwise replacements were not silently substituted for the established formulation.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Evidence: Fourth-order accuracy-matched research.",
+      "links": [
+        {
+          "text": "Fourth-order accuracy-matched research",
+          "url": "https://github.com/HunterYau/TRAXIS/blob/926002cea8bfb4ec2e54278065f885eea426ddca/docs/fourth-order-lts-research.md"
+        }
+      ]
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "The intact PZT convergence workflow received a separate full-plate executor with exact-lts, retained reference-lts, plain4 and cheb4 choices, broadband reconstruction, progress, checkpointing and hardware budgets. A subsequent user-requested fixed-step preparation kept two PZT meshes, 6/64/1 and 8/64/1, with the exact stored 9.4-ns coarse / 4.7-ns fine pair and no automatic temporal runs. The unchecked fixed-step version was preserved as historical exploratory work, not a stability certificate.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "The later theoretical-cutoff checker removed the extra 3.8 safety policy: the mathematical upper boundary for the tested second-order effective recurrence is 4. An analytic sufficient bound can accept immediately; otherwise the earlier eligible operator uses two independent numerical starts. A resolved value at or above 4, or a negative deformational mode, stops before propagation and before the next mesh. A conservative bound above 4 is inconclusive rather than proof of instability. Conflicting starts or unresolved residuals halt as unresolved. Acceptable steps are not automatically halved. Hash-matched completed checks/results are reused, and a failure never automatically stops a pod.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Evidence: Optimized PZT convergence preparation.",
+      "links": [
+        {
+          "text": "Optimized PZT convergence preparation",
+          "url": "https://github.com/HunterYau/TRAXIS/blob/926002cea8bfb4ec2e54278065f885eea426ddca/docs/optimized-full-plate-pzt-convergence.md"
+        }
+      ]
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Evidence: Theoretical-cutoff review and halt policy.",
+      "links": [
+        {
+          "text": "Theoretical-cutoff review and halt policy",
+          "url": "https://github.com/HunterYau/TRAXIS/blob/926002cea8bfb4ec2e54278065f885eea426ddca/docs/theoretical-stability-review.md"
+        }
+      ]
+    },
+    {
+      "style": "HEADING_2",
+      "text": "Defect governing equations and genuine missing connections",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "The defect accuracy branch began from a2b6c8f. Source review found that full three-dimensional vector elasticity already permits S0, A0, SH, evanescent fields, diffraction, interference, resonances and mode conversion. These phenomena do not need artificial correction terms; their numerical accuracy depends on geometry, spatial resolution, quadrature, boundaries and actual transducers.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "A genuine missing connection was identified: the older embedded-defect workflow used mechanical force patches and displacement probes, not fully coupled PZT body voltages. Separate coupled references joined three-dimensional piezoelectric mechanics, electrostatics, electrode conditions and complete host/body consistent mass. Passive receiver PZTs also affect scattering through their mass, stiffness and electrical feedback. Displacement-only traces were not relabelled as measured voltage.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Independent FEM and analytical checks addressed constitutive signs, engineering shear, reciprocal force transfer, potential reconstruction, capacitance and exposed traction-free surfaces. Agreement with an independent library under the same quadrature verifies implementation, not continuum accuracy. The coupled reference remained lossless with an ideal bond unless explicitly studying another model. Actual salol properties, cable/source/loading impedances and calibrated broadband losses were not invented.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Evidence: Defect physics audit and governing equations.",
+      "links": [
+        {
+          "text": "Defect physics audit and governing equations",
+          "url": "https://github.com/HunterYau/TRAXIS/blob/926002cea8bfb4ec2e54278065f885eea426ddca/docs/defect-physics-accuracy.md"
+        }
+      ]
+    },
+    {
+      "style": "HEADING_2",
+      "text": "Open-boundary, interface and mesh-error investigations",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Reflecting local boxes were recognized as inadequate references for open-domain scattering. A separate outgoing discrete-waveguide boundary retained discrete evanescent modes. An intact coarse control at 300 kHz reflected 14.57% of A0 power and 10.74% of SH0 power even without a defect or PZT. In-plane refinement reduced those values to 0.03461% and 0.00904%. These were local waveguide results, not production plate errors.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Several controls showed why voltage can change while displacement looks similar. One 50-kHz Q3-to-Q4 comparison changed receiver-body displacement by 4.87%, strain by 62.31% and voltage by 59.60%. Coarse nonmatching nodal ties conserved discrete work yet differed between nodes. Segmented L2 mortar, reversed nested ties and conforming shared-node models were compared while transforming stiffness, full mass and adjoint forces consistently. Mortar alone did not solve insufficient three-dimensional resolution; highly resolved shared-node models became the accuracy reference.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Additional tests checked circular-arc smoothness, mesh transitions, direct mechanical/dielectric/terminal stored energies, synthetic adhesive-volume sensitivity and multiple-defect interactions. A one-Q2-arc-per-quadrant geometry had a 10.721-degree tangent jump; higher geometry order reduced it. The then-production geometry was already much smoother, so that coarse diagnostic was not called a production geometry defect. Two-recess interaction terms reached 0.49–10.79% of the two-defect voltage in the tested fixture, confirming that independent single-defect signals cannot generally just be added.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Evidence: Open-waveguide and accuracy continuation.",
+      "links": [
+        {
+          "text": "Open-waveguide and accuracy continuation",
+          "url": "https://github.com/HunterYau/TRAXIS/blob/926002cea8bfb4ec2e54278065f885eea426ddca/docs/defect-physics-phase2.md"
+        }
+      ]
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Evidence: Contact constraints and spatial-resolution mechanism.",
+      "links": [
+        {
+          "text": "Contact constraints and spatial-resolution mechanism",
+          "url": "https://github.com/HunterYau/TRAXIS/blob/926002cea8bfb4ec2e54278065f885eea426ddca/docs/defect-interface-mechanism.md"
+        }
+      ]
+    },
+    {
+      "style": "HEADING_2",
+      "text": "Sub-1% measurement reference and accuracy closure",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Reference-compatible refinement of the original 6-by-6-by-3.175-mm bonded component achieved at most 0.303% total-voltage and 0.505% defect-induced-voltage differences over 50–300 kHz. Its NCE51 PZT radius was 0.8 mm and thickness 0.2 mm. This small frozen fixture is different from the current 7-mm-diameter full-circle PZT. Its graded Q2 mesh used 24 circumferential cells and strong rim/through-thickness resolution; that configuration was frozen rather than repeatedly altered during optimization.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "A remaining 2.42% local volume-L2 strain-projection difference was assessed using saved fields. The finer edge control changed defect-induced voltage by at most 0.12672%; an unsigned strain-charge-weighted diagnostic that did not rely on cancellation was at most 0.17040%. Intact and recessed total voltages changed at most 0.09985% and 0.25279%. The measurement-focused 1% investigation was closed at f1cb82a with reference 03d712d. This did not certify singular point stresses or every local strain component to 1%.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "The cancellation diagnostic was corrected conceptually: summing absolute nodal g_i*u_i terms is not origin-independent. Element strain-charge contributions and their signed/unsigned integrals were used instead. Open-electrode voltage follows its mechanical source charge divided by capacitance, while net free charge on an ideal open electrode remains zero. Charge contributions, terminal charge and voltage were kept distinct.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Evidence: Reference-compatible resolution transfer.",
+      "links": [
+        {
+          "text": "Reference-compatible resolution transfer",
+          "url": "https://github.com/HunterYau/TRAXIS/blob/926002cea8bfb4ec2e54278065f885eea426ddca/docs/defect-resolution-transfer.md"
+        }
+      ]
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Evidence: Measurement-focused accuracy closure.",
+      "links": [
+        {
+          "text": "Measurement-focused accuracy closure",
+          "url": "https://github.com/HunterYau/TRAXIS/blob/926002cea8bfb4ec2e54278065f885eea426ddca/docs/defect-component-accuracy-closure.md"
+        }
+      ]
+    },
+    {
+      "style": "HEADING_2",
+      "text": "Exact defect acceleration and optional reduced models",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "On the frozen component, exact planar/thickness assembly, implicit electrical elimination and structured consistent-mass inverses produced 29.33-times intact and 18.66-times recessed GPU action speedups against the original expensive component implementation. Maximum defect-induced voltage discrepancy was 5.57e-8%. These large factors have a different baseline from later 3-times or 6-times gains and must not be multiplied together or advertised as full-plate acceleration.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Exact endpoint-plane elimination subsequently reduced retained mass factors and gave further complete-action gains of 1.35 times intact and 1.24 times recessed against da2a85c. A degree-seven smooth-aluminum thickness subspace, response-enriched local PZT bases, correct interface inertia, component-mode synthesis and reduced ports were investigated separately. Naively reducing coordinates and then factoring the coupled mass gave no benefit; an exact reduced-coordinate mass lifting was necessary.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "An early small-coupon PZT reduction achieved 1.50–1.59-times action gains with approximately 0.01814% additional 350-microsecond defect-voltage discrepancy. Frozen fine spatial models were harder. Retained-series discrepancies for HP7, PZT reduction and their combination were approximately 0.082008%, 0.141330% and 0.156522%, while tail-inclusive upper estimates were 0.680462%, 0.735459% and 0.745444%. The last number was a conservative bound, not a directly measured 0.745% waveform difference.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Evidence: First exact frozen-component acceleration.",
+      "links": [
+        {
+          "text": "First exact frozen-component acceleration",
+          "url": "https://github.com/HunterYau/TRAXIS/blob/926002cea8bfb4ec2e54278065f885eea426ddca/docs/defect-solver-optimization.md"
+        }
+      ]
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Evidence: Exact workload reduction and thickness experiments.",
+      "links": [
+        {
+          "text": "Exact workload reduction and thickness experiments",
+          "url": "https://github.com/HunterYau/TRAXIS/blob/926002cea8bfb4ec2e54278065f885eea426ddca/docs/defect-workload-reduction.md"
+        }
+      ]
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Evidence: Mass-compatible local PZT component reduction.",
+      "links": [
+        {
+          "text": "Mass-compatible local PZT component reduction",
+          "url": "https://github.com/HunterYau/TRAXIS/blob/926002cea8bfb4ec2e54278065f885eea426ddca/docs/defect-component-reduction.md"
+        }
+      ]
+    },
+    {
+      "style": "HEADING_2",
+      "text": "Unified transient assembly, condensation and LTS",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "UnifiedDefectSolver and the complete-layout frontend combined all physically present PZTs, host/recess mechanics, sparse electrostatics, exact assembly, GPU execution and broadband output. Interface displacement uses T, forces use its transpose, and consistent inertia uses T-transpose M T. Shared contact verification checks complete Q2 faces rather than isolated coincident nodes. A complete eight-body layout passed static CPU/GPU and contact checks without propagation.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Mass-compatible aluminum LTS retained the nonlocal consistent-mass tails through the M-orthogonal projector P = I - Ec Mcc^-1 Ec-transpose M. Dropping those tails or pretending a nodal mask commutes with mass would change the algorithm. Independent block-coordinate tests agreed in the actual step increment to 1.22e-14 relative, and short source-free energy checks passed. Uniform execution avoided unused projector factors and required one broadband phase; LTS(2) required two. It was not automatically faster.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Causal dynamic condensation and fused modal substeps were implemented as separate transient-compatible component alternatives. Fused modal substeps showed substantial auxiliary-region replay gains, but those are not complete-solver speedups and require a qualified reduced modal region. Causal condensation did not beat the already optimized PZT-only configuration in a later paired test (about 0.979-times). Exact full-coordinate formulations remained the safe reference.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Complete-layout assembly and checked element bounds resolved earlier integration blockers. A 133,623-DOF assembly-only case took 1.553 s with about 0.955 GiB peak process memory. An eight-body action used 2.425 ms in native graphs versus 2.993 ms ordinary GPU execution. The component/frozen references and production settings remained preserved; these checks did not establish production full-plate convergence.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Evidence: Unified transient integration.",
+      "links": [
+        {
+          "text": "Unified transient integration",
+          "url": "https://github.com/HunterYau/TRAXIS/blob/926002cea8bfb4ec2e54278065f885eea426ddca/docs/defect-unified-transient.md"
+        }
+      ]
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Evidence: Complete assembly, mass-compatible LTS and stability.",
+      "links": [
+        {
+          "text": "Complete assembly, mass-compatible LTS and stability",
+          "url": "https://github.com/HunterYau/TRAXIS/blob/926002cea8bfb4ec2e54278065f885eea426ddca/docs/defect-unified-completion.md"
+        }
+      ]
+    },
+    {
+      "style": "HEADING_2",
+      "text": "Independent qualification and the older 32-mode PZT result",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Four methods were independently retimed against an exact small-component reference. Plain fourth order was slower there (about 0.876–0.879-times); Chebyshev and narrow thickness reduction were about neutral. Only local PZT reduction showed a clear 3.179–3.851-times stepping advantage in that particular small fixture. This prompted separate frozen fine-mesh qualification rather than combining methods prematurely.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "The original degree-six/eight-mode PZT basis missed the preferred 0.1% defect-waveform gate. Its resolved 200-kHz S0 discrepancy was about 0.110826%, predominantly from 3–6 MHz natural ringdown rather than carrier-frequency harmonics. Retaining 32 fixed-interface vibration directions, all static contact ports and the existing response patterns restored those dynamics without phase fitting or filtering. The final interior basis had 942 coordinates, not 32.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "For that original frozen geometry only, the degree-six/32-mode model passed 350-microsecond all-frequency S0/A0 receiver qualification with a 0.063885% worst upper estimate. Driven-charge qualification also passed, with a 0.092778% worst defect-induced charge upper estimate. Interface force/reaction, charge reconstruction and mass/stiffness congruence were separately checked. Tighter spectral windows and explicit remainder bounds improved verification without replacing the frozen physical reference. Same-step GPU gains were 1.505 times intact and 1.351 times recessed.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Those are conditional FP64 eigenpair/inertia/static-solve certificates, not interval arithmetic or experimental agreement. The extremely small sufficient step used in that particular old GPU probe was not a new production recommendation. Its older 0.8-mm-radius quarter-symmetry geometry does not certify the current 3.5-mm-radius PZT.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Evidence: Independent method qualification.",
+      "links": [
+        {
+          "text": "Independent method qualification",
+          "url": "https://github.com/HunterYau/TRAXIS/blob/926002cea8bfb4ec2e54278065f885eea426ddca/docs/defect-independent-method-qualification.md"
+        }
+      ]
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Evidence: Frozen fine PZT mode and driven-charge qualification.",
+      "links": [
+        {
+          "text": "Frozen fine PZT mode and driven-charge qualification",
+          "url": "https://github.com/HunterYau/TRAXIS/blob/926002cea8bfb4ec2e54278065f885eea426ddca/docs/fine-pzt-mode-qualification.md"
+        }
+      ]
+    },
+    {
+      "style": "HEADING_2",
+      "text": "Two-mesh defective-plate preparation and original runtime estimate",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "The first inactive H100 convergence package specified one 500-by-500-by-3.175-mm free aluminum plate with one central backside circular recess, diameter 30 mm and depth 1.50 mm. Two top NCE51 transducers, each 7 mm diameter and 0.2 mm thick, were placed at (150,250) and (350,250) mm. The first is driven and the second is open circuit. This is a numerical NCE51 reference, not a calibrated STEMINC/salol experiment.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Exactly two spatial resolutions were prepared. The coarse atlas uses subdivision 4, host layer interfaces 0/1.5/3.175 mm and PZT interfaces 0/0.1/0.2 mm: 42,688 host elements, 430,211 host nodes, 384 elements and 4,005 nodes per PZT, and 1,309,857 mechanical DOFs. The fine atlas uses subdivision 6, host interfaces 0/0.75/1.5/3.175 mm and three equal PZT thickness layers: 143,856 host elements, 1,350,051 host nodes, 1,296 elements and 12,439 nodes per PZT, and 4,114,125 mechanical DOFs. Material constants, physical dimensions, port positions and boundary conditions are identical.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "The full intended record is 350 microseconds, reconstructed at 50, 100, 150, 200, 250 and 300 kHz from one broadband propagation per mesh. There are no automatic intact runs, temporal refinement runs or third spatial mesh. Compatible already-saved intact data can support defect-induced comparisons; absent references do not trigger extra simulations.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "The original eight-hour forecast used assumed 35/105-ms step costs rather than controlled measurements on the actual H100 plate. Historical 277-second broadband results used a different mesh and operator architecture. Neither that earlier duration nor unrelated component speedups were accepted as reliable predictions for this coupled consistent-mass defective plate.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Evidence: Original inactive two-mesh package.",
+      "links": [
+        {
+          "text": "Original inactive two-mesh package",
+          "url": "https://github.com/HunterYau/TRAXIS/blob/926002cea8bfb4ec2e54278065f885eea426ddca/docs/defect-h100-launch-package.md"
+        }
+      ]
+    },
+    {
+      "style": "HEADING_2",
+      "text": "Latest optimization: actual bottlenecks and independent trials",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "The latest phase started from 12e6455 and preserved the physical model, Gauss quadrature, consistent mass, coupling, FP64 state and reference implementations. The measured 143,937-DOF component had a roughly 19.93–20.01-ms complete action; consistent-mass inversion alone used about 17.94–18.06 ms. Thus mass solves and memory traffic, rather than the small electrode calculation, dominated.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "The current coarse PZT geometry and discretization were exercised in a separate 150-by-50-mm component with the same 30-mm/depth-1.50-mm recess. Smaller full-duration component qualifications retained the same physical PZT and recess dimensions with a coarser PZT discretization. A separate 35-by-35-mm contact component checked the actual 12,439-node fine PZT and production fine thickness layers. These are not shortened production-domain simulations.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Promising alternatives were implemented separately and actually timed: shared Cartesian factors with multiple RHS, exact local Schur/block elimination, native SpSV, fixed Chebyshev mass inversion, symmetric local approximate inverses with strict fixed residual corrections, compact electrical rows, fused arithmetic, sparse readout, planar/thickness tensor actions and bounded native FP64 dense planar solves. Lower-precision preconditioner coefficients were tested with FP64 residual/state arithmetic; no reduced-precision propagation was selected.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "The successful mass implementation keeps the original consistent matrix. It constructs a symmetric sparse local inverse B for normalized S, numerically bounds q = ||I-BS||infinity, requires q below 0.8, and selects a fixed number of corrections so q^k is at most 1e-14. The larger component's core used q about 0.001738 and six applications; two large planar systems needed five. Fixed corrections preserve a linear, symmetric positive inverse polynomial. This is high-accuracy numerical inversion, not symbolic exactness or diagonal mass lumping. Floating-point certificates are explicitly not interval arithmetic.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Previous-step warm starts or RHS-dependent stopping were not introduced, because their effect on fixed linear broadband behavior and mass-adjoint symmetry would need additional qualification. Exact Cartesian factor/permutation/map identities guard sharing. Bounded dense planar blocks are capped at 2,048 coordinates; no dense full-domain inverse is created. SHA-256 matrix/source/options checks and certificate checksums guard reusable disk caches. Preprocessing progress, elapsed time and certificate progress are printed.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Halo 4 with target 16 gave the fastest measured strict mass solve, about 8.87–8.99 ms, versus approximately 18 ms reference. Mass residual was 5.43e-16 relative. Native single-RHS SpSV was a useful alternative at 14.59 ms. Shared-RHS alone, plain polynomial mass inversion, larger dense substructures and lower stored preconditioner precision were slower. Correctness did not automatically imply a speedup.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "A packed planar/thickness stiffness operator preserved the exact formulation and avoided a full three-dimensional GPU stiffness matrix. It was correct but the complete packed combination was slightly slower locally: 10.898 ms versus 10.492 ms with CSR stiffness. It remains an experimental memory/bandwidth alternative for the H100. It is not described as fully matrix-free elementwise sum factorization.",
+      "links": []
+    },
+    {
+      "style": "HEADING_2",
+      "text": "Latest combined GPU and voltage results",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "The recommended combined exact/roundoff-level profile includes compact sparse electrical corrections, sparse electrode readout, shared mass systems, fixed FP64 residual-corrected mass solves, persistent native plans, CUDA Graph replay and fused uniform updates. Its paired full action was 1.907 times faster than the applicable already optimized 20.013-ms reference, with action difference 6.33e-16 relative. Speedups from separate tests were not multiplied.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Changing-state component tests included the complete selected operator and observations. The 143,937-DOF coarse-PZT component required 5.513 seconds for 512 accelerated LF2 steps versus 10.459 seconds reference. Receiver-voltage discrepancy was 1.25e-14 relative. A smaller changing-state component was about 4.19 times faster. Optional methods were checked for active backend selection and did not silently fall back to CPU or the reference implementation.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Four independent 350-microsecond local component kernels compared intact/recessed and original/accelerated LF2 results at all six frequencies. Original intact propagation took 291.482 s and accelerated took 85.578 s, a 3.406-times gain. Original defective took 530.574 s and accelerated took 130.632 s, a 4.062-times gain. The worst total-voltage, defect-voltage or driven-charge difference was 7.62e-10%. These tests include complete ringdown but do not qualify the full production plate or its fine spatial mesh.",
+      "links": []
+    },
+    {
+      "style": "HEADING_2",
+      "text": "Plain fourth-order candidate and physical source preservation",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "A separate uniform fourth-order adapter was selected after comparison at equal simulated duration. Its actual aligned step is 5.9523809523809525 ns, giving 58,800 steps and two complete operator actions per step for 350 microseconds. The old accelerated LF2 reference is retained at 1.9936204146730464 ns, 175,560 steps. No existing LTS integration file was changed.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "For A = M^-1 K, the homogeneous fourth-order recurrence adds H^4 A^2 u / 12. The new factorized forcing uses b_eff = (I - H^2 A/12)b and numerical source s + H^2 s''/12, agreeing with the smooth-forcing fourth-order formula through H^4; the factorization difference is O(H^6) per update. This is a separately derived and tested forcing variant, not a claim of implementing a published fourth-order regional-LTS theorem.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "The numerical forcing is not the physical electrode voltage. The actual five-cycle Hann drive remains s; reconstruction restores that voltage and the direct capacitive charge C*s. Both actual and numerical source arrays are saved with their time grid and checksums in source-signals.npz. Mechanical fields convolve the numerical forcing. There is no fitted time delay, polarity, phase, amplitude or damping adjustment.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "On the smaller full-duration component, combined fourth order took 56.408 s intact and 86.750 s defective, respectively 5.167 and 6.116 times faster than the original LF2 reference. Worst total/defect waveform or driven-charge difference was 0.030686%, below 0.1%. Coarse-versus-fine time-grid comparison used disclosed cubic interpolation only, without signal fitting. Native tables below record each frequency's defect-induced errors.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Across intact, defective and defect-induced records, maximum raw voltage error was 0.029577%, normalized-wiggle error 0.029578%, envelope L2 error 0.004607%, carrier amplitude difference 0.034138% and carrier phase difference 0.025961 degrees. Minimum raw Pearson correlation was 0.999999956. The saved LF2 component is a numerical comparison reference, not experimental or continuous-time truth.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Independent all-mode 1,341-DOF current-physical-geometry coupon calculations over 350 microseconds gave worst temporal upper estimates of 0.03902% for about 2-ns LF2, 0.08772% near 3 ns and 0.11915% near 3.5 ns. Factorized fourth order at 5.95238 ns gave 0.00014378%. These were S0/A0 standing-wave coupon profiles and a coarser discretization, not a propagating full-plate or fine-mesh guarantee.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "On the larger component, cost per simulated microsecond was 5.220 s for accelerated LF2, 3.432 s for plain fourth order and 3.871 s for three-stage Chebyshev at 7.86164 ns. Plain fourth was about 1.52 times faster than the already accelerated LF2 at equal duration. Chebyshev was about 13% slower than plain fourth and stays experimental. The complete comparison against the original larger-component LF2 is about 2.99 times faster. These are different scopes from the smaller 6.116-times result.",
+      "links": []
+    },
+    {
+      "style": "HEADING_2",
+      "text": "Fine contact check and current-geometry reduction failure",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "A separate 93,495-DOF, 35-mm-square contact component used the actual fine 12,439-node PZT and fine host/PZT thickness layers, with no recess. Its complete CPU/GPU action difference was 7.67e-16 relative. LF2, fourth order and Chebyshev preserved their tested source-free discrete energy within 4.45e-16 over 512 changing-state steps. This verifies component implementation and short stability; it does not prove 350-microsecond fine-mesh voltage accuracy.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "The older qualified 32-mode PZT basis was independently tested on the current 7-mm physical geometry instead of assuming transfer. It produced approximately 0.2897% worst upper voltage discrepancy. Adding response-frequency shifts only reduced that to about 0.2782%, still above the preferred 0.1% target. It remains available but disabled in the selected current-geometry profile. This does not invalidate its earlier qualification on the smaller frozen fixture.",
+      "links": []
+    },
+    {
+      "style": "HEADING_2",
+      "text": "Stability acceptance, recording and failure recovery",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "The previous complete-element cD/consistent-mass bound, checked geometry-perturbation reuse and cache remain unchanged. LF2 accepts H^2*lambda_upper below 4. Plain fourth uses its own connected polynomial interval below 12, including a 2e-12 inverse-solve allowance; Chebyshev uses its own connected interval and a numerical root allowance. These are method-specific checks, not permission to disable screening. A failed bound stops before propagation; an acceptable step is not automatically halved.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Existing actual-layout LF2 sufficient cutoffs are about 5.52537 ns coarse and 3.66512 ns fine. Plain fourth therefore permits about 9.570 ns and 6.348 ns under the same sufficient spectral bound, so the selected 5.95238 ns passes both. Actual destination preparation rechecks both meshes using valid caches. Uncached layout screening previously took 7.29/19.75 s; cache reads took about 0.022/0.049 s. Full assembly and inverse-cache construction are additional CPU work.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "The existing lossless FP64 buffered HDF5 block journal, checkpoints, actual-state snapshots, linear probe recording, VTK/ParaView export, numerical comparisons and scientific figures remain. Recorded quantities support voltage/charge, displacement/velocity, sampled wavefields, cell-center strain/stress/energy, mesh/geometry views, spectra, envelopes, residuals and performance plots. Unsupported full-domain frequency fields or pure S0/A0/SH separation are not manufactured. Impulse-kernel snapshots are labelled as kernels rather than six physical tone bursts.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Restart tests reproduced voltage, state and recorded fields exactly, including snapshot cadence not divisible by the buffer size. Fourth-order driven-charge reconstruction errors were at most 1.09e-16 relative. Saved actual/numerical source arrays allow source-correct reconstruction without rerunning propagation. Missing or corrupted derived data can be regenerated from verified raw kernels; corrupted committed physical data is rejected and retained for investigation. Finished mesh simulations are not automatically repeated.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "A pre-existing visualization bug was found by the postprocessing test: state-layout.npz matched the state-*.npz snapshot glob, causing a missing-u_m error when it was selected as a field snapshot. The single-line fix restricts selection to numerically named snapshots. The original solver and integration files were unchanged. Figure/VTK generation and derived-file recovery were tested on two copies of one genuine saved 6-mm component, explicitly labelled an identity/plumbing test rather than spatial convergence.",
+      "links": []
+    },
+    {
+      "style": "HEADING_2",
+      "text": "H100 runtime forecasts, memory and remaining bottleneck",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "The new transparent forecast scales the measured current coarse-PZT component action by DOFs, counts both fourth-order actions and applies conditional H100/RTX3060Ti throughput scenarios of 4.5, 3 and 1.5. H100 PCIe bandwidth, not its peak FP64 arithmetic ratio, is the relevant constraint for much of the sparse mass work. Linear DOF scaling, sparse fill, clocks and actual bandwidth remain uncertain. The forecast is not a measured improvement from the earlier assumed eight hours.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Projected two-run totals including initialization and scientific output are about 3.3 hours optimistic, 5.2 hours realistic and 10.6 hours conservative. Propagation alone is approximately 42/62/125 minutes coarse and 131/196/392 minutes fine across those scenarios. Realistic per-plate totals are about 1.35 hours coarse and 3.9 hours fine. Initialization, mass-cache construction and CPU reassembly remain significant; successful inverse caches avoid repeating their own construction.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Projected GPU memory ranges are 2.6–8.5 GB coarse and 8.2–26.7 GB fine before final workspace verification. Host projections are 24–59 GB and 74–185 GB, with potentially higher assembly peaks. Target capacity is H100 PCIe 80 GB VRAM and approximately 251 GB RAM; working budgets are 68 GB VRAM and 210 GB host. Destination preparation calculates replacement-factor sizes and uses a device allowance plus actual free-memory checks. Fit has not been proved merely by these estimates.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Probe kernels are about 1.17 GB uncompressed per mesh at the selected grid, with about 1.49/4.67 GB of state snapshots, approximately 5.65 MB of source arrays, plus mesh/factor caches, checkpoints, derived fields and videos. At least 50 GB free storage is required and 100 GB preferred. Probe traffic drops roughly threefold from the old time grid, while the 5-microsecond state-snapshot cadence is preserved. Output overhead estimates remain projections.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "The remaining dominant cost is bulk consistent-mass work and its repeated sparse data traffic. Exact region-restricted LTS cannot simply omit nonlocal mass tails. Multi-step CUDA Graph capture is not genuine temporal blocking. Major hybrid plate, anisotropic hp, implicit, reduced-port or modal replacements remain separate research directions unless qualified for the actual layout. TF32/general mixed-precision propagation is not enabled, and no unmeasured Tensor Core acceleration is assumed.",
+      "links": []
+    },
+    {
+      "style": "HEADING_2",
+      "text": "Preservation, GitHub publication and manual execution status",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "The finalized code, prerequisite work, reports and evidence were preserved in commit 926002cea8bfb4ec2e54278065f885eea426ddca on research/defect-unified-transient. On December 4 the branch was pushed to HunterYau/TRAXIS, and the remote branch was independently checked to point to that exact commit. Other research branches were preserved. No force push, default-branch replacement or merge was performed.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "SHA-256 checks covered 1,266 pre-existing files. The sole changed pre-existing file was the one-line scientific-postprocessing snapshot selector; all original solver, LTS, stability and physical-assembly files remained identical. All 64 registered frozen archives retained their hashes. The original transfer tarball was preserved. Thirty-two local regression tests and seventeen tests using the extracted offline package passed.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "The inactive release is outputs/runpod-transfer/defect-h100-optimized-002/traxis-defect-optimized.tar.gz, containing 790 verified files. Its SHA-256 is ce050ce789e3f2b2cd05d8e3d3c7cc90bc0cf0a1d5f034a2bc74fa51e3fc20ec. It contains code, dependencies/configuration instructions, recording/postprocessing scripts and evidence, not the local virtual environment, private credentials or large result archives.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "The software package is prepared for manual convergence testing. Destination Linux/CUDA ABI checks, actual complete-layout assembly/memory checks and full-layout long-record temporal accuracy remain unresolved verification requirements. Passing local components or two spatial meshes does not establish experimental accuracy or complete training-data suitability. The schedule stays inactive until manually launched, never adds a third run, and never automatically stops or pauses a pod. No RunPod operation occurred during preparation or this GitHub/log update.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Evidence: Complete latest optimization report.",
+      "links": [
+        {
+          "text": "Complete latest optimization report",
+          "url": "https://github.com/HunterYau/TRAXIS/blob/926002cea8bfb4ec2e54278065f885eea426ddca/docs/defect-acceleration-v2.md"
+        }
+      ]
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Evidence: All-frequency current-component voltage, envelope, wiggle, phase and charge measurements.",
+      "links": [
+        {
+          "text": "All-frequency current-component voltage, envelope, wiggle, phase and charge measurements",
+          "url": "https://github.com/HunterYau/TRAXIS/blob/926002cea8bfb4ec2e54278065f885eea426ddca/docs/evidence/defect-acceleration-v2/all-frequency-component-results.csv"
+        }
+      ]
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Evidence: Manual H100 setup, execution, debug and verified-download commands.",
+      "links": [
+        {
+          "text": "Manual H100 setup, execution, debug and verified-download commands",
+          "url": "https://github.com/HunterYau/TRAXIS/blob/926002cea8bfb4ec2e54278065f885eea426ddca/offline/defect-optimized/README.md"
+        }
+      ]
+    },
+    {
+      "style": "HEADING_2",
+      "text": "Selected professional and academic references",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "The source reports retain their detailed bibliographies and distinctions between a professional formulation and a vendor validation. Relevant precedents include tensor partial assembly and sum factorization (MFEM), exact Schur condensation, sparse approximate-inverse preconditioning, native cuSPARSE/cuBLAS graph-compatible APIs, stabilized LTS analysis and the H100 PCIe hardware specification. The separately derived fixed-correction and forcing formulas are not presented as verbatim implementations of those papers.",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "MFEM tensor operator evaluation: https://mfem.org/tperformance/; MFEM static condensation: https://docs.mfem.org/4.8/classmfem_1_1StaticCondensation.html.",
+      "links": [
+        {
+          "text": "https://mfem.org/tperformance/",
+          "url": "https://mfem.org/tperformance/"
+        },
+        {
+          "text": "https://docs.mfem.org/4.8/classmfem_1_1StaticCondensation.html",
+          "url": "https://docs.mfem.org/4.8/classmfem_1_1StaticCondensation.html"
+        }
+      ]
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Benzi and Tuma, sparse approximate-inverse preconditioning: https://www.cs.emory.edu/~benzi/Web_papers/ainv.pdf. This is methodological precedent, not a certificate of the TRAXIS patch construction.",
+      "links": [
+        {
+          "text": "https://www.cs.emory.edu/~benzi/Web_papers/ainv.pdf",
+          "url": "https://www.cs.emory.edu/~benzi/Web_papers/ainv.pdf"
+        }
+      ]
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "NVIDIA cuSPARSE 12.9 and cuBLAS API contracts: https://docs.nvidia.com/cuda/archive/12.9.1/cusparse/index.html and https://docs.nvidia.com/cuda/archive/12.9.1/cublas/index.html.",
+      "links": [
+        {
+          "text": "https://docs.nvidia.com/cuda/archive/12.9.1/cusparse/index.html",
+          "url": "https://docs.nvidia.com/cuda/archive/12.9.1/cusparse/index.html"
+        },
+        {
+          "text": "https://docs.nvidia.com/cuda/archive/12.9.1/cublas/index.html",
+          "url": "https://docs.nvidia.com/cuda/archive/12.9.1/cublas/index.html"
+        }
+      ]
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "Stabilized explicit LF-LTS analysis: https://arxiv.org/abs/2005.13350. Target H100 PCIe hardware specification: https://lenovopress.lenovo.com/lp1732-thinksystem-nvidia-h100-pcie-gen5-gpu.",
+      "links": [
+        {
+          "text": "https://arxiv.org/abs/2005.13350",
+          "url": "https://arxiv.org/abs/2005.13350"
+        },
+        {
+          "text": "https://lenovopress.lenovo.com/lp1732-thinksystem-nvidia-h100-pcie-gen5-gpu",
+          "url": "https://lenovopress.lenovo.com/lp1732-thinksystem-nvidia-h100-pcie-gen5-gpu"
+        }
+      ]
+    },
+    {
+      "style": "HEADING_2",
+      "text": "Latest full-duration component timings — measured locally, not full-plate results",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "__TRAXIS_LOG_TABLE_1_20261204__",
+      "links": []
+    },
+    {
+      "style": "HEADING_2",
+      "text": "Latest defect-induced signal errors — fourth order versus saved LF2 component",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "__TRAXIS_LOG_TABLE_2_20261204__",
+      "links": []
+    },
+    {
+      "style": "HEADING_2",
+      "text": "Older frozen-geometry 32-mode qualification — numerical upper estimates, not current-geometry qualification",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "__TRAXIS_LOG_TABLE_3_20261204__",
+      "links": []
+    },
+    {
+      "style": "HEADING_2",
+      "text": "Latest individual operator trials — local 143,937-DOF component, different operations distinguished",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "__TRAXIS_LOG_TABLE_4_20261204__",
+      "links": []
+    },
+    {
+      "style": "HEADING_2",
+      "text": "Conditional H100 PCIe forecast — projections, not measured plate performance",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "__TRAXIS_LOG_TABLE_5_20261204__",
+      "links": []
+    },
+    {
+      "style": "NORMAL_TEXT",
+      "text": "End of December 4 catch-up. The original preceding log entries remain in place. The formal science journal has not been edited.",
+      "links": []
+    }
+  ],
+  "native_tables": [
+    {
+      "title": "Latest full-duration component timings — measured locally, not full-plate results",
+      "rows": [
+        [
+          "Component case",
+          "Original LF2 (s)",
+          "New LF2 (s)",
+          "New fourth order (s)",
+          "Original / new fourth"
+        ],
+        [
+          "Intact, 350 µs",
+          "291.482",
+          "85.578",
+          "56.408",
+          "5.167×"
+        ],
+        [
+          "Defective, 350 µs",
+          "530.574",
+          "130.632",
+          "86.750",
+          "6.116×"
+        ]
+      ]
+    },
+    {
+      "title": "Latest defect-induced signal errors — fourth order versus saved LF2 component",
+      "rows": [
+        [
+          "Frequency (kHz)",
+          "Receiver voltage L2 (%)",
+          "Driven-charge L2 (%)"
+        ],
+        [
+          "50",
+          "0.000113",
+          "0.000097"
+        ],
+        [
+          "100",
+          "0.000778",
+          "0.001209"
+        ],
+        [
+          "150",
+          "0.003371",
+          "0.002946"
+        ],
+        [
+          "200",
+          "0.008996",
+          "0.008846"
+        ],
+        [
+          "250",
+          "0.025136",
+          "0.023500"
+        ],
+        [
+          "300",
+          "0.029577",
+          "0.030685"
+        ]
+      ]
+    },
+    {
+      "title": "Older frozen-geometry 32-mode qualification — numerical upper estimates, not current-geometry qualification",
+      "rows": [
+        [
+          "Frequency (kHz)",
+          "S0 total (%)",
+          "S0 defect (%)",
+          "A0 total (%)",
+          "A0 defect (%)"
+        ],
+        [
+          "50",
+          "0.000037",
+          "0.000936",
+          "0.000050",
+          "0.001743"
+        ],
+        [
+          "100",
+          "0.000465",
+          "0.010859",
+          "0.000287",
+          "0.004743"
+        ],
+        [
+          "150",
+          "0.001808",
+          "0.035954",
+          "0.000869",
+          "0.004715"
+        ],
+        [
+          "200",
+          "0.004824",
+          "0.063885",
+          "0.001454",
+          "0.002566"
+        ],
+        [
+          "250",
+          "0.010067",
+          "0.010444",
+          "0.000401",
+          "0.000378"
+        ],
+        [
+          "300",
+          "0.013433",
+          "0.007346",
+          "0.001445",
+          "0.001252"
+        ]
+      ]
+    },
+    {
+      "title": "Latest individual operator trials — local 143,937-DOF component, different operations distinguished",
+      "rows": [
+        [
+          "Method / operation",
+          "Measured cost (ms)",
+          "Decision"
+        ],
+        [
+          "Reference complete action",
+          "19.93–20.01",
+          "Comparison baseline"
+        ],
+        [
+          "Reference mass inversion",
+          "17.94–18.06",
+          "Main bottleneck"
+        ],
+        [
+          "Shared Cartesian RHS alone, mass",
+          "21.25",
+          "Slower independently"
+        ],
+        [
+          "Fixed Chebyshev mass solve",
+          "29.97",
+          "Accurate but slower"
+        ],
+        [
+          "Exact block-Schur mass, target 256",
+          "16.26",
+          "Optional modest gain"
+        ],
+        [
+          "Native single-RHS SpSV mass",
+          "14.59",
+          "Optional fallback"
+        ],
+        [
+          "Fixed-correction local inverse, mass",
+          "8.87–8.99",
+          "Selected, FP64"
+        ],
+        [
+          "FP32 / FP16 preconditioner storage",
+          "9.46 / 10.55",
+          "No local acceleration; disabled"
+        ],
+        [
+          "Combined compact + new mass + CSR",
+          "10.492",
+          "Selected complete action"
+        ],
+        [
+          "Combined with packed tensor stiffness",
+          "10.898",
+          "Exact experimental memory alternative"
+        ]
+      ]
+    },
+    {
+      "title": "Conditional H100 PCIe forecast — projections, not measured plate performance",
+      "rows": [
+        [
+          "Study work",
+          "Optimistic",
+          "Realistic",
+          "Conservative"
+        ],
+        [
+          "Coarse propagation",
+          "42 min",
+          "62 min",
+          "125 min"
+        ],
+        [
+          "Fine propagation",
+          "131 min",
+          "196 min",
+          "392 min"
+        ],
+        [
+          "Combined initialization",
+          "12 min",
+          "30 min",
+          "65 min"
+        ],
+        [
+          "Combined recording/reconstruction/figures",
+          "14 min",
+          "26 min",
+          "53 min"
+        ],
+        [
+          "Two-run total",
+          "about 3.3 h",
+          "about 5.2 h",
+          "about 10.6 h"
+        ]
+      ]
+    }
+  ],
+  "full_plate_simulations_launched": 0,
+  "runpod_operations": 0
+}
