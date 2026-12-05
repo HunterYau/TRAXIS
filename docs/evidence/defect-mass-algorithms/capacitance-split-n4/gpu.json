@@ -1,0 +1,377 @@
+{
+  "whole_mass": {
+    "seconds": 0.0035511679649353027,
+    "wall_s": 0.0035527875006664544,
+    "samples": [
+      0.004146912097930908,
+      0.003863231897354126,
+      0.003529141902923584,
+      0.003540535926818848,
+      0.0035511679649353027
+    ],
+    "captured_batch": 8,
+    "operations": 160
+  },
+  "stages": {
+    "background_inverse": {
+      "seconds": 0.00010940799862146378,
+      "wall_s": 0.0001107093776226975,
+      "samples": [
+        0.0001292479932308197,
+        0.00010899200290441513,
+        0.00010918399691581726,
+        0.00010940799862146378,
+        0.00010963000357151032
+      ],
+      "captured_batch": 8,
+      "operations": 160
+    },
+    "port_dense": {
+      "seconds": 8.422400057315826e-05,
+      "wall_s": 8.535000233678147e-05,
+      "samples": [
+        0.00011695600301027298,
+        8.422400057315826e-05,
+        8.377599716186524e-05,
+        8.380000293254852e-05,
+        8.489599823951722e-05
+      ],
+      "captured_batch": 8,
+      "operations": 160
+    },
+    "local": [
+      {
+        "forward": {
+          "seconds": 0.0002354229986667633,
+          "wall_s": 0.00023625624817213975,
+          "samples": [
+            0.0002354229986667633,
+            0.00021043199300765992,
+            0.00023974399268627167,
+            0.00021033099293708802,
+            0.0002396479994058609
+          ],
+          "captured_batch": 8,
+          "operations": 160
+        },
+        "backward": {
+          "seconds": 7.443200051784515e-05,
+          "wall_s": 7.505312532885e-05,
+          "samples": [
+            7.468800246715545e-05,
+            7.443200051784515e-05,
+            7.423999905586243e-05,
+            7.470700144767762e-05,
+            7.423999905586243e-05
+          ],
+          "captured_batch": 8,
+          "operations": 160
+        },
+        "mass_inverse": {
+          "seconds": 0.0009660440087318421,
+          "wall_s": 0.0009676125009718817,
+          "samples": [
+            0.0009461650252342224,
+            0.0009660440087318421,
+            0.000975508987903595,
+            0.0009601600170135498,
+            0.0009668800234794617
+          ],
+          "captured_batch": 8,
+          "operations": 160
+        },
+        "configuration": {
+          "original_scalar_dofs": 9449,
+          "old_schur_dofs": 3299,
+          "core_schur_dofs": 1249,
+          "leaf_planes": 2,
+          "eliminated_endpoint_dofs": 2050,
+          "preprocessing_s": 0.00752360001206398,
+          "reference_schur_factor_nnz": 543296,
+          "new_schur_factor_nnz": 75926,
+          "approximation": false,
+          "full_consistent_mass": true,
+          "reuses_existing_planar_factors": true,
+          "local_factors": [
+            {
+              "n": 1249,
+              "nrhs": 3,
+              "bounded_planar_dense": true,
+              "split_K": true,
+              "FP64": true
+            },
+            {
+              "n": 1249,
+              "nrhs": 12,
+              "bounded_planar_dense": true,
+              "split_K": true,
+              "FP64": true
+            },
+            {
+              "n": 801,
+              "nrhs": 12,
+              "bounded_planar_dense": true,
+              "split_K": true,
+              "FP64": true
+            }
+          ],
+          "exact_regional": true,
+          "inverse_energy_error_bound": 0.0
+        }
+      },
+      {
+        "forward": {
+          "seconds": 0.00011766599863767623,
+          "wall_s": 0.0001186062472697813,
+          "samples": [
+            0.00011781299859285355,
+            0.00011718399822711945,
+            0.0001463949978351593,
+            0.00011766599863767623,
+            0.00011734399944543839
+          ],
+          "captured_batch": 8,
+          "operations": 160
+        },
+        "backward": {
+          "seconds": 3.846399858593941e-05,
+          "wall_s": 3.9103128074202687e-05,
+          "samples": [
+            3.875000029802322e-05,
+            3.839800134301186e-05,
+            3.846399858593941e-05,
+            3.840000182390213e-05,
+            3.8527999073266986e-05
+          ],
+          "captured_batch": 8,
+          "operations": 160
+        },
+        "mass_inverse": {
+          "seconds": 0.0004922749996185303,
+          "wall_s": 0.0004936531258863397,
+          "samples": [
+            0.0005032920241355896,
+            0.0004903340041637421,
+            0.0005035200119018555,
+            0.0004922749996185303,
+            0.00047299200296401975
+          ],
+          "captured_batch": 8,
+          "operations": 160
+        },
+        "configuration": {
+          "original_scalar_dofs": 4771,
+          "old_schur_dofs": 3010,
+          "core_schur_dofs": 1249,
+          "leaf_planes": 2,
+          "eliminated_endpoint_dofs": 1761,
+          "preprocessing_s": 0.007502499967813492,
+          "reference_schur_factor_nnz": 330722,
+          "new_schur_factor_nnz": 80106,
+          "approximation": false,
+          "full_consistent_mass": true,
+          "reuses_existing_planar_factors": true,
+          "local_factors": [
+            {
+              "n": 1249,
+              "nrhs": 3,
+              "bounded_planar_dense": true,
+              "split_K": true,
+              "FP64": true
+            },
+            {
+              "n": 512,
+              "nrhs": 6,
+              "bounded_planar_dense": true,
+              "split_K": true,
+              "FP64": true
+            },
+            {
+              "n": 1249,
+              "nrhs": 6,
+              "bounded_planar_dense": true,
+              "split_K": true,
+              "FP64": true
+            }
+          ],
+          "exact_regional": true,
+          "inverse_energy_error_bound": 0.0
+        }
+      },
+      {
+        "forward": {
+          "seconds": 0.0002204110026359558,
+          "wall_s": 0.00022161562446854077,
+          "samples": [
+            0.00021701499819755553,
+            0.00021042299270629882,
+            0.00023977600038051604,
+            0.0002204110026359558,
+            0.00023951999843120576
+          ],
+          "captured_batch": 8,
+          "operations": 160
+        },
+        "backward": {
+          "seconds": 7.43359997868538e-05,
+          "wall_s": 7.506250040023588e-05,
+          "samples": [
+            7.481600344181061e-05,
+            7.43359997868538e-05,
+            7.462400197982788e-05,
+            7.430399954319001e-05,
+            7.427199929952622e-05
+          ],
+          "captured_batch": 8,
+          "operations": 160
+        },
+        "mass_inverse": {
+          "seconds": 0.0009682769775390625,
+          "wall_s": 0.0009702624993224163,
+          "samples": [
+            0.0009773439764976502,
+            0.0009300670027732849,
+            0.0009726930260658264,
+            0.0009675080180168152,
+            0.0009682769775390625
+          ],
+          "captured_batch": 8,
+          "operations": 160
+        },
+        "configuration": {
+          "original_scalar_dofs": 9449,
+          "old_schur_dofs": 3299,
+          "core_schur_dofs": 1249,
+          "leaf_planes": 2,
+          "eliminated_endpoint_dofs": 2050,
+          "preprocessing_s": 0.007233500014990568,
+          "reference_schur_factor_nnz": 543296,
+          "new_schur_factor_nnz": 75926,
+          "approximation": false,
+          "full_consistent_mass": true,
+          "reuses_existing_planar_factors": true,
+          "local_factors": [
+            {
+              "n": 1249,
+              "nrhs": 3,
+              "bounded_planar_dense": true,
+              "split_K": true,
+              "FP64": true
+            },
+            {
+              "n": 1249,
+              "nrhs": 12,
+              "bounded_planar_dense": true,
+              "split_K": true,
+              "FP64": true
+            },
+            {
+              "n": 801,
+              "nrhs": 12,
+              "bounded_planar_dense": true,
+              "split_K": true,
+              "FP64": true
+            }
+          ],
+          "exact_regional": true,
+          "inverse_energy_error_bound": 0.0
+        }
+      }
+    ]
+  },
+  "baseline_mass": {
+    "seconds": 0.0064624958038330075,
+    "wall_s": 0.006464171874540625,
+    "samples": [
+      0.013756671905517577,
+      0.006177152156829834,
+      0.006187808036804199,
+      0.006492051124572754,
+      0.0064624958038330075
+    ],
+    "captured_batch": 8,
+    "operations": 160
+  },
+  "baseline_failure": null,
+  "speedup": 1.8198226238929098,
+  "gpu_error": 1.3216581953315012e-15,
+  "changed_input_error": 1.32792883527966e-15,
+  "tensor_error": 3.913844421407949e-16,
+  "report": {
+    "n": 47979,
+    "background_n": 27685,
+    "background_shape": [
+      113,
+      49,
+      5
+    ],
+    "port_size": 960,
+    "patch_interior_dofs": [
+      9449,
+      4771,
+      9449
+    ],
+    "dense_local_lift_bytes": 60592640,
+    "dense_port_bytes": 7372800,
+    "port_equation_residual": 3.029772134758532e-16,
+    "port_symmetry_residual": 2.535697100829112e-16,
+    "local_lift_residuals": [
+      2.621676538455081e-16,
+      2.7054323735959184e-16,
+      2.4292687930935716e-16
+    ],
+    "preprocessing_s": 2.2620567000703886,
+    "FP64": true,
+    "physical_mass_unchanged": true,
+    "retains_all_local_DOFs": true,
+    "approximation": false,
+    "local_regional_reference_errors": [
+      6.153537419989195e-16,
+      5.670573245817517e-16,
+      6.128237338964906e-16
+    ],
+    "roundoff_region_merge_bounds": [
+      0.0,
+      0.0,
+      1.0147639911351922e-13
+    ],
+    "merged_local_interfaces": [
+      1,
+      0,
+      1
+    ],
+    "tensor": {
+      "shape": [
+        113,
+        49,
+        5
+      ],
+      "nrhs": 3,
+      "full_consistent_mass": true,
+      "axis_methods": [
+        "exact bubble elimination + precomputed PCR",
+        "exact bubble elimination + precomputed PCR",
+        "bounded dense line"
+      ],
+      "pcr_stages": [
+        6,
+        5,
+        0
+      ]
+    },
+    "nrhs": 3,
+    "local_backend": "regional",
+    "split_K": true,
+    "forecast_bytes": 644251472,
+    "device_bytes": 173225736,
+    "setup_s": 2.2893481999635696,
+    "inverse_energy_error_bound": 1.0147639911352952e-13,
+    "native_cuda_graphs": true,
+    "no_implicit_fallback": true,
+    "factor_bytes": 173225736
+  },
+  "gpu_bytes": 173225736,
+  "host_rss_bytes": 1246863360,
+  "full_plate_steps": 0,
+  "runpod_operations": 0
+}

@@ -1,0 +1,59 @@
+{
+  "n": 143937,
+  "scalar_n": 47979,
+  "size": 4,
+  "assembly_s": 0.6376999999629334,
+  "initialization_s": 2.7435283000813797,
+  "CPU_apply_s": 0.05164550000336021,
+  "relative_mass_solve_error": 1.4030296552141561e-15,
+  "relative_residual": 9.751679530585769e-15,
+  "reciprocity_error": 1.9302205425393312e-18,
+  "report": {
+    "n": 47979,
+    "background_n": 27685,
+    "background_shape": [
+      113,
+      49,
+      5
+    ],
+    "port_size": 960,
+    "patch_interior_dofs": [
+      9449,
+      4771,
+      9449
+    ],
+    "dense_local_lift_bytes": 60592640,
+    "dense_port_bytes": 7372800,
+    "port_equation_residual": 3.029772134758532e-16,
+    "port_symmetry_residual": 2.535697100829112e-16,
+    "local_lift_residuals": [
+      2.621676538455081e-16,
+      2.7054323735959184e-16,
+      2.4292687930935716e-16
+    ],
+    "preprocessing_s": 2.400509100058116,
+    "FP64": true,
+    "physical_mass_unchanged": true,
+    "retains_all_local_DOFs": true,
+    "approximation": false,
+    "local_regional_reference_errors": [
+      6.153537419989195e-16,
+      5.670573245817517e-16,
+      6.128237338964906e-16
+    ],
+    "roundoff_region_merge_bounds": [
+      0.0,
+      0.0,
+      1.0147639911351922e-13
+    ],
+    "merged_local_interfaces": [
+      1,
+      0,
+      1
+    ]
+  },
+  "host_rss_bytes": 559525888,
+  "scope": "Independent 150x50-mm coupled scalar mass, actual current recess/PZTs; no plate or component time steps",
+  "full_plate_steps": 0,
+  "runpod_operations": 0
+}

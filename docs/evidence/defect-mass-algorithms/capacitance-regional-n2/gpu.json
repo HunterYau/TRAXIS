@@ -1,0 +1,97 @@
+{
+  "whole_mass": {
+    "seconds": 0.0011109659671783448,
+    "wall_s": 0.001112537498556776,
+    "samples": [
+      0.0011446720361709595,
+      0.0011160000562667847,
+      0.0010921599864959716,
+      0.0011032639741897583,
+      0.0011109659671783448
+    ],
+    "captured_batch": 8,
+    "operations": 160
+  },
+  "baseline_mass": {
+    "seconds": 0.001689471960067749,
+    "wall_s": 0.0016912124992813915,
+    "samples": [
+      0.009971936225891114,
+      0.00169760000705719,
+      0.001689471960067749,
+      0.0016705490350723267,
+      0.0014795819520950317
+    ],
+    "captured_batch": 8,
+    "operations": 160
+  },
+  "speedup": 1.5207234154604268,
+  "gpu_error": 7.061747563175434e-16,
+  "changed_input_error": 7.021415118975717e-16,
+  "tensor_error": 3.712876256004348e-16,
+  "report": {
+    "n": 12283,
+    "background_n": 7125,
+    "background_shape": [
+      57,
+      25,
+      5
+    ],
+    "port_size": 480,
+    "patch_interior_dofs": [
+      2361,
+      1171,
+      2361
+    ],
+    "dense_local_lift_bytes": 7543040,
+    "dense_port_bytes": 1843200,
+    "port_equation_residual": 2.7464022708114027e-16,
+    "port_symmetry_residual": 2.5970073200436434e-16,
+    "local_lift_residuals": [
+      2.4137652508186135e-16,
+      2.869994637659265e-16,
+      2.4295274254173773e-16
+    ],
+    "preprocessing_s": 0.1552512999624014,
+    "FP64": true,
+    "physical_mass_unchanged": true,
+    "retains_all_local_DOFs": true,
+    "approximation": false,
+    "local_regional_reference_errors": [
+      5.8144071474955e-16,
+      5.541614190165639e-16,
+      5.484935116935875e-16
+    ],
+    "tensor": {
+      "shape": [
+        57,
+        25,
+        5
+      ],
+      "nrhs": 3,
+      "full_consistent_mass": true,
+      "axis_methods": [
+        "exact bubble elimination + precomputed PCR",
+        "exact bubble elimination + precomputed PCR",
+        "bounded dense line"
+      ],
+      "pcr_stages": [
+        5,
+        4,
+        0
+      ]
+    },
+    "nrhs": 3,
+    "local_backend": "regional",
+    "forecast_bytes": 97710800,
+    "device_bytes": 25043568,
+    "setup_s": 0.5184993000002578,
+    "inverse_energy_error_bound": 0.0,
+    "native_cuda_graphs": true,
+    "no_implicit_fallback": true
+  },
+  "gpu_bytes": 25043568,
+  "host_rss_bytes": 689844224,
+  "full_plate_steps": 0,
+  "runpod_operations": 0
+}

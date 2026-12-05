@@ -1,0 +1,100 @@
+{
+  "rows": [
+    {
+      "mesh": "coarse",
+      "background_scalar_dofs": 416325,
+      "shape": [
+        305,
+        273,
+        5
+      ],
+      "seconds_per_inverse": 0.001565376043319702,
+      "timing": {
+        "seconds": 0.001565376043319702,
+        "wall_s": 0.0015668562555219978,
+        "samples": [
+          0.001565376043319702,
+          0.0015951360464096069,
+          0.0015697280168533326,
+          0.001542847990989685,
+          0.0015419520139694214
+        ],
+        "captured_batch": 4,
+        "operations": 80
+      },
+      "relative_error": 4.2655253140824583e-16,
+      "initialization_s": 0.17018320003990084,
+      "operator_device_bytes": 40083112,
+      "host_rss_bytes": 429187072,
+      "report": {
+        "shape": [
+          305,
+          273,
+          5
+        ],
+        "nrhs": 3,
+        "full_consistent_mass": true,
+        "axis_methods": [
+          "exact bubble elimination + precomputed PCR",
+          "exact bubble elimination + precomputed PCR",
+          "bounded dense line"
+        ],
+        "pcr_stages": [
+          8,
+          8,
+          0
+        ]
+      }
+    },
+    {
+      "mesh": "fine",
+      "background_scalar_dofs": 1308391,
+      "shape": [
+        457,
+        409,
+        7
+      ],
+      "seconds_per_inverse": 0.004825727939605713,
+      "timing": {
+        "seconds": 0.004825727939605713,
+        "wall_s": 0.004827218748687301,
+        "samples": [
+          0.004825727939605713,
+          0.0047756037712097165,
+          0.004876480102539062,
+          0.004862182140350342,
+          0.004689151763916015
+        ],
+        "captured_batch": 4,
+        "operations": 80
+      },
+      "relative_error": 5.404753524413322e-16,
+      "initialization_s": 0.07499890006147325,
+      "operator_device_bytes": 125820808,
+      "host_rss_bytes": 497508352,
+      "report": {
+        "shape": [
+          457,
+          409,
+          7
+        ],
+        "nrhs": 3,
+        "full_consistent_mass": true,
+        "axis_methods": [
+          "exact bubble elimination + precomputed PCR",
+          "exact bubble elimination + precomputed PCR",
+          "bounded dense line"
+        ],
+        "pcr_stages": [
+          8,
+          8,
+          0
+        ]
+      }
+    }
+  ],
+  "scope": "Static auxiliary mass algebra, actual background dimensions; no plate stiffness or physical excitation or time integration",
+  "wave_steps": 0,
+  "full_plate_simulations": 0,
+  "runpod_operations": 0
+}

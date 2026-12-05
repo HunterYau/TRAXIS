@@ -1,0 +1,339 @@
+{
+  "rows": [
+    {
+      "case": "intact",
+      "n": 9903,
+      "steps": 58800,
+      "H_s": 5.9523809523809525e-09,
+      "initialization_s": 2.6778071000007913,
+      "propagation_s": 79.1457994999364,
+      "static": {
+        "action_relative_error": 5.490120973126705e-16,
+        "projection_relative_error": null,
+        "target": 1e-10,
+        "time_steps": 0,
+        "cupy_version": "14.2.0",
+        "cuda_runtime": 12090,
+        "cuda_driver": 13030,
+        "device_name": "NVIDIA GeForce RTX 3060 Ti",
+        "device_total_bytes": 8589410304
+      },
+      "backend": {
+        "options": {
+          "compact": true,
+          "tensor": false,
+          "mass_backend": "structured",
+          "local_backend": "regional-hybrid"
+        },
+        "mass": {
+          "shared_scalar_factors": true,
+          "Cartesian_rhs": 3,
+          "exact_identity_sha256": "5313cccfcbada135a286787e092578e7439bfef9b34c9a38a014392f0f8b493a",
+          "factor_bytes": 2907248,
+          "setup_s": 0.9181964000454172,
+          "algorithm": "tensor background + full patch mass condensation",
+          "reference": {
+            "n": 3301,
+            "background_n": 1885,
+            "background_shape": [
+              29,
+              13,
+              5
+            ],
+            "port_size": 240,
+            "patch_interior_dofs": [
+              593,
+              365,
+              593
+            ],
+            "dense_local_lift_bytes": 992640,
+            "dense_port_bytes": 460800,
+            "port_equation_residual": 2.681129718885182e-16,
+            "port_symmetry_residual": 2.2190391050724923e-16,
+            "local_lift_residuals": [
+              2.0680953478107467e-16,
+              2.307474698731774e-16,
+              2.058087220208241e-16
+            ],
+            "preprocessing_s": 0.05952630005776882,
+            "FP64": true,
+            "physical_mass_unchanged": true,
+            "retains_all_local_DOFs": true,
+            "approximation": false,
+            "local_regional_reference_errors": [
+              3.728371022558154e-16,
+              4.65528518602431e-16,
+              3.659155799994702e-16
+            ],
+            "roundoff_region_merge_bounds": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "merged_local_interfaces": [
+              0,
+              0,
+              0
+            ]
+          },
+          "device": {
+            "n": 3301,
+            "background_n": 1885,
+            "background_shape": [
+              29,
+              13,
+              5
+            ],
+            "port_size": 240,
+            "patch_interior_dofs": [
+              593,
+              365,
+              593
+            ],
+            "dense_local_lift_bytes": 992640,
+            "dense_port_bytes": 460800,
+            "port_equation_residual": 2.681129718885182e-16,
+            "port_symmetry_residual": 2.2190391050724923e-16,
+            "local_lift_residuals": [
+              2.0680953478107467e-16,
+              2.307474698731774e-16,
+              2.058087220208241e-16
+            ],
+            "preprocessing_s": 0.05952630005776882,
+            "FP64": true,
+            "physical_mass_unchanged": true,
+            "retains_all_local_DOFs": true,
+            "approximation": false,
+            "local_regional_reference_errors": [
+              3.728371022558154e-16,
+              4.65528518602431e-16,
+              3.659155799994702e-16
+            ],
+            "roundoff_region_merge_bounds": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "merged_local_interfaces": [
+              0,
+              0,
+              0
+            ],
+            "tensor": {
+              "shape": [
+                29,
+                13,
+                5
+              ],
+              "nrhs": 3,
+              "full_consistent_mass": true,
+              "axis_methods": [
+                "exact bubble elimination + precomputed PCR",
+                "bounded dense line",
+                "bounded dense line"
+              ],
+              "pcr_stages": [
+                4,
+                0,
+                0
+              ]
+            },
+            "nrhs": 3,
+            "local_backend": "regional-hybrid",
+            "split_K": true,
+            "split_K_local": false,
+            "forecast_bytes": 14887184,
+            "device_bytes": 2907248,
+            "setup_s": 0.7592216999037191,
+            "inverse_energy_error_bound": 0.0,
+            "native_cuda_graphs": true,
+            "no_implicit_fallback": true,
+            "factor_bytes": 2907248
+          },
+          "inverse_energy_error_bound": 0.0
+        },
+        "electrical": {
+          "compact_rows": 1710,
+          "global_rows": 9903,
+          "empty_global_rows_removed": 8193,
+          "batched_electrical": true
+        },
+        "mechanical_csr_bytes": 18181684,
+        "setup_s": 1.165679799974896,
+        "FP64": true,
+        "no_implicit_fallback": true
+      },
+      "device_live_bytes": 25143808,
+      "host_rss_bytes": 673923072
+    },
+    {
+      "case": "defective",
+      "n": 9657,
+      "steps": 58800,
+      "H_s": 5.9523809523809525e-09,
+      "initialization_s": 0.15445150004234165,
+      "propagation_s": 82.0714275999926,
+      "static": {
+        "action_relative_error": 6.383911458013772e-16,
+        "projection_relative_error": null,
+        "target": 1e-10,
+        "time_steps": 0,
+        "cupy_version": "14.2.0",
+        "cuda_runtime": 12090,
+        "cuda_driver": 13030,
+        "device_name": "NVIDIA GeForce RTX 3060 Ti",
+        "device_total_bytes": 8589410304
+      },
+      "backend": {
+        "options": {
+          "compact": true,
+          "tensor": false,
+          "mass_backend": "structured",
+          "local_backend": "regional-hybrid"
+        },
+        "mass": {
+          "shared_scalar_factors": true,
+          "Cartesian_rhs": 3,
+          "exact_identity_sha256": "5330e4c2642cbc1fffa0e81e97180641a8f8f46e7c3395af668d5a78f33365bc",
+          "factor_bytes": 2824912,
+          "setup_s": 0.06944730004761368,
+          "algorithm": "tensor background + full patch mass condensation",
+          "reference": {
+            "n": 3219,
+            "background_n": 1885,
+            "background_shape": [
+              29,
+              13,
+              5
+            ],
+            "port_size": 240,
+            "patch_interior_dofs": [
+              593,
+              283,
+              593
+            ],
+            "dense_local_lift_bytes": 940160,
+            "dense_port_bytes": 460800,
+            "port_equation_residual": 3.1573247615413304e-16,
+            "port_symmetry_residual": 2.0480626950836194e-16,
+            "local_lift_residuals": [
+              2.0505875447728775e-16,
+              2.451657853015757e-16,
+              2.0373211755530006e-16
+            ],
+            "preprocessing_s": 0.025056099984794855,
+            "FP64": true,
+            "physical_mass_unchanged": true,
+            "retains_all_local_DOFs": true,
+            "approximation": false,
+            "local_regional_reference_errors": [
+              3.7285196253255193e-16,
+              4.1502249541511925e-16,
+              3.6508867858863936e-16
+            ],
+            "roundoff_region_merge_bounds": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "merged_local_interfaces": [
+              1,
+              0,
+              1
+            ]
+          },
+          "device": {
+            "n": 3219,
+            "background_n": 1885,
+            "background_shape": [
+              29,
+              13,
+              5
+            ],
+            "port_size": 240,
+            "patch_interior_dofs": [
+              593,
+              283,
+              593
+            ],
+            "dense_local_lift_bytes": 940160,
+            "dense_port_bytes": 460800,
+            "port_equation_residual": 3.1573247615413304e-16,
+            "port_symmetry_residual": 2.0480626950836194e-16,
+            "local_lift_residuals": [
+              2.0505875447728775e-16,
+              2.451657853015757e-16,
+              2.0373211755530006e-16
+            ],
+            "preprocessing_s": 0.025056099984794855,
+            "FP64": true,
+            "physical_mass_unchanged": true,
+            "retains_all_local_DOFs": true,
+            "approximation": false,
+            "local_regional_reference_errors": [
+              3.7285196253255193e-16,
+              4.1502249541511925e-16,
+              3.6508867858863936e-16
+            ],
+            "roundoff_region_merge_bounds": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "merged_local_interfaces": [
+              1,
+              0,
+              1
+            ],
+            "tensor": {
+              "shape": [
+                29,
+                13,
+                5
+              ],
+              "nrhs": 3,
+              "full_consistent_mass": true,
+              "axis_methods": [
+                "exact bubble elimination + precomputed PCR",
+                "bounded dense line",
+                "bounded dense line"
+              ],
+              "pcr_stages": [
+                4,
+                0,
+                0
+              ]
+            },
+            "nrhs": 3,
+            "local_backend": "regional-hybrid",
+            "split_K": true,
+            "split_K_local": false,
+            "forecast_bytes": 13585488,
+            "device_bytes": 2824912,
+            "setup_s": 0.023238599998876452,
+            "inverse_energy_error_bound": 0.0,
+            "native_cuda_graphs": true,
+            "no_implicit_fallback": true,
+            "factor_bytes": 2824912
+          },
+          "inverse_energy_error_bound": 0.0
+        },
+        "electrical": {
+          "compact_rows": 1710,
+          "global_rows": 9657,
+          "empty_global_rows_removed": 7947,
+          "batched_electrical": true
+        },
+        "mechanical_csr_bytes": 17583436,
+        "setup_s": 0.08688000007532537,
+        "FP64": true,
+        "no_implicit_fallback": true
+      },
+      "device_live_bytes": 24464896,
+      "host_rss_bytes": 746659840
+    }
+  ],
+  "scope": "Independent 150x50-mm component at n=1, physical 7x0.2-mm PZT, not production spatial discretization",
+  "full_plate_steps": 0,
+  "runpod_operations": 0
+}

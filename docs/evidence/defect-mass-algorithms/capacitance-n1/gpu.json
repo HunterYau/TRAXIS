@@ -1,0 +1,91 @@
+{
+  "whole_mass": {
+    "seconds": 0.003362656116485596,
+    "wall_s": 0.003367449997313088,
+    "samples": [
+      0.0038031039237976074,
+      0.003693279981613159,
+      0.003362656116485596,
+      0.0032472960948944094,
+      0.003286112070083618
+    ],
+    "captured_batch": 8,
+    "operations": 160
+  },
+  "baseline_mass": {
+    "seconds": 0.0003898560106754303,
+    "wall_s": 0.0003910625018761493,
+    "samples": [
+      0.00039132800698280336,
+      0.00038949701189994814,
+      0.00038975000381469727,
+      0.0003898560106754303,
+      0.0003968600034713745
+    ],
+    "captured_batch": 8,
+    "operations": 160
+  },
+  "speedup": 0.11593692520746948,
+  "gpu_error": 7.542567237835184e-16,
+  "changed_input_error": 7.509087599815605e-16,
+  "tensor_error": 3.241043955708728e-16,
+  "report": {
+    "n": 3219,
+    "background_n": 1885,
+    "background_shape": [
+      29,
+      13,
+      5
+    ],
+    "port_size": 240,
+    "patch_interior_dofs": [
+      593,
+      283,
+      593
+    ],
+    "dense_local_lift_bytes": 940160,
+    "dense_port_bytes": 460800,
+    "port_equation_residual": 3.1573247615413304e-16,
+    "port_symmetry_residual": 2.0480626950836194e-16,
+    "local_lift_residuals": [
+      2.0505875447728775e-16,
+      2.451657853015757e-16,
+      2.0373211755530006e-16
+    ],
+    "preprocessing_s": 0.02532060001976788,
+    "FP64": true,
+    "physical_mass_unchanged": true,
+    "retains_all_local_DOFs": true,
+    "approximation": false,
+    "tensor": {
+      "shape": [
+        29,
+        13,
+        5
+      ],
+      "nrhs": 3,
+      "full_consistent_mass": true,
+      "axis_methods": [
+        "exact bubble elimination + precomputed PCR",
+        "bounded dense line",
+        "bounded dense line"
+      ],
+      "pcr_stages": [
+        4,
+        0,
+        0
+      ]
+    },
+    "nrhs": 3,
+    "forecast_bytes": 13585488,
+    "device_bytes": 8426416,
+    "setup_s": 0.13344270002562553,
+    "inverse_energy_error_bound": 0.0,
+    "native_cuda_graphs": true,
+    "no_implicit_fallback": true
+  },
+  "gpu_bytes": 8426416,
+  "host_rss_bytes": 651317248,
+  "full_plate_steps": 0,
+  "runpod_operations": 0
+}

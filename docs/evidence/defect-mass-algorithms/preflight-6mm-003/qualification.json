@@ -1,0 +1,367 @@
+{
+  "cases": [
+    {
+      "mesh": "coarse",
+      "n": 9657,
+      "decision": {
+        "accepted": true,
+        "H_s": 5.0000000000000005e-12,
+        "score": 5.625795008533379e-05,
+        "threshold": 12.0,
+        "method": "fourth",
+        "stages": 3,
+        "step_changed": false,
+        "automatic_halving": false,
+        "mass_solve_allowance_relative": 2e-12,
+        "full_layout_temporal_qualified": false,
+        "controlled_inverse_experimental": true
+      },
+      "mass": {
+        "rows": [
+          {
+            "patch": 0,
+            "interior_dofs": 593,
+            "factors": [
+              {
+                "name": "core",
+                "nrhs": 3,
+                "device_forecast_bytes": 49640,
+                "configuration": {
+                  "n": 73,
+                  "bounded_dense": true,
+                  "FP64": true
+                }
+              },
+              {
+                "name": "plane-0",
+                "nrhs": 12,
+                "device_forecast_bytes": 70664,
+                "configuration": {
+                  "n": 73,
+                  "bounded_dense": true,
+                  "FP64": true
+                }
+              },
+              {
+                "name": "plane-1",
+                "nrhs": 12,
+                "device_forecast_bytes": 47880,
+                "configuration": {
+                  "n": 57,
+                  "bounded_dense": true,
+                  "FP64": true
+                }
+              }
+            ]
+          },
+          {
+            "patch": 1,
+            "interior_dofs": 283,
+            "factors": [
+              {
+                "name": "core",
+                "nrhs": 3,
+                "device_forecast_bytes": 49640,
+                "configuration": {
+                  "n": 73,
+                  "bounded_dense": true,
+                  "FP64": true
+                }
+              },
+              {
+                "name": "plane-0",
+                "nrhs": 6,
+                "device_forecast_bytes": 14336,
+                "configuration": {
+                  "n": 32,
+                  "bounded_dense": true,
+                  "FP64": true
+                }
+              },
+              {
+                "name": "plane-1",
+                "nrhs": 6,
+                "device_forecast_bytes": 56648,
+                "configuration": {
+                  "n": 73,
+                  "bounded_dense": true,
+                  "FP64": true
+                }
+              }
+            ]
+          },
+          {
+            "patch": 2,
+            "interior_dofs": 593,
+            "factors": [
+              {
+                "name": "core",
+                "nrhs": 3,
+                "device_forecast_bytes": 49640,
+                "configuration": {
+                  "n": 73,
+                  "bounded_dense": true,
+                  "FP64": true
+                }
+              },
+              {
+                "name": "plane-0",
+                "nrhs": 12,
+                "device_forecast_bytes": 70664,
+                "configuration": {
+                  "n": 73,
+                  "bounded_dense": true,
+                  "FP64": true
+                }
+              },
+              {
+                "name": "plane-1",
+                "nrhs": 12,
+                "device_forecast_bytes": 47880,
+                "configuration": {
+                  "n": 57,
+                  "bounded_dense": true,
+                  "FP64": true
+                }
+              }
+            ]
+          }
+        ],
+        "device_forecast_bytes": 3421984,
+        "inverse_energy_error_bound": 0.0,
+        "global_sparse_mass_residual": 1.2429417731724133e-15,
+        "reference": {
+          "n": 3219,
+          "background_n": 1885,
+          "background_shape": [
+            29,
+            13,
+            5
+          ],
+          "port_size": 240,
+          "patch_interior_dofs": [
+            593,
+            283,
+            593
+          ],
+          "dense_local_lift_bytes": 940160,
+          "dense_port_bytes": 460800,
+          "port_equation_residual": 2.7270606164566247e-16,
+          "port_symmetry_residual": 8.173917908783075e-17,
+          "local_lift_residuals": [
+            2.460297180772373e-16,
+            2.4102857127499314e-16,
+            2.163332861614233e-16
+          ],
+          "preprocessing_s": 0.05135980003979057,
+          "FP64": true,
+          "physical_mass_unchanged": true,
+          "retains_all_local_DOFs": true,
+          "approximation": false,
+          "local_regional_reference_errors": [
+            4.722930011809499e-16,
+            4.737765272544222e-16,
+            4.741566973097982e-16
+          ],
+          "roundoff_region_merge_bounds": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "merged_local_interfaces": [
+            1,
+            0,
+            1
+          ]
+        },
+        "global_inverse_preconditioner_constructed": false
+      },
+      "assembly_s": 1.4825053999666125,
+      "screening_s": 0.00560779997613281
+    },
+    {
+      "mesh": "fine",
+      "n": 51453,
+      "decision": {
+        "accepted": true,
+        "H_s": 5.0000000000000005e-12,
+        "score": 0.00030280459962801195,
+        "threshold": 12.0,
+        "method": "fourth",
+        "stages": 3,
+        "step_changed": false,
+        "automatic_halving": false,
+        "mass_solve_allowance_relative": 2e-12,
+        "full_layout_temporal_qualified": false,
+        "controlled_inverse_experimental": true
+      },
+      "mass": {
+        "rows": [
+          {
+            "patch": 0,
+            "interior_dofs": 3389,
+            "factors": [
+              {
+                "name": "core",
+                "nrhs": 3,
+                "device_forecast_bytes": 773480,
+                "configuration": {
+                  "n": 305,
+                  "bounded_dense": true,
+                  "FP64": true
+                }
+              },
+              {
+                "name": "plane-0",
+                "nrhs": 18,
+                "device_forecast_bytes": 919880,
+                "configuration": {
+                  "n": 305,
+                  "bounded_dense": true,
+                  "FP64": true
+                }
+              },
+              {
+                "name": "plane-1",
+                "nrhs": 18,
+                "device_forecast_bytes": 469832,
+                "configuration": {
+                  "n": 209,
+                  "bounded_dense": true,
+                  "FP64": true
+                }
+              }
+            ]
+          },
+          {
+            "patch": 1,
+            "interior_dofs": 1427,
+            "factors": [
+              {
+                "name": "core",
+                "nrhs": 3,
+                "device_forecast_bytes": 773480,
+                "configuration": {
+                  "n": 305,
+                  "bounded_dense": true,
+                  "FP64": true
+                }
+              },
+              {
+                "name": "plane-0",
+                "nrhs": 12,
+                "device_forecast_bytes": 180224,
+                "configuration": {
+                  "n": 128,
+                  "bounded_dense": true,
+                  "FP64": true
+                }
+              },
+              {
+                "name": "plane-1",
+                "nrhs": 6,
+                "device_forecast_bytes": 802760,
+                "configuration": {
+                  "n": 305,
+                  "bounded_dense": true,
+                  "FP64": true
+                }
+              }
+            ]
+          },
+          {
+            "patch": 2,
+            "interior_dofs": 3389,
+            "factors": [
+              {
+                "name": "core",
+                "nrhs": 3,
+                "device_forecast_bytes": 773480,
+                "configuration": {
+                  "n": 305,
+                  "bounded_dense": true,
+                  "FP64": true
+                }
+              },
+              {
+                "name": "plane-0",
+                "nrhs": 18,
+                "device_forecast_bytes": 919880,
+                "configuration": {
+                  "n": 305,
+                  "bounded_dense": true,
+                  "FP64": true
+                }
+              },
+              {
+                "name": "plane-1",
+                "nrhs": 18,
+                "device_forecast_bytes": 469832,
+                "configuration": {
+                  "n": 209,
+                  "bounded_dense": true,
+                  "FP64": true
+                }
+              }
+            ]
+          }
+        ],
+        "device_forecast_bytes": 32842752,
+        "inverse_energy_error_bound": 0.0,
+        "global_sparse_mass_residual": 1.7077039047371577e-15,
+        "reference": {
+          "n": 17151,
+          "background_n": 9975,
+          "background_shape": [
+            57,
+            25,
+            7
+          ],
+          "port_size": 672,
+          "patch_interior_dofs": [
+            3389,
+            1427,
+            3389
+          ],
+          "dense_local_lift_bytes": 14703360,
+          "dense_port_bytes": 3612672,
+          "port_equation_residual": 2.3946844765003977e-16,
+          "port_symmetry_residual": 7.795109164217617e-17,
+          "local_lift_residuals": [
+            2.4947025121058367e-16,
+            2.310810463635249e-16,
+            2.2561796280407046e-16
+          ],
+          "preprocessing_s": 0.6684747999534011,
+          "FP64": true,
+          "physical_mass_unchanged": true,
+          "retains_all_local_DOFs": true,
+          "approximation": false,
+          "local_regional_reference_errors": [
+            5.880425257945746e-16,
+            5.666938982907484e-16,
+            5.850513608486633e-16
+          ],
+          "roundoff_region_merge_bounds": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "merged_local_interfaces": [
+            1,
+            0,
+            1
+          ]
+        },
+        "global_inverse_preconditioner_constructed": false
+      },
+      "assembly_s": 3.696427999995649,
+      "screening_s": 0.004194200038909912
+    }
+  ],
+  "identical_prepare_reuse": true,
+  "full_plate_steps": 0,
+  "component_steps": 0,
+  "runpod_operations": 0,
+  "scope": "Independent 6-mm two-mesh assembly/scheduler fixture only"
+}

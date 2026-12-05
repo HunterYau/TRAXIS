@@ -1,0 +1,184 @@
+{
+  "rows": [
+    {
+      "mesh": "coarse",
+      "mechanical_dofs": 1309857,
+      "operator_actions": 117600,
+      "actions_per_step": 2,
+      "steps": 58800,
+      "H_s": 5.9523809523809525e-09,
+      "local_RTX_projection_seconds_per_action": {
+        "two_tensor_inverses": 0.003130752086639404,
+        "local_patch_work": 0.0028894079625606537,
+        "mechanical_CSR": 0.007219597595545356,
+        "electrical": 0.0008701440095901489
+      },
+      "projected_CSR_nnz": 208969908.4538027,
+      "scenarios": {
+        "optimistic": {
+          "stage_ms": {
+            "mass_bulk_ms": 0.6957226859198676,
+            "mass_patch_ms": 0.7223519906401634,
+            "mechanical_ms": 1.8998941040908834,
+            "electrical_ms": 0.21753600239753723,
+            "integration_and_gather_ms": 0.1
+          },
+          "propagation_min": 7.125589374774966,
+          "initialization_and_stability_min": 8,
+          "recording_reconstruction_post_min": 6,
+          "total_min": 21.125589374774968
+        },
+        "realistic": {
+          "stage_ms": {
+            "mass_bulk_ms": 1.0435840288798015,
+            "mass_patch_ms": 1.3133672557093878,
+            "mechanical_ms": 3.3210148939508635,
+            "electrical_ms": 0.34805760383605955,
+            "integration_and_gather_ms": 0.15
+          },
+          "propagation_min": 12.10500661345718,
+          "initialization_and_stability_min": 15,
+          "recording_reconstruction_post_min": 10,
+          "total_min": 37.10500661345718
+        },
+        "conservative": {
+          "stage_ms": {
+            "mass_bulk_ms": 1.9567200541496277,
+            "mass_patch_ms": 2.4078399688005447,
+            "mechanical_ms": 9.024496994431697,
+            "electrical_ms": 0.7251200079917908,
+            "integration_and_gather_ms": 0.3
+          },
+          "propagation_min": 28.251786969732375,
+          "initialization_and_stability_min": 35,
+          "recording_reconstruction_post_min": 20,
+          "total_min": 83.25178696973238
+        }
+      },
+      "forecast_memory_GB": {
+        "VRAM_range": [
+          5,
+          10
+        ],
+        "host_RAM_range": [
+          25,
+          60
+        ],
+        "qualification": "Projection; actual 68-GB VRAM/210-GB RAM preparation and free-memory guards remain authoritative"
+      },
+      "recording_GB": {
+        "raw_probes": 1.16661184,
+        "raw_full_state": 1.487997552,
+        "warning": "Derived six-frequency fields, plots and scratch are additional; retain >=50 GB free"
+      }
+    },
+    {
+      "mesh": "fine",
+      "mechanical_dofs": 4114125,
+      "operator_actions": 117600,
+      "actions_per_step": 2,
+      "steps": 58800,
+      "H_s": 5.9523809523809525e-09,
+      "local_RTX_projection_seconds_per_action": {
+        "two_tensor_inverses": 0.009651455879211426,
+        "local_patch_work": 0.011086288154125214,
+        "mechanical_CSR": 0.02267600734872054,
+        "electrical": 0.0035425000190734864
+      },
+      "projected_CSR_nnz": 656352811.5034702,
+      "scenarios": {
+        "optimistic": {
+          "stage_ms": {
+            "mass_bulk_ms": 2.1447679731580944,
+            "mass_patch_ms": 2.7715720385313034,
+            "mechanical_ms": 5.967370354926458,
+            "electrical_ms": 0.8856250047683716,
+            "integration_and_gather_ms": 0.3140896296313262
+          },
+          "propagation_min": 23.683513001990484,
+          "initialization_and_stability_min": 10,
+          "recording_reconstruction_post_min": 8,
+          "total_min": 41.683513001990484
+        },
+        "realistic": {
+          "stage_ms": {
+            "mass_bulk_ms": 3.217151959737142,
+            "mass_patch_ms": 5.039221888238733,
+            "mechanical_ms": 10.430963380411447,
+            "electrical_ms": 1.4170000076293945,
+            "integration_and_gather_ms": 0.47113444444698926
+          },
+          "propagation_min": 40.327924493708856,
+          "initialization_and_stability_min": 20,
+          "recording_reconstruction_post_min": 16,
+          "total_min": 76.32792449370885
+        },
+        "conservative": {
+          "stage_ms": {
+            "mass_bulk_ms": 6.032159924507141,
+            "mass_patch_ms": 9.238573461771011,
+            "mechanical_ms": 28.34500918590068,
+            "electrical_ms": 2.9520833492279053,
+            "integration_and_gather_ms": 0.9422688888939785
+          },
+          "propagation_min": 93.11978582818939,
+          "initialization_and_stability_min": 45,
+          "recording_reconstruction_post_min": 30,
+          "total_min": 168.11978582818938
+        }
+      },
+      "forecast_memory_GB": {
+        "VRAM_range": [
+          14,
+          30
+        ],
+        "host_RAM_range": [
+          75,
+          180
+        ],
+        "qualification": "Projection; actual 68-GB VRAM/210-GB RAM preparation and free-memory guards remain authoritative"
+      },
+      "recording_GB": {
+        "raw_probes": 1.16661184,
+        "raw_full_state": 4.673646,
+        "warning": "Derived six-frequency fields, plots and scratch are additional; retain >=50 GB free"
+      }
+    }
+  ],
+  "scenario_assumptions": {
+    "optimistic": {
+      "tensor_gain": 4.5,
+      "patch_gain": 4.0,
+      "stiffness_gain": 3.8,
+      "electrical_gain": 4.0,
+      "fill_allowance": 1.0,
+      "integration_ms_per_coarse_action": 0.1
+    },
+    "realistic": {
+      "tensor_gain": 3.0,
+      "patch_gain": 2.2,
+      "stiffness_gain": 2.5,
+      "electrical_gain": 2.5,
+      "fill_allowance": 1.15,
+      "integration_ms_per_coarse_action": 0.15
+    },
+    "conservative": {
+      "tensor_gain": 1.6,
+      "patch_gain": 1.2,
+      "stiffness_gain": 1.2,
+      "electrical_gain": 1.2,
+      "fill_allowance": 1.5,
+      "integration_ms_per_coarse_action": 0.3
+    }
+  },
+  "total_study_min": {
+    "optimistic": 62.80910237676545,
+    "realistic": 113.43293110716603,
+    "conservative": 251.37157279792177
+  },
+  "qualification": "Conditional H100 PCIe projections, not full-plate or H100 measurements. Actual-size static background algebra plus current-geometry local patch costs; stiffness scaled by DOFs with fill allowance, electrical fixed per actual body. CPU initialization, factor reuse, H100 native timings and recording unknown. No peak-FP64 scaling of whole workload.",
+  "measured_combined_static_speedup": 1.909506991202149,
+  "measured_combined_static_relative_error": 1.1472750914459904e-15,
+  "preferred_component_waveform_error_percent": 5.903215361629258e-10,
+  "full_plate_accuracy_verified": false
+}
