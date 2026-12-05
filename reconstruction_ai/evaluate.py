@@ -1,5 +1,6 @@
 """Frozen, nonadaptive measurement and training-size evaluation artifacts."""
 import json
+from functools import wraps
 import os
 from pathlib import Path
 import time
@@ -13,14 +14,32 @@ from .data import Dataset, get_scale
 from .metrics import evaluate
 from .train import ai_output, load_checkpoint, save_json
 from .uncertainty import conformal_from_scores, intervals, predict
+from .physics import attach_physics
+from .grids import project_prediction
 
 
 def arrays(prediction):
     return {k: v.detach().cpu().numpy()[0,0] for k,v in prediction.items()}
 
 
+def preserve_failure(function):
+    @wraps(function)
+    def wrapped(*args,**kwargs):
+        destination=ai_output(args[2] if len(args)>2 else kwargs["output"])
+        existed=destination.exists()
+        try:return function(*args,**kwargs)
+        except Exception as error:
+            if not existed and destination.exists():
+                save_json(destination/"failure.json",{"completed":False,"error_type":type(error).__name__,"error":str(error),
+                                                       "partial_metrics_preserved":True})
+            raise
+    return wrapped
+
+
+@preserve_failure
 def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10, 25, 50, 100, "full"),
-                 seeds=(11, 23, 47), calibration_path=None, alpha=.1, threshold=.5, min_iou=.1, mc_passes=1):
+                 seeds=(11, 23, 47), calibration_path=None, alpha=.1, threshold=.5, min_iou=.1, mc_passes=1,
+                 instance_mode="components",center_threshold=.5,min_separation_mm=2.,domains=None):
     torch.set_num_threads(1)
     dataset = Dataset(manifest)
     if split not in ("validation", "uncertainty_calibration", "test", "physical_holdout"):
@@ -31,7 +50,13 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
         raise ValueError("ensemble members need the same architecture and frozen normalization")
     used = set().union(*(set(m["provenance"]["training_groups"]) | set(m["provenance"].get("pretraining_groups",[])) for m in metas))
     tuned = set().union(*(set(m["provenance"]["validation_groups"]) for m in metas))
-    samples = dataset.select(split)
+    requested = dataset.select(split)
+    excluded=[{"sample_id":s["id"],"damage_kind":s["damage_kind"],"reason":"not genuine material-loss quantitative supervision"}
+              for s in requested if s["damage_kind"]!="material_loss"]
+    samples=[s for s in requested if s["damage_kind"]=="material_loss"]
+    if domains is not None:
+        excluded += [{"sample_id":s["id"],"domain":s["domain"],"reason":"outside explicitly requested evaluation domains"} for s in samples if s["domain"] not in domains]
+        samples=[s for s in samples if s["domain"] in domains]
     if not samples:
         raise ValueError("no requested evaluation specimens")
     if any(s["group_id"] in used or (split != "validation" and s["group_id"] in tuned) for s in samples):
@@ -60,12 +85,18 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
               "training_group_count": len(metas[0]["provenance"]["training_groups"]),
               "training_seeds": [m["train_config"]["seed"] for m in metas],
               "aggregation": metas[0]["model_config"]["aggregation"],
+              "model_config":metas[0]["model_config"],"training_methods":metas[0]["provenance"].get("methods",{}),
+              "instance_extraction":{"mode":instance_mode,"center_threshold":center_threshold,"min_separation_mm":min_separation_mm},
+              "excluded_non_target_samples":excluded,"requested_domains":domains,
               "fixture_only": any(m["provenance"]["fixture_only"] for m in metas)})
     rows, skipped, scores = [], [], {}
+    metrics_path=out/"metrics.jsonl"
+    metrics_path.touch(exist_ok=False)
     shape = (models[0].config.output_size,)*2
     for si, s in enumerate(samples):
-        labels_t = dataset.labels(s, shape)
+        labels_t = dataset.labels(s)
         labels = {k: (v[0].numpy()[0,0], v[1].numpy()[0,0]) for k,v in labels_t.items()}
+        reference=next(iter(labels.values()))[0].shape if labels else shape
         for budget in budgets:
             available = sum(r["valid"] for r in s["records"])
             if budget != "full" and int(budget) > available:
@@ -74,9 +105,11 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
             for seed in seeds[:1] if budget == "full" else seeds:
                 indices = dataset.indices(s, budget, seed)
                 obs = dataset.observe(s, indices, get_scale(metas[0]["scales"], s))
+                obs,physics_status=attach_physics(obs,s,models[0].config)
                 torch.manual_seed(seed)
                 begin = time.perf_counter()
-                prediction = arrays(predict(models, obs, mc_passes))
+                native_prediction=predict(models, obs, mc_passes)
+                prediction = arrays(project_prediction(native_prediction,reference))
                 elapsed = time.perf_counter()-begin
                 if calibration is not None:
                     if str(budget) not in calibration["budgets"]:
@@ -85,8 +118,14 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
                 row = {"sample_id": s["id"], "group_id": s["group_id"], "budget": str(budget), "count": len(indices),
                        "seed": seed, "indices": indices.tolist(), "inference_s": elapsed,
                        "rss_mib": psutil.Process().memory_info().rss/1024**2,
-                       "metrics": evaluate(prediction, labels, s["plate_m"], threshold, min_iou)}
+                       "physics":physics_status,
+                       "native_grid":list(shape),"reference_grid":list(reference),
+                       "metrics": evaluate(prediction, labels, s["plate_m"], threshold, min_iou,
+                                           instance_mode=instance_mode,center_threshold=center_threshold,min_separation_mm=min_separation_mm)}
                 rows.append(row)
+                with metrics_path.open("a",encoding="utf-8") as stream:
+                    stream.write(json.dumps(row,allow_nan=False)+"\n")
+                    stream.flush()
                 stem = f"case-{si:04d}-budget-{budget}-seed-{seed}"
                 np.savez_compressed(out / (stem+".npz"), **prediction,
                                     **{f"truth_{k}": v[0] for k,v in labels.items()},
@@ -100,9 +139,6 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
                     std = np.maximum(np.sqrt(prediction["total_variance_mm2"].clip(0)), .01)
                     score = float((np.abs(prediction["depth_mm"]-truth)/std).max())
                     scores[s["group_id"]] = max(score, scores.get(s["group_id"], 0.))
-    with (out / "metrics.jsonl").open("x") as f:
-        for row in rows:
-            f.write(json.dumps(row, allow_nan=False)+"\n")
     save_json(out / "skipped.json", skipped)
     if split == "uncertainty_calibration":
         calibration = conformal_from_scores(scores, alpha=alpha)

@@ -1,5 +1,7 @@
 # Dataset eligibility review
 
+Phase 2 adds an explicit bounded numeric-array converter (`ingest.py`) and source-specific metadata checklists (`configs/public-ingestion-profiles.json`). NPY, NPZ and numeric MATLAB variables are supported; HDF5/MAT v7.3 uses optional AI-local `h5py`. Nested MATLAB structs, Julia serialization, pickle and PNG wavefields are not executed or silently converted into PZT voltage. A read-only `source_root` avoids placing new mappings/caches beside protected originals. Channel axes, directed pairs, units, time origin, labels, source checksums and independent groups require explicit review. `strain` remains distinct from displacement and voltage; cracks/magnets/delaminations remain distinct from material loss. No additional public archive was downloaded, and no candidate below was promoted to accepted research training data merely because conversion infrastructure now exists. Details: [PHASE2_REPORT.md](PHASE2_REPORT.md).
+
 Reviewed December 4–5, 2026. The [master document](https://docs.google.com/document/d/1g9FCKsOtMd8RutdFnnSDTBvFfLHFE6BtQoGUMwFWxiQ/edit) supplied the candidate list. This review separates accessible catalog/README information from actual file-level acceptance. **No public waveform archive was downloaded or used for training. No public configuration was counted as accepted TRAXIS depth supervision.** Published counts are not verified independent specimens.
 
 ## Local evidence

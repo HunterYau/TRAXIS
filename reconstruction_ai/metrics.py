@@ -22,22 +22,30 @@ def overlap(pred, truth):
     return {"dice": float(2*inter/total) if total else 1., "iou": float(inter/union) if union else 1.}
 
 
-def instances(mask, plate_m, depth=None):
+def instances(mask, plate_m, depth=None, *, center=None, center_threshold=.5, min_separation_mm=2., instance_ids=None):
     """4-connectivity; adjacent/overlapping true holes require instance labels.
 
     Components carry their own spatial depth. Never zip independent depth lists.
     No minimum-area filter is applied to quietly discard false detections.
     """
     mask = np.asarray(mask, bool)
-    ids, count = label(mask)
+    if instance_ids is not None:
+        ids=np.asarray(instance_ids)
+        if ids.shape!=mask.shape or (ids<0).any() or not np.equal(ids,np.floor(ids)).all() or not np.array_equal(ids>0,mask):
+            raise ValueError("instance IDs must exactly partition the supplied footprint")
+    elif center is not None:
+        from .instances import separate
+        ids=separate(mask,center,plate_m,center_threshold,min_separation_mm)
+    else:
+        ids,_=label(mask)
     height, width = mask.shape
     dx, dy = plate_m[0]*1000/width, plate_m[1]*1000/height
     result = []
-    for i in range(1, count+1):
+    for i in np.unique(ids[ids>0]):
         selected = ids == i
         yy, xx = np.nonzero(selected)
         area = float(len(xx)*dx*dy)
-        result.append({"id": i, "mask": selected,
+        result.append({"id": int(i), "mask": selected,
                        "centroid_mm": [float((xx.mean()+.5)*dx), float((yy.mean()+.5)*dy)],
                        "area_mm2": area, "equivalent_diameter_mm": float(2*math.sqrt(area/math.pi)),
                        "mean_depth_mm": float(np.asarray(depth)[selected].mean()) if depth is not None else None,
@@ -75,7 +83,7 @@ def match_instances(predicted, truth, min_iou=.1):
             "precision": len(matched)/n if n else None, "recall": len(matched)/m if m else None}
 
 
-def evaluate(prediction, labels, plate_m, threshold=.5, min_iou=.1):
+def evaluate(prediction, labels, plate_m, threshold=.5, min_iou=.1, *, instance_mode="components", center_threshold=.5,min_separation_mm=2.):
     p = np.asarray(prediction["footprint"])
     depth = np.asarray(prediction["depth_mm"])
     if p.shape != depth.shape or depth.ndim != 2 or not np.isfinite(p).all() or not np.isfinite(depth).all():
@@ -117,5 +125,13 @@ def evaluate(prediction, labels, plate_m, threshold=.5, min_iou=.1):
             true_depth = None
             if "depth_mm" in labels and np.all(labels["depth_mm"][1]):
                 true_depth = labels["depth_mm"][0]
-            result["instances"] = match_instances(instances(mask, plate_m, depth), instances(truth, plate_m, true_depth), min_iou)
+            true_ids=labels.get("instance_id")
+            true_ids=true_ids[0] if true_ids is not None and np.all(true_ids[1]) else None
+            if instance_mode not in ("components","center"): raise ValueError("unknown instance extraction method")
+            center=prediction.get("center") if instance_mode=="center" else None
+            if instance_mode=="center" and center is None: raise ValueError("center separation requires center probability map")
+            predicted=instances(mask,plate_m,depth,center=center,center_threshold=center_threshold,min_separation_mm=min_separation_mm)
+            ground=instances(truth,plate_m,true_depth,instance_ids=true_ids)
+            result["instances"] = match_instances(predicted,ground,min_iou)
+            result["instances"]["truth_source"]="instance_id" if true_ids is not None else "footprint_components"
     return result

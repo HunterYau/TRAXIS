@@ -23,6 +23,8 @@ def aggregate(runs, output):
     table=[]
     for method, directory in runs:
         directory=Path(directory)
+        if (directory/"failure.json").exists():
+            raise ValueError("evaluation is incomplete; inspect failure.json and retained case rows before aggregating")
         provenance=json.loads((directory/"provenance.json").read_text())
         groups={}
         for line in (directory/"metrics.jsonl").read_text().splitlines():

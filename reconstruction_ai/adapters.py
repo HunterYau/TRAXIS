@@ -12,7 +12,8 @@ from .train import ai_output, save_json
 
 
 def put_array(root, name, value):
-    path = Path(root) / (name + ".npy")
+    if Path(name).name!=name or "/" in name or "\\" in name:raise ValueError("array name must be a plain basename")
+    path = ai_output(Path(root) / (name + ".npy"))
     with path.open("xb") as f:
         np.save(f, value, allow_pickle=False)
     return {"path": path.name, "sha256": sha(path)}

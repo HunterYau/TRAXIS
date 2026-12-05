@@ -20,6 +20,9 @@ def main():
     t.add_argument("--output", required=True, type=Path)
     t.add_argument("--config", required=True, type=Path)
     t.add_argument("--init-encoder", type=Path)
+    t.add_argument("--init-model",type=Path)
+    t.add_argument("--resume",type=Path)
+    t.add_argument("--stop-after",type=int)
     e = sub.add_parser("evaluate")
     e.add_argument("--manifest", required=True, type=Path)
     e.add_argument("--checkpoint", required=True, action="append", type=Path)
@@ -32,6 +35,10 @@ def main():
     e.add_argument("--threshold", type=float, default=.5)
     e.add_argument("--matching-iou", type=float, default=.1)
     e.add_argument("--mc-passes", type=int, default=1)
+    e.add_argument("--instance-mode",choices=["components","center"],default="components")
+    e.add_argument("--center-threshold",type=float,default=.5)
+    e.add_argument("--min-separation-mm",type=float,default=2.)
+    e.add_argument("--domains",nargs="+")
     c = sub.add_parser("convert-bank")
     c.add_argument("--source", required=True, type=Path)
     c.add_argument("--output", required=True, type=Path)
@@ -42,14 +49,16 @@ def main():
         print(make_fixture(a.output))
     elif a.command == "train":
         cfg = json.loads(a.config.read_text())
-        _, result = train(a.manifest, a.output, ModelConfig(**cfg["model"]), TrainConfig(**cfg["training"]), a.init_encoder)
+        _, result = train(a.manifest, a.output, ModelConfig(**cfg["model"]), TrainConfig(**cfg["training"]), a.init_encoder,
+                          init_model=a.init_model,resume=a.resume,stop_after=a.stop_after)
         plot_learning(a.output)
         print(json.dumps(result, indent=2))
     elif a.command == "evaluate":
         budgets = ["full" if x=="full" else int(x) for x in a.budgets]
         rows = evaluate_run(a.manifest, a.checkpoint, a.output, split=a.split, budgets=budgets, seeds=a.seeds,
                             calibration_path=a.calibration, alpha=a.alpha, threshold=a.threshold,
-                            min_iou=a.matching_iou, mc_passes=a.mc_passes)
+                            min_iou=a.matching_iou, mc_passes=a.mc_passes,instance_mode=a.instance_mode,
+                            center_threshold=a.center_threshold,min_separation_mm=a.min_separation_mm,domains=a.domains)
         print(json.dumps({"evaluated_rows":len(rows),"output":str(a.output)}))
     else:
         print(convert_bank(a.source,a.output,group_id=a.group_id,geometry_id=a.geometry_id,

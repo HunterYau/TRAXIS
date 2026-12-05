@@ -1,0 +1,37 @@
+{
+  "status": "metadata checklist only; no archive downloaded, no guessed MATLAB field names or channel identities",
+  "profiles": {
+    "cfrp_magnets": {
+      "source": "https://zenodo.org/records/22920540",
+      "damage_kind": "surrogate",
+      "allowed_label_tasks": ["surrogate_center"],
+      "catalog_record_shape": [132, 1000],
+      "catalog_sampling_hz": 1562500,
+      "catalog_excitation_hz": 40000,
+      "must_verify": ["MAT variable/structure names", "132 directed TX/RX channel mapping", "time origin", "voltage or processed observable units", "physical plate group", "actual sensor coordinates", "CC BY attribution", "location label alignment"]
+    },
+    "cracked_aluminum": {
+      "source": "https://data.mendeley.com/datasets/f3kd5d6mw5/2",
+      "damage_kind": "crack",
+      "allowed_label_tasks": ["surrogate_center"],
+      "must_verify": ["strain component and axis", "sampling/time origin", "stochastic repeats and symmetry-derived configurations", "crack length is not thinning diameter", "physical units and sensor mapping"]
+    },
+    "aluminum_thinning_wavefield": {
+      "source": "https://data.mendeley.com/datasets/syzj9cpd46/1",
+      "damage_kind": "material_loss",
+      "observable": "displacement_m",
+      "must_verify": ["displacement component", "spatial axes and time dimension", "virtual receiver positions are not bonded PZTs", "four regions belong to one configuration", "source/label alignment", "waveform units and healthy reference"]
+    },
+    "coqtel": {
+      "source": "https://zenodo.org/records/14193336",
+      "damage_kind": "material_loss",
+      "must_verify": ["numeric HDF5 dataset paths", "two experiments are independent groups", "actual depth-map availability", "steel differs from aluminum", "PZT channel identities", "time-varying conditions", "waveform units and time grid"]
+    },
+    "nrl_minc": {
+      "source": "https://github.com/USNavalResearchLaboratory/MINC",
+      "damage_kind": "surrogate",
+      "allowed_label_tasks": ["surrogate_center"],
+      "must_verify": ["raw versus processed representation", "numeric export of Julia data without executing untrusted files", "contact-load location semantics", "independent physical plate group", "license", "raw access availability"]
+    }
+  }
+}

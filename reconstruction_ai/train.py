@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import platform
 import random
+import tempfile
 import time
 
 import numpy as np
@@ -14,6 +15,10 @@ import torch
 from .audit import BASE, sha
 from .data import Dataset, get_scale
 from .model import MaskedWavePretrainer, ModelConfig, Reconstructor, masked_loss
+from .physics import attach_physics
+from .augmentation import sensor_permutation,transform_sample,transform_labels
+from .fidelity import group_strata,validate_domains
+from .grids import project_prediction
 
 
 @dataclass(frozen=True)
@@ -34,6 +39,15 @@ class TrainConfig:
     min_free_ram_mib: float = 1024.
     device: str = "cpu"
     target_groups: int | None = None
+    domains: tuple = ()
+    balance_domains: bool = False
+    symmetry: tuple = ()
+    freeze_encoder_steps: int = 0
+    lr_step_size: int = 0
+    lr_gamma: float = .5
+    amp: bool = False
+    gradient_diagnostics: bool = False
+    pretrain_kinds: tuple = ("surrogate",)
 
     def __post_init__(self):
         if self.mode not in ("debug", "research") or self.stage not in ("target", "ssl", "surrogate"):
@@ -49,6 +63,13 @@ class TrainConfig:
             raise ValueError("debug checks are CPU only; select CUDA explicitly for future research")
         if self.target_groups is not None and self.target_groups < 1:
             raise ValueError("positive independent training-group budget required")
+        if self.freeze_encoder_steps<0 or self.lr_step_size<0 or not 0<self.lr_gamma<=1:
+            raise ValueError("invalid freeze or learning-rate schedule")
+        if self.amp and self.device!="cuda": raise ValueError("AMP requires explicit CUDA research mode")
+        for name in ("domains","symmetry","pretrain_kinds"):
+            values=getattr(self,name)
+            if not isinstance(values,(tuple,list)) or any(not isinstance(x,str) or not x for x in values) or len(set(values))!=len(values):
+                raise ValueError(f"{name} must be a list of distinct nonempty names")
 
 
 def save_json(path, value):
@@ -76,15 +97,24 @@ def seed_all(seed):
     torch.use_deterministic_algorithms(True)
 
 
-def checkpoint(path, model, optimizer, config, scales, provenance, step, generator, history):
+def checkpoint(path, model, optimizer, config, scales, provenance, step, generator, history, *, runtime=None):
     payload = {"model_config": asdict(model.config), "model": model.state_dict(),
                "optimizer": optimizer.state_dict() if optimizer is not None else None,
                "train_config": asdict(config), "scales": scales, "provenance": provenance,
                "step": step, "torch_rng": torch.get_rng_state(), "subset_rng": generator.bit_generator.state,
                "history": history}
-    # New run directories and exclusive files prevent replacing earlier results.
-    with Path(path).open("xb") as f:
-        torch.save(payload, f)
+    if runtime is not None: payload["runtime_v2"]=runtime
+    # Publish only a completed checkpoint. Interrupted writes leave no corrupt
+    # final-name file and never replace a prior checkpoint.
+    path=ai_output(path)
+    temporary=None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent,prefix=".checkpoint-",suffix=".tmp",delete=False) as f:
+            temporary=Path(f.name)
+            torch.save(payload,f);f.flush();os.fsync(f.fileno())
+        os.link(temporary,path)
+    finally:
+        if temporary is not None:temporary.unlink(missing_ok=True)
 
 
 def load_checkpoint(path, device="cpu"):
@@ -95,15 +125,15 @@ def load_checkpoint(path, device="cpu"):
     return model, obj
 
 
-def compatible(sample, stage):
+def compatible(sample, stage, pretrain_kinds=("surrogate",)):
     if stage == "target":
         return sample["damage_kind"] == "material_loss" and bool(set(sample.get("labels", {})) & {"depth_mm", "footprint", "center"})
     if stage == "surrogate":
-        return sample["damage_kind"] == "surrogate" and "surrogate_center" in sample.get("labels", {})
-    return sample["damage_kind"] == "surrogate"
+        return sample["damage_kind"] in pretrain_kinds and "surrogate_center" in sample.get("labels", {})
+    return sample["damage_kind"] in pretrain_kinds
 
 
-def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), init_encoder=None):
+def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), init_encoder=None, *, init_model=None,resume=None,stop_after=None):
     """One independently sampled group/subset per update keeps memory bounded.
 
     Group and task strata are sampled equally, followed by a recording within
@@ -112,8 +142,20 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
     """
     start = time.perf_counter()
     dataset = Dataset(manifest)
-    train_samples = [s for s in dataset.select("train") if compatible(s, config.stage)]
-    validation = [s for s in dataset.select("validation") if compatible(s, config.stage)]
+    train_samples = [s for s in dataset.select("train") if compatible(s, config.stage,config.pretrain_kinds)]
+    validation = [s for s in dataset.select("validation") if compatible(s, config.stage,config.pretrain_kinds)]
+    if config.domains:
+        train_samples=[s for s in train_samples if s["domain"] in config.domains]
+        validation=[s for s in validation if s["domain"] in config.domains]
+    if config.stage=="target" and (config.balance_domains or config.domains):
+        validate_domains(train_samples+validation,config.domains or sorted({s["domain"] for s in train_samples}))
+    elif config.balance_domains and len({s["observable"] for s in train_samples+validation})>1:
+        raise ValueError("joint waveform pretraining must use one observable; use explicit sequential encoder transfer for other observables")
+    if sum(x is not None for x in (init_encoder,init_model,resume))>1:
+        raise ValueError("choose encoder transfer, full-model transfer, or exact resume")
+    if stop_after is not None and not 1<=stop_after<=config.max_steps: raise ValueError("invalid cooperative stop step")
+    for s in train_samples:
+        for transform in config.symmetry: sensor_permutation(s,transform)
     if not train_samples or not validation:
         raise ValueError("need compatible independent training AND validation groups")
     if config.mode == "research" and any(s["validation_status"] == "plumbing_only" for s in train_samples+validation):
@@ -158,6 +200,21 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
         # Loading constructs a temporary model; restore the same dropout stream
         # used by scratch runs after initialization for controlled comparisons.
         torch.set_rng_state(rng_after_target_init)
+    if init_model is not None:
+        initial,init_meta=load_checkpoint(init_model)
+        if asdict(initial.config)!=asdict(model_config): raise ValueError("full-model transfer needs identical architecture")
+        validate_domains(train_samples+validation,sorted({s["domain"] for s in train_samples}))
+        profiles=init_meta["provenance"].get("domain_profiles",[])
+        wanted={(s["observable"],s["fidelity"]["compatibility_group"]) for s in train_samples+validation}
+        if not profiles or {(p["observable"],p["compatibility_group"]) for p in profiles}!=wanted:
+            raise ValueError("full-model transfer has incompatible observable or audited fidelity group")
+        used_groups=set().union(*(set(init_meta["provenance"].get(k,[])) for k in ("training_groups","validation_groups","pretraining_groups")))
+        used_geometry=set().union(*(set(init_meta["provenance"].get(k,[])) for k in ("training_geometry_ids","validation_geometry_ids","pretraining_geometry_ids")))
+        target_domains={s["domain"] for s in train_samples+validation}
+        if used_groups & {s["group_id"] for s in dataset.samples if s["split"]!="train" and s["domain"] in target_domains} or used_geometry & {s["geometry_id"] for s in dataset.samples if s["split"]!="train" and s["domain"] in target_domains}:
+            raise ValueError("full-model pretraining used target holdouts")
+        model.load_state_dict(initial.state_dict(),strict=True)
+        init_sha=sha(init_model);torch.set_rng_state(rng_after_target_init)
     optimized = model
     pretrainer = None
     if config.stage == "ssl":
@@ -167,11 +224,9 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
         pretrainer = MaskedWavePretrainer(model.encoder, model_config.embedding, next(iter(times))).to(config.device)
         optimized = pretrainer
     optimizer = torch.optim.AdamW(optimized.parameters(), lr=config.lr, weight_decay=config.weight_decay)
-    groups = {}
-    for s in train_samples:
-        # Equal task strata prevent dense localization labels overwhelming depth.
-        stratum = "depth" if "depth_mm" in s.get("labels", {}) else "footprint" if "footprint" in s.get("labels", {}) else "location"
-        groups.setdefault(stratum, {}).setdefault(s["group_id"], []).append(s)
+    scheduler=torch.optim.lr_scheduler.StepLR(optimizer,config.lr_step_size,config.lr_gamma) if config.lr_step_size else None
+    scaler=torch.amp.GradScaler("cuda",enabled=config.amp)
+    groups=group_strata(train_samples,config.balance_domains)
     shapes = (model_config.output_size, model_config.output_size)
     output = ai_output(output)
     if output.exists():
@@ -183,13 +238,58 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
                   "training_geometry_ids": sorted({s["geometry_id"] for s in train_samples}),
                   "validation_geometry_ids": sorted({s["geometry_id"] for s in validation}),
                   "initial_encoder_sha256": init_sha, "fixture_only": config.mode == "debug",
-                  "pretraining_groups": sorted(used_groups) if init_encoder is not None else [],
-                  "pretraining_geometry_ids": sorted(used_geometry) if init_encoder is not None else [],
+                  "pretraining_groups": sorted(used_groups) if init_sha is not None else [],
+                  "pretraining_geometry_ids": sorted(used_geometry) if init_sha is not None else [],
+                  "domain_profiles":[{"domain":s["domain"],"observable":s["observable"],
+                                      "compatibility_group":s.get("fidelity",{}).get("compatibility_group"),
+                                      "level":s.get("fidelity",{}).get("level")} for s in train_samples],
+                  "methods":{"physics":model_config.physics_mode,"symmetry":list(config.symmetry),"balanced_domains":config.balance_domains},
                   "software": {"python": platform.python_version(), "torch": str(torch.__version__),
                                "numpy": np.__version__, "device": config.device}}
-    save_json(output / "config.json", {"model": asdict(model_config), "training": asdict(config), "provenance": provenance})
     best, stale, history, peak_rss, stop_reason = float("inf"), 0, [], 0., "max_steps"
     gen = torch.Generator().manual_seed(config.seed)
+    start_step=0
+    if resume is not None:
+        _,restored=load_checkpoint(resume,config.device)
+        runtime=restored.get("runtime_v2")
+        if runtime is None: raise ValueError("legacy checkpoint has no exact-resume state; use explicit transfer instead")
+        old=dict(restored["train_config"]);new=asdict(config)
+        for key in ("max_seconds","max_rss_mib","min_free_ram_mib"):
+            old.pop(key,None);new.pop(key,None)
+        # JSON list/tuple normalization preserves configuration semantics.
+        if json.dumps(old,sort_keys=True)!=json.dumps(new,sort_keys=True) or restored["model_config"]!=asdict(model_config):
+            raise ValueError("exact resume requires the same model, schedule and training configuration")
+        if restored["provenance"]["manifest_sha256"]!=sha(manifest) or restored["provenance"]["source_sha256"]!=source_hashes():
+            raise ValueError("resume dataset/source changed")
+        if runtime["training_ids"]!=[s["id"] for s in train_samples] or restored["scales"]!=scales:
+            raise ValueError("resume sampler/normalization changed")
+        model.load_state_dict(restored["model"],strict=True)
+        if pretrainer is not None: pretrainer.load_state_dict(runtime["optimized"],strict=True)
+        optimizer.load_state_dict(restored["optimizer"])
+        if scheduler is not None: scheduler.load_state_dict(runtime["scheduler"])
+        scaler.load_state_dict(runtime["scaler"])
+        rng.bit_generator.state=restored["subset_rng"]
+        gen.set_state(runtime["mask_rng"].cpu())
+        torch.set_rng_state(restored["torch_rng"].cpu())
+        if runtime["cuda_rng"] is not None: torch.cuda.set_rng_state_all([s.cpu() for s in runtime["cuda_rng"]])
+        random.setstate(runtime["python_rng"])
+        npstate=runtime["numpy_rng"]
+        np.random.set_state((npstate[0],np.array(npstate[1],dtype=np.uint32),npstate[2],npstate[3],npstate[4]))
+        best,stale=runtime["best"],runtime["stale"]
+        start_step=restored["step"];history=list(restored["history"])
+        provenance=restored["provenance"]
+        if start_step>=config.max_steps or stale>=config.patience: raise ValueError("checkpoint is already complete/early-stopped")
+    save_json(output / "config.json", {"model": asdict(model_config), "training": asdict(config), "provenance": provenance,
+                                        "resume_checkpoint_sha256":sha(resume) if resume is not None else None})
+
+    def runtime_state():
+        state=np.random.get_state()
+        return {"best":best,"stale":stale,"mask_rng":gen.get_state(),"python_rng":random.getstate(),
+                "numpy_rng":[state[0],state[1].tolist(),state[2],state[3],state[4]],
+                "cuda_rng":torch.cuda.get_rng_state_all() if config.device=="cuda" else None,
+                "scheduler":scheduler.state_dict() if scheduler is not None else None,"scaler":scaler.state_dict(),
+                "optimized":pretrainer.state_dict() if pretrainer is not None else None,
+                "training_ids":[s["id"] for s in train_samples]}
 
     def guard():
         nonlocal peak_rss
@@ -200,18 +300,36 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
         if time.perf_counter()-start > config.max_seconds:
             raise TimeoutError("AI wall-time bound exceeded")
 
+    last_input={}
     def loss_for(s, indices, training=False, local_gen=None):
-        observation = {k: v.to(config.device) for k, v in dataset.observe(s, indices, get_scale(scales, s)).items()}
+        transform="r0"
+        public=s
+        if training and config.symmetry:
+            transform=str(rng.choice(("r0",*config.symmetry)))
+            public,inverse,_=transform_sample(s,transform)
+            indices=[int(inverse[i]) for i in indices]
+        observation=dataset.observe(public,indices,get_scale(scales,s))
+        observation,status=attach_physics(observation,public,model_config)
+        observation={k:v.to(config.device) for k,v in observation.items()}
+        last_input.update(transform=transform,physics=status)
         if pretrainer is not None:
             loss = pretrainer(observation["signals"][0], local_gen or gen)
             return loss, {"masked_waveform_mse": loss}
-        labels = {k: tuple(v.to(config.device) for v in values) for k, values in dataset.labels(s, shapes).items()}
-        return masked_loss(model(observation), labels, observation["thickness_mm"])
+        labels=transform_labels(dataset.labels(s),transform)
+        labels = {k: tuple(v.to(config.device) for v in values) for k, values in labels.items()}
+        reference=next(iter(labels.values()))[0].shape[-2:] if labels else shapes
+        last_input["native_grid"]=list(shapes);last_input["reference_grid"]=list(reference)
+        return masked_loss(project_prediction(model(observation),reference), labels, observation["thickness_mm"])
 
     with (output / "history.jsonl").open("x", encoding="utf-8") as log:
-        for step in range(1, config.max_steps+1):
+        for old_row in history: log.write(json.dumps(old_row,allow_nan=False)+"\n")
+        for step in range(start_step+1, config.max_steps+1):
             guard()
-            stratum = rng.choice(sorted(groups))
+            available_strata=sorted(groups)
+            if config.balance_domains:
+                domain=str(rng.choice(sorted({s["domain"] for s in train_samples})))
+                available_strata=[k for k in available_strata if k.rsplit(":",1)[0]==domain]
+            stratum = rng.choice(available_strata)
             grouped = groups[stratum]
             group = rng.choice(sorted(grouped))
             sample = grouped[group][int(rng.integers(len(grouped[group])))]
@@ -221,18 +339,33 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
             count = int(rng.integers(config.min_measurements, min(config.max_measurements, available)+1))
             indices = dataset.indices(sample, count, int(rng.integers(2**31)))
             optimized.train()
+            if config.stage!="ssl":
+                for p in model.encoder.parameters(): p.requires_grad_(step>config.freeze_encoder_steps)
             optimizer.zero_grad(set_to_none=True)
-            loss, terms = loss_for(sample, indices, True)
+            with torch.autocast(device_type=config.device,dtype=torch.float16,enabled=config.amp):
+                loss, terms = loss_for(sample, indices, True)
             if not torch.isfinite(loss) or not loss.requires_grad or not terms:
                 raise ValueError("nonfinite loss or no valid supervision")
-            loss.backward()
+            diagnostics={}
+            if config.gradient_diagnostics and config.stage!="ssl":
+                params=[p for p in model.encoder.parameters() if p.requires_grad]
+                vectors={k:torch.cat([(g if g is not None else torch.zeros_like(p)).flatten() for p,g in zip(params,torch.autograd.grad(v,params,retain_graph=True,allow_unused=True))])
+                         for k,v in terms.items()} if params else {}
+                for a,va in vectors.items():
+                    for b,vb in vectors.items():
+                        if a<b and va.numel()==vb.numel(): diagnostics[a+":"+b]=float(torch.nn.functional.cosine_similarity(va,vb,dim=0).detach())
+            scaler.scale(loss).backward()
+            scaler.unscale_(optimizer)
             grads = [p.grad for p in optimized.parameters() if p.grad is not None]
             if not grads or any(not torch.isfinite(g).all() for g in grads):
                 raise ValueError("missing or nonfinite gradients")
             torch.nn.utils.clip_grad_norm_(optimized.parameters(), 1.)
-            optimizer.step()
+            scaler.step(optimizer);scaler.update()
+            if scheduler is not None: scheduler.step()
             row = {"step": step, "training_loss": float(loss.detach()), "terms": {k: float(v.detach()) for k,v in terms.items()},
-                   "sample_id": sample["id"], "measurements": count, "indices": indices.tolist(), "elapsed_s": time.perf_counter()-start}
+                   "sample_id": sample["id"],"domain":sample["domain"], "measurements": count, "indices": indices.tolist(), "elapsed_s": time.perf_counter()-start,
+                   "augmentation":last_input["transform"],"physics":last_input["physics"],"learning_rate":optimizer.param_groups[0]["lr"],"gradient_cosines":diagnostics}
+            if config.stage!="ssl":row["grid"]={"native":last_input["native_grid"],"reference":last_input["reference_grid"]}
             if step % config.validation_interval == 0 or step == config.max_steps:
                 optimized.eval()
                 vals = {}
@@ -250,7 +383,7 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
                 if score < best:
                     best, stale = score, 0
                     # Versioned files retain unfavorable outcomes and prior bests.
-                    checkpoint(output / f"best-{step:06d}.pt", model, optimizer, config, scales, provenance, step, rng, history+[row])
+                    checkpoint(output / f"best-{step:06d}.pt", model, optimizer, config, scales, provenance, step, rng, history+[row],runtime=runtime_state())
                 else:
                     stale += 1
             guard()
@@ -261,12 +394,14 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
             if stale >= config.patience:
                 stop_reason = "early_stopping"
                 break
-        checkpoint(output / "last.pt", model, optimizer, config, scales, provenance, step, rng, history)
+            if stop_after is not None and step>=stop_after:
+                stop_reason="cooperative_interruption";break
+        checkpoint(output / "last.pt", model, optimizer, config, scales, provenance, step, rng, history,runtime=runtime_state())
     if pretrainer is not None:
         with (output / "ssl-decoder.pt").open("xb") as f:
             torch.save(pretrainer.state_dict(), f)
-    summary = {"updates": step, "stop_reason": stop_reason, "elapsed_s": time.perf_counter()-start,
-               "peak_sampled_rss_mib": peak_rss, "best_validation_loss": best,
+    summary = {"updates": step,"updates_this_segment":step-start_step, "stop_reason": stop_reason, "elapsed_s": time.perf_counter()-start,
+               "peak_sampled_rss_mib": peak_rss, "best_validation_loss": best if np.isfinite(best) else None,
                "cuda_peak_allocated_mib": torch.cuda.max_memory_allocated()/1024**2 if config.device == "cuda" else 0.,
                "accuracy_claim": "none; debug checks are plumbing only" if config.mode == "debug" else "requires held-out evaluation"}
     save_json(output / "summary.json", summary)

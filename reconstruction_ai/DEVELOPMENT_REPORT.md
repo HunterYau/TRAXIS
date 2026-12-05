@@ -1,5 +1,7 @@
 # Reconstruction development report
 
+Phase 2 continues `da2739b` on the same worktree, changing only `reconstruction_ai/`. Current implementation and validation are in [PHASE2_REPORT.md](PHASE2_REPORT.md). The sections below preserve the **Phase 1 historical report**; statements about deferred methods and absent exact resume describe that earlier commit. Historical evidence files remain unchanged.
+
 ## Branches, isolation and changes
 
 Original checkout: `research/mor-broadband-comparison`, `9f9f5ab`. After fetching remote refs and reviewing branch tip dates/history, the base selected was `research/defect-unified-transient`, `54a25d9d12216871bba2a4ec1c1cecec3814b226`: the December 4 continuation containing the latest unified defect-transient work. New branch/worktree: `research/ai-reconstruction-v2`, `.worktrees/ai-reconstruction-v2`. Existing branches, uncommitted work and the other Codex worktree are preserved. No merge or push was performed.

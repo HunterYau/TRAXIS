@@ -42,6 +42,44 @@ def plan(manifest, base_config, output, sizes=(100,250,500), seeds=(2026,2027,20
     return commands
 
 
+def phase2_plan(manifest,base_config,output,groups,seed=2026):
+    """One-factor architecture/method ablations; every entry remains unexecuted."""
+    from .augmentation import sensor_permutation
+    dataset=Dataset(manifest)
+    samples=[s for s in dataset.samples if s["split"] in ("train","validation") and compatible(s,"target")]
+    available=len({s["group_id"] for s in samples if s["split"]=="train"})
+    if not 1<=groups<=available: raise ValueError("training budget must fit available independent groups")
+    base=json.loads(Path(base_config).read_text())
+    base["model"].update(temporal_bins=8,spatial_grid=8,decoder_blocks=0,task_blocks=0,physics_mode="none")
+    base["training"].update(mode="research",stage="target",seed=seed,target_groups=groups,symmetry=[],balance_domains=False)
+    variants=[("baseline",{},{}),("output-256",{"output_size":256},{}),("temporal-16",{"temporal_bins":16},{}),("temporal-32",{"temporal_bins":32},{}),
+              ("spatial-16",{"spatial_grid":16},{}),("spatial-32",{"spatial_grid":32},{}),
+              ("capacity",{"width":32,"embedding":128},{}),("decoder",{"decoder_blocks":1},{}),
+              ("task-adapters",{"task_blocks":1},{}),("das",{"physics_mode":"das"},{}),
+              ("rapid",{"physics_mode":"rapid"},{}),("both-physics",{"physics_mode":"both"},{}),
+              ("symmetry",{},{"symmetry":["r90","mx"]})]
+    out=ai_output(output);out.mkdir(parents=True,exist_ok=False);rows=[]
+    for name,model_changes,train_changes in variants:
+        cfg=json.loads(json.dumps(base));cfg["model"].update(model_changes);cfg["training"].update(train_changes)
+        reason=None
+        if cfg["model"]["spatial_grid"]>cfg["model"]["output_size"]:reason="spatial grid exceeds output"
+        if model_changes.get("physics_mode") and any(not s.get("physics") for s in samples):reason="some specimens lack required physics metadata; do not fabricate it"
+        if train_changes.get("symmetry"):
+            try:
+                for s in samples:
+                    for transform in train_changes["symmetry"]:sensor_permutation(s,transform)
+            except ValueError as error:reason=str(error)
+        path=out/(name+".json");save_json(path,cfg)
+        rows.append({"name":name,"executed":False,"eligibility_issue":reason,"config":str(path),
+                     "command":f'python -B -m reconstruction_ai train --manifest "{manifest}" --config "{path}" --output "reconstruction_ai/runs/phase2-{name}-seed{seed}"'})
+    save_json(out/"phase2-experiments.json",{"runs":rows,"executed":False,
+              "controls":"identical target groups/seed/subsets/schedule/holdouts; one factor at a time; run independent seeds before inference",
+              "instance_comparison":"evaluate the same checkpoint with components and center modes; choose thresholds on validation only",
+              "multifidelity":"use audited domain-restricted configs and full-model transfer or balanced_domains; do not mix observables",
+              "magnet_comparison":"existing plan() still prepares scratch/SSL/auxiliary localization comparisons; pretrain matching encoder shapes"})
+    return rows
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--manifest",type=Path,required=True)
@@ -49,5 +87,7 @@ if __name__=="__main__":
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--sizes",type=int,nargs="+",default=[100,250,500])
     p.add_argument("--seeds",type=int,nargs="+",default=[2026,2027,2028])
+    p.add_argument("--phase2",action="store_true")
     a=p.parse_args()
-    print(json.dumps({"planned_runs":len(plan(a.manifest,a.base_config,a.output,a.sizes,a.seeds)),"executed":False}))
+    rows=phase2_plan(a.manifest,a.base_config,a.output,a.sizes[0],a.seeds[0]) if a.phase2 else plan(a.manifest,a.base_config,a.output,a.sizes,a.seeds)
+    print(json.dumps({"planned_runs":len(rows),"executed":False}))

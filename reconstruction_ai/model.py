@@ -15,6 +15,12 @@ class ModelConfig:
     heads: int = 4
     dropout: float = .1
     aggregation: str = "attention"
+    temporal_bins: int = 8
+    spatial_grid: int = 8
+    decoder_blocks: int = 0
+    task_blocks: int = 0
+    physics_mode: str = "none"
+    physics_missing: str = "error"
 
     def __post_init__(self):
         if self.output_size not in (16, 32, 64, 128, 256, 512):
@@ -23,6 +29,14 @@ class ModelConfig:
             raise ValueError("invalid model width, embedding, or attention heads")
         if not 0 <= self.dropout < 1 or self.aggregation not in ("attention", "mean"):
             raise ValueError("invalid dropout or aggregation")
+        if type(self.temporal_bins) is not int or not 1 <= self.temporal_bins <= 128:
+            raise ValueError("temporal_bins must be an integer from 1 to 128")
+        if self.spatial_grid not in (8,16,32) or self.spatial_grid > self.output_size:
+            raise ValueError("spatial grid must be 8,16,32 and no larger than output")
+        if any(type(v) is not int or not 0 <= v <= 4 for v in (self.decoder_blocks,self.task_blocks)):
+            raise ValueError("additional decoder/task blocks must be integers in [0,4]")
+        if self.physics_mode not in ("none","das","rapid","both") or self.physics_missing not in ("error","mask"):
+            raise ValueError("invalid physics input mode or missing-metadata policy")
 
 
 class Residual1D(nn.Module):
@@ -42,8 +56,8 @@ class WaveEncoder(nn.Module):
         super().__init__()
         w, e = cfg.width, cfg.embedding
         self.temporal = nn.Sequential(Residual1D(2, w, 4), Residual1D(w, 2*w, 4),
-                                      Residual1D(2*w, 2*w, 2), nn.AdaptiveAvgPool1d(8),
-                                      nn.Flatten(), nn.Linear(16*w, e))
+                                      Residual1D(2*w, 2*w, 2), nn.AdaptiveAvgPool1d(cfg.temporal_bins),
+                                      nn.Flatten(), nn.Linear(2*w*cfg.temporal_bins, e))
         self.amplitude = nn.Linear(2, e)
 
     def forward(self, wave):
@@ -79,19 +93,30 @@ class Reconstructor(nn.Module):
         self.norm = nn.LayerNorm(e)
         self.dropout = nn.Dropout(config.dropout)
         self.null = nn.Parameter(torch.zeros(1, 1, e))
-        xy = torch.linspace(1/16, 15/16, 8)
+        n = config.spatial_grid
+        xy = torch.linspace(1/(2*n), 1-1/(2*n), n)
         yy, xx = torch.meshgrid(xy, xy, indexing="ij")
-        self.register_buffer("grid", torch.stack([xx, yy], -1).reshape(1, 64, 2))
+        self.register_buffer("grid", torch.stack([xx, yy], -1).reshape(1, n*n, 2))
         self.query = nn.Sequential(nn.Linear(2, e), nn.GELU(), nn.Linear(e, e))
         self.attention = nn.MultiheadAttention(e, config.heads, dropout=config.dropout, batch_first=True)
         self.project = nn.Conv2d(e, w*4, 1)
         blocks, ch = [], w*4
-        for _ in range(int(math.log2(config.output_size // 8))):
+        for _ in range(int(math.log2(config.output_size // n))):
             nxt = max(w, ch // 2)
             blocks += [nn.Upsample(scale_factor=2, mode="bilinear", align_corners=False), Residual2D(ch, nxt, config.dropout)]
             ch = nxt
+        blocks += [Residual2D(ch,ch,config.dropout) for _ in range(config.decoder_blocks)]
         self.decoder = nn.Sequential(*blocks)
-        self.head = nn.Conv2d(ch, 5, 1)  # footprint, beta a,b, target center, surrogate center
+        self.head = nn.Conv2d(ch, 5, 1) if not config.task_blocks else nn.Identity()
+        if config.task_blocks:
+            # Separate feature adapters for occupancy, conditional depth and
+            # centers; the physically linked output distribution remains shared.
+            self.task_adapters = nn.ModuleList([
+                nn.Sequential(*[Residual2D(ch,ch,config.dropout) for _ in range(config.task_blocks)],nn.Conv2d(ch,outputs,1))
+                for outputs in (1,2,1,1)])
+        if config.physics_mode != "none":
+            self.physics_encoder = nn.Sequential(nn.Conv2d(4,w,3,padding=1),nn.GELU(),
+                                                 nn.AdaptiveAvgPool2d((n,n)),nn.Conv2d(w,w*4,1))
 
     def forward(self, obs):
         x, c, mask = obs["signals"], obs["context"], obs["observed"]
@@ -115,8 +140,16 @@ class Reconstructor(nn.Module):
         else:
             mean = torch.where(valid[..., None], tokens, 0).sum(1) / valid.sum(1, keepdim=True)
             latent = mean[:, None] + q
-        z = self.project(latent.transpose(1, 2).reshape(b, -1, 8, 8))
-        out = self.head(self.decoder(z))
+        n = self.config.spatial_grid
+        z = self.project(latent.transpose(1, 2).reshape(b, -1, n, n))
+        if self.config.physics_mode != "none":
+            maps = obs.get("physics_maps")
+            if maps is None or maps.shape != (b,4,self.config.output_size,self.config.output_size) or not torch.isfinite(maps).all():
+                raise ValueError("physics model requires finite acquired-only four-channel maps")
+            z = z + self.physics_encoder(maps)
+        features = self.decoder(z)
+        out = (torch.cat([branch(features) for branch in self.task_adapters],1)
+               if self.config.task_blocks else self.head(features))
         p = out[:, :1].sigmoid()
         a, beta = F.softplus(out[:, 1:2]) + .05, F.softplus(out[:, 2:3]) + .05
         conditional = a / (a + beta)

@@ -12,8 +12,8 @@ import torch
 
 from .audit import sha
 
-TASKS = ("center", "surrogate_center", "footprint", "depth_mm")
-SPLITS = ("train", "validation", "uncertainty_calibration", "test", "physical_holdout")
+TASKS = ("center", "surrogate_center", "footprint", "depth_mm", "instance_id")
+SPLITS = ("train", "validation", "uncertainty_calibration", "test", "physical_holdout", "pool")
 
 
 def stable_seed(seed, *parts):
@@ -48,9 +48,9 @@ class Dataset:
                     raise ValueError(f"record explicit {key}")
             if s["validation_status"] not in ("plumbing_only", "numerically_verified", "physically_validated"):
                 raise ValueError("unknown data validation status")
-            if s["observable"] not in ("voltage_v", "displacement_m", "velocity_m_s", "arbitrary"):
+            if s["observable"] not in ("voltage_v", "displacement_m", "velocity_m_s", "strain", "arbitrary"):
                 raise ValueError("unknown observable")
-            if s["damage_kind"] != "material_loss" and any(k in s.get("labels", {}) for k in ("depth_mm", "footprint")):
+            if s["damage_kind"] != "material_loss" and any(k in s.get("labels", {}) for k in ("depth_mm", "footprint", "instance_id")):
                 raise ValueError("surrogate/crack geometry is not material-loss supervision")
             if s["damage_kind"] != "material_loss" and "center" in s.get("labels", {}):
                 raise ValueError("use the separate surrogate_center task")
@@ -150,17 +150,21 @@ class Dataset:
                 "observed": torch.ones(1, len(idx), dtype=torch.bool),
                 "thickness_mm": torch.tensor([t * 1000], dtype=torch.float32)}
 
-    def labels(self, s, shape):
+    def labels(self, s, shape=None):
         labels = {}
         for task, refs in s.get("labels", {}).items():
             value = np.asarray(self.read(refs["value"]), dtype=np.float32)
             valid = np.asarray(self.read(refs["valid"]))
+            if value.ndim!=2 or min(value.shape)<1:raise ValueError("spatial labels must be nonempty two-dimensional maps")
+            if shape is None:shape=value.shape
             if value.shape != shape or valid.shape != shape or valid.dtype != bool:
                 raise ValueError("labels must match declared output grid; validity must be Boolean")
             known = value[valid]
-            upper = s["plate_m"][2] * 1000 if task == "depth_mm" else 1
+            upper = s["plate_m"][2] * 1000 if task == "depth_mm" else 4096 if task=="instance_id" else 1
             if not np.isfinite(known).all() or (known < 0).any() or (known > upper).any():
                 raise ValueError("invalid supervised label values")
+            if task=="instance_id" and not np.equal(known,np.floor(known)).all():
+                raise ValueError("instance IDs must be nonnegative integers")
             labels[task] = (torch.tensor(np.where(valid, value, 0))[None, None],
                             torch.tensor(valid.copy())[None, None])
         if "depth_mm" in labels and "footprint" in labels:
@@ -168,6 +172,9 @@ class Dataset:
             f, fv = labels["footprint"]
             if ((d > 0) & (f == 0) & dv & fv).any():
                 raise ValueError("depth contradicts known healthy footprint")
+        if "instance_id" in labels and "footprint" in labels:
+            ids,iv=labels["instance_id"];f,fv=labels["footprint"]
+            if (((ids>0)!=(f>=.5))&iv&fv).any():raise ValueError("instance IDs contradict known footprint")
         return labels
 
     def fit_scales(self):
@@ -201,6 +208,10 @@ def collate(observations):
     result = {"signals": torch.zeros(b, m, 2, t), "context": torch.zeros(b, m, 11),
               "observed": torch.zeros(b, m, dtype=torch.bool),
               "thickness_mm": torch.cat([o["thickness_mm"] for o in observations])}
+    if any("physics_maps" in o for o in observations):
+        if not all("physics_maps" in o for o in observations):raise ValueError("every specimen in a physics batch needs explicit maps, including masked unavailable maps")
+        if len({tuple(o["physics_maps"].shape[1:]) for o in observations})!=1:raise ValueError("physics map grids must match within a batch")
+        result["physics_maps"]=torch.cat([o["physics_maps"] for o in observations])
     for i, o in enumerate(observations):
         n = o["signals"].shape[1]
         for key in ("signals", "context", "observed"):
