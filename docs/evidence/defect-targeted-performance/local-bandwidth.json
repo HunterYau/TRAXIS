@@ -1,0 +1,23 @@
+{
+  "rows": [
+    {
+      "elements": 262144,
+      "seconds": 1.6499999910593034e-05,
+      "logical_bytes_per_action": 6291456,
+      "effective_GB_s": 381.3003657024793
+    },
+    {
+      "elements": 1048576,
+      "seconds": 6.261099874973297e-05,
+      "logical_bytes_per_action": 25165824,
+      "effective_GB_s": 401.9393477588845
+    },
+    {
+      "elements": 8388608,
+      "seconds": 0.0004882879853248596,
+      "logical_bytes_per_action": 201326592,
+      "effective_GB_s": 412.31117301822763
+    }
+  ],
+  "interpretation": "Logical triad bandwidth; small cases can fit cache. No H100 measurements."
+}

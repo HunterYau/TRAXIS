@@ -1,0 +1,81 @@
+{
+  "errors": {
+    "charge_False_50000": 9.838991224228098e-17,
+    "charge_False_100000": 9.048653376085759e-17,
+    "charge_False_150000": 9.670865053959253e-17,
+    "charge_False_200000": 9.515820784770451e-17,
+    "charge_False_250000": 9.537648582913683e-17,
+    "charge_False_300000": 9.879235605421104e-17,
+    "restart_voltage": 0.0,
+    "restart_state": 0.0,
+    "restart_probes": 0.0,
+    "charge_True_50000": 9.838991224228098e-17,
+    "charge_True_100000": 9.048653376085759e-17,
+    "charge_True_150000": 9.670865053959253e-17,
+    "charge_True_200000": 9.515820784770451e-17,
+    "charge_True_250000": 9.537648582913683e-17,
+    "charge_True_300000": 9.879235605421104e-17
+  },
+  "timings": [
+    {
+      "resumed": false,
+      "cost": {
+        "complete": true,
+        "steps": 512,
+        "completed_steps": 512,
+        "elapsed_execution_s": 0.7406268999911845,
+        "H_s": 3.333097800219187e-10,
+        "ratio": 1,
+        "fingerprint": "8764d9c681392722a24ee27b820f04c5b29ac7aefbaccb22dae38a1f2e07f763",
+        "full_plate_transient": false,
+        "automatic_pod_actions": false,
+        "device_pool_active_bytes": 31147008,
+        "device_preparation_s": 0.34761679999064654,
+        "graph_capture_s": 0.05364279996138066,
+        "execution_wall_time_includes_recording_and_capture": true
+      }
+    },
+    {
+      "resumed": true,
+      "cost": {
+        "complete": true,
+        "steps": 512,
+        "completed_steps": 512,
+        "elapsed_execution_s": 0.8122092999983579,
+        "H_s": 3.333097800219187e-10,
+        "ratio": 1,
+        "fingerprint": "8764d9c681392722a24ee27b820f04c5b29ac7aefbaccb22dae38a1f2e07f763",
+        "full_plate_transient": false,
+        "automatic_pod_actions": false,
+        "device_pool_active_bytes": 31147008,
+        "device_preparation_s": 0.08478579996153712,
+        "graph_capture_s": 0.05021969985682517,
+        "execution_wall_time_includes_recording_and_capture": true
+      }
+    }
+  ],
+  "transfer_costs": [
+    {
+      "payload_bytes": 1048576,
+      "median_D2H_s": 0.0002785999095067382,
+      "GB_s": 3.76373417298127,
+      "scope": "Synthetic zero array transport only; no scientific data"
+    },
+    {
+      "payload_bytes": 8388608,
+      "median_D2H_s": 0.0017770000267773867,
+      "GB_s": 4.720657216428327,
+      "scope": "Synthetic zero array transport only; no scientific data"
+    },
+    {
+      "payload_bytes": 83886080,
+      "median_D2H_s": 0.022221399936825037,
+      "GB_s": 3.775013286223475,
+      "scope": "Synthetic zero array transport only; no scientific data"
+    }
+  ],
+  "steps": 512,
+  "scope": "6-mm plumbing-only fixture, not physical plate qualification",
+  "full_plate_simulations": 0,
+  "runpod_operations": 0
+}

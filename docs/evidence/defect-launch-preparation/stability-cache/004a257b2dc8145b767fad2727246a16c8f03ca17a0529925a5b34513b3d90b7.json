@@ -1,0 +1,19 @@
+{
+  "report": {
+    "lambda_upper_s2": 1.2112183985096253e+19,
+    "safe_lts2_coarse_cutoff_s": 5.746703178454321e-10,
+    "uniform_dt_cutoff_s": 5.746703178454321e-10,
+    "threshold": 4.0,
+    "method": "Complete 81-DOF cD/consistent-mass pencils + checked geometry perturbation enclosure",
+    "unique_element_pencils": 272,
+    "elements_checked": 1632,
+    "maximum_local_eigen_residual": 2.776241390040947e-15,
+    "maximum_reuse_inflation": 3.901101663927875e-12,
+    "preprocessing_s": 3.6426953999325633,
+    "cache_reused": false,
+    "numerical_padding_relative": 1e-10,
+    "scope": "Sufficient numerical certificate, not maximal assembled cutoff or interval arithmetic",
+    "automatic_halving": false
+  },
+  "sha256": "9bff7b6f456611393d1d16efd28fb06d90a7f76ee70661efadb832f398916007"
+}

@@ -1,0 +1,43 @@
+{
+  "cases": [
+    {
+      "mesh": "coarse",
+      "n": 9657,
+      "decision": {
+        "accepted": true,
+        "H_s": 5.0000000000000005e-12,
+        "score": 5.625795009095959e-05,
+        "threshold": 12.0,
+        "method": "fourth",
+        "stages": 2,
+        "step_changed": false,
+        "automatic_halving": false,
+        "mass_solve_allowance_relative": 1.0200000000000001e-10,
+        "full_layout_temporal_qualified": false,
+        "controlled_inverse_experimental": true
+      }
+    },
+    {
+      "mesh": "fine",
+      "n": 51453,
+      "decision": {
+        "accepted": true,
+        "H_s": 5.0000000000000005e-12,
+        "score": 0.0003028045996582924,
+        "threshold": 12.0,
+        "method": "fourth",
+        "stages": 2,
+        "step_changed": false,
+        "automatic_halving": false,
+        "mass_solve_allowance_relative": 1.0200000000000001e-10,
+        "full_layout_temporal_qualified": false,
+        "controlled_inverse_experimental": true
+      }
+    }
+  ],
+  "identical_prepare_reuse": true,
+  "full_plate_steps": 0,
+  "component_steps": 0,
+  "runpod_operations": 0,
+  "scope": "Independent 6-mm two-mesh assembly/scheduler fixture only"
+}

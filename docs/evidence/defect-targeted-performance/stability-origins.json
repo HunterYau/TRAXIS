@@ -1,0 +1,109 @@
+{
+  "rows": [
+    {
+      "mesh": "coarse",
+      "regions": {
+        "aluminum": {
+          "lambda_upper_s2": 4.951060500220455e+16,
+          "safe_lts2_coarse_cutoff_s": 8.988368705924025e-09,
+          "uniform_dt_cutoff_s": 8.988368705924025e-09,
+          "threshold": 4.0,
+          "method": "Complete 81-DOF cD/consistent-mass pencils + checked geometry perturbation enclosure",
+          "unique_element_pencils": 909,
+          "elements_checked": 42688,
+          "maximum_local_eigen_residual": 2.7076792502083078e-15,
+          "maximum_reuse_inflation": 1.5936807429284272e-11,
+          "preprocessing_s": 13.323903699987568,
+          "cache_reused": false,
+          "numerical_padding_relative": 1e-10,
+          "scope": "Sufficient numerical certificate, not maximal assembled cutoff or interval arithmetic",
+          "automatic_halving": false
+        },
+        "PZT": {
+          "lambda_upper_s2": 1.3102011219635206e+17,
+          "safe_lts2_coarse_cutoff_s": 5.5253655064782045e-09,
+          "uniform_dt_cutoff_s": 5.5253655064782045e-09,
+          "threshold": 4.0,
+          "method": "Complete 81-DOF cD/consistent-mass pencils + checked geometry perturbation enclosure",
+          "unique_element_pencils": 136,
+          "elements_checked": 384,
+          "maximum_local_eigen_residual": 2.8415419626910925e-15,
+          "maximum_reuse_inflation": 2.184918912462308e-13,
+          "preprocessing_s": 1.2061432000482455,
+          "cache_reused": false,
+          "numerical_padding_relative": 1e-10,
+          "scope": "Sufficient numerical certificate, not maximal assembled cutoff or interval arithmetic",
+          "automatic_halving": false
+        }
+      },
+      "reflection": [
+        {
+          "nodes": 430211,
+          "elements": 42688,
+          "node_and_element_reflection_verified": true
+        },
+        {
+          "nodes": 4005,
+          "elements": 384,
+          "node_and_element_reflection_verified": true
+        }
+      ],
+      "diagnostic_wall_s": 15.858026999980211,
+      "full_plate_steps": 0,
+      "assembled_global_solver": false
+    },
+    {
+      "mesh": "fine",
+      "regions": {
+        "aluminum": {
+          "lambda_upper_s2": 1.2277339686830091e+17,
+          "safe_lts2_coarse_cutoff_s": 5.707919764661943e-09,
+          "uniform_dt_cutoff_s": 5.707919764661943e-09,
+          "threshold": 4.0,
+          "method": "Complete 81-DOF cD/consistent-mass pencils + checked geometry perturbation enclosure",
+          "unique_element_pencils": 2034,
+          "elements_checked": 143856,
+          "maximum_local_eigen_residual": 3.456124049832217e-15,
+          "maximum_reuse_inflation": 2.3961943540484754e-11,
+          "preprocessing_s": 42.42235090001486,
+          "cache_reused": false,
+          "numerical_padding_relative": 1e-10,
+          "scope": "Sufficient numerical certificate, not maximal assembled cutoff or interval arithmetic",
+          "automatic_halving": false
+        },
+        "PZT": {
+          "lambda_upper_s2": 2.977710516414438e+17,
+          "safe_lts2_coarse_cutoff_s": 3.665124724422383e-09,
+          "uniform_dt_cutoff_s": 3.665124724422383e-09,
+          "threshold": 4.0,
+          "method": "Complete 81-DOF cD/consistent-mass pencils + checked geometry perturbation enclosure",
+          "unique_element_pencils": 302,
+          "elements_checked": 1296,
+          "maximum_local_eigen_residual": 2.187583228309236e-15,
+          "maximum_reuse_inflation": 5.548894677076532e-13,
+          "preprocessing_s": 3.7574986000545323,
+          "cache_reused": false,
+          "numerical_padding_relative": 1e-10,
+          "scope": "Sufficient numerical certificate, not maximal assembled cutoff or interval arithmetic",
+          "automatic_halving": false
+        }
+      },
+      "reflection": [
+        {
+          "nodes": 1350051,
+          "elements": 143856,
+          "node_and_element_reflection_verified": true
+        },
+        {
+          "nodes": 12439,
+          "elements": 1296,
+          "node_and_element_reflection_verified": true
+        }
+      ],
+      "diagnostic_wall_s": 51.44868380005937,
+      "full_plate_steps": 0,
+      "assembled_global_solver": false
+    }
+  ],
+  "runpod_operations": 0
+}

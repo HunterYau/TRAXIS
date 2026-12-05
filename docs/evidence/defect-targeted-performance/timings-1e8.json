@@ -1,0 +1,250 @@
+{
+  "rows": [
+    {
+      "case": "intact",
+      "n": 9903,
+      "half": false,
+      "tolerance": 1e-08,
+      "steps": 58800,
+      "H_s": 5.9523809523809525e-09,
+      "propagation_s": 50.69395609991625,
+      "initialization_s": 3.7520124000729993,
+      "backend": {
+        "options": {
+          "compact": true,
+          "tensor": false,
+          "consistent_mass": true,
+          "inverse_tolerance": 1e-08
+        },
+        "mass": {
+          "Cartesian_groups": [
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "groups": [
+            {
+              "original_scalar_dofs": 3301,
+              "old_schur_dofs": 1252,
+              "core_schur_dofs": 569,
+              "leaf_planes": 3,
+              "eliminated_endpoint_dofs": 683,
+              "preprocessing_s": 0.002269399934448302,
+              "reference_schur_factor_nnz": 96984,
+              "new_schur_factor_nnz": 19062,
+              "approximation": false,
+              "full_consistent_mass": true,
+              "reuses_existing_planar_factors": true,
+              "nrhs": 3,
+              "forecast_bytes": 950688,
+              "factor_bytes": 4897776,
+              "graph_supported": true,
+              "shared": true,
+              "inner_factors": [
+                {
+                  "n": 569,
+                  "halo": 4,
+                  "target": 16,
+                  "maximum_patch": 349,
+                  "approximate_inverse_nnz": 160851,
+                  "contraction_infinity_upper": 0.0009591065187686775,
+                  "fixed_applications": 3,
+                  "analytic_relative_energy_error_upper": 8.822680015074525e-10,
+                  "preprocessing_s": 0.5258588999276981,
+                  "symmetric_positive": true,
+                  "preconditioner_storage": "float64",
+                  "physical_matrix_precision": "FP64",
+                  "state_and_accumulation_precision": "FP64",
+                  "full_consistent_mass_preserved": true,
+                  "numerical_certificate_not_interval_arithmetic": true,
+                  "cache_reused": false,
+                  "strict_fixed_applications": 5,
+                  "requested_inverse_energy_tolerance": 1e-08
+                },
+                {
+                  "backend": "bounded FP64 dense planar inverse",
+                  "n": 569,
+                  "nrhs": 12,
+                  "inverse_bytes": 2590088
+                },
+                {
+                  "backend": "bounded FP64 dense planar inverse",
+                  "n": 57,
+                  "nrhs": 12,
+                  "inverse_bytes": 25992
+                },
+                {
+                  "backend": "bounded FP64 dense planar inverse",
+                  "n": 57,
+                  "nrhs": 12,
+                  "inverse_bytes": 25992
+                }
+              ],
+              "requested_inverse_energy_tolerance": 1e-08,
+              "FP64": true,
+              "full_consistent_mass_preserved": true
+            }
+          ],
+          "factor_bytes": 4897776,
+          "inverse_energy_error_bound": 8.822680015074525e-10,
+          "setup_s": 1.1352046999381855,
+          "no_implicit_fallback": true
+        },
+        "electrical": {
+          "compact_rows": 1710,
+          "global_rows": 9903,
+          "empty_global_rows_removed": 8193,
+          "batched_electrical": true
+        },
+        "mechanical_csr_bytes": 18181684,
+        "setup_s": 1.3193439999595284,
+        "fp64": true,
+        "no_implicit_fallback": true
+      },
+      "stability": {
+        "accepted": true,
+        "H_s": 5.9523809523809525e-09,
+        "score": 4.210446439123028,
+        "threshold": 12.0,
+        "method": "fourth",
+        "stages": 3,
+        "step_changed": false,
+        "automatic_halving": false,
+        "mass_solve_allowance_relative": 8.842680015074525e-10,
+        "full_layout_temporal_qualified": false,
+        "controlled_inverse_experimental": true
+      },
+      "live_gpu_bytes": 27618816,
+      "host_rss_bytes": 664342528
+    },
+    {
+      "case": "defective",
+      "n": 9657,
+      "half": false,
+      "tolerance": 1e-08,
+      "steps": 58800,
+      "H_s": 5.9523809523809525e-09,
+      "propagation_s": 65.77265499997884,
+      "initialization_s": 1.2004034999990836,
+      "backend": {
+        "options": {
+          "compact": true,
+          "tensor": false,
+          "consistent_mass": true,
+          "inverse_tolerance": 1e-08
+        },
+        "mass": {
+          "Cartesian_groups": [
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "groups": [
+            {
+              "original_scalar_dofs": 3219,
+              "old_schur_dofs": 1780,
+              "core_schur_dofs": 1138,
+              "leaf_planes": 3,
+              "eliminated_endpoint_dofs": 642,
+              "preprocessing_s": 0.007282099919393659,
+              "reference_schur_factor_nnz": 175252,
+              "new_schur_factor_nnz": 73606,
+              "approximation": false,
+              "full_consistent_mass": true,
+              "reuses_existing_planar_factors": true,
+              "nrhs": 3,
+              "forecast_bytes": 927072,
+              "factor_bytes": 12673856,
+              "graph_supported": true,
+              "shared": true,
+              "inner_factors": [
+                {
+                  "n": 1138,
+                  "halo": 4,
+                  "target": 16,
+                  "maximum_patch": 698,
+                  "approximate_inverse_nnz": 592192,
+                  "contraction_infinity_upper": 0.0019546479174260547,
+                  "fixed_applications": 3,
+                  "analytic_relative_energy_error_upper": 7.46802259679525e-09,
+                  "preprocessing_s": 1.0285627000266686,
+                  "symmetric_positive": true,
+                  "preconditioner_storage": "float64",
+                  "physical_matrix_precision": "FP64",
+                  "state_and_accumulation_precision": "FP64",
+                  "full_consistent_mass_preserved": true,
+                  "numerical_certificate_not_interval_arithmetic": true,
+                  "cache_reused": false,
+                  "strict_fixed_applications": 6,
+                  "requested_inverse_energy_tolerance": 1e-08
+                },
+                {
+                  "backend": "bounded FP64 dense planar inverse",
+                  "n": 528,
+                  "nrhs": 6,
+                  "inverse_bytes": 2230272
+                },
+                {
+                  "backend": "bounded FP64 dense planar inverse",
+                  "n": 569,
+                  "nrhs": 3,
+                  "inverse_bytes": 2590088
+                },
+                {
+                  "backend": "bounded FP64 dense planar inverse",
+                  "n": 57,
+                  "nrhs": 12,
+                  "inverse_bytes": 25992
+                },
+                {
+                  "backend": "bounded FP64 dense planar inverse",
+                  "n": 57,
+                  "nrhs": 12,
+                  "inverse_bytes": 25992
+                }
+              ],
+              "requested_inverse_energy_tolerance": 1e-08,
+              "FP64": true,
+              "full_consistent_mass_preserved": true
+            }
+          ],
+          "factor_bytes": 12673856,
+          "inverse_energy_error_bound": 7.46802259679525e-09,
+          "setup_s": 1.11156780004967,
+          "no_implicit_fallback": true
+        },
+        "electrical": {
+          "compact_rows": 1710,
+          "global_rows": 9657,
+          "empty_global_rows_removed": 7947,
+          "batched_electrical": true
+        },
+        "mechanical_csr_bytes": 17583436,
+        "setup_s": 1.1342841000296175,
+        "fp64": true,
+        "no_implicit_fallback": true
+      },
+      "stability": {
+        "accepted": true,
+        "H_s": 5.9523809523809525e-09,
+        "score": 4.2104464668519945,
+        "threshold": 12.0,
+        "method": "fourth",
+        "stages": 3,
+        "step_changed": false,
+        "automatic_halving": false,
+        "mass_solve_allowance_relative": 7.47002259679525e-09,
+        "full_layout_temporal_qualified": false,
+        "controlled_inverse_experimental": true
+      },
+      "live_gpu_bytes": 34848256,
+      "host_rss_bytes": 724856832
+    }
+  ],
+  "full_plate_simulations": 0,
+  "runpod_operations": 0
+}

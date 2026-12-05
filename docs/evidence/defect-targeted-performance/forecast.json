@@ -1,0 +1,50 @@
+{
+  "rows": [
+    {
+      "mesh": "coarse",
+      "dofs": 1309857,
+      "operator_actions": 117600,
+      "measured_n4_static_action_s": 0.0077143840789794926,
+      "local_linear_action_s": 0.07020251906417281,
+      "conditional_propagation_min": {
+        "optimistic": 30.57709719239527,
+        "realistic": 52.745492656881844,
+        "conservative": 123.83724362920086
+      },
+      "projected_mass_matrix_bytes_per_action": 7899751252.585256,
+      "H100_peak_2TB_s_matrix_only_floor_ms": 3.9498756262926276,
+      "target_40min_max_whole_action_ms": 20.408163265306122
+    },
+    {
+      "mesh": "fine",
+      "dofs": 4114125,
+      "operator_actions": 117600,
+      "measured_n4_static_action_s": 0.0077143840789794926,
+      "local_linear_action_s": 0.2204988321205215,
+      "conditional_propagation_min": {
+        "optimistic": 96.0394913236049,
+        "realistic": 165.66812253321848,
+        "conservative": 388.9599398605999
+      },
+      "projected_mass_matrix_bytes_per_action": 24812299451.04108,
+      "H100_peak_2TB_s_matrix_only_floor_ms": 12.406149725520539,
+      "target_40min_max_whole_action_ms": 20.408163265306122
+    }
+  ],
+  "combined_initialization_and_stability_min": {
+    "optimistic": 12,
+    "realistic": 30,
+    "conservative": 65
+  },
+  "combined_recording_reconstruction_post_min": {
+    "optimistic": 14,
+    "realistic": 26,
+    "conservative": 53
+  },
+  "qualifier": "Conditional forecasts, not H100 measurements. Multi-size component timings, explicit action counts, sparse matrix traffic floors and size penalties; no multiplication of independent speedups. Additional bulk fill, effective bandwidth and CPU performance unknown.",
+  "complete_study_h": {
+    "optimistic": 2.543609808600003,
+    "realistic": 4.573560253168339,
+    "conservative": 10.51328639149668
+  }
+}

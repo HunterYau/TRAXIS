@@ -1,0 +1,366 @@
+{
+  "rows": [
+    {
+      "tolerance": null,
+      "n": 93495,
+      "pzt_nodes": 12439,
+      "steps": 512,
+      "H_s": 5.9523809523809525e-09,
+      "propagation_s": 6.204076299909502,
+      "initialization_s": 8.677074500010349,
+      "static_error": 7.593324350661031e-16,
+      "errors": {
+        "state": 0.0,
+        "previous_state": 0.0,
+        "receiver_voltage": 0.0
+      },
+      "modified_reference_energy_drift": 4.440892098500626e-16,
+      "backend": {
+        "options": {
+          "compact": true,
+          "shared_mass": true,
+          "tensor": false,
+          "mass_backend": "local_inverse",
+          "mass_halo": 4,
+          "mass_target": 16,
+          "mass_storage": "float64"
+        },
+        "mechanical": {
+          "csr_bytes": 192856132
+        },
+        "mass": {
+          "shared_scalar_factors": true,
+          "Cartesian_rhs": 3,
+          "exact_identity_sha256": "9ee5ef62a2692fd629c221b1fec43118037098917337d1924a37c0d9a0f3a1ac",
+          "factor_bytes": 55640504,
+          "setup_s": 6.82629670004826,
+          "local_inverse": {
+            "original_scalar_dofs": 31165,
+            "old_schur_dofs": 7635,
+            "core_schur_dofs": 2929,
+            "leaf_planes": 2,
+            "eliminated_endpoint_dofs": 4706,
+            "preprocessing_s": 0.015434400062076747,
+            "reference_schur_factor_nnz": 1321674,
+            "new_schur_factor_nnz": 177942,
+            "approximation": false,
+            "full_consistent_mass": true,
+            "reuses_existing_planar_factors": true,
+            "nrhs": 3,
+            "forecast_bytes": 8975520,
+            "factor_bytes": 55640504,
+            "graph_supported": true,
+            "shared": true,
+            "inner_factors": [
+              {
+                "n": 2929,
+                "halo": 4,
+                "target": 16,
+                "maximum_patch": 425,
+                "approximate_inverse_nnz": 1071257,
+                "contraction_infinity_upper": 0.0013962641009840544,
+                "fixed_applications": 5,
+                "analytic_relative_energy_error_upper": 5.306862809560364e-15,
+                "preprocessing_s": 3.848762399982661,
+                "symmetric_positive": true,
+                "preconditioner_storage": "float64",
+                "physical_matrix_precision": "FP64",
+                "state_and_accumulation_precision": "FP64",
+                "full_consistent_mass_preserved": true,
+                "numerical_certificate_not_interval_arithmetic": true,
+                "cache_reused": false
+              },
+              {
+                "n": 2929,
+                "halo": 4,
+                "target": 16,
+                "maximum_patch": 425,
+                "approximate_inverse_nnz": 1071257,
+                "contraction_infinity_upper": 0.001390528997502066,
+                "fixed_applications": 5,
+                "analytic_relative_energy_error_upper": 5.198765754063177e-15,
+                "preprocessing_s": 1.8093885000562295,
+                "symmetric_positive": true,
+                "preconditioner_storage": "float64",
+                "physical_matrix_precision": "FP64",
+                "state_and_accumulation_precision": "FP64",
+                "full_consistent_mass_preserved": true,
+                "numerical_certificate_not_interval_arithmetic": true,
+                "cache_reused": false
+              },
+              {
+                "backend": "bounded FP64 dense planar inverse",
+                "n": 1777,
+                "nrhs": 18,
+                "inverse_bytes": 25261832
+              }
+            ],
+            "FP64_residual_correction": true,
+            "original_LU_preserved": true
+          },
+          "additional_error_target": 1e-14,
+          "exact_consistent_mass_model": true,
+          "inverse_uses_fixed_FP64_residual_corrections": true
+        },
+        "electrical": {
+          "compact_rows": 37317,
+          "global_rows": 93495,
+          "empty_global_rows_removed": 56178,
+          "batched_electrical": true
+        },
+        "setup_s": 7.243356800056063,
+        "no_implicit_fallback": true,
+        "fp64": true
+      },
+      "gpu_live_bytes": 322655232,
+      "host_rss_bytes": 1434316800
+    },
+    {
+      "tolerance": 1e-10,
+      "n": 93495,
+      "pzt_nodes": 12439,
+      "steps": 512,
+      "H_s": 5.9523809523809525e-09,
+      "propagation_s": 5.391279199975543,
+      "initialization_s": 1.0335281000006944,
+      "static_error": 4.1366421432517214e-15,
+      "errors": {
+        "state": 7.299031584479619e-13,
+        "previous_state": 7.548394105408248e-13,
+        "receiver_voltage": 3.6090827317361327e-14
+      },
+      "modified_reference_energy_drift": 3.4416913763379853e-15,
+      "backend": {
+        "options": {
+          "compact": true,
+          "tensor": false,
+          "consistent_mass": true,
+          "inverse_tolerance": 1e-10
+        },
+        "mass": {
+          "Cartesian_groups": [
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "groups": [
+            {
+              "original_scalar_dofs": 31165,
+              "old_schur_dofs": 7635,
+              "core_schur_dofs": 2929,
+              "leaf_planes": 2,
+              "eliminated_endpoint_dofs": 4706,
+              "preprocessing_s": 0.015434400062076747,
+              "reference_schur_factor_nnz": 1321674,
+              "new_schur_factor_nnz": 177942,
+              "approximation": false,
+              "full_consistent_mass": true,
+              "reuses_existing_planar_factors": true,
+              "nrhs": 3,
+              "forecast_bytes": 8975520,
+              "factor_bytes": 55640504,
+              "graph_supported": true,
+              "shared": true,
+              "inner_factors": [
+                {
+                  "n": 2929,
+                  "halo": 4,
+                  "target": 16,
+                  "maximum_patch": 425,
+                  "approximate_inverse_nnz": 1071257,
+                  "contraction_infinity_upper": 0.0013962641009840544,
+                  "fixed_applications": 4,
+                  "analytic_relative_energy_error_upper": 3.800758614233662e-12,
+                  "preprocessing_s": 3.848762399982661,
+                  "symmetric_positive": true,
+                  "preconditioner_storage": "float64",
+                  "physical_matrix_precision": "FP64",
+                  "state_and_accumulation_precision": "FP64",
+                  "full_consistent_mass_preserved": true,
+                  "numerical_certificate_not_interval_arithmetic": true,
+                  "cache_reused": true,
+                  "cache_read_s": 0.03566710010636598,
+                  "strict_fixed_applications": 5,
+                  "requested_inverse_energy_tolerance": 1e-10
+                },
+                {
+                  "n": 2929,
+                  "halo": 4,
+                  "target": 16,
+                  "maximum_patch": 425,
+                  "approximate_inverse_nnz": 1071257,
+                  "contraction_infinity_upper": 0.001390528997502066,
+                  "fixed_applications": 4,
+                  "analytic_relative_energy_error_upper": 3.73869639784729e-12,
+                  "preprocessing_s": 1.8093885000562295,
+                  "symmetric_positive": true,
+                  "preconditioner_storage": "float64",
+                  "physical_matrix_precision": "FP64",
+                  "state_and_accumulation_precision": "FP64",
+                  "full_consistent_mass_preserved": true,
+                  "numerical_certificate_not_interval_arithmetic": true,
+                  "cache_reused": true,
+                  "cache_read_s": 0.03846569999586791,
+                  "strict_fixed_applications": 5,
+                  "requested_inverse_energy_tolerance": 1e-10
+                },
+                {
+                  "backend": "bounded FP64 dense planar inverse",
+                  "n": 1777,
+                  "nrhs": 18,
+                  "inverse_bytes": 25261832
+                }
+              ],
+              "requested_inverse_energy_tolerance": 1e-10,
+              "FP64": true,
+              "full_consistent_mass_preserved": true
+            }
+          ],
+          "factor_bytes": 55640504,
+          "inverse_energy_error_bound": 3.800758614233662e-12,
+          "setup_s": 0.4943407999817282,
+          "no_implicit_fallback": true
+        },
+        "electrical": {
+          "compact_rows": 37317,
+          "global_rows": 93495,
+          "empty_global_rows_removed": 56178,
+          "batched_electrical": true
+        },
+        "mechanical_csr_bytes": 192856132,
+        "setup_s": 0.6903914000140503,
+        "fp64": true,
+        "no_implicit_fallback": true
+      },
+      "gpu_live_bytes": 322655232,
+      "host_rss_bytes": 1438265344
+    },
+    {
+      "tolerance": 1e-08,
+      "n": 93495,
+      "pzt_nodes": 12439,
+      "steps": 512,
+      "H_s": 5.9523809523809525e-09,
+      "propagation_s": 4.750404799939133,
+      "initialization_s": 0.7840272000757977,
+      "static_error": 8.252175732105194e-12,
+      "errors": {
+        "state": 8.513095041776812e-10,
+        "previous_state": 8.799313736616413e-10,
+        "receiver_voltage": 3.0540498566006467e-10
+      },
+      "modified_reference_energy_drift": 1.567634910770721e-13,
+      "backend": {
+        "options": {
+          "compact": true,
+          "tensor": false,
+          "consistent_mass": true,
+          "inverse_tolerance": 1e-08
+        },
+        "mass": {
+          "Cartesian_groups": [
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "groups": [
+            {
+              "original_scalar_dofs": 31165,
+              "old_schur_dofs": 7635,
+              "core_schur_dofs": 2929,
+              "leaf_planes": 2,
+              "eliminated_endpoint_dofs": 4706,
+              "preprocessing_s": 0.015434400062076747,
+              "reference_schur_factor_nnz": 1321674,
+              "new_schur_factor_nnz": 177942,
+              "approximation": false,
+              "full_consistent_mass": true,
+              "reuses_existing_planar_factors": true,
+              "nrhs": 3,
+              "forecast_bytes": 8975520,
+              "factor_bytes": 55640504,
+              "graph_supported": true,
+              "shared": true,
+              "inner_factors": [
+                {
+                  "n": 2929,
+                  "halo": 4,
+                  "target": 16,
+                  "maximum_patch": 425,
+                  "approximate_inverse_nnz": 1071257,
+                  "contraction_infinity_upper": 0.0013962641009840544,
+                  "fixed_applications": 3,
+                  "analytic_relative_energy_error_upper": 2.7220914807986367e-09,
+                  "preprocessing_s": 3.848762399982661,
+                  "symmetric_positive": true,
+                  "preconditioner_storage": "float64",
+                  "physical_matrix_precision": "FP64",
+                  "state_and_accumulation_precision": "FP64",
+                  "full_consistent_mass_preserved": true,
+                  "numerical_certificate_not_interval_arithmetic": true,
+                  "cache_reused": true,
+                  "cache_read_s": 0.028308800072409213,
+                  "strict_fixed_applications": 5,
+                  "requested_inverse_energy_tolerance": 1e-08
+                },
+                {
+                  "n": 2929,
+                  "halo": 4,
+                  "target": 16,
+                  "maximum_patch": 425,
+                  "approximate_inverse_nnz": 1071257,
+                  "contraction_infinity_upper": 0.001390528997502066,
+                  "fixed_applications": 3,
+                  "analytic_relative_energy_error_upper": 2.6886863952952087e-09,
+                  "preprocessing_s": 1.8093885000562295,
+                  "symmetric_positive": true,
+                  "preconditioner_storage": "float64",
+                  "physical_matrix_precision": "FP64",
+                  "state_and_accumulation_precision": "FP64",
+                  "full_consistent_mass_preserved": true,
+                  "numerical_certificate_not_interval_arithmetic": true,
+                  "cache_reused": true,
+                  "cache_read_s": 0.027818100061267614,
+                  "strict_fixed_applications": 5,
+                  "requested_inverse_energy_tolerance": 1e-08
+                },
+                {
+                  "backend": "bounded FP64 dense planar inverse",
+                  "n": 1777,
+                  "nrhs": 18,
+                  "inverse_bytes": 25261832
+                }
+              ],
+              "requested_inverse_energy_tolerance": 1e-08,
+              "FP64": true,
+              "full_consistent_mass_preserved": true
+            }
+          ],
+          "factor_bytes": 55640504,
+          "inverse_energy_error_bound": 2.7220914807986367e-09,
+          "setup_s": 0.5274478000355884,
+          "no_implicit_fallback": true
+        },
+        "electrical": {
+          "compact_rows": 37317,
+          "global_rows": 93495,
+          "empty_global_rows_removed": 56178,
+          "batched_electrical": true
+        },
+        "mechanical_csr_bytes": 192856132,
+        "setup_s": 0.7273016000399366,
+        "fp64": true,
+        "no_implicit_fallback": true
+      },
+      "gpu_live_bytes": 322655232,
+      "host_rss_bytes": 1439186944
+    }
+  ],
+  "scope": "35-mm single open fine PZT contact, zero-source random IC, 512 steps; no recess or full-layout driven qualification",
+  "full_plate_simulations": 0,
+  "runpod_operations": 0
+}

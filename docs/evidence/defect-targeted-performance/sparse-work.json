@@ -1,0 +1,30 @@
+[
+  {
+    "tolerance": 1e-14,
+    "minimum_streamed_matrix_bytes": 1232353596,
+    "matvec_flops": 703544970,
+    "measured_matrix_bytes_per_second": 144337774731.07864,
+    "scope": "Only repeated sparse mass arrays; excludes gather/cache misses, lifts, dense leaves and electrical/mechanical traffic"
+  },
+  {
+    "tolerance": 1e-12,
+    "minimum_streamed_matrix_bytes": 1087513644,
+    "matvec_flops": 631124994,
+    "measured_matrix_bytes_per_second": 140505054301.41602,
+    "scope": "Only repeated sparse mass arrays; excludes gather/cache misses, lifts, dense leaves and electrical/mechanical traffic"
+  },
+  {
+    "tolerance": 1e-10,
+    "minimum_streamed_matrix_bytes": 868084452,
+    "matvec_flops": 503788386,
+    "measured_matrix_bytes_per_second": 141507226539.9433,
+    "scope": "Only repeated sparse mass arrays; excludes gather/cache misses, lifts, dense leaves and electrical/mechanical traffic"
+  },
+  {
+    "tolerance": 1e-08,
+    "minimum_streamed_matrix_bytes": 648655260,
+    "matvec_flops": 376451778,
+    "measured_matrix_bytes_per_second": 140461463002.8217,
+    "scope": "Only repeated sparse mass arrays; excludes gather/cache misses, lifts, dense leaves and electrical/mechanical traffic"
+  }
+]
