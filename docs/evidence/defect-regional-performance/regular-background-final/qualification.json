@@ -1,0 +1,120 @@
+{
+  "rows": [
+    {
+      "mesh": "coarse",
+      "shape": [
+        305,
+        273,
+        5
+      ],
+      "scalar_nodes": 416325,
+      "variant": "sumfactor",
+      "error": 2.4392521585375357e-16,
+      "timing": {
+        "seconds": 0.002026282072067261,
+        "wall_s": 0.002027850001468323,
+        "samples": [
+          0.0020487680435180666,
+          0.0020254039764404297,
+          0.0020721080303192137,
+          0.0020449919700622557,
+          0.002026282072067261,
+          0.0017596160173416137,
+          0.001776960015296936
+        ],
+        "captured_batch": 4,
+        "operations": 112
+      },
+      "device_operator_bytes": 103353540,
+      "CPU_reference_s": 0.19657369994092733
+    },
+    {
+      "mesh": "coarse",
+      "shape": [
+        305,
+        273,
+        5
+      ],
+      "scalar_nodes": 416325,
+      "variant": "sumfactor32",
+      "error": 3.389419134658083e-08,
+      "timing": {
+        "seconds": 0.002306283950805664,
+        "wall_s": 0.0023087312511052005,
+        "samples": [
+          0.0023033599853515625,
+          0.0023210179805755616,
+          0.002284346103668213,
+          0.002306283950805664,
+          0.0023237760066986083,
+          0.002284543991088867,
+          0.002321254014968872
+        ],
+        "captured_batch": 4,
+        "operations": 112
+      },
+      "device_operator_bytes": 63386340,
+      "CPU_reference_s": 0.19657369994092733
+    },
+    {
+      "mesh": "fine",
+      "shape": [
+        457,
+        409,
+        7
+      ],
+      "scalar_nodes": 1308391,
+      "variant": "sumfactor",
+      "error": 2.462309373031523e-16,
+      "timing": {
+        "seconds": 0.005507775783538818,
+        "wall_s": 0.005511112496606074,
+        "samples": [
+          0.006388031959533692,
+          0.005600831985473633,
+          0.005534463882446289,
+          0.00549675178527832,
+          0.00548198413848877,
+          0.0054412798881530765,
+          0.005507775783538818
+        ],
+        "captured_batch": 4,
+        "operations": 112
+      },
+      "device_operator_bytes": 324638108,
+      "CPU_reference_s": 0.7283360000001267
+    },
+    {
+      "mesh": "fine",
+      "shape": [
+        457,
+        409,
+        7
+      ],
+      "scalar_nodes": 1308391,
+      "variant": "sumfactor32",
+      "error": 3.443247235145925e-08,
+      "timing": {
+        "seconds": 0.0071766400337219234,
+        "wall_s": 0.00718006250099279,
+        "samples": [
+          0.013609536170959472,
+          0.007912809848785401,
+          0.007189184188842773,
+          0.007156479835510254,
+          0.007161392211914063,
+          0.007117631912231445,
+          0.0071766400337219234
+        ],
+        "captured_batch": 4,
+        "operations": 112
+      },
+      "device_operator_bytes": 199032572,
+      "CPU_reference_s": 0.7283360000001267
+    }
+  ],
+  "scope": "Static auxiliary rectangular elasticity only: no physical plate, PZT, excitation, wave propagation or time integration",
+  "full_plate_steps": 0,
+  "component_steps": 0,
+  "RunPod_operations": 0
+}

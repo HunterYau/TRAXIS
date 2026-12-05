@@ -1,0 +1,293 @@
+{
+  "rows": [
+    {
+      "name": "small",
+      "shape": [
+        35,
+        27,
+        5
+      ],
+      "backend": "TensorMassGPU",
+      "error": 4.084853488607949e-16,
+      "initialization_s": 0.1303487999830395,
+      "timing": {
+        "seconds": 4.236600175499916e-05,
+        "wall_s": 4.281874862499535e-05,
+        "samples": [
+          4.4594001024961474e-05,
+          4.2413998395204545e-05,
+          4.3136000633239746e-05,
+          4.236600175499916e-05,
+          4.2355999350547793e-05,
+          4.228200018405914e-05,
+          4.230400174856186e-05
+        ],
+        "captured_batch": 4,
+        "operations": 112
+      },
+      "device_bytes": 464552,
+      "report": {
+        "shape": [
+          35,
+          27,
+          5
+        ],
+        "nrhs": 3,
+        "full_consistent_mass": true,
+        "axis_methods": [
+          "exact bubble elimination + precomputed PCR",
+          "exact bubble elimination + precomputed PCR",
+          "bounded dense line"
+        ],
+        "pcr_stages": [
+          5,
+          4,
+          0
+        ]
+      }
+    },
+    {
+      "name": "small",
+      "shape": [
+        35,
+        27,
+        5
+      ],
+      "backend": "BlockedTensorMassGPU",
+      "error": 4.089465265609099e-16,
+      "initialization_s": 0.20324319996871054,
+      "timing": {
+        "seconds": 3.903999924659729e-05,
+        "wall_s": 3.949375241063535e-05,
+        "samples": [
+          3.998599946498871e-05,
+          3.9103999733924864e-05,
+          3.903999924659729e-05,
+          3.897599875926972e-05,
+          3.897599875926972e-05,
+          3.9103999733924864e-05,
+          3.897599875926972e-05
+        ],
+        "captured_batch": 4,
+        "operations": 112
+      },
+      "device_bytes": 349768,
+      "report": {
+        "shape": [
+          35,
+          27,
+          5
+        ],
+        "nrhs": 3,
+        "full_consistent_mass": true,
+        "axis_methods": [
+          "exact bubble elimination + precomputed PCR",
+          "exact bubble elimination + precomputed PCR",
+          "bounded dense line"
+        ],
+        "pcr_stages": [
+          5,
+          4,
+          0
+        ],
+        "shared_memory_PCR": true,
+        "physical_time_blocking": false,
+        "global_PCR_passes_removed": 7
+      }
+    },
+    {
+      "name": "coarse",
+      "shape": [
+        305,
+        273,
+        5
+      ],
+      "backend": "TensorMassGPU",
+      "error": 4.2605721575100177e-16,
+      "initialization_s": 0.003321699914522469,
+      "timing": {
+        "seconds": 0.0015369600057601929,
+        "wall_s": 0.0015398249961435795,
+        "samples": [
+          0.001538748025894165,
+          0.001536512017250061,
+          0.0015363600254058838,
+          0.0015624959468841552,
+          0.001536128044128418,
+          0.0015382859706878662,
+          0.0015369600057601929
+        ],
+        "captured_batch": 4,
+        "operations": 112
+      },
+      "device_bytes": 40083112,
+      "report": {
+        "shape": [
+          305,
+          273,
+          5
+        ],
+        "nrhs": 3,
+        "full_consistent_mass": true,
+        "axis_methods": [
+          "exact bubble elimination + precomputed PCR",
+          "exact bubble elimination + precomputed PCR",
+          "bounded dense line"
+        ],
+        "pcr_stages": [
+          8,
+          8,
+          0
+        ]
+      }
+    },
+    {
+      "name": "coarse",
+      "shape": [
+        305,
+        273,
+        5
+      ],
+      "backend": "BlockedTensorMassGPU",
+      "error": 4.2598677029953846e-16,
+      "initialization_s": 0.003724799957126379,
+      "timing": {
+        "seconds": 0.0010126080513000488,
+        "wall_s": 0.0010137749995919876,
+        "samples": [
+          0.001007680058479309,
+          0.001007166028022766,
+          0.0010065280199050904,
+          0.0010126080513000488,
+          0.001014143943786621,
+          0.00101432204246521,
+          0.0010140800476074218
+        ],
+        "captured_batch": 4,
+        "operations": 112
+      },
+      "device_bytes": 30093752,
+      "report": {
+        "shape": [
+          305,
+          273,
+          5
+        ],
+        "nrhs": 3,
+        "full_consistent_mass": true,
+        "axis_methods": [
+          "exact bubble elimination + precomputed PCR",
+          "exact bubble elimination + precomputed PCR",
+          "bounded dense line"
+        ],
+        "pcr_stages": [
+          8,
+          8,
+          0
+        ],
+        "shared_memory_PCR": true,
+        "physical_time_blocking": false,
+        "global_PCR_passes_removed": 14
+      }
+    },
+    {
+      "name": "fine",
+      "shape": [
+        457,
+        409,
+        7
+      ],
+      "backend": "TensorMassGPU",
+      "error": 5.3981590015361815e-16,
+      "initialization_s": 0.004636400029994547,
+      "timing": {
+        "seconds": 0.004621823787689209,
+        "wall_s": 0.004629218754416797,
+        "samples": [
+          0.004627059936523437,
+          0.0046687998771667485,
+          0.004627007961273194,
+          0.004606592178344727,
+          0.004621823787689209,
+          0.0045773439407348635,
+          0.004621568202972412
+        ],
+        "captured_batch": 4,
+        "operations": 112
+      },
+      "device_bytes": 125820808,
+      "report": {
+        "shape": [
+          457,
+          409,
+          7
+        ],
+        "nrhs": 3,
+        "full_consistent_mass": true,
+        "axis_methods": [
+          "exact bubble elimination + precomputed PCR",
+          "exact bubble elimination + precomputed PCR",
+          "bounded dense line"
+        ],
+        "pcr_stages": [
+          8,
+          8,
+          0
+        ]
+      }
+    },
+    {
+      "name": "fine",
+      "shape": [
+        457,
+        409,
+        7
+      ],
+      "backend": "BlockedTensorMassGPU",
+      "error": 5.398017465524636e-16,
+      "initialization_s": 0.005939600057899952,
+      "timing": {
+        "seconds": 0.003248297929763794,
+        "wall_s": 0.0032498999935342,
+        "samples": [
+          0.003224694013595581,
+          0.0032391040325164796,
+          0.003248297929763794,
+          0.0032700159549713136,
+          0.0032656641006469727,
+          0.003245997905731201,
+          0.00326911997795105
+        ],
+        "captured_batch": 4,
+        "operations": 112
+      },
+      "device_bytes": 94402232,
+      "report": {
+        "shape": [
+          457,
+          409,
+          7
+        ],
+        "nrhs": 3,
+        "full_consistent_mass": true,
+        "axis_methods": [
+          "exact bubble elimination + precomputed PCR",
+          "exact bubble elimination + precomputed PCR",
+          "bounded dense line"
+        ],
+        "pcr_stages": [
+          8,
+          8,
+          0
+        ],
+        "shared_memory_PCR": true,
+        "physical_time_blocking": false,
+        "global_PCR_passes_removed": 14
+      }
+    }
+  ],
+  "scope": "Static separable mass algebra only: no plate stiffness, source or time steps",
+  "full_plate_steps": 0,
+  "component_steps": 0,
+  "RunPod_operations": 0
+}

@@ -1,0 +1,460 @@
+{
+  "rows": [
+    {
+      "frequency_hz": 50000,
+      "observable": "intact",
+      "voltage": {
+        "raw_percent": 1.5360812816410843e-10,
+        "envelope_percent": 1.3745359741083474e-10,
+        "wiggle_percent": 2.32044512965741e-10,
+        "pearson": 1.0,
+        "amplitude_norm_ratio": 0.999999999998957
+      },
+      "driven_charge": {
+        "raw_percent": 1.55547804452752e-11,
+        "envelope_percent": 9.843818272451006e-12,
+        "wiggle_percent": 1.5451828833066314e-11,
+        "pearson": 1.0,
+        "amplitude_norm_ratio": 0.9999999999999821
+      },
+      "phase": {
+        "weighted_spectral_phase_RMS_deg": 5.143153852150081e-11,
+        "maximum_significant_spectral_phase_deg": 8.014597625579828e-10,
+        "spectrum_mask_relative": 1e-05,
+        "envelope_peak_time_difference_s": 0.0,
+        "phase_fitting": false
+      }
+    },
+    {
+      "frequency_hz": 50000,
+      "observable": "defective",
+      "voltage": {
+        "raw_percent": 1.7159830969150253e-10,
+        "envelope_percent": 1.2251660095134883e-10,
+        "wiggle_percent": 1.7174239583279964e-10,
+        "pearson": 0.9999999999999996,
+        "amplitude_norm_ratio": 0.9999999999993622
+      },
+      "driven_charge": {
+        "raw_percent": 1.47005552807758e-11,
+        "envelope_percent": 1.1697317041211123e-11,
+        "wiggle_percent": 1.4623166879630176e-11,
+        "pearson": 1.0,
+        "amplitude_norm_ratio": 0.9999999999999838
+      },
+      "phase": {
+        "weighted_spectral_phase_RMS_deg": 8.270789228247798e-11,
+        "maximum_significant_spectral_phase_deg": 3.4936615531674326e-10,
+        "spectrum_mask_relative": 1e-05,
+        "envelope_peak_time_difference_s": 0.0,
+        "phase_fitting": false
+      }
+    },
+    {
+      "frequency_hz": 50000,
+      "observable": "defect-induced",
+      "voltage": {
+        "raw_percent": 1.7805292285305721e-10,
+        "envelope_percent": 1.455287231016777e-10,
+        "wiggle_percent": 1.373174127123877e-10,
+        "pearson": 0.9999999999999999,
+        "amplitude_norm_ratio": 0.9999999999988665
+      },
+      "driven_charge": {
+        "raw_percent": 1.8672282422836043e-10,
+        "envelope_percent": 9.810852810547609e-11,
+        "wiggle_percent": 1.85868644146922e-10,
+        "pearson": 1.0,
+        "amplitude_norm_ratio": 0.9999999999995225
+      },
+      "phase": {
+        "weighted_spectral_phase_RMS_deg": 6.957396625336255e-11,
+        "maximum_significant_spectral_phase_deg": 1.1254928348536244e-10,
+        "spectrum_mask_relative": 1e-05,
+        "envelope_peak_time_difference_s": 0.0,
+        "phase_fitting": false
+      }
+    },
+    {
+      "frequency_hz": 100000,
+      "observable": "intact",
+      "voltage": {
+        "raw_percent": 1.1872813006863245e-10,
+        "envelope_percent": 6.250627092293223e-11,
+        "wiggle_percent": 2.711850307677721e-10,
+        "pearson": 1.0,
+        "amplitude_norm_ratio": 1.0000000000000318
+      },
+      "driven_charge": {
+        "raw_percent": 3.956290873337777e-12,
+        "envelope_percent": 2.8083009072788253e-12,
+        "wiggle_percent": 3.960693277693725e-12,
+        "pearson": 1.0,
+        "amplitude_norm_ratio": 1.0000000000000018
+      },
+      "phase": {
+        "weighted_spectral_phase_RMS_deg": 5.670534762837545e-11,
+        "maximum_significant_spectral_phase_deg": 2.049029094412292e-09,
+        "spectrum_mask_relative": 1e-05,
+        "envelope_peak_time_difference_s": 0.0,
+        "phase_fitting": false
+      }
+    },
+    {
+      "frequency_hz": 100000,
+      "observable": "defective",
+      "voltage": {
+        "raw_percent": 1.3562143969926137e-10,
+        "envelope_percent": 1.1186548980250254e-10,
+        "wiggle_percent": 1.614046032600002e-10,
+        "pearson": 1.0,
+        "amplitude_norm_ratio": 1.00000000000032
+      },
+      "driven_charge": {
+        "raw_percent": 1.050795402421135e-11,
+        "envelope_percent": 5.165971697417931e-12,
+        "wiggle_percent": 1.0513796103207676e-11,
+        "pearson": 1.0,
+        "amplitude_norm_ratio": 1.0000000000000022
+      },
+      "phase": {
+        "weighted_spectral_phase_RMS_deg": 6.634071951390684e-11,
+        "maximum_significant_spectral_phase_deg": 5.200892072085658e-10,
+        "spectrum_mask_relative": 1e-05,
+        "envelope_peak_time_difference_s": 0.0,
+        "phase_fitting": false
+      }
+    },
+    {
+      "frequency_hz": 100000,
+      "observable": "defect-induced",
+      "voltage": {
+        "raw_percent": 1.9804151954210923e-10,
+        "envelope_percent": 1.5194090129756527e-10,
+        "wiggle_percent": 3.3328135900063783e-10,
+        "pearson": 0.9999999999999998,
+        "amplitude_norm_ratio": 1.0000000000005536
+      },
+      "driven_charge": {
+        "raw_percent": 2.0044663988624678e-10,
+        "envelope_percent": 1.6546565734726329e-10,
+        "wiggle_percent": 3.319412704396703e-10,
+        "pearson": 0.9999999999999997,
+        "amplitude_norm_ratio": 1.0000000000013949
+      },
+      "phase": {
+        "weighted_spectral_phase_RMS_deg": 9.215022127630616e-11,
+        "maximum_significant_spectral_phase_deg": 3.790370918014831e-10,
+        "spectrum_mask_relative": 1e-05,
+        "envelope_peak_time_difference_s": 0.0,
+        "phase_fitting": false
+      }
+    },
+    {
+      "frequency_hz": 150000,
+      "observable": "intact",
+      "voltage": {
+        "raw_percent": 1.2528045880411672e-10,
+        "envelope_percent": 1.061493678768111e-10,
+        "wiggle_percent": 1.4741749101370827e-10,
+        "pearson": 1.0,
+        "amplitude_norm_ratio": 1.000000000000036
+      },
+      "driven_charge": {
+        "raw_percent": 3.105670852680299e-12,
+        "envelope_percent": 2.3485604156042853e-12,
+        "wiggle_percent": 3.0944622864916707e-12,
+        "pearson": 0.9999999999999994,
+        "amplitude_norm_ratio": 0.9999999999999976
+      },
+      "phase": {
+        "weighted_spectral_phase_RMS_deg": 5.400088402241441e-11,
+        "maximum_significant_spectral_phase_deg": 9.364770031008856e-10,
+        "spectrum_mask_relative": 1e-05,
+        "envelope_peak_time_difference_s": 0.0,
+        "phase_fitting": false
+      }
+    },
+    {
+      "frequency_hz": 150000,
+      "observable": "defective",
+      "voltage": {
+        "raw_percent": 1.2013058936120798e-10,
+        "envelope_percent": 8.341677072189072e-11,
+        "wiggle_percent": 1.281874415645014e-10,
+        "pearson": 1.0,
+        "amplitude_norm_ratio": 0.9999999999998588
+      },
+      "driven_charge": {
+        "raw_percent": 2.97980207129222e-12,
+        "envelope_percent": 2.139588585537726e-12,
+        "wiggle_percent": 2.9681703415854435e-12,
+        "pearson": 1.0,
+        "amplitude_norm_ratio": 0.9999999999999973
+      },
+      "phase": {
+        "weighted_spectral_phase_RMS_deg": 5.164383705655244e-11,
+        "maximum_significant_spectral_phase_deg": 7.280608551278325e-10,
+        "spectrum_mask_relative": 1e-05,
+        "envelope_peak_time_difference_s": 0.0,
+        "phase_fitting": false
+      }
+    },
+    {
+      "frequency_hz": 150000,
+      "observable": "defect-induced",
+      "voltage": {
+        "raw_percent": 1.8859297780968396e-10,
+        "envelope_percent": 1.2831458154403955e-10,
+        "wiggle_percent": 2.644156559492866e-10,
+        "pearson": 1.0,
+        "amplitude_norm_ratio": 0.9999999999997061
+      },
+      "driven_charge": {
+        "raw_percent": 1.784162591700948e-10,
+        "envelope_percent": 1.2596511541158153e-10,
+        "wiggle_percent": 2.728864681402779e-10,
+        "pearson": 1.0,
+        "amplitude_norm_ratio": 1.0000000000000624
+      },
+      "phase": {
+        "weighted_spectral_phase_RMS_deg": 6.73595692086045e-11,
+        "maximum_significant_spectral_phase_deg": 6.416546547261811e-10,
+        "spectrum_mask_relative": 1e-05,
+        "envelope_peak_time_difference_s": 0.0,
+        "phase_fitting": false
+      }
+    },
+    {
+      "frequency_hz": 200000,
+      "observable": "intact",
+      "voltage": {
+        "raw_percent": 9.724001675530832e-11,
+        "envelope_percent": 6.172267549837434e-11,
+        "wiggle_percent": 9.363783534240243e-11,
+        "pearson": 1.0,
+        "amplitude_norm_ratio": 1.000000000000262
+      },
+      "driven_charge": {
+        "raw_percent": 2.4971057527492002e-12,
+        "envelope_percent": 1.7541407204441015e-12,
+        "wiggle_percent": 2.4865047898348597e-12,
+        "pearson": 0.9999999999999998,
+        "amplitude_norm_ratio": 0.9999999999999978
+      },
+      "phase": {
+        "weighted_spectral_phase_RMS_deg": 3.787204075730481e-11,
+        "maximum_significant_spectral_phase_deg": 5.536107348948084e-10,
+        "spectrum_mask_relative": 1e-05,
+        "envelope_peak_time_difference_s": 0.0,
+        "phase_fitting": false
+      }
+    },
+    {
+      "frequency_hz": 200000,
+      "observable": "defective",
+      "voltage": {
+        "raw_percent": 7.597197910623527e-11,
+        "envelope_percent": 5.823084789250018e-11,
+        "wiggle_percent": 7.193677319493173e-11,
+        "pearson": 0.9999999999999997,
+        "amplitude_norm_ratio": 0.999999999999716
+      },
+      "driven_charge": {
+        "raw_percent": 2.5012370166998543e-12,
+        "envelope_percent": 1.7097237374137867e-12,
+        "wiggle_percent": 2.500228856831997e-12,
+        "pearson": 1.0,
+        "amplitude_norm_ratio": 0.9999999999999992
+      },
+      "phase": {
+        "weighted_spectral_phase_RMS_deg": 2.4689116234369653e-11,
+        "maximum_significant_spectral_phase_deg": 8.89272106325094e-10,
+        "spectrum_mask_relative": 1e-05,
+        "envelope_peak_time_difference_s": 0.0,
+        "phase_fitting": false
+      }
+    },
+    {
+      "frequency_hz": 200000,
+      "observable": "defect-induced",
+      "voltage": {
+        "raw_percent": 1.3777565400795073e-10,
+        "envelope_percent": 8.840303426187324e-11,
+        "wiggle_percent": 1.3807864969371023e-10,
+        "pearson": 1.0,
+        "amplitude_norm_ratio": 1.000000000000004
+      },
+      "driven_charge": {
+        "raw_percent": 1.0812454325211014e-10,
+        "envelope_percent": 6.933252121065228e-11,
+        "wiggle_percent": 1.0852970139897528e-10,
+        "pearson": 0.9999999999999999,
+        "amplitude_norm_ratio": 1.0000000000000606
+      },
+      "phase": {
+        "weighted_spectral_phase_RMS_deg": 4.426017344878749e-11,
+        "maximum_significant_spectral_phase_deg": 2.2065985390554684e-09,
+        "spectrum_mask_relative": 1e-05,
+        "envelope_peak_time_difference_s": 0.0,
+        "phase_fitting": false
+      }
+    },
+    {
+      "frequency_hz": 250000,
+      "observable": "intact",
+      "voltage": {
+        "raw_percent": 5.63416523964076e-11,
+        "envelope_percent": 3.792490449612439e-11,
+        "wiggle_percent": 5.5725305392547066e-11,
+        "pearson": 0.999999999999999,
+        "amplitude_norm_ratio": 1.0000000000000955
+      },
+      "driven_charge": {
+        "raw_percent": 4.388401715007993e-12,
+        "envelope_percent": 3.1395627674377218e-12,
+        "wiggle_percent": 4.38870548446943e-12,
+        "pearson": 0.9999999999999998,
+        "amplitude_norm_ratio": 0.9999999999999999
+      },
+      "phase": {
+        "weighted_spectral_phase_RMS_deg": 2.5199338732223135e-11,
+        "maximum_significant_spectral_phase_deg": 4.2898170868965235e-10,
+        "spectrum_mask_relative": 1e-05,
+        "envelope_peak_time_difference_s": 0.0,
+        "phase_fitting": false
+      }
+    },
+    {
+      "frequency_hz": 250000,
+      "observable": "defective",
+      "voltage": {
+        "raw_percent": 4.302796418085804e-11,
+        "envelope_percent": 2.7088825480485217e-11,
+        "wiggle_percent": 5.111203362059042e-11,
+        "pearson": 0.9999999999999993,
+        "amplitude_norm_ratio": 0.9999999999999137
+      },
+      "driven_charge": {
+        "raw_percent": 4.636432203908462e-12,
+        "envelope_percent": 2.934244100244681e-12,
+        "wiggle_percent": 4.636239346847013e-12,
+        "pearson": 0.9999999999999999,
+        "amplitude_norm_ratio": 0.9999999999999996
+      },
+      "phase": {
+        "weighted_spectral_phase_RMS_deg": 1.5279257258599793e-11,
+        "maximum_significant_spectral_phase_deg": 1.6299009980706853e-10,
+        "spectrum_mask_relative": 1e-05,
+        "envelope_peak_time_difference_s": 0.0,
+        "phase_fitting": false
+      }
+    },
+    {
+      "frequency_hz": 250000,
+      "observable": "defect-induced",
+      "voltage": {
+        "raw_percent": 7.697028520878016e-11,
+        "envelope_percent": 5.258303197464217e-11,
+        "wiggle_percent": 8.116589337323841e-11,
+        "pearson": 1.0,
+        "amplitude_norm_ratio": 0.999999999999963
+      },
+      "driven_charge": {
+        "raw_percent": 1.2869339597907972e-10,
+        "envelope_percent": 9.267363324749314e-11,
+        "wiggle_percent": 1.4720899597077208e-10,
+        "pearson": 0.9999999999999996,
+        "amplitude_norm_ratio": 0.9999999999999298
+      },
+      "phase": {
+        "weighted_spectral_phase_RMS_deg": 3.65352721686765e-11,
+        "maximum_significant_spectral_phase_deg": 4.0968501157107847e-10,
+        "spectrum_mask_relative": 1e-05,
+        "envelope_peak_time_difference_s": 0.0,
+        "phase_fitting": false
+      }
+    },
+    {
+      "frequency_hz": 300000,
+      "observable": "intact",
+      "voltage": {
+        "raw_percent": 4.1964109936527844e-11,
+        "envelope_percent": 3.3438882001069316e-11,
+        "wiggle_percent": 4.205817946845643e-11,
+        "pearson": 1.0,
+        "amplitude_norm_ratio": 1.0000000000000377
+      },
+      "driven_charge": {
+        "raw_percent": 6.7056742021896004e-12,
+        "envelope_percent": 4.924098611419298e-12,
+        "wiggle_percent": 6.704959921686717e-12,
+        "pearson": 0.9999999999999998,
+        "amplitude_norm_ratio": 1.000000000000001
+      },
+      "phase": {
+        "weighted_spectral_phase_RMS_deg": 1.8504135055565586e-11,
+        "maximum_significant_spectral_phase_deg": 6.107538375909539e-10,
+        "spectrum_mask_relative": 1e-05,
+        "envelope_peak_time_difference_s": 0.0,
+        "phase_fitting": false
+      }
+    },
+    {
+      "frequency_hz": 300000,
+      "observable": "defective",
+      "voltage": {
+        "raw_percent": 4.06659469216209e-11,
+        "envelope_percent": 2.6217121647463633e-11,
+        "wiggle_percent": 4.0092913790071625e-11,
+        "pearson": 1.0,
+        "amplitude_norm_ratio": 1.0000000000000957
+      },
+      "driven_charge": {
+        "raw_percent": 6.566100487343163e-12,
+        "envelope_percent": 5.458200301135745e-12,
+        "wiggle_percent": 6.557215016358636e-12,
+        "pearson": 1.0,
+        "amplitude_norm_ratio": 1.0000000000000042
+      },
+      "phase": {
+        "weighted_spectral_phase_RMS_deg": 1.2895434618313682e-11,
+        "maximum_significant_spectral_phase_deg": 7.029095962490057e-10,
+        "spectrum_mask_relative": 1e-05,
+        "envelope_peak_time_difference_s": 0.0,
+        "phase_fitting": false
+      }
+    },
+    {
+      "frequency_hz": 300000,
+      "observable": "defect-induced",
+      "voltage": {
+        "raw_percent": 5.494571286730733e-11,
+        "envelope_percent": 3.4387164300071885e-11,
+        "wiggle_percent": 5.7276879214062015e-11,
+        "pearson": 0.9999999999999988,
+        "amplitude_norm_ratio": 1.0000000000000422
+      },
+      "driven_charge": {
+        "raw_percent": 8.925789018616307e-11,
+        "envelope_percent": 6.858035665730127e-11,
+        "wiggle_percent": 9.622748241413324e-11,
+        "pearson": 1.0,
+        "amplitude_norm_ratio": 1.0000000000001523
+      },
+      "phase": {
+        "weighted_spectral_phase_RMS_deg": 2.5422522071851202e-11,
+        "maximum_significant_spectral_phase_deg": 1.9751571050305774e-09,
+        "spectrum_mask_relative": 1e-05,
+        "envelope_peak_time_difference_s": 0.0,
+        "phase_fitting": false
+      }
+    }
+  ],
+  "worst_percent": 3.3328135900063783e-10,
+  "passed": true,
+  "recording_s": 0.00035,
+  "no_fitting_or_time_interpolation": true,
+  "full_plate_steps": 0,
+  "runpod_operations": 0
+}

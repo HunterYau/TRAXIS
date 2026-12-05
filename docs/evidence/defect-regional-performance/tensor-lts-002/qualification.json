@@ -1,0 +1,215 @@
+{
+  "n": 9657,
+  "steps": 24,
+  "H_s": 1e-09,
+  "maximum_recurrence_relative_error": 9.51411704797303e-16,
+  "source_closure_relative": 3.9641733596956525e-19,
+  "initialization_s": 0.914886899990961,
+  "step_cost": {
+    "seconds": 0.0029825279712677004,
+    "wall_s": 0.00298652499623131,
+    "samples": [
+      0.00301363205909729,
+      0.0029825279712677004,
+      0.003040960073471069,
+      0.002990592002868652,
+      0.002969768047332764,
+      0.0028383359909057615,
+      0.0026414079666137696
+    ],
+    "captured_batch": 4,
+    "operations": 112
+  },
+  "mass_cost": {
+    "seconds": 0.0004495840072631836,
+    "wall_s": 0.00045223750203149393,
+    "samples": [
+      0.0004495840072631836,
+      0.0004469119906425476,
+      0.0004476799964904785,
+      0.0004609920084476471,
+      0.0004784640073776245,
+      0.0004466480016708374,
+      0.000494271993637085
+    ],
+    "captured_batch": 4,
+    "operations": 112
+  },
+  "projector_cost": {
+    "seconds": 0.0012943359613418579,
+    "wall_s": 0.0012968375012860633,
+    "samples": [
+      0.001281280040740967,
+      0.001280128002166748,
+      0.0012943359613418579,
+      0.001294950008392334,
+      0.0012808860540390015,
+      0.0013287039995193482,
+      0.0013085440397262572
+    ],
+    "captured_batch": 4,
+    "operations": 112
+  },
+  "partition": {
+    "coarse_dofs": 5970,
+    "fine_dofs": 3687,
+    "preprocessing_s": 0.05281499994453043,
+    "full_consistent_mass": true,
+    "projection": "I-Ec Mcc^-1 Ec.T M",
+    "dropped_mass_terms": 0,
+    "explicit_dense_lift": false,
+    "ratios": [
+      1,
+      2
+    ],
+    "coarse_mass_backend": "region/leaf Cartesian batch"
+  },
+  "owner": {
+    "options": {
+      "compact": true,
+      "tensor": false,
+      "mass_backend": "structured",
+      "local_backend": "regional-hybrid"
+    },
+    "mass": {
+      "shared_scalar_factors": true,
+      "Cartesian_rhs": 3,
+      "exact_identity_sha256": "5330e4c2642cbc1fffa0e81e97180641a8f8f46e7c3395af668d5a78f33365bc",
+      "factor_bytes": 2824912,
+      "setup_s": 0.6332362000830472,
+      "algorithm": "tensor background + full patch mass condensation",
+      "reference": {
+        "n": 3219,
+        "background_n": 1885,
+        "background_shape": [
+          29,
+          13,
+          5
+        ],
+        "port_size": 240,
+        "patch_interior_dofs": [
+          593,
+          283,
+          593
+        ],
+        "dense_local_lift_bytes": 940160,
+        "dense_port_bytes": 460800,
+        "port_equation_residual": 3.1573247615413304e-16,
+        "port_symmetry_residual": 2.0480626950836194e-16,
+        "local_lift_residuals": [
+          2.0505875447728775e-16,
+          2.451657853015757e-16,
+          2.0373211755530006e-16
+        ],
+        "preprocessing_s": 0.024778900085948408,
+        "FP64": true,
+        "physical_mass_unchanged": true,
+        "retains_all_local_DOFs": true,
+        "approximation": false,
+        "local_regional_reference_errors": [
+          3.7285196253255193e-16,
+          4.1502249541511925e-16,
+          3.6508867858863936e-16
+        ],
+        "roundoff_region_merge_bounds": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "merged_local_interfaces": [
+          1,
+          0,
+          1
+        ]
+      },
+      "device": {
+        "n": 3219,
+        "background_n": 1885,
+        "background_shape": [
+          29,
+          13,
+          5
+        ],
+        "port_size": 240,
+        "patch_interior_dofs": [
+          593,
+          283,
+          593
+        ],
+        "dense_local_lift_bytes": 940160,
+        "dense_port_bytes": 460800,
+        "port_equation_residual": 3.1573247615413304e-16,
+        "port_symmetry_residual": 2.0480626950836194e-16,
+        "local_lift_residuals": [
+          2.0505875447728775e-16,
+          2.451657853015757e-16,
+          2.0373211755530006e-16
+        ],
+        "preprocessing_s": 0.024778900085948408,
+        "FP64": true,
+        "physical_mass_unchanged": true,
+        "retains_all_local_DOFs": true,
+        "approximation": false,
+        "local_regional_reference_errors": [
+          3.7285196253255193e-16,
+          4.1502249541511925e-16,
+          3.6508867858863936e-16
+        ],
+        "roundoff_region_merge_bounds": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "merged_local_interfaces": [
+          1,
+          0,
+          1
+        ],
+        "tensor": {
+          "shape": [
+            29,
+            13,
+            5
+          ],
+          "nrhs": 3,
+          "full_consistent_mass": true,
+          "axis_methods": [
+            "exact bubble elimination + precomputed PCR",
+            "bounded dense line",
+            "bounded dense line"
+          ],
+          "pcr_stages": [
+            4,
+            0,
+            0
+          ]
+        },
+        "nrhs": 3,
+        "local_backend": "regional-hybrid",
+        "split_K": true,
+        "split_K_local": false,
+        "forecast_bytes": 13585488,
+        "device_bytes": 2824912,
+        "setup_s": 0.5321502999868244,
+        "inverse_energy_error_bound": 0.0,
+        "native_cuda_graphs": true,
+        "no_implicit_fallback": true,
+        "factor_bytes": 2824912
+      },
+      "inverse_energy_error_bound": 0.0
+    },
+    "electrical": {
+      "compact_rows": 1710,
+      "global_rows": 9657,
+      "empty_global_rows_removed": 7947,
+      "batched_electrical": true
+    },
+    "mechanical_csr_bytes": 17583436,
+    "setup_s": 0.838650899939239,
+    "FP64": true,
+    "no_implicit_fallback": true
+  },
+  "scope": "Independent 150x50-mm component; unchanged LF2(2) and Riesz source contract. Not full-duration temporal or production LTS qualification",
+  "full_plate_steps": 0,
+  "RunPod_operations": 0
+}

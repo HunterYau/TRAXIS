@@ -1,0 +1,104 @@
+{
+  "rows": [
+    {
+      "variant": "CSR-reference",
+      "n": 9657,
+      "size": 1,
+      "relative_error": 2.572943060875654e-16,
+      "initialization_s": 0.41242800001055,
+      "performance": {
+        "seconds": 6.034399941563606e-05,
+        "wall_s": 6.188124825712293e-05,
+        "samples": [
+          6.617599725723267e-05,
+          6.028800085186958e-05,
+          5.990400165319443e-05,
+          6.309399753808976e-05,
+          6.034399941563606e-05,
+          6.067200005054474e-05,
+          5.989399924874306e-05
+        ],
+        "captured_batch": 4,
+        "operations": 112
+      },
+      "report": {
+        "csr_bytes": 17583436
+      },
+      "host_rss_bytes": 535261184,
+      "device_live_bytes": 17738752
+    },
+    {
+      "variant": "thread",
+      "n": 9657,
+      "size": 1,
+      "relative_error": 9.631659755846372e-16,
+      "initialization_s": 0.1569663000991568,
+      "performance": {
+        "seconds": 0.0008063759803771973,
+        "wall_s": 0.0008095250013866462,
+        "samples": [
+          0.0008771839737892151,
+          0.0008063759803771973,
+          0.0008388479948043823,
+          0.0008054280281066895,
+          0.0008051080107688904,
+          0.0008043519854545593,
+          0.0008201599717140198
+        ],
+        "captured_batch": 4,
+        "operations": 112
+      },
+      "report": {
+        "patch_stiffness_bytes": 9395868,
+        "patch_stiffness_nnz": 781279,
+        "setup_s": 0.15628790005575866,
+        "physical_stiffness_unchanged": true,
+        "full_global_GPU_CSR": false,
+        "variant": "thread",
+        "exact_regular_tensor_stencil": true,
+        "full_3D_patch_physics": true,
+        "stored_bytes": 9628616
+      },
+      "host_rss_bytes": 542068736,
+      "device_live_bytes": 9792000
+    },
+    {
+      "variant": "warp",
+      "n": 9657,
+      "size": 1,
+      "relative_error": 9.45119934584793e-16,
+      "initialization_s": 0.030072599998675287,
+      "performance": {
+        "seconds": 0.00022092799842357637,
+        "wall_s": 0.00022272500063991174,
+        "samples": [
+          0.00022150200605392455,
+          0.00021715199947357179,
+          0.0002199680060148239,
+          0.00023846399784088136,
+          0.00021977600455284118,
+          0.00022092799842357637,
+          0.00022163200378417968
+        ],
+        "captured_batch": 4,
+        "operations": 112
+      },
+      "report": {
+        "patch_stiffness_bytes": 9395868,
+        "patch_stiffness_nnz": 781279,
+        "setup_s": 0.029567899997346103,
+        "physical_stiffness_unchanged": true,
+        "full_global_GPU_CSR": false,
+        "variant": "warp",
+        "exact_regular_tensor_stencil": true,
+        "full_3D_patch_physics": true,
+        "stored_bytes": 9628616
+      },
+      "host_rss_bytes": 542089216,
+      "device_live_bytes": 9792000
+    }
+  ],
+  "component_steps": 0,
+  "full_plate_steps": 0,
+  "RunPod_operations": 0
+}

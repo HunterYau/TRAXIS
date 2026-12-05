@@ -1,0 +1,55 @@
+{
+  "rows": [
+    {
+      "method": "fourth",
+      "H_s": 5.9523809523809525e-09,
+      "relative_step_error": 3.976175523578263e-16,
+      "initialization_s": 0.1975906000006944,
+      "timing": {
+        "seconds": 0.00014169600605964662,
+        "wall_s": 0.0001438999970559962,
+        "samples": [
+          0.00014214399456977843,
+          0.0001691260039806366,
+          0.00014163200557231904,
+          0.00014411400258541106,
+          0.00014169600605964662,
+          0.0001410979926586151,
+          0.00014041599631309508
+        ],
+        "captured_batch": 4,
+        "operations": 112
+      },
+      "ms_work_per_simulated_us": 23.80492901802063,
+      "component_inverse_bytes": 14386248
+    },
+    {
+      "method": "imex",
+      "H_s": 9.92063492063492e-09,
+      "relative_step_error": 6.950020833803506e-16,
+      "initialization_s": 0.10426090005785227,
+      "timing": {
+        "seconds": 7.308799773454666e-05,
+        "wall_s": 7.43312484701164e-05,
+        "samples": [
+          0.00010316800326108933,
+          7.319200038909913e-05,
+          7.307200133800507e-05,
+          7.308799773454666e-05,
+          7.30699971318245e-05,
+          7.308799773454666e-05,
+          7.251200079917908e-05
+        ],
+        "captured_batch": 4,
+        "operations": 112
+      },
+      "ms_work_per_simulated_us": 7.367270171642304,
+      "component_inverse_bytes": 14386248
+    }
+  ],
+  "n": 1341,
+  "scope": "1341-DOF independent 9-mm coupon, fixed-input operation cost, not a scalable full-plate implicit implementation or measured full-record speedup",
+  "full_plate_steps": 0,
+  "component_steps": 0,
+  "RunPod_operations": 0
+}
