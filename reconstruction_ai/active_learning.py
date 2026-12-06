@@ -13,6 +13,7 @@ def uncertainty_from_pool(checkpoints,manifest,sample_ids,count=5,seed=11):
     from .audit import sha
     from .data import Dataset,get_scale
     from .physics import attach_physics
+    from .accuracy_context import attach_accuracy_context,validate_accuracy_samples,compatibility_signature
     from .train import load_checkpoint
     from .uncertainty import predict
     data=Dataset(manifest);loaded=[load_checkpoint(p) for p in checkpoints]
@@ -28,9 +29,13 @@ def uncertainty_from_pool(checkpoints,manifest,sample_ids,count=5,seed=11):
     for identity in sample_ids:
         if identity not in samples:raise ValueError("uncertainty ranking may read only explicitly unlabeled pool specimens")
         s=samples[identity]
+        if models[0].config.architecture=="accuracy":
+            validate_accuracy_samples([s],"target")
+            if any(m["provenance"].get("physical_compatibility")!=compatibility_signature([s]) for m in meta):raise ValueError("pilot pool has incompatible physical semantics")
         if s.get("labels") or s["group_id"] in used or s["geometry_id"] in geometries:raise ValueError("pilot pool must be unlabeled and independent of model training/selection groups")
         indices=data.indices(s,count,seed)
         obs=data.observe(s,indices,get_scale(meta[0]["scales"],s));obs,status=attach_physics(obs,s,models[0].config)
+        obs=attach_accuracy_context(obs,s,models[0].config)
         maps=predict(models,obs)
         result[identity]={"mean_std_mm":float(maps["total_variance_mm2"].sqrt().mean()),"evidence_split":"pool",
                           "checkpoint_sha256":fingerprint,"sample_id":identity,"indices":indices.tolist(),"physics":status,

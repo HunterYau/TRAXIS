@@ -18,7 +18,7 @@ def plan(manifest, base_config, output, sizes=(100,250,500), seeds=(2026,2027,20
     out.mkdir(parents=True,exist_ok=False)
     commands=[]
     for seed in seeds:
-        for aggregation in ("attention","mean"):
+        for aggregation in (("attention",) if base["model"].get("architecture")=="accuracy" else ("attention","mean")):
             for size in sizes:
                 for method in ("scratch","ssl","surrogate"):
                     name=f"{aggregation}-{method}-n{size}-seed{seed}"
@@ -50,6 +50,8 @@ def phase2_plan(manifest,base_config,output,groups,seed=2026):
     available=len({s["group_id"] for s in samples if s["split"]=="train"})
     if not 1<=groups<=available: raise ValueError("training budget must fit available independent groups")
     base=json.loads(Path(base_config).read_text())
+    if base["model"].get("architecture")=="accuracy":
+        raise ValueError("phase2 compact-model capacity switches do not apply to the accuracy model; use plan() for controlled scratch/SSL/surrogate comparisons")
     base["model"].update(temporal_bins=8,spatial_grid=8,decoder_blocks=0,task_blocks=0,physics_mode="none")
     base["training"].update(mode="research",stage="target",seed=seed,target_groups=groups,symmetry=[],balance_domains=False)
     variants=[("baseline",{},{}),("output-256",{"output_size":256},{}),("temporal-16",{"temporal_bins":16},{}),("temporal-32",{"temporal_bins":32},{}),

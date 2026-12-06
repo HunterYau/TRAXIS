@@ -212,6 +212,12 @@ def collate(observations):
         if not all("physics_maps" in o for o in observations):raise ValueError("every specimen in a physics batch needs explicit maps, including masked unavailable maps")
         if len({tuple(o["physics_maps"].shape[1:]) for o in observations})!=1:raise ValueError("physics map grids must match within a batch")
         result["physics_maps"]=torch.cat([o["physics_maps"] for o in observations])
+    if any("physical_context" in o for o in observations):
+        if not all("physical_context" in o for o in observations):raise ValueError("explicit physical context required for every accuracy batch specimen")
+        result["physical_context"]=torch.cat([o["physical_context"] for o in observations])
+        for name in ("group_velocity_m_s","phase_velocity_m_s","packet_delay_s","velocity_valid"):
+            result[name]=torch.zeros(b,m,dtype=torch.bool if name=="velocity_valid" else torch.float32)
+            for i,o in enumerate(observations):result[name][i,:o[name].shape[1]]=o[name][0]
     for i, o in enumerate(observations):
         n = o["signals"].shape[1]
         for key in ("signals", "context", "observed"):

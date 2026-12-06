@@ -1,0 +1,32 @@
+{
+  "executed": true,
+  "parameters": 4701520,
+  "output_shape": [
+    1,
+    1,
+    256,
+    256
+  ],
+  "records": 2,
+  "time_samples": 512,
+  "forward_s": 4.282431600033306,
+  "backward_s": 2.1930239000357687,
+  "sampled_rss_before_mib": 276.12890625,
+  "sampled_rss_forward_mib": 862.17578125,
+  "sampled_rss_backward_mib": 428.6171875,
+  "available_ram_before_mib": 3240.140625,
+  "finite_gradients": true,
+  "optimizer_updates": 0,
+  "scope": "full intended 256-grid model on random inputs, not reconstruction accuracy",
+  "actual_length_encoder": {
+    "samples": 65537,
+    "global_tokens": 64,
+    "local_tokens": 128,
+    "forward_s": 0.12000820005778223,
+    "backward_s": 0.18906919995788485,
+    "sampled_rss_mib": 439.94140625,
+    "source_sha256": "3a48dfbaab4fe4e3110d0be5a101f1434dd57690bc6c769b921e60706d6a6c89",
+    "source_unchanged": true,
+    "scope": "one archived numerical voltage channel; absent healthy baseline gives zero residual placeholder for timing only"
+  }
+}

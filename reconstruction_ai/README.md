@@ -1,5 +1,7 @@
 # TRAXIS reconstruction AI v2
 
+The new accuracy model is selected with `architecture: accuracy` and `configs/accuracy-target.json`. It is an independent 4,701,520-parameter waveform/STFT, hierarchical attention, ResUNet and local-refinement network. The original network remains `architecture: baseline`, including legacy checkpoint loading. See [ACCURACY_REPORT.md](ACCURACY_REPORT.md) for the design, research, measured checks, physical-depth semantics, compatibility metadata and future commands. The accuracy configuration is an **unexecuted research template**, not an accepted training schedule or a claim of reconstruction accuracy.
+
 This is an independent, runnable reconstruction subsystem prepared for later research training. **No reconstruction-accuracy result is established.** The executed checks use tiny random fixtures with no physical connection between waveform and defect. No full training, new simulation, adaptive-selection development, or GPU workload was run.
 
 Development branch: `research/ai-reconstruction-v2`, based on `research/defect-unified-transient` at `54a25d9d12216871bba2a4ec1c1cecec3814b226`. Worktree: `.worktrees/ai-reconstruction-v2`. The original checkout stays on `research/mor-broadband-comparison`. No other worktree is needed for these commands.
@@ -10,7 +12,9 @@ All reconstruction changes, configurations, tests, environments, documentation, 
 
 `evidence/protected-before.json` records raw-file SHA-256 and base tree entries for **1,389 pre-existing files**. `python -B -m reconstruction_ai.audit check` checks their bytes, all changed/untracked paths against the AI allowlist, and source imports. The successful verification snapshot is in `evidence/verification-v2/protected-after.json`; later final evidence is recorded separately. This is a content-integrity check, not a measured simulation performance regression. No simulation benchmark was rerun.
 
-## Architecture and inference
+## Compact baseline and common inference contract
+
+Shared evaluation now reports detected-defect depth from `conditional_depth_mm`; `depth_mm` is the probability-weighted expected material-loss map. These are different quantitative statistics. New boundary, physical-depth/thickness and probability-calibration metrics, plus disjoint calibration-pool instructions, are documented in the accuracy report. Historical reports retain their original metric definitions.
 
 The compact model uses residual 1D convolutions on current and matched-baseline residual waveforms and an explicit amplitude branch. `temporal_bins` retains configurable timing detail (default 8). Sensor coordinates, frequency, sample interval, time origin, plate width/height/thickness and baseline availability provide measurement context. `spatial_grid` selects 8×8, 16×16 or 32×32 spatial queries over unordered acquired records. Cross-attention scales with the number of spatial queries times acquired records, avoiding full record self-attention. Width, embedding, output grid, additional `decoder_blocks` and independent `task_blocks` are configurable. Defaults preserve the Phase 1 state-dictionary layout. A masked mean-pooling alternative remains available.
 
@@ -25,6 +29,7 @@ from reconstruction_ai.data import Dataset, get_scale
 from reconstruction_ai.train import load_checkpoint
 from reconstruction_ai.uncertainty import predict
 from reconstruction_ai.physics import attach_physics
+from reconstruction_ai.accuracy_context import attach_accuracy_context
 
 data = Dataset("reconstruction_ai/data/accepted/manifest.json")
 model, checkpoint = load_checkpoint("reconstruction_ai/runs/target/best-000100.pt")
@@ -32,6 +37,7 @@ sample = data.select("test")[0]
 indices = data.indices(sample, count=25, seed=11)
 observed = data.observe(sample, indices, get_scale(checkpoint["scales"], sample))
 observed, physics_status = attach_physics(observed, sample, model.config)
+observed = attach_accuracy_context(observed, sample, model.config)
 maps = predict([model], observed)  # no labels or simulations
 ```
 

@@ -1,0 +1,35 @@
+{
+  "scope": "software development observations, not physical reconstruction results",
+  "full_training": false,
+  "simulation_invoked": false,
+  "observations": [
+    {
+      "check": "initial nine-test accuracy suite with smaller STFT fixtures",
+      "tests": 9,
+      "failures": 0,
+      "elapsed_s": 10.175,
+      "interpretation": "software plumbing only; STFT windows were subsequently expanded for longer-record spectral context"
+    },
+    {
+      "check": "nine-test suite after STFT expansion at width 48",
+      "tests": 9,
+      "failures": 1,
+      "failure": "default capacity exceeded the explicit 5-million-parameter test bound",
+      "parameters": 5356664,
+      "correction": "width changed to 44, then independent residual task heads added; final model has 4701520 parameters. No capacity accuracy search was conducted."
+    },
+    {
+      "check": "combined initial 63-test verification",
+      "evidence": "accuracy-final/report.json",
+      "profile_skipped": "currently available RAM below the declared 2 GiB guard",
+      "correction": "later fresh-process and final combined profiles executed when sufficient RAM was available"
+    },
+    {
+      "check": "first fresh-process profile command",
+      "failure": "PowerShell quoting removed a Python string quote, causing NameError before profiling",
+      "correction": "added a structured --profile-only module entry point; later profile evidence retained"
+    }
+  ],
+  "subsequent_evidence": ["accuracy-profile/profile.json", "accuracy-regression/report.json", "accuracy-delivery/report.json"],
+  "scientific_accuracy_claim": false
+}

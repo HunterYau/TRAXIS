@@ -3,6 +3,7 @@ import math
 
 import numpy as np
 from scipy.ndimage import label
+from scipy.ndimage import binary_erosion,distance_transform_edt
 from scipy.optimize import linear_sum_assignment
 
 
@@ -22,7 +23,38 @@ def overlap(pred, truth):
     return {"dice": float(2*inter/total) if total else 1., "iou": float(inter/union) if union else 1.}
 
 
-def instances(mask, plate_m, depth=None, *, center=None, center_threshold=.5, min_separation_mm=2., instance_ids=None):
+def boundary_metrics(pred,truth,valid,plate_m,tolerance_mm=2.):
+    known=binary_erosion(np.asarray(valid,bool),structure=np.ones((3,3)),border_value=0)
+    a=np.asarray(pred,bool);b=np.asarray(truth,bool)
+    a=(a^binary_erosion(a))&known;b=(b^binary_erosion(b))&known
+    na,nb=int(a.sum()),int(b.sum())
+    if not na or not nb:
+        return {"mean_surface_distance_mm":0. if na==nb==0 and known.any() else None,
+                "hausdorff95_mm":0. if na==nb==0 and known.any() else None,
+                "boundary_f1":1. if na==nb==0 and known.any() else 0. if known.any() else None,
+                "predicted_boundary_pixels":na,"true_boundary_pixels":nb,"tolerance_mm":tolerance_mm}
+    spacing=(plate_m[1]*1000/a.shape[0],plate_m[0]*1000/a.shape[1])
+    pa=distance_transform_edt(~b,sampling=spacing)[a]
+    pb=distance_transform_edt(~a,sampling=spacing)[b]
+    precision=float((pa<=tolerance_mm).mean());recall=float((pb<=tolerance_mm).mean())
+    return {"mean_surface_distance_mm":float((pa.mean()+pb.mean())/2),"hausdorff95_mm":float(np.percentile(np.r_[pa,pb],95)),
+            "boundary_f1":2*precision*recall/(precision+recall) if precision+recall else 0.,
+            "predicted_boundary_pixels":na,"true_boundary_pixels":nb,"tolerance_mm":tolerance_mm}
+
+
+def probability_metrics(probability,target,valid,bins=10):
+    p=np.asarray(probability)[valid];y=np.asarray(target)[valid]
+    if not len(p):return {"brier":None,"ece":None,"pixels":0}
+    if not np.isfinite(p).all() or (p<0).any() or (p>1).any():raise ValueError("invalid predicted probability")
+    ece=0.
+    bucket=np.minimum((p*bins).astype(int),bins-1)
+    for i in range(bins):
+        selected=bucket==i
+        if selected.any():ece+=selected.mean()*abs(p[selected].mean()-y[selected].mean())
+    return {"brier":float(np.mean((p-y)**2)),"ece":float(ece),"pixels":len(p),"bins":bins}
+
+
+def instances(mask, plate_m, depth=None, *, center=None, center_threshold=.5, min_separation_mm=2., instance_ids=None,barrier=None):
     """4-connectivity; adjacent/overlapping true holes require instance labels.
 
     Components carry their own spatial depth. Never zip independent depth lists.
@@ -35,7 +67,7 @@ def instances(mask, plate_m, depth=None, *, center=None, center_threshold=.5, mi
             raise ValueError("instance IDs must exactly partition the supplied footprint")
     elif center is not None:
         from .instances import separate
-        ids=separate(mask,center,plate_m,center_threshold,min_separation_mm)
+        ids=separate(mask,center,plate_m,center_threshold,min_separation_mm,barrier=barrier)
     else:
         ids,_=label(mask)
     height, width = mask.shape
@@ -86,6 +118,7 @@ def match_instances(predicted, truth, min_iou=.1):
 def evaluate(prediction, labels, plate_m, threshold=.5, min_iou=.1, *, instance_mode="components", center_threshold=.5,min_separation_mm=2.):
     p = np.asarray(prediction["footprint"])
     depth = np.asarray(prediction["depth_mm"])
+    physical_depth=np.asarray(prediction.get("conditional_depth_mm",depth))
     if p.shape != depth.shape or depth.ndim != 2 or not np.isfinite(p).all() or not np.isfinite(depth).all():
         raise ValueError("evaluation requires finite footprint/depth maps on one grid")
     for target, valid in labels.values():
@@ -98,6 +131,13 @@ def evaluate(prediction, labels, plate_m, threshold=.5, min_iou=.1, *, instance_
         result["remaining_thickness_whole_known"] = errors(plate_m[2]*1000-depth, plate_m[2]*1000-target, valid)
         damaged = valid & (target > 0)
         result["material_loss_defect_known"] = errors(depth, target, damaged)
+        result["physical_depth_defect_known"]=errors(physical_depth,target,damaged)
+        result["physical_remaining_defect_known"]=errors(plate_m[2]*1000-physical_depth,plate_m[2]*1000-target,damaged)
+        if "conditional_lower_mm" in prediction:
+            lower,upper=prediction["conditional_lower_mm"],prediction["conditional_upper_mm"]
+            result["conditional_uncertainty_defect_known"]={
+                "coverage":float(((lower<=target)&(target<=upper))[damaged].mean()) if damaged.any() else None,
+                "width_mm":float((upper-lower)[damaged].mean()) if damaged.any() else None}
         if np.all(valid):
             pixel_area = plate_m[0]*plate_m[1]*1e6 / target.size
             result["volume_absolute_error_mm3"] = float(abs(depth.sum()-target.sum()) * pixel_area)
@@ -118,6 +158,8 @@ def evaluate(prediction, labels, plate_m, threshold=.5, min_iou=.1, *, instance_
         target, valid = labels["footprint"]
         mask, truth = p >= threshold, target >= .5
         result["overlap_known"] = overlap(mask[valid], truth[valid]) if valid.any() else {"dice": None, "iou": None}
+        result["boundary"]=boundary_metrics(mask,truth,valid,plate_m)
+        result["footprint_probability"]=probability_metrics(p,target,valid)
         area = plate_m[0]*plate_m[1]*1e6 / target.size
         result["false_positive_area_mm2"] = float((mask & ~truth & valid).sum()*area)
         result["missed_area_mm2"] = float((~mask & truth & valid).sum()*area)
@@ -130,8 +172,9 @@ def evaluate(prediction, labels, plate_m, threshold=.5, min_iou=.1, *, instance_
             if instance_mode not in ("components","center"): raise ValueError("unknown instance extraction method")
             center=prediction.get("center") if instance_mode=="center" else None
             if instance_mode=="center" and center is None: raise ValueError("center separation requires center probability map")
-            predicted=instances(mask,plate_m,depth,center=center,center_threshold=center_threshold,min_separation_mm=min_separation_mm)
+            predicted=instances(mask,plate_m,physical_depth,center=center,center_threshold=center_threshold,min_separation_mm=min_separation_mm,barrier=prediction.get("separation"))
             ground=instances(truth,plate_m,true_depth,instance_ids=true_ids)
             result["instances"] = match_instances(predicted,ground,min_iou)
             result["instances"]["truth_source"]="instance_id" if true_ids is not None else "footprint_components"
+            result["instances"]["depth_statistic"]="conditional_physical_depth" if "conditional_depth_mm" in prediction else "legacy_depth_field"
     return result

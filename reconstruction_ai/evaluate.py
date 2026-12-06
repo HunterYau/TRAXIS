@@ -16,6 +16,7 @@ from .train import ai_output, load_checkpoint, save_json
 from .uncertainty import conformal_from_scores, intervals, predict
 from .physics import attach_physics
 from .grids import project_prediction
+from .accuracy_context import validate_accuracy_samples,attach_accuracy_context,compatibility_signature
 
 
 def arrays(prediction):
@@ -39,7 +40,8 @@ def preserve_failure(function):
 @preserve_failure
 def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10, 25, 50, 100, "full"),
                  seeds=(11, 23, 47), calibration_path=None, alpha=.1, threshold=.5, min_iou=.1, mc_passes=1,
-                 instance_mode="components",center_threshold=.5,min_separation_mm=2.,domains=None):
+                 instance_mode="components",center_threshold=.5,min_separation_mm=2.,domains=None,
+                 fit_probability=False,probability_calibrations=None):
     torch.set_num_threads(1)
     dataset = Dataset(manifest)
     if split not in ("validation", "uncertainty_calibration", "test", "physical_holdout"):
@@ -59,6 +61,10 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
         samples=[s for s in samples if s["domain"] in domains]
     if not samples:
         raise ValueError("no requested evaluation specimens")
+    if models[0].config.architecture=="accuracy":
+        validate_accuracy_samples(samples,"target")
+        if any(m["provenance"].get("physical_compatibility")!=compatibility_signature(samples) for m in metas):
+            raise ValueError("evaluation data do not match trained physical compatibility/observable/component")
     if any(s["group_id"] in used or (split != "validation" and s["group_id"] in tuned) for s in samples):
         raise ValueError("evaluation specimen was used for training or model selection")
     used_geometry = set().union(*(set(m["provenance"]["training_geometry_ids"]) | set(m["provenance"].get("pretraining_geometry_ids",[])) for m in metas))
@@ -72,11 +78,26 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
         raise FileExistsError("use a fresh evaluation directory")
     calibration = json.loads(Path(calibration_path).read_text()) if calibration_path else None
     checkpoint_hashes = [sha(p) for p in checkpoints]
+    temperatures=[1.]*len(models);temperature_groups=set();temperature_hashes=[];temperature_budgets=None
+    if fit_probability and (split!="uncertainty_calibration" or len(models)!=1 or mc_passes!=1 or probability_calibrations):
+        raise ValueError("fit temperature on a separate calibration pool for one deterministic model at a time")
+    if probability_calibrations:
+        if len(probability_calibrations)!=len(models):raise ValueError("supply one probability artifact per checkpoint")
+        for i,path in enumerate(probability_calibrations):
+            artifact=json.loads(Path(path).read_text())
+            if artifact["checkpoint_sha256"]!=checkpoint_hashes[i] or mc_passes!=1:raise ValueError("probability calibration belongs to a different checkpoint/inference mode")
+            if set(artifact["groups"]) & {s["group_id"] for s in samples}:raise ValueError("probability fitting and subsequent depth calibration/evaluation groups must be independent")
+            if set(artifact.get("geometry_ids",[])) & {s["geometry_id"] for s in samples}:raise ValueError("probability calibration reused evaluation geometry")
+            temperatures[i]=artifact["temperature"];temperature_groups.update(artifact["groups"]);temperature_hashes.append(sha(path))
+            available=set(artifact["budgets"])
+            temperature_budgets=available if temperature_budgets is None else temperature_budgets&available
     if calibration is not None:
         if calibration["checkpoint_sha256"] != checkpoint_hashes or calibration["mc_passes"] != mc_passes:
             raise ValueError("calibration belongs to different model/pass settings")
+        if calibration.get("probability_sha256",[])!=temperature_hashes:raise ValueError("depth intervals belong to different probability calibration")
         if set(calibration["groups"]) & {s["group_id"] for s in samples}:
             raise ValueError("calibration and evaluation groups must be independent")
+        if set(calibration.get("geometry_ids",[])) & {s["geometry_id"] for s in samples}:raise ValueError("depth calibration reused evaluation geometry")
     out.mkdir(parents=True)
     save_json(out / "provenance.json", {"manifest_sha256": sha(manifest), "checkpoint_sha256": checkpoint_hashes,
               "split": split, "budgets": list(budgets), "seeds": list(seeds), "mc_passes": mc_passes,
@@ -88,8 +109,11 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
               "model_config":metas[0]["model_config"],"training_methods":metas[0]["provenance"].get("methods",{}),
               "instance_extraction":{"mode":instance_mode,"center_threshold":center_threshold,"min_separation_mm":min_separation_mm},
               "excluded_non_target_samples":excluded,"requested_domains":domains,
+              "probability_sha256":temperature_hashes,"temperatures":temperatures,"fit_probability":fit_probability,
               "fixture_only": any(m["provenance"]["fixture_only"] for m in metas)})
     rows, skipped, scores = [], [], {}
+    conditional_scores={}
+    probability_cases=[]
     metrics_path=out/"metrics.jsonl"
     metrics_path.touch(exist_ok=False)
     shape = (models[0].config.output_size,)*2
@@ -98,6 +122,7 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
         labels = {k: (v[0].numpy()[0,0], v[1].numpy()[0,0]) for k,v in labels_t.items()}
         reference=next(iter(labels.values()))[0].shape if labels else shape
         for budget in budgets:
+            if temperature_budgets is not None and str(budget) not in temperature_budgets:raise ValueError("probability artifact did not cover this measurement budget")
             available = sum(r["valid"] for r in s["records"])
             if budget != "full" and int(budget) > available:
                 skipped.append({"sample_id": s["id"], "budget": budget, "reason": "insufficient available measurements"})
@@ -106,15 +131,19 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
                 indices = dataset.indices(s, budget, seed)
                 obs = dataset.observe(s, indices, get_scale(metas[0]["scales"], s))
                 obs,physics_status=attach_physics(obs,s,models[0].config)
+                obs=attach_accuracy_context(obs,s,models[0].config)
                 torch.manual_seed(seed)
                 begin = time.perf_counter()
-                native_prediction=predict(models, obs, mc_passes)
+                native_prediction=predict(models, obs, mc_passes,temperatures=temperatures) if probability_calibrations else predict(models,obs,mc_passes)
                 prediction = arrays(project_prediction(native_prediction,reference))
                 elapsed = time.perf_counter()-begin
                 if calibration is not None:
                     if str(budget) not in calibration["budgets"]:
                         raise ValueError("this measurement budget was not covered by calibration")
                     prediction["lower_mm"], prediction["upper_mm"] = intervals(prediction, calibration, s["plate_m"][2]*1000)
+                    if "conditional" in calibration:
+                        conditional={"depth_mm":prediction["conditional_depth_mm"],"total_variance_mm2":prediction["conditional_variance_mm2"]}
+                        prediction["conditional_lower_mm"],prediction["conditional_upper_mm"]=intervals(conditional,calibration["conditional"],s["plate_m"][2]*1000)
                 row = {"sample_id": s["id"], "group_id": s["group_id"], "budget": str(budget), "count": len(indices),
                        "seed": seed, "indices": indices.tolist(), "inference_s": elapsed,
                        "rss_mib": psutil.Process().memory_info().rss/1024**2,
@@ -123,6 +152,8 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
                        "metrics": evaluate(prediction, labels, s["plate_m"], threshold, min_iou,
                                            instance_mode=instance_mode,center_threshold=center_threshold,min_separation_mm=min_separation_mm)}
                 rows.append(row)
+                if fit_probability and "footprint" in labels:
+                    probability_cases.append((s,prediction["footprint"],*labels["footprint"]))
                 with metrics_path.open("a",encoding="utf-8") as stream:
                     stream.write(json.dumps(row,allow_nan=False)+"\n")
                     stream.flush()
@@ -132,19 +163,34 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
                                     **{f"valid_{k}": v[1] for k,v in labels.items()})
                 fixture_only=any(m["provenance"]["fixture_only"] for m in metas)
                 plot_maps(out / (stem+".png"), prediction, labels, s["plate_m"],fixture_only=fixture_only)
-                if split == "uncertainty_calibration" and "depth_mm" in labels:
+                if split == "uncertainty_calibration" and not fit_probability and "depth_mm" in labels:
                     truth, valid = labels["depth_mm"]
                     if not np.all(valid):
                         raise ValueError("simultaneous calibration requires complete depth labels")
                     std = np.maximum(np.sqrt(prediction["total_variance_mm2"].clip(0)), .01)
                     score = float((np.abs(prediction["depth_mm"]-truth)/std).max())
                     scores[s["group_id"]] = max(score, scores.get(s["group_id"], 0.))
+                    positive=valid&(truth>0)
+                    if positive.any():
+                        std=np.maximum(np.sqrt(prediction["conditional_variance_mm2"].clip(0)),.01)
+                        score=float((np.abs(prediction["conditional_depth_mm"]-truth)/std)[positive].max())
+                        conditional_scores[s["group_id"]]=max(score,conditional_scores.get(s["group_id"],0.))
     save_json(out / "skipped.json", skipped)
-    if split == "uncertainty_calibration":
+    if fit_probability:
+        from .probability_calibration import fit_temperature
+        artifact=fit_temperature(probability_cases)
+        artifact.update(checkpoint_sha256=checkpoint_hashes[0],budgets=sorted({r["budget"] for r in rows}),manifest_sha256=sha(manifest),geometry_ids=sorted({s["geometry_id"] for s in samples}))
+        save_json(out/"probability-calibration.json",artifact)
+    if split == "uncertainty_calibration" and not fit_probability:
         calibration = conformal_from_scores(scores, alpha=alpha)
         calibration.update({"checkpoint_sha256": checkpoint_hashes, "mc_passes": mc_passes,
                             "budgets": sorted({r["budget"] for r in rows}),
                             "subset_seeds": list(seeds), "manifest_sha256": sha(manifest)})
+        calibration["probability_sha256"]=temperature_hashes
+        calibration["geometry_ids"]=sorted({s["geometry_id"] for s in samples})
+        if conditional_scores:
+            calibration["conditional"]=conformal_from_scores(conditional_scores,alpha=alpha)
+            calibration["conditional"]["scope"]="simultaneous_known_defect_region; healthy groups do not supply conditional depth labels"
         save_json(out / "calibration.json", calibration)
     plot_budget_curve(out / "measurement-curve.png", rows,fixture_only=any(m["provenance"]["fixture_only"] for m in metas))
     return rows

@@ -1,5 +1,7 @@
 # Reconstruction development report
 
+The accuracy redesign continues Phase 2 commit `000007c` on `research/ai-reconstruction-v2`. Current architecture, tests, limitations, file inventory and instructions are in [ACCURACY_REPORT.md](ACCURACY_REPORT.md). It retains the compact network as an independent baseline and preserves the earlier reports/evidence. All current changes remain inside `reconstruction_ai/`; no full training or simulation was performed.
+
 Phase 2 continues `da2739b` on the same worktree, changing only `reconstruction_ai/`. Current implementation and validation are in [PHASE2_REPORT.md](PHASE2_REPORT.md). The sections below preserve the **Phase 1 historical report**; statements about deferred methods and absent exact resume describe that earlier commit. Historical evidence files remain unchanged.
 
 ## Branches, isolation and changes

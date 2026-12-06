@@ -6,11 +6,14 @@ import torch
 
 
 @torch.no_grad()
-def predict(models, observation, mc_passes=1):
+def predict(models, observation, mc_passes=1,temperatures=None):
     if not models or mc_passes < 1:
         raise ValueError("nonempty ensemble and positive pass count required")
+    temperatures=temperatures or [1.]*len(models)
+    if len(temperatures)!=len(models) or any(not math.isfinite(t) or t<=0 for t in temperatures):raise ValueError("one positive temperature per model required")
+    h=observation["thickness_mm"].reshape(-1,1,1,1)
     predictions = []
-    for model in models:
+    for model,temperature in zip(models,temperatures):
         previous = model.training
         try:
             model.eval()
@@ -20,18 +23,46 @@ def predict(models, observation, mc_passes=1):
                     if isinstance(layer, (torch.nn.Dropout, torch.nn.Dropout2d)):
                         layer.train()
             for _ in range(mc_passes):
-                predictions.append(model(observation))
+                p=model(observation)
+                if temperature!=1.:
+                    if "conditional_depth_mm" not in p:raise ValueError("temperature moment update requires conditional physical depth")
+                    q=(torch.logit(p["footprint"].clamp(1e-6,1-1e-6))/temperature).sigmoid()
+                    d=p["conditional_depth_mm"];a,b=p["alpha"],p["beta"]
+                    cv=h.square()*a*b/((a+b).square()*(a+b+1))
+                    mean=q*d
+                    p={**p,"footprint":q,"depth_mm":mean,"material_loss_mm":mean,"remaining_thickness_mm":h-mean,
+                       "aleatoric_variance_mm2":(q*(cv+d.square())-mean.square()).clamp_min(0)}
+                predictions.append(p)
         finally:
             model.train(previous)
     depths = torch.stack([p["depth_mm"] for p in predictions])
     mean = depths.mean(0)
     epistemic = depths.var(0, unbiased=False)
     aleatoric = torch.stack([p["aleatoric_variance_mm2"] for p in predictions]).mean(0)
-    return {"depth_mm": mean, "remaining_thickness_mm": observation["thickness_mm"].reshape(-1,1,1,1)-mean,
-            "footprint": torch.stack([p["footprint"] for p in predictions]).mean(0),
+    conditional=torch.stack([p.get("conditional_depth_mm",p["depth_mm"]) for p in predictions])
+    occupancy=torch.stack([p["footprint"] for p in predictions])
+    mass=occupancy.sum(0,keepdim=True)
+    # Condition the ensemble mixture on a defect. This normalizes component
+    # weights, rather than shrinking physical depth by occupancy probability.
+    weights=torch.where(mass>0,occupancy/mass.clamp_min(torch.finfo(occupancy.dtype).tiny),torch.full_like(occupancy,1/len(predictions)))
+    conditional_mean=(weights*conditional).sum(0)
+    h=observation["thickness_mm"].reshape(-1,1,1,1)
+    def conditional_variance(p):
+        if "conditional_variance_mm2" in p:return p["conditional_variance_mm2"]
+        if "alpha" in p:
+            a,b=p["alpha"],p["beta"]
+            return h.square()*a*b/((a+b).square()*(a+b+1))
+        return p["aleatoric_variance_mm2"]
+    result={"depth_mm": mean,"material_loss_mm":mean, "remaining_thickness_mm": h-mean,
+            "conditional_depth_mm":conditional_mean,"conditional_remaining_thickness_mm":h-conditional_mean,
+            "conditional_variance_mm2":(weights*(torch.stack([conditional_variance(p) for p in predictions])+(conditional-conditional_mean).square())).sum(0),
+            "footprint": occupancy.mean(0),
             "center": torch.stack([p["center"] for p in predictions]).mean(0),
             "epistemic_variance_mm2": epistemic, "aleatoric_variance_mm2": aleatoric,
             "total_variance_mm2": epistemic+aleatoric}
+    for key in ("boundary","separation","remaining_head_mm","global_depth_mm","global_footprint","global_conditional_depth_mm"):
+        if all(key in p for p in predictions):result[key]=torch.stack([p[key] for p in predictions]).mean(0)
+    return result
 
 
 def fit_conformal(cases, *, alpha=.1, floor_mm=.01):

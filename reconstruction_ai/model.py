@@ -9,6 +9,7 @@ from torch.nn import functional as F
 
 @dataclass(frozen=True)
 class ModelConfig:
+    architecture: str = "baseline"
     output_size: int = 64
     width: int = 16
     embedding: int = 64
@@ -21,8 +22,23 @@ class ModelConfig:
     task_blocks: int = 0
     physics_mode: str = "none"
     physics_missing: str = "error"
+    accuracy_width: int = 44
+    accuracy_embedding: int = 128
+    accuracy_tokens: int = 64
+    accuracy_local_tokens: int = 128
+    accuracy_patch: int = 16
+    accuracy_record_chunk: int = 4
+    accuracy_checkpoint: bool = True
+    accuracy_travel_time: bool = True
+    accuracy_ffts: tuple = (128,512,4096)
+    roi_count: int = 4
+    roi_size: int = 64
+    roi_extent: float = .2
+    roi_threshold: float = .3
 
     def __post_init__(self):
+        if self.architecture not in ("baseline","accuracy"):raise ValueError("unknown reconstruction architecture")
+        if self.architecture=="accuracy" and self.output_size<32:raise ValueError("accuracy model requires output >=32; 256 is the intended research grid")
         if self.output_size not in (16, 32, 64, 128, 256, 512):
             raise ValueError("output grid must be an explicit supported power of two")
         if self.width < 4 or self.embedding < 8 or self.heads < 1 or self.embedding % self.heads:
@@ -37,6 +53,14 @@ class ModelConfig:
             raise ValueError("additional decoder/task blocks must be integers in [0,4]")
         if self.physics_mode not in ("none","das","rapid","both") or self.physics_missing not in ("error","mask"):
             raise ValueError("invalid physics input mode or missing-metadata policy")
+        if self.accuracy_width<8 or self.accuracy_width%4 or self.accuracy_embedding%self.heads:
+            raise ValueError("accuracy width must divide into four branches and heads must divide embedding")
+        if self.accuracy_tokens<64 or self.accuracy_local_tokens<self.accuracy_tokens or self.accuracy_patch<4 or self.accuracy_record_chunk<1:
+            raise ValueError("accuracy model requires at least 64 global tokens and a valid patch/chunk size")
+        if not 0<=self.roi_count<=8 or self.roi_size not in (16,32,64) or not 0<self.roi_extent<=1 or not 0<=self.roi_threshold<=1:
+            raise ValueError("invalid local refinement geometry")
+        if len(self.accuracy_ffts)!=3 or len(set(self.accuracy_ffts))!=3 or any(type(n) is not int or n<16 or n>8192 or n&(n-1) for n in self.accuracy_ffts):
+            raise ValueError("three power-of-two STFT sizes from 16 to 8192 required")
 
 
 class Residual1D(nn.Module):
@@ -86,6 +110,7 @@ class Reconstructor(nn.Module):
     """
     def __init__(self, config=ModelConfig()):
         super().__init__()
+        if config.architecture!="baseline":raise ValueError("Reconstructor is the independent baseline; use build_model for accuracy architecture")
         self.config = config
         w, e = config.width, config.embedding
         self.encoder = WaveEncoder(config)
@@ -222,3 +247,10 @@ class MaskedWavePretrainer(nn.Module):
         masked = torch.where(hidden, 0., signals)
         prediction = self.decoder(self.encoder(masked)).reshape(n, ch, t)
         return F.mse_loss(prediction[hidden], signals[hidden])
+
+
+def build_model(config):
+    if config.architecture=="accuracy":
+        from .accuracy import AccuracyReconstructor
+        return AccuracyReconstructor(config)
+    return Reconstructor(config)

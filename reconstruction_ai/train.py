@@ -14,11 +14,12 @@ import torch
 
 from .audit import BASE, sha
 from .data import Dataset, get_scale
-from .model import MaskedWavePretrainer, ModelConfig, Reconstructor, masked_loss
+from .model import MaskedWavePretrainer, ModelConfig, Reconstructor, build_model, masked_loss
 from .physics import attach_physics
 from .augmentation import sensor_permutation,transform_sample,transform_labels
 from .fidelity import group_strata,validate_domains
 from .grids import project_prediction
+from .accuracy_context import validate_accuracy_samples,attach_accuracy_context,compatibility_signature
 
 
 @dataclass(frozen=True)
@@ -48,6 +49,7 @@ class TrainConfig:
     amp: bool = False
     gradient_diagnostics: bool = False
     pretrain_kinds: tuple = ("surrogate",)
+    validation_budgets: tuple = ()
 
     def __post_init__(self):
         if self.mode not in ("debug", "research") or self.stage not in ("target", "ssl", "surrogate"):
@@ -70,6 +72,8 @@ class TrainConfig:
             values=getattr(self,name)
             if not isinstance(values,(tuple,list)) or any(not isinstance(x,str) or not x for x in values) or len(set(values))!=len(values):
                 raise ValueError(f"{name} must be a list of distinct nonempty names")
+        if not isinstance(self.validation_budgets,(tuple,list)) or any(x!="full" and (type(x) is not int or x<1) for x in self.validation_budgets):
+            raise ValueError("validation_budgets must contain positive counts or full")
 
 
 def save_json(path, value):
@@ -119,7 +123,7 @@ def checkpoint(path, model, optimizer, config, scales, provenance, step, generat
 
 def load_checkpoint(path, device="cpu"):
     obj = torch.load(path, map_location=device, weights_only=True)
-    model = Reconstructor(ModelConfig(**obj["model_config"])).to(device)
+    model = build_model(ModelConfig(**obj["model_config"])).to(device)
     model.load_state_dict(obj["model"], strict=True)
     model.eval()
     return model, obj
@@ -158,6 +162,7 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
         for transform in config.symmetry: sensor_permutation(s,transform)
     if not train_samples or not validation:
         raise ValueError("need compatible independent training AND validation groups")
+    if model_config.architecture=="accuracy" or config.mode=="research":validate_accuracy_samples(train_samples+validation,config.stage)
     if config.mode == "research" and any(s["validation_status"] == "plumbing_only" for s in train_samples+validation):
         raise ValueError("research runs refuse plumbing fixtures")
     seed_all(config.seed)
@@ -179,7 +184,7 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
         dataset.samples = original
     if psutil.virtual_memory().available/1024**2 < config.min_free_ram_mib:
         raise MemoryError("insufficient currently available RAM for the AI run")
-    model = Reconstructor(model_config).to(config.device)
+    model = build_model(model_config).to(config.device)
     rng_after_target_init = torch.get_rng_state()
     init_sha = None
     if init_encoder is not None:
@@ -203,6 +208,8 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
     if init_model is not None:
         initial,init_meta=load_checkpoint(init_model)
         if asdict(initial.config)!=asdict(model_config): raise ValueError("full-model transfer needs identical architecture")
+        if model_config.architecture=="accuracy" and init_meta["provenance"].get("physical_compatibility")!=compatibility_signature(train_samples+validation):
+            raise ValueError("full accuracy-model transfer has incompatible reviewed physical dataset semantics")
         validate_domains(train_samples+validation,sorted({s["domain"] for s in train_samples}))
         profiles=init_meta["provenance"].get("domain_profiles",[])
         wanted={(s["observable"],s["fidelity"]["compatibility_group"]) for s in train_samples+validation}
@@ -221,7 +228,10 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
         times = {s["n_time"] for s in train_samples+validation}
         if len(times) != 1:
             raise ValueError("SSL run requires one time-length bucket")
-        pretrainer = MaskedWavePretrainer(model.encoder, model_config.embedding, next(iter(times))).to(config.device)
+        if model_config.architecture=="accuracy":
+            from .accuracy import PatchPretrainer
+            pretrainer=PatchPretrainer(model.encoder,model_config).to(config.device)
+        else:pretrainer = MaskedWavePretrainer(model.encoder, model_config.embedding, next(iter(times))).to(config.device)
         optimized = pretrainer
     optimizer = torch.optim.AdamW(optimized.parameters(), lr=config.lr, weight_decay=config.weight_decay)
     scheduler=torch.optim.lr_scheduler.StepLR(optimizer,config.lr_step_size,config.lr_gamma) if config.lr_step_size else None
@@ -243,7 +253,11 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
                   "domain_profiles":[{"domain":s["domain"],"observable":s["observable"],
                                       "compatibility_group":s.get("fidelity",{}).get("compatibility_group"),
                                       "level":s.get("fidelity",{}).get("level")} for s in train_samples],
-                  "methods":{"physics":model_config.physics_mode,"symmetry":list(config.symmetry),"balanced_domains":config.balance_domains},
+                  "methods":{"physics":model_config.physics_mode,"symmetry":list(config.symmetry),"balanced_domains":config.balance_domains,
+                             "stage":config.stage,"masked_multitask":True,"ssl_decoder":"patch" if model_config.architecture=="accuracy" else "dense",
+                             "travel_prior":model_config.architecture=="accuracy" and model_config.physics_mode!="none" and model_config.accuracy_travel_time},
+                  "architecture":model_config.architecture,"validation_budgets":list(config.validation_budgets),
+                  "physical_compatibility":compatibility_signature(train_samples+validation) if model_config.architecture=="accuracy" or config.mode=="research" else None,
                   "software": {"python": platform.python_version(), "torch": str(torch.__version__),
                                "numpy": np.__version__, "device": config.device}}
     best, stale, history, peak_rss, stop_reason = float("inf"), 0, [], 0., "max_steps"
@@ -309,7 +323,10 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
             public,inverse,_=transform_sample(s,transform)
             indices=[int(inverse[i]) for i in indices]
         observation=dataset.observe(public,indices,get_scale(scales,s))
-        observation,status=attach_physics(observation,public,model_config)
+        if pretrainer is None:
+            observation,status=attach_physics(observation,public,model_config)
+            observation=attach_accuracy_context(observation,public,model_config)
+        else:status={"enabled":False,"reason":"waveform-only SSL; physics inputs are not fabricated or used"}
         observation={k:v.to(config.device) for k,v in observation.items()}
         last_input.update(transform=transform,physics=status)
         if pretrainer is not None:
@@ -319,7 +336,11 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
         labels = {k: tuple(v.to(config.device) for v in values) for k, values in labels.items()}
         reference=next(iter(labels.values()))[0].shape[-2:] if labels else shapes
         last_input["native_grid"]=list(shapes);last_input["reference_grid"]=list(reference)
-        return masked_loss(project_prediction(model(observation),reference), labels, observation["thickness_mm"])
+        predicted=project_prediction(model(observation),reference)
+        if model_config.architecture=="accuracy":
+            from .accuracy_loss import accuracy_loss
+            return accuracy_loss(predicted,labels,observation["thickness_mm"])
+        return masked_loss(predicted, labels, observation["thickness_mm"])
 
     with (output / "history.jsonl").open("x", encoding="utf-8") as log:
         for old_row in history: log.write(json.dumps(old_row,allow_nan=False)+"\n")
@@ -369,17 +390,23 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
             if step % config.validation_interval == 0 or step == config.max_steps:
                 optimized.eval()
                 vals = {}
+                budget_vals={}
                 with torch.no_grad():
                     for s in validation:
                         guard()
-                        indices = dataset.indices(s, config.validation_budget, 7919)
-                        val, _ = loss_for(s, indices, local_gen=torch.Generator().manual_seed(7919))
-                        if not torch.isfinite(val):
-                            raise ValueError("nonfinite validation loss")
-                        vals.setdefault(s["group_id"], []).append(float(val))
+                        budgets=config.validation_budgets or (config.validation_budget,)
+                        for budget in budgets:
+                            if budget!="full" and budget>sum(r["valid"] for r in s["records"]):
+                                raise ValueError("declared validation budget exceeds available measurements; configure representative supported budgets")
+                            indices = dataset.indices(s, budget, 7919)
+                            val, _ = loss_for(s, indices, local_gen=torch.Generator().manual_seed(7919))
+                            if not torch.isfinite(val):raise ValueError("nonfinite validation loss")
+                            vals.setdefault(s["group_id"], []).append(float(val))
+                            budget_vals.setdefault(str(budget),{}).setdefault(s["group_id"],[]).append(float(val))
                 score = float(np.mean([np.mean(v) for v in vals.values()]))
                 row["validation_loss"] = score
                 row["validation_group_losses"] = {k: float(np.mean(v)) for k,v in vals.items()}
+                row["validation_budget_losses"]={k:float(np.mean([np.mean(v) for v in groups.values()])) for k,groups in budget_vals.items()}
                 if score < best:
                     best, stale = score, 0
                     # Versioned files retain unfavorable outcomes and prior bests.
