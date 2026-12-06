@@ -1,0 +1,444 @@
+{
+  "rows": [
+    {
+      "n": 289,
+      "nrhs": 3,
+      "relative_error": 2.572731414813345e-16,
+      "residual": 4.3846828794794753e-16,
+      "old": {
+        "seconds": 0.00014261999726295472,
+        "wall_s": 0.0001441343774786219,
+        "samples": [
+          0.00014399999380111694,
+          0.0001510079950094223,
+          0.00014281600713729857,
+          0.00014261999726295472,
+          0.000142427995800972,
+          0.00014259199798107147,
+          0.00014236800372600556
+        ],
+        "captured_batch": 8,
+        "operations": 224
+      },
+      "new": {
+        "seconds": 1.3311999849975109e-05,
+        "wall_s": 1.4474997442448512e-05,
+        "samples": [
+          1.408000010997057e-05,
+          1.3300999999046326e-05,
+          1.3311999849975109e-05,
+          1.3311999849975109e-05,
+          1.3299999758601188e-05,
+          1.3535999692976475e-05,
+          1.3565000146627427e-05
+        ],
+        "captured_batch": 8,
+        "operations": 224
+      },
+      "speedup": 10.713641742057366,
+      "old_bytes": 224056,
+      "new_bytes": 267644,
+      "report": {
+        "n": 289,
+        "sector_sizes": [
+          81,
+          72,
+          72,
+          64
+        ],
+        "original_dense_bytes": 668168,
+        "block_dense_bytes": 168200,
+        "inverse_energy_error_bound": 1.1741543895806442e-13,
+        "offblock_infinity_norm": 8.673617379884035e-16,
+        "orthogonality_error": 1.2560739669470201e-15,
+        "all_four_sectors_retained": true,
+        "diagonal_normalization_for_conditioning_only": true,
+        "setup_s": 0.015478900051675737,
+        "FP64": true,
+        "physical_mass_unchanged": true,
+        "nrhs": 3,
+        "total_setup_s": 0.4629558000015095,
+        "batched_reflection": true,
+        "padded_sector_size": 81,
+        "native": {
+          "path": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\outputs\\stability-screen-audit\\cuda-eigensolver-libs\\nvidia\\cublas\\bin\\cublas64_12.dll",
+          "version": 120902,
+          "argument_count": 18,
+          "fp64": true,
+          "batches": 4,
+          "math_mode": 0,
+          "Tensor_Core_execution_verified": false,
+          "precision_emulation": false
+        },
+        "padding_fraction": 0.24822829964328186
+      }
+    },
+    {
+      "n": 289,
+      "nrhs": 21,
+      "relative_error": 1.549643586786251e-16,
+      "residual": 5.775074205145076e-16,
+      "old": {
+        "seconds": 0.000190528005361557,
+        "wall_s": 0.00019248124954174273,
+        "samples": [
+          0.00019072000682353974,
+          0.0001905920058488846,
+          0.000190528005361557,
+          0.00019042499363422394,
+          0.00022153599560260773,
+          0.0001902720034122467,
+          0.00019036799669265746
+        ],
+        "captured_batch": 8,
+        "operations": 224
+      },
+      "new": {
+        "seconds": 4.371200129389763e-05,
+        "wall_s": 4.488437480176799e-05,
+        "samples": [
+          6.406400352716446e-05,
+          4.371200129389763e-05,
+          4.371200129389763e-05,
+          4.360999912023544e-05,
+          4.335800185799599e-05,
+          4.360900074243545e-05,
+          5.234000086784363e-05
+        ],
+        "captured_batch": 8,
+        "operations": 224
+      },
+      "speedup": 4.358711560254174,
+      "old_bytes": 390520,
+      "new_bytes": 444188,
+      "report": {
+        "n": 289,
+        "sector_sizes": [
+          81,
+          72,
+          72,
+          64
+        ],
+        "original_dense_bytes": 668168,
+        "block_dense_bytes": 168200,
+        "inverse_energy_error_bound": 1.1741543895806442e-13,
+        "offblock_infinity_norm": 8.673617379884035e-16,
+        "orthogonality_error": 1.2560739669470201e-15,
+        "all_four_sectors_retained": true,
+        "diagonal_normalization_for_conditioning_only": true,
+        "setup_s": 0.024642599979415536,
+        "FP64": true,
+        "physical_mass_unchanged": true,
+        "nrhs": 21,
+        "total_setup_s": 0.16199490008875728,
+        "batched_reflection": true,
+        "padded_sector_size": 81,
+        "native": {
+          "path": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\outputs\\stability-screen-audit\\cuda-eigensolver-libs\\nvidia\\cublas\\bin\\cublas64_12.dll",
+          "version": 120902,
+          "argument_count": 18,
+          "fp64": true,
+          "batches": 4,
+          "math_mode": 0,
+          "Tensor_Core_execution_verified": false,
+          "precision_emulation": false
+        },
+        "padding_fraction": 0.24822829964328186
+      }
+    },
+    {
+      "n": 1089,
+      "nrhs": 3,
+      "relative_error": 5.069772374918585e-16,
+      "residual": 9.680222827733966e-16,
+      "old": {
+        "seconds": 9.363199770450592e-05,
+        "wall_s": 9.529062299407087e-05,
+        "samples": [
+          9.400799870491028e-05,
+          9.33379977941513e-05,
+          9.363199770450592e-05,
+          9.350399672985077e-05,
+          0.00012060800194740295,
+          9.504000097513199e-05,
+          9.339900314807892e-05
+        ],
+        "captured_batch": 8,
+        "operations": 224
+      },
+      "new": {
+        "seconds": 0.00022774399816989898,
+        "wall_s": 0.00022960000205785036,
+        "samples": [
+          0.00022774399816989898,
+          0.0002272229939699173,
+          0.0002270919978618622,
+          0.0002357649952173233,
+          0.0002417919933795929,
+          0.00025564798712730407,
+          0.00022713600099086761
+        ],
+        "captured_batch": 8,
+        "operations": 224
+      },
+      "speedup": 0.41112827761395343,
+      "old_bytes": 2588088,
+      "new_bytes": 2888060,
+      "report": {
+        "n": 1089,
+        "sector_sizes": [
+          289,
+          272,
+          272,
+          256
+        ],
+        "original_dense_bytes": 9487368,
+        "block_dense_bytes": 2376200,
+        "inverse_energy_error_bound": 1.2072355094569965e-13,
+        "offblock_infinity_norm": 1.0269562977782698e-15,
+        "orthogonality_error": 1.7763568394002505e-15,
+        "all_four_sectors_retained": true,
+        "diagonal_normalization_for_conditioning_only": true,
+        "setup_s": 0.10345719999168068,
+        "FP64": true,
+        "physical_mass_unchanged": true,
+        "nrhs": 3,
+        "total_setup_s": 0.10965480003505945,
+        "batched_reflection": true,
+        "padded_sector_size": 289,
+        "native": {
+          "path": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\outputs\\stability-screen-audit\\cuda-eigensolver-libs\\nvidia\\cublas\\bin\\cublas64_12.dll",
+          "version": 120902,
+          "argument_count": 18,
+          "fp64": true,
+          "batches": 4,
+          "math_mode": 0,
+          "Tensor_Core_execution_verified": false,
+          "precision_emulation": false
+        },
+        "padding_fraction": 0.12476727548186184
+      }
+    },
+    {
+      "n": 1089,
+      "nrhs": 21,
+      "relative_error": 2.883199765416963e-16,
+      "residual": 9.473978690027202e-16,
+      "old": {
+        "seconds": 0.00044624000787734985,
+        "wall_s": 0.0004484249984670896,
+        "samples": [
+          0.0004790999889373779,
+          0.00045596298575401305,
+          0.00042665600776672365,
+          0.00044624000787734985,
+          0.0004525440037250519,
+          0.00042771199345588684,
+          0.000427839994430542
+        ],
+        "captured_batch": 8,
+        "operations": 224
+      },
+      "new": {
+        "seconds": 0.00021817000210285186,
+        "wall_s": 0.0002200968774559442,
+        "samples": [
+          0.00023295800387859345,
+          0.0002323479950428009,
+          0.00021817000210285186,
+          0.0002333119958639145,
+          0.00019766399264335631,
+          0.0001976889967918396,
+          0.00019769099354743956
+        ],
+        "captured_batch": 8,
+        "operations": 224
+      },
+      "speedup": 2.0453774743375535,
+      "old_bytes": 3215352,
+      "new_bytes": 3534620,
+      "report": {
+        "n": 1089,
+        "sector_sizes": [
+          289,
+          272,
+          272,
+          256
+        ],
+        "original_dense_bytes": 9487368,
+        "block_dense_bytes": 2376200,
+        "inverse_energy_error_bound": 1.2072355094569965e-13,
+        "offblock_infinity_norm": 1.0269562977782698e-15,
+        "orthogonality_error": 1.7763568394002505e-15,
+        "all_four_sectors_retained": true,
+        "diagonal_normalization_for_conditioning_only": true,
+        "setup_s": 0.07529730000533164,
+        "FP64": true,
+        "physical_mass_unchanged": true,
+        "nrhs": 21,
+        "total_setup_s": 0.08037960005458444,
+        "batched_reflection": true,
+        "padded_sector_size": 289,
+        "native": {
+          "path": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\outputs\\stability-screen-audit\\cuda-eigensolver-libs\\nvidia\\cublas\\bin\\cublas64_12.dll",
+          "version": 120902,
+          "argument_count": 18,
+          "fp64": true,
+          "batches": 4,
+          "math_mode": 0,
+          "Tensor_Core_execution_verified": false,
+          "precision_emulation": false
+        },
+        "padding_fraction": 0.12476727548186184
+      }
+    },
+    {
+      "n": 2401,
+      "nrhs": 3,
+      "relative_error": 6.449539835755971e-16,
+      "residual": 1.322447945199203e-15,
+      "old": {
+        "seconds": 0.00022118400037288665,
+        "wall_s": 0.00022321562209981494,
+        "samples": [
+          0.0002209559977054596,
+          0.00022121000289916992,
+          0.00021993599832057954,
+          0.00022710399329662324,
+          0.0002535040080547333,
+          0.0002210559993982315,
+          0.00022118400037288665
+        ],
+        "captured_batch": 8,
+        "operations": 224
+      },
+      "new": {
+        "seconds": 0.0008014079928398133,
+        "wall_s": 0.0008049187526921742,
+        "samples": [
+          0.000793887972831726,
+          0.0008014079928398133,
+          0.0008334980010986328,
+          0.000793824017047882,
+          0.0008026880025863648,
+          0.0008290879726409912,
+          0.0007936639785766601
+        ],
+        "captured_batch": 8,
+        "operations": 224
+      },
+      "speedup": 0.2759942530509516,
+      "old_bytes": 12007480,
+      "new_bytes": 12973436,
+      "report": {
+        "n": 2401,
+        "sector_sizes": [
+          625,
+          600,
+          600,
+          576
+        ],
+        "original_dense_bytes": 46118408,
+        "block_dense_bytes": 11539208,
+        "inverse_energy_error_bound": 1.3927690048001226e-13,
+        "offblock_infinity_norm": 1.9463597400459776e-15,
+        "orthogonality_error": 2.175583928816829e-15,
+        "all_four_sectors_retained": true,
+        "diagonal_normalization_for_conditioning_only": true,
+        "setup_s": 0.22933249990455806,
+        "FP64": true,
+        "physical_mass_unchanged": true,
+        "nrhs": 3,
+        "total_setup_s": 0.2373962999554351,
+        "batched_reflection": true,
+        "padded_sector_size": 625,
+        "native": {
+          "path": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\outputs\\stability-screen-audit\\cuda-eigensolver-libs\\nvidia\\cublas\\bin\\cublas64_12.dll",
+          "version": 120902,
+          "argument_count": 18,
+          "fp64": true,
+          "batches": 4,
+          "math_mode": 0,
+          "Tensor_Core_execution_verified": false,
+          "precision_emulation": false
+        },
+        "padding_fraction": 0.08326325342259189
+      }
+    },
+    {
+      "n": 2401,
+      "nrhs": 21,
+      "relative_error": 7.151945726650857e-16,
+      "residual": 1.3568199080659555e-15,
+      "old": {
+        "seconds": 0.0005106880068778992,
+        "wall_s": 0.0005128187513037119,
+        "samples": [
+          0.0005103989839553833,
+          0.0005106880068778992,
+          0.0005602560043334961,
+          0.0005106809735298157,
+          0.0005200260281562805,
+          0.0005341029763221741,
+          0.000510591983795166
+        ],
+        "captured_batch": 8,
+        "operations": 224
+      },
+      "new": {
+        "seconds": 0.0008104230165481567,
+        "wall_s": 0.0008120218772091903,
+        "samples": [
+          0.0008104230165481567,
+          0.0008338490128517151,
+          0.0008080959916114807,
+          0.0008085119724273682,
+          0.0008016639947891236,
+          0.0008160579800605774,
+          0.0008578240275382995
+        ],
+        "captured_batch": 8,
+        "operations": 224
+      },
+      "speedup": 0.6301499296664574,
+      "old_bytes": 13390456,
+      "new_bytes": 14384924,
+      "report": {
+        "n": 2401,
+        "sector_sizes": [
+          625,
+          600,
+          600,
+          576
+        ],
+        "original_dense_bytes": 46118408,
+        "block_dense_bytes": 11539208,
+        "inverse_energy_error_bound": 1.3927690048001226e-13,
+        "offblock_infinity_norm": 1.9463597400459776e-15,
+        "orthogonality_error": 2.175583928816829e-15,
+        "all_four_sectors_retained": true,
+        "diagonal_normalization_for_conditioning_only": true,
+        "setup_s": 0.25046889996156096,
+        "FP64": true,
+        "physical_mass_unchanged": true,
+        "nrhs": 21,
+        "total_setup_s": 0.2599809999810532,
+        "batched_reflection": true,
+        "padded_sector_size": 625,
+        "native": {
+          "path": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\outputs\\stability-screen-audit\\cuda-eigensolver-libs\\nvidia\\cublas\\bin\\cublas64_12.dll",
+          "version": 120902,
+          "argument_count": 18,
+          "fp64": true,
+          "batches": 4,
+          "math_mode": 0,
+          "Tensor_Core_execution_verified": false,
+          "precision_emulation": false
+        },
+        "padding_fraction": 0.08326325342259189
+      }
+    }
+  ],
+  "full_plate_steps": 0,
+  "component_steps": 0
+}

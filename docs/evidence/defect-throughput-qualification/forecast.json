@@ -1,0 +1,137 @@
+{
+  "rows": [
+    {
+      "mesh": "coarse",
+      "mechanical_dofs": 1309857,
+      "operator_actions": 117600,
+      "tensor_gain_RTX": 1.2131298228275487,
+      "local_mass_gain_RTX": 1.0,
+      "scenarios": {
+        "optimistic": {
+          "propagation_min": 3.837568032171999,
+          "initialization_first_study_min": 5.1520906666013735,
+          "initialization_warm_min": 3.2953918237358675,
+          "recording_reconstruction_visualization_min": 3.8945060650581054,
+          "total_first_study_min": 12.884164763831478,
+          "total_warm_min": 11.027465920965973,
+          "stage_ms": {
+            "mass_bulk_ms": 0.3709809241611546,
+            "mass_patch_ms": 0.7223519906401634,
+            "mechanical_bulk_ms": 0.4502849049038357,
+            "mechanical_patch_ms": 0.10592505769052776,
+            "electrical_ms": 0.20839999616146088,
+            "integration_and_gather_ms": 0.1
+          }
+        },
+        "realistic": {
+          "propagation_min": 6.251835678475433,
+          "initialization_first_study_min": 10.288385294009627,
+          "initialization_warm_min": 7.216640884857133,
+          "recording_reconstruction_visualization_min": 6.880749726012008,
+          "total_first_study_min": 23.420970698497065,
+          "total_warm_min": 20.34922628934457,
+          "stage_ms": {
+            "mass_bulk_ms": 0.5564713862417319,
+            "mass_patch_ms": 1.3133672557093878,
+            "mechanical_bulk_ms": 0.6754273573557535,
+            "mechanical_patch_ms": 0.16100608768960217,
+            "electrical_ms": 0.3334399938583374,
+            "integration_and_gather_ms": 0.15
+          }
+        },
+        "conservative": {
+          "propagation_min": 11.85358238789058,
+          "initialization_first_study_min": 35,
+          "initialization_warm_min": 35,
+          "recording_reconstruction_visualization_min": 17.27065601026051,
+          "total_first_study_min": 64.12423839815109,
+          "total_warm_min": 64.12423839815109,
+          "stage_ms": {
+            "mass_bulk_ms": 1.0433838492032472,
+            "mass_patch_ms": 2.4078399688005447,
+            "mechanical_bulk_ms": 1.266426295042038,
+            "mechanical_patch_ms": 0.3354293493533379,
+            "electrical_ms": 0.6946666538715363,
+            "integration_and_gather_ms": 0.3
+          }
+        }
+      }
+    },
+    {
+      "mesh": "fine",
+      "mechanical_dofs": 4114125,
+      "operator_actions": 117600,
+      "tensor_gain_RTX": 1.0549059119574034,
+      "local_mass_gain_RTX": 1.144567896013971,
+      "scenarios": {
+        "optimistic": {
+          "propagation_min": 12.08601018877877,
+          "initialization_first_study_min": 6.440113333251717,
+          "initialization_warm_min": 4.119239779669835,
+          "recording_reconstruction_visualization_min": 5.192674753410807,
+          "total_first_study_min": 23.718798275441294,
+          "total_warm_min": 21.39792472185941,
+          "stage_ms": {
+            "mass_bulk_ms": 1.3685466660293055,
+            "mass_patch_ms": 2.0586901653729393,
+            "mechanical_bulk_ms": 1.2239501741197374,
+            "mechanical_patch_ms": 0.3630100927854839,
+            "electrical_ms": 0.8380450010299683,
+            "integration_and_gather_ms": 0.3140896296313262
+          }
+        },
+        "realistic": {
+          "propagation_min": 19.591376147594346,
+          "initialization_first_study_min": 13.717847058679503,
+          "initialization_warm_min": 9.622187846476178,
+          "recording_reconstruction_visualization_min": 11.009199561619212,
+          "total_first_study_min": 44.31842276789306,
+          "total_warm_min": 40.22276355568974,
+          "stage_ms": {
+            "mass_bulk_ms": 2.052819999043958,
+            "mass_patch_ms": 3.7430730279507984,
+            "mechanical_bulk_ms": 1.8359252611796062,
+            "mechanical_patch_ms": 0.5517753410339356,
+            "electrical_ms": 1.3408720016479492,
+            "integration_and_gather_ms": 0.47113444444698926
+          }
+        },
+        "conservative": {
+          "propagation_min": 37.31640491660803,
+          "initialization_first_study_min": 45,
+          "initialization_warm_min": 45,
+          "recording_reconstruction_visualization_min": 25.90598401539076,
+          "total_first_study_min": 108.2223889319988,
+          "total_warm_min": 108.2223889319988,
+          "stage_ms": {
+            "mass_bulk_ms": 3.8490374982074216,
+            "mass_patch_ms": 6.862300551243131,
+            "mechanical_bulk_ms": 3.4423598647117615,
+            "mechanical_patch_ms": 1.1495319604873657,
+            "electrical_ms": 2.793483336766561,
+            "integration_and_gather_ms": 0.9422688888939785
+          }
+        }
+      }
+    }
+  ],
+  "total_study_min": {
+    "optimistic": {
+      "total_first_study_min": 36.60296303927277,
+      "total_warm_min": 32.425390642825384
+    },
+    "realistic": {
+      "total_first_study_min": 67.73939346639013,
+      "total_warm_min": 60.57198984503431
+    },
+    "conservative": {
+      "total_first_study_min": 172.3466273301499,
+      "total_warm_min": 172.3466273301499
+    }
+  },
+  "assumed_fine_patch_work_fraction_PZT": 0.6666666666666666,
+  "qualification": "Conditional H100 projection; no H100 measurements. Old stage-specific GPU gains retained; only mass substage ratios changed. Initialization/post allowances remain unmeasured production costs. Whole-component speedups NOT multiplied.",
+  "target_20_30min_established": false,
+  "full_plate_transients": 0,
+  "RunPod_operations": 0
+}

@@ -15,7 +15,7 @@ class StructuredMass(SharedCartesianMass):
         from .defect_capacitance_mass import from_plate
         from .gpu_defect_capacitance_mass import CapacitanceMassGPU
         tick=time.perf_counter();reference=from_plate(plate,cfg,resolution,max_setup_bytes=cfg.get('host_budget_bytes'));self.reference=reference
-        super().__init__(plate,native=True,budget_bytes=budget_bytes,leaf_factory=lambda leaf,nrhs,**kw:CapacitanceMassGPU(reference,nrhs,budget_bytes=budget_bytes,local_backend=local_backend,split=True,split_local=False,cache=cache))
+        super().__init__(plate,native=True,budget_bytes=budget_bytes,leaf_factory=lambda leaf,nrhs,**kw:(getattr(plate,'capacitance_mass_factory',None) or CapacitanceMassGPU)(reference,nrhs,budget_bytes=budget_bytes,local_backend=local_backend,split=True,split_local=False,cache=cache,reflection_factory=getattr(plate,'reflection_factor_factory',None)))
         self.report.update(algorithm='tensor background + full patch mass condensation',reference=reference.report,device=self.owner.report,inverse_energy_error_bound=self.owner.report['inverse_energy_error_bound'],setup_s=time.perf_counter()-tick)
 
 class StructuredPlate(AcceleratedPlate):

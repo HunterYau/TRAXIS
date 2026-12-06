@@ -1,0 +1,51 @@
+{
+  "rows": [
+    {
+      "n": 8192,
+      "mode": "synchronous",
+      "wall_s": 0.4626295000780374,
+      "pipeline": null
+    },
+    {
+      "n": 8192,
+      "mode": "asynchronous",
+      "wall_s": 0.46238659997470677,
+      "pipeline": {
+        "slots": 2,
+        "device_bytes": 262144,
+        "pinned_host_bytes": 262144,
+        "submitted": 12,
+        "completed": 12,
+        "wait_s": 0.42529749998357147,
+        "writer_s": 0.4609693998936564,
+        "source": "FP64 actual simulation state; no downsampling"
+      }
+    },
+    {
+      "n": 524288,
+      "mode": "synchronous",
+      "wall_s": 0.6751334000146016,
+      "pipeline": null
+    },
+    {
+      "n": 524288,
+      "mode": "asynchronous",
+      "wall_s": 0.6310971000930294,
+      "pipeline": {
+        "slots": 2,
+        "device_bytes": 16777216,
+        "pinned_host_bytes": 16777216,
+        "submitted": 12,
+        "completed": 12,
+        "wait_s": 0.530497100087814,
+        "writer_s": 0.6254574997583404,
+        "source": "FP64 actual simulation state; no downsampling"
+      }
+    }
+  ],
+  "failure_propagation": true,
+  "bitwise_values": true,
+  "scope": "Arbitrary numeric I/O fixture, not physical fields",
+  "full_plate_steps": 0,
+  "component_steps": 0
+}

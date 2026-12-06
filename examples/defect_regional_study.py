@@ -78,12 +78,13 @@ def prepare(cfg,out,*,builder=None):
     # analytical topology metadata contain tuples before serialization).
     state=json.loads(json.dumps(state));save(out/'prepared.json',state);return state
 
-def execute(state,out,*,builder=None,reconstructor=None,postprocessor=None):
+def execute(state,out,*,builder=None,reconstructor=None,postprocessor=None,execution_factory=None):
     import cupy as cp,psutil
     from traxis.defect_launch_geometry import build
     from traxis.defect_complete_solver import CompleteDefectSolver
     from traxis.defect_regional_gpu import RegionalScientificExecution as StructuredScientificExecution
     from examples.defect_complete_study import verify_device
+    if execution_factory is not None:StructuredScientificExecution=execution_factory
     if not state.get('structured_preflight_verified'):raise ValueError('Structured two-mesh preflight missing')
     if builder is not None:build=builder
     reconstruct=reconstructor or previous.reconstruct

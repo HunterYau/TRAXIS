@@ -175,6 +175,7 @@ class ScientificExecution(ExactPlateExecution):
         values=self.cp.asnumpy(self.record_buffer[start:start+count]);self.copy_s+=time.perf_counter()-tick
         self.writer.put(self.flushed+1,values);self.flushed=completed
     def _save(self,path,elapsed):
+        if getattr(self,'snapshot_callback',None) is not None:self.snapshot_callback.flush()
         # SIGINT/SIGTERM can land between graph submission and the CPU step
         # counter update. Synchronize and use the actual DEVICE step count.
         self.stream.synchronize();self.completed=int(self.cp.asnumpy(self.counter)[0])
@@ -215,9 +216,13 @@ class ScientificExecution(ExactPlateExecution):
                     if chunks%8==0 or completed==end:self.stream.synchronize()
                     if completed%self.block==0 or completed==end:self._flush(completed)
                     if completed%self.snapshot_stride==0 or completed==self.steps:
-                        tick=time.perf_counter();self.stream.synchronize()
-                        atomic_npz(self.directory/f'state-{completed:09d}.npz',u_m=cp.asnumpy(self.u)[:,0],previous_u_m=cp.asnumpy(self.old)[:,0],
-                            time_s=np.array(completed*self.H),H_s=np.array(self.H),source_phase_fingerprint=np.array(self.fingerprint))
+                        tick=time.perf_counter()
+                        if getattr(self,'snapshot_callback',None) is not None:
+                            self.snapshot_callback(self.directory/f'state-{completed:09d}.npz',self.u,self.old,time_s=np.array(completed*self.H),H_s=np.array(self.H),source_phase_fingerprint=np.array(self.fingerprint))
+                        else:
+                            self.stream.synchronize()
+                            atomic_npz(self.directory/f'state-{completed:09d}.npz',u_m=cp.asnumpy(self.u)[:,0],previous_u_m=cp.asnumpy(self.old)[:,0],
+                                time_s=np.array(completed*self.H),H_s=np.array(self.H),source_phase_fingerprint=np.array(self.fingerprint))
                         self.snapshot_s+=time.perf_counter()-tick
                     now=time.perf_counter();elapsed=initial_elapsed+now-begin
                     if now-last_print>=5 or completed==self.steps:
@@ -249,5 +254,8 @@ class ScientificExecution(ExactPlateExecution):
             self.stream.synchronize();self._save(state,initial_elapsed+time.perf_counter()-begin);raise
         finally:self.writer.close();self.writer=None
     def close(self):
-        if hasattr(self,'observer'):self.observer.close()
-        super().close()
+        try:
+            if getattr(self,'snapshot_callback',None) is not None:self.snapshot_callback.close()
+        finally:
+            if hasattr(self,'observer'):self.observer.close()
+            super().close()

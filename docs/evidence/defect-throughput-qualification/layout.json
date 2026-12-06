@@ -1,0 +1,261 @@
+{
+  "rows": [
+    {
+      "shape": [
+        65,
+        49,
+        5
+      ],
+      "variants": [
+        {
+          "name": "reference",
+          "relative_error": 0.0,
+          "cpu_relative_error": 3.9282920088908407e-16,
+          "performance": {
+            "seconds": 7.231999933719635e-05,
+            "wall_s": 7.363125041592866e-05,
+            "samples": [
+              0.00011263000220060348,
+              7.231999933719635e-05,
+              7.225599884986877e-05,
+              7.231400161981583e-05,
+              7.231999933719635e-05
+            ],
+            "captured_batch": 4,
+            "operations": 80
+          },
+          "device_bytes": 1165784
+        },
+        {
+          "name": "density",
+          "relative_error": 0.0,
+          "cpu_relative_error": 3.9282920088908407e-16,
+          "performance": {
+            "seconds": 7.116799801588058e-05,
+            "wall_s": 7.310624641831964e-05,
+            "samples": [
+              7.16800019145012e-05,
+              7.114800065755844e-05,
+              7.251200079917908e-05,
+              7.097599655389785e-05,
+              7.116799801588058e-05
+            ],
+            "captured_batch": 4,
+            "operations": 80
+          },
+          "device_bytes": 1165784
+        },
+        {
+          "name": "layout",
+          "relative_error": 0.0,
+          "cpu_relative_error": 3.9282920088908407e-16,
+          "performance": {
+            "seconds": 7.340800017118454e-05,
+            "wall_s": 7.51249972381629e-05,
+            "samples": [
+              7.468800246715545e-05,
+              7.340800017118454e-05,
+              7.384999841451644e-05,
+              7.333199679851532e-05,
+              7.340800017118454e-05
+            ],
+            "captured_batch": 4,
+            "operations": 80
+          },
+          "device_bytes": 1165784
+        },
+        {
+          "name": "combined",
+          "relative_error": 0.0,
+          "cpu_relative_error": 3.9282920088908407e-16,
+          "performance": {
+            "seconds": 7.16800019145012e-05,
+            "wall_s": 7.29375024093315e-05,
+            "samples": [
+              7.231999933719635e-05,
+              7.16800019145012e-05,
+              7.16800019145012e-05,
+              7.193599641323089e-05,
+              7.16800019145012e-05
+            ],
+            "captured_batch": 4,
+            "operations": 80
+          },
+          "device_bytes": 1165784
+        }
+      ]
+    },
+    {
+      "shape": [
+        305,
+        273,
+        5
+      ],
+      "variants": [
+        {
+          "name": "reference",
+          "relative_error": 0.0,
+          "cpu_relative_error": 4.0250624777400555e-16,
+          "performance": {
+            "seconds": 0.0011802879571914673,
+            "wall_s": 0.0011933749992749654,
+            "samples": [
+              0.0012618880271911622,
+              0.0011796480417251586,
+              0.0011802879571914673,
+              0.0011797699928283692,
+              0.001294592022895813
+            ],
+            "captured_batch": 4,
+            "operations": 80
+          },
+          "device_bytes": 30093752
+        },
+        {
+          "name": "density",
+          "relative_error": 0.0,
+          "cpu_relative_error": 4.0250624777400555e-16,
+          "performance": {
+            "seconds": 0.0012251520156860351,
+            "wall_s": 0.0012286812489037402,
+            "samples": [
+              0.0011779060363769531,
+              0.0011779060363769531,
+              0.0012251520156860351,
+              0.0012625279426574708,
+              0.0012735999822616577
+            ],
+            "captured_batch": 4,
+            "operations": 80
+          },
+          "device_bytes": 30093752
+        },
+        {
+          "name": "layout",
+          "relative_error": 0.0,
+          "cpu_relative_error": 4.0250624777400555e-16,
+          "performance": {
+            "seconds": 0.000986240029335022,
+            "wall_s": 0.000992631248664111,
+            "samples": [
+              0.0009461119771003723,
+              0.000986240029335022,
+              0.0010310300588607787,
+              0.0009819999933242797,
+              0.0009889280200004577
+            ],
+            "captured_batch": 4,
+            "operations": 80
+          },
+          "device_bytes": 30093752
+        },
+        {
+          "name": "combined",
+          "relative_error": 0.0,
+          "cpu_relative_error": 4.0250624777400555e-16,
+          "performance": {
+            "seconds": 0.000972927987575531,
+            "wall_s": 0.0009765249997144565,
+            "samples": [
+              0.001007725954055786,
+              0.0010060800313949586,
+              0.000972927987575531,
+              0.0009513360261917115,
+              0.0009725379943847656
+            ],
+            "captured_batch": 4,
+            "operations": 80
+          },
+          "device_bytes": 30093752
+        }
+      ]
+    },
+    {
+      "shape": [
+        457,
+        409,
+        7
+      ],
+      "variants": [
+        {
+          "name": "reference",
+          "relative_error": 0.0,
+          "cpu_relative_error": 4.704244535906954e-16,
+          "performance": {
+            "seconds": 0.003328495979309082,
+            "wall_s": 0.0033319499998469837,
+            "samples": [
+              0.0032531840801239015,
+              0.0033461759090423586,
+              0.0033847041130065916,
+              0.003328495979309082,
+              0.0032924160957336426
+            ],
+            "captured_batch": 4,
+            "operations": 80
+          },
+          "device_bytes": 94402232
+        },
+        {
+          "name": "density",
+          "relative_error": 0.0,
+          "cpu_relative_error": 4.704244535906954e-16,
+          "performance": {
+            "seconds": 0.0033019518852233885,
+            "wall_s": 0.003306124999653548,
+            "samples": [
+              0.0033153278827667237,
+              0.0032911999225616454,
+              0.003347007989883423,
+              0.0032671360969543455,
+              0.0033019518852233885
+            ],
+            "captured_batch": 4,
+            "operations": 80
+          },
+          "device_bytes": 94402232
+        },
+        {
+          "name": "layout",
+          "relative_error": 0.0,
+          "cpu_relative_error": 4.704244535906954e-16,
+          "performance": {
+            "seconds": 0.003166912078857422,
+            "wall_s": 0.0032172374994843267,
+            "samples": [
+              0.00321887993812561,
+              0.0031119239330291747,
+              0.0032290539741516113,
+              0.003166912078857422,
+              0.0031509759426116943
+            ],
+            "captured_batch": 4,
+            "operations": 80
+          },
+          "device_bytes": 94402232
+        },
+        {
+          "name": "combined",
+          "relative_error": 0.0,
+          "cpu_relative_error": 4.704244535906954e-16,
+          "performance": {
+            "seconds": 0.0031552538871765135,
+            "wall_s": 0.0031590437502018176,
+            "samples": [
+              0.0032883200645446777,
+              0.003103231906890869,
+              0.003063345909118652,
+              0.00319814395904541,
+              0.0031552538871765135
+            ],
+            "captured_batch": 4,
+            "operations": 80
+          },
+          "device_bytes": 94402232
+        }
+      ]
+    }
+  ],
+  "full_plate_steps": 0,
+  "component_steps": 0
+}

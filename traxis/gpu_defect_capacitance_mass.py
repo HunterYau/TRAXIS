@@ -99,7 +99,7 @@ class DenseLocalFactor:
         if not self.closed:self.plan.close();self.closed=True
     def bytes(self):return self.inverse.nbytes+self.rhs.nbytes+self.result.nbytes+(self.plan.sums.nbytes if hasattr(self.plan,'sums') else 0)
 
-def regional_device(leaf,nrhs,coords,center,reflection=False,split=False,controlled=False,cache=None):
+def regional_device(leaf,nrhs,coords,center,reflection=False,split=False,controlled=False,cache=None,reflection_factory=None):
     import cupy as cp,hashlib
     from .defect_accelerated_gpu import MultiRHSLeafMass
     class LocalLeaf(MultiRHSLeafMass):
@@ -113,7 +113,7 @@ def regional_device(leaf,nrhs,coords,center,reflection=False,split=False,control
                 op=CompactInverseFactor(a,xy,nrhs,drop=1e-5,tolerance=1e-10,method='chebyshev',source_cache=cache,cache=cache)
             elif reflection:
                 from .defect_reflection_mass import ReflectionFactor
-                op=ReflectionFactor(a,xy,center,nrhs)
+                op=(reflection_factory or ReflectionFactor)(a,xy,center,nrhs)
             else:
                 key=hashlib.sha256(a.indptr.tobytes()+a.indices.tobytes()+a.data.tobytes()).hexdigest();op=DenseLocalFactor(a,nrhs,self.cache.get(key),split=split);self.cache[key]=op.inverse
             self.factors.append(op);return op
@@ -127,7 +127,7 @@ def regional_device(leaf,nrhs,coords,center,reflection=False,split=False,control
     return Device()
 
 class CapacitanceMassGPU:
-    def __init__(self,reference,nrhs=3,*,budget_bytes=None,local_backend='sparse3d',split=False,split_local=False,cache=None):
+    def __init__(self,reference,nrhs=3,*,budget_bytes=None,local_backend='sparse3d',split=False,split_local=False,cache=None,reflection_factory=None):
         import cupy as cp
         from .gpu_cached_lu import CachedLU
         from .gpu_native_cusparse import NativeCachedLU,NativeLibrary
@@ -146,7 +146,7 @@ class CapacitanceMassGPU:
             lib=NativeLibrary()
             for p in reference.parts:
                 if local_backend=='sparse3d':factor=NativeCachedLU(CachedLU(p.factor,nrhs),lib)
-                elif local_backend in ('regional','regional-reflection','regional-hybrid'):factor=regional_device(p.regional,nrhs,p.coordinates,p.center,reflection=local_backend=='regional-reflection',split=split_local,controlled=local_backend=='regional-hybrid',cache=cache)
+                elif local_backend in ('regional','regional-reflection','regional-hybrid'):factor=regional_device(p.regional,nrhs,p.coordinates,p.center,reflection=local_backend=='regional-reflection',split=split_local,controlled=local_backend=='regional-hybrid',cache=cache,reflection_factory=reflection_factory)
                 else:raise ValueError('Explicit local sparse3d/regional backend required')
                 self.factors.append(factor);T=cp.asarray(p.T,order='F');bc=cp.empty((len(p.boundary),nrhs),dtype=cp.float64,order='F');bvalue=cp.empty_like(bc);lift=cp.empty_like(factor.rhs)
                 if split:forward=DenseTransposeReadout(T,factor.rhs,bc)
