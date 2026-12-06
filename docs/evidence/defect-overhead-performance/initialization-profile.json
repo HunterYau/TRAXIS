@@ -1,0 +1,767 @@
+{
+  "scope": "Instrumented small initialization; inclusive function times overlap, not disjoint phase totals",
+  "full_plate_steps": 0,
+  "RunPod_operations": 0,
+  "rows": [
+    {
+      "method": "reference",
+      "mechanical_dofs": 81609,
+      "profiled_wall_s": 4.554049100028351,
+      "host_operator": {
+        "regions": 2,
+        "nodes": 23547,
+        "elements": 2268,
+        "quadrature": [
+          6,
+          6,
+          6
+        ],
+        "precision": "FP64",
+        "full_consistent_mass": true,
+        "preprocessing_s": 0.3243493000045419,
+        "tensor_factor_bytes": 16087608,
+        "assembly_forecast_bytes": 1275503760,
+        "assembly_budget_bytes": 2957753344,
+        "topology_workspace_bytes": 1356528,
+        "discovery": "Sorted sparse (XY,Z) keys; no Cartesian-product topology allocation",
+        "planar_batch_elements": 256
+      },
+      "body_operator": {
+        "regions": 1,
+        "nodes": 2285,
+        "elements": 216,
+        "quadrature": [
+          6,
+          6,
+          6
+        ],
+        "precision": "FP64",
+        "full_consistent_mass": true,
+        "preprocessing_s": 0.018675200059078634,
+        "tensor_factor_bytes": 772484,
+        "assembly_forecast_bytes": 126469296,
+        "assembly_budget_bytes": 2948339097,
+        "topology_workspace_bytes": 129872,
+        "discovery": "Sorted sparse (XY,Z) keys; no Cartesian-product topology allocation",
+        "planar_batch_elements": 256
+      },
+      "functions": [
+        {
+          "file": "defect_complete_layout.py",
+          "function": "__init__",
+          "line": 50,
+          "calls": 1,
+          "exclusive_s": 0.013745400000000001,
+          "inclusive_s": 3.9975503000000003
+        },
+        {
+          "file": "defect_plate_unified.py",
+          "function": "_initialize",
+          "line": 71,
+          "calls": 1,
+          "exclusive_s": 0.0481257,
+          "inclusive_s": 3.5998456
+        },
+        {
+          "file": "defect_extruded_optimization.py",
+          "function": "assemble",
+          "line": 164,
+          "calls": 2,
+          "exclusive_s": 0.1234847,
+          "inclusive_s": 1.217451
+        },
+        {
+          "file": "defect_extruded_optimization.py",
+          "function": "__init__",
+          "line": 241,
+          "calls": 3,
+          "exclusive_s": 0.0119235,
+          "inclusive_s": 0.7255666000000001
+        },
+        {
+          "file": "grouped_component_mass_research.py",
+          "function": "group_leaf_inverses",
+          "line": 29,
+          "calls": 1,
+          "exclusive_s": 0.005892400000000001,
+          "inclusive_s": 0.5637641
+        },
+        {
+          "file": "defect_launch_geometry.py",
+          "function": "make_mesh",
+          "line": 29,
+          "calls": 1,
+          "exclusive_s": 0.0030166000000000004,
+          "inclusive_s": 0.5544834000000001
+        },
+        {
+          "file": "defect_scalable_assembly.py",
+          "function": "__init__",
+          "line": 27,
+          "calls": 2,
+          "exclusive_s": 0.0117941,
+          "inclusive_s": 0.3430656
+        },
+        {
+          "file": "_compressed.py",
+          "function": "__init__",
+          "line": 30,
+          "calls": 1805,
+          "exclusive_s": 0.0111123,
+          "inclusive_s": 0.3289685
+        },
+        {
+          "file": "defect_scalable_assembly.py",
+          "function": "planar_forms",
+          "line": 14,
+          "calls": 3,
+          "exclusive_s": 0.0031926000000000003,
+          "inclusive_s": 0.3163308
+        },
+        {
+          "file": "spectral_piezoelectric.py",
+          "function": "assemble",
+          "line": 93,
+          "calls": 3,
+          "exclusive_s": 0.0027433,
+          "inclusive_s": 0.2548784
+        },
+        {
+          "file": "_coo.py",
+          "function": "__init__",
+          "line": 32,
+          "calls": 418,
+          "exclusive_s": 0.0048227,
+          "inclusive_s": 0.22618860000000002
+        },
+        {
+          "file": "defect_mass_leaf_research.py",
+          "function": "__init__",
+          "line": 18,
+          "calls": 3,
+          "exclusive_s": 0.0039402000000000005,
+          "inclusive_s": 0.18845930000000002
+        },
+        {
+          "file": "getlimits.py",
+          "function": "__init__",
+          "line": 399,
+          "calls": 6847,
+          "exclusive_s": 0.0083175,
+          "inclusive_s": 0.0083175
+        },
+        {
+          "file": "defect_extruded_optimization.py",
+          "function": "__init__",
+          "line": 208,
+          "calls": 1,
+          "exclusive_s": 0.00015110000000000001,
+          "inclusive_s": 0.0063676
+        },
+        {
+          "file": "_data.py",
+          "function": "__init__",
+          "line": 21,
+          "calls": 2231,
+          "exclusive_s": 0.0015226,
+          "inclusive_s": 0.0052005
+        },
+        {
+          "file": "_base.py",
+          "function": "__init__",
+          "line": 138,
+          "calls": 2231,
+          "exclusive_s": 0.0023812,
+          "inclusive_s": 0.0036779000000000004
+        },
+        {
+          "file": "_polybase.py",
+          "function": "__init__",
+          "line": 292,
+          "calls": 173,
+          "exclusive_s": 0.00026920000000000004,
+          "inclusive_s": 0.0021874
+        },
+        {
+          "file": "_ufunc_config.py",
+          "function": "__init__",
+          "line": 462,
+          "calls": 7446,
+          "exclusive_s": 0.0009642,
+          "inclusive_s": 0.0009642
+        },
+        {
+          "file": "_dia.py",
+          "function": "__init__",
+          "line": 23,
+          "calls": 8,
+          "exclusive_s": 7.2e-05,
+          "inclusive_s": 0.0003174
+        }
+      ],
+      "cache": []
+    },
+    {
+      "method": "cold",
+      "mechanical_dofs": 81609,
+      "profiled_wall_s": 5.11781249998603,
+      "host_operator": {
+        "regions": 2,
+        "nodes": 23547,
+        "elements": 2268,
+        "quadrature": [
+          6,
+          6,
+          6
+        ],
+        "precision": "FP64",
+        "full_consistent_mass": true,
+        "preprocessing_s": 0.32166380004491657,
+        "tensor_factor_bytes": 16087608,
+        "assembly_forecast_bytes": 1275503760,
+        "assembly_budget_bytes": 2953964748,
+        "topology_workspace_bytes": 1356528,
+        "discovery": "Sorted sparse (XY,Z) keys; no Cartesian-product topology allocation",
+        "planar_batch_elements": 256,
+        "planar_backend": "FP64 batched original Gauss quadrature",
+        "forms_cache_hit": false
+      },
+      "body_operator": {
+        "regions": 1,
+        "nodes": 2285,
+        "elements": 216,
+        "quadrature": [
+          6,
+          6,
+          6
+        ],
+        "precision": "FP64",
+        "full_consistent_mass": true,
+        "preprocessing_s": 0.032148700091056526,
+        "tensor_factor_bytes": 772484,
+        "assembly_forecast_bytes": 126469296,
+        "assembly_budget_bytes": 2941251788,
+        "topology_workspace_bytes": 129872,
+        "discovery": "Sorted sparse (XY,Z) keys; no Cartesian-product topology allocation",
+        "planar_batch_elements": 256,
+        "planar_backend": "FP64 batched original Gauss quadrature",
+        "forms_cache_hit": false
+      },
+      "functions": [
+        {
+          "file": "defect_setup_reuse.py",
+          "function": "__init__",
+          "line": 78,
+          "calls": 1,
+          "exclusive_s": 0.00026250000000000004,
+          "inclusive_s": 3.6230958
+        },
+        {
+          "file": "defect_complete_layout.py",
+          "function": "__init__",
+          "line": 50,
+          "calls": 1,
+          "exclusive_s": 0.0013501000000000001,
+          "inclusive_s": 3.6175691000000003
+        },
+        {
+          "file": "defect_setup_reuse.py",
+          "function": "_initialize",
+          "line": 84,
+          "calls": 1,
+          "exclusive_s": 0.0130685,
+          "inclusive_s": 3.1968546
+        },
+        {
+          "file": "defect_plate_unified.py",
+          "function": "_initialize",
+          "line": 71,
+          "calls": 1,
+          "exclusive_s": 0.046835400000000006,
+          "inclusive_s": 3.1837820000000003
+        },
+        {
+          "file": "defect_cached_forms.py",
+          "function": "assemble",
+          "line": 54,
+          "calls": 2,
+          "exclusive_s": 0.0030338,
+          "inclusive_s": 1.9209117000000002
+        },
+        {
+          "file": "defect_extruded_optimization.py",
+          "function": "assemble",
+          "line": 164,
+          "calls": 2,
+          "exclusive_s": 0.1439359,
+          "inclusive_s": 1.5622774000000001
+        },
+        {
+          "file": "defect_launch_geometry.py",
+          "function": "make_mesh",
+          "line": 29,
+          "calls": 1,
+          "exclusive_s": 0.0050404000000000004,
+          "inclusive_s": 1.4097307000000001
+        },
+        {
+          "file": "spectral_piezoelectric.py",
+          "function": "assemble",
+          "line": 93,
+          "calls": 3,
+          "exclusive_s": 0.004554300000000001,
+          "inclusive_s": 0.6257662
+        },
+        {
+          "file": "defect_cached_forms.py",
+          "function": "__init__",
+          "line": 18,
+          "calls": 2,
+          "exclusive_s": 0.0004508,
+          "inclusive_s": 0.3540431
+        },
+        {
+          "file": "_compressed.py",
+          "function": "__init__",
+          "line": 30,
+          "calls": 1382,
+          "exclusive_s": 0.0103245,
+          "inclusive_s": 0.31423120000000004
+        },
+        {
+          "file": "defect_vectorized_forms.py",
+          "function": "__init__",
+          "line": 37,
+          "calls": 2,
+          "exclusive_s": 0.0024925000000000004,
+          "inclusive_s": 0.2893384
+        },
+        {
+          "file": "defect_scalable_assembly.py",
+          "function": "__init__",
+          "line": 27,
+          "calls": 2,
+          "exclusive_s": 0.0176819,
+          "inclusive_s": 0.28684590000000004
+        },
+        {
+          "file": "defect_vectorized_forms.py",
+          "function": "planar_forms",
+          "line": 19,
+          "calls": 3,
+          "exclusive_s": 0.0690533,
+          "inclusive_s": 0.24378180000000002
+        },
+        {
+          "file": "defect_extruded_optimization.py",
+          "function": "__init__",
+          "line": 241,
+          "calls": 1,
+          "exclusive_s": 0.0040165,
+          "inclusive_s": 0.242157
+        },
+        {
+          "file": "_coo.py",
+          "function": "__init__",
+          "line": 32,
+          "calls": 317,
+          "exclusive_s": 0.0041453,
+          "inclusive_s": 0.1859191
+        },
+        {
+          "file": "defect_mass_leaf_research.py",
+          "function": "__init__",
+          "line": 18,
+          "calls": 1,
+          "exclusive_s": 0.0014154,
+          "inclusive_s": 0.0712837
+        },
+        {
+          "file": "defect_setup_reuse.py",
+          "function": "__init__",
+          "line": 35,
+          "calls": 1,
+          "exclusive_s": 1.59e-05,
+          "inclusive_s": 0.06435110000000001
+        },
+        {
+          "file": "defect_setup_reuse.py",
+          "function": "code_key",
+          "line": 29,
+          "calls": 1,
+          "exclusive_s": 0.0001342,
+          "inclusive_s": 0.0632333
+        },
+        {
+          "file": "defect_setup_reuse.py",
+          "function": "digest",
+          "line": 15,
+          "calls": 71,
+          "exclusive_s": 0.0015053,
+          "inclusive_s": 0.011300000000000001
+        },
+        {
+          "file": "defect_extruded_optimization.py",
+          "function": "__init__",
+          "line": 208,
+          "calls": 1,
+          "exclusive_s": 0.00019,
+          "inclusive_s": 0.010370200000000001
+        },
+        {
+          "file": "getlimits.py",
+          "function": "__init__",
+          "line": 399,
+          "calls": 5113,
+          "exclusive_s": 0.008321400000000001,
+          "inclusive_s": 0.008321400000000001
+        },
+        {
+          "file": "_data.py",
+          "function": "__init__",
+          "line": 21,
+          "calls": 1707,
+          "exclusive_s": 0.0013716000000000002,
+          "inclusive_s": 0.0041815
+        },
+        {
+          "file": "_base.py",
+          "function": "__init__",
+          "line": 138,
+          "calls": 1707,
+          "exclusive_s": 0.0021471000000000003,
+          "inclusive_s": 0.0028099
+        },
+        {
+          "file": "_dia.py",
+          "function": "__init__",
+          "line": 23,
+          "calls": 8,
+          "exclusive_s": 8.180000000000001e-05,
+          "inclusive_s": 0.00043450000000000004
+        },
+        {
+          "file": "_ufunc_config.py",
+          "function": "__init__",
+          "line": 462,
+          "calls": 340,
+          "exclusive_s": 0.00011130000000000001,
+          "inclusive_s": 0.00011130000000000001
+        },
+        {
+          "file": "defect_setup_reuse.py",
+          "function": "__init__",
+          "line": 97,
+          "calls": 1,
+          "exclusive_s": 3.1000000000000004e-06,
+          "inclusive_s": 3.1000000000000004e-06
+        },
+        {
+          "file": "defect_setup_reuse.py",
+          "function": "__init__",
+          "line": 63,
+          "calls": 1,
+          "exclusive_s": 2.2e-06,
+          "inclusive_s": 2.2e-06
+        }
+      ],
+      "cache": [
+        {
+          "label": "mesh",
+          "hit": false,
+          "elapsed_s": 1.4264392000623047,
+          "bytes": 1157478
+        },
+        {
+          "label": "extruded-forms",
+          "hit": false,
+          "elapsed_s": 0.32166380004491657,
+          "bytes": 16327302
+        },
+        {
+          "label": "extruded-forms",
+          "hit": false,
+          "elapsed_s": 0.032148700091056526,
+          "bytes": 798578
+        },
+        {
+          "label": "assembled-matrices",
+          "hit": false,
+          "elapsed_s": 1.690967999980785,
+          "bytes": 146849594
+        },
+        {
+          "label": "assembled-matrices",
+          "hit": false,
+          "elapsed_s": 0.22962310002185404,
+          "bytes": 20078802
+        }
+      ]
+    },
+    {
+      "method": "warm",
+      "mechanical_dofs": 81609,
+      "profiled_wall_s": 1.9966416999232024,
+      "host_operator": {
+        "regions": 2,
+        "nodes": 23547,
+        "elements": 2268,
+        "quadrature": [
+          6,
+          6,
+          6
+        ],
+        "precision": "FP64",
+        "full_consistent_mass": true,
+        "preprocessing_s": 0.06208039994817227,
+        "tensor_factor_bytes": 16087608,
+        "assembly_forecast_bytes": 1275503760,
+        "assembly_budget_bytes": 2953964748,
+        "topology_workspace_bytes": 1356528,
+        "discovery": "Sorted sparse (XY,Z) keys; no Cartesian-product topology allocation",
+        "planar_batch_elements": 256,
+        "planar_backend": "FP64 batched original Gauss quadrature",
+        "forms_cache_hit": true
+      },
+      "body_operator": {
+        "regions": 1,
+        "nodes": 2285,
+        "elements": 216,
+        "quadrature": [
+          6,
+          6,
+          6
+        ],
+        "precision": "FP64",
+        "full_consistent_mass": true,
+        "preprocessing_s": 0.02128449990414083,
+        "tensor_factor_bytes": 772484,
+        "assembly_forecast_bytes": 126469296,
+        "assembly_budget_bytes": 2941251788,
+        "topology_workspace_bytes": 129872,
+        "discovery": "Sorted sparse (XY,Z) keys; no Cartesian-product topology allocation",
+        "planar_batch_elements": 256,
+        "planar_backend": "FP64 batched original Gauss quadrature",
+        "forms_cache_hit": true
+      },
+      "functions": [
+        {
+          "file": "defect_setup_reuse.py",
+          "function": "__init__",
+          "line": 78,
+          "calls": 1,
+          "exclusive_s": 0.0003433,
+          "inclusive_s": 1.9231741000000002
+        },
+        {
+          "file": "defect_complete_layout.py",
+          "function": "__init__",
+          "line": 50,
+          "calls": 1,
+          "exclusive_s": 0.0012562,
+          "inclusive_s": 1.9228279000000001
+        },
+        {
+          "file": "defect_setup_reuse.py",
+          "function": "_initialize",
+          "line": 84,
+          "calls": 1,
+          "exclusive_s": 0.0117993,
+          "inclusive_s": 1.7497867
+        },
+        {
+          "file": "defect_plate_unified.py",
+          "function": "_initialize",
+          "line": 71,
+          "calls": 1,
+          "exclusive_s": 0.0474735,
+          "inclusive_s": 1.7379849
+        },
+        {
+          "file": "defect_cached_forms.py",
+          "function": "assemble",
+          "line": 54,
+          "calls": 2,
+          "exclusive_s": 0.0037,
+          "inclusive_s": 0.4352383
+        },
+        {
+          "file": "_compressed.py",
+          "function": "__init__",
+          "line": 30,
+          "calls": 533,
+          "exclusive_s": 0.0041484,
+          "inclusive_s": 0.284194
+        },
+        {
+          "file": "defect_extruded_optimization.py",
+          "function": "__init__",
+          "line": 241,
+          "calls": 1,
+          "exclusive_s": 0.0036833,
+          "inclusive_s": 0.236154
+        },
+        {
+          "file": "defect_cached_forms.py",
+          "function": "__init__",
+          "line": 18,
+          "calls": 2,
+          "exclusive_s": 0.0008614,
+          "inclusive_s": 0.0837363
+        },
+        {
+          "file": "defect_setup_reuse.py",
+          "function": "__init__",
+          "line": 35,
+          "calls": 1,
+          "exclusive_s": 1.11e-05,
+          "inclusive_s": 0.0619805
+        },
+        {
+          "file": "defect_setup_reuse.py",
+          "function": "code_key",
+          "line": 29,
+          "calls": 1,
+          "exclusive_s": 0.00013110000000000002,
+          "inclusive_s": 0.0613481
+        },
+        {
+          "file": "defect_mass_leaf_research.py",
+          "function": "__init__",
+          "line": 18,
+          "calls": 1,
+          "exclusive_s": 0.0012052,
+          "inclusive_s": 0.0590887
+        },
+        {
+          "file": "_coo.py",
+          "function": "__init__",
+          "line": 32,
+          "calls": 44,
+          "exclusive_s": 0.0007106,
+          "inclusive_s": 0.024676700000000003
+        },
+        {
+          "file": "defect_setup_reuse.py",
+          "function": "digest",
+          "line": 15,
+          "calls": 71,
+          "exclusive_s": 0.0012937,
+          "inclusive_s": 0.010164300000000001
+        },
+        {
+          "file": "defect_extruded_optimization.py",
+          "function": "__init__",
+          "line": 208,
+          "calls": 1,
+          "exclusive_s": 0.00011910000000000001,
+          "inclusive_s": 0.0057743000000000004
+        },
+        {
+          "file": "getlimits.py",
+          "function": "__init__",
+          "line": 399,
+          "calls": 1949,
+          "exclusive_s": 0.003318,
+          "inclusive_s": 0.003318
+        },
+        {
+          "file": "_npyio_impl.py",
+          "function": "__init__",
+          "line": 192,
+          "calls": 5,
+          "exclusive_s": 9.94e-05,
+          "inclusive_s": 0.0024903
+        },
+        {
+          "file": "_data.py",
+          "function": "__init__",
+          "line": 21,
+          "calls": 579,
+          "exclusive_s": 0.0004864,
+          "inclusive_s": 0.0015386
+        },
+        {
+          "file": "_base.py",
+          "function": "__init__",
+          "line": 138,
+          "calls": 579,
+          "exclusive_s": 0.0008044,
+          "inclusive_s": 0.0010522
+        },
+        {
+          "file": "_dia.py",
+          "function": "__init__",
+          "line": 23,
+          "calls": 2,
+          "exclusive_s": 2.5200000000000003e-05,
+          "inclusive_s": 0.0001405
+        },
+        {
+          "file": "_npyio_impl.py",
+          "function": "__init__",
+          "line": 81,
+          "calls": 5,
+          "exclusive_s": 9.4e-06,
+          "inclusive_s": 1.3800000000000002e-05
+        },
+        {
+          "file": "_ufunc_config.py",
+          "function": "__init__",
+          "line": 462,
+          "calls": 8,
+          "exclusive_s": 3e-06,
+          "inclusive_s": 3e-06
+        },
+        {
+          "file": "defect_setup_reuse.py",
+          "function": "__init__",
+          "line": 97,
+          "calls": 1,
+          "exclusive_s": 1.8000000000000001e-06,
+          "inclusive_s": 1.8000000000000001e-06
+        },
+        {
+          "file": "defect_setup_reuse.py",
+          "function": "__init__",
+          "line": 63,
+          "calls": 1,
+          "exclusive_s": 1.4000000000000001e-06,
+          "inclusive_s": 1.4000000000000001e-06
+        }
+      ],
+      "cache": [
+        {
+          "label": "mesh",
+          "hit": true,
+          "elapsed_s": 0.008000200032256544,
+          "bytes": 1157478
+        },
+        {
+          "label": "extruded-forms",
+          "hit": true,
+          "elapsed_s": 0.06208039994817227,
+          "bytes": 16327302
+        },
+        {
+          "label": "extruded-forms",
+          "hit": true,
+          "elapsed_s": 0.02128449990414083,
+          "bytes": 798578
+        },
+        {
+          "label": "assembled-matrices",
+          "hit": true,
+          "elapsed_s": 0.3753519000019878,
+          "bytes": 146849594
+        },
+        {
+          "label": "assembled-matrices",
+          "hit": true,
+          "elapsed_s": 0.05938380002044141,
+          "bytes": 20078802
+        }
+      ]
+    }
+  ]
+}

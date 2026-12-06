@@ -1,0 +1,240 @@
+{
+  "scope": "6-mm component assembly and static GPU only",
+  "cold_two_mesh_preparation_s": 7.767352199996822,
+  "reused_receipt_s": 1.7252071000402793,
+  "cases": [
+    {
+      "mesh": "coarse",
+      "n": 9657,
+      "assembly_s": 1.305909699993208,
+      "stability_s": 0.004327300004661083,
+      "mass_s": 0.09836199996061623,
+      "total_s": 1.4744887999258935,
+      "decision": {
+        "accepted": true,
+        "H_s": 5.0000000000000005e-12,
+        "score": 5.625795008533379e-05,
+        "threshold": 12.0,
+        "method": "fourth",
+        "stages": 3,
+        "step_changed": false,
+        "automatic_halving": false,
+        "mass_solve_allowance_relative": 2e-12,
+        "full_layout_temporal_qualified": false,
+        "controlled_inverse_experimental": true
+      }
+    },
+    {
+      "mesh": "fine",
+      "n": 51453,
+      "assembly_s": 3.4667757999850437,
+      "stability_s": 0.0037548000691458583,
+      "mass_s": 0.9668849000008777,
+      "total_s": 4.623416800051928,
+      "decision": {
+        "accepted": true,
+        "H_s": 5.0000000000000005e-12,
+        "score": 0.0003028045996282536,
+        "threshold": 12.0,
+        "method": "fourth",
+        "stages": 3,
+        "step_changed": false,
+        "automatic_halving": false,
+        "mass_solve_allowance_relative": 2.798001594035958e-12,
+        "full_layout_temporal_qualified": false,
+        "controlled_inverse_experimental": true
+      }
+    }
+  ],
+  "device": [
+    {
+      "mesh": "coarse",
+      "n": 9657,
+      "cpu_setup_s": 0.26815240003634244,
+      "gpu_setup_s": 2.9971213000826538,
+      "static": {
+        "action_relative_error": 7.825220551993726e-16,
+        "projection_relative_error": null,
+        "target": 1e-10,
+        "time_steps": 0,
+        "cupy_version": "14.2.0",
+        "cuda_runtime": 12090,
+        "cuda_driver": 13030,
+        "device_name": "NVIDIA GeForce RTX 3060 Ti",
+        "device_total_bytes": 8589410304
+      },
+      "graph_action_s": 0.0008528640270233154,
+      "graph_relative_error": 8.348337664763284e-16,
+      "device_live_bytes": 15003136,
+      "setup_cache": [
+        {
+          "label": "mesh",
+          "hit": true,
+          "elapsed_s": 0.0032931999303400517,
+          "bytes": 133734
+        },
+        {
+          "label": "extruded-forms",
+          "hit": true,
+          "elapsed_s": 0.01183769991621375,
+          "bytes": 1856886
+        },
+        {
+          "label": "extruded-forms",
+          "hit": true,
+          "elapsed_s": 0.010113099939189851,
+          "bytes": 98986
+        },
+        {
+          "label": "assembled-matrices",
+          "hit": true,
+          "elapsed_s": 0.032374100061133504,
+          "bytes": 16556810
+        },
+        {
+          "label": "assembled-matrices",
+          "hit": true,
+          "elapsed_s": 0.006889900076203048,
+          "bytes": 2295566
+        },
+        {
+          "label": "consistent-mass-lift",
+          "hit": true,
+          "bytes": 379520,
+          "elapsed_s": 0.012932199984788895
+        },
+        {
+          "label": "consistent-mass-lift",
+          "hit": true,
+          "bytes": 181120,
+          "elapsed_s": 0.011118200025521219
+        },
+        {
+          "label": "consistent-mass-lift",
+          "hit": true,
+          "bytes": 379520,
+          "elapsed_s": 0.01083370007108897
+        },
+        {
+          "label": "consistent-mass-port",
+          "hit": true,
+          "bytes": 460800,
+          "elapsed_s": 0.015337800025008619
+        }
+      ],
+      "mass_reuse": [
+        {
+          "hit": false,
+          "elapsed_s": 0.032203600043430924,
+          "n": 3219
+        },
+        {
+          "hit": true,
+          "elapsed_s": 0.0008179000578820705,
+          "n": 3219
+        },
+        {
+          "hit": true,
+          "elapsed_s": 0.0008734000148251653,
+          "n": 3219
+        }
+      ]
+    },
+    {
+      "mesh": "fine",
+      "n": 51453,
+      "cpu_setup_s": 1.0758095999481156,
+      "gpu_setup_s": 1.4497624000068754,
+      "static": {
+        "action_relative_error": 3.2619713104453074e-15,
+        "projection_relative_error": null,
+        "target": 1e-10,
+        "time_steps": 0,
+        "cupy_version": "14.2.0",
+        "cuda_runtime": 12090,
+        "cuda_driver": 13030,
+        "device_name": "NVIDIA GeForce RTX 3060 Ti",
+        "device_total_bytes": 8589410304
+      },
+      "graph_action_s": 0.0028853759765625,
+      "graph_relative_error": 4.359946634791502e-15,
+      "device_live_bytes": 95168512,
+      "setup_cache": [
+        {
+          "label": "mesh",
+          "hit": true,
+          "elapsed_s": 0.00264770002104342,
+          "bytes": 740022
+        },
+        {
+          "label": "extruded-forms",
+          "hit": true,
+          "elapsed_s": 0.03039530001115054,
+          "bytes": 7329326
+        },
+        {
+          "label": "extruded-forms",
+          "hit": true,
+          "elapsed_s": 0.009111399995163083,
+          "bytes": 366194
+        },
+        {
+          "label": "assembled-matrices",
+          "hit": true,
+          "elapsed_s": 0.2164938000496477,
+          "bytes": 94002746
+        },
+        {
+          "label": "assembled-matrices",
+          "hit": true,
+          "elapsed_s": 0.035728299990296364,
+          "bytes": 13211490
+        },
+        {
+          "label": "consistent-mass-lift",
+          "hit": true,
+          "bytes": 6073088,
+          "elapsed_s": 0.01975269999820739
+        },
+        {
+          "label": "consistent-mass-lift",
+          "hit": true,
+          "bytes": 2557184,
+          "elapsed_s": 0.012437399942427874
+        },
+        {
+          "label": "consistent-mass-lift",
+          "hit": true,
+          "bytes": 6073088,
+          "elapsed_s": 0.020357899949885905
+        },
+        {
+          "label": "consistent-mass-port",
+          "hit": true,
+          "bytes": 3612672,
+          "elapsed_s": 0.015668299980461597
+        }
+      ],
+      "mass_reuse": [
+        {
+          "hit": false,
+          "elapsed_s": 0.11946600000374019,
+          "n": 17151
+        },
+        {
+          "hit": true,
+          "elapsed_s": 0.0016842000186443329,
+          "n": 17151
+        },
+        {
+          "hit": true,
+          "elapsed_s": 0.0013572999741882086,
+          "n": 17151
+        }
+      ]
+    }
+  ],
+  "full_plate_steps": 0,
+  "component_steps": 0,
+  "RunPod_operations": 0
+}

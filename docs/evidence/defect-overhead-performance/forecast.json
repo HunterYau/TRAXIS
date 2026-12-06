@@ -1,0 +1,110 @@
+{
+  "rows": [
+    {
+      "mesh": "coarse",
+      "mechanical_dofs": 1309857,
+      "scenarios": {
+        "optimistic": {
+          "propagation_min": 3.9925395455041786,
+          "setup_and_stability_first_study_min": 5.1520906666013735,
+          "setup_and_stability_warm_min": 3.2953918237358675,
+          "recording_reconstruction_visualization_min": 3.8945060650581054,
+          "total_first_study_min": 13.039136277163657,
+          "total_warm_min": 11.182437434298151
+        },
+        "realistic": {
+          "propagation_min": 6.484292948473702,
+          "setup_and_stability_first_study_min": 10.288385294009627,
+          "setup_and_stability_warm_min": 7.216640884857133,
+          "recording_reconstruction_visualization_min": 6.880749726012008,
+          "total_first_study_min": 23.653427968495336,
+          "total_warm_min": 20.581683559342842
+        },
+        "conservative": {
+          "propagation_min": 12.289439769137335,
+          "setup_and_stability_first_study_min": 35,
+          "setup_and_stability_warm_min": 35,
+          "recording_reconstruction_visualization_min": 17.27065601026051,
+          "total_first_study_min": 64.56009577939784,
+          "total_warm_min": 64.56009577939784
+        }
+      }
+    },
+    {
+      "mesh": "fine",
+      "mechanical_dofs": 4114125,
+      "scenarios": {
+        "optimistic": {
+          "propagation_min": 12.604299128921388,
+          "setup_and_stability_first_study_min": 6.440113333251717,
+          "setup_and_stability_warm_min": 4.119239779669835,
+          "recording_reconstruction_visualization_min": 5.192674753410807,
+          "total_first_study_min": 24.237087215583912,
+          "total_warm_min": 21.91621366200203
+        },
+        "realistic": {
+          "propagation_min": 20.486858826317597,
+          "setup_and_stability_first_study_min": 13.717847058679503,
+          "setup_and_stability_warm_min": 9.622187846476178,
+          "recording_reconstruction_visualization_min": 11.009199561619212,
+          "total_first_study_min": 45.21390544661631,
+          "total_warm_min": 41.118246234412986
+        },
+        "conservative": {
+          "propagation_min": 38.96732797052143,
+          "setup_and_stability_first_study_min": 45,
+          "setup_and_stability_warm_min": 45,
+          "recording_reconstruction_visualization_min": 25.90598401539076,
+          "total_first_study_min": 109.8733119859122,
+          "total_warm_min": 109.8733119859122
+        }
+      }
+    }
+  ],
+  "measured_component_inputs": {
+    "cold_preparation_plus_warm_build_gain": 1.720608299163264,
+    "warm_build_gain": 3.2452164425631396,
+    "io_gain": 1.4786562756699195,
+    "renderer_gain": 1.7668997575595942
+  },
+  "assumed_fractions": {
+    "optimistic": {
+      "setup_unaffected": 0.15,
+      "post_unaffected": 0.1
+    },
+    "realistic": {
+      "setup_unaffected": 0.25,
+      "post_unaffected": 0.2
+    },
+    "conservative": {
+      "setup_unaffected": 0.7,
+      "post_unaffected": 0.65
+    }
+  },
+  "post_affected_split": {
+    "reconstruction": 0.4,
+    "independent_frequency_rendering": 0.6
+  },
+  "previous_36_min_measured": false,
+  "propagation_projection_unchanged": true,
+  "setup_allowance_includes_both_preparation_and_execution": true,
+  "H100_measured": false,
+  "full_plate_transients": 0,
+  "RunPod_operations": 0,
+  "target_40min_fine_established": false,
+  "qualification": "Scenario analysis from local components and old UNMEASURED allowances. Fractions and CPU/disk scaling are assumptions. No multiplication of independent global speedups. No guarantee of 40 minutes.",
+  "study_total_min": {
+    "optimistic": {
+      "total_first_study_min": 37.27622349274757,
+      "total_warm_min": 33.09865109630018
+    },
+    "realistic": {
+      "total_first_study_min": 68.86733341511164,
+      "total_warm_min": 61.69992979375583
+    },
+    "conservative": {
+      "total_first_study_min": 174.43340776531005,
+      "total_warm_min": 174.43340776531005
+    }
+  }
+}

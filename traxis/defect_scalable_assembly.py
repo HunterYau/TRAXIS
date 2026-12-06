@@ -24,7 +24,7 @@ def planar_forms(xy,cells,quadrature,batch=256):
 
 class ScalableExtrudedOperators(ExtrudedOperators):
     """Same Q2 geometry and forms; mesh size governed by an explicit budget."""
-    def __init__(self,mesh,*,quadrature=6,host_budget_bytes=None,batch=256):
+    def __init__(self,mesh,*,quadrature=6,host_budget_bytes=None,batch=256,planar_builder=None):
         import psutil
         tick=time.perf_counter();points=np.asarray(mesh.points_m);cells=np.asarray(mesh.hexahedra)
         if mesh.order!=2 or getattr(mesh,'geometry_order',2)!=2 or not 3<=quadrature<=12:
@@ -68,7 +68,7 @@ class ScalableExtrudedOperators(ExtrudedOperators):
             query=support[:,None]*nz+np.asarray(zids)[None,:];where=np.searchsorted(sortedkeys,query)
             if np.any(where>=len(sortedkeys)) or np.any(sortedkeys[where]!=query):raise ValueError('Incomplete extrusion')
             grid=ordering[where]
-            if footprint not in cache:cache[footprint]=planar_forms(xy[support],lookup[original],quadrature,batch)
+            if footprint not in cache:cache[footprint]=(planar_builder or planar_forms)(xy[support],lookup[original],quadrature,batch)
             self.regions.append(ExtrudedRegion(grid,cache[footprint],_line_forms(z[zids],quadrature)))
         self.volume_m3=sum(float(r.planar[2][2].sum()*r.line[0].sum()) for r in self.regions)
         self.report=dict(regions=len(self.regions),nodes=self.n,elements=len(cells),quadrature=[quadrature]*3,

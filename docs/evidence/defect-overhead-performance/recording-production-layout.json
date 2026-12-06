@@ -1,0 +1,28 @@
+{
+  "scope": "ARBITRARY NUMERIC I/O FIXTURE, NOT a simulated plate or experimental measurement",
+  "count": 58801,
+  "nodes": 826,
+  "width": 2480,
+  "uncompressed_kernel_bytes": 1166611840,
+  "writing_wall_s": 5.9953027999727055,
+  "writer_s": 5.824975799769163,
+  "writer_wait_s": 3.0249842000193894,
+  "reconstruction_s": 101.80027699994389,
+  "profile": {
+    "kernel_read_s": 2.9279148994246498,
+    "kernel_fft_s": 5.324447899940424,
+    "inverse_fft_s": 40.85080499970354,
+    "filter_s": 47.977441500872374,
+    "write_s": 4.441545599489473,
+    "total_s": 101.68372279999312,
+    "nfft": 118098,
+    "block_columns": 32,
+    "estimated_scratch_bytes": 362797056,
+    "kernel_forward_ffts_reused_across_sources": true
+  },
+  "total_stored_bytes": 1799001667,
+  "host_rss_bytes": 118476800,
+  "full_plate_transients": 0,
+  "component_transients": 0,
+  "RunPod_operations": 0
+}

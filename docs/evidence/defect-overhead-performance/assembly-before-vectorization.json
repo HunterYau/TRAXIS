@@ -1,0 +1,572 @@
+{
+  "full_plate_transients": 0,
+  "RunPod_operations": 0,
+  "available_memory_bytes": 4557254656,
+  "assembly": [
+    {
+      "subdivisions": 1,
+      "mechanical_dofs": 9657,
+      "original_build_s": 0.8012282999698073,
+      "full_plate": false,
+      "cold": {
+        "build_s": 0.7831412000814453,
+        "speedup": 1.0230955795538288,
+        "errors": {
+          "stiffness_matrix": 0.0,
+          "mass_matrix": 0.0,
+          "capacitance": 0.0,
+          "electrical_g": 0.0,
+          "mass_inverse": 0.0,
+          "all_axes_mass": 0.0,
+          "electromechanical_stiffness": 0.0,
+          "voltage": 0.0
+        },
+        "mass_factory": [
+          {
+            "hit": false,
+            "elapsed_s": 0.016387500101700425,
+            "n": 3219
+          },
+          {
+            "hit": true,
+            "elapsed_s": 0.0005770000861957669,
+            "n": 3219
+          },
+          {
+            "hit": true,
+            "elapsed_s": 0.0003648999845609069,
+            "n": 3219
+          }
+        ],
+        "cache": [
+          {
+            "label": "mesh",
+            "hit": false,
+            "elapsed_s": 0.4811638999963179,
+            "bytes": 133734
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": false,
+            "bytes": 379520,
+            "elapsed_s": 0.005811600014567375
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": false,
+            "bytes": 181120,
+            "elapsed_s": 0.003016000031493604
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": false,
+            "bytes": 379520,
+            "elapsed_s": 0.004731700057163835
+          },
+          {
+            "label": "consistent-mass-port",
+            "hit": false,
+            "bytes": 460800,
+            "elapsed_s": 0.004632399999536574
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": true,
+            "bytes": 379520,
+            "elapsed_s": 0.010709300055168569
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": true,
+            "bytes": 181120,
+            "elapsed_s": 0.012428399990312755
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": true,
+            "bytes": 379520,
+            "elapsed_s": 0.01187380007468164
+          },
+          {
+            "label": "consistent-mass-port",
+            "hit": true,
+            "bytes": 460800,
+            "elapsed_s": 0.011063499958254397
+          }
+        ],
+        "capacitance_setup_s": 0.07022480003070086,
+        "repeat_capacitance_setup_s": 0.08177050005178899,
+        "cached_lift_error": 0.0,
+        "cached_port_error": 0.0
+      },
+      "warm": {
+        "build_s": 0.4946201000129804,
+        "speedup": 1.6198862519917416,
+        "errors": {
+          "stiffness_matrix": 0.0,
+          "mass_matrix": 0.0,
+          "capacitance": 0.0,
+          "electrical_g": 0.0,
+          "mass_inverse": 0.0,
+          "all_axes_mass": 0.0,
+          "electromechanical_stiffness": 0.0,
+          "voltage": 0.0
+        },
+        "mass_factory": [
+          {
+            "hit": false,
+            "elapsed_s": 0.04591649991925806,
+            "n": 3219
+          },
+          {
+            "hit": true,
+            "elapsed_s": 0.001012300024740398,
+            "n": 3219
+          },
+          {
+            "hit": true,
+            "elapsed_s": 0.0007284000748768449,
+            "n": 3219
+          }
+        ],
+        "cache": [
+          {
+            "label": "mesh",
+            "hit": true,
+            "elapsed_s": 0.006125400075688958,
+            "bytes": 133734
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": true,
+            "bytes": 379520,
+            "elapsed_s": 0.00196899997536093
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": true,
+            "bytes": 181120,
+            "elapsed_s": 0.001680699991993606
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": true,
+            "bytes": 379520,
+            "elapsed_s": 0.0019148000283166766
+          },
+          {
+            "label": "consistent-mass-port",
+            "hit": true,
+            "bytes": 460800,
+            "elapsed_s": 0.0016741999424993992
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": true,
+            "bytes": 379520,
+            "elapsed_s": 0.001818799995817244
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": true,
+            "bytes": 181120,
+            "elapsed_s": 0.001533100032247603
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": true,
+            "bytes": 379520,
+            "elapsed_s": 0.0015971999382600188
+          },
+          {
+            "label": "consistent-mass-port",
+            "hit": true,
+            "bytes": 460800,
+            "elapsed_s": 0.0017717999871820211
+          }
+        ],
+        "capacitance_setup_s": 0.07877849997021258,
+        "repeat_capacitance_setup_s": 0.07727600005455315,
+        "cached_lift_error": 0.0,
+        "cached_port_error": 0.0
+      }
+    },
+    {
+      "subdivisions": 2,
+      "mechanical_dofs": 36849,
+      "original_build_s": 3.3518256000243127,
+      "full_plate": false,
+      "cold": {
+        "build_s": 3.2715359000721946,
+        "speedup": 1.0245418978744345,
+        "errors": {
+          "stiffness_matrix": 0.0,
+          "mass_matrix": 0.0,
+          "capacitance": 0.0,
+          "electrical_g": 0.0,
+          "mass_inverse": 0.0,
+          "all_axes_mass": 0.0,
+          "electromechanical_stiffness": 0.0,
+          "voltage": 0.0
+        },
+        "mass_factory": [
+          {
+            "hit": false,
+            "elapsed_s": 0.11803499993402511,
+            "n": 12283
+          },
+          {
+            "hit": true,
+            "elapsed_s": 0.0020484999986365438,
+            "n": 12283
+          },
+          {
+            "hit": true,
+            "elapsed_s": 0.0016292999498546124,
+            "n": 12283
+          }
+        ],
+        "cache": [
+          {
+            "label": "mesh",
+            "hit": false,
+            "elapsed_s": 1.2942270999774337,
+            "bytes": 519174
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": false,
+            "bytes": 3022080,
+            "elapsed_s": 0.06156130007002503
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": false,
+            "bytes": 1498880,
+            "elapsed_s": 0.02199869998730719
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": false,
+            "bytes": 3022080,
+            "elapsed_s": 0.06517519999761134
+          },
+          {
+            "label": "consistent-mass-port",
+            "hit": false,
+            "bytes": 1843200,
+            "elapsed_s": 0.021136699942871928
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": true,
+            "bytes": 3022080,
+            "elapsed_s": 0.013727999990805984
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": true,
+            "bytes": 1498880,
+            "elapsed_s": 0.0169054000871256
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": true,
+            "bytes": 3022080,
+            "elapsed_s": 0.017257399973459542
+          },
+          {
+            "label": "consistent-mass-port",
+            "hit": true,
+            "bytes": 1843200,
+            "elapsed_s": 0.012014799984171987
+          }
+        ],
+        "capacitance_setup_s": 0.4233218999579549,
+        "repeat_capacitance_setup_s": 0.26272560004144907,
+        "cached_lift_error": 0.0,
+        "cached_port_error": 0.0
+      },
+      "warm": {
+        "build_s": 1.8145275000715628,
+        "speedup": 1.8472167547155502,
+        "errors": {
+          "stiffness_matrix": 0.0,
+          "mass_matrix": 0.0,
+          "capacitance": 0.0,
+          "electrical_g": 0.0,
+          "mass_inverse": 0.0,
+          "all_axes_mass": 0.0,
+          "electromechanical_stiffness": 0.0,
+          "voltage": 0.0
+        },
+        "mass_factory": [
+          {
+            "hit": false,
+            "elapsed_s": 0.11624090000987053,
+            "n": 12283
+          },
+          {
+            "hit": true,
+            "elapsed_s": 0.0017958000535145402,
+            "n": 12283
+          },
+          {
+            "hit": true,
+            "elapsed_s": 0.0014006999554112554,
+            "n": 12283
+          }
+        ],
+        "cache": [
+          {
+            "label": "mesh",
+            "hit": true,
+            "elapsed_s": 0.006391400005668402,
+            "bytes": 519174
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": true,
+            "bytes": 3022080,
+            "elapsed_s": 0.005615899921394885
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": true,
+            "bytes": 1498880,
+            "elapsed_s": 0.0033711999421939254
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": true,
+            "bytes": 3022080,
+            "elapsed_s": 0.005654399981722236
+          },
+          {
+            "label": "consistent-mass-port",
+            "hit": true,
+            "bytes": 1843200,
+            "elapsed_s": 0.004486100049689412
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": true,
+            "bytes": 3022080,
+            "elapsed_s": 0.00634999992325902
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": true,
+            "bytes": 1498880,
+            "elapsed_s": 0.004256900050677359
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": true,
+            "bytes": 3022080,
+            "elapsed_s": 0.004906699992716312
+          },
+          {
+            "label": "consistent-mass-port",
+            "hit": true,
+            "bytes": 1843200,
+            "elapsed_s": 0.0044027999974787235
+          }
+        ],
+        "capacitance_setup_s": 0.24336339998990297,
+        "repeat_capacitance_setup_s": 0.27007929992396384,
+        "cached_lift_error": 0.0,
+        "cached_port_error": 0.0
+      }
+    },
+    {
+      "subdivisions": 3,
+      "mechanical_dofs": 81609,
+      "original_build_s": 6.005206700065173,
+      "full_plate": false,
+      "cold": {
+        "build_s": 5.535770900081843,
+        "speedup": 1.084800438539895,
+        "errors": {
+          "stiffness_matrix": 0.0,
+          "mass_matrix": 0.0,
+          "capacitance": 0.0,
+          "electrical_g": 0.0,
+          "mass_inverse": 0.0,
+          "all_axes_mass": 0.0,
+          "electromechanical_stiffness": 0.0,
+          "voltage": 0.0
+        },
+        "mass_factory": [
+          {
+            "hit": false,
+            "elapsed_s": 0.296858899993822,
+            "n": 27203
+          },
+          {
+            "hit": true,
+            "elapsed_s": 0.002349299960769713,
+            "n": 27203
+          },
+          {
+            "hit": true,
+            "elapsed_s": 0.0026846000691875815,
+            "n": 27203
+          }
+        ],
+        "cache": [
+          {
+            "label": "mesh",
+            "hit": false,
+            "elapsed_s": 1.246649599983357,
+            "bytes": 1157478
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": false,
+            "bytes": 10200960,
+            "elapsed_s": 0.2798773000249639
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": false,
+            "bytes": 5120640,
+            "elapsed_s": 0.06591640005353838
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": false,
+            "bytes": 10200960,
+            "elapsed_s": 0.2451951999682933
+          },
+          {
+            "label": "consistent-mass-port",
+            "hit": false,
+            "bytes": 4147200,
+            "elapsed_s": 0.051034500007517636
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": true,
+            "bytes": 10200960,
+            "elapsed_s": 0.02784649992827326
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": true,
+            "bytes": 5120640,
+            "elapsed_s": 0.015077700023539364
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": true,
+            "bytes": 10200960,
+            "elapsed_s": 0.022160699940286577
+          },
+          {
+            "label": "consistent-mass-port",
+            "hit": true,
+            "bytes": 4147200,
+            "elapsed_s": 0.01669009996112436
+          }
+        ],
+        "capacitance_setup_s": 1.2907851000782102,
+        "repeat_capacitance_setup_s": 0.7085162000730634,
+        "cached_lift_error": 0.0,
+        "cached_port_error": 0.0
+      },
+      "warm": {
+        "build_s": 4.251178200007416,
+        "speedup": 1.4125982063171798,
+        "errors": {
+          "stiffness_matrix": 0.0,
+          "mass_matrix": 0.0,
+          "capacitance": 0.0,
+          "electrical_g": 0.0,
+          "mass_inverse": 0.0,
+          "all_axes_mass": 0.0,
+          "electromechanical_stiffness": 0.0,
+          "voltage": 0.0
+        },
+        "mass_factory": [
+          {
+            "hit": false,
+            "elapsed_s": 0.2935843999730423,
+            "n": 27203
+          },
+          {
+            "hit": true,
+            "elapsed_s": 0.002319699968211353,
+            "n": 27203
+          },
+          {
+            "hit": true,
+            "elapsed_s": 0.002283100038766861,
+            "n": 27203
+          }
+        ],
+        "cache": [
+          {
+            "label": "mesh",
+            "hit": true,
+            "elapsed_s": 0.008933400036767125,
+            "bytes": 1157478
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": true,
+            "bytes": 10200960,
+            "elapsed_s": 0.014298199908807874
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": true,
+            "bytes": 5120640,
+            "elapsed_s": 0.007175800041295588
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": true,
+            "bytes": 10200960,
+            "elapsed_s": 0.014397799968719482
+          },
+          {
+            "label": "consistent-mass-port",
+            "hit": true,
+            "bytes": 4147200,
+            "elapsed_s": 0.008442399906925857
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": true,
+            "bytes": 10200960,
+            "elapsed_s": 0.015243200003169477
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": true,
+            "bytes": 5120640,
+            "elapsed_s": 0.009022599901072681
+          },
+          {
+            "label": "consistent-mass-lift",
+            "hit": true,
+            "bytes": 10200960,
+            "elapsed_s": 0.016287100035697222
+          },
+          {
+            "label": "consistent-mass-port",
+            "hit": true,
+            "bytes": 4147200,
+            "elapsed_s": 0.010009799967519939
+          }
+        ],
+        "capacitance_setup_s": 0.7046687999973074,
+        "repeat_capacitance_setup_s": 0.7877366999164224,
+        "cached_lift_error": 0.0,
+        "cached_port_error": 0.0
+      }
+    }
+  ],
+  "peak_rss_bytes": 1707732992
+}

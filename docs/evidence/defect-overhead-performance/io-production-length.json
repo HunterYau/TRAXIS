@@ -1,0 +1,56 @@
+{
+  "full_plate_transients": 0,
+  "RunPod_operations": 0,
+  "available_memory_bytes": 4803448832,
+  "io": {
+    "fixture": "Arbitrary numerical I/O, NOT a simulation",
+    "count": 58801,
+    "nodes": 33,
+    "source_frequencies_hz": [
+      50000,
+      100000,
+      150000,
+      200000,
+      250000,
+      300000
+    ],
+    "original_s": 5.822734599933028,
+    "optimized_s": 3.9378554000286385,
+    "speedup": 1.4786562756699195,
+    "errors": {
+      "50000/displacement_m": 0.0,
+      "50000/velocity_m_s": 0.0,
+      "50000/electrode_charge_c": 0.0,
+      "100000/displacement_m": 0.0,
+      "100000/velocity_m_s": 0.0,
+      "100000/electrode_charge_c": 0.0,
+      "150000/displacement_m": 0.0,
+      "150000/velocity_m_s": 0.0,
+      "150000/electrode_charge_c": 0.0,
+      "200000/displacement_m": 0.0,
+      "200000/velocity_m_s": 0.0,
+      "200000/electrode_charge_c": 0.0,
+      "250000/displacement_m": 0.0,
+      "250000/velocity_m_s": 0.0,
+      "250000/electrode_charge_c": 0.0,
+      "300000/displacement_m": 0.0,
+      "300000/velocity_m_s": 0.0,
+      "300000/electrode_charge_c": 0.0
+    },
+    "profile": {
+      "kernel_read_s": 0.06492390006314963,
+      "kernel_fft_s": 0.1707490999251604,
+      "inverse_fft_s": 1.4986237997654825,
+      "filter_s": 1.9407680004369467,
+      "write_s": 0.23714230000041425,
+      "total_s": 3.931484799948521,
+      "nfft": 118098,
+      "block_columns": 32,
+      "estimated_scratch_bytes": 362797056,
+      "kernel_forward_ffts_reused_across_sources": true
+    },
+    "original_bytes": 29070950,
+    "optimized_bytes": 27269542
+  },
+  "peak_rss_bytes": 277762048
+}

@@ -178,7 +178,7 @@ def execute(state,out,ordinary=False):
     postprocess(state,out)
 
 
-def postprocess(state,out):
+def postprocess(state,out,*,figures_runner=None):
     from examples.defect_complete_study import compare_all
     from traxis.defect_scientific_post import figures,geometry_and_snapshots,convergence_figures
     cfg=state['config'];H=state['H_s'];rows=[];accepted=True;tick=time.perf_counter();arrival_complete=True;arrival_pass=True;intact={};intact_note='No compatible intact archives supplied; no additional runs'
@@ -224,7 +224,7 @@ def postprocess(state,out):
         for name,p in r['ports'].items():
             lines.append(' | '.join(map(str,[r['frequency_hz'],name,p['raw_voltage_difference_percent'],p['envelope_l2_percent'],p['normalized_wiggle_difference_percent'],p['correlation']])))
             for mode,a in p['arrivals'].items():lines.append(f"{r['frequency_hz']} Hz {name} {mode}: arrival difference {a.get('difference_us')} us; error {a.get('error_percent')}%; reliable={a.get('reliable')}")
-    (out/'all-results.txt').write_text('\n'.join(lines)+'\n');figures(out,cfg);geometry_and_snapshots(out,cfg);convergence_figures(out,summary)
+    (out/'all-results.txt').write_text('\n'.join(lines)+'\n');(figures_runner or figures)(out,cfg);geometry_and_snapshots(out,cfg);convergence_figures(out,summary)
     summary['postprocessing_including_figures_s']=time.perf_counter()-tick;save(out/'all-results.json',summary)
     entries={p.relative_to(out).as_posix():dict(sha256=sha(p),bytes=p.stat().st_size) for p in out.rglob('*') if p.is_file() and p.name!='results-manifest.json'}
     save(out/'results-manifest.json',dict(complete=True,files=entries,automatic_pod_actions=False))

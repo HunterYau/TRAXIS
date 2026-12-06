@@ -47,7 +47,7 @@ def shared_contact(host,body,center,surface):
 
 class CompleteDefectivePlate(UnifiedDefectivePlate):
     """Scalable sparse/extruded assembly; reference equations inherited verbatim."""
-    def __init__(self,host_mesh,body_mesh,host_material,pzt_material,ports,*,fixed=(),quadrature=6,host_budget_bytes=None):
+    def __init__(self,host_mesh,body_mesh,host_material,pzt_material,ports,*,fixed=(),quadrature=6,host_budget_bytes=None,operator_factory=None):
         tick=time.perf_counter();ports=list(ports)
         if not 1<=len(ports)<=16:raise ValueError('One to sixteen explicit physical ports required')
         centers=np.array([p['center_xy_m'] for p in ports],dtype=float)
@@ -57,8 +57,9 @@ class CompleteDefectivePlate(UnifiedDefectivePlate):
             for k,q in enumerate(ports[:j]):
                 if p['surface']==q['surface'] and np.linalg.norm(centers[j]-centers[k])<2*radius-1e-13:raise ValueError('Overlapping same-surface PZTs')
         self.host_mesh=host_mesh;self.body_mesh=body_mesh;self.host_material=host_material;self.pzt_material=pzt_material;self.ports=ports
-        host=ScalableExtrudedOperators(host_mesh,quadrature=quadrature,host_budget_bytes=host_budget_bytes)
-        body=ScalableExtrudedOperators(body_mesh,quadrature=quadrature,host_budget_bytes=host_budget_bytes)
+        factory=operator_factory or ScalableExtrudedOperators
+        host=factory(host_mesh,quadrature=quadrature,host_budget_bytes=host_budget_bytes)
+        body=factory(body_mesh,quadrature=quadrature,host_budget_bytes=host_budget_bytes)
         nh,nb=host.n,body.n;lower=np.flatnonzero(abs(body_mesh.points_m[:,2]-body_mesh.points_m[:,2].min())<1e-14)
         internal=np.setdiff1d(np.arange(nb),lower);nf=len(internal);n=3*nh+3*nf*len(ports)
         hmap=sparse.hstack([sparse.eye(3*nh),sparse.csr_matrix((3*nh,n-3*nh))],format='csr');maps=[];checks=[]

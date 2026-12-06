@@ -116,7 +116,7 @@ def prepare(cfg,out):
     if abs(state['cases'][1]['physical_volume_m3']/state['cases'][0]['physical_volume_m3']-1)>1e-8:raise ArithmeticError('Meshes change physical geometry')
     save(out/'prepared.json',state);return state
 
-def reconstruct(state,out,p=None):
+def reconstruct(state,out,p=None,*,field_reconstructor=None):
     """Recover derived data only, using the ACTUAL integrator forcing."""
     import h5py
     from traxis.defect_scientific_recording import validate_journal
@@ -151,7 +151,7 @@ def reconstruct(state,out,p=None):
                 reconstruct_probes(folder,forcing,1,amp,meta['caps_f'],[0],cfg['recording']['field_interval_s'])
             else:
                 from traxis.defect_accelerated_time import reconstructed_fields
-                reconstructed_fields(folder,physical,forcing,amp,meta['caps_f'],[0],cfg['recording']['field_interval_s'])
+                (field_reconstructor or reconstructed_fields)(folder,physical,forcing,amp,meta['caps_f'],[0],cfg['recording']['field_interval_s'])
         if done and invalid:
             for rel in derived:done['file_sha256'][rel]=sha(folder/rel)
             done['derived_data_recovery_without_propagation']=True;save(done_path,done)

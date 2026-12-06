@@ -89,14 +89,14 @@ def reconstruct_probes(directory,sources,ratio,amplitudes,caps,driven,interval_s
     return dest
 
 
-def figures(run,config):
+def figures(run,config,*,frequencies=None,include_charge=True):
     """Actual saved voltages and node fields, never synthetic full-plate output."""
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     import h5py
     run=Path(run);dest=run/'figures';dest.mkdir(exist_ok=True);meshes=config['meshes'];summary=[]
-    for f in config['frequencies_hz']:
+    for f in (config['frequencies_hz'] if frequencies is None else frequencies):
         fig,axs=plt.subplots(3,2,figsize=(12,10),layout='constrained');signals=[]
         for mesh in meshes:
             with np.load(run/'runs'/mesh['id']/f'{f//1000}khz'/'waveforms.npz') as z:t=z['time_s'];v=z['voltage_v'][:,1]
@@ -142,6 +142,7 @@ def figures(run,config):
                     plt.close(fig)
         finally:
             for h in field_files:h.close()
+    if not include_charge:return
     # Charge is reconstructed from C*V-g.T*u with the declared loading.
     for mesh in meshes:
         with h5py.File(run/'runs'/mesh['id']/'reconstructed-fields.h5') as h:

@@ -68,7 +68,7 @@ class UnifiedDefectivePlate:
         out.report.update(source='Original frozen component maps and constraints, unchanged',physical_transducers=1,full_plate_qualified=False)
         return out
 
-    def _initialize(self,host,body,hmap,maps,components,hm,pm,driven_ports):
+    def _initialize(self,host,body,hmap,maps,components,hm,pm,driven_ports,*,mass_factory=None,group_factory=None):
         tick=time.perf_counter();self.host_tensor=host;self.body_tensor=body;self.hmap=hmap;self.maps=maps;self.components=components;self.n=hmap.shape[1]
         c,e,eps=pm.stress_charge
         if any(np.iscomplexobj(a) for a in (c,e,eps)):raise ValueError('The exact lossless reference requires real material tensors; loss models must use their retained implementation')
@@ -105,8 +105,8 @@ class UnifiedDefectivePlate:
                     if keep.any():regions.append(SimpleNamespace(grid=region.grid[keep],nx=int(keep.sum()),line=region.line,
                         planar=tuple(tuple(a[keep][:,keep] for a in row) for row in region.planar)))
                 filtered.append((SimpleNamespace(n=op.n,regions=regions),rho,mapping))
-            self.mass.append(LeafCondensedMass(ConsistentRegionMass(filtered,len(cols))))
-        self.grouped_mass=group_leaf_inverses(self.mass,self.columns,self.n);self.device=None
+            self.mass.append(LeafCondensedMass(ConsistentRegionMass(filtered,len(cols))) if mass_factory is None else mass_factory(filtered,len(cols)))
+        self.grouped_mass=(group_factory or group_leaf_inverses)(self.mass,self.columns,self.n);self.device=None
         self.report=dict(mechanical_dofs=self.n,electrical_ports=len(maps),full_electrical_interior_dofs=self.bi.shape[1],
             preprocessing_s=time.perf_counter()-tick,full_consistent_mass=True,quadrature=host.quadrature,
             sparse_pzt=True,electrical_batching='Identical PZT factors, one RHS per physical body',exact_leaf_mass=True,

@@ -46,7 +46,7 @@ class TensorReference:
         return out
 
 class CapacitanceReference:
-    def __init__(self,A,xyz,host_nodes,cfg,resolution,*,quadrature=6,max_port=4096,max_setup_bytes=None):
+    def __init__(self,A,xyz,host_nodes,cfg,resolution,*,quadrature=6,max_port=4096,max_setup_bytes=None,array_cache=None):
         import psutil
         tick=time.perf_counter();A=A.tocsr(copy=True);A.eliminate_zeros();self.A=A;self.n=A.shape[0];self.parts=[];self.host_nodes=host_nodes
         axes,centers=background_axes(cfg,resolution);self.background=TensorReference(axes,cfg['host_material']['density_kg_m3'],quadrature);w=cfg['geometry']['patch_halfwidth_m'];label=np.full(self.n,-1,int)
@@ -69,8 +69,12 @@ class CapacitanceReference:
             if A[inside][:,outside].nnz or A[inside][:,np.flatnonzero((label>=0)&(label!=j))].nnz:raise ValueError('Patch elimination would omit an actual mass coupling')
             budget=min(.35*psutil.virtual_memory().available,max_setup_bytes or float('inf'));forecast=len(inside)*len(boundary)*8*3
             if forecast>budget:raise MemoryError('Exact local lift exceeds actual component setup headroom')
-            factor=splu(ii,permc_spec='MMD_AT_PLUS_A');T=np.empty((len(inside),len(boundary)))
-            for start in range(0,len(boundary),32):T[:,start:start+32]=factor.solve(ib[:,start:start+32].toarray())
+            factor=splu(ii,permc_spec='MMD_AT_PLUS_A')
+            def lift():
+                value=np.empty((len(inside),len(boundary)))
+                for start in range(0,len(boundary),32):value[:,start:start+32]=factor.solve(ib[:,start:start+32].toarray())
+                return value
+            T=lift() if array_cache is None else array_cache.array('consistent-mass-lift',[ii,ib],lift)
             local=TensorReference([a[k] for a,k in zip(axes,(nx,ny,nz))],cfg['host_material']['density_kg_m3'],quadrature)
             # Restricted 1-D forms must include endpoint contributions of the
             # original cells, not re-integrate a new shortened interval.
@@ -82,7 +86,7 @@ class CapacitanceReference:
         if len(np.unique(self.boundary))!=len(self.boundary) or len(self.boundary)>max_port:raise MemoryError('Exact port size outside bounded dense-correction contract')
         self.boundary_background=np.ravel_multi_index(grid_indices(xyz[self.boundary],axes).T,self.background.shape);self.boundary_exterior=self.lookup[self.boundary];delta=sparse.block_diag(deltas).toarray();r=len(self.boundary)
         if dense_bytes+8*r*r*10>min(.45*psutil.virtual_memory().available,max_setup_bytes or float('inf')):raise MemoryError('Bounded port setup exceeds actual host headroom')
-        G=self.background.entries(self.boundary_background,self.boundary_background,inverse=True);W=np.eye(r)+delta@G;H=solve(W,delta);asym=float(np.linalg.norm(H-H.T)/max(np.linalg.norm(H),1e-300));self.H=(H+H.T)*.5
+        G=self.background.entries(self.boundary_background,self.boundary_background,inverse=True);W=np.eye(r)+delta@G;H=solve(W,delta) if array_cache is None else array_cache.array('consistent-mass-port',[W,delta],lambda:solve(W,delta));asym=float(np.linalg.norm(H-H.T)/max(np.linalg.norm(H),1e-300));self.H=(H+H.T)*.5
         residual=float(np.linalg.norm(W@self.H-delta)/max(np.linalg.norm(delta),1e-300))
         if max(residual,asym,max(p.lift_residual for p in self.parts))>2e-10:raise ArithmeticError('Exact capacitance correction failed independent algebraic residual')
         self.report=dict(n=self.n,background_n=self.background.n,background_shape=self.background.shape,port_size=r,patch_interior_dofs=[len(p.inside) for p in self.parts],dense_local_lift_bytes=dense_bytes,dense_port_bytes=self.H.nbytes,port_equation_residual=residual,port_symmetry_residual=asym,local_lift_residuals=[p.lift_residual for p in self.parts],preprocessing_s=time.perf_counter()-tick,FP64=True,physical_mass_unchanged=True,retains_all_local_DOFs=True,approximation=False)
@@ -96,6 +100,7 @@ class CapacitanceReference:
         return out[:,0] if one else out
 
 def from_plate(plate,cfg,resolution,**kwargs):
+    if 'array_cache' not in kwargs and hasattr(plate,'setup_cache'):kwargs['array_cache']=plate.setup_cache
     from .defect_substructured_mass import scalar_coordinates
     from .defect_extruded_optimization import ConsistentRegionMass
     from .defect_mass_leaf_research import LeafCondensedMass

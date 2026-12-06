@@ -1,0 +1,64 @@
+{
+  "scope": "Existing 6-mm/512-step saved component renderer test, animations disabled; NOT plate convergence",
+  "source": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\.worktrees\\defect-regional-performance\\outputs\\defect-regional-performance\\run-001\\recording-6mm",
+  "source_field_sha256": "737380ef06a5c836d262350f5e354ff4e7fbb061c82d0f3a8ca744ef27e12e19",
+  "sequential_s": 28.098947299993597,
+  "parallel_s": 15.902966300025582,
+  "speedup": 1.7668997575595942,
+  "png_bitwise": {
+    "charge-component-identical-copy.png": true,
+    "charge-component-original.png": true,
+    "field-component-identical-copy-100000.png": true,
+    "field-component-identical-copy-150000.png": true,
+    "field-component-identical-copy-200000.png": true,
+    "field-component-identical-copy-250000.png": true,
+    "field-component-identical-copy-300000.png": true,
+    "field-component-identical-copy-50000.png": true,
+    "field-component-original-100000.png": true,
+    "field-component-original-150000.png": true,
+    "field-component-original-200000.png": true,
+    "field-component-original-250000.png": true,
+    "field-component-original-300000.png": true,
+    "field-component-original-50000.png": true,
+    "signals-100000.png": true,
+    "signals-150000.png": true,
+    "signals-200000.png": true,
+    "signals-250000.png": true,
+    "signals-300000.png": true,
+    "signals-50000.png": true
+  },
+  "profile": {
+    "workers": 2,
+    "total_s": 15.890572100062855,
+    "frequencies": [
+      {
+        "frequency_hz": 50000,
+        "elapsed_s": 3.76896170002874
+      },
+      {
+        "frequency_hz": 100000,
+        "elapsed_s": 3.710429900093004
+      },
+      {
+        "frequency_hz": 150000,
+        "elapsed_s": 4.713626399985515
+      },
+      {
+        "frequency_hz": 200000,
+        "elapsed_s": 4.605933399987407
+      },
+      {
+        "frequency_hz": 250000,
+        "elapsed_s": 4.780680799973197
+      },
+      {
+        "frequency_hz": 300000,
+        "elapsed_s": 4.774616700015031
+      }
+    ],
+    "scientific_outputs_unchanged": true
+  },
+  "full_plate_transients": 0,
+  "new_component_transients": 0,
+  "RunPod_operations": 0
+}

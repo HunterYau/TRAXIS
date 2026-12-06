@@ -49,7 +49,7 @@ def plan(cfg):
     validate(cfg);N,H=grid(cfg);path=ROOT/'docs/evidence/defect-regional-performance/forecast.json'
     return dict(config=cfg,schedule=[dict(mesh=m['id'],counts=topology_counts(cfg,m),steps=N,H_s=H,operator_actions=2*N) for m in cfg['meshes']],forecast=json.loads(path.read_bytes()) if path.exists() else None,launch_inactive=True,automatic_additional_runs=False,RunPod_operations=0,full_plate_accuracy_verified=False)
 
-def prepare(cfg,out):
+def prepare(cfg,out,*,builder=None):
     from traxis.defect_launch_geometry import build
     from traxis.defect_launch_stability import bound
     from traxis.defect_capacitance_mass import from_plate
@@ -58,6 +58,7 @@ def prepare(cfg,out):
     from traxis.defect_extruded_optimization import sparse_bytes
     from traxis.defect_targeted_gpu import stability_decision
     import psutil
+    if builder is not None:build=builder
     validate(cfg);N,H=grid(cfg);state=dict(config=cfg,manifest=manifest(),profile_sha256=sha(ROOT/cfg['material_profile']),temporal_sha256=sha(ROOT/cfg['temporal_receipt']),N=N,H_s=H,cases=[],full_plate_transients=0,structured_preflight_verified=True)
     if (out/'prepared.json').exists():
         existing=json.loads((out/'prepared.json').read_bytes())
@@ -71,19 +72,22 @@ def prepare(cfg,out):
         if any(a.nnz>np.iinfo(np.int32).max for a in (p.k,p.bi,p.g)):raise MemoryError('Unqualified CSR index range')
         electrical=64*sum(f.nnz for f in p.electrical.factors);device=int(1.35*(mass['device_forecast_bytes']+electrical+mechanical['device_forecast_bytes']+2*sum(sparse_bytes(a) for a in (p.bi,p.g))+p.n*8*50+(N+1)*len(p.maps)*8+R.shape[0]*cfg['recording']['buffer_steps']*8));reconstruction=int(2**np.ceil(np.log2(2*N+1))*32*16*8+R.shape[0]*cfg['recording']['buffer_steps']*24);memory=dict(device_forecast_bytes=device,host_resident_bytes=psutil.Process().memory_info().rss,reconstruction_host_forecast_bytes=reconstruction,qualification='Actual factor dimensions/local inverse nonzeros + 35% allowance, native workspaces checked on destination')
         if device>cfg['device_budget_bytes'] or memory['host_resident_bytes']+reconstruction>cfg['host_budget_bytes']:raise MemoryError('No qualified fit; no resolution or precision reduction')
-        folder=out/'meshes'/mesh['id'];folder.mkdir(parents=True,exist_ok=True);atomic_npz(folder/'mesh.npz',host_points_m=p.host_mesh.points_m,host_cells=p.host_mesh.hexahedra,body_points_m=p.body_mesh.points_m,body_cells=p.body_mesh.hexahedra);state['cases'].append(dict(mesh=mesh['id'],n=p.n,mesh_sha256=sha(folder/'mesh.npz'),stability=certificate,decision=decision,memory=memory,mass=mass,mechanical=mechanical,assembly_s=assembly,stability_screening_s=screen,structured_mass_preprocessing_s=mass_time,physical_volume_m3=p.host_tensor.volume_m3,probe_metadata=meta,partition=part.report,total_preparation_s=time.perf_counter()-tick));save(out/'preparation-checkpoint.json',state);solver.close();p.close();del p,solver,part,ref,R;gc.collect()
+        folder=out/'meshes'/mesh['id'];folder.mkdir(parents=True,exist_ok=True);atomic_npz(folder/'mesh.npz',host_points_m=p.host_mesh.points_m,host_cells=p.host_mesh.hexahedra,body_points_m=p.body_mesh.points_m,body_cells=p.body_mesh.hexahedra);state['cases'].append(dict(mesh=mesh['id'],n=p.n,mesh_sha256=sha(folder/'mesh.npz'),stability=certificate,decision=decision,memory=memory,mass=mass,mechanical=mechanical,assembly_s=assembly,initialization_profile=p.report,stability_screening_s=screen,structured_mass_preprocessing_s=mass_time,physical_volume_m3=p.host_tensor.volume_m3,probe_metadata=meta,partition=part.report,total_preparation_s=time.perf_counter()-tick));save(out/'preparation-checkpoint.json',state);solver.close();p.close();del p,solver,part,ref,R;gc.collect()
     if abs(state['cases'][1]['physical_volume_m3']/state['cases'][0]['physical_volume_m3']-1)>1e-8:raise ArithmeticError('Spatial meshes change physical volume')
     # JSON normalization makes fresh and reused receipts identical (some
     # analytical topology metadata contain tuples before serialization).
     state=json.loads(json.dumps(state));save(out/'prepared.json',state);return state
 
-def execute(state,out):
+def execute(state,out,*,builder=None,reconstructor=None,postprocessor=None):
     import cupy as cp,psutil
     from traxis.defect_launch_geometry import build
     from traxis.defect_complete_solver import CompleteDefectSolver
     from traxis.defect_regional_gpu import RegionalScientificExecution as StructuredScientificExecution
     from examples.defect_complete_study import verify_device
     if not state.get('structured_preflight_verified'):raise ValueError('Structured two-mesh preflight missing')
+    if builder is not None:build=builder
+    reconstruct=reconstructor or previous.reconstruct
+    postprocess=postprocessor or previous.reference.postprocess
     cfg=state['config'];N=state['N'];H=state['H_s'];amp=np.zeros(len(cfg['ports']));amp[0]=cfg['drive_peak_parameter_v'];receipt=json.loads((ROOT/cfg['temporal_receipt']).read_bytes());previous.archived_sources(state,out)
     for mesh,row in zip(cfg['meshes'],state['cases']):
         folder=out/'runs'/mesh['id'];folder.mkdir(parents=True,exist_ok=True)
@@ -96,12 +100,12 @@ def execute(state,out):
         tick=time.perf_counter();p=build(cfg,mesh);solver=CompleteDefectSolver.from_plate(p);part=solver.spatial_partition(fine=np.ones(p.n,bool));impulse=np.zeros(N+1);impulse[1]=1.;engine=StructuredScientificExecution(p,part,H,impulse,amp,row['stability'],configuration=cfg,resolution=mesh,temporal_receipt=receipt,local_backend=selected_local_backend(cfg,mesh),cache=out/'local-mass-cache',ratio=1,recording=cfg,record_directory=folder/'phase-0/science',budget_bytes=cfg['device_budget_bytes']);accepted=engine.stability['integrator_decision'];print('STABILITY ACCEPTED',mesh['id'],'H ns',H*1e9,'score',accepted['score'],'cutoff',accepted['threshold'],'unchanged step',flush=True)
         try:
             with engine.stream:check=verify_device(p,part,engine.operator,1e-10);engine.stream.synchronize()
-            save(folder/'static-gpu.json',check);initialized=time.perf_counter()-tick;backend=engine.operator.owner.report;save(folder/'operator-metadata.json',dict(caps_f=p.cap.tolist(),initialization_s=initialized,ports=cfg['ports'],H_s=H,N=N,actual_backend=backend,integration=cfg['integration'],stability_decision=accepted))
+            save(folder/'static-gpu.json',check);initialized=time.perf_counter()-tick;backend=engine.operator.owner.report;save(folder/'operator-metadata.json',dict(caps_f=p.cap.tolist(),initialization_s=initialized,initialization_profile=p.report,ports=cfg['ports'],H_s=H,N=N,actual_backend=backend,integration=cfg['integration'],stability_decision=accepted))
             with Telemetry(folder/'resource-telemetry.csv'):v,cost=engine.run(folder/'phase-0',execute_full_plate=True,checkpoint_seconds=cfg['checkpoint_seconds'],label=mesh['id'])
             if not cost['complete']:raise ArithmeticError('Incomplete propagation preserved; no acceptance')
         finally:engine.close()
-        stage=time.perf_counter();previous.reconstruct(state,out);checksums={q.relative_to(folder).as_posix():sha(q) for q in folder.rglob('*') if q.is_file() and q.name not in ('complete.json','resource-telemetry.csv')};save(folder/'complete.json',dict(complete=True,manifest=state['manifest'],file_sha256=checksums,initialization_s=initialized,phase_costs=[cost],memory=row['memory'],stability=row['stability'],stability_decision=accepted,actual_backend=backend,caps_f=p.cap.tolist(),solver_configuration=cfg['enabled'],compatible_intact_key=intact_key(cfg,mesh),reconstruction_and_record_processing_s=time.perf_counter()-stage,full_plate_accuracy_not_yet_validated=True));solver.close();p.close();del engine,p,solver,part,v;gc.collect();cp.get_default_memory_pool().free_all_blocks()
-    previous.reconstruct(state,out);previous.reference.postprocess(state,out)
+        stage=time.perf_counter();reconstruct(state,out);checksums={q.relative_to(folder).as_posix():sha(q) for q in folder.rglob('*') if q.is_file() and q.name not in ('complete.json','resource-telemetry.csv')};save(folder/'complete.json',dict(complete=True,manifest=state['manifest'],file_sha256=checksums,initialization_s=initialized,phase_costs=[cost],memory=row['memory'],stability=row['stability'],stability_decision=accepted,actual_backend=backend,caps_f=p.cap.tolist(),solver_configuration=cfg['enabled'],compatible_intact_key=intact_key(cfg,mesh),reconstruction_and_record_processing_s=time.perf_counter()-stage,full_plate_accuracy_not_yet_validated=True));solver.close();p.close();del engine,p,solver,part,v;gc.collect();cp.get_default_memory_pool().free_all_blocks()
+    reconstruct(state,out);postprocess(state,out)
 
 def main():
     def interrupted(signum,frame):raise KeyboardInterrupt('Preserving committed states and scientific recording')

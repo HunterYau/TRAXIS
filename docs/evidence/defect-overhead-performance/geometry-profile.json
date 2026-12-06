@@ -1,0 +1,82 @@
+{
+  "rows": [
+    {
+      "mesh": "coarse",
+      "counts": {
+        "host_nodes": 430211,
+        "pzt_nodes_each": 4005,
+        "mechanical_dofs": 1309857,
+        "host_elements": 42688,
+        "pzt_elements_each": 384,
+        "exterior_max_requested_edge_m": 0.004,
+        "patch_square_edge_m": 0.004375,
+        "count_method": "Exact Euler/topological count for this atlas; verified on actual component mesh"
+      },
+      "geometry_generation_s": 0.7161678000120446,
+      "certificate_screen_s": 0.0202846999745816,
+      "certificate_was_already_cached": true,
+      "cached_screen_s": 0.014390000025741756,
+      "certificate": {
+        "lambda_upper_s2": 1.3102011219635206e+17,
+        "safe_lts2_coarse_cutoff_s": 5.5253655064782045e-09,
+        "uniform_dt_cutoff_s": 5.5253655064782045e-09,
+        "threshold": 4.0,
+        "method": "Complete 81-DOF cD/consistent-mass pencils + checked geometry perturbation enclosure",
+        "unique_element_pencils": 1045,
+        "elements_checked": 43072,
+        "maximum_local_eigen_residual": 3.5464026258300664e-15,
+        "maximum_reuse_inflation": 1.5936807429284272e-11,
+        "preprocessing_s": 7.291371800005436,
+        "cache_reused": true,
+        "numerical_padding_relative": 1e-10,
+        "scope": "Sufficient numerical certificate, not maximal assembled cutoff or interval arithmetic",
+        "automatic_halving": false,
+        "cache_read_s": 0.013997599948197603
+      },
+      "certificate_signature": "e85487ee140549c9f403eacc3efcbb1b354a4716cb2ba021966333066a44843e",
+      "cache_file_sha256": "f9c3bf3c83390b0d32fa23c6b9619fd66368a6f06e18bc94ae4836cbcb7788a9",
+      "host_rss_bytes": 124559360
+    },
+    {
+      "mesh": "fine",
+      "counts": {
+        "host_nodes": 1350051,
+        "pzt_nodes_each": 12439,
+        "mechanical_dofs": 4114125,
+        "host_elements": 143856,
+        "pzt_elements_each": 1296,
+        "exterior_max_requested_edge_m": 0.0026666666666666666,
+        "patch_square_edge_m": 0.002916666666666667,
+        "count_method": "Exact Euler/topological count for this atlas; verified on actual component mesh"
+      },
+      "geometry_generation_s": 1.3342645999509841,
+      "certificate_screen_s": 0.04757439997047186,
+      "certificate_was_already_cached": true,
+      "cached_screen_s": 0.04736209998372942,
+      "certificate": {
+        "lambda_upper_s2": 2.977710516414438e+17,
+        "safe_lts2_coarse_cutoff_s": 3.665124724422383e-09,
+        "uniform_dt_cutoff_s": 3.665124724422383e-09,
+        "threshold": 4.0,
+        "method": "Complete 81-DOF cD/consistent-mass pencils + checked geometry perturbation enclosure",
+        "unique_element_pencils": 2336,
+        "elements_checked": 145152,
+        "maximum_local_eigen_residual": 3.2814184547093228e-15,
+        "maximum_reuse_inflation": 2.3961943540484754e-11,
+        "preprocessing_s": 19.745723300031386,
+        "cache_reused": true,
+        "numerical_padding_relative": 1e-10,
+        "scope": "Sufficient numerical certificate, not maximal assembled cutoff or interval arithmetic",
+        "automatic_halving": false,
+        "cache_read_s": 0.04755209991708398
+      },
+      "certificate_signature": "a6b7d1932deb9fbb1201cd18e2fa69d0d6c127f875862382d959b36ba9f0ff42",
+      "cache_file_sha256": "d660fb55b43ea270d38627a7000696234fd2baa67497241d19e7803883973390",
+      "host_rss_bytes": 168058880
+    }
+  ],
+  "plate_transients": 0,
+  "component_transients": 0,
+  "assembled_plate_matrices": false,
+  "RunPod_operations": 0
+}

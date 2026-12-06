@@ -1,0 +1,73 @@
+{
+  "base_commit": "74ea31a",
+  "branch": "research/defect-overhead-performance",
+  "preexisting_files": 1462,
+  "preexisting_files_byte_unchanged": 1454,
+  "changed_existing_files": {
+    "traxis/defect_capacitance_mass.py": {
+      "before": "c013a6e0365fab8c1e2a785881a23559716c3dafc9925e3db514050c02ff4961",
+      "after": "0523c5963c889c3b4fc1c3af369728b5d1b24964ddb79e37be8598b2565cfa19"
+    },
+    "traxis/defect_complete_layout.py": {
+      "before": "0016cfe0bdc0505698edccee9e52460ffc58cb5bf6449187c971b0705ad989df",
+      "after": "cb0cd093fe186482dd071a09d3105bd0b72dece60655dcb074d05e3b36a9dc9f"
+    },
+    "traxis/defect_plate_unified.py": {
+      "before": "48b4b81179088d09703da3ebaf7c346dec1d98fdae644fa337f4a4dbec8735dc",
+      "after": "babeb4fb42cdf04c9758b1bf97dcfbf8808eb21c3bbf62fc9e3f3bfdf893678e"
+    },
+    "traxis/defect_scalable_assembly.py": {
+      "before": "4445a9686185b63ae07ea3a1722d229477e24d589c26fc72de872a8c0764b41a",
+      "after": "968f40f403daaa66023daf97bf5c4fef81af1294d6403b9e43125dfa397856b3"
+    },
+    "traxis/defect_scientific_post.py": {
+      "before": "fc5e8d0c4c8079c0671a7a03bebde0fce21779ec9b9a0b21ca3d27bd8291b548",
+      "after": "29dddd105eb82ab240a6edafd3aece4cb04853908a775354b33e66314f8f5e9e"
+    },
+    "examples/defect_h100_study.py": {
+      "before": "29944dd77f3b7ca1b77a8887cb75a51d85f1f231a08d7bf0f1953d8234153918",
+      "after": "16d4970aea0ccd90edd8a340133f7417689f52fb00f3fbcd64790408c9f76735"
+    },
+    "examples/defect_optimized_study.py": {
+      "before": "916e141ec26bf83dfd08e02e9d3d2cf0460433690e33da6f4a056e0feb9c72f4",
+      "after": "43aaba92106af129fc6af0d1174b516d978989a2a1bbebb2c84313e33f15474c"
+    },
+    "examples/defect_regional_study.py": {
+      "before": "8cbb2a8d12ca96f526d3db68aea73343d4a3da7e36f41b9355277521d1c683f5",
+      "after": "32ce65fdc055d4d257cb47dd60689593bcda681a69ae891aa241c0fc99b88f85"
+    }
+  },
+  "critical_files_sha256": {
+    "traxis/defect_regional_gpu.py": "8ad2b10f29475b2b678f24b4c61a6bddf224ab6368f4c11dc198bc2b52d23c3f",
+    "traxis/defect_accelerated_gpu.py": "698e81ea54f37c7f6b048160b610abe76076702052e516f61cf8140fa8d638fa",
+    "traxis/defect_accelerated_time.py": "86042b188a7ed9d34419d827c8927d172a8808eecc8f19f7a4f8dee18d067c87",
+    "traxis/defect_accelerated_recording.py": "286dbba84f2bd40ef2de7a132f6a249ef2dbc54db076ee14b61a3f74e34f2ed3",
+    "traxis/defect_scientific_recording.py": "4ab0b6580b1695ac731e7462bca740eef43cca88fc8b7bd5f1bb0f8d6632f652",
+    "traxis/defect_launch_stability.py": "c08d6d0d12ad90a9e770bec092d83723cc5b2dcd0b8fb5eba34d384a2378673a",
+    "traxis/defect_targeted_gpu.py": "f8ec2c6a3605b14aa72b6dff281aad300a353dcedf6e6cbf766095349db2853a",
+    "traxis/local_time.py": "b024e7b5152f6396faeb08dd24905fe143ef06395ac0708596580efffd8e1af5",
+    "traxis/gpu_defect_capacitance_mass.py": "7a10f405c3334209d37515ee1152116dd95ffce23f3a56b8290b3ef7c08a4ee5",
+    "traxis/gpu_blocked_tensor_mass.py": "3cfe606d628a06903b9d589d28fbbb9227403738a0b0847163470122c140a217",
+    "traxis/defect_regular_stencil.py": "14ff49b3089e6f3f2bd218eef3b1284a4ae7c928ff08fbe7e1859df0c2502a9f",
+    "traxis/defect_tensor_lts_research.py": "873136060a9b9d5f6d1496a570ae1b345f03f3ee1e7301d7b3ca3e361f7aaaf6",
+    "traxis/defect_thickness_imex_research.py": "c0a9faf59fcad24a7238df5cc6a87b60ef80f42a4f2f0fda2104fd0db03bb4af"
+  },
+  "all_production_configs_byte_unchanged": true,
+  "all_unified_physical_time_methods_AST_unchanged_except_initialization_hooks": {
+    "__init__": true,
+    "from_component": true,
+    "electric_solve": true,
+    "stiffness": true,
+    "action": true,
+    "drive_force": true,
+    "voltage": true,
+    "harmonic": true,
+    "device_operator": true,
+    "component_trace": true,
+    "close": true
+  },
+  "deleted_files": 0,
+  "other_worktree_files_modified": false,
+  "full_plate_transients": 0,
+  "RunPod_operations": 0
+}
