@@ -1,0 +1,10 @@
+{
+  "local_new_dependency": "nvidia-cufft-cu12==11.4.1.4",
+  "installation_scope": "Ignored outputs/vram/dependencies in this isolated worktree only",
+  "shared_environment_changed": false,
+  "manual_destination_additions": [
+    "nvidia-cufft-cu12==11.4.1.4",
+    "nvidia-cusolver-cu12==11.7.5.82"
+  ],
+  "RunPod_operations": 0
+}

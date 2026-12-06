@@ -1,0 +1,1575 @@
+{
+  "rows": [
+    {
+      "mesh": "coarse",
+      "body_nodes": 4005,
+      "lookup": [
+        801,
+        3
+      ],
+      "count": 1,
+      "method": "native-sparse",
+      "error": 3.091205606139401e-16,
+      "setup_s": 0.605006100027822,
+      "cpu_electrical_setup_s": 0.21810169995296746,
+      "performance": {
+        "seconds": 0.0007457919716835022,
+        "wall_s": 0.0007472656252502929,
+        "samples": [
+          0.0007437760233879089,
+          0.0007625280022621155,
+          0.0007367680072784423,
+          0.0007457919716835022,
+          0.0007798680067062377
+        ],
+        "captured_batch": 4,
+        "operations": 160
+      },
+      "report": {
+        "interior_dofs": 2403,
+        "separated_planar_systems": 3,
+        "retained_all_electrical_modes": true,
+        "factor_nnz": 109164,
+        "eigenbasis_residual": 4.679022465136822e-16,
+        "forecast_bytes": 7242816,
+        "graph_supported": true,
+        "factor_bytes": 4549520,
+        "approximation": false
+      },
+      "device_live_bytes": 4602880
+    },
+    {
+      "mesh": "coarse",
+      "body_nodes": 4005,
+      "lookup": [
+        801,
+        3
+      ],
+      "count": 1,
+      "method": "resident-planes",
+      "error": 5.909865823638502e-16,
+      "setup_s": 0.2795652999775484,
+      "cpu_electrical_setup_s": 0.21810169995296746,
+      "performance": {
+        "seconds": 6.39360025525093e-05,
+        "wall_s": 6.482187382061966e-05,
+        "samples": [
+          6.537599861621857e-05,
+          6.379999965429306e-05,
+          6.39360025525093e-05,
+          6.425599753856659e-05,
+          6.380800157785416e-05
+        ],
+        "captured_batch": 4,
+        "operations": 160
+      },
+      "report": {
+        "backend": "resident separated planar inverse",
+        "batched": false,
+        "split_rhs": false,
+        "nx": 801,
+        "nz": 3,
+        "nrhs": 1,
+        "certificates": [
+          {
+            "residual_one_norm_upper": 1.2926363295171596e-15,
+            "symmetry_relative": 8.77193716653405e-17,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 1.4882986495768185e-15,
+            "symmetry_relative": 1.3929115119569975e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 1.7571112098085861e-15,
+            "symmetry_relative": 1.8328578112723718e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          }
+        ],
+        "inverse_setup_backend": "cpu",
+        "FP64": true,
+        "all_electrical_modes": true,
+        "device_bytes": 15446556,
+        "setup_s": 0.27485769998747855,
+        "implicit_CPU_fallback": false
+      },
+      "device_live_bytes": 15486976
+    },
+    {
+      "mesh": "coarse",
+      "body_nodes": 4005,
+      "lookup": [
+        801,
+        3
+      ],
+      "count": 1,
+      "method": "resident-batched",
+      "error": 5.909865823638502e-16,
+      "setup_s": 0.07213049998972565,
+      "cpu_electrical_setup_s": 0.21810169995296746,
+      "performance": {
+        "seconds": 4.611200094223022e-05,
+        "wall_s": 4.6853125240886584e-05,
+        "samples": [
+          4.6080000698566435e-05,
+          4.57179993391037e-05,
+          4.6303998678922654e-05,
+          4.611200094223022e-05,
+          4.6388998627662656e-05
+        ],
+        "captured_batch": 4,
+        "operations": 160
+      },
+      "report": {
+        "backend": "resident separated planar inverse",
+        "batched": true,
+        "split_rhs": false,
+        "nx": 801,
+        "nz": 3,
+        "nrhs": 1,
+        "certificates": [
+          {
+            "residual_one_norm_upper": 1.2926363295171596e-15,
+            "symmetry_relative": 8.77193716653405e-17,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 1.4882986495768185e-15,
+            "symmetry_relative": 1.3929115119569975e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 1.7571112098085861e-15,
+            "symmetry_relative": 1.8328578112723718e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          }
+        ],
+        "inverse_setup_backend": "cpu",
+        "FP64": true,
+        "all_electrical_modes": true,
+        "device_bytes": 15446556,
+        "setup_s": 0.07189509994350374,
+        "implicit_CPU_fallback": false
+      },
+      "device_live_bytes": 15486976
+    },
+    {
+      "mesh": "coarse",
+      "body_nodes": 4005,
+      "lookup": [
+        801,
+        3
+      ],
+      "count": 1,
+      "method": "resident-columns",
+      "error": 5.909865823638502e-16,
+      "setup_s": 0.07256720005534589,
+      "cpu_electrical_setup_s": 0.21810169995296746,
+      "performance": {
+        "seconds": 6.380800157785416e-05,
+        "wall_s": 6.455937545979396e-05,
+        "samples": [
+          6.486400216817855e-05,
+          6.489600241184234e-05,
+          6.379900127649308e-05,
+          6.377000361680985e-05,
+          6.380800157785416e-05
+        ],
+        "captured_batch": 4,
+        "operations": 160
+      },
+      "report": {
+        "backend": "resident separated planar inverse",
+        "batched": false,
+        "split_rhs": true,
+        "nx": 801,
+        "nz": 3,
+        "nrhs": 1,
+        "certificates": [
+          {
+            "residual_one_norm_upper": 1.2926363295171596e-15,
+            "symmetry_relative": 8.77193716653405e-17,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 1.4882986495768185e-15,
+            "symmetry_relative": 1.3929115119569975e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 1.7571112098085861e-15,
+            "symmetry_relative": 1.8328578112723718e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          }
+        ],
+        "inverse_setup_backend": "cpu",
+        "FP64": true,
+        "all_electrical_modes": true,
+        "device_bytes": 15446556,
+        "setup_s": 0.07236730004660785,
+        "implicit_CPU_fallback": false
+      },
+      "device_live_bytes": 15486976
+    },
+    {
+      "mesh": "coarse",
+      "body_nodes": 4005,
+      "lookup": [
+        801,
+        3
+      ],
+      "count": 2,
+      "method": "native-sparse",
+      "error": 2.924997545395216e-16,
+      "setup_s": 0.008168299915269017,
+      "cpu_electrical_setup_s": 0.21810169995296746,
+      "performance": {
+        "seconds": 0.0006459199786186218,
+        "wall_s": 0.0006472406239481643,
+        "samples": [
+          0.0006382399797439575,
+          0.0006459199786186218,
+          0.0006471300125122071,
+          0.0006464639902114868,
+          0.0006309440135955811
+        ],
+        "captured_batch": 4,
+        "operations": 160
+      },
+      "report": {
+        "interior_dofs": 2403,
+        "separated_planar_systems": 3,
+        "retained_all_electrical_modes": true,
+        "factor_nnz": 109164,
+        "eigenbasis_residual": 4.679022465136822e-16,
+        "forecast_bytes": 7499136,
+        "graph_supported": true,
+        "factor_bytes": 4722536,
+        "approximation": false
+      },
+      "device_live_bytes": 4814848
+    },
+    {
+      "mesh": "coarse",
+      "body_nodes": 4005,
+      "lookup": [
+        801,
+        3
+      ],
+      "count": 2,
+      "method": "resident-planes",
+      "error": 1.0080713440638946e-15,
+      "setup_s": 0.07298100006300956,
+      "cpu_electrical_setup_s": 0.21810169995296746,
+      "performance": {
+        "seconds": 0.0007685120105743408,
+        "wall_s": 0.0007693843726883642,
+        "samples": [
+          0.0007685120105743408,
+          0.0007902399897575378,
+          0.0007616639733314514,
+          0.0007616180181503296,
+          0.0007689200043678283
+        ],
+        "captured_batch": 4,
+        "operations": 160
+      },
+      "report": {
+        "backend": "resident separated planar inverse",
+        "batched": false,
+        "split_rhs": false,
+        "nx": 801,
+        "nz": 3,
+        "nrhs": 2,
+        "certificates": [
+          {
+            "residual_one_norm_upper": 1.2926363295171596e-15,
+            "symmetry_relative": 8.77193716653405e-17,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 1.4882986495768185e-15,
+            "symmetry_relative": 1.3929115119569975e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 1.7571112098085861e-15,
+            "symmetry_relative": 1.8328578112723718e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          }
+        ],
+        "inverse_setup_backend": "cpu",
+        "FP64": true,
+        "all_electrical_modes": true,
+        "device_bytes": 15485004,
+        "setup_s": 0.07278769998811185,
+        "implicit_CPU_fallback": false
+      },
+      "device_live_bytes": 15564800
+    },
+    {
+      "mesh": "coarse",
+      "body_nodes": 4005,
+      "lookup": [
+        801,
+        3
+      ],
+      "count": 2,
+      "method": "resident-batched",
+      "error": 1.0080713440638946e-15,
+      "setup_s": 0.10962999996263534,
+      "cpu_electrical_setup_s": 0.21810169995296746,
+      "performance": {
+        "seconds": 0.0010143359899520874,
+        "wall_s": 0.0010157124997931533,
+        "samples": [
+          0.001007040023803711,
+          0.0010143359899520874,
+          0.0010385279655456543,
+          0.0010071630477905273,
+          0.0010367039442062379
+        ],
+        "captured_batch": 4,
+        "operations": 160
+      },
+      "report": {
+        "backend": "resident separated planar inverse",
+        "batched": true,
+        "split_rhs": false,
+        "nx": 801,
+        "nz": 3,
+        "nrhs": 2,
+        "certificates": [
+          {
+            "residual_one_norm_upper": 1.2926363295171596e-15,
+            "symmetry_relative": 8.77193716653405e-17,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 1.4882986495768185e-15,
+            "symmetry_relative": 1.3929115119569975e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 1.7571112098085861e-15,
+            "symmetry_relative": 1.8328578112723718e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          }
+        ],
+        "inverse_setup_backend": "cpu",
+        "FP64": true,
+        "all_electrical_modes": true,
+        "device_bytes": 15485004,
+        "setup_s": 0.10936070000752807,
+        "implicit_CPU_fallback": false
+      },
+      "device_live_bytes": 15564800
+    },
+    {
+      "mesh": "coarse",
+      "body_nodes": 4005,
+      "lookup": [
+        801,
+        3
+      ],
+      "count": 2,
+      "method": "resident-columns",
+      "error": 5.932747898188749e-16,
+      "setup_s": 0.12255490000825375,
+      "cpu_electrical_setup_s": 0.21810169995296746,
+      "performance": {
+        "seconds": 0.00012241999804973603,
+        "wall_s": 0.00012341875117272139,
+        "samples": [
+          0.00012398599833250045,
+          0.00012230399996042253,
+          0.00012239699810743333,
+          0.00012241999804973603,
+          0.0001232919991016388
+        ],
+        "captured_batch": 4,
+        "operations": 160
+      },
+      "report": {
+        "backend": "resident separated planar inverse",
+        "batched": false,
+        "split_rhs": true,
+        "nx": 801,
+        "nz": 3,
+        "nrhs": 2,
+        "certificates": [
+          {
+            "residual_one_norm_upper": 1.2926363295171596e-15,
+            "symmetry_relative": 8.77193716653405e-17,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 1.4882986495768185e-15,
+            "symmetry_relative": 1.3929115119569975e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 1.7571112098085861e-15,
+            "symmetry_relative": 1.8328578112723718e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          }
+        ],
+        "inverse_setup_backend": "cpu",
+        "FP64": true,
+        "all_electrical_modes": true,
+        "device_bytes": 15485004,
+        "setup_s": 0.12226619990542531,
+        "implicit_CPU_fallback": false
+      },
+      "device_live_bytes": 15564800
+    },
+    {
+      "mesh": "coarse",
+      "body_nodes": 4005,
+      "lookup": [
+        801,
+        3
+      ],
+      "count": 2,
+      "method": "resident-gpu-setup",
+      "error": 6.506558844783836e-16,
+      "setup_s": 0.4478292000712827,
+      "cpu_electrical_setup_s": 0.21810169995296746,
+      "performance": {
+        "seconds": 0.0001225920021533966,
+        "wall_s": 0.00012374687503324822,
+        "samples": [
+          0.00012335199862718583,
+          0.00012226399779319763,
+          0.0001225920021533966,
+          0.0001223680004477501,
+          0.00012341199815273286
+        ],
+        "captured_batch": 4,
+        "operations": 160
+      },
+      "report": {
+        "backend": "resident separated planar inverse",
+        "batched": false,
+        "split_rhs": true,
+        "nx": 801,
+        "nz": 3,
+        "nrhs": 2,
+        "certificates": [
+          {
+            "residual_one_norm_upper": 1.6626405096353743e-15,
+            "symmetry_relative": 8.31480850079918e-17,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 3.0783321874302687e-15,
+            "symmetry_relative": 1.3370659818866031e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 3.3260863858004905e-15,
+            "symmetry_relative": 1.6989180492918833e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          }
+        ],
+        "inverse_setup_backend": "gpu",
+        "FP64": true,
+        "all_electrical_modes": true,
+        "device_bytes": 15485004,
+        "setup_s": 0.4475425999844447,
+        "implicit_CPU_fallback": false
+      },
+      "device_live_bytes": 15564800
+    },
+    {
+      "mesh": "coarse",
+      "body_nodes": 4005,
+      "lookup": [
+        801,
+        3
+      ],
+      "count": 8,
+      "method": "native-sparse",
+      "error": 3.0100335331780465e-16,
+      "setup_s": 0.0117208999581635,
+      "cpu_electrical_setup_s": 0.21810169995296746,
+      "performance": {
+        "seconds": 0.000733618974685669,
+        "wall_s": 0.0007347406244662125,
+        "samples": [
+          0.0007312319874763489,
+          0.0007405760288238525,
+          0.0007590720057487488,
+          0.000733618974685669,
+          0.0007334719896316529
+        ],
+        "captured_batch": 4,
+        "operations": 160
+      },
+      "report": {
+        "interior_dofs": 2403,
+        "separated_planar_systems": 3,
+        "retained_all_electrical_modes": true,
+        "factor_nnz": 109164,
+        "eigenbasis_residual": 4.679022465136822e-16,
+        "forecast_bytes": 9037056,
+        "graph_supported": true,
+        "factor_bytes": 5760632,
+        "approximation": false
+      },
+      "device_live_bytes": 6082048
+    },
+    {
+      "mesh": "coarse",
+      "body_nodes": 4005,
+      "lookup": [
+        801,
+        3
+      ],
+      "count": 8,
+      "method": "resident-planes",
+      "error": 4.873174167379229e-16,
+      "setup_s": 0.12169269996229559,
+      "cpu_electrical_setup_s": 0.21810169995296746,
+      "performance": {
+        "seconds": 0.0007442770004272461,
+        "wall_s": 0.00074562500230968,
+        "samples": [
+          0.0007730240225791932,
+          0.000761788010597229,
+          0.0007431039810180664,
+          0.0007442770004272461,
+          0.0007343680262565613
+        ],
+        "captured_batch": 4,
+        "operations": 160
+      },
+      "report": {
+        "backend": "resident separated planar inverse",
+        "batched": false,
+        "split_rhs": false,
+        "nx": 801,
+        "nz": 3,
+        "nrhs": 8,
+        "certificates": [
+          {
+            "residual_one_norm_upper": 1.2926363295171596e-15,
+            "symmetry_relative": 8.77193716653405e-17,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 1.4882986495768185e-15,
+            "symmetry_relative": 1.3929115119569975e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 1.7571112098085861e-15,
+            "symmetry_relative": 1.8328578112723718e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          }
+        ],
+        "inverse_setup_backend": "cpu",
+        "FP64": true,
+        "all_electrical_modes": true,
+        "device_bytes": 15715692,
+        "setup_s": 0.12142610002774745,
+        "implicit_CPU_fallback": false
+      },
+      "device_live_bytes": 16025600
+    },
+    {
+      "mesh": "coarse",
+      "body_nodes": 4005,
+      "lookup": [
+        801,
+        3
+      ],
+      "count": 8,
+      "method": "resident-batched",
+      "error": 1.0085778942357126e-15,
+      "setup_s": 0.11538640002254397,
+      "cpu_electrical_setup_s": 0.21810169995296746,
+      "performance": {
+        "seconds": 0.001015705943107605,
+        "wall_s": 0.0010169312517973594,
+        "samples": [
+          0.0010247039794921875,
+          0.0010365760326385498,
+          0.0010085760354995729,
+          0.001015705943107605,
+          0.0010085439682006837
+        ],
+        "captured_batch": 4,
+        "operations": 160
+      },
+      "report": {
+        "backend": "resident separated planar inverse",
+        "batched": true,
+        "split_rhs": false,
+        "nx": 801,
+        "nz": 3,
+        "nrhs": 8,
+        "certificates": [
+          {
+            "residual_one_norm_upper": 1.2926363295171596e-15,
+            "symmetry_relative": 8.77193716653405e-17,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 1.4882986495768185e-15,
+            "symmetry_relative": 1.3929115119569975e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 1.7571112098085861e-15,
+            "symmetry_relative": 1.8328578112723718e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          }
+        ],
+        "inverse_setup_backend": "cpu",
+        "FP64": true,
+        "all_electrical_modes": true,
+        "device_bytes": 15715692,
+        "setup_s": 0.11512380000203848,
+        "implicit_CPU_fallback": false
+      },
+      "device_live_bytes": 16025600
+    },
+    {
+      "mesh": "coarse",
+      "body_nodes": 4005,
+      "lookup": [
+        801,
+        3
+      ],
+      "count": 8,
+      "method": "resident-columns",
+      "error": 6.053024989855499e-16,
+      "setup_s": 0.12528709997422993,
+      "cpu_electrical_setup_s": 0.21810169995296746,
+      "performance": {
+        "seconds": 0.000495168000459671,
+        "wall_s": 0.000496353124617599,
+        "samples": [
+          0.00048668798804283144,
+          0.000496288001537323,
+          0.000495168000459671,
+          0.0004787749946117401,
+          0.0005029640197753906
+        ],
+        "captured_batch": 4,
+        "operations": 160
+      },
+      "report": {
+        "backend": "resident separated planar inverse",
+        "batched": false,
+        "split_rhs": true,
+        "nx": 801,
+        "nz": 3,
+        "nrhs": 8,
+        "certificates": [
+          {
+            "residual_one_norm_upper": 1.2926363295171596e-15,
+            "symmetry_relative": 8.77193716653405e-17,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 1.4882986495768185e-15,
+            "symmetry_relative": 1.3929115119569975e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 1.7571112098085861e-15,
+            "symmetry_relative": 1.8328578112723718e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          }
+        ],
+        "inverse_setup_backend": "cpu",
+        "FP64": true,
+        "all_electrical_modes": true,
+        "device_bytes": 15715692,
+        "setup_s": 0.12494090001564473,
+        "implicit_CPU_fallback": false
+      },
+      "device_live_bytes": 16025600
+    },
+    {
+      "mesh": "fine",
+      "body_nodes": 12439,
+      "lookup": [
+        1777,
+        5
+      ],
+      "count": 1,
+      "method": "native-sparse",
+      "error": 3.0740699669364714e-16,
+      "setup_s": 0.035493999952450395,
+      "cpu_electrical_setup_s": 0.6018650999758393,
+      "performance": {
+        "seconds": 0.001323575973510742,
+        "wall_s": 0.0013251937525637913,
+        "samples": [
+          0.0013071680068969726,
+          0.0013470720052719115,
+          0.0012995200157165528,
+          0.0013745540380477904,
+          0.001323575973510742
+        ],
+        "captured_batch": 4,
+        "operations": 160
+      },
+      "report": {
+        "interior_dofs": 8885,
+        "separated_planar_systems": 5,
+        "retained_all_electrical_modes": true,
+        "factor_nnz": 462320,
+        "eigenbasis_residual": 5.019654545572479e-16,
+        "forecast_bytes": 30384576,
+        "graph_supported": true,
+        "factor_bytes": 19005328,
+        "approximation": false
+      },
+      "device_live_bytes": 19186688
+    },
+    {
+      "mesh": "fine",
+      "body_nodes": 12439,
+      "lookup": [
+        1777,
+        5
+      ],
+      "count": 1,
+      "method": "resident-planes",
+      "error": 4.737597219422997e-16,
+      "setup_s": 1.0835929000750184,
+      "cpu_electrical_setup_s": 0.6018650999758393,
+      "performance": {
+        "seconds": 0.00035657599568367004,
+        "wall_s": 0.0003576749986677896,
+        "samples": [
+          0.00035657599568367004,
+          0.00035487499833106997,
+          0.0003679940104484558,
+          0.0003663319945335388,
+          0.00035497599840164185
+        ],
+        "captured_batch": 4,
+        "operations": 160
+      },
+      "report": {
+        "backend": "resident separated planar inverse",
+        "batched": false,
+        "split_rhs": false,
+        "nx": 1777,
+        "nz": 5,
+        "nrhs": 1,
+        "certificates": [
+          {
+            "residual_one_norm_upper": 1.7262897049466816e-15,
+            "symmetry_relative": 9.317381417765865e-17,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 1.8232907717020648e-15,
+            "symmetry_relative": 1.1817089942361066e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 2.0669851853829917e-15,
+            "symmetry_relative": 1.600068279250173e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 2.0872113212297647e-15,
+            "symmetry_relative": 1.809523782989417e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 2.2574682759402436e-15,
+            "symmetry_relative": 1.901036888016939e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          }
+        ],
+        "inverse_setup_backend": "cpu",
+        "FP64": true,
+        "all_electrical_modes": true,
+        "device_bytes": 126487060,
+        "setup_s": 1.0824860000284389,
+        "implicit_CPU_fallback": false
+      },
+      "device_live_bytes": 126630400
+    },
+    {
+      "mesh": "fine",
+      "body_nodes": 12439,
+      "lookup": [
+        1777,
+        5
+      ],
+      "count": 1,
+      "method": "resident-batched",
+      "error": 7.412662402396239e-16,
+      "setup_s": 1.0671474999981,
+      "cpu_electrical_setup_s": 0.6018650999758393,
+      "performance": {
+        "seconds": 0.0004765090048313141,
+        "wall_s": 0.00047797812294447795,
+        "samples": [
+          0.00045103999972343444,
+          0.00045206400752067567,
+          0.00048697200417518614,
+          0.0005059840083122254,
+          0.0004765090048313141
+        ],
+        "captured_batch": 4,
+        "operations": 160
+      },
+      "report": {
+        "backend": "resident separated planar inverse",
+        "batched": true,
+        "split_rhs": false,
+        "nx": 1777,
+        "nz": 5,
+        "nrhs": 1,
+        "certificates": [
+          {
+            "residual_one_norm_upper": 1.7262897049466816e-15,
+            "symmetry_relative": 9.317381417765865e-17,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 1.8232907717020648e-15,
+            "symmetry_relative": 1.1817089942361066e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 2.0669851853829917e-15,
+            "symmetry_relative": 1.600068279250173e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 2.0872113212297647e-15,
+            "symmetry_relative": 1.809523782989417e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 2.2574682759402436e-15,
+            "symmetry_relative": 1.901036888016939e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          }
+        ],
+        "inverse_setup_backend": "cpu",
+        "FP64": true,
+        "all_electrical_modes": true,
+        "device_bytes": 126487060,
+        "setup_s": 1.0660043000243604,
+        "implicit_CPU_fallback": false
+      },
+      "device_live_bytes": 126630400
+    },
+    {
+      "mesh": "fine",
+      "body_nodes": 12439,
+      "lookup": [
+        1777,
+        5
+      ],
+      "count": 1,
+      "method": "resident-columns",
+      "error": 4.737597219422997e-16,
+      "setup_s": 1.0734644999029115,
+      "cpu_electrical_setup_s": 0.6018650999758393,
+      "performance": {
+        "seconds": 0.0005207359790802002,
+        "wall_s": 0.00052212812443031,
+        "samples": [
+          0.0005024639964103699,
+          0.0005028160214424133,
+          0.0005495359897613525,
+          0.0005325760245323181,
+          0.0005207359790802002
+        ],
+        "captured_batch": 4,
+        "operations": 160
+      },
+      "report": {
+        "backend": "resident separated planar inverse",
+        "batched": false,
+        "split_rhs": true,
+        "nx": 1777,
+        "nz": 5,
+        "nrhs": 1,
+        "certificates": [
+          {
+            "residual_one_norm_upper": 1.7262897049466816e-15,
+            "symmetry_relative": 9.317381417765865e-17,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 1.8232907717020648e-15,
+            "symmetry_relative": 1.1817089942361066e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 2.0669851853829917e-15,
+            "symmetry_relative": 1.600068279250173e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 2.0872113212297647e-15,
+            "symmetry_relative": 1.809523782989417e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 2.2574682759402436e-15,
+            "symmetry_relative": 1.901036888016939e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          }
+        ],
+        "inverse_setup_backend": "cpu",
+        "FP64": true,
+        "all_electrical_modes": true,
+        "device_bytes": 126487060,
+        "setup_s": 1.0723421999718994,
+        "implicit_CPU_fallback": false
+      },
+      "device_live_bytes": 126630400
+    },
+    {
+      "mesh": "fine",
+      "body_nodes": 12439,
+      "lookup": [
+        1777,
+        5
+      ],
+      "count": 2,
+      "method": "native-sparse",
+      "error": 3.305005084895201e-16,
+      "setup_s": 0.04392990004271269,
+      "cpu_electrical_setup_s": 0.6018650999758393,
+      "performance": {
+        "seconds": 0.0013233280181884765,
+        "wall_s": 0.001324912500422215,
+        "samples": [
+          0.0017766400575637818,
+          0.0013082560300827027,
+          0.0013257149457931519,
+          0.0013233280181884765,
+          0.0012999659776687623
+        ],
+        "captured_batch": 4,
+        "operations": 160
+      },
+      "report": {
+        "interior_dofs": 8885,
+        "separated_planar_systems": 5,
+        "retained_all_electrical_modes": true,
+        "factor_nnz": 462320,
+        "eigenbasis_residual": 5.019654545572479e-16,
+        "forecast_bytes": 31180672,
+        "graph_supported": true,
+        "factor_bytes": 19645048,
+        "approximation": false
+      },
+      "device_live_bytes": 19969536
+    },
+    {
+      "mesh": "fine",
+      "body_nodes": 12439,
+      "lookup": [
+        1777,
+        5
+      ],
+      "count": 2,
+      "method": "resident-planes",
+      "error": 6.689237894411334e-16,
+      "setup_s": 1.0810497000347823,
+      "cpu_electrical_setup_s": 0.6018650999758393,
+      "performance": {
+        "seconds": 0.0004683200120925903,
+        "wall_s": 0.0004695343741332181,
+        "samples": [
+          0.0004675520062446594,
+          0.0004665600061416626,
+          0.000474592000246048,
+          0.0004969600141048431,
+          0.0004683200120925903
+        ],
+        "captured_batch": 4,
+        "operations": 160
+      },
+      "report": {
+        "backend": "resident separated planar inverse",
+        "batched": false,
+        "split_rhs": false,
+        "nx": 1777,
+        "nz": 5,
+        "nrhs": 2,
+        "certificates": [
+          {
+            "residual_one_norm_upper": 1.7262897049466816e-15,
+            "symmetry_relative": 9.317381417765865e-17,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 1.8232907717020648e-15,
+            "symmetry_relative": 1.1817089942361066e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 2.0669851853829917e-15,
+            "symmetry_relative": 1.600068279250173e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 2.0872113212297647e-15,
+            "symmetry_relative": 1.809523782989417e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 2.2574682759402436e-15,
+            "symmetry_relative": 1.901036888016939e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          }
+        ],
+        "inverse_setup_backend": "cpu",
+        "FP64": true,
+        "all_electrical_modes": true,
+        "device_bytes": 126629220,
+        "setup_s": 1.08027359994594,
+        "implicit_CPU_fallback": false
+      },
+      "device_live_bytes": 126915072
+    },
+    {
+      "mesh": "fine",
+      "body_nodes": 12439,
+      "lookup": [
+        1777,
+        5
+      ],
+      "count": 2,
+      "method": "resident-batched",
+      "error": 1.267682771110308e-15,
+      "setup_s": 1.0801694999681786,
+      "cpu_electrical_setup_s": 0.6018650999758393,
+      "performance": {
+        "seconds": 0.004478079795837402,
+        "wall_s": 0.004480128125578631,
+        "samples": [
+          0.004461534023284912,
+          0.004478079795837402,
+          0.0045669121742248535,
+          0.00446233606338501,
+          0.004479328155517578
+        ],
+        "captured_batch": 4,
+        "operations": 160
+      },
+      "report": {
+        "backend": "resident separated planar inverse",
+        "batched": true,
+        "split_rhs": false,
+        "nx": 1777,
+        "nz": 5,
+        "nrhs": 2,
+        "certificates": [
+          {
+            "residual_one_norm_upper": 1.7262897049466816e-15,
+            "symmetry_relative": 9.317381417765865e-17,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 1.8232907717020648e-15,
+            "symmetry_relative": 1.1817089942361066e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 2.0669851853829917e-15,
+            "symmetry_relative": 1.600068279250173e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 2.0872113212297647e-15,
+            "symmetry_relative": 1.809523782989417e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 2.2574682759402436e-15,
+            "symmetry_relative": 1.901036888016939e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          }
+        ],
+        "inverse_setup_backend": "cpu",
+        "FP64": true,
+        "all_electrical_modes": true,
+        "device_bytes": 126629220,
+        "setup_s": 1.0791053000139073,
+        "implicit_CPU_fallback": false
+      },
+      "device_live_bytes": 126915072
+    },
+    {
+      "mesh": "fine",
+      "body_nodes": 12439,
+      "lookup": [
+        1777,
+        5
+      ],
+      "count": 2,
+      "method": "resident-columns",
+      "error": 4.886597243730938e-16,
+      "setup_s": 1.0770429000258446,
+      "cpu_electrical_setup_s": 0.6018650999758393,
+      "performance": {
+        "seconds": 0.0007126709818840027,
+        "wall_s": 0.0007138093751564156,
+        "samples": [
+          0.0007437750101089478,
+          0.0007068160176277161,
+          0.0007126709818840027,
+          0.0007434560060501098,
+          0.0007067840099334717
+        ],
+        "captured_batch": 4,
+        "operations": 160
+      },
+      "report": {
+        "backend": "resident separated planar inverse",
+        "batched": false,
+        "split_rhs": true,
+        "nx": 1777,
+        "nz": 5,
+        "nrhs": 2,
+        "certificates": [
+          {
+            "residual_one_norm_upper": 1.7262897049466816e-15,
+            "symmetry_relative": 9.317381417765865e-17,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 1.8232907717020648e-15,
+            "symmetry_relative": 1.1817089942361066e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 2.0669851853829917e-15,
+            "symmetry_relative": 1.600068279250173e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 2.0872113212297647e-15,
+            "symmetry_relative": 1.809523782989417e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 2.2574682759402436e-15,
+            "symmetry_relative": 1.901036888016939e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          }
+        ],
+        "inverse_setup_backend": "cpu",
+        "FP64": true,
+        "all_electrical_modes": true,
+        "device_bytes": 126629220,
+        "setup_s": 1.0758618999971077,
+        "implicit_CPU_fallback": false
+      },
+      "device_live_bytes": 126915072
+    },
+    {
+      "mesh": "fine",
+      "body_nodes": 12439,
+      "lookup": [
+        1777,
+        5
+      ],
+      "count": 2,
+      "method": "resident-gpu-setup",
+      "error": 5.128237797990401e-16,
+      "setup_s": 0.9374044999713078,
+      "cpu_electrical_setup_s": 0.6018650999758393,
+      "performance": {
+        "seconds": 0.0007075200080871582,
+        "wall_s": 0.0007088250022206921,
+        "samples": [
+          0.0007174999713897705,
+          0.000707518994808197,
+          0.0007140160202980041,
+          0.0007065510153770447,
+          0.0007075200080871582
+        ],
+        "captured_batch": 4,
+        "operations": 160
+      },
+      "report": {
+        "backend": "resident separated planar inverse",
+        "batched": false,
+        "split_rhs": true,
+        "nx": 1777,
+        "nz": 5,
+        "nrhs": 2,
+        "certificates": [
+          {
+            "residual_one_norm_upper": 2.036363151276092e-15,
+            "symmetry_relative": 8.233783623469703e-17,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 2.215974485279104e-15,
+            "symmetry_relative": 1.0204608916426661e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 3.9176285813168045e-15,
+            "symmetry_relative": 1.3611854818140996e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 3.1478736456596713e-15,
+            "symmetry_relative": 1.596858458475823e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 3.294572968920396e-15,
+            "symmetry_relative": 1.7149821468241774e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          }
+        ],
+        "inverse_setup_backend": "gpu",
+        "FP64": true,
+        "all_electrical_modes": true,
+        "device_bytes": 126629220,
+        "setup_s": 0.9362031000200659,
+        "implicit_CPU_fallback": false
+      },
+      "device_live_bytes": 126915072
+    },
+    {
+      "mesh": "fine",
+      "body_nodes": 12439,
+      "lookup": [
+        1777,
+        5
+      ],
+      "count": 8,
+      "method": "native-sparse",
+      "error": 3.2968309234007166e-16,
+      "setup_s": 0.032689299900084734,
+      "cpu_electrical_setup_s": 0.6018650999758393,
+      "performance": {
+        "seconds": 0.00165065598487854,
+        "wall_s": 0.0016524812490388285,
+        "samples": [
+          0.001638815999031067,
+          0.001668856978416443,
+          0.0016550990343093873,
+          0.00165065598487854,
+          0.0016441279649734497
+        ],
+        "captured_batch": 4,
+        "operations": 160
+      },
+      "report": {
+        "interior_dofs": 8885,
+        "separated_planar_systems": 5,
+        "retained_all_electrical_modes": true,
+        "factor_nnz": 462320,
+        "eigenbasis_residual": 5.019654545572479e-16,
+        "forecast_bytes": 35957248,
+        "graph_supported": true,
+        "factor_bytes": 23483368,
+        "approximation": false
+      },
+      "device_live_bytes": 24660992
+    },
+    {
+      "mesh": "fine",
+      "body_nodes": 12439,
+      "lookup": [
+        1777,
+        5
+      ],
+      "count": 8,
+      "method": "resident-planes",
+      "error": 6.281923941968526e-16,
+      "setup_s": 1.0682463999837637,
+      "cpu_electrical_setup_s": 0.6018650999758393,
+      "performance": {
+        "seconds": 0.0011098560094833375,
+        "wall_s": 0.0011113718755950686,
+        "samples": [
+          0.001081055998802185,
+          0.0010894720554351807,
+          0.0011190060377120972,
+          0.0011373120546340943,
+          0.0011098560094833375
+        ],
+        "captured_batch": 4,
+        "operations": 160
+      },
+      "report": {
+        "backend": "resident separated planar inverse",
+        "batched": false,
+        "split_rhs": false,
+        "nx": 1777,
+        "nz": 5,
+        "nrhs": 8,
+        "certificates": [
+          {
+            "residual_one_norm_upper": 1.7262897049466816e-15,
+            "symmetry_relative": 9.317381417765865e-17,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 1.8232907717020648e-15,
+            "symmetry_relative": 1.1817089942361066e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 2.0669851853829917e-15,
+            "symmetry_relative": 1.600068279250173e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 2.0872113212297647e-15,
+            "symmetry_relative": 1.809523782989417e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 2.2574682759402436e-15,
+            "symmetry_relative": 1.901036888016939e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          }
+        ],
+        "inverse_setup_backend": "cpu",
+        "FP64": true,
+        "all_electrical_modes": true,
+        "device_bytes": 127482180,
+        "setup_s": 1.0671148000983521,
+        "implicit_CPU_fallback": false
+      },
+      "device_live_bytes": 128621056
+    },
+    {
+      "mesh": "fine",
+      "body_nodes": 12439,
+      "lookup": [
+        1777,
+        5
+      ],
+      "count": 8,
+      "method": "resident-batched",
+      "error": 1.2955531744897215e-15,
+      "setup_s": 1.0646415998926386,
+      "cpu_electrical_setup_s": 0.6018650999758393,
+      "performance": {
+        "seconds": 0.004533010959625244,
+        "wall_s": 0.004534737501671771,
+        "samples": [
+          0.004542592048645019,
+          0.004533010959625244,
+          0.004504703998565674,
+          0.004537534236907959,
+          0.004512637138366699
+        ],
+        "captured_batch": 4,
+        "operations": 160
+      },
+      "report": {
+        "backend": "resident separated planar inverse",
+        "batched": true,
+        "split_rhs": false,
+        "nx": 1777,
+        "nz": 5,
+        "nrhs": 8,
+        "certificates": [
+          {
+            "residual_one_norm_upper": 1.7262897049466816e-15,
+            "symmetry_relative": 9.317381417765865e-17,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 1.8232907717020648e-15,
+            "symmetry_relative": 1.1817089942361066e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 2.0669851853829917e-15,
+            "symmetry_relative": 1.600068279250173e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 2.0872113212297647e-15,
+            "symmetry_relative": 1.809523782989417e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 2.2574682759402436e-15,
+            "symmetry_relative": 1.901036888016939e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          }
+        ],
+        "inverse_setup_backend": "cpu",
+        "FP64": true,
+        "all_electrical_modes": true,
+        "device_bytes": 127482180,
+        "setup_s": 1.06348670006264,
+        "implicit_CPU_fallback": false
+      },
+      "device_live_bytes": 128621056
+    },
+    {
+      "mesh": "fine",
+      "body_nodes": 12439,
+      "lookup": [
+        1777,
+        5
+      ],
+      "count": 8,
+      "method": "resident-columns",
+      "error": 4.845809383771968e-16,
+      "setup_s": 1.081558599951677,
+      "cpu_electrical_setup_s": 0.6018650999758393,
+      "performance": {
+        "seconds": 0.0028674190044403075,
+        "wall_s": 0.002869199997803662,
+        "samples": [
+          0.002892064094543457,
+          0.00291343092918396,
+          0.0028487040996551514,
+          0.0028674190044403075,
+          0.0028166399002075193
+        ],
+        "captured_batch": 4,
+        "operations": 160
+      },
+      "report": {
+        "backend": "resident separated planar inverse",
+        "batched": false,
+        "split_rhs": true,
+        "nx": 1777,
+        "nz": 5,
+        "nrhs": 8,
+        "certificates": [
+          {
+            "residual_one_norm_upper": 1.7262897049466816e-15,
+            "symmetry_relative": 9.317381417765865e-17,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 1.8232907717020648e-15,
+            "symmetry_relative": 1.1817089942361066e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 2.0669851853829917e-15,
+            "symmetry_relative": 1.600068279250173e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 2.0872113212297647e-15,
+            "symmetry_relative": 1.809523782989417e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          },
+          {
+            "residual_one_norm_upper": 2.2574682759402436e-15,
+            "symmetry_relative": 1.901036888016939e-16,
+            "physical_matrix_unchanged": true,
+            "all_electrical_modes": true
+          }
+        ],
+        "inverse_setup_backend": "cpu",
+        "FP64": true,
+        "all_electrical_modes": true,
+        "device_bytes": 127482180,
+        "setup_s": 1.0803462999174371,
+        "implicit_CPU_fallback": false
+      },
+      "device_live_bytes": 128621056
+    }
+  ],
+  "scope": "Actual 7mm x 0.2mm PZT dielectric only; all modes, no plate time steps",
+  "full_plate_steps": 0,
+  "RunPod_operations": 0
+}

@@ -1,0 +1,144 @@
+{
+  "rows": [
+    {
+      "mesh": "coarse",
+      "local_electrical_speedup": 5.276261958084671,
+      "resident_electrical_bytes": 15485004,
+      "scenarios": {
+        "optimistic": {
+          "propagation_min": 3.5065194515384945,
+          "initialization_first_study_min": 5.154133248268177,
+          "initialization_warm_min": 3.297434405402672,
+          "recording_reconstruction_visualization_min": 2.5876693217254267,
+          "total_first_study_min": 11.2483220215321,
+          "total_warm_min": 9.391623178666592,
+          "assumed_H100_electrical_speedup": 5.276261958084671,
+          "local_numeric_IO_saving_min": 1.3068367433326784,
+          "stage_ms": {
+            "mass_bulk_ms": 0.3709809241611546,
+            "mass_patch_ms": 0.7223519906401634,
+            "mechanical_bulk_ms": 0.4502849049038357,
+            "mechanical_patch_ms": 0.10592505769052776,
+            "electrical_ms": 0.03949765910355063,
+            "integration_and_gather_ms": 0.1
+          }
+        },
+        "realistic": {
+          "propagation_min": 5.816140753167206,
+          "initialization_first_study_min": 10.290427875676432,
+          "initialization_warm_min": 7.218683466523937,
+          "recording_reconstruction_visualization_min": 5.573912982679329,
+          "total_first_study_min": 21.680481611522964,
+          "total_warm_min": 18.608737202370474,
+          "assumed_H100_electrical_speedup": 3.0,
+          "local_numeric_IO_saving_min": 1.3068367433326784,
+          "stage_ms": {
+            "mass_bulk_ms": 0.5564713862417319,
+            "mass_patch_ms": 1.3133672557093878,
+            "mechanical_bulk_ms": 0.6754273573557535,
+            "mechanical_patch_ms": 0.16100608768960217,
+            "electrical_ms": 0.11114666461944579,
+            "integration_and_gather_ms": 0.15
+          }
+        },
+        "conservative": {
+          "propagation_min": 11.85358238789058,
+          "initialization_first_study_min": 35.00204258166681,
+          "initialization_warm_min": 35.00204258166681,
+          "recording_reconstruction_visualization_min": 17.27065601026051,
+          "total_first_study_min": 64.12628097981789,
+          "total_warm_min": 64.12628097981789,
+          "assumed_H100_electrical_speedup": 1.0,
+          "local_numeric_IO_saving_min": 0.0,
+          "stage_ms": {
+            "mass_bulk_ms": 1.0433838492032472,
+            "mass_patch_ms": 2.4078399688005447,
+            "mechanical_bulk_ms": 1.266426295042038,
+            "mechanical_patch_ms": 0.3354293493533379,
+            "electrical_ms": 0.6946666538715363,
+            "integration_and_gather_ms": 0.3
+          }
+        }
+      }
+    },
+    {
+      "mesh": "fine",
+      "local_electrical_speedup": 2.8256918005179004,
+      "resident_electrical_bytes": 126629220,
+      "scenarios": {
+        "optimistic": {
+          "propagation_min": 11.024739707097998,
+          "initialization_first_study_min": 6.458130828252297,
+          "initialization_warm_min": 4.137257274670414,
+          "recording_reconstruction_visualization_min": 3.8858380100781282,
+          "total_first_study_min": 21.368708545428426,
+          "total_warm_min": 19.047834991846543,
+          "assumed_H100_electrical_speedup": 2.8256918005179004,
+          "local_numeric_IO_saving_min": 1.3068367433326784,
+          "stage_ms": {
+            "mass_bulk_ms": 1.3685466660293055,
+            "mass_patch_ms": 2.0586901653729393,
+            "mechanical_bulk_ms": 1.2239501741197374,
+            "mechanical_patch_ms": 0.3630100927854839,
+            "electrical_ms": 0.2965804695601867,
+            "integration_and_gather_ms": 0.3140896296313262
+          }
+        },
+        "realistic": {
+          "propagation_min": 18.277321585979355,
+          "initialization_first_study_min": 13.735864553680083,
+          "initialization_warm_min": 9.640205341476758,
+          "recording_reconstruction_visualization_min": 9.702362818286534,
+          "total_first_study_min": 41.71554895794597,
+          "total_warm_min": 37.61988974574265,
+          "assumed_H100_electrical_speedup": 2.0,
+          "local_numeric_IO_saving_min": 1.3068367433326784,
+          "stage_ms": {
+            "mass_bulk_ms": 2.052819999043958,
+            "mass_patch_ms": 3.7430730279507984,
+            "mechanical_bulk_ms": 1.8359252611796062,
+            "mechanical_patch_ms": 0.5517753410339356,
+            "electrical_ms": 0.6704360008239746,
+            "integration_and_gather_ms": 0.47113444444698926
+          }
+        },
+        "conservative": {
+          "propagation_min": 37.31640491660803,
+          "initialization_first_study_min": 45.01801749500058,
+          "initialization_warm_min": 45.01801749500058,
+          "recording_reconstruction_visualization_min": 25.90598401539076,
+          "total_first_study_min": 108.24040642699937,
+          "total_warm_min": 108.24040642699937,
+          "assumed_H100_electrical_speedup": 1.0,
+          "local_numeric_IO_saving_min": 0.0,
+          "stage_ms": {
+            "mass_bulk_ms": 3.8490374982074216,
+            "mass_patch_ms": 6.862300551243131,
+            "mechanical_bulk_ms": 3.4423598647117615,
+            "mechanical_patch_ms": 1.1495319604873657,
+            "electrical_ms": 2.793483336766561,
+            "integration_and_gather_ms": 0.9422688888939785
+          }
+        }
+      }
+    }
+  ],
+  "total_study_min": {
+    "optimistic": {
+      "total_first_study_min": 32.61703056696052,
+      "total_warm_min": 28.439458170513134
+    },
+    "realistic": {
+      "total_first_study_min": 63.396030569468934,
+      "total_warm_min": 56.22862694811312
+    },
+    "conservative": {
+      "total_first_study_min": 172.36668740681728,
+      "total_warm_min": 172.36668740681728
+    }
+  },
+  "scope": "Conditional H100 stage forecast, NOT measured H100/full-plate performance. Parent unmeasured setup/render allowances retained. Local IO saving transferred conditionally; no factor applied to the entire postprocessing allowance.",
+  "target_20_30min_established": false,
+  "full_plate_transients": 0,
+  "RunPod_operations": 0
+}

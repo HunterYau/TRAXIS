@@ -1,0 +1,1190 @@
+{
+  "rows": [
+    {
+      "size": 1,
+      "n": 9657,
+      "name": "throughput",
+      "flags": {
+        "layout": true,
+        "projection": true,
+        "force_layout": true,
+        "sparse_lift": true,
+        "sparse_min_dofs": 25000
+      },
+      "setup_s": 4.425406099995598,
+      "stages": {
+        "mass": {
+          "seconds": 0.0008000640273094177,
+          "wall_s": 0.0008018500011530705,
+          "samples": [
+            0.0008410879969596863,
+            0.0007824000120162964,
+            0.0008000640273094177,
+            0.0008367999792099,
+            0.000782912015914917
+          ],
+          "captured_batch": 4,
+          "operations": 80
+        },
+        "mechanical": {
+          "seconds": 9.649799764156342e-05,
+          "wall_s": 9.803124703466892e-05,
+          "samples": [
+            9.765399992465972e-05,
+            9.632000327110291e-05,
+            9.650599956512452e-05,
+            9.632000327110291e-05,
+            9.649799764156342e-05
+          ],
+          "captured_batch": 4,
+          "operations": 80
+        },
+        "electrical": {
+          "seconds": 0.00016868600249290465,
+          "wall_s": 0.00017040625243680552,
+          "samples": [
+            0.00017139199376106263,
+            0.00016823799908161164,
+            0.00016812799870967866,
+            0.00016868600249290465,
+            0.00016883200407028198
+          ],
+          "captured_batch": 4,
+          "operations": 80
+        },
+        "whole": {
+          "seconds": 0.0009221119880676269,
+          "wall_s": 0.000924381245567929,
+          "samples": [
+            0.001071936011314392,
+            0.0009512320160865783,
+            0.0009217919707298278,
+            0.0009215319752693176,
+            0.0009221119880676269
+          ],
+          "captured_batch": 4,
+          "operations": 80
+        }
+      },
+      "steps": 512,
+      "trajectory_s": 0.9655047999694943,
+      "errors": {
+        "state": 0.0,
+        "previous": 0.0,
+        "voltage": 0.0,
+        "charge_and_probe": 0.0
+      },
+      "static": {
+        "action_relative_error": 5.618915174576193e-16,
+        "projection_relative_error": null,
+        "target": 1e-10,
+        "time_steps": 0,
+        "cupy_version": "14.2.0",
+        "cuda_runtime": 12090,
+        "cuda_driver": 13030,
+        "device_name": "NVIDIA GeForce RTX 3060 Ti",
+        "device_total_bytes": 8589410304
+      },
+      "report": {
+        "options": {
+          "compact": true,
+          "tensor": true,
+          "mass_backend": "structured",
+          "local_backend": "regional-reflection",
+          "mechanical": "sumfactor",
+          "blocked_tensor": true,
+          "throughput": {
+            "layout": true,
+            "projection": true,
+            "force_layout": true,
+            "sparse_lift": true,
+            "sparse_min_dofs": 25000,
+            "layout_selected": true
+          }
+        },
+        "mass": {
+          "shared_scalar_factors": true,
+          "Cartesian_rhs": 3,
+          "exact_identity_sha256": "5330e4c2642cbc1fffa0e81e97180641a8f8f46e7c3395af668d5a78f33365bc",
+          "factor_bytes": 2720332,
+          "setup_s": 1.5360902999527752,
+          "algorithm": "tensor background + full patch mass condensation",
+          "reference": {
+            "n": 3219,
+            "background_n": 1885,
+            "background_shape": [
+              29,
+              13,
+              5
+            ],
+            "port_size": 240,
+            "patch_interior_dofs": [
+              593,
+              283,
+              593
+            ],
+            "dense_local_lift_bytes": 940160,
+            "dense_port_bytes": 460800,
+            "port_equation_residual": 3.1573247615413304e-16,
+            "port_symmetry_residual": 2.0480626950836194e-16,
+            "local_lift_residuals": [
+              2.0505875447728775e-16,
+              2.451657853015757e-16,
+              2.0373211755530006e-16
+            ],
+            "preprocessing_s": 0.024321199976839125,
+            "FP64": true,
+            "physical_mass_unchanged": true,
+            "retains_all_local_DOFs": true,
+            "approximation": false,
+            "local_regional_reference_errors": [
+              3.7285196253255193e-16,
+              4.1502249541511925e-16,
+              3.6508867858863936e-16
+            ],
+            "roundoff_region_merge_bounds": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "merged_local_interfaces": [
+              1,
+              0,
+              1
+            ]
+          },
+          "device": {
+            "n": 3219,
+            "background_n": 1885,
+            "background_shape": [
+              29,
+              13,
+              5
+            ],
+            "port_size": 240,
+            "patch_interior_dofs": [
+              593,
+              283,
+              593
+            ],
+            "dense_local_lift_bytes": 940160,
+            "dense_port_bytes": 460800,
+            "port_equation_residual": 3.1573247615413304e-16,
+            "port_symmetry_residual": 2.0480626950836194e-16,
+            "local_lift_residuals": [
+              2.0505875447728775e-16,
+              2.451657853015757e-16,
+              2.0373211755530006e-16
+            ],
+            "preprocessing_s": 0.024321199976839125,
+            "FP64": true,
+            "physical_mass_unchanged": true,
+            "retains_all_local_DOFs": true,
+            "approximation": false,
+            "local_regional_reference_errors": [
+              3.7285196253255193e-16,
+              4.1502249541511925e-16,
+              3.6508867858863936e-16
+            ],
+            "roundoff_region_merge_bounds": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "merged_local_interfaces": [
+              1,
+              0,
+              1
+            ],
+            "tensor": {
+              "shape": [
+                29,
+                13,
+                5
+              ],
+              "nrhs": 3,
+              "full_consistent_mass": true,
+              "axis_methods": [
+                "exact bubble elimination + precomputed PCR",
+                "bounded dense line",
+                "bounded dense line"
+              ],
+              "pcr_stages": [
+                4,
+                0,
+                0
+              ],
+              "shared_memory_PCR": true,
+              "physical_time_blocking": false,
+              "global_PCR_passes_removed": 3,
+              "coalesced_recovery": true,
+              "fused_density": true,
+              "reference": "BlockedTensorMassGPU",
+              "FP64": true
+            },
+            "nrhs": 3,
+            "local_backend": "regional-reflection",
+            "split_K": true,
+            "split_K_local": false,
+            "forecast_bytes": 13585488,
+            "device_bytes": 2720332,
+            "setup_s": 1.3552940000081435,
+            "inverse_energy_error_bound": 2.462742883222126e-13,
+            "native_cuda_graphs": true,
+            "no_implicit_fallback": true,
+            "factor_bytes": 2720332,
+            "sparse_mass_lifts": false,
+            "sparse_lift_patch_indices": [],
+            "min_sparse_dofs": 25000,
+            "removed_dense_GPU_lift_bytes": 0,
+            "local_solves_per_selected_patch": 2,
+            "certificate": {
+              "inverse_energy_error_bound": 2.462742883222126e-13
+            },
+            "shared_memory_PCR": true
+          },
+          "inverse_energy_error_bound": 2.462742883222126e-13,
+          "shared_memory_PCR": true
+        },
+        "mechanical": {
+          "patch_stiffness_bytes": 9395868,
+          "patch_stiffness_nnz": 781279,
+          "setup_s": 0.42166270001325756,
+          "physical_stiffness_unchanged": true,
+          "full_global_GPU_CSR": false,
+          "variant": "sumfactor",
+          "exact_regular_tensor_stencil": true,
+          "full_3D_patch_physics": true,
+          "stored_bytes": 9990528
+        },
+        "electrical": {
+          "compact_rows": 1710,
+          "global_rows": 9657,
+          "empty_global_rows_removed": 7947,
+          "batched_electrical": true
+        },
+        "setup_s": 2.1563621000386775,
+        "FP64": true,
+        "no_implicit_fallback": true,
+        "throughput": {
+          "layout_selected": true,
+          "projection_requested": true,
+          "projection_selected": true,
+          "sparse_lift_selected": false,
+          "precision": "FP64",
+          "physical_time_methods_unchanged": true
+        }
+      },
+      "device_live_bytes": 15592448,
+      "host_rss_bytes": 679288832
+    },
+    {
+      "size": 1,
+      "n": 9657,
+      "name": "resident",
+      "flags": {
+        "layout": true,
+        "projection": true,
+        "force_layout": true,
+        "sparse_lift": true,
+        "sparse_min_dofs": 25000
+      },
+      "setup_s": 0.6601448999717832,
+      "stages": {
+        "mass": {
+          "seconds": 0.000681958019733429,
+          "wall_s": 0.0006846375035820529,
+          "samples": [
+            0.000681958019733429,
+            0.0007330560088157653,
+            0.0006775040030479431,
+            0.0007060480117797852,
+            0.0006775439977645874
+          ],
+          "captured_batch": 4,
+          "operations": 80
+        },
+        "mechanical": {
+          "seconds": 8.49199965596199e-05,
+          "wall_s": 8.691874973010272e-05,
+          "samples": [
+            8.556800335645676e-05,
+            8.562999963760376e-05,
+            8.414199948310852e-05,
+            8.416000008583068e-05,
+            8.49199965596199e-05
+          ],
+          "captured_batch": 4,
+          "operations": 80
+        },
+        "electrical": {
+          "seconds": 4.083200171589851e-05,
+          "wall_s": 4.2100000428035855e-05,
+          "samples": [
+            4.275200143456459e-05,
+            4.0768001228570936e-05,
+            4.083200171589851e-05,
+            4.083200171589851e-05,
+            4.0812000632286075e-05
+          ],
+          "captured_batch": 4,
+          "operations": 80
+        },
+        "whole": {
+          "seconds": 0.0008142079710960388,
+          "wall_s": 0.0008170875007635914,
+          "samples": [
+            0.0008142079710960388,
+            0.000824832022190094,
+            0.000810368001461029,
+            0.000827455997467041,
+            0.0008105599880218506
+          ],
+          "captured_batch": 4,
+          "operations": 80
+        }
+      },
+      "steps": 512,
+      "trajectory_s": 0.8501152000389993,
+      "errors": {
+        "state": 4.5758258056207397e-14,
+        "previous": 4.544128954179093e-14,
+        "voltage": 3.159974124107266e-15,
+        "charge_and_probe": 4.932877963389894e-14
+      },
+      "static": {
+        "action_relative_error": 5.615708749768515e-16,
+        "projection_relative_error": null,
+        "target": 1e-10,
+        "time_steps": 0,
+        "cupy_version": "14.2.0",
+        "cuda_runtime": 12090,
+        "cuda_driver": 13030,
+        "device_name": "NVIDIA GeForce RTX 3060 Ti",
+        "device_total_bytes": 8589410304
+      },
+      "report": {
+        "options": {
+          "compact": true,
+          "tensor": true,
+          "mass_backend": "structured",
+          "local_backend": "regional-reflection",
+          "mechanical": "sumfactor",
+          "blocked_tensor": true,
+          "throughput": {
+            "layout": true,
+            "projection": true,
+            "force_layout": true,
+            "sparse_lift": true,
+            "sparse_min_dofs": 25000,
+            "layout_selected": true
+          }
+        },
+        "mass": {
+          "shared_scalar_factors": true,
+          "Cartesian_rhs": 3,
+          "exact_identity_sha256": "5330e4c2642cbc1fffa0e81e97180641a8f8f46e7c3395af668d5a78f33365bc",
+          "factor_bytes": 2720332,
+          "setup_s": 0.22426909999921918,
+          "algorithm": "tensor background + full patch mass condensation",
+          "reference": {
+            "n": 3219,
+            "background_n": 1885,
+            "background_shape": [
+              29,
+              13,
+              5
+            ],
+            "port_size": 240,
+            "patch_interior_dofs": [
+              593,
+              283,
+              593
+            ],
+            "dense_local_lift_bytes": 940160,
+            "dense_port_bytes": 460800,
+            "port_equation_residual": 3.1573247615413304e-16,
+            "port_symmetry_residual": 2.0480626950836194e-16,
+            "local_lift_residuals": [
+              2.0505875447728775e-16,
+              2.451657853015757e-16,
+              2.0373211755530006e-16
+            ],
+            "preprocessing_s": 0.04135459999088198,
+            "FP64": true,
+            "physical_mass_unchanged": true,
+            "retains_all_local_DOFs": true,
+            "approximation": false,
+            "local_regional_reference_errors": [
+              3.7285196253255193e-16,
+              4.1502249541511925e-16,
+              3.6508867858863936e-16
+            ],
+            "roundoff_region_merge_bounds": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "merged_local_interfaces": [
+              1,
+              0,
+              1
+            ]
+          },
+          "device": {
+            "n": 3219,
+            "background_n": 1885,
+            "background_shape": [
+              29,
+              13,
+              5
+            ],
+            "port_size": 240,
+            "patch_interior_dofs": [
+              593,
+              283,
+              593
+            ],
+            "dense_local_lift_bytes": 940160,
+            "dense_port_bytes": 460800,
+            "port_equation_residual": 3.1573247615413304e-16,
+            "port_symmetry_residual": 2.0480626950836194e-16,
+            "local_lift_residuals": [
+              2.0505875447728775e-16,
+              2.451657853015757e-16,
+              2.0373211755530006e-16
+            ],
+            "preprocessing_s": 0.04135459999088198,
+            "FP64": true,
+            "physical_mass_unchanged": true,
+            "retains_all_local_DOFs": true,
+            "approximation": false,
+            "local_regional_reference_errors": [
+              3.7285196253255193e-16,
+              4.1502249541511925e-16,
+              3.6508867858863936e-16
+            ],
+            "roundoff_region_merge_bounds": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "merged_local_interfaces": [
+              1,
+              0,
+              1
+            ],
+            "tensor": {
+              "shape": [
+                29,
+                13,
+                5
+              ],
+              "nrhs": 3,
+              "full_consistent_mass": true,
+              "axis_methods": [
+                "exact bubble elimination + precomputed PCR",
+                "bounded dense line",
+                "bounded dense line"
+              ],
+              "pcr_stages": [
+                4,
+                0,
+                0
+              ],
+              "shared_memory_PCR": true,
+              "physical_time_blocking": false,
+              "global_PCR_passes_removed": 3,
+              "coalesced_recovery": true,
+              "fused_density": true,
+              "reference": "BlockedTensorMassGPU",
+              "FP64": true
+            },
+            "nrhs": 3,
+            "local_backend": "regional-reflection",
+            "split_K": true,
+            "split_K_local": false,
+            "forecast_bytes": 13585488,
+            "device_bytes": 2720332,
+            "setup_s": 0.14537120005115867,
+            "inverse_energy_error_bound": 2.462742883222126e-13,
+            "native_cuda_graphs": true,
+            "no_implicit_fallback": true,
+            "factor_bytes": 2720332,
+            "sparse_mass_lifts": false,
+            "sparse_lift_patch_indices": [],
+            "min_sparse_dofs": 25000,
+            "removed_dense_GPU_lift_bytes": 0,
+            "local_solves_per_selected_patch": 2,
+            "certificate": {
+              "inverse_energy_error_bound": 2.462742883222126e-13
+            },
+            "shared_memory_PCR": true
+          },
+          "inverse_energy_error_bound": 2.462742883222126e-13,
+          "shared_memory_PCR": true
+        },
+        "mechanical": {
+          "patch_stiffness_bytes": 9395868,
+          "patch_stiffness_nnz": 781279,
+          "setup_s": 0.053507499978877604,
+          "physical_stiffness_unchanged": true,
+          "full_global_GPU_CSR": false,
+          "variant": "sumfactor",
+          "exact_regular_tensor_stencil": true,
+          "full_3D_patch_physics": true,
+          "stored_bytes": 9990528
+        },
+        "electrical": {
+          "compact_rows": 1710,
+          "global_rows": 9657,
+          "empty_global_rows_removed": 7947,
+          "batched_electrical": true,
+          "resident_dielectric": {
+            "backend": "resident separated planar inverse",
+            "batched": false,
+            "split_rhs": true,
+            "nx": 57,
+            "nz": 3,
+            "nrhs": 2,
+            "certificates": [
+              {
+                "residual_one_norm_upper": 1.2031844537553466e-15,
+                "symmetry_relative": 1.2230791382591698e-16,
+                "physical_matrix_unchanged": true,
+                "all_electrical_modes": true
+              },
+              {
+                "residual_one_norm_upper": 1.3487133523389455e-15,
+                "symmetry_relative": 1.4187761965250212e-16,
+                "physical_matrix_unchanged": true,
+                "all_electrical_modes": true
+              },
+              {
+                "residual_one_norm_upper": 1.65032714469914e-15,
+                "symmetry_relative": 1.307265709795662e-16,
+                "physical_matrix_unchanged": true,
+                "all_electrical_modes": true
+              }
+            ],
+            "inverse_setup_backend": "cpu",
+            "FP64": true,
+            "all_electrical_modes": true,
+            "device_bytes": 84204,
+            "setup_s": 0.277590399957262,
+            "implicit_CPU_fallback": false
+          },
+          "original_sparse_factor_bytes": 191488
+        },
+        "setup_s": 0.28951470006722957,
+        "FP64": true,
+        "no_implicit_fallback": true,
+        "throughput": {
+          "layout_selected": true,
+          "projection_requested": true,
+          "projection_selected": true,
+          "sparse_lift_selected": false,
+          "precision": "FP64",
+          "physical_time_methods_unchanged": true
+        },
+        "vram_profile": "resident electrical + retained throughput methods"
+      },
+      "device_live_bytes": 15481344,
+      "host_rss_bytes": 691576832
+    },
+    {
+      "size": 2,
+      "n": 36849,
+      "name": "throughput",
+      "flags": {
+        "layout": true,
+        "projection": true,
+        "force_layout": true,
+        "sparse_lift": true,
+        "sparse_min_dofs": 25000
+      },
+      "setup_s": 1.032949100015685,
+      "stages": {
+        "mass": {
+          "seconds": 0.0016915600299835206,
+          "wall_s": 0.0016956375038716942,
+          "samples": [
+            0.009925503730773926,
+            0.0016696319580078126,
+            0.0016706559658050536,
+            0.0016915600299835206,
+            0.0017381759881973267
+          ],
+          "captured_batch": 4,
+          "operations": 80
+        },
+        "mechanical": {
+          "seconds": 0.0001849360018968582,
+          "wall_s": 0.0001874999943538569,
+          "samples": [
+            0.0001849360018968582,
+            0.00024358400702476502,
+            0.00018493999540805816,
+            0.0001829099953174591,
+            0.00018335999548435211
+          ],
+          "captured_batch": 4,
+          "operations": 80
+        },
+        "electrical": {
+          "seconds": 0.00040697601437568665,
+          "wall_s": 0.0004093687457498163,
+          "samples": [
+            0.00040806400775909423,
+            0.00040652799606323244,
+            0.0004071039855480194,
+            0.00040697601437568665,
+            0.0004066559970378876
+          ],
+          "captured_batch": 4,
+          "operations": 80
+        },
+        "whole": {
+          "seconds": 0.0019972480535507204,
+          "wall_s": 0.002000775006308686,
+          "samples": [
+            0.0021272320747375488,
+            0.0019489059448242188,
+            0.001980664014816284,
+            0.0019972480535507204,
+            0.0020051839351654054
+          ],
+          "captured_batch": 4,
+          "operations": 80
+        }
+      },
+      "steps": 512,
+      "trajectory_s": 2.0486965000163764,
+      "errors": {
+        "state": 0.0,
+        "previous": 0.0,
+        "voltage": 0.0,
+        "charge_and_probe": 0.0
+      },
+      "static": {
+        "action_relative_error": 7.304991394725115e-16,
+        "projection_relative_error": null,
+        "target": 1e-10,
+        "time_steps": 0,
+        "cupy_version": "14.2.0",
+        "cuda_runtime": 12090,
+        "cuda_driver": 13030,
+        "device_name": "NVIDIA GeForce RTX 3060 Ti",
+        "device_total_bytes": 8589410304
+      },
+      "report": {
+        "options": {
+          "compact": true,
+          "tensor": true,
+          "mass_backend": "structured",
+          "local_backend": "regional-reflection",
+          "mechanical": "sumfactor",
+          "blocked_tensor": true,
+          "throughput": {
+            "layout": true,
+            "projection": true,
+            "force_layout": true,
+            "sparse_lift": true,
+            "sparse_min_dofs": 25000,
+            "layout_selected": true
+          }
+        },
+        "mass": {
+          "shared_scalar_factors": true,
+          "Cartesian_rhs": 3,
+          "exact_identity_sha256": "ce608de6022c4135d8204ca0cbd13d868396c3a30a9d37e86f11b2cbb424fd6b",
+          "factor_bytes": 15618932,
+          "setup_s": 0.6802148999413475,
+          "algorithm": "tensor background + full patch mass condensation",
+          "reference": {
+            "n": 12283,
+            "background_n": 7125,
+            "background_shape": [
+              57,
+              25,
+              5
+            ],
+            "port_size": 480,
+            "patch_interior_dofs": [
+              2361,
+              1171,
+              2361
+            ],
+            "dense_local_lift_bytes": 7543040,
+            "dense_port_bytes": 1843200,
+            "port_equation_residual": 2.7396563239349593e-16,
+            "port_symmetry_residual": 2.485218435787468e-16,
+            "local_lift_residuals": [
+              2.4753475533192706e-16,
+              2.9860981143610394e-16,
+              2.345488264852588e-16
+            ],
+            "preprocessing_s": 0.3536881000036374,
+            "FP64": true,
+            "physical_mass_unchanged": true,
+            "retains_all_local_DOFs": true,
+            "approximation": false,
+            "local_regional_reference_errors": [
+              5.65861132247447e-16,
+              5.224731058345339e-16,
+              5.4931350618668455e-16
+            ],
+            "roundoff_region_merge_bounds": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "merged_local_interfaces": [
+              1,
+              0,
+              1
+            ]
+          },
+          "device": {
+            "n": 12283,
+            "background_n": 7125,
+            "background_shape": [
+              57,
+              25,
+              5
+            ],
+            "port_size": 480,
+            "patch_interior_dofs": [
+              2361,
+              1171,
+              2361
+            ],
+            "dense_local_lift_bytes": 7543040,
+            "dense_port_bytes": 1843200,
+            "port_equation_residual": 2.7396563239349593e-16,
+            "port_symmetry_residual": 2.485218435787468e-16,
+            "local_lift_residuals": [
+              2.4753475533192706e-16,
+              2.9860981143610394e-16,
+              2.345488264852588e-16
+            ],
+            "preprocessing_s": 0.3536881000036374,
+            "FP64": true,
+            "physical_mass_unchanged": true,
+            "retains_all_local_DOFs": true,
+            "approximation": false,
+            "local_regional_reference_errors": [
+              5.65861132247447e-16,
+              5.224731058345339e-16,
+              5.4931350618668455e-16
+            ],
+            "roundoff_region_merge_bounds": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "merged_local_interfaces": [
+              1,
+              0,
+              1
+            ],
+            "tensor": {
+              "shape": [
+                57,
+                25,
+                5
+              ],
+              "nrhs": 3,
+              "full_consistent_mass": true,
+              "axis_methods": [
+                "exact bubble elimination + precomputed PCR",
+                "exact bubble elimination + precomputed PCR",
+                "bounded dense line"
+              ],
+              "pcr_stages": [
+                5,
+                4,
+                0
+              ],
+              "shared_memory_PCR": true,
+              "physical_time_blocking": false,
+              "global_PCR_passes_removed": 7,
+              "coalesced_recovery": true,
+              "fused_density": true,
+              "reference": "BlockedTensorMassGPU",
+              "FP64": true
+            },
+            "nrhs": 3,
+            "local_backend": "regional-reflection",
+            "split_K": true,
+            "split_K_local": false,
+            "forecast_bytes": 97710800,
+            "device_bytes": 15618932,
+            "setup_s": 0.23626369994599372,
+            "inverse_energy_error_bound": 9.355714284806044e-13,
+            "native_cuda_graphs": true,
+            "no_implicit_fallback": true,
+            "factor_bytes": 15618932,
+            "sparse_mass_lifts": false,
+            "sparse_lift_patch_indices": [],
+            "min_sparse_dofs": 25000,
+            "removed_dense_GPU_lift_bytes": 0,
+            "local_solves_per_selected_patch": 2,
+            "certificate": {
+              "inverse_energy_error_bound": 9.355714284806044e-13
+            },
+            "shared_memory_PCR": true
+          },
+          "inverse_energy_error_bound": 9.355714284806044e-13,
+          "shared_memory_PCR": true
+        },
+        "mechanical": {
+          "patch_stiffness_bytes": 36413148,
+          "patch_stiffness_nnz": 3028055,
+          "setup_s": 0.21494330000132322,
+          "physical_stiffness_unchanged": true,
+          "full_global_GPU_CSR": false,
+          "variant": "sumfactor",
+          "exact_regular_tensor_stencil": true,
+          "full_3D_patch_physics": true,
+          "stored_bytes": 38631136
+        },
+        "electrical": {
+          "compact_rows": 6270,
+          "global_rows": 36849,
+          "empty_global_rows_removed": 30579,
+          "batched_electrical": true
+        },
+        "setup_s": 0.9267301999498159,
+        "FP64": true,
+        "no_implicit_fallback": true,
+        "throughput": {
+          "layout_selected": true,
+          "projection_requested": true,
+          "projection_selected": true,
+          "sparse_lift_selected": false,
+          "precision": "FP64",
+          "physical_time_methods_unchanged": true
+        }
+      },
+      "device_live_bytes": 64525824,
+      "host_rss_bytes": 1030623232
+    },
+    {
+      "size": 2,
+      "n": 36849,
+      "name": "resident",
+      "flags": {
+        "layout": true,
+        "projection": true,
+        "force_layout": true,
+        "sparse_lift": true,
+        "sparse_min_dofs": 25000
+      },
+      "setup_s": 1.0137579999864101,
+      "stages": {
+        "mass": {
+          "seconds": 0.0014387199878692627,
+          "wall_s": 0.00144251249730587,
+          "samples": [
+            0.001453376054763794,
+            0.001451200008392334,
+            0.0014387199878692627,
+            0.0014376800060272217,
+            0.0014362239837646484
+          ],
+          "captured_batch": 4,
+          "operations": 80
+        },
+        "mechanical": {
+          "seconds": 0.00015961599349975585,
+          "wall_s": 0.00016196249634958804,
+          "samples": [
+            0.00018200799822807313,
+            0.00015954400599002837,
+            0.00015884800255298615,
+            0.00021171200275421143,
+            0.00015961599349975585
+          ],
+          "captured_batch": 4,
+          "operations": 80
+        },
+        "electrical": {
+          "seconds": 8.509600162506103e-05,
+          "wall_s": 8.676875586388633e-05,
+          "samples": [
+            8.640000224113465e-05,
+            8.509799838066101e-05,
+            8.509600162506103e-05,
+            8.499199897050858e-05,
+            8.505599945783615e-05
+          ],
+          "captured_batch": 4,
+          "operations": 80
+        },
+        "whole": {
+          "seconds": 0.0016985599994659424,
+          "wall_s": 0.0017017874997691251,
+          "samples": [
+            0.0016858220100402833,
+            0.0017607680559158325,
+            0.0016985599994659424,
+            0.0017753599882125856,
+            0.001693503975868225
+          ],
+          "captured_batch": 4,
+          "operations": 80
+        }
+      },
+      "steps": 512,
+      "trajectory_s": 1.753667899989523,
+      "errors": {
+        "state": 3.035630967992198e-14,
+        "previous": 2.963648904520403e-14,
+        "voltage": 2.4119016087720813e-15,
+        "charge_and_probe": 2.9680010897499514e-14
+      },
+      "static": {
+        "action_relative_error": 7.526093155182628e-16,
+        "projection_relative_error": null,
+        "target": 1e-10,
+        "time_steps": 0,
+        "cupy_version": "14.2.0",
+        "cuda_runtime": 12090,
+        "cuda_driver": 13030,
+        "device_name": "NVIDIA GeForce RTX 3060 Ti",
+        "device_total_bytes": 8589410304
+      },
+      "report": {
+        "options": {
+          "compact": true,
+          "tensor": true,
+          "mass_backend": "structured",
+          "local_backend": "regional-reflection",
+          "mechanical": "sumfactor",
+          "blocked_tensor": true,
+          "throughput": {
+            "layout": true,
+            "projection": true,
+            "force_layout": true,
+            "sparse_lift": true,
+            "sparse_min_dofs": 25000,
+            "layout_selected": true
+          }
+        },
+        "mass": {
+          "shared_scalar_factors": true,
+          "Cartesian_rhs": 3,
+          "exact_identity_sha256": "ce608de6022c4135d8204ca0cbd13d868396c3a30a9d37e86f11b2cbb424fd6b",
+          "factor_bytes": 15618932,
+          "setup_s": 0.6884629999985918,
+          "algorithm": "tensor background + full patch mass condensation",
+          "reference": {
+            "n": 12283,
+            "background_n": 7125,
+            "background_shape": [
+              57,
+              25,
+              5
+            ],
+            "port_size": 480,
+            "patch_interior_dofs": [
+              2361,
+              1171,
+              2361
+            ],
+            "dense_local_lift_bytes": 7543040,
+            "dense_port_bytes": 1843200,
+            "port_equation_residual": 2.7396563239349593e-16,
+            "port_symmetry_residual": 2.485218435787468e-16,
+            "local_lift_residuals": [
+              2.4753475533192706e-16,
+              2.9860981143610394e-16,
+              2.345488264852588e-16
+            ],
+            "preprocessing_s": 0.32055169995874166,
+            "FP64": true,
+            "physical_mass_unchanged": true,
+            "retains_all_local_DOFs": true,
+            "approximation": false,
+            "local_regional_reference_errors": [
+              5.65861132247447e-16,
+              5.224731058345339e-16,
+              5.4931350618668455e-16
+            ],
+            "roundoff_region_merge_bounds": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "merged_local_interfaces": [
+              1,
+              0,
+              1
+            ]
+          },
+          "device": {
+            "n": 12283,
+            "background_n": 7125,
+            "background_shape": [
+              57,
+              25,
+              5
+            ],
+            "port_size": 480,
+            "patch_interior_dofs": [
+              2361,
+              1171,
+              2361
+            ],
+            "dense_local_lift_bytes": 7543040,
+            "dense_port_bytes": 1843200,
+            "port_equation_residual": 2.7396563239349593e-16,
+            "port_symmetry_residual": 2.485218435787468e-16,
+            "local_lift_residuals": [
+              2.4753475533192706e-16,
+              2.9860981143610394e-16,
+              2.345488264852588e-16
+            ],
+            "preprocessing_s": 0.32055169995874166,
+            "FP64": true,
+            "physical_mass_unchanged": true,
+            "retains_all_local_DOFs": true,
+            "approximation": false,
+            "local_regional_reference_errors": [
+              5.65861132247447e-16,
+              5.224731058345339e-16,
+              5.4931350618668455e-16
+            ],
+            "roundoff_region_merge_bounds": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "merged_local_interfaces": [
+              1,
+              0,
+              1
+            ],
+            "tensor": {
+              "shape": [
+                57,
+                25,
+                5
+              ],
+              "nrhs": 3,
+              "full_consistent_mass": true,
+              "axis_methods": [
+                "exact bubble elimination + precomputed PCR",
+                "exact bubble elimination + precomputed PCR",
+                "bounded dense line"
+              ],
+              "pcr_stages": [
+                5,
+                4,
+                0
+              ],
+              "shared_memory_PCR": true,
+              "physical_time_blocking": false,
+              "global_PCR_passes_removed": 7,
+              "coalesced_recovery": true,
+              "fused_density": true,
+              "reference": "BlockedTensorMassGPU",
+              "FP64": true
+            },
+            "nrhs": 3,
+            "local_backend": "regional-reflection",
+            "split_K": true,
+            "split_K_local": false,
+            "forecast_bytes": 97710800,
+            "device_bytes": 15618932,
+            "setup_s": 0.26412000006530434,
+            "inverse_energy_error_bound": 9.355714284806044e-13,
+            "native_cuda_graphs": true,
+            "no_implicit_fallback": true,
+            "factor_bytes": 15618932,
+            "sparse_mass_lifts": false,
+            "sparse_lift_patch_indices": [],
+            "min_sparse_dofs": 25000,
+            "removed_dense_GPU_lift_bytes": 0,
+            "local_solves_per_selected_patch": 2,
+            "certificate": {
+              "inverse_energy_error_bound": 9.355714284806044e-13
+            },
+            "shared_memory_PCR": true
+          },
+          "inverse_energy_error_bound": 9.355714284806044e-13,
+          "shared_memory_PCR": true
+        },
+        "mechanical": {
+          "patch_stiffness_bytes": 36413148,
+          "patch_stiffness_nnz": 3028055,
+          "setup_s": 0.18208429997321218,
+          "physical_stiffness_unchanged": true,
+          "full_global_GPU_CSR": false,
+          "variant": "sumfactor",
+          "exact_regular_tensor_stencil": true,
+          "full_3D_patch_physics": true,
+          "stored_bytes": 38631136
+        },
+        "electrical": {
+          "compact_rows": 6270,
+          "global_rows": 36849,
+          "empty_global_rows_removed": 30579,
+          "batched_electrical": true,
+          "resident_dielectric": {
+            "backend": "resident separated planar inverse",
+            "batched": false,
+            "split_rhs": true,
+            "nx": 209,
+            "nz": 3,
+            "nrhs": 2,
+            "certificates": [
+              {
+                "residual_one_norm_upper": 1.3339363160686012e-15,
+                "symmetry_relative": 1.2109432341432758e-16,
+                "physical_matrix_unchanged": true,
+                "all_electrical_modes": true
+              },
+              {
+                "residual_one_norm_upper": 1.582555769179296e-15,
+                "symmetry_relative": 1.5780535541665862e-16,
+                "physical_matrix_unchanged": true,
+                "all_electrical_modes": true
+              },
+              {
+                "residual_one_norm_upper": 2.082402433191514e-15,
+                "symmetry_relative": 1.697418474910299e-16,
+                "physical_matrix_unchanged": true,
+                "all_electrical_modes": true
+              }
+            ],
+            "inverse_setup_backend": "cpu",
+            "FP64": true,
+            "all_electrical_modes": true,
+            "device_bytes": 1070988,
+            "setup_s": 0.013379199896007776,
+            "implicit_CPU_fallback": false
+          },
+          "original_sparse_factor_bytes": 911312
+        },
+        "setup_s": 0.8965515999589115,
+        "FP64": true,
+        "no_implicit_fallback": true,
+        "throughput": {
+          "layout_selected": true,
+          "projection_requested": true,
+          "projection_selected": true,
+          "sparse_lift_selected": false,
+          "precision": "FP64",
+          "physical_time_methods_unchanged": true
+        },
+        "vram_profile": "resident electrical + retained throughput methods"
+      },
+      "device_live_bytes": 64681472,
+      "host_rss_bytes": 1040216064
+    }
+  ],
+  "full_plate_steps": 0,
+  "scope": "150x50-mm components n1/2, 512 steps; forced layout to test interaction"
+}
