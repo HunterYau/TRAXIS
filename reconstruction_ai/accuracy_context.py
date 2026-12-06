@@ -56,6 +56,7 @@ def attach_accuracy_context(observation,sample,config):
                 and meta.get("assumption_source") and len(matches)==1 and matches[0]>0 and np.isfinite(matches[0]) and tau is not None and np.isfinite(tau)):
             velocity[0,i]=matches[0];delay[0,i]=tau;valid[0,i]=True
         phases=[float(v) for k,v in meta.get("phase_velocity_m_s",{}).items() if np.isclose(float(k),f,rtol=1e-6,atol=.01)]
-        if valid[0,i] and meta.get("phase_velocity_source") and len(phases)==1 and np.isfinite(phases[0]) and phases[0]>0:phase[0,i]=phases[0]
+        coherent=(not config.accuracy_version) or (meta.get("phase_coherent") is True and bool(meta.get("phase_reference_source")))
+        if coherent and valid[0,i] and meta.get("phase_velocity_source") and len(phases)==1 and np.isfinite(phases[0]) and phases[0]>0:phase[0,i]=phases[0]
     return {**observation,"physical_context":torch.tensor([physical],dtype=torch.float32),
             "group_velocity_m_s":velocity,"phase_velocity_m_s":phase,"packet_delay_s":delay,"velocity_valid":valid}

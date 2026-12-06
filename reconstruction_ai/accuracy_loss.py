@@ -1,5 +1,7 @@
 """Known-region quantitative, boundary, instance and multi-resolution objectives."""
 import torch
+import numpy as np
+from scipy.ndimage import distance_transform_edt
 from torch.nn import functional as F
 
 from .model import masked_loss
@@ -13,6 +15,27 @@ def known_neighborhood(valid):
 
 def label_boundary(value):
     return F.max_pool2d(value,3,1,1)-(-F.max_pool2d(-value,3,1,1))
+
+
+def signed_distance_term(probability,truth,valid):
+    """Normalized signed pixel-distance regional boundary term.
+
+    Only complete footprints supply global distances. Unknown holes must not
+    become background sources. Empty/full plates use regional losses instead.
+    The exact physical aspect ratio is unavailable here: use dimensionless
+    grid distances, not fabricated millimetres.
+    """
+    losses=[]
+    for p,y,v in zip(probability,truth,valid):
+        if not v.all():continue
+        if not ((y==0)|(y==1)).all():continue
+        mask=y[0].detach().cpu().numpy()>=.5
+        if not mask.any() or mask.all():continue
+        sdf=distance_transform_edt(~mask)-distance_transform_edt(mask)
+        sdf=torch.tensor(sdf/np.hypot(*mask.shape),device=p.device,dtype=torch.float32)[None]
+        # Subtract the true-mask constant: same gradient, nonnegative optimum.
+        losses.append(((p-y)*sdf).mean())
+    return torch.stack(losses).mean() if losses else None
 
 
 def accuracy_loss(pred,labels,thickness):
@@ -33,6 +56,13 @@ def accuracy_loss(pred,labels,thickness):
                 edge=label_boundary(target)
                 boundary=F.binary_cross_entropy_with_logits(pred["boundary_logits"],edge,reduction="none")[neighborhood].mean()
                 terms["boundary"]=boundary;total=total+.25*boundary
+                if "global_center_logits" in pred:
+                    direct=F.smooth_l1_loss(label_boundary(pred["footprint"]),edge,reduction="none",beta=.1)[neighborhood].mean()
+                    terms["footprint_boundary"]=direct;total=total+.25*direct
+            if "global_center_logits" in pred:
+                distance=signed_distance_term(pred["footprint"],target,valid)
+                if distance is not None:
+                    terms["footprint_signed_distance"]=distance;total=total+.1*distance
             # Every coarse target cell must be fully known; values are exact
             # area averages, never missing-label zeros.
             for factor in (2,4):
@@ -76,6 +106,18 @@ def accuracy_loss(pred,labels,thickness):
     # miss a defect; local selection never uses true defect labels.
     if "footprint" in labels and labels["footprint"][1].any():
         truth,valid=labels["footprint"]
-        loss=F.binary_cross_entropy(pred["global_footprint"].clamp(1e-6,1-1e-6),torch.where(valid,truth,0.),reduction="none")[valid].mean()
+        logits=pred.get("global_footprint_logits",torch.logit(pred["global_footprint"].clamp(1e-6,1-1e-6)))
+        loss=F.binary_cross_entropy_with_logits(logits,torch.where(valid,truth,0.),reduction="none")[valid].mean()
         terms["global_footprint"]=loss;total=total+.2*loss
+    if "global_center_logits" in pred:
+        global_pred={k.removeprefix("global_"):v for k,v in pred.items() if k.startswith("global_")}
+        auxiliary,details=masked_loss(global_pred,labels,thickness,weights={"footprint":0.,"center":.25,"surrogate_center":.25,"depth_mm":1.,"beta_nll":.05})
+        total=total+.2*auxiliary
+        for key,value in details.items():
+            if key!="footprint":terms["global_"+key]=value
+        if "depth_mm" in labels:
+            truth,valid=labels["depth_mm"];positive=valid&(truth>0)
+            if positive.any():
+                loss=F.smooth_l1_loss(pred["global_conditional_depth_mm"]/h,torch.where(valid,truth,0.)/h,reduction="none",beta=.05)[positive].mean()
+                terms["global_physical_depth"]=loss;total=total+.2*loss
     return total,terms

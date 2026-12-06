@@ -30,6 +30,10 @@ class ModelConfig:
     accuracy_record_chunk: int = 4
     accuracy_checkpoint: bool = True
     accuracy_travel_time: bool = True
+    accuracy_version: int = 0
+    physics_bias_cap: float = .5
+    physics_dropout: float = .25
+    roi_min_separation_mm: float = 5.
     accuracy_ffts: tuple = (128,512,4096)
     roi_count: int = 4
     roi_size: int = 64
@@ -38,6 +42,9 @@ class ModelConfig:
 
     def __post_init__(self):
         if self.architecture not in ("baseline","accuracy"):raise ValueError("unknown reconstruction architecture")
+        if self.accuracy_version not in (0,1):raise ValueError("unsupported accuracy checkpoint version")
+        if not 0<=self.physics_bias_cap<=1 or not 0<=self.physics_dropout<1 or self.roi_min_separation_mm<=0:
+            raise ValueError("invalid physics guard or physical ROI separation")
         if self.architecture=="accuracy" and self.output_size<32:raise ValueError("accuracy model requires output >=32; 256 is the intended research grid")
         if self.output_size not in (16, 32, 64, 128, 256, 512):
             raise ValueError("output grid must be an explicit supported power of two")

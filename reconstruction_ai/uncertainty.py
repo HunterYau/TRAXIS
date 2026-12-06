@@ -11,6 +11,7 @@ def predict(models, observation, mc_passes=1,temperatures=None):
         raise ValueError("nonempty ensemble and positive pass count required")
     temperatures=temperatures or [1.]*len(models)
     if len(temperatures)!=len(models) or any(not math.isfinite(t) or t<=0 for t in temperatures):raise ValueError("one positive temperature per model required")
+    if mc_passes!=1 and any(t!=1. for t in temperatures):raise ValueError("temperature artifacts are calibrated for deterministic inference, not MC dropout")
     h=observation["thickness_mm"].reshape(-1,1,1,1)
     predictions = []
     for model,temperature in zip(models,temperatures):
@@ -32,6 +33,12 @@ def predict(models, observation, mc_passes=1,temperatures=None):
                     mean=q*d
                     p={**p,"footprint":q,"depth_mm":mean,"material_loss_mm":mean,"remaining_thickness_mm":h-mean,
                        "aleatoric_variance_mm2":(q*(cv+d.square())-mean.square()).clamp_min(0)}
+                    if "global_footprint" in p:
+                        qg=(torch.logit(p["global_footprint"].clamp(1e-6,1-1e-6))/temperature).sigmoid()
+                        dg=p["global_conditional_depth_mm"]
+                        p={**p,"global_footprint":qg,"global_depth_mm":qg*dg}
+                        if "global_aleatoric_variance_mm2" in p:
+                            p["global_aleatoric_variance_mm2"]=(qg*(p["global_conditional_variance_mm2"]+dg.square())-(qg*dg).square()).clamp_min(0)
                 predictions.append(p)
         finally:
             model.train(previous)
@@ -60,8 +67,16 @@ def predict(models, observation, mc_passes=1,temperatures=None):
             "center": torch.stack([p["center"] for p in predictions]).mean(0),
             "epistemic_variance_mm2": epistemic, "aleatoric_variance_mm2": aleatoric,
             "total_variance_mm2": epistemic+aleatoric}
-    for key in ("boundary","separation","remaining_head_mm","global_depth_mm","global_footprint","global_conditional_depth_mm"):
+    for key in ("boundary","separation","remaining_head_mm","roi_coverage","global_depth_mm","global_footprint","global_center"):
         if all(key in p for p in predictions):result[key]=torch.stack([p[key] for p in predictions]).mean(0)
+    if all("global_conditional_depth_mm" in p for p in predictions):
+        gp=torch.stack([p["global_footprint"] for p in predictions]);gm=gp.sum(0,keepdim=True)
+        gw=torch.where(gm>0,gp/gm.clamp_min(torch.finfo(gp.dtype).tiny),torch.full_like(gp,1/len(predictions)))
+        gd=torch.stack([p["global_conditional_depth_mm"] for p in predictions])
+        result["global_conditional_depth_mm"]=(gw*gd).sum(0)
+        result["global_remaining_thickness_mm"]=h-result["global_depth_mm"]
+        if all("global_conditional_variance_mm2" in p for p in predictions):
+            result["global_conditional_variance_mm2"]=(gw*(torch.stack([p["global_conditional_variance_mm2"] for p in predictions])+(gd-result["global_conditional_depth_mm"]).square())).sum(0)
     return result
 
 

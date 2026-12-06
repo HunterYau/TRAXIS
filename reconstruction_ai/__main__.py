@@ -38,6 +38,7 @@ def main():
     e.add_argument("--instance-mode",choices=["components","center"],default="components")
     e.add_argument("--center-threshold",type=float,default=.5)
     e.add_argument("--min-separation-mm",type=float,default=2.)
+    e.add_argument("--center-tolerance-mm",type=float,default=10.)
     e.add_argument("--domains",nargs="+")
     e.add_argument("--fit-probability",action="store_true")
     e.add_argument("--probability-calibration",type=Path,action="append")
@@ -61,7 +62,7 @@ def main():
                             calibration_path=a.calibration, alpha=a.alpha, threshold=a.threshold,
                             min_iou=a.matching_iou, mc_passes=a.mc_passes,instance_mode=a.instance_mode,
                             center_threshold=a.center_threshold,min_separation_mm=a.min_separation_mm,domains=a.domains,
-                            fit_probability=a.fit_probability,probability_calibrations=a.probability_calibration)
+                            fit_probability=a.fit_probability,probability_calibrations=a.probability_calibration,center_tolerance_mm=a.center_tolerance_mm)
         print(json.dumps({"evaluated_rows":len(rows),"output":str(a.output)}))
     else:
         print(convert_bank(a.source,a.output,group_id=a.group_id,geometry_id=a.geometry_id,

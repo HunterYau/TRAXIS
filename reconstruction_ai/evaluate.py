@@ -41,7 +41,7 @@ def preserve_failure(function):
 def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10, 25, 50, 100, "full"),
                  seeds=(11, 23, 47), calibration_path=None, alpha=.1, threshold=.5, min_iou=.1, mc_passes=1,
                  instance_mode="components",center_threshold=.5,min_separation_mm=2.,domains=None,
-                 fit_probability=False,probability_calibrations=None):
+                 fit_probability=False,probability_calibrations=None,center_tolerance_mm=10.):
     torch.set_num_threads(1)
     dataset = Dataset(manifest)
     if split not in ("validation", "uncertainty_calibration", "test", "physical_holdout"):
@@ -79,12 +79,14 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
     calibration = json.loads(Path(calibration_path).read_text()) if calibration_path else None
     checkpoint_hashes = [sha(p) for p in checkpoints]
     temperatures=[1.]*len(models);temperature_groups=set();temperature_hashes=[];temperature_budgets=None
-    if fit_probability and (split!="uncertainty_calibration" or len(models)!=1 or mc_passes!=1 or probability_calibrations):
+    if fit_probability and (split!="uncertainty_calibration" or len(models)!=1 or mc_passes!=1 or probability_calibrations or calibration_path):
         raise ValueError("fit temperature on a separate calibration pool for one deterministic model at a time")
     if probability_calibrations:
         if len(probability_calibrations)!=len(models):raise ValueError("supply one probability artifact per checkpoint")
         for i,path in enumerate(probability_calibrations):
             artifact=json.loads(Path(path).read_text())
+            if set(artifact["groups"]) & (used|tuned):raise ValueError("probability calibration includes training/selection groups")
+            if set(artifact.get("geometry_ids",[])) & (used_geometry|tuned_geometry):raise ValueError("probability calibration includes training/selection geometry")
             if artifact["checkpoint_sha256"]!=checkpoint_hashes[i] or mc_passes!=1:raise ValueError("probability calibration belongs to a different checkpoint/inference mode")
             if set(artifact["groups"]) & {s["group_id"] for s in samples}:raise ValueError("probability fitting and subsequent depth calibration/evaluation groups must be independent")
             if set(artifact.get("geometry_ids",[])) & {s["geometry_id"] for s in samples}:raise ValueError("probability calibration reused evaluation geometry")
@@ -92,6 +94,8 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
             available=set(artifact["budgets"])
             temperature_budgets=available if temperature_budgets is None else temperature_budgets&available
     if calibration is not None:
+        if set(calibration["groups"]) & (used|tuned|temperature_groups):raise ValueError("depth calibration reused training/selection/probability groups")
+        if set(calibration.get("geometry_ids",[])) & (used_geometry|tuned_geometry):raise ValueError("depth calibration includes training/selection geometry")
         if calibration["checkpoint_sha256"] != checkpoint_hashes or calibration["mc_passes"] != mc_passes:
             raise ValueError("calibration belongs to different model/pass settings")
         if calibration.get("probability_sha256",[])!=temperature_hashes:raise ValueError("depth intervals belong to different probability calibration")
@@ -108,6 +112,7 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
               "aggregation": metas[0]["model_config"]["aggregation"],
               "model_config":metas[0]["model_config"],"training_methods":metas[0]["provenance"].get("methods",{}),
               "instance_extraction":{"mode":instance_mode,"center_threshold":center_threshold,"min_separation_mm":min_separation_mm},
+              "center_metric":{"threshold":center_threshold,"matching_tolerance_mm":center_tolerance_mm},
               "excluded_non_target_samples":excluded,"requested_domains":domains,
               "probability_sha256":temperature_hashes,"temperatures":temperatures,"fit_probability":fit_probability,
               "fixture_only": any(m["provenance"]["fixture_only"] for m in metas)})
@@ -150,7 +155,7 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
                        "physics":physics_status,
                        "native_grid":list(shape),"reference_grid":list(reference),
                        "metrics": evaluate(prediction, labels, s["plate_m"], threshold, min_iou,
-                                           instance_mode=instance_mode,center_threshold=center_threshold,min_separation_mm=min_separation_mm)}
+                                           instance_mode=instance_mode,center_threshold=center_threshold,min_separation_mm=min_separation_mm,center_tolerance_mm=center_tolerance_mm)}
                 rows.append(row)
                 if fit_probability and "footprint" in labels:
                     probability_cases.append((s,prediction["footprint"],*labels["footprint"]))

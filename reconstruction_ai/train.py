@@ -20,6 +20,7 @@ from .augmentation import sensor_permutation,transform_sample,transform_labels
 from .fidelity import group_strata,validate_domains
 from .grids import project_prediction
 from .accuracy_context import validate_accuracy_samples,attach_accuracy_context,compatibility_signature
+from .runtime import configure_runtime,autocast_context
 
 
 @dataclass(frozen=True)
@@ -47,6 +48,12 @@ class TrainConfig:
     lr_step_size: int = 0
     lr_gamma: float = .5
     amp: bool = False
+    amp_dtype: str = "float16"
+    determinism: str = "strict"
+    accumulation_steps: int = 1
+    cpu_threads: int = 1
+    max_cuda_allocated_mib: float = 6000.
+    min_free_cuda_mib: float = 1024.
     gradient_diagnostics: bool = False
     pretrain_kinds: tuple = ("surrogate",)
     validation_budgets: tuple = ()
@@ -68,6 +75,12 @@ class TrainConfig:
         if self.freeze_encoder_steps<0 or self.lr_step_size<0 or not 0<self.lr_gamma<=1:
             raise ValueError("invalid freeze or learning-rate schedule")
         if self.amp and self.device!="cuda": raise ValueError("AMP requires explicit CUDA research mode")
+        if self.amp_dtype not in ("float16","bfloat16") or self.determinism not in ("strict","warn","off"):
+            raise ValueError("invalid AMP dtype or determinism policy")
+        if type(self.accumulation_steps) is not int or self.accumulation_steps<1 or type(self.cpu_threads) is not int or not 1<=self.cpu_threads<=32:
+            raise ValueError("positive accumulation steps and 1-32 CPU threads required")
+        if self.mode=="debug" and self.max_steps*self.accumulation_steps>8:raise ValueError("debug runs are capped at eight total microbatches")
+        if self.max_cuda_allocated_mib<=0 or self.min_free_cuda_mib<=0:raise ValueError("positive CUDA memory bounds required")
         for name in ("domains","symmetry","pretrain_kinds"):
             values=getattr(self,name)
             if not isinstance(values,(tuple,list)) or any(not isinstance(x,str) or not x for x in values) or len(set(values))!=len(values):
@@ -94,11 +107,11 @@ def source_hashes():
     return {p.name: sha(p) for p in sorted(root.glob("*.py"))}
 
 
-def seed_all(seed):
+def seed_all(seed,determinism="strict"):
     random.seed(seed)
     np.random.seed(seed % 2**32)
     torch.manual_seed(seed)
-    torch.use_deterministic_algorithms(True)
+    torch.use_deterministic_algorithms(determinism!="off",warn_only=determinism=="warn")
 
 
 def checkpoint(path, model, optimizer, config, scales, provenance, step, generator, history, *, runtime=None):
@@ -165,8 +178,9 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
     if model_config.architecture=="accuracy" or config.mode=="research":validate_accuracy_samples(train_samples+validation,config.stage)
     if config.mode == "research" and any(s["validation_status"] == "plumbing_only" for s in train_samples+validation):
         raise ValueError("research runs refuse plumbing fixtures")
-    seed_all(config.seed)
-    torch.set_num_threads(1)
+    runtime_policy=configure_runtime(config,model_config)
+    seed_all(config.seed,config.determinism)
+    torch.set_num_threads(config.cpu_threads)
     rng = np.random.default_rng(config.seed)
     if config.target_groups is not None:
         groups = sorted({s["group_id"] for s in train_samples})
@@ -235,7 +249,7 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
         optimized = pretrainer
     optimizer = torch.optim.AdamW(optimized.parameters(), lr=config.lr, weight_decay=config.weight_decay)
     scheduler=torch.optim.lr_scheduler.StepLR(optimizer,config.lr_step_size,config.lr_gamma) if config.lr_step_size else None
-    scaler=torch.amp.GradScaler("cuda",enabled=config.amp)
+    scaler=torch.amp.GradScaler("cuda",enabled=config.amp and config.amp_dtype=="float16")
     groups=group_strata(train_samples,config.balance_domains)
     shapes = (model_config.output_size, model_config.output_size)
     output = ai_output(output)
@@ -258,6 +272,7 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
                              "travel_prior":model_config.architecture=="accuracy" and model_config.physics_mode!="none" and model_config.accuracy_travel_time},
                   "architecture":model_config.architecture,"validation_budgets":list(config.validation_budgets),
                   "physical_compatibility":compatibility_signature(train_samples+validation) if model_config.architecture=="accuracy" or config.mode=="research" else None,
+                  "runtime_policy":runtime_policy,
                   "software": {"python": platform.python_version(), "torch": str(torch.__version__),
                                "numpy": np.__version__, "device": config.device}}
     best, stale, history, peak_rss, stop_reason = float("inf"), 0, [], 0., "max_steps"
@@ -268,7 +283,7 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
         runtime=restored.get("runtime_v2")
         if runtime is None: raise ValueError("legacy checkpoint has no exact-resume state; use explicit transfer instead")
         old=dict(restored["train_config"]);new=asdict(config)
-        for key in ("max_seconds","max_rss_mib","min_free_ram_mib"):
+        for key in ("max_seconds","max_rss_mib","min_free_ram_mib","max_cuda_allocated_mib","min_free_cuda_mib"):
             old.pop(key,None);new.pop(key,None)
         # JSON list/tuple normalization preserves configuration semantics.
         if json.dumps(old,sort_keys=True)!=json.dumps(new,sort_keys=True) or restored["model_config"]!=asdict(model_config):
@@ -311,6 +326,10 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
         peak_rss = max(rss, peak_rss)
         if rss > config.max_rss_mib or psutil.virtual_memory().available / 1024**2 < config.min_free_ram_mib:
             raise MemoryError("AI resource bound exceeded; no simulation process is touched")
+        if config.device=="cuda":
+            free,_=torch.cuda.mem_get_info()
+            if free/1024**2<config.min_free_cuda_mib or torch.cuda.max_memory_allocated()/1024**2>config.max_cuda_allocated_mib:
+                raise MemoryError("AI CUDA memory bound exceeded; no other process or pod is changed")
         if time.perf_counter()-start > config.max_seconds:
             raise TimeoutError("AI wall-time bound exceeded")
 
@@ -330,13 +349,15 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
         observation={k:v.to(config.device) for k,v in observation.items()}
         last_input.update(transform=transform,physics=status)
         if pretrainer is not None:
-            loss = pretrainer(observation["signals"][0], local_gen or gen)
+            with autocast_context(config):loss = pretrainer(observation["signals"][0], local_gen or gen)
             return loss, {"masked_waveform_mse": loss}
         labels=transform_labels(dataset.labels(s),transform)
         labels = {k: tuple(v.to(config.device) for v in values) for k, values in labels.items()}
         reference=next(iter(labels.values()))[0].shape[-2:] if labels else shapes
         last_input["native_grid"]=list(shapes);last_input["reference_grid"]=list(reference)
-        predicted=project_prediction(model(observation),reference)
+        with autocast_context(config):predicted=project_prediction(model(observation),reference)
+        # Keep probability, Beta likelihood, boundary and depth losses FP32.
+        predicted={k:v.float() for k,v in predicted.items()}
         if model_config.architecture=="accuracy":
             from .accuracy_loss import accuracy_loss
             return accuracy_loss(predicted,labels,observation["thickness_mm"])
@@ -346,36 +367,39 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
         for old_row in history: log.write(json.dumps(old_row,allow_nan=False)+"\n")
         for step in range(start_step+1, config.max_steps+1):
             guard()
-            available_strata=sorted(groups)
-            if config.balance_domains:
-                domain=str(rng.choice(sorted({s["domain"] for s in train_samples})))
-                available_strata=[k for k in available_strata if k.rsplit(":",1)[0]==domain]
-            stratum = rng.choice(available_strata)
-            grouped = groups[stratum]
-            group = rng.choice(sorted(grouped))
-            sample = grouped[group][int(rng.integers(len(grouped[group])))]
-            available = sum(r["valid"] for r in sample["records"])
-            if available < config.min_measurements:
-                raise ValueError("specimen has fewer than declared minimum measurements")
-            count = int(rng.integers(config.min_measurements, min(config.max_measurements, available)+1))
-            indices = dataset.indices(sample, count, int(rng.integers(2**31)))
             optimized.train()
             if config.stage!="ssl":
                 for p in model.encoder.parameters(): p.requires_grad_(step>config.freeze_encoder_steps)
             optimizer.zero_grad(set_to_none=True)
-            with torch.autocast(device_type=config.device,dtype=torch.float16,enabled=config.amp):
+            microbatches=[];mean_loss=0.;mean_terms={};term_counts={};diagnostics={}
+            for micro in range(config.accumulation_steps):
+                guard()
+                available_strata=sorted(groups)
+                if config.balance_domains:
+                    domain=str(rng.choice(sorted({s["domain"] for s in train_samples})))
+                    available_strata=[k for k in available_strata if k.rsplit(":",1)[0]==domain]
+                stratum = rng.choice(available_strata);grouped = groups[stratum]
+                group = rng.choice(sorted(grouped));sample = grouped[group][int(rng.integers(len(grouped[group])))]
+                available = sum(r["valid"] for r in sample["records"])
+                if available < config.min_measurements:raise ValueError("specimen has fewer than declared minimum measurements")
+                count = int(rng.integers(config.min_measurements, min(config.max_measurements, available)+1))
+                indices = dataset.indices(sample, count, int(rng.integers(2**31)))
                 loss, terms = loss_for(sample, indices, True)
-            if not torch.isfinite(loss) or not loss.requires_grad or not terms:
-                raise ValueError("nonfinite loss or no valid supervision")
-            diagnostics={}
-            if config.gradient_diagnostics and config.stage!="ssl":
-                params=[p for p in model.encoder.parameters() if p.requires_grad]
-                vectors={k:torch.cat([(g if g is not None else torch.zeros_like(p)).flatten() for p,g in zip(params,torch.autograd.grad(v,params,retain_graph=True,allow_unused=True))])
-                         for k,v in terms.items()} if params else {}
-                for a,va in vectors.items():
-                    for b,vb in vectors.items():
-                        if a<b and va.numel()==vb.numel(): diagnostics[a+":"+b]=float(torch.nn.functional.cosine_similarity(va,vb,dim=0).detach())
-            scaler.scale(loss).backward()
+                if not torch.isfinite(loss) or not loss.requires_grad or not terms:raise ValueError("nonfinite loss or no valid supervision")
+                if config.gradient_diagnostics and config.stage!="ssl":
+                    params=[p for p in model.encoder.parameters() if p.requires_grad]
+                    vectors={k:torch.cat([(g if g is not None else torch.zeros_like(p)).flatten() for p,g in zip(params,torch.autograd.grad(v,params,retain_graph=True,allow_unused=True))])
+                             for k,v in terms.items()} if params else {}
+                    for a,va in vectors.items():
+                        for b,vb in vectors.items():
+                            if a<b and va.numel()==vb.numel():diagnostics[f"micro{micro}:"+a+":"+b]=float(torch.nn.functional.cosine_similarity(va,vb,dim=0).detach())
+                scaler.scale(loss/config.accumulation_steps).backward()
+                mean_loss+=float(loss.detach())/config.accumulation_steps
+                for name,value in terms.items():
+                    mean_terms[name]=mean_terms.get(name,0.)+float(value.detach())/config.accumulation_steps
+                    term_counts[name]=term_counts.get(name,0)+1
+                microbatches.append({"sample_id":sample["id"],"group_id":sample["group_id"],"domain":sample["domain"],"measurements":count,
+                                     "indices":indices.tolist(),"training_loss":float(loss.detach()),"augmentation":last_input["transform"],"physics":last_input["physics"]})
             scaler.unscale_(optimizer)
             grads = [p.grad for p in optimized.parameters() if p.grad is not None]
             if not grads or any(not torch.isfinite(g).all() for g in grads):
@@ -383,9 +407,10 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
             torch.nn.utils.clip_grad_norm_(optimized.parameters(), 1.)
             scaler.step(optimizer);scaler.update()
             if scheduler is not None: scheduler.step()
-            row = {"step": step, "training_loss": float(loss.detach()), "terms": {k: float(v.detach()) for k,v in terms.items()},
+            row = {"step": step, "training_loss": mean_loss, "terms":mean_terms,"term_microbatch_counts":term_counts,
                    "sample_id": sample["id"],"domain":sample["domain"], "measurements": count, "indices": indices.tolist(), "elapsed_s": time.perf_counter()-start,
                    "augmentation":last_input["transform"],"physics":last_input["physics"],"learning_rate":optimizer.param_groups[0]["lr"],"gradient_cosines":diagnostics}
+            row["microbatches"]=microbatches;row["effective_specimens_per_update"]=config.accumulation_steps
             if config.stage!="ssl":row["grid"]={"native":last_input["native_grid"],"reference":last_input["reference_grid"]}
             if step % config.validation_interval == 0 or step == config.max_steps:
                 optimized.eval()

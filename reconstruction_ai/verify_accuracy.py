@@ -16,11 +16,11 @@ from .model import ModelConfig,build_model
 from .train import save_json,source_hashes
 
 
-def profile():
+def profile(config=None):
     free=psutil.virtual_memory().available/1024**2
     if free<2048:return {"executed":False,"reason":"less than 2 GiB currently available RAM","available_ram_mib":free}
     torch.set_num_threads(1);torch.manual_seed(2026)
-    cfg=ModelConfig(architecture="accuracy",output_size=256,accuracy_checkpoint=True)
+    cfg=config or ModelConfig(architecture="accuracy",output_size=256,accuracy_checkpoint=True)
     model=build_model(cfg);count=sum(p.numel() for p in model.parameters())
     # Bound planning: model/Adam/grad ~16 bytes/parameter (<80 MiB),
     # high-resolution decoder/ROI tensors and CPU libraries need additional
@@ -35,7 +35,7 @@ def profile():
     middle=process.memory_info().rss/1024**2
     begin=time.perf_counter();(out["depth_mm"].square().mean()+out["conditional_depth_mm"].mean()).backward();backward=time.perf_counter()-begin
     finite=all(torch.isfinite(p.grad).all() for p in model.parameters() if p.grad is not None)
-    result={"executed":True,"parameters":count,"output_shape":list(out["depth_mm"].shape),"records":2,"time_samples":512,
+    result={"executed":True,"parameters":count,"accuracy_version":cfg.accuracy_version,"output_shape":list(out["depth_mm"].shape),"records":2,"time_samples":512,
             "forward_s":forward,"backward_s":backward,"sampled_rss_before_mib":before,"sampled_rss_forward_mib":middle,
             "sampled_rss_backward_mib":process.memory_info().rss/1024**2,"available_ram_before_mib":free,
             "finite_gradients":finite,"optimizer_updates":0,"scope":"full intended 256-grid model on random inputs, not reconstruction accuracy"}

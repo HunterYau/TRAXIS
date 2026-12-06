@@ -5,6 +5,7 @@ import numpy as np
 from scipy.ndimage import label
 from scipy.ndimage import binary_erosion,distance_transform_edt
 from scipy.optimize import linear_sum_assignment
+from .center_metrics import center_metrics
 
 
 def errors(prediction, truth, valid):
@@ -115,16 +116,26 @@ def match_instances(predicted, truth, min_iou=.1):
             "precision": len(matched)/n if n else None, "recall": len(matched)/m if m else None}
 
 
-def evaluate(prediction, labels, plate_m, threshold=.5, min_iou=.1, *, instance_mode="components", center_threshold=.5,min_separation_mm=2.):
+def evaluate(prediction, labels, plate_m, threshold=.5, min_iou=.1, *, instance_mode="components", center_threshold=.5,min_separation_mm=2.,center_tolerance_mm=10.):
     p = np.asarray(prediction["footprint"])
     depth = np.asarray(prediction["depth_mm"])
     physical_depth=np.asarray(prediction.get("conditional_depth_mm",depth))
-    if p.shape != depth.shape or depth.ndim != 2 or not np.isfinite(p).all() or not np.isfinite(depth).all():
+    if p.shape != depth.shape or physical_depth.shape!=depth.shape or depth.ndim != 2 or not np.isfinite(p).all() or not np.isfinite(depth).all() or not np.isfinite(physical_depth).all():
         raise ValueError("evaluation requires finite footprint/depth maps on one grid")
     for target, valid in labels.values():
         if np.shape(target) != depth.shape or np.shape(valid) != depth.shape:
             raise ValueError("prediction and known-label grids must match")
     result = {}
+    if "center" in labels and "center" in prediction:
+        target,valid=labels["center"]
+        result["centers"]=center_metrics(prediction["center"],target,valid,plate_m,center_threshold,center_tolerance_mm)
+        if "global_center" in prediction:result["global_centers"]=center_metrics(prediction["global_center"],target,valid,plate_m,center_threshold,center_tolerance_mm)
+    if "roi_coverage" in prediction:
+        coverage=np.asarray(prediction["roi_coverage"])
+        result["refinement_coverage"]={"plate_mean":float(coverage.mean())}
+        if "footprint" in labels:
+            target,valid=labels["footprint"];known_defect=valid&(target>=.5)
+            result["refinement_coverage"]["true_defect_mean"]=float(coverage[known_defect].mean()) if known_defect.any() else None
     if "depth_mm" in labels:
         target, valid = labels["depth_mm"]
         result["material_loss_whole_known"] = errors(depth, target, valid)

@@ -148,7 +148,8 @@ class Dataset:
         return {"signals": torch.tensor(np.stack(signals))[None],
                 "context": torch.tensor(context, dtype=torch.float32)[None],
                 "observed": torch.ones(1, len(idx), dtype=torch.bool),
-                "thickness_mm": torch.tensor([t * 1000], dtype=torch.float32)}
+                "thickness_mm": torch.tensor([t * 1000], dtype=torch.float32),
+                "normalization_rms":torch.tensor([scale["rms"]],dtype=torch.float64)}
 
     def labels(self, s, shape=None):
         labels = {}
@@ -208,6 +209,9 @@ def collate(observations):
     result = {"signals": torch.zeros(b, m, 2, t), "context": torch.zeros(b, m, 11),
               "observed": torch.zeros(b, m, dtype=torch.bool),
               "thickness_mm": torch.cat([o["thickness_mm"] for o in observations])}
+    if any("normalization_rms" in o for o in observations):
+        if not all("normalization_rms" in o for o in observations):raise ValueError("batch normalization scales must be explicit for all specimens")
+        result["normalization_rms"]=torch.cat([o["normalization_rms"] for o in observations])
     if any("physics_maps" in o for o in observations):
         if not all("physics_maps" in o for o in observations):raise ValueError("every specimen in a physics batch needs explicit maps, including masked unavailable maps")
         if len({tuple(o["physics_maps"].shape[1:]) for o in observations})!=1:raise ValueError("physics map grids must match within a batch")

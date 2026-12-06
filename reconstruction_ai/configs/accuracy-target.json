@@ -1,6 +1,7 @@
 {
   "model": {
     "architecture": "accuracy",
+    "accuracy_version": 1,
     "output_size": 256,
     "accuracy_width": 44,
     "accuracy_embedding": 128,
@@ -11,6 +12,9 @@
     "accuracy_record_chunk": 4,
     "accuracy_checkpoint": true,
     "accuracy_travel_time": true,
+    "physics_bias_cap": 0.5,
+    "physics_dropout": 0.25,
+    "roi_min_separation_mm": 5.0,
     "heads": 4,
     "dropout": 0.1,
     "roi_count": 4,
