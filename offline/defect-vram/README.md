@@ -14,7 +14,7 @@ source /workspace/traxis-env/bin/activate
 python -m pip install -r offline/defect-vram/requirements.txt
 source offline/defect-h100/env.sh
 python -m examples.defect_optimized_environment
-python -m unittest tests.test_defect_reflection_matching tests.test_defect_vram tests.test_defect_throughput tests.test_defect_overhead tests.test_defect_regional_performance tests.test_defect_compact_inverse tests.test_defect_capacitance_mass tests.test_defect_targeted_performance tests.test_defect_acceleration_v2 tests.test_defect_launch_package tests.test_fourth_lts_research tests.test_structured_wave_research
+python -m unittest tests.test_defect_deep_audit tests.test_defect_reflection_matching tests.test_defect_vram tests.test_defect_throughput tests.test_defect_overhead tests.test_defect_regional_performance tests.test_defect_compact_inverse tests.test_defect_capacitance_mass tests.test_defect_targeted_performance tests.test_defect_acceleration_v2 tests.test_defect_launch_package tests.test_fourth_lts_research tests.test_structured_wave_research
 ```
 
 The requirements file also installs CUDA-12 cuFFT for GPU reconstruction and
@@ -49,6 +49,22 @@ python -m examples.defect_reflection_matching_check --verify --output outputs/de
 
 This runs mass-only patches and advances no physical time steps. Use a new
 production output directory for the corrected source fingerprint.
+
+The [deep launch-path audit](../../docs/defect-deep-launch-audit.md) adds finite
+stability/receipt checks, verified two-case/time-grid receipts, checkpoint
+validation, preparation recovery, and recording-view integrity checks. These
+do not change physical operators, GPU arithmetic, integration or thresholds.
+The separate CPU-only interrupted-preparation test is:
+
+```bash
+python -m examples.defect_deep_audit_check --output outputs/destination-preparation-recovery
+```
+
+This uses independent 6-mm models and advances zero time steps. Choose a fresh
+test output directory. Production `--prepare` now resumes a verified completed
+mesh after an interruption, for the same code, configuration and source archive.
+It never accepts incomplete preparation as permission to propagate. Preserve
+old packages and outputs; use a fresh production output folder for this version.
 
 Optional static dense-axis experiment (disabled in all launch profiles):
 

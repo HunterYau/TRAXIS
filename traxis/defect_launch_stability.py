@@ -66,8 +66,10 @@ def bound(plate,cache):
 
 def accept(H,certificate,temporal_receipt):
     if not np.isfinite(H) or H<=0:raise ValueError('Positive finite time step required')
+    from .defect_run_integrity import positive_spectrum,temporal_step
+    positive_spectrum(certificate);reference_H=temporal_step(temporal_receipt,H)
     score=H*H*certificate['lambda_upper_s2']
     if score>=4:raise ArithmeticError(f'STABILITY FAILED: H^2 lambda upper={score:.12g} >= theoretical cutoff 4; no propagation, no automatic halving')
     if not temporal_receipt.get('qualified'):raise ArithmeticError('Temporal accuracy receipt not qualified; no propagation')
-    if abs(temporal_receipt.get('H_s',H)-H)>H*1e-12:raise ArithmeticError('Temporal receipt covers a different time step')
+    if abs(reference_H-H)>H*1e-12:raise ArithmeticError('Temporal receipt covers a different time step')
     return dict(accepted=True,score=score,threshold=4.,H_s=H,step_changed=False,temporal=temporal_receipt)

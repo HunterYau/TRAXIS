@@ -34,10 +34,12 @@ def scalar_cutoff(method='fourth',stages=3,nu=.05):
 
 def accepted_step(H,certificate,receipt,*,method='fourth',stages=3,nu=.05):
     if H<=0 or not np.isfinite(H):raise ValueError('Positive finite step required')
+    from .defect_run_integrity import positive_spectrum,temporal_step
+    positive_spectrum(certificate);reference_H=temporal_step(receipt,H)
     # Corrected block inverse error allowance, separate from physical bound.
     inflation=1+2e-12;threshold=scalar_cutoff(method,stages,nu);score=H*H*certificate['lambda_upper_s2']*inflation
     if score>=threshold:raise ArithmeticError(f'STABILITY FAILED: filter score {score} >= connected theoretical cutoff {threshold}; no propagation or automatic halving')
-    if not receipt.get('qualified') or receipt['method']!=method or abs(receipt['H_s']-H)>H*1e-12:raise ArithmeticError('Matching component temporal receipt required')
+    if not receipt.get('qualified') or receipt['method']!=method or 'H_s' not in receipt or abs(reference_H-H)>H*1e-12:raise ArithmeticError('Matching component temporal receipt required')
     if method=='cheb4' and (receipt.get('stages',stages)!=stages or receipt.get('nu',nu)!=nu):raise ArithmeticError('Temporal receipt covers a different Chebyshev polynomial')
     return dict(accepted=True,H_s=H,score=score,threshold=threshold,method=method,stages=stages,step_changed=False,automatic_halving=False,mass_solve_allowance_relative=2e-12,full_layout_temporal_qualified=False)
 

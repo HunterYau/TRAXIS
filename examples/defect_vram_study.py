@@ -26,7 +26,8 @@ def prepare(cfg,out,*,builder):
     # of the resident electrical cache to the destination memory gate.
     from traxis.gpu_resident_dielectric import storage_forecast
     from traxis.defect_launch_geometry import topology_counts
-    state=regional.prepare(cfg,out,builder=builder)
+    from traxis.defect_run_integrity import stamp_cases
+    state=regional.prepare(cfg,out,builder=builder,resume_preparation=True)
     for mesh,row in zip(cfg['meshes'],state['cases']):
         if row.get('vram_cache_preflight'):continue
         nz=2*(len(mesh['pzt_z_m'])-1)+1
@@ -37,7 +38,7 @@ def prepare(cfg,out,*,builder):
         row['memory']['resident_electrical_additional_upper_bytes']=extra
         if row['memory']['device_forecast_bytes']>cfg['device_budget_bytes']:raise MemoryError('Resident cache exceeds unchanged destination budget')
         row['vram_cache_preflight']=True
-    save(out/'prepared.json',state);return state
+    stamp_cases(state);save(out/'prepared.json',state);return state
 
 
 def main():
@@ -54,6 +55,10 @@ def main():
             p=regional.plan(cfg);p['forecast']=json.loads((ROOT/'docs/evidence/defect-vram-tradeoffs/forecast.json').read_bytes());p['vram_profile']=cfg['vram_profile'];p['throughput_profile']=dict(exact_GPU_layout=True,fused_four_sector_projection=True,sparse_lifts_for_large_patches=True,async_snapshots=False,full_plate_temporal_qualified=False);p['overhead_profile']=dict(preprocessing='exact batched forms, shared Cartesian factors, checked persistent arrays',reconstruction='shared real FFT + blocked HDF5',propagation_unchanged=True,stability_unchanged=True);save(out/'offline-plan.json',p);return
         if args.prepare:prepare(cfg,out,builder=builder);return
         state=json.loads((out/'prepared.json').read_bytes())
+        from traxis.defect_run_integrity import validate_cases
+        validate_cases(cfg,state)
+        N,H=regional.grid(cfg)
+        if state.get('N')!=N or state.get('H_s')!=H:raise ValueError('Prepared time grid differs from unchanged simulation configuration')
         if not all(r.get('vram_cache_preflight') for r in state['cases']):raise ValueError('Resident-cache memory preflight missing')
         if state['config']!=cfg or (not args.postprocess and state['manifest']!=manifest()) or state['profile_sha256']!=sha(ROOT/cfg['material_profile']) or state['temporal_sha256']!=sha(ROOT/cfg['temporal_receipt']):raise ValueError('Prepared code/config/material/temporal receipt mismatch')
         if args.postprocess:reconstructor(state,out);postprocessor(state,out)

@@ -18,7 +18,7 @@ class VRAMTests(unittest.TestCase):
         from examples.defect_vram_study import prepare
         root=Path(__file__).resolve().parents[1]
         cfg=json.loads((root/'configs/research/defect-h100-vram-two-mesh.json').read_bytes())
-        state=dict(cases=[dict(memory=dict(device_forecast_bytes=100)) for _ in range(2)])
+        state=dict(cases=[dict(mesh=m['id'],memory=dict(device_forecast_bytes=100)) for m in cfg['meshes']])
         with tempfile.TemporaryDirectory() as d,patch('examples.defect_vram_study.regional.prepare',return_value=state):
             one=prepare(cfg,Path(d),builder=None)
             values=[r['memory']['device_forecast_bytes'] for r in one['cases']]

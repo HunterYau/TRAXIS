@@ -150,12 +150,22 @@ class ExteriorStencilGPU:
         self.kernel(((self.ne*threads+255)//256,),(256,),(self.bg,self.ids,*ids,*values,self.u,y,np.int32(self.ne),np.int32(self.n),np.int32(self.rectangle.shape[1]),np.int32(self.rectangle.shape[2]),np.float64(self.rectangle.lam),np.float64(self.rectangle.mu)))
     def bytes(self):return self.u.nbytes+self.ids.nbytes+self.bg.nbytes+sum(a.nbytes+b.nbytes for a,b in self.lines)+sum(a.nbytes for a in getattr(self,'work',[]))
 
+def mechanical_device_forecast(shape,exterior_count,patches,variant):
+    """Actual persistent array upper bound, including sum-factor scratch."""
+    n=int(np.prod(shape));size=24*n+32*exterior_count+180*sum(shape)
+    if variant.startswith('sumfactor'):size+=24*n*(4 if variant=='sumfactor32' else 8)
+    for p in patches:
+        A=p['matrix'];rows=len(p['ids'])
+        size+=24*rows+12*A.nnz+4*(rows+1)
+    return int(size)
+
+
 class RegularDefectMechanical:
     def __init__(self,plate,reference,*,variant='thread',budget_bytes=None):
         import cupy as cp
         from .defect_accelerated_gpu import SparseAction
         tick=time.perf_counter();self.cp=cp;self.n=plate.n;self.closed=False;self.parts=[];self.rectangle=RectangularElastic(reference.background.axes,plate.host_material,plate.host_tensor.quadrature)
-        parts,report=patch_corrections(plate,reference,self.rectangle);forecast=report['patch_stiffness_bytes']+reference.background.n*3*8+plate.n*16
+        parts,report=patch_corrections(plate,reference,self.rectangle);forecast=mechanical_device_forecast(self.rectangle.shape,len(reference.exterior),parts,variant)
         if forecast>min(.65*cp.cuda.runtime.memGetInfo()[0],budget_bytes or float('inf')):raise MemoryError('Exact structured stiffness exceeds actual GPU headroom')
         # Independent patches have disjoint coordinates, so one block-diagonal
         # correction saves launches without introducing atomics or constraints.
@@ -165,7 +175,7 @@ class RegularDefectMechanical:
         self.background=ExteriorStencilGPU(self.rectangle,reference.exterior_background,np.array([c[reference.exterior] for c in plate.columns]),variant=variant)
         for p in parts:
             self.parts.append(dict(ids=cp.asarray(p['ids'],dtype=cp.int64),op=SparseAction(p['matrix']),u=cp.empty((len(p['ids']),1),dtype=cp.float64,order='F'),v=cp.empty((len(p['ids']),1),dtype=cp.float64,order='F')))
-        self.report=dict(report,variant=variant,exact_regular_tensor_stencil=True,full_3D_patch_physics=True,stored_bytes=self.bytes(),setup_s=time.perf_counter()-tick)
+        self.report=dict(report,variant=variant,exact_regular_tensor_stencil=True,full_3D_patch_physics=True,device_array_forecast_bytes=forecast,stored_bytes=self.bytes(),setup_s=time.perf_counter()-tick)
     def apply(self,x,y):
         y.fill(0.);self.background.apply(x,y)
         for p in self.parts:

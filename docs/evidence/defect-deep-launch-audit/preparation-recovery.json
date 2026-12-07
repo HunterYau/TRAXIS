@@ -1,0 +1,40 @@
+{
+  "scope": "Bounded two-layout preparation failure/recovery; zero propagation steps.",
+  "two_completed_meshes": [
+    "coarse",
+    "fine"
+  ],
+  "coarse_repeated": false,
+  "full_completed_preparation_reused": true,
+  "decisions": [
+    {
+      "accepted": true,
+      "H_s": 5.0000000000000005e-12,
+      "score": 5.625795008533379e-05,
+      "threshold": 12.0,
+      "method": "fourth",
+      "stages": 3,
+      "step_changed": false,
+      "automatic_halving": false,
+      "mass_solve_allowance_relative": 2e-12,
+      "full_layout_temporal_qualified": false,
+      "controlled_inverse_experimental": true
+    },
+    {
+      "accepted": true,
+      "H_s": 5.0000000000000005e-12,
+      "score": 0.0003028045996282536,
+      "threshold": 12.0,
+      "method": "fourth",
+      "stages": 3,
+      "step_changed": false,
+      "automatic_halving": false,
+      "mass_solve_allowance_relative": 2.798001594035958e-12,
+      "full_layout_temporal_qualified": false,
+      "controlled_inverse_experimental": true
+    }
+  ],
+  "full_plate_steps": 0,
+  "component_steps": 0,
+  "RunPod_operations": 0
+}

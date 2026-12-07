@@ -15,7 +15,7 @@ class BufferedH5:
     def __init__(self,path,width,completed=0,capacity=2):
         import h5py
         self.path=Path(path);self.path.parent.mkdir(parents=True,exist_ok=True);self.width=width
-        self.queue=queue.Queue(capacity);self.error=None;self.wait_s=0.;self.write_s=0.
+        self.queue=queue.Queue(capacity);self.error=None;self.wait_s=0.;self.write_s=0.;self.closed=False
         with h5py.File(path,'a') as f:
             if 'linear_kernels' not in f:f.create_dataset('linear_kernels',shape=(1,width),maxshape=(None,width),dtype='f8',chunks=(1024,min(width,32)),compression='lzf',shuffle=True,fletcher32=True)
             d=f['linear_kernels']
@@ -38,11 +38,16 @@ class BufferedH5:
     def check(self):
         if self.error is not None:raise RuntimeError('Scientific recorder failed; simulation must not continue without required data') from self.error
     def put(self,start,array):
+        if self.closed:raise RuntimeError('Scientific recorder is closed')
         if not np.isfinite(array).all():raise ArithmeticError('Nonfinite recorded physical observables')
         self.check();tick=time.perf_counter();self.queue.put((start,np.array(array,copy=True)));self.wait_s+=time.perf_counter()-tick;self.check()
     def flush(self):self.queue.join();self.check()
     def close(self):
-        self.flush();self.queue.put(None);self.queue.join();self.thread.join();self.check()
+        if self.closed:return
+        try:self.flush()
+        finally:
+            self.queue.put(None);self.queue.join();self.thread.join();self.closed=True
+        self.check()
 
 
 class JournalH5(BufferedH5):
@@ -54,7 +59,7 @@ class JournalH5(BufferedH5):
     def __init__(self,path,width,completed=0,capacity=2):
         self.path=Path(path);self.path.parent.mkdir(parents=True,exist_ok=True);self.width=width
         self.blocks=self.path.parent/'linear-kernel-blocks';self.blocks.mkdir(exist_ok=True);self.index=self.blocks/'index.json'
-        self.queue=queue.Queue(capacity);self.error=None;self.wait_s=0.;self.write_s=0.;self.entries=[];self.length=1
+        self.queue=queue.Queue(capacity);self.error=None;self.wait_s=0.;self.write_s=0.;self.entries=[];self.length=1;self.closed=False
         if self.index.exists():
             previous=json.loads(self.index.read_bytes())
             if previous['width']!=width:raise ValueError('Journal observation width changed')
@@ -103,14 +108,23 @@ def validate_journal(path):
     path=Path(path);root=path.parent.resolve();index=root/'linear-kernel-blocks/index.json'
     with h5py.File(path,'r') as f:
         dataset=f['linear_kernels'];shape=dataset.shape
-        if not dataset.is_virtual:return shape  # Retained monolithic reference.
+        if len(shape)!=2 or dataset.dtype!=np.float64:raise ValueError('Scientific journal must be a two-dimensional FP64 dataset')
+        if not dataset.is_virtual and 'archive_contract' not in f.attrs:return shape  # Retained monolithic reference.
+        views=dataset.virtual_sources() if dataset.is_virtual else []
+        mappings=[(os.fsdecode(v.file_name),os.fsdecode(v.dset_name),v.vspace.get_select_bounds(),v.src_space.get_select_bounds(),v.vspace.get_select_npoints(),v.src_space.get_select_npoints()) for v in views]
     if not index.exists():raise ValueError('Virtual recording is missing its block index')
     data=json.loads(index.read_bytes());expected=1
-    for entry in data['entries']:
+    if len(mappings)!=len(data['entries']):raise ValueError('Recording view has different source blocks than its index')
+    for entry,mapping in zip(data['entries'],mappings):
         file=(root/entry['file']).resolve()
         if not file.is_relative_to(root) or not file.is_file() or entry['start']!=expected:raise ValueError('Missing/out-of-order physical recording block')
+        if any(type(entry[k]) is not int or entry[k]<1 for k in ('start','count','stored_count')) or entry['count']>entry['stored_count']:raise ValueError('Invalid recording block extent')
+        source,dataset_name,view_bounds,source_bounds,view_count,source_count=mapping
+        begin=entry['start'];count=entry['count'];width=data['width']
+        if (root/source).resolve()!=file or dataset_name.lstrip('/')!='data' or view_bounds!=((begin,0),(begin+count-1,width-1)) or source_bounds!=((0,0),(count-1,width-1)) or view_count!=count*width or source_count!=count*width:
+            raise ValueError('Recording read view does not match its committed block index')
         with h5py.File(file) as f:
-            if f['data'].shape!=(entry['stored_count'],data['width']):raise ValueError('Recording block shape mismatch')
+            if f['data'].shape!=(entry['stored_count'],data['width']) or f['data'].dtype!=np.float64:raise ValueError('Recording block shape/FP64 precision mismatch')
         expected+=entry['count']
     if shape!=(expected,data['width']) or expected!=data['length']:raise ValueError('Recording read view/index differ; recover from checkpoint first')
     return shape
@@ -189,9 +203,10 @@ class ScientificExecution(ExactPlateExecution):
         directory=Path(directory);directory.mkdir(parents=True,exist_ok=True);state=directory/'checkpoint.npz';completed=0;cp=self.cp
         if state.exists():
             with np.load(state,allow_pickle=False) as z:
-                if str(z['fingerprint'])!=self.fingerprint:raise ValueError('Recorder checkpoint solver mismatch')
-                completed=self.completed=int(z['completed']);self.elapsed_s=float(z['elapsed_s'])
-                self.u[:]=cp.asarray(z['u']);self.old[:]=cp.asarray(z['old']);self.trace[:]=cp.asarray(z['trace']);self.counter[:]=completed
+                from .defect_run_integrity import checkpoint_data
+                saved=checkpoint_data(z,fingerprint=self.fingerprint,n=self.plate.n,steps=self.steps,ports=len(self.plate.maps))
+                completed=self.completed=int(saved['completed']);self.elapsed_s=float(saved['elapsed_s'])
+                self.u[:]=cp.asarray(saved['u']);self.old[:]=cp.asarray(saved['old']);self.trace[:]=cp.asarray(saved['trace']);self.counter[:]=completed
         self.flushed=completed;self.writer=JournalH5(self.directory/'linear-kernels.h5',self.width,completed)
         max_chunks=kwargs.get('max_chunks');chunks=0;begin=time.perf_counter();last_save=last_print=begin
         checkpoint_seconds=kwargs.get('checkpoint_seconds',180.);label=kwargs.get('label','');sizes=set()

@@ -78,9 +78,9 @@ class ExactPlateExecution:
         state=directory/'checkpoint.npz';result_path=directory/'waveforms.npz';tick=time.perf_counter()
         if state.exists():
             with np.load(state,allow_pickle=False) as z:
-                if str(z['fingerprint'])!=self.fingerprint:raise ValueError('Checkpoint differs in equations, meshes, source or solver; use a new folder')
-                self.completed=int(z['completed']);self.elapsed_s=float(z['elapsed_s']);self.u[:]=cp.asarray(z['u']);self.old[:]=cp.asarray(z['old']);self.trace[:]=cp.asarray(z['trace']);self.counter[:]=self.completed
-                if not np.isfinite(z['u']).all() or not np.isfinite(z['old']).all() or not np.isfinite(z['trace']).all():raise ArithmeticError('Nonfinite checkpoint cannot resume')
+                from .defect_run_integrity import checkpoint_data
+                saved=checkpoint_data(z,fingerprint=self.fingerprint,n=self.plate.n,steps=self.steps,ports=len(self.plate.maps))
+                self.completed=int(saved['completed']);self.elapsed_s=float(saved['elapsed_s']);self.u[:]=cp.asarray(saved['u']);self.old[:]=cp.asarray(saved['old']);self.trace[:]=cp.asarray(saved['trace']);self.counter[:]=self.completed
         cp.cuda.Stream.null.synchronize()
         with self.stream:
             if self.native and self.completed<self.steps:
@@ -126,8 +126,11 @@ class ExactPlateExecution:
         return wave,report
 
     def _save(self,path,elapsed):
-        self.stream.synchronize();atomic_npz(path,u=self.cp.asnumpy(self.u),old=self.cp.asnumpy(self.old),trace=self.cp.asnumpy(self.trace),
+        from .defect_run_integrity import checkpoint_data
+        self.stream.synchronize();values=dict(u=self.cp.asnumpy(self.u),old=self.cp.asnumpy(self.old),trace=self.cp.asnumpy(self.trace),
             fingerprint=np.array(self.fingerprint),completed=np.array(self.completed),elapsed_s=np.array(elapsed))
+        checkpoint_data(values,fingerprint=self.fingerprint,n=self.plate.n,steps=self.steps,ports=len(self.plate.maps))
+        atomic_npz(path,**values)
 
     def close(self):
         if not self.closed:

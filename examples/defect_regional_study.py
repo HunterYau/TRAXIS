@@ -49,7 +49,7 @@ def plan(cfg):
     validate(cfg);N,H=grid(cfg);path=ROOT/'docs/evidence/defect-regional-performance/forecast.json'
     return dict(config=cfg,schedule=[dict(mesh=m['id'],counts=topology_counts(cfg,m),steps=N,H_s=H,operator_actions=2*N) for m in cfg['meshes']],forecast=json.loads(path.read_bytes()) if path.exists() else None,launch_inactive=True,automatic_additional_runs=False,RunPod_operations=0,full_plate_accuracy_verified=False)
 
-def prepare(cfg,out,*,builder=None):
+def prepare(cfg,out,*,builder=None,resume_preparation=False):
     from traxis.defect_launch_geometry import build
     from traxis.defect_launch_stability import bound
     from traxis.defect_capacitance_mass import from_plate
@@ -57,22 +57,36 @@ def prepare(cfg,out,*,builder=None):
     from traxis.defect_scientific_recording import probe_plan
     from traxis.defect_extruded_optimization import sparse_bytes
     from traxis.defect_targeted_gpu import stability_decision
+    from traxis.defect_run_integrity import stamp_cases,validate_cases
     import psutil
     if builder is not None:build=builder
     validate(cfg);N,H=grid(cfg);state=dict(config=cfg,manifest=manifest(),profile_sha256=sha(ROOT/cfg['material_profile']),temporal_sha256=sha(ROOT/cfg['temporal_receipt']),N=N,H_s=H,cases=[],full_plate_transients=0,structured_preflight_verified=True)
     if (out/'prepared.json').exists():
         existing=json.loads((out/'prepared.json').read_bytes())
-        if existing['config']!=cfg or existing['manifest']!=state['manifest']:raise ValueError('Preserve previous preparation; use a matching configuration and code closure')
+        if any(existing.get(key)!=state[key] for key in ('config','manifest','profile_sha256','temporal_sha256','N','H_s')):raise ValueError('Preserve previous preparation; use matching configuration, code, material, temporal receipt and grid')
+        if resume_preparation:validate_cases(cfg,existing)
         return existing
     if shutil.disk_usage(out).free<(50e9 if max(cfg['geometry']['dimensions_m'])>.1 else 100e6):raise OSError('Insufficient scientific archive space')
-    state['source_sha256']=previous.archive_sources(cfg,N,H,out);receipt=json.loads((ROOT/cfg['temporal_receipt']).read_bytes())
+    checkpoint=out/'preparation-checkpoint.json'
+    if resume_preparation and checkpoint.exists():
+        existing=json.loads(checkpoint.read_bytes())
+        for key in ('config','manifest','profile_sha256','temporal_sha256','N','H_s'):
+            if existing[key]!=state[key]:raise ValueError('Preparation checkpoint identity differs; preserve it and use a new output folder')
+        validate_cases(cfg,existing,complete=False)
+        for row in existing['cases']:
+            if sha(out/'meshes'/row['mesh']/'mesh.npz')!=row['mesh_sha256']:raise ValueError('Cached preparation mesh archive corrupted')
+        previous.archived_sources(existing,out);state=existing
+    else:state['source_sha256']=previous.archive_sources(cfg,N,H,out)
+    receipt=json.loads((ROOT/cfg['temporal_receipt']).read_bytes())
     for mesh in cfg['meshes']:
+        if any(r['mesh']==mesh['id'] for r in state['cases']):
+            print('Reusing verified preparation',mesh['id'],'zero repeated assembly or stability screening',flush=True);continue
         print('ASSEMBLY / EXACT STRUCTURED MASS / STABILITY ONLY',mesh['id'],'zero time steps',flush=True);tick=time.perf_counter();p=build(cfg,mesh);assembly=time.perf_counter()-tick;solver=CompleteDefectSolver.from_plate(p);part=solver.spatial_partition(fine=np.ones(p.n,bool));stage=time.perf_counter();certificate=bound(p,ROOT/'docs/evidence/defect-launch-preparation/stability-cache');screen=time.perf_counter()-stage;stage=time.perf_counter();ref=from_plate(p,cfg,mesh,max_setup_bytes=cfg['host_budget_bytes']);mass=mass_preflight(ref,selected_local_backend(cfg,mesh),out/'local-mass-cache');mass_time=time.perf_counter()-stage;stage=time.perf_counter();from traxis.defect_regular_stencil import RectangularElastic,patch_corrections,verify_cpu_split
         rectangle=RectangularElastic(ref.background.axes,p.host_material,p.host_tensor.quadrature);patches,mechanical=patch_corrections(p,ref,rectangle);mechanical.update(verify_cpu_split(p,ref,rectangle,patches));mechanical['preflight_s']=time.perf_counter()-stage;mechanical['device_forecast_bytes']=mechanical['patch_stiffness_bytes']+ref.background.n*8*32+sum(len(q['ids'])*24 for q in patches);del patches;decision=stability_decision(H,certificate,receipt,inverse_error=mass['inverse_energy_error_bound']);R,meta=probe_plan(p,cfg)
         if any(a.nnz>np.iinfo(np.int32).max for a in (p.k,p.bi,p.g)):raise MemoryError('Unqualified CSR index range')
         electrical=64*sum(f.nnz for f in p.electrical.factors);device=int(1.35*(mass['device_forecast_bytes']+electrical+mechanical['device_forecast_bytes']+2*sum(sparse_bytes(a) for a in (p.bi,p.g))+p.n*8*50+(N+1)*len(p.maps)*8+R.shape[0]*cfg['recording']['buffer_steps']*8));reconstruction=int(2**np.ceil(np.log2(2*N+1))*32*16*8+R.shape[0]*cfg['recording']['buffer_steps']*24);memory=dict(device_forecast_bytes=device,host_resident_bytes=psutil.Process().memory_info().rss,reconstruction_host_forecast_bytes=reconstruction,qualification='Actual factor dimensions/local inverse nonzeros + 35% allowance, native workspaces checked on destination')
         if device>cfg['device_budget_bytes'] or memory['host_resident_bytes']+reconstruction>cfg['host_budget_bytes']:raise MemoryError('No qualified fit; no resolution or precision reduction')
-        folder=out/'meshes'/mesh['id'];folder.mkdir(parents=True,exist_ok=True);atomic_npz(folder/'mesh.npz',host_points_m=p.host_mesh.points_m,host_cells=p.host_mesh.hexahedra,body_points_m=p.body_mesh.points_m,body_cells=p.body_mesh.hexahedra);state['cases'].append(dict(mesh=mesh['id'],n=p.n,mesh_sha256=sha(folder/'mesh.npz'),stability=certificate,decision=decision,memory=memory,mass=mass,mechanical=mechanical,assembly_s=assembly,initialization_profile=p.report,stability_screening_s=screen,structured_mass_preprocessing_s=mass_time,physical_volume_m3=p.host_tensor.volume_m3,probe_metadata=meta,partition=part.report,total_preparation_s=time.perf_counter()-tick));save(out/'preparation-checkpoint.json',state);solver.close();p.close();del p,solver,part,ref,R;gc.collect()
+        folder=out/'meshes'/mesh['id'];folder.mkdir(parents=True,exist_ok=True);atomic_npz(folder/'mesh.npz',host_points_m=p.host_mesh.points_m,host_cells=p.host_mesh.hexahedra,body_points_m=p.body_mesh.points_m,body_cells=p.body_mesh.hexahedra);state['cases'].append(dict(mesh=mesh['id'],n=p.n,mesh_sha256=sha(folder/'mesh.npz'),stability=certificate,decision=decision,memory=memory,mass=mass,mechanical=mechanical,assembly_s=assembly,initialization_profile=p.report,stability_screening_s=screen,structured_mass_preprocessing_s=mass_time,physical_volume_m3=p.host_tensor.volume_m3,probe_metadata=meta,partition=part.report,total_preparation_s=time.perf_counter()-tick));stamp_cases(state);save(out/'preparation-checkpoint.json',state);solver.close();p.close();del p,solver,part,ref,R;gc.collect()
     if abs(state['cases'][1]['physical_volume_m3']/state['cases'][0]['physical_volume_m3']-1)>1e-8:raise ArithmeticError('Spatial meshes change physical volume')
     # JSON normalization makes fresh and reused receipts identical (some
     # analytical topology metadata contain tuples before serialization).

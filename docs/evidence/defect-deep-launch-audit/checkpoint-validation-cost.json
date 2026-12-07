@@ -1,0 +1,17 @@
+{
+  "scope": "arbitrary zero-filled FP64 buffers; no simulated waveforms or time advancement",
+  "n": 4114125,
+  "steps": 58800,
+  "bytes": 66766892,
+  "validation_s": [
+    0.005092600011266768,
+    0.004849900025874376,
+    0.0055840000277385116,
+    0.006690699956379831,
+    0.006228999933227897
+  ],
+  "median_s": 0.0055840000277385116,
+  "checkpoint_interval_s": 180,
+  "extra_GPU_transfers": 0,
+  "extra_operator_applications": 0
+}
