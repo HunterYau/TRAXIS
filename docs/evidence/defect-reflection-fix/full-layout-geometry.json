@@ -1,0 +1,116 @@
+{
+  "rows": [
+    {
+      "mesh": "coarse",
+      "center": [
+        0.15,
+        0.25
+      ],
+      "nodes": 6565,
+      "legacy_bad_groups": 0,
+      "matching": {
+        "method": "checked nearest-node reflection permutations",
+        "coordinate_tolerance_m": 1.4210854715202004e-14,
+        "maximum_matching_distance_m": 5.551115123125783e-17,
+        "orbits": 1765,
+        "involutions_verified": true,
+        "commutation_verified": true,
+        "coordinates_modified": false
+      }
+    },
+    {
+      "mesh": "coarse",
+      "center": [
+        0.35,
+        0.25
+      ],
+      "nodes": 6565,
+      "legacy_bad_groups": 0,
+      "matching": {
+        "method": "checked nearest-node reflection permutations",
+        "coordinate_tolerance_m": 1.4210854715202004e-14,
+        "maximum_matching_distance_m": 7.850462293418876e-17,
+        "orbits": 1765,
+        "involutions_verified": true,
+        "commutation_verified": true,
+        "coordinates_modified": false
+      }
+    },
+    {
+      "mesh": "coarse",
+      "center": [
+        0.25,
+        0.25
+      ],
+      "nodes": 5091,
+      "legacy_bad_groups": 0,
+      "matching": {
+        "method": "checked nearest-node reflection permutations",
+        "coordinate_tolerance_m": 1.4210854715202004e-14,
+        "maximum_matching_distance_m": 6.206335383118183e-17,
+        "orbits": 1365,
+        "involutions_verified": true,
+        "commutation_verified": true,
+        "coordinates_modified": false
+      }
+    },
+    {
+      "mesh": "fine",
+      "center": [
+        0.15,
+        0.25
+      ],
+      "nodes": 20503,
+      "legacy_bad_groups": 0,
+      "matching": {
+        "method": "checked nearest-node reflection permutations",
+        "coordinate_tolerance_m": 1.4210854715202004e-14,
+        "maximum_matching_distance_m": 5.551115123125783e-17,
+        "orbits": 5383,
+        "involutions_verified": true,
+        "commutation_verified": true,
+        "coordinates_modified": false
+      }
+    },
+    {
+      "mesh": "fine",
+      "center": [
+        0.35,
+        0.25
+      ],
+      "nodes": 20503,
+      "legacy_bad_groups": 0,
+      "matching": {
+        "method": "checked nearest-node reflection permutations",
+        "coordinate_tolerance_m": 1.4210854715202004e-14,
+        "maximum_matching_distance_m": 6.206335383118183e-17,
+        "orbits": 5383,
+        "involutions_verified": true,
+        "commutation_verified": true,
+        "coordinates_modified": false
+      }
+    },
+    {
+      "mesh": "fine",
+      "center": [
+        0.25,
+        0.25
+      ],
+      "nodes": 13779,
+      "legacy_bad_groups": 28,
+      "matching": {
+        "method": "checked nearest-node reflection permutations",
+        "coordinate_tolerance_m": 1.4210854715202004e-14,
+        "maximum_matching_distance_m": 6.206335383118183e-17,
+        "orbits": 3607,
+        "involutions_verified": true,
+        "commutation_verified": true,
+        "coordinates_modified": false
+      }
+    }
+  ],
+  "geometry_only": true,
+  "full_plate_matrices_assembled": false,
+  "full_plate_steps": 0,
+  "RunPod_operations": 0
+}

@@ -10,7 +10,8 @@ def main():
     for folder in ('traxis','examples','tests'):files.extend(p for p in (ROOT/folder).glob('*.py') if p.is_file() and not p.is_symlink())
     files.extend((ROOT/'configs').rglob('*.json'));files.append(ROOT/'AGENTS.md')
     for folder in ('offline/defect-h100','offline/defect-optimized','offline/defect-targeted','offline/defect-structured-mass','offline/defect-regional','docs/evidence/defect-regional-performance','docs/evidence/defect-overhead-performance','offline/defect-overhead','offline/defect-throughput','docs/evidence/defect-throughput-qualification','offline/defect-vram','docs/evidence/defect-vram-tradeoffs','docs/evidence/defect-mass-algorithms','docs/evidence/defect-launch-preparation','docs/evidence/defect-acceleration-v2','docs/evidence/defect-targeted-performance'):files.extend(p for p in (ROOT/folder).rglob('*') if p.is_file() and not p.is_symlink())
-    files.extend(ROOT/'docs'/name for name in ('defect-h100-launch-package.md','defect-acceleration-v2.md','defect-targeted-performance.md','defect-mass-algorithms.md','defect-regional-performance.md','defect-overhead-performance.md','defect-throughput-qualification.md','defect-vram-tradeoffs.md'));manifest={}
+    files.extend(p for p in (ROOT/'docs/evidence/defect-reflection-fix').rglob('*') if p.is_file() and not p.is_symlink())
+    files.extend(ROOT/'docs'/name for name in ('defect-h100-launch-package.md','defect-acceleration-v2.md','defect-targeted-performance.md','defect-mass-algorithms.md','defect-regional-performance.md','defect-overhead-performance.md','defect-throughput-qualification.md','defect-vram-tradeoffs.md','defect-reflection-matching-fix.md'));manifest={}
     with tarfile.open(archive,'w:gz',compresslevel=3) as tar:
         for p in sorted(set(files)):
             if p.is_symlink() or not p.resolve().is_relative_to(ROOT):raise ValueError('Archive path escape')

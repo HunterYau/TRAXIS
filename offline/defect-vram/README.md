@@ -14,7 +14,7 @@ source /workspace/traxis-env/bin/activate
 python -m pip install -r offline/defect-vram/requirements.txt
 source offline/defect-h100/env.sh
 python -m examples.defect_optimized_environment
-python -m unittest tests.test_defect_vram tests.test_defect_throughput tests.test_defect_overhead tests.test_defect_regional_performance tests.test_defect_compact_inverse tests.test_defect_capacitance_mass tests.test_defect_targeted_performance tests.test_defect_acceleration_v2 tests.test_defect_launch_package tests.test_fourth_lts_research tests.test_structured_wave_research
+python -m unittest tests.test_defect_reflection_matching tests.test_defect_vram tests.test_defect_throughput tests.test_defect_overhead tests.test_defect_regional_performance tests.test_defect_compact_inverse tests.test_defect_capacitance_mass tests.test_defect_targeted_performance tests.test_defect_acceleration_v2 tests.test_defect_launch_package tests.test_fourth_lts_research tests.test_structured_wave_research
 ```
 
 The requirements file also installs CUDA-12 cuFFT for GPU reconstruction and
@@ -38,6 +38,17 @@ Do not perform heavy benchmarks concurrently with other work. Inspect actual
 H100 memory, native kernels, electrical/complete-action costs and errors.
 The local RHS dispatch rule is not claimed optimal on H100. If it loses its
 benefit, retain `examples.defect_throughput_study` with a separate output folder.
+
+The corrected package uses checked reflection permutations instead of rounded
+coordinate bins. See [the reproduced fine-defect failure and verification](../../docs/defect-reflection-matching-fix.md).
+Its bounded CPU-only check is:
+
+```bash
+python -m examples.defect_reflection_matching_check --verify --output outputs/destination-reflection-matching
+```
+
+This runs mass-only patches and advances no physical time steps. Use a new
+production output directory for the corrected source fingerprint.
 
 Optional static dense-axis experiment (disabled in all launch profiles):
 

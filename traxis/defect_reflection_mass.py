@@ -10,11 +10,18 @@ import numpy as np
 from scipy import sparse
 from scipy.linalg import cho_factor,cho_solve
 
-def reflection_blocks(A,xyz,center):
+def reflection_blocks(A,xyz,center,*,orbit_matching='checked'):
     tick=time.perf_counter();n=A.shape[0]
     if n>4096:raise MemoryError('Bounded local planar reflection factor only')
     scale=1/np.sqrt(A.diagonal());S=(sparse.diags(scale)@A@sparse.diags(scale)).tocsr()
-    delta=xyz.copy();delta[:,:2]-=np.asarray(center);keys=np.round(np.c_[abs(delta[:,:2]),delta[:,2]],13);_,labels=np.unique(keys,axis=0,return_inverse=True);Qs=[];inverse=[];blocks=[]
+    if orbit_matching=='checked':
+        from .defect_reflection_orbits import orbit_labels
+        delta,labels,matching=orbit_labels(xyz,center)
+    elif orbit_matching=='rounded-reference':
+        delta=xyz.copy();delta[:,:2]-=np.asarray(center);keys=np.round(np.c_[abs(delta[:,:2]),delta[:,2]],13);_,labels=np.unique(keys,axis=0,return_inverse=True)
+        matching=dict(method='legacy rounded coordinate bins',coordinates_modified=False)
+    else:raise ValueError('Explicit checked or rounded-reference orbit matching required')
+    Qs=[];inverse=[];blocks=[]
     for px,py in ((0,0),(1,0),(0,1),(1,1)):
         rr=[];cc=[];vv=[];col=0
         for group in range(labels.max()+1):
@@ -27,7 +34,7 @@ def reflection_blocks(A,xyz,center):
     for q,inv in zip(Qs,inverse):bound_vector=abs(q)@(abs(inv)@np.asarray(abs(q).sum(axis=0)).ravel());bound+=float(np.max(bound_vector,initial=0))
     residual_norm=float(np.max(np.asarray(abs(R).sum(axis=1)),initial=0));energy_error=bound*residual_norm*(1+1e-10)+1e-13
     if Q.shape!=(n,n) or orth>2e-12 or energy_error>1e-10:raise ArithmeticError(('Local all-sector mass invariance unresolved',orth,energy_error))
-    return [(sparse.diags(scale)@q).tocsr() for q in Qs],inverse,dict(n=n,sector_sizes=[q.shape[1] for q in Qs],original_dense_bytes=n*n*8,block_dense_bytes=sum(x.nbytes for x in inverse),inverse_energy_error_bound=energy_error,offblock_infinity_norm=residual_norm,orthogonality_error=orth,all_four_sectors_retained=True,diagonal_normalization_for_conditioning_only=True,setup_s=time.perf_counter()-tick,FP64=True,physical_mass_unchanged=True)
+    return [(sparse.diags(scale)@q).tocsr() for q in Qs],inverse,dict(n=n,sector_sizes=[q.shape[1] for q in Qs],original_dense_bytes=n*n*8,block_dense_bytes=sum(x.nbytes for x in inverse),inverse_energy_error_bound=energy_error,offblock_infinity_norm=residual_norm,orthogonality_error=orth,all_four_sectors_retained=True,diagonal_normalization_for_conditioning_only=True,setup_s=time.perf_counter()-tick,FP64=True,physical_mass_unchanged=True,orbit_matching=matching)
 
 RECONSTRUCT=r'''
 extern "C" __global__ void combine(const int* index,const double* weight,const double* a,const double* b,const double* c,const double* d,double* out,int n,int n0,int n1,int n2,int n3,int count){
