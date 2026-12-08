@@ -1,0 +1,534 @@
+{
+  "scope": "Bounded actual-size PZT coupon / native element qualification, not a plate.\n\nQuarter symmetry extracts the voltage-producing x-even, y-even field. Exterior\nLamb displacements drive a FINITE REFLECTING coupon, not an outgoing-wave or\nisolated-scattering reference. No time evolution or production setting changes.\n",
+  "physical_pzt_radius_m": 0.0035,
+  "pzt_thickness_m": 0.0002,
+  "host_thickness_m": 0.003175,
+  "host_halfwidth_m": 0.006,
+  "subdivisions": 2,
+  "configurations": [
+    {
+      "order": 4,
+      "mechanical_dofs": 12135,
+      "interior_electrical_dofs": 651,
+      "initialization_s": 0.9916273000417277,
+      "quarter_capacitance_f": 3.500611303447018e-10,
+      "contact": [
+        {
+          "surface": "top",
+          "trace_nodes": 217,
+          "matched_faces": 12,
+          "maximum_coordinate_error_m": 0.0,
+          "relative_work_residual": 0.0,
+          "complete_shared_face": true,
+          "order": 4
+        }
+      ],
+      "responses": [
+        {
+          "frequency_hz": 50000,
+          "mode": "S0",
+          "voltage_v": [
+            -0.014761131880356975,
+            0.0
+          ],
+          "residual": 1.6933644679042145e-15,
+          "port_charge_c": [
+            1.6155871338926322e-27,
+            0.0
+          ],
+          "solve_both_modes_s": 1.0179894999600947,
+          "estimated_factor_bytes": 213333808
+        },
+        {
+          "frequency_hz": 50000,
+          "mode": "A0",
+          "voltage_v": [
+            0.0,
+            0.024526311542637992
+          ],
+          "residual": 1.3614208864443607e-14,
+          "port_charge_c": [
+            0.0,
+            4.410552875526886e-25
+          ],
+          "solve_both_modes_s": 1.0180007999297231,
+          "estimated_factor_bytes": 213333808
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "S0",
+          "voltage_v": [
+            0.025683064286798528,
+            0.0
+          ],
+          "residual": 2.008240796380936e-15,
+          "port_charge_c": [
+            1.6155871338926322e-27,
+            0.0
+          ],
+          "solve_both_modes_s": 1.496311999973841,
+          "estimated_factor_bytes": 213333808
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "A0",
+          "voltage_v": [
+            0.0,
+            0.04516895365018337
+          ],
+          "residual": 1.2311039070016816e-14,
+          "port_charge_c": [
+            0.0,
+            -8.724170523020214e-26
+          ],
+          "solve_both_modes_s": 1.496317100012675,
+          "estimated_factor_bytes": 213333808
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "S0",
+          "voltage_v": [
+            0.051553309765313055,
+            0.0
+          ],
+          "residual": 1.5634913860353153e-15,
+          "port_charge_c": [
+            -2.908056841006738e-26,
+            0.0
+          ],
+          "solve_both_modes_s": 1.47687550005503,
+          "estimated_factor_bytes": 213333808
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "A0",
+          "voltage_v": [
+            0.0,
+            0.04740166991937993
+          ],
+          "residual": 9.363972243251819e-15,
+          "port_charge_c": [
+            0.0,
+            -2.908056841006738e-25
+          ],
+          "solve_both_modes_s": 1.476882699993439,
+          "estimated_factor_bytes": 213333808
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "S0",
+          "voltage_v": [
+            0.062117479588049265,
+            0.0
+          ],
+          "residual": 1.77773660345247e-15,
+          "port_charge_c": [
+            1.6155871338926322e-26,
+            0.0
+          ],
+          "solve_both_modes_s": 1.4757298999466002,
+          "estimated_factor_bytes": 213333808
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "A0",
+          "voltage_v": [
+            0.0,
+            0.05518907653362792
+          ],
+          "residual": 8.010866199003674e-15,
+          "port_charge_c": [
+            0.0,
+            1.0339757656912846e-25
+          ],
+          "solve_both_modes_s": 1.4757339999778196,
+          "estimated_factor_bytes": 213333808
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "S0",
+          "voltage_v": [
+            0.07337726638296747,
+            0.0
+          ],
+          "residual": 2.1045245899527158e-15,
+          "port_charge_c": [
+            7.754818242684634e-26,
+            0.0
+          ],
+          "solve_both_modes_s": 1.4863576999632642,
+          "estimated_factor_bytes": 213333808
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "A0",
+          "voltage_v": [
+            0.0,
+            0.05729511576761574
+          ],
+          "residual": 8.398001660946203e-15,
+          "port_charge_c": [
+            0.0,
+            -1.2924697071141057e-26
+          ],
+          "solve_both_modes_s": 1.486363000003621,
+          "estimated_factor_bytes": 213333808
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "S0",
+          "voltage_v": [
+            0.07738205593135901,
+            0.0
+          ],
+          "residual": 2.6409399604444587e-15,
+          "port_charge_c": [
+            3.877409121342317e-26,
+            0.0
+          ],
+          "solve_both_modes_s": 1.5053533000173047,
+          "estimated_factor_bytes": 213333808
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "A0",
+          "voltage_v": [
+            0.0,
+            0.06904601638166999
+          ],
+          "residual": 1.532259667957246e-14,
+          "port_charge_c": [
+            0.0,
+            -2.1325750167382745e-25
+          ],
+          "solve_both_modes_s": 1.5053612000774592,
+          "estimated_factor_bytes": 213333808
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "mechanical_dofs": 22818,
+      "interior_electrical_dofs": 1324,
+      "initialization_s": 4.718651799950749,
+      "quarter_capacitance_f": 3.5006113034470363e-10,
+      "contact": [
+        {
+          "surface": "top",
+          "trace_nodes": 331,
+          "matched_faces": 12,
+          "maximum_coordinate_error_m": 0.0,
+          "relative_work_residual": 0.0,
+          "complete_shared_face": true,
+          "order": 5
+        }
+      ],
+      "responses": [
+        {
+          "frequency_hz": 50000,
+          "mode": "S0",
+          "voltage_v": [
+            -0.014646540873635016,
+            0.0
+          ],
+          "residual": 2.187408904843998e-15,
+          "port_charge_c": [
+            8.885729236409477e-27,
+            0.0
+          ],
+          "solve_both_modes_s": 6.021485599922016,
+          "estimated_factor_bytes": 614402688
+        },
+        {
+          "frequency_hz": 50000,
+          "mode": "A0",
+          "voltage_v": [
+            0.0,
+            0.024349978656274453
+          ],
+          "residual": 1.7992875433317923e-14,
+          "port_charge_c": [
+            0.0,
+            -1.7933017186208217e-25
+          ],
+          "solve_both_modes_s": 6.021493399981409,
+          "estimated_factor_bytes": 614402688
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "S0",
+          "voltage_v": [
+            0.0254835666426271,
+            0.0
+          ],
+          "residual": 2.5004518277814276e-15,
+          "port_charge_c": [
+            3.2311742677852644e-27,
+            0.0
+          ],
+          "solve_both_modes_s": 5.476463800063357,
+          "estimated_factor_bytes": 614402688
+        },
+        {
+          "frequency_hz": 100000,
+          "mode": "A0",
+          "voltage_v": [
+            0.0,
+            0.04491293919782332
+          ],
+          "residual": 1.6471261815056668e-14,
+          "port_charge_c": [
+            0.0,
+            -1.1309109937248425e-25
+          ],
+          "solve_both_modes_s": 5.47646989999339,
+          "estimated_factor_bytes": 614402688
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "S0",
+          "voltage_v": [
+            0.05115372029887509,
+            0.0
+          ],
+          "residual": 2.2786835904103034e-15,
+          "port_charge_c": [
+            -9.693522803355793e-27,
+            0.0
+          ],
+          "solve_both_modes_s": 5.307336700032465,
+          "estimated_factor_bytes": 614402688
+        },
+        {
+          "frequency_hz": 150000,
+          "mode": "A0",
+          "voltage_v": [
+            0.0,
+            0.04715164297127846
+          ],
+          "residual": 1.031585185823732e-14,
+          "port_charge_c": [
+            0.0,
+            -3.2311742677852644e-26
+          ],
+          "solve_both_modes_s": 5.307343100081198,
+          "estimated_factor_bytes": 614402688
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "S0",
+          "voltage_v": [
+            0.061693498440656316,
+            0.0
+          ],
+          "residual": 2.3360209535858393e-15,
+          "port_charge_c": [
+            4.8467614016778965e-26,
+            0.0
+          ],
+          "solve_both_modes_s": 5.415289500029758,
+          "estimated_factor_bytes": 614402688
+        },
+        {
+          "frequency_hz": 200000,
+          "mode": "A0",
+          "voltage_v": [
+            0.0,
+            0.05501203079447699
+          ],
+          "residual": 1.0987948224026472e-14,
+          "port_charge_c": [
+            0.0,
+            -1.0339757656912846e-25
+          ],
+          "solve_both_modes_s": 5.415294399950653,
+          "estimated_factor_bytes": 614402688
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "S0",
+          "voltage_v": [
+            0.07292481818577135,
+            0.0
+          ],
+          "residual": 2.7956242922294162e-15,
+          "port_charge_c": [
+            3.877409121342317e-26,
+            0.0
+          ],
+          "solve_both_modes_s": 5.340144000016153,
+          "estimated_factor_bytes": 614402688
+        },
+        {
+          "frequency_hz": 250000,
+          "mode": "A0",
+          "voltage_v": [
+            0.0,
+            0.05727925461175247
+          ],
+          "residual": 1.1327617994484908e-14,
+          "port_charge_c": [
+            0.0,
+            -2.5849394142282115e-26
+          ],
+          "solve_both_modes_s": 5.340150299947709,
+          "estimated_factor_bytes": 614402688
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "S0",
+          "voltage_v": [
+            0.07680877970205316,
+            0.0
+          ],
+          "residual": 3.488760484212162e-15,
+          "port_charge_c": [
+            9.693522803355793e-27,
+            0.0
+          ],
+          "solve_both_modes_s": 5.364306099945679,
+          "estimated_factor_bytes": 614402688
+        },
+        {
+          "frequency_hz": 300000,
+          "mode": "A0",
+          "voltage_v": [
+            0.0,
+            0.06944967626840394
+          ],
+          "residual": 2.2450483620637387e-14,
+          "port_charge_c": [
+            0.0,
+            1.4863401631812216e-25
+          ],
+          "solve_both_modes_s": 5.364311099983752,
+          "estimated_factor_bytes": 614402688
+        }
+      ]
+    }
+  ],
+  "full_plate_steps": 0,
+  "RunPod_operations": 0,
+  "comparisons": [
+    {
+      "candidate_order": 4,
+      "reference_order": 5,
+      "frequency_hz": 50000,
+      "mode": "S0",
+      "relative_voltage_difference_percent": 0.7823759050727945,
+      "absolute_voltage_difference_v": 0.00011459100672195875,
+      "phase_difference_deg": -0.0,
+      "amplitude_ratio": 1.007823759050728
+    },
+    {
+      "candidate_order": 4,
+      "reference_order": 5,
+      "frequency_hz": 50000,
+      "mode": "A0",
+      "relative_voltage_difference_percent": 0.7241603323463378,
+      "absolute_voltage_difference_v": 0.0001763328863635394,
+      "phase_difference_deg": 0.0,
+      "amplitude_ratio": 1.0072416033234635
+    },
+    {
+      "candidate_order": 4,
+      "reference_order": 5,
+      "frequency_hz": 100000,
+      "mode": "S0",
+      "relative_voltage_difference_percent": 0.7828482055479722,
+      "absolute_voltage_difference_v": 0.00019949764417142787,
+      "phase_difference_deg": 0.0,
+      "amplitude_ratio": 1.0078284820554797
+    },
+    {
+      "candidate_order": 4,
+      "reference_order": 5,
+      "frequency_hz": 100000,
+      "mode": "A0",
+      "relative_voltage_difference_percent": 0.5700238214925347,
+      "absolute_voltage_difference_v": 0.00025601445236005105,
+      "phase_difference_deg": 0.0,
+      "amplitude_ratio": 1.0057002382149254
+    },
+    {
+      "candidate_order": 4,
+      "reference_order": 5,
+      "frequency_hz": 150000,
+      "mode": "S0",
+      "relative_voltage_difference_percent": 0.7811542622966383,
+      "absolute_voltage_difference_v": 0.00039958946643796345,
+      "phase_difference_deg": 0.0,
+      "amplitude_ratio": 1.0078115426229663
+    },
+    {
+      "candidate_order": 4,
+      "reference_order": 5,
+      "frequency_hz": 150000,
+      "mode": "A0",
+      "relative_voltage_difference_percent": 0.5302613702215319,
+      "absolute_voltage_difference_v": 0.0002500269481014658,
+      "phase_difference_deg": 0.0,
+      "amplitude_ratio": 1.0053026137022154
+    },
+    {
+      "candidate_order": 4,
+      "reference_order": 5,
+      "frequency_hz": 200000,
+      "mode": "S0",
+      "relative_voltage_difference_percent": 0.6872379717625857,
+      "absolute_voltage_difference_v": 0.0004239811473929489,
+      "phase_difference_deg": 0.0,
+      "amplitude_ratio": 1.0068723797176258
+    },
+    {
+      "candidate_order": 4,
+      "reference_order": 5,
+      "frequency_hz": 200000,
+      "mode": "A0",
+      "relative_voltage_difference_percent": 0.32183094605682205,
+      "absolute_voltage_difference_v": 0.00017704573915093558,
+      "phase_difference_deg": 0.0,
+      "amplitude_ratio": 1.0032183094605682
+    },
+    {
+      "candidate_order": 4,
+      "reference_order": 5,
+      "frequency_hz": 250000,
+      "mode": "S0",
+      "relative_voltage_difference_percent": 0.6204310253383774,
+      "absolute_voltage_difference_v": 0.0004524481971961286,
+      "phase_difference_deg": 0.0,
+      "amplitude_ratio": 1.0062043102533837
+    },
+    {
+      "candidate_order": 4,
+      "reference_order": 5,
+      "frequency_hz": 250000,
+      "mode": "A0",
+      "relative_voltage_difference_percent": 0.027690925747518837,
+      "absolute_voltage_difference_v": 1.5861155863272636e-05,
+      "phase_difference_deg": 0.0,
+      "amplitude_ratio": 1.0002769092574753
+    },
+    {
+      "candidate_order": 4,
+      "reference_order": 5,
+      "frequency_hz": 300000,
+      "mode": "S0",
+      "relative_voltage_difference_percent": 0.7463680994928312,
+      "absolute_voltage_difference_v": 0.0005732762293058496,
+      "phase_difference_deg": 0.0,
+      "amplitude_ratio": 1.0074636809949282
+    },
+    {
+      "candidate_order": 4,
+      "reference_order": 5,
+      "frequency_hz": 300000,
+      "mode": "A0",
+      "relative_voltage_difference_percent": 0.5812264483046921,
+      "absolute_voltage_difference_v": 0.0004036598867339508,
+      "phase_difference_deg": 0.0,
+      "amplitude_ratio": 0.994187735516953
+    }
+  ]
+}

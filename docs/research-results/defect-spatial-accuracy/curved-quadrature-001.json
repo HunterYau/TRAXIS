@@ -1,0 +1,79 @@
+{
+  "scope": "One actual-size curved PZT sector, unchanged Q2 polynomial geometry, component quadrature only",
+  "rows": [
+    {
+      "order": 4,
+      "gauss_points_per_axis": 5,
+      "reference_gauss_points_per_axis": 9,
+      "matrix_relative_l2": {
+        "stiffness": 0.003004611903359952,
+        "mass": 0.0030391756358523784,
+        "coupling": 0.00297179107440904,
+        "dielectric": 0.002958134088199777
+      },
+      "first_12_nonrigid_frequency_relative_max": 0.002432611432437004
+    },
+    {
+      "order": 4,
+      "gauss_points_per_axis": 7,
+      "reference_gauss_points_per_axis": 9,
+      "matrix_relative_l2": {
+        "stiffness": 7.946860342044624e-07,
+        "mass": 2.5236703125555644e-15,
+        "coupling": 6.493145098043829e-07,
+        "dielectric": 8.311400349703266e-07
+      },
+      "first_12_nonrigid_frequency_relative_max": 6.6313418347618835e-06
+    },
+    {
+      "order": 4,
+      "gauss_points_per_axis": 9,
+      "reference_gauss_points_per_axis": 9,
+      "matrix_relative_l2": {
+        "stiffness": 0.0,
+        "mass": 0.0,
+        "coupling": 0.0,
+        "dielectric": 0.0
+      },
+      "first_12_nonrigid_frequency_relative_max": 0.0
+    },
+    {
+      "order": 5,
+      "gauss_points_per_axis": 6,
+      "reference_gauss_points_per_axis": 10,
+      "matrix_relative_l2": {
+        "stiffness": 0.0027822210266339204,
+        "mass": 0.002812125342481708,
+        "coupling": 0.0027548022971154718,
+        "dielectric": 0.002743068896163661
+      },
+      "first_12_nonrigid_frequency_relative_max": 0.001944862160782601
+    },
+    {
+      "order": 5,
+      "gauss_points_per_axis": 8,
+      "reference_gauss_points_per_axis": 10,
+      "matrix_relative_l2": {
+        "stiffness": 7.72405795973165e-07,
+        "mass": 7.460272484003678e-15,
+        "coupling": 6.257659804903148e-07,
+        "dielectric": 8.009673953802673e-07
+      },
+      "first_12_nonrigid_frequency_relative_max": 1.641311780820054e-06
+    },
+    {
+      "order": 5,
+      "gauss_points_per_axis": 10,
+      "reference_gauss_points_per_axis": 10,
+      "matrix_relative_l2": {
+        "stiffness": 0.0,
+        "mass": 0.0,
+        "coupling": 0.0,
+        "dielectric": 0.0
+      },
+      "first_12_nonrigid_frequency_relative_max": 0.0
+    }
+  ],
+  "full_plate_steps": 0,
+  "RunPod_operations": 0
+}

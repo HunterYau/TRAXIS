@@ -1,0 +1,146 @@
+{
+  "original_commit": "0928501",
+  "base_commit": "988b78c",
+  "full_plate_steps": 0,
+  "RunPod_operations": 0,
+  "matched_coordinates": 147,
+  "matched_line_coordinates": 71,
+  "mesh": {
+    "coarse": {
+      "host_nodes": 430211,
+      "host_elements": 42688,
+      "max_axis_aligned_element_width_mm": [
+        4.375000000000018,
+        4.375000000000018,
+        1.6749999999999998
+      ],
+      "minimum_width_mm": [
+        0.3937499999999705,
+        0.3937499999999705,
+        1.5
+      ],
+      "direct_predefect_regular_widths_mm": [
+        2.7083333332999997
+      ],
+      "defect_floor_layer_boundaries_m": [
+        0.0015,
+        0.003175
+      ],
+      "remaining_thickness_elements": 1
+    },
+    "fine": {
+      "host_nodes": 1350051,
+      "host_elements": 143856,
+      "max_axis_aligned_element_width_mm": [
+        2.9166666666666785,
+        2.9166666666666785,
+        1.6749999999999998
+      ],
+      "minimum_width_mm": [
+        0.26249999999999885,
+        0.26249999999999885,
+        0.75
+      ],
+      "direct_predefect_regular_widths_mm": [
+        1.8055555556
+      ],
+      "defect_floor_layer_boundaries_m": [
+        0.0015,
+        0.003175
+      ],
+      "remaining_thickness_elements": 1
+    }
+  },
+  "reconstruction_max_displacement_relative": 5.899606684573208e-16,
+  "reconstruction_max_voltage_relative": 4.47991664080432e-16,
+  "circle_geometry": [
+    {
+      "radius_m": 0.015,
+      "geometry_degree": 2,
+      "angular_segments": 8,
+      "relative_area_error": -0.0007782941797914722,
+      "maximum_radial_error_m": 1.0868297774944691e-05
+    },
+    {
+      "radius_m": 0.015,
+      "geometry_degree": 4,
+      "angular_segments": 8,
+      "relative_area_error": -7.039596683355853e-09,
+      "maximum_radial_error_m": 2.2641363860431696e-08
+    },
+    {
+      "radius_m": 0.015,
+      "geometry_degree": 5,
+      "angular_segments": 8,
+      "relative_area_error": -1.0543566020260187e-11,
+      "maximum_radial_error_m": 3.6216391119392454e-09
+    },
+    {
+      "radius_m": 0.0035,
+      "geometry_degree": 2,
+      "angular_segments": 8,
+      "relative_area_error": -0.0007782941797916942,
+      "maximum_radial_error_m": 2.5359361474874832e-06
+    },
+    {
+      "radius_m": 0.0035,
+      "geometry_degree": 4,
+      "angular_segments": 8,
+      "relative_area_error": -7.039596572333551e-09,
+      "maximum_radial_error_m": 5.2829848999902395e-09
+    },
+    {
+      "radius_m": 0.0035,
+      "geometry_degree": 5,
+      "angular_segments": 8,
+      "relative_area_error": -1.0543899087167574e-11,
+      "maximum_radial_error_m": 8.450491265077353e-10
+    }
+  ],
+  "scalar_temporal_analysis": [
+    {
+      "frequency_hz": 50000,
+      "H_s": 5.9523809523809525e-09,
+      "steps": 58800,
+      "recording_s": 0.00035,
+      "accumulated_scalar_phase_rad": -1.8674458197750192e-12,
+      "unit_phasor_error_bound_percent": 1.8674458197750192e-10,
+      "scope": "Scalar fourth-order homogeneous recurrence only; not a complete driven coupled temporal proof"
+    },
+    {
+      "frequency_hz": 300000,
+      "H_s": 5.9523809523809525e-09,
+      "steps": 58800,
+      "recording_s": 0.00035,
+      "accumulated_scalar_phase_rad": -1.4521523173175409e-08,
+      "unit_phasor_error_bound_percent": 1.452152317317541e-06,
+      "scope": "Scalar fourth-order homogeneous recurrence only; not a complete driven coupled temporal proof"
+    },
+    {
+      "frequency_hz": 420000,
+      "H_s": 5.9523809523809525e-09,
+      "steps": 58800,
+      "recording_s": 0.00035,
+      "accumulated_scalar_phase_rad": -7.81016413782006e-08,
+      "unit_phasor_error_bound_percent": 7.81016413782006e-06,
+      "scope": "Scalar fourth-order homogeneous recurrence only; not a complete driven coupled temporal proof"
+    },
+    {
+      "frequency_hz": 600000,
+      "H_s": 5.9523809523809525e-09,
+      "steps": 58800,
+      "recording_s": 0.00035,
+      "accumulated_scalar_phase_rad": -4.6471485843834376e-07,
+      "unit_phasor_error_bound_percent": 4.647148584383438e-05,
+      "scope": "Scalar fourth-order homogeneous recurrence only; not a complete driven coupled temporal proof"
+    }
+  ],
+  "package_status": "WITHHELD: coupled transient/scattering, high-order scalable GPU/backend and per-mesh stability qualification incomplete",
+  "limitations": [
+    "Discrete-angle and frequency samples, not an interval-arithmetic global bound.",
+    "Flat periodic phase bounds are not full receiver-voltage error bounds.",
+    "Reflecting coupon frequency responses are not outgoing-wave scattering or 350us transient qualification.",
+    "Q4/Q5 elevation preserves Q2 geometry error.",
+    "No production defaults, stability policy, scheduler or integration changes."
+  ]
+}

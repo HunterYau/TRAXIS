@@ -1,0 +1,13 @@
+frequency_hz,receiver,mode,fine_peak_us,coarse_peak_us,coarse_minus_fine_us,absolute_difference_us,error_percent,reliable,fine_status,coarse_status,below_1_percent
+50000,receiver,S0,93.39999999999999,93.39999999999999,0.0,0.0,0.0,False,unresolved_arrival,unresolved_arrival,
+50000,receiver,A0,148.0,147.2,-0.8000000000000114,0.8000000000000114,0.8163265306122565,True,localized_packet,localized_packet,True
+100000,receiver,S0,93.39999999999999,93.39999999999999,0.0,0.0,0.0,False,unresolved_arrival,unresolved_arrival,
+100000,receiver,A0,104.0,103.39999999999999,-0.6000000000000085,0.6000000000000085,0.7594936708860868,True,localized_packet,localized_packet,True
+150000,receiver,S0,80.99999999999999,80.99999999999999,0.0,0.0,0.0,False,unresolved_arrival,unresolved_arrival,
+150000,receiver,A0,87.8,86.4,-1.3999999999999915,1.3999999999999915,1.9681349578256682,True,localized_packet,localized_packet,False
+200000,receiver,S0,51.199999999999996,73.6,22.4,22.4,57.8811369509044,False,unresolved_arrival,ambiguous_packets,
+200000,receiver,A0,80.2,79.39999999999999,-0.8000000000000114,0.8000000000000114,1.1816838995568855,False,unresolved_arrival,localized_packet,
+250000,receiver,S0,49.0,48.4,-0.6000000000000014,0.6000000000000014,1.538461538461542,False,unresolved_arrival,unresolved_arrival,
+250000,receiver,A0,75.4,107.19999999999999,31.799999999999983,31.799999999999983,48.62385321100914,False,localized_packet,unresolved_arrival,
+300000,receiver,S0,48.0,48.0,0.0,0.0,0.0,True,localized_packet,localized_packet,True
+300000,receiver,A0,48.0,48.0,0.0,0.0,0.0,False,ambiguous_packets,unresolved_arrival,

@@ -55,7 +55,18 @@ class DispersionTests(unittest.TestCase):
     def test_group_velocity_stencil_at_supported_band_edges(self):
         m = Material()
         ct = m.bulk_speeds_m_s[1]
-        for fd in (1e-4, 0.25):
+        for fd in (1e-4, 0.25, 0.49):
             for mode in ("A0", "S0"):
                 v = mode_velocity(fd * ct / 0.003, 0.003, mode, m)
                 self.assertGreater(v.group_m_s, 0)
+
+    def test_full_300khz_burst_band_against_independent_SAFE(self):
+        from traxis.spatial_dispersion_reference import modal_value
+        thickness=.003175
+        for f in (200000.,250000.,300000.,360000.,420000.):
+            for mode in ('S0','A0'):
+                v=mode_velocity(f,thickness,mode)
+                row=modal_value(f,mode,k=v.wavenumber_rad_m,fourier=True,order_z=5,z_knots=tuple(np.linspace(0,thickness,5)))
+                self.assertLess(abs(row['relative_frequency_error']),5e-8)
+                refined=mode_velocity(f,thickness,mode,derivative_fraction=.0005)
+                self.assertLess(abs(refined.group_m_s/v.group_m_s-1),1e-5)

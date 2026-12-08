@@ -1,0 +1,870 @@
+{
+  "rows": [
+    {
+      "frequency_hz": 50000,
+      "receiver": "receiver",
+      "mode": "S0",
+      "fine_peak_us": 93.39999999999999,
+      "coarse_peak_us": 93.39999999999999,
+      "coarse_minus_fine_us": 0.0,
+      "absolute_difference_us": 0.0,
+      "error_percent": 0.0,
+      "reliable": false,
+      "fine_status": "unresolved_arrival",
+      "coarse_status": "unresolved_arrival",
+      "below_1_percent": null,
+      "fine": {
+        "method": "theory_guided_adaptive_envelope_v1",
+        "status": "unresolved_arrival",
+        "packet_peak_us": 93.39999999999999,
+        "flight_us": 43.39999999999999,
+        "predicted_flight_us": 37.41326806626783,
+        "predicted_peak_us": 87.41326806626783,
+        "window_us": [
+          47.199999999999996,
+          93.39999999999999
+        ],
+        "search_gate_us": [
+          28.2,
+          93.39999999999999
+        ],
+        "same_mode_reflection_bound_us": 93.46963575040564,
+        "window_edge": true,
+        "packet_clipped": true,
+        "noise_threshold": 2.890003885714452e-06,
+        "packet_threshold": 1.2821185564997174e-05,
+        "candidate_peak_us": [
+          76.6
+        ],
+        "limitations": "Envelope-peak travel-time proxy, not onset. Mode identity and converted/reflected-mode contamination remain unverified."
+      },
+      "coarse": {
+        "method": "theory_guided_adaptive_envelope_v1",
+        "status": "unresolved_arrival",
+        "packet_peak_us": 93.39999999999999,
+        "flight_us": 43.39999999999999,
+        "predicted_flight_us": 37.41326806626783,
+        "predicted_peak_us": 87.41326806626783,
+        "window_us": [
+          47.4,
+          93.39999999999999
+        ],
+        "search_gate_us": [
+          28.2,
+          93.39999999999999
+        ],
+        "same_mode_reflection_bound_us": 93.46963575040564,
+        "window_edge": true,
+        "packet_clipped": true,
+        "noise_threshold": 3.1139141333052485e-06,
+        "packet_threshold": 1.424096701680575e-05,
+        "candidate_peak_us": [
+          75.8
+        ],
+        "limitations": "Envelope-peak travel-time proxy, not onset. Mode identity and converted/reflected-mode contamination remain unverified."
+      }
+    },
+    {
+      "frequency_hz": 50000,
+      "receiver": "receiver",
+      "mode": "A0",
+      "fine_peak_us": 148.0,
+      "coarse_peak_us": 147.2,
+      "coarse_minus_fine_us": -0.8000000000000114,
+      "absolute_difference_us": 0.8000000000000114,
+      "error_percent": 0.8163265306122565,
+      "reliable": true,
+      "fine_status": "localized_packet",
+      "coarse_status": "localized_packet",
+      "below_1_percent": true,
+      "fine": {
+        "method": "theory_guided_adaptive_envelope_v1",
+        "status": "localized_packet",
+        "packet_peak_us": 148.0,
+        "flight_us": 98.0,
+        "predicted_flight_us": 94.50882070428668,
+        "predicted_peak_us": 144.50882070428668,
+        "window_us": [
+          99.6,
+          191.2
+        ],
+        "search_gate_us": [
+          63.4,
+          210.99999999999997
+        ],
+        "same_mode_reflection_bound_us": 211.1506117171676,
+        "window_edge": false,
+        "packet_clipped": false,
+        "noise_threshold": 2.93824373340365e-06,
+        "packet_threshold": 0.00020486307382194355,
+        "candidate_peak_us": [
+          148.0
+        ],
+        "limitations": "Envelope-peak travel-time proxy, not onset. Mode identity and converted/reflected-mode contamination remain unverified."
+      },
+      "coarse": {
+        "method": "theory_guided_adaptive_envelope_v1",
+        "status": "localized_packet",
+        "packet_peak_us": 147.2,
+        "flight_us": 97.2,
+        "predicted_flight_us": 94.50882070428668,
+        "predicted_peak_us": 144.50882070428668,
+        "window_us": [
+          98.79999999999998,
+          190.8
+        ],
+        "search_gate_us": [
+          63.4,
+          210.99999999999997
+        ],
+        "same_mode_reflection_bound_us": 211.1506117171676,
+        "window_edge": false,
+        "packet_clipped": false,
+        "noise_threshold": 3.152705982298543e-06,
+        "packet_threshold": 0.0002147277391058938,
+        "candidate_peak_us": [
+          147.2
+        ],
+        "limitations": "Envelope-peak travel-time proxy, not onset. Mode identity and converted/reflected-mode contamination remain unverified."
+      }
+    },
+    {
+      "frequency_hz": 100000,
+      "receiver": "receiver",
+      "mode": "S0",
+      "fine_peak_us": 93.39999999999999,
+      "coarse_peak_us": 93.39999999999999,
+      "coarse_minus_fine_us": 0.0,
+      "absolute_difference_us": 0.0,
+      "error_percent": 0.0,
+      "reliable": false,
+      "fine_status": "unresolved_arrival",
+      "coarse_status": "unresolved_arrival",
+      "below_1_percent": null,
+      "fine": {
+        "method": "theory_guided_adaptive_envelope_v1",
+        "status": "unresolved_arrival",
+        "packet_peak_us": 93.39999999999999,
+        "flight_us": 68.39999999999999,
+        "predicted_flight_us": 37.53514721751812,
+        "predicted_peak_us": 62.53514721751812,
+        "window_us": [
+          51.0,
+          93.39999999999999
+        ],
+        "search_gate_us": [
+          28.2,
+          93.39999999999999
+        ],
+        "same_mode_reflection_bound_us": 93.5771452633161,
+        "window_edge": true,
+        "packet_clipped": true,
+        "noise_threshold": 2.6473308292203853e-07,
+        "packet_threshold": 0.00018095248001814994,
+        "candidate_peak_us": [],
+        "limitations": "Envelope-peak travel-time proxy, not onset. Mode identity and converted/reflected-mode contamination remain unverified."
+      },
+      "coarse": {
+        "method": "theory_guided_adaptive_envelope_v1",
+        "status": "unresolved_arrival",
+        "packet_peak_us": 93.39999999999999,
+        "flight_us": 68.39999999999999,
+        "predicted_flight_us": 37.53514721751812,
+        "predicted_peak_us": 62.53514721751812,
+        "window_us": [
+          79.8,
+          93.39999999999999
+        ],
+        "search_gate_us": [
+          28.2,
+          93.39999999999999
+        ],
+        "same_mode_reflection_bound_us": 93.5771452633161,
+        "window_edge": true,
+        "packet_clipped": true,
+        "noise_threshold": 1.2181024476926164e-06,
+        "packet_threshold": 0.00020645852550367266,
+        "candidate_peak_us": [],
+        "limitations": "Envelope-peak travel-time proxy, not onset. Mode identity and converted/reflected-mode contamination remain unverified."
+      }
+    },
+    {
+      "frequency_hz": 100000,
+      "receiver": "receiver",
+      "mode": "A0",
+      "fine_peak_us": 104.0,
+      "coarse_peak_us": 103.39999999999999,
+      "coarse_minus_fine_us": -0.6000000000000085,
+      "absolute_difference_us": 0.6000000000000085,
+      "error_percent": 0.7594936708860868,
+      "reliable": true,
+      "fine_status": "localized_packet",
+      "coarse_status": "localized_packet",
+      "below_1_percent": true,
+      "fine": {
+        "method": "theory_guided_adaptive_envelope_v1",
+        "status": "localized_packet",
+        "packet_peak_us": 104.0,
+        "flight_us": 79.0,
+        "predicted_flight_us": 76.31832615590801,
+        "predicted_peak_us": 101.31832615590801,
+        "window_us": [
+          81.8,
+          122.8
+        ],
+        "search_gate_us": [
+          53.199999999999996,
+          160.8
+        ],
+        "same_mode_reflection_bound_us": 176.81991289519942,
+        "window_edge": false,
+        "packet_clipped": false,
+        "noise_threshold": 3.1957502008009146e-07,
+        "packet_threshold": 0.00029501761760941165,
+        "candidate_peak_us": [
+          104.0
+        ],
+        "limitations": "Envelope-peak travel-time proxy, not onset. Mode identity and converted/reflected-mode contamination remain unverified."
+      },
+      "coarse": {
+        "method": "theory_guided_adaptive_envelope_v1",
+        "status": "localized_packet",
+        "packet_peak_us": 103.39999999999999,
+        "flight_us": 78.39999999999999,
+        "predicted_flight_us": 76.31832615590801,
+        "predicted_peak_us": 101.31832615590801,
+        "window_us": [
+          81.4,
+          122.99999999999999
+        ],
+        "search_gate_us": [
+          53.199999999999996,
+          160.8
+        ],
+        "same_mode_reflection_bound_us": 176.81991289519942,
+        "window_edge": false,
+        "packet_clipped": false,
+        "noise_threshold": 1.2357367801151972e-06,
+        "packet_threshold": 0.000311997505579651,
+        "candidate_peak_us": [
+          103.39999999999999
+        ],
+        "limitations": "Envelope-peak travel-time proxy, not onset. Mode identity and converted/reflected-mode contamination remain unverified."
+      }
+    },
+    {
+      "frequency_hz": 150000,
+      "receiver": "receiver",
+      "mode": "S0",
+      "fine_peak_us": 80.99999999999999,
+      "coarse_peak_us": 80.99999999999999,
+      "coarse_minus_fine_us": 0.0,
+      "absolute_difference_us": 0.0,
+      "error_percent": 0.0,
+      "reliable": false,
+      "fine_status": "unresolved_arrival",
+      "coarse_status": "unresolved_arrival",
+      "below_1_percent": null,
+      "fine": {
+        "method": "theory_guided_adaptive_envelope_v1",
+        "status": "unresolved_arrival",
+        "packet_peak_us": 80.99999999999999,
+        "flight_us": 64.33333333333331,
+        "predicted_flight_us": 37.748858525322724,
+        "predicted_peak_us": 54.41552519198939,
+        "window_us": [
+          66.6,
+          80.99999999999999
+        ],
+        "search_gate_us": [
+          28.2,
+          80.99999999999999
+        ],
+        "same_mode_reflection_bound_us": 93.75958813139864,
+        "window_edge": true,
+        "packet_clipped": true,
+        "noise_threshold": 1.555148982936011e-06,
+        "packet_threshold": 0.000187174695297994,
+        "candidate_peak_us": [],
+        "limitations": "Envelope-peak travel-time proxy, not onset. Mode identity and converted/reflected-mode contamination remain unverified."
+      },
+      "coarse": {
+        "method": "theory_guided_adaptive_envelope_v1",
+        "status": "unresolved_arrival",
+        "packet_peak_us": 80.99999999999999,
+        "flight_us": 64.33333333333331,
+        "predicted_flight_us": 37.748858525322724,
+        "predicted_peak_us": 54.41552519198939,
+        "window_us": [
+          65.99999999999999,
+          80.99999999999999
+        ],
+        "search_gate_us": [
+          28.2,
+          80.99999999999999
+        ],
+        "same_mode_reflection_bound_us": 93.75958813139864,
+        "window_edge": true,
+        "packet_clipped": true,
+        "noise_threshold": 3.859847202698941e-07,
+        "packet_threshold": 0.00022150463378315952,
+        "candidate_peak_us": [],
+        "limitations": "Envelope-peak travel-time proxy, not onset. Mode identity and converted/reflected-mode contamination remain unverified."
+      }
+    },
+    {
+      "frequency_hz": 150000,
+      "receiver": "receiver",
+      "mode": "A0",
+      "fine_peak_us": 87.8,
+      "coarse_peak_us": 86.4,
+      "coarse_minus_fine_us": -1.3999999999999915,
+      "absolute_difference_us": 1.3999999999999915,
+      "error_percent": 1.9681349578256682,
+      "reliable": true,
+      "fine_status": "localized_packet",
+      "coarse_status": "localized_packet",
+      "below_1_percent": false,
+      "fine": {
+        "method": "theory_guided_adaptive_envelope_v1",
+        "status": "localized_packet",
+        "packet_peak_us": 87.8,
+        "flight_us": 71.13333333333331,
+        "predicted_flight_us": 69.81078719730593,
+        "predicted_peak_us": 86.47745386397258,
+        "window_us": [
+          68.19999999999999,
+          126.39999999999998
+        ],
+        "search_gate_us": [
+          49.8,
+          131.4
+        ],
+        "same_mode_reflection_bound_us": 165.90404639925472,
+        "window_edge": false,
+        "packet_clipped": false,
+        "noise_threshold": 1.555148982936011e-06,
+        "packet_threshold": 0.0002843921790098857,
+        "candidate_peak_us": [
+          87.8
+        ],
+        "limitations": "Envelope-peak travel-time proxy, not onset. Mode identity and converted/reflected-mode contamination remain unverified."
+      },
+      "coarse": {
+        "method": "theory_guided_adaptive_envelope_v1",
+        "status": "localized_packet",
+        "packet_peak_us": 86.4,
+        "flight_us": 69.73333333333333,
+        "predicted_flight_us": 69.81078719730593,
+        "predicted_peak_us": 86.47745386397258,
+        "window_us": [
+          67.0,
+          127.0
+        ],
+        "search_gate_us": [
+          49.8,
+          131.4
+        ],
+        "same_mode_reflection_bound_us": 165.90404639925472,
+        "window_edge": false,
+        "packet_clipped": false,
+        "noise_threshold": 3.9235084987683696e-07,
+        "packet_threshold": 0.0002894103624506539,
+        "candidate_peak_us": [
+          86.4
+        ],
+        "limitations": "Envelope-peak travel-time proxy, not onset. Mode identity and converted/reflected-mode contamination remain unverified."
+      }
+    },
+    {
+      "frequency_hz": 200000,
+      "receiver": "receiver",
+      "mode": "S0",
+      "fine_peak_us": 51.199999999999996,
+      "coarse_peak_us": 73.6,
+      "coarse_minus_fine_us": 22.4,
+      "absolute_difference_us": 22.4,
+      "error_percent": 57.8811369509044,
+      "reliable": false,
+      "fine_status": "unresolved_arrival",
+      "coarse_status": "ambiguous_packets",
+      "below_1_percent": null,
+      "fine": {
+        "method": "theory_guided_adaptive_envelope_v1",
+        "status": "unresolved_arrival",
+        "packet_peak_us": 51.199999999999996,
+        "flight_us": 38.699999999999996,
+        "predicted_flight_us": 38.07224055972345,
+        "predicted_peak_us": 50.57224055972345,
+        "window_us": [
+          40.8,
+          73.6
+        ],
+        "search_gate_us": [
+          28.4,
+          73.6
+        ],
+        "same_mode_reflection_bound_us": 94.02206294923415,
+        "window_edge": false,
+        "packet_clipped": true,
+        "noise_threshold": 7.447337609971366e-07,
+        "packet_threshold": 9.565706518615261e-05,
+        "candidate_peak_us": [
+          51.199999999999996
+        ],
+        "limitations": "Envelope-peak travel-time proxy, not onset. Mode identity and converted/reflected-mode contamination remain unverified."
+      },
+      "coarse": {
+        "method": "theory_guided_adaptive_envelope_v1",
+        "status": "ambiguous_packets",
+        "packet_peak_us": 73.6,
+        "flight_us": 61.099999999999994,
+        "predicted_flight_us": 38.07224055972345,
+        "predicted_peak_us": 50.57224055972345,
+        "window_us": [
+          69.8,
+          73.6
+        ],
+        "search_gate_us": [
+          28.4,
+          73.6
+        ],
+        "same_mode_reflection_bound_us": 94.02206294923415,
+        "window_edge": true,
+        "packet_clipped": true,
+        "noise_threshold": 1.192193758169273e-06,
+        "packet_threshold": 0.0001195412140580872,
+        "candidate_peak_us": [
+          51.8
+        ],
+        "limitations": "Envelope-peak travel-time proxy, not onset. Mode identity and converted/reflected-mode contamination remain unverified."
+      }
+    },
+    {
+      "frequency_hz": 200000,
+      "receiver": "receiver",
+      "mode": "A0",
+      "fine_peak_us": 80.2,
+      "coarse_peak_us": 79.39999999999999,
+      "coarse_minus_fine_us": -0.8000000000000114,
+      "absolute_difference_us": 0.8000000000000114,
+      "error_percent": 1.1816838995568855,
+      "reliable": false,
+      "fine_status": "unresolved_arrival",
+      "coarse_status": "localized_packet",
+      "below_1_percent": null,
+      "fine": {
+        "method": "theory_guided_adaptive_envelope_v1",
+        "status": "unresolved_arrival",
+        "packet_peak_us": 80.2,
+        "flight_us": 67.69999999999999,
+        "predicted_flight_us": 66.76093666459703,
+        "predicted_peak_us": 79.26093666459704,
+        "window_us": [
+          48.599999999999994,
+          92.6
+        ],
+        "search_gate_us": [
+          48.599999999999994,
+          116.19999999999999
+        ],
+        "same_mode_reflection_bound_us": 161.61658884917,
+        "window_edge": false,
+        "packet_clipped": true,
+        "noise_threshold": 8.006857712431167e-07,
+        "packet_threshold": 0.000236767828542208,
+        "candidate_peak_us": [
+          80.2
+        ],
+        "limitations": "Envelope-peak travel-time proxy, not onset. Mode identity and converted/reflected-mode contamination remain unverified."
+      },
+      "coarse": {
+        "method": "theory_guided_adaptive_envelope_v1",
+        "status": "localized_packet",
+        "packet_peak_us": 79.39999999999999,
+        "flight_us": 66.89999999999999,
+        "predicted_flight_us": 66.76093666459703,
+        "predicted_peak_us": 79.26093666459704,
+        "window_us": [
+          70.4,
+          89.8
+        ],
+        "search_gate_us": [
+          48.599999999999994,
+          116.19999999999999
+        ],
+        "same_mode_reflection_bound_us": 161.61658884917,
+        "window_edge": false,
+        "packet_clipped": false,
+        "noise_threshold": 1.3991800023652313e-06,
+        "packet_threshold": 0.00022867982880502878,
+        "candidate_peak_us": [
+          79.39999999999999
+        ],
+        "limitations": "Envelope-peak travel-time proxy, not onset. Mode identity and converted/reflected-mode contamination remain unverified."
+      }
+    },
+    {
+      "frequency_hz": 250000,
+      "receiver": "receiver",
+      "mode": "S0",
+      "fine_peak_us": 49.0,
+      "coarse_peak_us": 48.4,
+      "coarse_minus_fine_us": -0.6000000000000014,
+      "absolute_difference_us": 0.6000000000000014,
+      "error_percent": 1.538461538461542,
+      "reliable": false,
+      "fine_status": "unresolved_arrival",
+      "coarse_status": "unresolved_arrival",
+      "below_1_percent": null,
+      "fine": {
+        "method": "theory_guided_adaptive_envelope_v1",
+        "status": "unresolved_arrival",
+        "packet_peak_us": 49.0,
+        "flight_us": 39.0,
+        "predicted_flight_us": 38.53483977837538,
+        "predicted_peak_us": 48.53483977837538,
+        "window_us": [
+          40.8,
+          70.0
+        ],
+        "search_gate_us": [
+          28.4,
+          70.0
+        ],
+        "same_mode_reflection_bound_us": 94.37214631330681,
+        "window_edge": false,
+        "packet_clipped": true,
+        "noise_threshold": 5.3147566743687894e-08,
+        "packet_threshold": 0.00013360760652468288,
+        "candidate_peak_us": [
+          49.0
+        ],
+        "limitations": "Envelope-peak travel-time proxy, not onset. Mode identity and converted/reflected-mode contamination remain unverified."
+      },
+      "coarse": {
+        "method": "theory_guided_adaptive_envelope_v1",
+        "status": "unresolved_arrival",
+        "packet_peak_us": 48.4,
+        "flight_us": 38.4,
+        "predicted_flight_us": 38.53483977837538,
+        "predicted_peak_us": 48.53483977837538,
+        "window_us": [
+          40.8,
+          70.0
+        ],
+        "search_gate_us": [
+          28.4,
+          70.0
+        ],
+        "same_mode_reflection_bound_us": 94.37214631330681,
+        "window_edge": false,
+        "packet_clipped": true,
+        "noise_threshold": 4.047581805015179e-07,
+        "packet_threshold": 0.00013530732991485017,
+        "candidate_peak_us": [
+          48.4
+        ],
+        "limitations": "Envelope-peak travel-time proxy, not onset. Mode identity and converted/reflected-mode contamination remain unverified."
+      }
+    },
+    {
+      "frequency_hz": 250000,
+      "receiver": "receiver",
+      "mode": "A0",
+      "fine_peak_us": 75.4,
+      "coarse_peak_us": 107.19999999999999,
+      "coarse_minus_fine_us": 31.799999999999983,
+      "absolute_difference_us": 31.799999999999983,
+      "error_percent": 48.62385321100914,
+      "reliable": false,
+      "fine_status": "localized_packet",
+      "coarse_status": "unresolved_arrival",
+      "below_1_percent": null,
+      "fine": {
+        "method": "theory_guided_adaptive_envelope_v1",
+        "status": "localized_packet",
+        "packet_peak_us": 75.4,
+        "flight_us": 65.4,
+        "predicted_flight_us": 65.19595095849465,
+        "predicted_peak_us": 75.19595095849465,
+        "window_us": [
+          65.6,
+          84.99999999999999
+        ],
+        "search_gate_us": [
+          48.2,
+          107.19999999999999
+        ],
+        "same_mode_reflection_bound_us": 160.01005904336125,
+        "window_edge": false,
+        "packet_clipped": false,
+        "noise_threshold": 5.65666794285344e-08,
+        "packet_threshold": 0.00018746836827428736,
+        "candidate_peak_us": [
+          75.4
+        ],
+        "limitations": "Envelope-peak travel-time proxy, not onset. Mode identity and converted/reflected-mode contamination remain unverified."
+      },
+      "coarse": {
+        "method": "theory_guided_adaptive_envelope_v1",
+        "status": "unresolved_arrival",
+        "packet_peak_us": 107.19999999999999,
+        "flight_us": 97.19999999999999,
+        "predicted_flight_us": 65.19595095849465,
+        "predicted_peak_us": 75.19595095849465,
+        "window_us": [
+          98.0,
+          107.19999999999999
+        ],
+        "search_gate_us": [
+          48.2,
+          107.19999999999999
+        ],
+        "same_mode_reflection_bound_us": 160.01005904336125,
+        "window_edge": true,
+        "packet_clipped": true,
+        "noise_threshold": 4.5932436998240785e-07,
+        "packet_threshold": 0.00019733337504442344,
+        "candidate_peak_us": [],
+        "limitations": "Envelope-peak travel-time proxy, not onset. Mode identity and converted/reflected-mode contamination remain unverified."
+      }
+    },
+    {
+      "frequency_hz": 300000,
+      "receiver": "receiver",
+      "mode": "S0",
+      "fine_peak_us": 48.0,
+      "coarse_peak_us": 48.0,
+      "coarse_minus_fine_us": 0.0,
+      "absolute_difference_us": 0.0,
+      "error_percent": 0.0,
+      "reliable": true,
+      "fine_status": "localized_packet",
+      "coarse_status": "localized_packet",
+      "below_1_percent": true,
+      "fine": {
+        "method": "theory_guided_adaptive_envelope_v1",
+        "status": "localized_packet",
+        "packet_peak_us": 48.0,
+        "flight_us": 39.666666666666664,
+        "predicted_flight_us": 39.184274808433884,
+        "predicted_peak_us": 47.51760814176722,
+        "window_us": [
+          40.8,
+          60.4
+        ],
+        "search_gate_us": [
+          28.599999999999998,
+          69.2
+        ],
+        "same_mode_reflection_bound_us": 94.82038732208072,
+        "window_edge": false,
+        "packet_clipped": false,
+        "noise_threshold": 1.7816152675804182e-07,
+        "packet_threshold": 0.00016471624334506857,
+        "candidate_peak_us": [
+          48.0
+        ],
+        "limitations": "Envelope-peak travel-time proxy, not onset. Mode identity and converted/reflected-mode contamination remain unverified."
+      },
+      "coarse": {
+        "method": "theory_guided_adaptive_envelope_v1",
+        "status": "localized_packet",
+        "packet_peak_us": 48.0,
+        "flight_us": 39.666666666666664,
+        "predicted_flight_us": 39.184274808433884,
+        "predicted_peak_us": 47.51760814176722,
+        "window_us": [
+          40.8,
+          56.199999999999996
+        ],
+        "search_gate_us": [
+          28.599999999999998,
+          69.2
+        ],
+        "same_mode_reflection_bound_us": 94.82038732208072,
+        "window_edge": false,
+        "packet_clipped": false,
+        "noise_threshold": 2.7216174512649283e-07,
+        "packet_threshold": 0.00017639106988189435,
+        "candidate_peak_us": [
+          48.0
+        ],
+        "limitations": "Envelope-peak travel-time proxy, not onset. Mode identity and converted/reflected-mode contamination remain unverified."
+      }
+    },
+    {
+      "frequency_hz": 300000,
+      "receiver": "receiver",
+      "mode": "A0",
+      "fine_peak_us": 48.0,
+      "coarse_peak_us": 48.0,
+      "coarse_minus_fine_us": 0.0,
+      "absolute_difference_us": 0.0,
+      "error_percent": 0.0,
+      "reliable": false,
+      "fine_status": "ambiguous_packets",
+      "coarse_status": "unresolved_arrival",
+      "below_1_percent": null,
+      "fine": {
+        "method": "theory_guided_adaptive_envelope_v1",
+        "status": "ambiguous_packets",
+        "packet_peak_us": 48.0,
+        "flight_us": 39.666666666666664,
+        "predicted_flight_us": 64.38798520545258,
+        "predicted_peak_us": 72.72131853878592,
+        "window_us": [
+          48.0,
+          60.4
+        ],
+        "search_gate_us": [
+          48.0,
+          101.19999999999999
+        ],
+        "same_mode_reflection_bound_us": 159.65869877145477,
+        "window_edge": true,
+        "packet_clipped": true,
+        "noise_threshold": 5.0355807108886276e-08,
+        "packet_threshold": 0.00016471624334506857,
+        "candidate_peak_us": [
+          72.39999999999999
+        ],
+        "limitations": "Envelope-peak travel-time proxy, not onset. Mode identity and converted/reflected-mode contamination remain unverified."
+      },
+      "coarse": {
+        "method": "theory_guided_adaptive_envelope_v1",
+        "status": "unresolved_arrival",
+        "packet_peak_us": 48.0,
+        "flight_us": 39.666666666666664,
+        "predicted_flight_us": 64.38798520545258,
+        "predicted_peak_us": 72.72131853878592,
+        "window_us": [
+          48.0,
+          56.199999999999996
+        ],
+        "search_gate_us": [
+          48.0,
+          101.19999999999999
+        ],
+        "same_mode_reflection_bound_us": 159.65869877145477,
+        "window_edge": true,
+        "packet_clipped": true,
+        "noise_threshold": 1.646641374734701e-07,
+        "packet_threshold": 0.00017639106988189435,
+        "candidate_peak_us": [],
+        "limitations": "Envelope-peak travel-time proxy, not onset. Mode identity and converted/reflected-mode contamination remain unverified."
+      }
+    }
+  ],
+  "analytical_verification": [
+    {
+      "frequency_hz": 50000,
+      "mode": "S0",
+      "band_group_derivative_relative_difference": 5.539526615194745e-10,
+      "traction_relative_residual": 1.353989053980377e-13,
+      "navier_relative_residual": 4.859934490323323e-16
+    },
+    {
+      "frequency_hz": 50000,
+      "mode": "A0",
+      "band_group_derivative_relative_difference": 8.192188316602511e-08,
+      "traction_relative_residual": 2.287233456018314e-14,
+      "navier_relative_residual": 6.622211119367164e-14
+    },
+    {
+      "frequency_hz": 100000,
+      "mode": "S0",
+      "band_group_derivative_relative_difference": 2.7150706127798685e-09,
+      "traction_relative_residual": 7.65591050172226e-14,
+      "navier_relative_residual": 3.2848137610029034e-16
+    },
+    {
+      "frequency_hz": 100000,
+      "mode": "A0",
+      "band_group_derivative_relative_difference": 7.190754658381593e-08,
+      "traction_relative_residual": 1.1726008150820613e-13,
+      "navier_relative_residual": 4.990648346082469e-14
+    },
+    {
+      "frequency_hz": 150000,
+      "mode": "S0",
+      "band_group_derivative_relative_difference": 8.404857698707247e-09,
+      "traction_relative_residual": 2.807020960199576e-13,
+      "navier_relative_residual": 5.140699373925301e-16
+    },
+    {
+      "frequency_hz": 150000,
+      "mode": "A0",
+      "band_group_derivative_relative_difference": 6.363408877607668e-08,
+      "traction_relative_residual": 9.14789931598886e-14,
+      "navier_relative_residual": 1.468086729728815e-14
+    },
+    {
+      "frequency_hz": 200000,
+      "mode": "S0",
+      "band_group_derivative_relative_difference": 2.270865762099561e-08,
+      "traction_relative_residual": 2.894883688878121e-13,
+      "navier_relative_residual": 4.511069455802927e-16
+    },
+    {
+      "frequency_hz": 200000,
+      "mode": "A0",
+      "band_group_derivative_relative_difference": 5.663195112859398e-08,
+      "traction_relative_residual": 1.1233770986382312e-13,
+      "navier_relative_residual": 9.322136637869831e-15
+    },
+    {
+      "frequency_hz": 250000,
+      "mode": "S0",
+      "band_group_derivative_relative_difference": 5.9030437538076796e-08,
+      "traction_relative_residual": 4.451009025174806e-13,
+      "navier_relative_residual": 5.088880820874612e-16
+    },
+    {
+      "frequency_hz": 250000,
+      "mode": "A0",
+      "band_group_derivative_relative_difference": 5.0578846444437886e-08,
+      "traction_relative_residual": 5.670659242445735e-14,
+      "navier_relative_residual": 6.52068335021609e-15
+    },
+    {
+      "frequency_hz": 300000,
+      "mode": "S0",
+      "band_group_derivative_relative_difference": 1.54477293401456e-07,
+      "traction_relative_residual": 3.262248723106723e-13,
+      "navier_relative_residual": 5.084273818675068e-16
+    },
+    {
+      "frequency_hz": 300000,
+      "mode": "A0",
+      "band_group_derivative_relative_difference": 4.4845209212773796e-08,
+      "traction_relative_residual": 1.2835334361411283e-13,
+      "navier_relative_residual": 4.642058146853235e-15
+    }
+  ],
+  "original_run": "E:\\TRAXIS Project Outputs\\runpod-results\\defect-2026-12-07-sab0pq25ygqezk\\results",
+  "source_waveform_sha256": {
+    "runs/coarse/50khz/waveforms.npz": "11c4e3e86284e89a34e63b2f9e893900b58751593943608c9bc25aa6f94c750c",
+    "runs/fine/50khz/waveforms.npz": "ec858b5a58cf1ce98d137f6ee13184b69fcd055c7f3d41be2b0471e4d8516a8d",
+    "runs/coarse/100khz/waveforms.npz": "c444807f1fae988c70619c49a6effde06ec9b1fd055005c9d4fd92ff264372a7",
+    "runs/fine/100khz/waveforms.npz": "09765a6059974d828193d0cfd9b530d29dec66ce1bbafa6bb7136ef0b39a0d86",
+    "runs/coarse/150khz/waveforms.npz": "9323c4650ad5c38300dbacc0a4890aee854332b4ef136b31a3c82c0651a6766a",
+    "runs/fine/150khz/waveforms.npz": "2871edf0a98ce55f4bb2182173fa88184757ead3524d107fe07e9aefe05066bd",
+    "runs/coarse/200khz/waveforms.npz": "6c56e6516912901f213864d8b384ac915a4b8a61b82d3cbbcc58f7c33c89ad50",
+    "runs/fine/200khz/waveforms.npz": "91931c68b2e4a0b58e255a41d4056166df5d625beb2775c1614c3913283753fe",
+    "runs/coarse/250khz/waveforms.npz": "694cce89180b1aeb1fc638edcd1dbacc55789f5d44f34bcf967e12a2d0ece937",
+    "runs/fine/250khz/waveforms.npz": "f453c12d0559fd84726cb4de3c2e9e07fe386adb1210345aa1446ba2220299ef",
+    "runs/coarse/300khz/waveforms.npz": "91024a0d4321fb8fc94e990b8e800b4b17a1470837a120055a92b54503b3f571",
+    "runs/fine/300khz/waveforms.npz": "940f6befc427a5a8311a3f3ecaa0a0e003fcbd2164b9cf3888bb01adc077af40"
+  },
+  "same_adaptive_packet_code": true,
+  "original_results_unchanged": true,
+  "new_simulations": 0,
+  "phase_or_gain_or_delay_fitting": false,
+  "limitations": "Theory-gated envelope-peak timing only; modes are not physically separated. Unreliable numbers are retained, not convergence passes. Same-mode edge-reflection limit does not exclude defect mode conversion or all mixed-mode paths.",
+  "reference_sources": [
+    "https://doi.org/10.3390/app13031706",
+    "traxis.defect_accuracy.research_lamb_profile"
+  ]
+}

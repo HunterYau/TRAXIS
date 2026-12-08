@@ -4,6 +4,8 @@ The pole-free traction determinants follow the equations in Perelli's thesis,
 section 1.3: https://amsdottorato.unibo.it/6321/1/Perelli_Alessandro_tesi.pdf
 Thickness is the full thickness; h in the determinant is half that value.
 This reference omits finite edges, losses, recesses, bonding and PZT loading.
+The fundamental bracket is qualified through f*d/cT=0.49, below the first
+higher-mode cutoff. Independent consistent-mass SAFE tests cover the extension.
 """
 
 from dataclasses import dataclass
@@ -13,6 +15,9 @@ import numpy as np
 from scipy.optimize import brentq
 
 from traxis.config import Material, positive
+
+MIN_FD = 1e-4
+MAX_FD = 0.49
 
 
 def _sin_over_z(z: complex) -> complex:
@@ -51,8 +56,8 @@ def wavenumber_rad_m(frequency_hz: float, thickness_m: float, mode: str,
         raise ValueError("supported modes are A0 and S0")
     cl, ct = material.bulk_speeds_m_s
     fd = frequency_hz * thickness_m / ct
-    if not 1e-4 <= fd <= 0.25:
-        raise ValueError("fundamental-mode search supports 1e-4 <= f*thickness/cT <= 0.25")
+    if not MIN_FD <= fd <= MAX_FD:
+        raise ValueError("fundamental-mode search supports 1e-4 <= f*thickness/cT <= 0.49; higher-mode tracking is required beyond this range")
     h = thickness_m / 2
     w = 2 * math.pi * frequency_hz * h / ct
     if mode == "S0":
@@ -91,7 +96,7 @@ def mode_velocity(frequency_hz: float, thickness_m: float, mode: str,
     k = wavenumber_rad_m(frequency_hz, thickness_m, mode, material)
     df = frequency_hz * derivative_fraction
     ct = material.bulk_speeds_m_s[1]
-    low_f, high_f = 1e-4 * ct / thickness_m, 0.25 * ct / thickness_m
+    low_f, high_f = MIN_FD * ct / thickness_m, MAX_FD * ct / thickness_m
     if frequency_hz - df < low_f:
         k1 = wavenumber_rad_m(frequency_hz + df, thickness_m, mode, material)
         k2 = wavenumber_rad_m(frequency_hz + 2 * df, thickness_m, mode, material)
