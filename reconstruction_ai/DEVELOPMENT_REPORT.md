@@ -1,5 +1,7 @@
 # Reconstruction development report
 
+The correctness/performance audit continues `4584815` on the same branch/worktree. [OPTIMIZATION_REPORT.md](OPTIMIZATION_REPORT.md) documents current version-2 timing/SSL fixes, bounded data reuse/batching, periodic recovery, GPU evaluation, actual CPU measurements and H100 limits. All reports below remain historical; no physical reconstruction-accuracy claim or GPU-fit certification has been added.
+
 The final refinement continues `d93b25b` on the same branch/worktree. Current design, actual 86-passed/one-CUDA-skipped verification, profiles, H100 readiness limits and file inventory are in [REFINEMENT_REPORT.md](REFINEMENT_REPORT.md). The sections linked below remain historical accounts; their parameter counts and training controls describe those earlier commits. All simulation/data/evidence protections remain in force.
 
 The accuracy redesign continues Phase 2 commit `000007c` on `research/ai-reconstruction-v2`. Current architecture, tests, limitations, file inventory and instructions are in [ACCURACY_REPORT.md](ACCURACY_REPORT.md). It retains the compact network as an independent baseline and preserves the earlier reports/evidence. All current changes remain inside `reconstruction_ai/`; no full training or simulation was performed.

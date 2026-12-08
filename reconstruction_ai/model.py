@@ -34,6 +34,9 @@ class ModelConfig:
     physics_bias_cap: float = .5
     physics_dropout: float = .25
     roi_min_separation_mm: float = 5.
+    accuracy_checkpoint_min_samples: int = 0
+    attention_query_chunk: int = 64
+    attention_backend: str = "auto"
     accuracy_ffts: tuple = (128,512,4096)
     roi_count: int = 4
     roi_size: int = 64
@@ -42,7 +45,9 @@ class ModelConfig:
 
     def __post_init__(self):
         if self.architecture not in ("baseline","accuracy"):raise ValueError("unknown reconstruction architecture")
-        if self.accuracy_version not in (0,1):raise ValueError("unsupported accuracy checkpoint version")
+        if self.accuracy_version not in (0,1,2):raise ValueError("unsupported accuracy checkpoint version")
+        if self.accuracy_checkpoint_min_samples<0 or self.attention_query_chunk<1 or self.attention_backend not in ("auto","math","flash","efficient"):
+            raise ValueError("invalid checkpoint threshold/attention kernel configuration")
         if not 0<=self.physics_bias_cap<=1 or not 0<=self.physics_dropout<1 or self.roi_min_separation_mm<=0:
             raise ValueError("invalid physics guard or physical ROI separation")
         if self.architecture=="accuracy" and self.output_size<32:raise ValueError("accuracy model requires output >=32; 256 is the intended research grid")
@@ -195,7 +200,7 @@ class Reconstructor(nn.Module):
                 "aleatoric_variance_mm2": (second - mean.square()).clamp_min(0)}
 
 
-def masked_loss(pred, labels, thickness_mm, weights=None):
+def masked_loss(pred, labels, thickness_mm, weights=None,support=None):
     """Task means are separately normalized; unknown entries have zero gradient.
 
     Depth-map supervision anchors the expected mixture loss; conditional Beta
@@ -208,7 +213,7 @@ def masked_loss(pred, labels, thickness_mm, weights=None):
         if name not in labels:
             continue
         value, valid = labels[name]
-        if not valid.any():
+        if not (support[name] if support is not None else valid.any()):
             continue
         target = torch.where(valid, value, 0.)
         logits = pred[name + "_logits"]
@@ -216,18 +221,18 @@ def masked_loss(pred, labels, thickness_mm, weights=None):
         # Balance known foreground/background without allowing localization-only
         # datasets to increase depth-loss weight by their pixel/sample count.
         pos, neg = valid & (target > 0), valid & (target == 0)
-        terms = [raw[v].mean() for v in (pos, neg) if v.any()]
+        terms = [raw[v].mean() for v,flag in ((pos,name+"_positive"),(neg,name+"_zero")) if (support[flag] if support is not None else v.any())]
         losses[name] = sum(terms) / len(terms)
     if "depth_mm" in labels:
         value, valid = labels["depth_mm"]
         h = thickness_mm.reshape(-1, 1, 1, 1)
-        if valid.any():
+        if support["depth_mm"] if support is not None else valid.any():
             target = torch.where(valid, value, 0.)
             raw = F.smooth_l1_loss(pred["depth_mm"] / h, target / h, reduction="none", beta=.05)
-            regions = [v for v in (valid & (target > 0), valid & (target == 0)) if v.any()]
+            regions = [v for v,flag in ((valid&(target>0),"depth_mm_positive"),(valid&(target==0),"depth_mm_zero")) if (support[flag] if support is not None else v.any())]
             losses["depth_mm"] = sum(raw[v].mean() for v in regions) / len(regions)
             pos = valid & (target > 0)
-            if pos.any():
+            if support["depth_mm_positive"] if support is not None else pos.any():
                 y = (target / h).clamp(1e-5, 1-1e-5)
                 a, b = pred["alpha"], pred["beta"]
                 nll = torch.lgamma(a) + torch.lgamma(b) - torch.lgamma(a+b) - (a-1)*y.log() - (b-1)*torch.log1p(-y)

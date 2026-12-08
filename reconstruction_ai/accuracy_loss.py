@@ -38,12 +38,14 @@ def signed_distance_term(probability,truth,valid):
     return torch.stack(losses).mean() if losses else None
 
 
-def accuracy_loss(pred,labels,thickness):
-    total,terms=masked_loss(pred,labels,thickness,weights={"footprint":0.,"center":.25,"surrogate_center":.25,"depth_mm":1.,"beta_nll":.05})
+def accuracy_loss(pred,labels,thickness,prepared=None):
+    support=prepared["support"] if prepared is not None else None
+    active=lambda key,value:support[key] if support is not None else bool(value.any())
+    total,terms=masked_loss(pred,labels,thickness,weights={"footprint":0.,"center":.25,"surrogate_center":.25,"depth_mm":1.,"beta_nll":.05},support=support)
     h=thickness.reshape(-1,1,1,1)
     if "footprint" in labels:
         truth,valid=labels["footprint"]
-        if valid.any():
+        if active("footprint",valid):
             p=torch.where(valid,pred["footprint"],0.)
             target=torch.where(valid,truth,0.)
             proper=F.binary_cross_entropy_with_logits(pred["footprint_logits"],target,reduction="none")[valid].mean()
@@ -51,30 +53,32 @@ def accuracy_loss(pred,labels,thickness):
             # Soft Dice is auxiliary to BCE, not a probability calibration loss.
             dice=1-(2*(p*target).sum()+1)/(p.sum()+target.sum()+1)
             terms["dice"]=dice;total=total+.5*dice
-            neighborhood=known_neighborhood(valid)
-            if neighborhood.any():
-                edge=label_boundary(target)
+            neighborhood=prepared["footprint_neighborhood"] if prepared is not None else known_neighborhood(valid)
+            if active("footprint_neighborhood",neighborhood):
+                edge=prepared["boundary"] if prepared is not None else label_boundary(target)
                 boundary=F.binary_cross_entropy_with_logits(pred["boundary_logits"],edge,reduction="none")[neighborhood].mean()
                 terms["boundary"]=boundary;total=total+.25*boundary
                 if "global_center_logits" in pred:
                     direct=F.smooth_l1_loss(label_boundary(pred["footprint"]),edge,reduction="none",beta=.1)[neighborhood].mean()
                     terms["footprint_boundary"]=direct;total=total+.25*direct
             if "global_center_logits" in pred:
-                distance=signed_distance_term(pred["footprint"],target,valid)
+                if prepared is not None:
+                    distance=((pred["footprint"]-target)*prepared["signed_distance"]).mean() if support.get("signed_distance") else None
+                else:distance=signed_distance_term(pred["footprint"],target,valid)
                 if distance is not None:
                     terms["footprint_signed_distance"]=distance;total=total+.1*distance
             # Every coarse target cell must be fully known; values are exact
             # area averages, never missing-label zeros.
             for factor in (2,4):
                 if min(target.shape[-2:])<factor:continue
-                known=F.avg_pool2d(valid.float(),factor,factor)==1
-                if known.any():
+                known=prepared[f"footprint_scale_{factor}"] if prepared is not None else F.avg_pool2d(valid.float(),factor,factor)==1
+                if active(f"footprint_scale_{factor}",known):
                     loss=(F.avg_pool2d(p,factor,factor)-F.avg_pool2d(target,factor,factor)).square()[known].mean()
                     terms[f"footprint_scale_{factor}"]=loss;total=total+.1*loss
     if "depth_mm" in labels:
         truth,valid=labels["depth_mm"]
         positive=valid&(truth>0)
-        if positive.any():
+        if active("depth_mm_positive",positive):
             # Physical depth is supervised independently of occupancy, avoiding
             # the old probability-weighted detected-defect depth report.
             loss=F.smooth_l1_loss(pred["conditional_depth_mm"]/h,torch.where(valid,truth,0.)/h,reduction="none",beta=.05)[positive].mean()
@@ -84,40 +88,41 @@ def accuracy_loss(pred,labels,thickness):
             total=total+loss+.5*remaining+.1*consistency
         for factor in (2,4):
             if min(truth.shape[-2:])<factor:continue
-            known=F.avg_pool2d(valid.float(),factor,factor)==1
-            if known.any():
+            known=prepared[f"depth_mm_scale_{factor}"] if prepared is not None else F.avg_pool2d(valid.float(),factor,factor)==1
+            if active(f"depth_mm_scale_{factor}",known):
                 a=F.avg_pool2d(pred["depth_mm"]/h,factor,factor)
                 b=F.avg_pool2d(torch.where(valid,truth,0.)/h,factor,factor)
                 loss=(a-b).abs()[known].mean()
                 terms[f"loss_scale_{factor}"]=loss;total=total+.1*loss
     if "instance_id" in labels:
         ids,valid=labels["instance_id"]
-        neighborhood=known_neighborhood(valid)
+        ids=torch.where(valid,ids,0.)
+        neighborhood=prepared["instance_id_neighborhood"] if prepared is not None else known_neighborhood(valid)
         foreground=ids>0
         # Distinct foreground IDs touching each other define separation seams;
         # exterior/background boundaries are handled by the footprint task.
         maximum=F.max_pool2d(ids,3,1,1)
         minimum=-F.max_pool2d(torch.where(foreground,-ids,torch.full_like(ids,-1e6)),3,1,1)
         seam=(foreground&(maximum!=minimum)).float()
-        if neighborhood.any():
+        if active("instance_id_neighborhood",neighborhood):
             loss=F.binary_cross_entropy_with_logits(pred["separation_logits"],seam,reduction="none")[neighborhood].mean()
             terms["instance_separation"]=loss;total=total+.25*loss
     # Global reconstruction remains directly trained even when ROI proposals
     # miss a defect; local selection never uses true defect labels.
-    if "footprint" in labels and labels["footprint"][1].any():
+    if "footprint" in labels and active("footprint",labels["footprint"][1]):
         truth,valid=labels["footprint"]
         logits=pred.get("global_footprint_logits",torch.logit(pred["global_footprint"].clamp(1e-6,1-1e-6)))
         loss=F.binary_cross_entropy_with_logits(logits,torch.where(valid,truth,0.),reduction="none")[valid].mean()
         terms["global_footprint"]=loss;total=total+.2*loss
     if "global_center_logits" in pred:
         global_pred={k.removeprefix("global_"):v for k,v in pred.items() if k.startswith("global_")}
-        auxiliary,details=masked_loss(global_pred,labels,thickness,weights={"footprint":0.,"center":.25,"surrogate_center":.25,"depth_mm":1.,"beta_nll":.05})
+        auxiliary,details=masked_loss(global_pred,labels,thickness,weights={"footprint":0.,"center":.25,"surrogate_center":.25,"depth_mm":1.,"beta_nll":.05},support=support)
         total=total+.2*auxiliary
         for key,value in details.items():
             if key!="footprint":terms["global_"+key]=value
         if "depth_mm" in labels:
             truth,valid=labels["depth_mm"];positive=valid&(truth>0)
-            if positive.any():
+            if active("depth_mm_positive",positive):
                 loss=F.smooth_l1_loss(pred["global_conditional_depth_mm"]/h,torch.where(valid,truth,0.)/h,reduction="none",beta=.05)[positive].mean()
                 terms["global_physical_depth"]=loss;total=total+.2*loss
     return total,terms

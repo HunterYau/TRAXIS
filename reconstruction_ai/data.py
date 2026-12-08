@@ -11,6 +11,7 @@ import numpy as np
 import torch
 
 from .audit import sha
+from .storage import VerifiedArrays
 
 TASKS = ("center", "surrogate_center", "footprint", "depth_mm", "instance_id")
 SPLITS = ("train", "validation", "uncertainty_calibration", "test", "physical_holdout", "pool")
@@ -23,7 +24,8 @@ def stable_seed(seed, *parts):
 class Dataset:
     """JSON index + one NPY per trace; no hidden record is read by observe()."""
 
-    def __init__(self, manifest):
+    def __init__(self, manifest,cache_mib=0):
+        self.arrays=VerifiedArrays(cache_mib)
         self.path = Path(manifest).resolve()
         self.spec = json.loads(self.path.read_text(encoding="utf-8"))
         if self.spec["schema_version"] != 2:
@@ -101,9 +103,7 @@ class Dataset:
 
     def read(self, ref):
         path = self.file(ref)
-        if sha(path) != ref["sha256"]:
-            raise ValueError(f"checksum mismatch: {path.name}")
-        return np.load(path, allow_pickle=False, mmap_mode="r")
+        return self.arrays.read(path,ref["sha256"])
 
     def select(self, split):
         return [s for s in self.samples if s["split"] == split]
@@ -149,6 +149,7 @@ class Dataset:
                 "context": torch.tensor(context, dtype=torch.float32)[None],
                 "observed": torch.ones(1, len(idx), dtype=torch.bool),
                 "thickness_mm": torch.tensor([t * 1000], dtype=torch.float32),
+                "clock_s":torch.tensor([[[s["dt_s"],s["t0_s"]] for _ in idx]],dtype=torch.float64),
                 "normalization_rms":torch.tensor([scale["rms"]],dtype=torch.float64)}
 
     def labels(self, s, shape=None):
@@ -212,6 +213,13 @@ def collate(observations):
     if any("normalization_rms" in o for o in observations):
         if not all("normalization_rms" in o for o in observations):raise ValueError("batch normalization scales must be explicit for all specimens")
         result["normalization_rms"]=torch.cat([o["normalization_rms"] for o in observations])
+    if any("plate_xy_cpu" in o for o in observations):
+        if not all("plate_xy_cpu" in o for o in observations):raise ValueError("consistent CPU plate metadata required")
+        result["plate_xy_cpu"]=torch.cat([o["plate_xy_cpu"] for o in observations])
+    if any("clock_s" in o for o in observations):
+        if not all("clock_s" in o for o in observations):raise ValueError("consistent physical clock metadata required")
+        result["clock_s"]=torch.zeros(b,m,2,dtype=torch.float64)
+        for i,o in enumerate(observations):result["clock_s"][i,:o["clock_s"].shape[1]]=o["clock_s"][0]
     if any("physics_maps" in o for o in observations):
         if not all("physics_maps" in o for o in observations):raise ValueError("every specimen in a physics batch needs explicit maps, including masked unavailable maps")
         if len({tuple(o["physics_maps"].shape[1:]) for o in observations})!=1:raise ValueError("physics map grids must match within a batch")
@@ -220,10 +228,12 @@ def collate(observations):
         if not all("physical_context" in o for o in observations):raise ValueError("explicit physical context required for every accuracy batch specimen")
         result["physical_context"]=torch.cat([o["physical_context"] for o in observations])
         for name in ("group_velocity_m_s","phase_velocity_m_s","packet_delay_s","velocity_valid"):
-            result[name]=torch.zeros(b,m,dtype=torch.bool if name=="velocity_valid" else torch.float32)
+            result[name]=torch.zeros(b,m,dtype=observations[0][name].dtype)
             for i,o in enumerate(observations):result[name][i,:o[name].shape[1]]=o[name][0]
     for i, o in enumerate(observations):
         n = o["signals"].shape[1]
         for key in ("signals", "context", "observed"):
             result[key][i, :n] = o[key][0]
+    result["record_counts_cpu"]=result["observed"].sum(1)
+    result["valid_record_indices"]=result["observed"].flatten().nonzero().flatten()
     return result

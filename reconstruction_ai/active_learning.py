@@ -31,6 +31,7 @@ def uncertainty_from_pool(checkpoints,manifest,sample_ids,count=5,seed=11):
         s=samples[identity]
         if models[0].config.architecture=="accuracy":
             validate_accuracy_samples([s],"target")
+            if models[0].config.accuracy_version>=2 and any(not np.isclose(m["provenance"].get("spectral_dt_s",0.),s["dt_s"],rtol=1e-9,atol=0.) for m in meta):raise ValueError("pilot pool has incompatible physical STFT sampling")
             if any(m["provenance"].get("physical_compatibility")!=compatibility_signature([s]) for m in meta):raise ValueError("pilot pool has incompatible physical semantics")
         if s.get("labels") or s["group_id"] in used or s["geometry_id"] in geometries:raise ValueError("pilot pool must be unlabeled and independent of model training/selection groups")
         indices=data.indices(s,count,seed)

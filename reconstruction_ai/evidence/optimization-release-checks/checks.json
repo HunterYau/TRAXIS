@@ -1,0 +1,47 @@
+{
+  "verified_source_matches_final_tests": true,
+  "configurations_parsed_not_executed": {
+    "accuracy-target.json": {
+      "sha256": "0cc154386592451332f6220c2c8c5f4f52337030c5bac818257f64eaa220c370",
+      "accuracy_version": 2,
+      "batch_specimens": 1,
+      "accumulation": 1,
+      "workers": 0,
+      "async_prefetch": false,
+      "device": "cpu",
+      "planned_steps": 10000
+    },
+    "accuracy-h100-pcie.json": {
+      "sha256": "00bed66c305e2e55cd1ada151c1bb68f5b8198da4c0a724a6cbbc50de482487e",
+      "accuracy_version": 2,
+      "batch_specimens": 4,
+      "accumulation": 4,
+      "workers": 4,
+      "async_prefetch": true,
+      "device": "cuda",
+      "planned_steps": 10000
+    },
+    "accuracy-h100-pilot.json": {
+      "sha256": "7808fb4fc821d6688b271fa5cd7f821bf86a5b05dd0d429f9e24ff7b9bcbaca4",
+      "accuracy_version": 2,
+      "batch_specimens": 1,
+      "accumulation": 1,
+      "workers": 2,
+      "async_prefetch": true,
+      "device": "cuda",
+      "planned_steps": 2
+    }
+  },
+  "protected": {
+    "base": "54a25d9d12216871bba2a4ec1c1cecec3814b226",
+    "protected_files": 1389,
+    "changed_protected_files": [],
+    "outside_allowlist": [],
+    "simulation_imports": [],
+    "passed": true,
+    "simulation_runtime_regression_measured": false
+  },
+  "branch": "research/ai-reconstruction-v2",
+  "research_training_executed": false,
+  "gpu_execution": false
+}

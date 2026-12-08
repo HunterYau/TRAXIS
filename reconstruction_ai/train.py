@@ -21,6 +21,7 @@ from .fidelity import group_strata,validate_domains
 from .grids import project_prediction
 from .accuracy_context import validate_accuracy_samples,attach_accuracy_context,compatibility_signature
 from .runtime import configure_runtime,autocast_context
+from .pipeline import InputPipeline,forward_loss,scalarize
 
 
 @dataclass(frozen=True)
@@ -57,6 +58,16 @@ class TrainConfig:
     gradient_diagnostics: bool = False
     pretrain_kinds: tuple = ("surrogate",)
     validation_budgets: tuple = ()
+    specimen_batch_size: int = 1
+    data_workers: int = 0
+    prefetch_batches: int = 2
+    prefetch_mib: float = 1024.
+    host_cache_mib: float = 0.
+    physics_cache_mib: float = 0.
+    target_cache_mib: float = 0.
+    async_prefetch: bool = False
+    checkpoint_interval: int = 0
+    max_cuda_reserved_mib: float = 0.
 
     def __post_init__(self):
         if self.mode not in ("debug", "research") or self.stage not in ("target", "ssl", "surrogate"):
@@ -79,7 +90,12 @@ class TrainConfig:
             raise ValueError("invalid AMP dtype or determinism policy")
         if type(self.accumulation_steps) is not int or self.accumulation_steps<1 or type(self.cpu_threads) is not int or not 1<=self.cpu_threads<=32:
             raise ValueError("positive accumulation steps and 1-32 CPU threads required")
-        if self.mode=="debug" and self.max_steps*self.accumulation_steps>8:raise ValueError("debug runs are capped at eight total microbatches")
+        if self.specimen_batch_size<1 or type(self.specimen_batch_size) is not int or type(self.data_workers) is not int or not 0<=self.data_workers<=16 or type(self.prefetch_batches) is not int or self.prefetch_batches<1:
+            raise ValueError("invalid specimen batch or bounded worker/prefetch count")
+        if not np.isfinite([self.host_cache_mib,self.physics_cache_mib,self.target_cache_mib,self.prefetch_mib]).all() or min(self.host_cache_mib,self.physics_cache_mib,self.target_cache_mib)<0 or self.prefetch_mib<=0 or type(self.checkpoint_interval) is not int or self.checkpoint_interval<0 or self.max_cuda_reserved_mib<0:
+            raise ValueError("invalid cache/staging/checkpoint bounds")
+        if self.async_prefetch and (self.device!="cuda" or self.data_workers==0):raise ValueError("asynchronous CUDA prefetch requires CUDA plus CPU loading workers")
+        if self.mode=="debug" and self.max_steps*self.accumulation_steps*self.specimen_batch_size>8:raise ValueError("debug runs are capped at eight total specimen exposures")
         if self.max_cuda_allocated_mib<=0 or self.min_free_cuda_mib<=0:raise ValueError("positive CUDA memory bounds required")
         for name in ("domains","symmetry","pretrain_kinds"):
             values=getattr(self,name)
@@ -135,7 +151,9 @@ def checkpoint(path, model, optimizer, config, scales, provenance, step, generat
 
 
 def load_checkpoint(path, device="cpu"):
-    obj = torch.load(path, map_location=device, weights_only=True)
+    # Optimizer/RNG/provenance stay on CPU for inference and transfer; only the
+    # model is moved. Optimizer.load_state_dict handles device placement on resume.
+    obj = torch.load(path, map_location="cpu", weights_only=True)
     model = build_model(ModelConfig(**obj["model_config"])).to(device)
     model.load_state_dict(obj["model"], strict=True)
     model.eval()
@@ -158,7 +176,7 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
     mixes abundant magnet examples into the scarce depth updates.
     """
     start = time.perf_counter()
-    dataset = Dataset(manifest)
+    dataset = Dataset(manifest,cache_mib=config.host_cache_mib)
     train_samples = [s for s in dataset.select("train") if compatible(s, config.stage,config.pretrain_kinds)]
     validation = [s for s in dataset.select("validation") if compatible(s, config.stage,config.pretrain_kinds)]
     if config.domains:
@@ -176,6 +194,10 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
     if not train_samples or not validation:
         raise ValueError("need compatible independent training AND validation groups")
     if model_config.architecture=="accuracy" or config.mode=="research":validate_accuracy_samples(train_samples+validation,config.stage)
+    if model_config.architecture=="accuracy" and model_config.accuracy_version>=2:
+        rate=(train_samples+validation)[0]["dt_s"]
+        if any(not np.isclose(s["dt_s"],rate,rtol=1e-9,atol=0.) for s in train_samples+validation):
+            raise ValueError("one version-2 stage requires a common physical sampling interval so STFT bins share Hz; use reviewed separate stages for other sampling rates, never implicit resampling")
     if config.mode == "research" and any(s["validation_status"] == "plumbing_only" for s in train_samples+validation):
         raise ValueError("research runs refuse plumbing fixtures")
     runtime_policy=configure_runtime(config,model_config)
@@ -224,6 +246,8 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
         if asdict(initial.config)!=asdict(model_config): raise ValueError("full-model transfer needs identical architecture")
         if model_config.architecture=="accuracy" and init_meta["provenance"].get("physical_compatibility")!=compatibility_signature(train_samples+validation):
             raise ValueError("full accuracy-model transfer has incompatible reviewed physical dataset semantics")
+        if model_config.accuracy_version>=2 and not np.isclose(init_meta["provenance"].get("spectral_dt_s",0.),train_samples[0]["dt_s"],rtol=1e-9,atol=0.):
+            raise ValueError("full-model transfer changed physical STFT sampling; use explicit encoder-only adaptation with fresh quantitative heads")
         validate_domains(train_samples+validation,sorted({s["domain"] for s in train_samples}))
         profiles=init_meta["provenance"].get("domain_profiles",[])
         wanted={(s["observable"],s["fidelity"]["compatibility_group"]) for s in train_samples+validation}
@@ -240,7 +264,7 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
     pretrainer = None
     if config.stage == "ssl":
         times = {s["n_time"] for s in train_samples+validation}
-        if len(times) != 1:
+        if len(times) != 1 and model_config.architecture!="accuracy":
             raise ValueError("SSL run requires one time-length bucket")
         if model_config.architecture=="accuracy":
             from .accuracy import PatchPretrainer
@@ -271,6 +295,7 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
                              "stage":config.stage,"masked_multitask":True,"ssl_decoder":"patch" if model_config.architecture=="accuracy" else "dense",
                              "travel_prior":model_config.architecture=="accuracy" and model_config.physics_mode!="none" and model_config.accuracy_travel_time},
                   "architecture":model_config.architecture,"validation_budgets":list(config.validation_budgets),
+                  "spectral_dt_s":train_samples[0]["dt_s"] if model_config.architecture=="accuracy" and model_config.accuracy_version>=2 else None,
                   "physical_compatibility":compatibility_signature(train_samples+validation) if model_config.architecture=="accuracy" or config.mode=="research" else None,
                   "runtime_policy":runtime_policy,
                   "software": {"python": platform.python_version(), "torch": str(torch.__version__),
@@ -283,7 +308,7 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
         runtime=restored.get("runtime_v2")
         if runtime is None: raise ValueError("legacy checkpoint has no exact-resume state; use explicit transfer instead")
         old=dict(restored["train_config"]);new=asdict(config)
-        for key in ("max_seconds","max_rss_mib","min_free_ram_mib","max_cuda_allocated_mib","min_free_cuda_mib"):
+        for key in ("max_seconds","max_rss_mib","min_free_ram_mib","max_cuda_allocated_mib","min_free_cuda_mib","max_cuda_reserved_mib"):
             old.pop(key,None);new.pop(key,None)
         # JSON list/tuple normalization preserves configuration semantics.
         if json.dumps(old,sort_keys=True)!=json.dumps(new,sort_keys=True) or restored["model_config"]!=asdict(model_config):
@@ -330,11 +355,20 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
             free,_=torch.cuda.mem_get_info()
             if free/1024**2<config.min_free_cuda_mib or torch.cuda.max_memory_allocated()/1024**2>config.max_cuda_allocated_mib:
                 raise MemoryError("AI CUDA memory bound exceeded; no other process or pod is changed")
+            if config.max_cuda_reserved_mib and torch.cuda.max_memory_reserved()/1024**2>config.max_cuda_reserved_mib:raise MemoryError("AI reserved CUDA memory bound exceeded")
         if time.perf_counter()-start > config.max_seconds:
             raise TimeoutError("AI wall-time bound exceeded")
 
+    use_pipeline=model_config.accuracy_version>=2 or config.specimen_batch_size>1 or config.data_workers>0 or bool(config.host_cache_mib or config.physics_cache_mib or config.target_cache_mib)
+    input_pipeline=InputPipeline(dataset,scales,model_config,config) if use_pipeline else None
     last_input={}
     def loss_for(s, indices, training=False, local_gen=None):
+        if input_pipeline is not None:
+            transform=str(rng.choice(("r0",*config.symmetry))) if training and config.symmetry else "r0"
+            batch=next(iter(input_pipeline.batches([[{"sample":s,"indices":list(indices),"transform":transform}]])))
+            value,parts,records=forward_loss(batch,model,pretrainer,config,local_gen or gen,validation=not training)
+            last_input.update(transform=transform,physics=records[0]["physics"],native_grid=list(shapes),reference_grid=records[0]["reference_grid"])
+            return value,parts
         transform="r0"
         public=s
         if training and config.symmetry:
@@ -372,19 +406,44 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
                 for p in model.encoder.parameters(): p.requires_grad_(step>config.freeze_encoder_steps)
             optimizer.zero_grad(set_to_none=True)
             microbatches=[];mean_loss=0.;mean_terms={};term_counts={};diagnostics={}
+            prepared_batches=None
+            if input_pipeline is not None:
+                plans=[]
+                for _ in range(config.accumulation_steps):
+                    group_plans=[]
+                    for _ in range(config.specimen_batch_size):
+                        strata=sorted(groups)
+                        if config.balance_domains:
+                            domain=str(rng.choice(sorted({s["domain"] for s in train_samples})))
+                            strata=[k for k in strata if k.rsplit(":",1)[0]==domain]
+                        grouped=groups[rng.choice(strata)];members=grouped[rng.choice(sorted(grouped))]
+                        sample=members[int(rng.integers(len(members)))];available=sum(r["valid"] for r in sample["records"])
+                        if available<config.min_measurements:raise ValueError("specimen has fewer than declared minimum measurements")
+                        count=int(rng.integers(config.min_measurements,min(config.max_measurements,available)+1))
+                        indices=dataset.indices(sample,count,int(rng.integers(2**31)))
+                        transform=str(rng.choice(("r0",*config.symmetry))) if config.symmetry else "r0"
+                        group_plans.append({"sample":sample,"indices":indices.tolist(),"transform":transform})
+                    plans.append(group_plans)
+                prepared_batches=iter(input_pipeline.batches(plans))
             for micro in range(config.accumulation_steps):
                 guard()
-                available_strata=sorted(groups)
-                if config.balance_domains:
-                    domain=str(rng.choice(sorted({s["domain"] for s in train_samples})))
-                    available_strata=[k for k in available_strata if k.rsplit(":",1)[0]==domain]
-                stratum = rng.choice(available_strata);grouped = groups[stratum]
-                group = rng.choice(sorted(grouped));sample = grouped[group][int(rng.integers(len(grouped[group])))]
-                available = sum(r["valid"] for r in sample["records"])
-                if available < config.min_measurements:raise ValueError("specimen has fewer than declared minimum measurements")
-                count = int(rng.integers(config.min_measurements, min(config.max_measurements, available)+1))
-                indices = dataset.indices(sample, count, int(rng.integers(2**31)))
-                loss, terms = loss_for(sample, indices, True)
+                if prepared_batches is not None:
+                    loss,terms,records=forward_loss(next(prepared_batches),model,pretrainer,config,gen)
+                    last=records[-1];sample={"id":last["sample_id"],"domain":last["domain"],"group_id":last["group_id"]}
+                    count=last["measurements"];indices=np.array(last["indices"])
+                    last_input.update(transform=last["augmentation"],physics=last["physics"],native_grid=last["native_grid"],reference_grid=last["reference_grid"])
+                else:
+                    available_strata=sorted(groups)
+                    if config.balance_domains:
+                        domain=str(rng.choice(sorted({s["domain"] for s in train_samples})))
+                        available_strata=[k for k in available_strata if k.rsplit(":",1)[0]==domain]
+                    stratum = rng.choice(available_strata);grouped = groups[stratum]
+                    group = rng.choice(sorted(grouped));sample = grouped[group][int(rng.integers(len(grouped[group])))]
+                    available = sum(r["valid"] for r in sample["records"])
+                    if available < config.min_measurements:raise ValueError("specimen has fewer than declared minimum measurements")
+                    count = int(rng.integers(config.min_measurements, min(config.max_measurements, available)+1))
+                    indices = dataset.indices(sample, count, int(rng.integers(2**31)))
+                    loss, terms = loss_for(sample, indices, True)
                 if not torch.isfinite(loss) or not loss.requires_grad or not terms:raise ValueError("nonfinite loss or no valid supervision")
                 if config.gradient_diagnostics and config.stage!="ssl":
                     params=[p for p in model.encoder.parameters() if p.requires_grad]
@@ -394,15 +453,20 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
                         for b,vb in vectors.items():
                             if a<b and va.numel()==vb.numel():diagnostics[f"micro{micro}:"+a+":"+b]=float(torch.nn.functional.cosine_similarity(va,vb,dim=0).detach())
                 scaler.scale(loss/config.accumulation_steps).backward()
-                mean_loss+=float(loss.detach())/config.accumulation_steps
+                mean_loss+=loss.detach().double()/config.accumulation_steps
                 for name,value in terms.items():
-                    mean_terms[name]=mean_terms.get(name,0.)+float(value.detach())/config.accumulation_steps
+                    mean_terms[name]=mean_terms.get(name,0.)+value.detach().double()/config.accumulation_steps
                     term_counts[name]=term_counts.get(name,0)+1
                 microbatches.append({"sample_id":sample["id"],"group_id":sample["group_id"],"domain":sample["domain"],"measurements":count,
-                                     "indices":indices.tolist(),"training_loss":float(loss.detach()),"augmentation":last_input["transform"],"physics":last_input["physics"]})
+                                     "indices":indices.tolist(),"training_loss":loss.detach(),"augmentation":last_input["transform"],"physics":last_input["physics"],
+                                     **({"specimens":records} if prepared_batches is not None else {})})
+            if prepared_batches is not None:
+                # Exhaust copy/worker iterators before snapshotting RNG/state.
+                try:next(prepared_batches);raise RuntimeError("unexpected prefetched microbatch")
+                except StopIteration:pass
             scaler.unscale_(optimizer)
             grads = [p.grad for p in optimized.parameters() if p.grad is not None]
-            if not grads or any(not torch.isfinite(g).all() for g in grads):
+            if not grads or not torch.stack([torch.isfinite(g).all() for g in grads]).all():
                 raise ValueError("missing or nonfinite gradients")
             torch.nn.utils.clip_grad_norm_(optimized.parameters(), 1.)
             scaler.step(optimizer);scaler.update()
@@ -410,24 +474,47 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
             row = {"step": step, "training_loss": mean_loss, "terms":mean_terms,"term_microbatch_counts":term_counts,
                    "sample_id": sample["id"],"domain":sample["domain"], "measurements": count, "indices": indices.tolist(), "elapsed_s": time.perf_counter()-start,
                    "augmentation":last_input["transform"],"physics":last_input["physics"],"learning_rate":optimizer.param_groups[0]["lr"],"gradient_cosines":diagnostics}
-            row["microbatches"]=microbatches;row["effective_specimens_per_update"]=config.accumulation_steps
+            row["microbatches"]=microbatches;row["effective_specimens_per_update"]=config.accumulation_steps*config.specimen_batch_size
+            row["unique_groups_this_update"]=len({record["group_id"] for microbatch in microbatches for record in microbatch.get("specimens",[microbatch])})
+            if input_pipeline is not None:
+                counts={}
+                for microbatch in microbatches:
+                    for record in microbatch["specimens"]:
+                        for name in record["term_names"]:counts[name]=counts.get(name,0)+1
+                row["term_specimen_counts"]=counts
+            row=scalarize(row)
             if config.stage!="ssl":row["grid"]={"native":last_input["native_grid"],"reference":last_input["reference_grid"]}
             if step % config.validation_interval == 0 or step == config.max_steps:
                 optimized.eval()
                 vals = {}
                 budget_vals={}
                 with torch.no_grad():
-                    for s in validation:
-                        guard()
-                        budgets=config.validation_budgets or (config.validation_budget,)
-                        for budget in budgets:
-                            if budget!="full" and budget>sum(r["valid"] for r in s["records"]):
-                                raise ValueError("declared validation budget exceeds available measurements; configure representative supported budgets")
-                            indices = dataset.indices(s, budget, 7919)
-                            val, _ = loss_for(s, indices, local_gen=torch.Generator().manual_seed(7919))
+                    budgets=config.validation_budgets or (config.validation_budget,)
+                    if input_pipeline is not None:
+                        cases=[]
+                        for s in validation:
+                            for budget in budgets:
+                                if budget!="full" and budget>sum(r["valid"] for r in s["records"]):raise ValueError("declared validation budget exceeds available measurements")
+                                cases.append({"sample":s,"indices":dataset.indices(s,budget,7919).tolist(),"transform":"r0","budget":str(budget)})
+                        batches=[cases[i:i+config.specimen_batch_size] for i in range(0,len(cases),config.specimen_batch_size)]
+                        for prepared in input_pipeline.batches(batches):
+                            guard();val,_,records=forward_loss(prepared,model,pretrainer,config,gen,validation=True)
                             if not torch.isfinite(val):raise ValueError("nonfinite validation loss")
-                            vals.setdefault(s["group_id"], []).append(float(val))
-                            budget_vals.setdefault(str(budget),{}).setdefault(s["group_id"],[]).append(float(val))
+                            for record in scalarize(records):
+                                value=record["training_loss"];gid=record["group_id"]
+                                vals.setdefault(gid,[]).append(value)
+                                budget_vals.setdefault(record["budget"],{}).setdefault(gid,[]).append(value)
+                    else:
+                        for s in validation:
+                            guard()
+                            for budget in budgets:
+                                if budget!="full" and budget>sum(r["valid"] for r in s["records"]):
+                                    raise ValueError("declared validation budget exceeds available measurements; configure representative supported budgets")
+                                indices = dataset.indices(s, budget, 7919)
+                                val, _ = loss_for(s, indices, local_gen=torch.Generator().manual_seed(7919))
+                                if not torch.isfinite(val):raise ValueError("nonfinite validation loss")
+                                vals.setdefault(s["group_id"], []).append(float(val))
+                                budget_vals.setdefault(str(budget),{}).setdefault(s["group_id"],[]).append(float(val))
                 score = float(np.mean([np.mean(v) for v in vals.values()]))
                 row["validation_loss"] = score
                 row["validation_group_losses"] = {k: float(np.mean(v)) for k,v in vals.items()}
@@ -443,6 +530,8 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
             log.write(json.dumps(row, allow_nan=False)+"\n")
             log.flush()
             history.append(row)
+            if config.checkpoint_interval and step%config.checkpoint_interval==0:
+                checkpoint(output/f"step-{step:06d}.pt",model,optimizer,config,scales,provenance,step,rng,history,runtime=runtime_state())
             if stale >= config.patience:
                 stop_reason = "early_stopping"
                 break
@@ -453,8 +542,12 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
         with (output / "ssl-decoder.pt").open("xb") as f:
             torch.save(pretrainer.state_dict(), f)
     summary = {"updates": step,"updates_this_segment":step-start_step, "stop_reason": stop_reason, "elapsed_s": time.perf_counter()-start,
+               "specimen_exposures_this_segment":(step-start_step)*config.accumulation_steps*config.specimen_batch_size,
+               "specimens_per_second":(step-start_step)*config.accumulation_steps*config.specimen_batch_size/(time.perf_counter()-start),
                "peak_sampled_rss_mib": peak_rss, "best_validation_loss": best if np.isfinite(best) else None,
                "cuda_peak_allocated_mib": torch.cuda.max_memory_allocated()/1024**2 if config.device == "cuda" else 0.,
+               "cuda_peak_reserved_mib":torch.cuda.max_memory_reserved()/1024**2 if config.device=="cuda" else None,
+               "pipeline":input_pipeline.stats() if input_pipeline is not None else None,
                "accuracy_claim": "none; debug checks are plumbing only" if config.mode == "debug" else "requires held-out evaluation"}
     save_json(output / "summary.json", summary)
     return model, summary

@@ -14,13 +14,19 @@ from .data import Dataset, get_scale
 from .metrics import evaluate
 from .train import ai_output, load_checkpoint, save_json
 from .uncertainty import conformal_from_scores, intervals, predict
-from .physics import attach_physics
+from .physics import attach_physics,attach_cached_physics
+from .storage import BoundedCache
 from .grids import project_prediction
 from .accuracy_context import validate_accuracy_samples,attach_accuracy_context,compatibility_signature
+from .pipeline import tree_map
 
 
 def arrays(prediction):
-    return {k: v.detach().cpu().numpy()[0,0] for k,v in prediction.items()}
+    # All outputs are maps on one grid. One D2H copy/synchronization instead
+    # of one per prediction head; NumPy views keep the backing array alive.
+    keys=list(prediction)
+    maps=torch.cat([prediction[k].detach() for k in keys],1).cpu().numpy()[0]
+    return {key:maps[i] for i,key in enumerate(keys)}
 
 
 def preserve_failure(function):
@@ -41,12 +47,20 @@ def preserve_failure(function):
 def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10, 25, 50, 100, "full"),
                  seeds=(11, 23, 47), calibration_path=None, alpha=.1, threshold=.5, min_iou=.1, mc_passes=1,
                  instance_mode="components",center_threshold=.5,min_separation_mm=2.,domains=None,
-                 fit_probability=False,probability_calibrations=None,center_tolerance_mm=10.):
+                 fit_probability=False,probability_calibrations=None,center_tolerance_mm=10.,device="cpu",precision="float32",cache_mib=0.,write_plots=True,physics_cache_mib=0.):
     torch.set_num_threads(1)
-    dataset = Dataset(manifest)
+    if device not in ("cpu","cuda") or precision not in ("float32","bfloat16","float16"):raise ValueError("explicit supported evaluation device/precision required")
+    if device=="cpu" and precision!="float32":raise ValueError("CPU evaluation artifacts use FP32")
+    if device=="cuda" and not torch.cuda.is_available():raise RuntimeError("CUDA evaluation requested but unavailable")
+    if device=="cuda" and precision=="bfloat16" and not torch.cuda.is_bf16_supported():raise RuntimeError("evaluation GPU lacks BF16 support")
+    settings={"device":device,"precision":precision}
+    if device=="cuda":
+        torch.cuda.reset_peak_memory_stats();torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False;torch.backends.cudnn.benchmark=False
+    dataset = Dataset(manifest,cache_mib=cache_mib)
+    physics_cache=BoundedCache(physics_cache_mib)
     if split not in ("validation", "uncertainty_calibration", "test", "physical_holdout"):
         raise ValueError("evaluate only declared holdout/development splits")
-    loaded = [load_checkpoint(p) for p in checkpoints]
+    loaded = [load_checkpoint(p,device) for p in checkpoints]
     models, metas = [x[0] for x in loaded], [x[1] for x in loaded]
     if any(m["model_config"] != metas[0]["model_config"] or m["scales"] != metas[0]["scales"] for m in metas):
         raise ValueError("ensemble members need the same architecture and frozen normalization")
@@ -63,6 +77,10 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
         raise ValueError("no requested evaluation specimens")
     if models[0].config.architecture=="accuracy":
         validate_accuracy_samples(samples,"target")
+        if models[0].config.accuracy_version>=2:
+            for meta in metas:
+                dt=meta["provenance"].get("spectral_dt_s")
+                if dt is None or any(not np.isclose(s["dt_s"],dt,rtol=1e-9,atol=0.) for s in samples):raise ValueError("evaluation physical sampling interval differs from trained STFT bins")
         if any(m["provenance"].get("physical_compatibility")!=compatibility_signature(samples) for m in metas):
             raise ValueError("evaluation data do not match trained physical compatibility/observable/component")
     if any(s["group_id"] in used or (split != "validation" and s["group_id"] in tuned) for s in samples):
@@ -85,6 +103,7 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
         if len(probability_calibrations)!=len(models):raise ValueError("supply one probability artifact per checkpoint")
         for i,path in enumerate(probability_calibrations):
             artifact=json.loads(Path(path).read_text())
+            if artifact.get("inference_settings",{"device":"cpu","precision":"float32"})!=settings:raise ValueError("probability artifact uses different evaluation precision/device")
             if set(artifact["groups"]) & (used|tuned):raise ValueError("probability calibration includes training/selection groups")
             if set(artifact.get("geometry_ids",[])) & (used_geometry|tuned_geometry):raise ValueError("probability calibration includes training/selection geometry")
             if artifact["checkpoint_sha256"]!=checkpoint_hashes[i] or mc_passes!=1:raise ValueError("probability calibration belongs to a different checkpoint/inference mode")
@@ -94,6 +113,7 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
             available=set(artifact["budgets"])
             temperature_budgets=available if temperature_budgets is None else temperature_budgets&available
     if calibration is not None:
+        if calibration.get("inference_settings",{"device":"cpu","precision":"float32"})!=settings:raise ValueError("depth artifact uses different evaluation precision/device")
         if set(calibration["groups"]) & (used|tuned|temperature_groups):raise ValueError("depth calibration reused training/selection/probability groups")
         if set(calibration.get("geometry_ids",[])) & (used_geometry|tuned_geometry):raise ValueError("depth calibration includes training/selection geometry")
         if calibration["checkpoint_sha256"] != checkpoint_hashes or calibration["mc_passes"] != mc_passes:
@@ -115,6 +135,7 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
               "center_metric":{"threshold":center_threshold,"matching_tolerance_mm":center_tolerance_mm},
               "excluded_non_target_samples":excluded,"requested_domains":domains,
               "probability_sha256":temperature_hashes,"temperatures":temperatures,"fit_probability":fit_probability,
+              "inference_settings":settings,"write_plots":write_plots,"cache_mib":cache_mib,"physics_cache_mib":physics_cache_mib,
               "fixture_only": any(m["provenance"]["fixture_only"] for m in metas)})
     rows, skipped, scores = [], [], {}
     conditional_scores={}
@@ -135,12 +156,21 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
             for seed in seeds[:1] if budget == "full" else seeds:
                 indices = dataset.indices(s, budget, seed)
                 obs = dataset.observe(s, indices, get_scale(metas[0]["scales"], s))
-                obs,physics_status=attach_physics(obs,s,models[0].config)
+                if physics_cache_mib:obs,physics_status=attach_cached_physics(obs,s,[s["records"][i] for i in indices],models[0].config,physics_cache)
+                else:obs,physics_status=attach_physics(obs,s,models[0].config)
                 obs=attach_accuracy_context(obs,s,models[0].config)
+                obs["valid_record_indices"]=obs["observed"].flatten().nonzero().flatten()
+                obs["record_counts_cpu"]=obs["observed"].sum(1)
+                obs["plate_xy_cpu"]=torch.tensor([s["plate_m"][:2]],dtype=torch.float64)
                 torch.manual_seed(seed)
+                if device=="cuda":torch.cuda.synchronize()
                 begin = time.perf_counter()
-                native_prediction=predict(models, obs, mc_passes,temperatures=temperatures) if probability_calibrations else predict(models,obs,mc_passes)
+                obs=tree_map(obs,lambda t:t.to(device))
+                dtype=torch.bfloat16 if precision=="bfloat16" else torch.float16
+                with torch.autocast(device_type=device,dtype=dtype,enabled=precision!="float32"):
+                    native_prediction=predict(models, obs, mc_passes,temperatures=temperatures) if probability_calibrations else predict(models,obs,mc_passes)
                 prediction = arrays(project_prediction(native_prediction,reference))
+                if device=="cuda":torch.cuda.synchronize()
                 elapsed = time.perf_counter()-begin
                 if calibration is not None:
                     if str(budget) not in calibration["budgets"]:
@@ -152,13 +182,18 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
                 row = {"sample_id": s["id"], "group_id": s["group_id"], "budget": str(budget), "count": len(indices),
                        "seed": seed, "indices": indices.tolist(), "inference_s": elapsed,
                        "rss_mib": psutil.Process().memory_info().rss/1024**2,
+                       "inference_settings":settings,
+                       "cuda_peak_allocated_mib":torch.cuda.max_memory_allocated()/1024**2 if device=="cuda" else None,
+                       "cuda_peak_reserved_mib":torch.cuda.max_memory_reserved()/1024**2 if device=="cuda" else None,
+                       "inference_timing_scope":"H2D + model + D2H; explicit CUDA synchronization when applicable",
+                       "cuda_peak_scope":"process evaluation since reset, cumulative across cases",
                        "physics":physics_status,
                        "native_grid":list(shape),"reference_grid":list(reference),
                        "metrics": evaluate(prediction, labels, s["plate_m"], threshold, min_iou,
                                            instance_mode=instance_mode,center_threshold=center_threshold,min_separation_mm=min_separation_mm,center_tolerance_mm=center_tolerance_mm)}
                 rows.append(row)
                 if fit_probability and "footprint" in labels:
-                    probability_cases.append((s,prediction["footprint"],*labels["footprint"]))
+                    probability_cases.append(({**s,"calibration_budget":str(budget)},prediction["footprint"],*labels["footprint"]))
                 with metrics_path.open("a",encoding="utf-8") as stream:
                     stream.write(json.dumps(row,allow_nan=False)+"\n")
                     stream.flush()
@@ -167,7 +202,7 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
                                     **{f"truth_{k}": v[0] for k,v in labels.items()},
                                     **{f"valid_{k}": v[1] for k,v in labels.items()})
                 fixture_only=any(m["provenance"]["fixture_only"] for m in metas)
-                plot_maps(out / (stem+".png"), prediction, labels, s["plate_m"],fixture_only=fixture_only)
+                if write_plots:plot_maps(out / (stem+".png"), prediction, labels, s["plate_m"],fixture_only=fixture_only)
                 if split == "uncertainty_calibration" and not fit_probability and "depth_mm" in labels:
                     truth, valid = labels["depth_mm"]
                     if not np.all(valid):
@@ -181,9 +216,11 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
                         score=float((np.abs(prediction["conditional_depth_mm"]-truth)/std)[positive].max())
                         conditional_scores[s["group_id"]]=max(score,conditional_scores.get(s["group_id"],0.))
     save_json(out / "skipped.json", skipped)
+    save_json(out/"input-cache.json",{"arrays":dataset.arrays.cache.stats(),"array_hash_checks":dataset.arrays.hash_checks,"physics":physics_cache.stats()})
     if fit_probability:
         from .probability_calibration import fit_temperature
-        artifact=fit_temperature(probability_cases)
+        artifact=fit_temperature(probability_cases,device=device)
+        artifact["inference_settings"]=settings
         artifact.update(checkpoint_sha256=checkpoint_hashes[0],budgets=sorted({r["budget"] for r in rows}),manifest_sha256=sha(manifest),geometry_ids=sorted({s["geometry_id"] for s in samples}))
         save_json(out/"probability-calibration.json",artifact)
     if split == "uncertainty_calibration" and not fit_probability:
@@ -192,12 +229,13 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
                             "budgets": sorted({r["budget"] for r in rows}),
                             "subset_seeds": list(seeds), "manifest_sha256": sha(manifest)})
         calibration["probability_sha256"]=temperature_hashes
+        calibration["inference_settings"]=settings
         calibration["geometry_ids"]=sorted({s["geometry_id"] for s in samples})
         if conditional_scores:
             calibration["conditional"]=conformal_from_scores(conditional_scores,alpha=alpha)
             calibration["conditional"]["scope"]="simultaneous_known_defect_region; healthy groups do not supply conditional depth labels"
         save_json(out / "calibration.json", calibration)
-    plot_budget_curve(out / "measurement-curve.png", rows,fixture_only=any(m["provenance"]["fixture_only"] for m in metas))
+    if write_plots:plot_budget_curve(out / "measurement-curve.png", rows,fixture_only=any(m["provenance"]["fixture_only"] for m in metas))
     return rows
 
 

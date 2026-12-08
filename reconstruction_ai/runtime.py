@@ -27,3 +27,9 @@ def configure_runtime(config,model_config):
 def autocast_context(config):
     dtype=torch.bfloat16 if config.amp_dtype=="bfloat16" else torch.float16
     return torch.autocast(device_type=config.device,dtype=dtype,enabled=config.amp)
+
+
+def require_tensor(condition,message):
+    """Asynchronous CUDA validation; CPU keeps ordinary ValueError semantics."""
+    if condition.is_cuda:torch._assert_async(condition,message)
+    elif not bool(condition):raise ValueError(message)

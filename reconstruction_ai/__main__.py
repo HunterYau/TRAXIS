@@ -42,6 +42,11 @@ def main():
     e.add_argument("--domains",nargs="+")
     e.add_argument("--fit-probability",action="store_true")
     e.add_argument("--probability-calibration",type=Path,action="append")
+    e.add_argument("--device",choices=["cpu","cuda"],default="cpu")
+    e.add_argument("--precision",choices=["float32","bfloat16","float16"],default="float32")
+    e.add_argument("--cache-mib",type=float,default=0.)
+    e.add_argument("--physics-cache-mib",type=float,default=0.)
+    e.add_argument("--no-plots",action="store_true")
     c = sub.add_parser("convert-bank")
     c.add_argument("--source", required=True, type=Path)
     c.add_argument("--output", required=True, type=Path)
@@ -62,7 +67,8 @@ def main():
                             calibration_path=a.calibration, alpha=a.alpha, threshold=a.threshold,
                             min_iou=a.matching_iou, mc_passes=a.mc_passes,instance_mode=a.instance_mode,
                             center_threshold=a.center_threshold,min_separation_mm=a.min_separation_mm,domains=a.domains,
-                            fit_probability=a.fit_probability,probability_calibrations=a.probability_calibration,center_tolerance_mm=a.center_tolerance_mm)
+                            fit_probability=a.fit_probability,probability_calibrations=a.probability_calibration,center_tolerance_mm=a.center_tolerance_mm,
+                            device=a.device,precision=a.precision,cache_mib=a.cache_mib,write_plots=not a.no_plots,physics_cache_mib=a.physics_cache_mib)
         print(json.dumps({"evaluated_rows":len(rows),"output":str(a.output)}))
     else:
         print(convert_bank(a.source,a.output,group_id=a.group_id,geometry_id=a.geometry_id,

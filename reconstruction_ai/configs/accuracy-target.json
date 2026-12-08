@@ -1,14 +1,18 @@
 {
   "model": {
     "architecture": "accuracy",
-    "accuracy_version": 1,
+    "accuracy_version": 2,
     "output_size": 256,
     "accuracy_width": 44,
     "accuracy_embedding": 128,
     "accuracy_tokens": 64,
     "accuracy_local_tokens": 128,
     "accuracy_patch": 16,
-    "accuracy_ffts": [128, 512, 4096],
+    "accuracy_ffts": [
+      128,
+      512,
+      4096
+    ],
     "accuracy_record_chunk": 4,
     "accuracy_checkpoint": true,
     "accuracy_travel_time": true,
@@ -22,7 +26,8 @@
     "roi_extent": 0.2,
     "roi_threshold": 0.3,
     "physics_mode": "both",
-    "physics_missing": "error"
+    "physics_missing": "error",
+    "accuracy_checkpoint_min_samples": 4096
   },
   "training": {
     "mode": "research",
@@ -33,13 +38,24 @@
     "weight_decay": 0.001,
     "min_measurements": 5,
     "max_measurements": 100,
-    "validation_budgets": [5, 10, 25, 50, 100, "full"],
+    "validation_budgets": [
+      5,
+      10,
+      25,
+      50,
+      100,
+      "full"
+    ],
     "validation_interval": 100,
     "patience": 10,
     "max_seconds": 7200,
     "max_rss_mib": 4096,
     "min_free_ram_mib": 2048,
     "device": "cpu",
-    "amp": false
+    "amp": false,
+    "host_cache_mib": 128,
+    "target_cache_mib": 32,
+    "physics_cache_mib": 64,
+    "checkpoint_interval": 100
   }
 }

@@ -4,13 +4,15 @@ This network is independent of the compact baseline. No simulation, labels,
 external pretrained weights, or future measurements enter forward().
 """
 import math
+from contextlib import nullcontext
 
 import torch
 from torch import nn
 from torch.nn import functional as F
 from torch.utils.checkpoint import checkpoint
-from .information import OrderedStatistics,amplitude_summary
+from .information import OrderedStatistics,amplitude_summary,patch_clock,align_spectral
 from .refinement import propose_regions
+from .runtime import require_tensor
 
 
 class GatedTCN(nn.Module):
@@ -42,7 +44,8 @@ class TimeFrequencyEncoder(nn.Module):
 
     def patch_features(self,wave):
         # FFT remains float32 even in explicitly requested downstream AMP.
-        with torch.autocast(device_type=wave.device.type,enabled=False):
+        context=torch.autocast(device_type=wave.device.type,enabled=False) if self.config.accuracy_version<2 else nullcontext()
+        with context:
             wave=wave.float();p=self.config.accuracy_patch
             n=math.ceil(wave.shape[-1]/p)
             padded=F.pad(wave,(0,n*p-wave.shape[-1]))
@@ -51,10 +54,19 @@ class TimeFrequencyEncoder(nn.Module):
             temporal=self.tcn(temporal)
             features=[temporal]
             for size,project in zip(self.config.accuracy_ffts,self.spectral):
-                z=torch.stft(wave.reshape(-1,wave.shape[-1]),n_fft=size,hop_length=size//4,
-                             window=getattr(self,f"window_{size}"),center=True,pad_mode="constant",return_complex=True)/math.sqrt(size)
+                hop=size//4
+                fft_wave=wave
+                if self.config.accuracy_version>=2:
+                    fft_wave=F.pad(wave,(0,(-wave.shape[-1])%hop))
+                with torch.autocast(device_type=wave.device.type,enabled=False):
+                    z=torch.stft(fft_wave.float().reshape(-1,fft_wave.shape[-1]),n_fft=size,hop_length=hop,
+                                 window=getattr(self,f"window_{size}").float(),center=True,pad_mode="constant",return_complex=True)/math.sqrt(size)
                 z=torch.view_as_real(z).reshape(len(wave),2,size//2+1,z.shape[-1],2).permute(0,1,2,4,3).flatten(1,3)
-                features.append(F.interpolate(project(z),size=n,mode="linear",align_corners=False))
+                projected=project(z)
+                if self.config.accuracy_version>=2:
+                    centers,_=patch_clock(wave.shape[-1],p,wave.device)
+                    features.append(align_spectral(projected,hop,centers*wave.shape[-1]))
+                else:features.append(F.interpolate(projected,size=n,mode="linear",align_corners=False))
             result=self.fuse(torch.cat(features,1)).transpose(1,2)
             if self.config.accuracy_version:
                 patches=padded.unfold(-1,p,p)
@@ -70,14 +82,25 @@ class TimeFrequencyEncoder(nn.Module):
         return result[0],result[1]
 
     def with_times(self,wave):
-        features=self.patch_features(wave)
+        result=self.with_clock(wave)
+        return result[:4]
+
+    def with_clock(self,wave,features=None):
+        features=self.patch_features(wave) if features is None else features
         def pool(count):
             # Never invent extra temporal cells on short debugging traces.
             count=min(count,features.shape[1])
-            if self.config.accuracy_version:return self.ordered_pool(features,count)
-            return F.adaptive_avg_pool1d(features.transpose(1,2),count).transpose(1,2),(torch.arange(count,device=wave.device)+.5)[None].expand(len(wave),-1)/count
-        a,ta=pool(self.config.accuracy_tokens);b,tb=pool(self.config.accuracy_local_tokens)
-        return a,b,ta,tb
+            if self.config.accuracy_version>=2:
+                centers,widths=patch_clock(wave.shape[-1],self.config.accuracy_patch,wave.device)
+                return self.ordered_pool(features,count,centers,widths)
+            if self.config.accuracy_version:
+                value,time=self.ordered_pool(features,count)
+            else:
+                value=F.adaptive_avg_pool1d(features.transpose(1,2),count).transpose(1,2)
+                time=(torch.arange(count,device=wave.device)+.5)[None].expand(len(wave),-1)/count
+            return value,time,torch.ones_like(time)/count
+        a,ta,wa=pool(self.config.accuracy_tokens);b,tb,wb=pool(self.config.accuracy_local_tokens)
+        return a,b,ta,tb,wa,wb
 
 
 class PatchPretrainer(nn.Module):
@@ -85,6 +108,7 @@ class PatchPretrainer(nn.Module):
         super().__init__();self.encoder=encoder;self.config=config
         self.decoder=nn.Sequential(nn.Linear(config.accuracy_embedding,config.accuracy_embedding),nn.GELU(),
                                    nn.Linear(config.accuracy_embedding,2*config.accuracy_patch))
+        if config.accuracy_version>=2:self.pool_decoder=nn.Linear(config.accuracy_embedding,6)
 
     def forward(self,signals,generator):
         p=self.config.accuracy_patch;n=math.ceil(signals.shape[-1]/p)
@@ -93,11 +117,32 @@ class PatchPretrainer(nn.Module):
         hidden=hidden.to(signals.device)
         sample_mask=hidden.repeat_interleave(p,-1)[:,:signals.shape[-1]]
         masked=torch.where(sample_mask[:,None],0.,signals)
-        prediction=self.decoder(self.encoder.patch_features(masked))
+        features=self.encoder.patch_features(masked)
+        prediction=self.decoder(features)
         target=padded.unfold(-1,p,p).permute(0,2,1,3).flatten(2)
         valid=(torch.arange(n*p,device=signals.device).reshape(n,p)<signals.shape[-1]).repeat(1,2)
         selected=hidden[:,:,None]&valid[None]
-        return F.mse_loss(prediction[selected],target[selected])
+        loss=F.mse_loss(prediction[selected],target[selected])
+        if self.config.accuracy_version>=2:
+            # Supervise BOTH retained memories. Only hidden real samples are
+            # targets; masked inputs (including FFT/amplitudes) contain no target.
+            clock=self.encoder.with_clock(masked,features)
+            for tokens in clock[:2]:
+                count=tokens.shape[1];targets=[];known=[]
+                for i in range(count):
+                    start=(i*n//count)*p;end=min(((i+1)*n//count)*p,signals.shape[-1])
+                    selected=sample_mask[:,start:end]
+                    values=signals[:,:,start:end].float()
+                    den=selected.sum(-1).clamp_min(1)[:,None]
+                    mean=(values*selected[:,None]).sum(-1)/den
+                    rms=((values.square()*selected[:,None]).sum(-1)/den).clamp_min(1e-20).sqrt()
+                    peak=values.abs().masked_fill(~selected[:,None],-1).argmax(-1,keepdim=True)
+                    peak=values.gather(-1,peak).squeeze(-1)
+                    targets.append(torch.stack([mean.asinh(),rms.log1p(),peak.asinh()],-1).flatten(1))
+                    known.append(selected.any(-1))
+                target_stats=torch.stack(targets,1);valid_stats=torch.stack(known,1)
+                loss=loss+.05*F.smooth_l1_loss(self.pool_decoder(tokens).float()[valid_stats],target_stats[valid_stats])
+        return loss
 
 
 class Res2D(nn.Module):
@@ -118,22 +163,27 @@ class SpatialAttention(nn.Module):
         self.physical_gain=nn.Parameter(torch.tensor(-2.))
         self.phase_gain=nn.Parameter(torch.tensor(-2.))
 
-    def forward(self,queries,tokens,valid,xy,context,times,velocities,phase_velocities,delays,velocity_valid):
+    def forward(self,queries,tokens,valid,xy,context,times,velocities,phase_velocities,delays,velocity_valid,time_widths=None,time_origins=None):
         b,n,e=tokens.shape;h=self.heads;d=e//h
         keys=self.k(tokens).reshape(b,n,h,d).transpose(1,2)
         values=self.v(tokens).reshape(b,n,h,d).transpose(1,2)
         outputs=[]
         # Chunk queries only, not measurements: every valid acquired token can
         # contribute to every spatial cell; no top-k measurement shortcut.
-        for start in range(0,queries.shape[1],64):
-            q=queries[:,start:start+64];points=xy[:,start:start+64]
+        chunk=self.config.attention_query_chunk if self.config else 64
+        for start in range(0,queries.shape[1],chunk):
+            q=queries[:,start:start+chunk];points=xy[:,start:start+chunk]
             c=context
             x,y=points[:,:,0,None]*c[:,None,:,7],points[:,:,1,None]*c[:,None,:,8]
             path=torch.sqrt((x-c[:,None,:,0]*c[:,None,:,7]).square()+(y-c[:,None,:,1]*c[:,None,:,8]).square()+1e-15)
             path=path+torch.sqrt((x-c[:,None,:,2]*c[:,None,:,7]).square()+(y-c[:,None,:,3]*c[:,None,:,8]).square()+1e-15)
             expected=path/velocities[:,None].clamp_min(1.)+delays[:,None]
             bandwidth=(2./(c[:,:,4]*1e6).clamp_min(1.))[:,None]
-            if self.config and self.config.accuracy_version:
+            if self.config and self.config.accuracy_version>=2:
+                if time_widths is None or time_origins is None:raise ValueError("version-2 attention requires per-record/token clock support")
+                expected=path/velocities[:,None].clamp_min(1.)+(delays[:,None].double()-time_origins[:,None].double()).float()
+                bandwidth=torch.maximum(bandwidth,time_widths[:,None])
+            elif self.config and self.config.accuracy_version:
                 # A token spans a time interval, not one exact arrival sample.
                 span=(times.amax(1)-times.amin(1)).clamp_min(0)/self.config.accuracy_tokens
                 bandwidth=torch.maximum(bandwidth,span[:,None,None])
@@ -143,9 +193,12 @@ class SpatialAttention(nn.Module):
             prior=prior+torch.where((phase_velocities>0)[:,None],phase.cos(),0.)*self.phase_gain.sigmoid()
             if self.config and self.config.accuracy_version:
                 prior=prior.clamp(-self.config.physics_bias_cap,self.config.physics_bias_cap)
-            bias=prior[:,None].expand(-1,h,-1,-1).masked_fill(~valid[:,None,None],float("-inf"))
+            bias=prior[:,None].masked_fill(~valid[:,None,None],float("-inf"))
             projected=self.q(q).reshape(b,-1,h,d).transpose(1,2)
-            attended=F.scaled_dot_product_attention(projected,keys,values,attn_mask=bias,dropout_p=0.)
+            from torch.nn.attention import sdpa_kernel,SDPBackend
+            backend=self.config.attention_backend if self.config else "auto"
+            policy=nullcontext() if backend=="auto" else sdpa_kernel({"math":SDPBackend.MATH,"flash":SDPBackend.FLASH_ATTENTION,"efficient":SDPBackend.EFFICIENT_ATTENTION}[backend])
+            with policy:attended=F.scaled_dot_product_attention(projected,keys,values,attn_mask=bias,dropout_p=0.)
             outputs.append(attended.transpose(1,2).reshape(b,-1,e))
         x=self.norm(queries+self.out(torch.cat(outputs,1)))
         return x+self.ff(x)
@@ -206,21 +259,45 @@ class AccuracyReconstructor(nn.Module):
             raise ValueError("invalid accuracy observation shapes")
         x=torch.where(mask[...,None,None],x,0.);c=torch.where(mask[...,None],c,0.)
         physical=obs.get("physical_context")
-        if physical is None or physical.shape!=(len(x),15) or not torch.isfinite(physical).all():raise ValueError("explicit physical context/missingness required")
-        if not torch.isfinite(x).all() or not torch.isfinite(c).all():raise ValueError("nonfinite acquired waveform/context")
+        if physical is None or physical.shape!=(len(x),15):raise ValueError("explicit physical context/missingness required")
+        require_tensor(torch.isfinite(physical).all(),"nonfinite physical context")
+        require_tensor(torch.isfinite(x).all()&torch.isfinite(c).all(),"nonfinite acquired waveform/context")
         b,m,_,t=x.shape;flat=x.reshape(b*m,2,t)
-        global_parts=[];local_parts=[];global_times=[];local_times=[]
+        clock=obs.get("clock_s") if self.config.accuracy_version>=2 else None
+        if clock is None:clock=torch.stack([c[:,:,5].double()*1e-6,c[:,:,6].double()*1e-3],-1)
+        if clock.shape!=(b,m,2):raise ValueError("physical clock must match records")
+        clock=torch.where(mask[:,:,None],clock,0.)
+        require_tensor(torch.isfinite(clock).all()&((clock[:,:,0]>0)|(~mask)).all(),"invalid acquired physical clock")
+        selected=None
+        if self.config.accuracy_version>=2:
+            selected=obs.get("valid_record_indices")
+            if selected is None:selected=mask.flatten().nonzero().flatten()
+            check=torch.zeros_like(mask.flatten()).index_fill(0,selected,True)
+            require_tensor((check==mask.flatten()).all()&(mask.sum()==selected.numel()),"acquired record index/mask mismatch")
+            flat=flat.index_select(0,selected)
+        global_parts=[];local_parts=[];global_times=[];local_times=[];global_widths=[];local_widths=[]
         for start in range(0,len(flat),self.config.accuracy_record_chunk):
             block=flat[start:start+self.config.accuracy_record_chunk]
-            if self.training and self.config.accuracy_checkpoint:
-                a,z,ta,tz=checkpoint(self.encoder.with_times,block,use_reentrant=False)
-            else:a,z,ta,tz=self.encoder.with_times(block)
-            global_parts.append(a);local_parts.append(z);global_times.append(ta);local_times.append(tz)
-        def package(parts,times_parts):
-            value=torch.cat(parts);k=value.shape[1]
+            if self.training and self.config.accuracy_checkpoint and t>=self.config.accuracy_checkpoint_min_samples:
+                a,z,ta,tz,wa,wz=checkpoint(self.encoder.with_clock,block,use_reentrant=False)
+            else:a,z,ta,tz,wa,wz=self.encoder.with_clock(block)
+            global_parts.append(a);local_parts.append(z);global_times.append(ta);local_times.append(tz);global_widths.append(wa);local_widths.append(wz)
+        def package(parts,times_parts,width_parts):
+            if parts:
+                value=torch.cat(parts);k=value.shape[1]
+                pool_times=torch.cat(times_parts);pool_widths=torch.cat(width_parts)
+            else:
+                count=self.config.accuracy_tokens if parts is global_parts else self.config.accuracy_local_tokens
+                k=min(count,math.ceil(t/self.config.accuracy_patch))
+                value=torch.zeros(0,k,self.config.accuracy_embedding,device=x.device)
+                pool_times=torch.zeros(0,k,device=x.device);pool_widths=pool_times
+            if selected is not None:
+                value=value.new_zeros(b*m,k,value.shape[-1]).index_copy(0,selected,value)
+                pool_times=pool_times.new_zeros(b*m,k).index_copy(0,selected,pool_times)
+                pool_widths=pool_widths.new_zeros(b*m,k).index_copy(0,selected,pool_widths)
             time=(torch.arange(k,device=x.device,dtype=x.dtype)+.5)/k
             frequency=c[:,:,4,None].expand(b,m,k)
-            relative=torch.cat(times_parts).reshape(b,m,k).to(x.dtype)
+            relative=pool_times.reshape(b,m,k).to(x.dtype)
             time_features=torch.stack([relative,relative.sin(),torch.cos(2*math.pi*relative),frequency,
                                        c[:,:,5,None].expand(b,m,k)],-1)
             value=value.reshape(b,m,k,-1)+self.geometry(c)[:,:,None]+self.material(physical)[:,None,None]+self.time_embedding(time_features)
@@ -228,40 +305,83 @@ class AccuracyReconstructor(nn.Module):
                 scale=obs.get("normalization_rms")
                 units=torch.zeros(b,2,device=x.device)
                 if scale is not None:
-                    if scale.shape!=(b,) or not torch.isfinite(scale).all() or (scale<=0).any():raise ValueError("invalid frozen normalization RMS")
+                    if scale.shape!=(b,):raise ValueError("invalid frozen normalization RMS shape")
+                    require_tensor(torch.isfinite(scale).all()&(scale>0).all(),"invalid frozen normalization RMS")
                     units=torch.stack([scale.double().log().float(),torch.ones(b,device=x.device)],-1)
                 value=value+self.amplitude_units(units)[:,None,None]
             tokens=value.reshape(b,m*k,-1)
             valid=mask[:,:,None].expand(b,m,k).reshape(b,-1)
             expanded_context=c[:,:,None].expand(b,m,k,11).reshape(b,-1,11)
             times=(c[:,:,6,None]*1e-3+relative*t*c[:,:,5,None]*1e-6).reshape(b,-1)
+            if self.config.accuracy_version>=2:times=(relative*t*clock[:,:,0,None]).float().reshape(b,-1)
             def field(name,boolean=False):
                 v=obs.get(name)
                 if v is None:raise ValueError("explicit travel-time metadata and validity required")
+                if v.shape!=mask.shape:raise ValueError("travel metadata must match the acquired mask")
                 if self.config.physics_mode=="none" or not self.config.accuracy_travel_time:v=torch.zeros_like(v)
                 v=torch.where(mask,v,0)
+                require_tensor(torch.isfinite(v).all(),"nonfinite acquired travel metadata")
                 return v[:,:,None].expand(b,m,k).reshape(b,-1)
             velocities=field("group_velocity_m_s");phases=field("phase_velocity_m_s");delays=field("packet_delay_s");vv=field("velocity_valid",True).bool()
             # A null token handles an empty acquired set, with no invented path.
             tokens=torch.cat([tokens,self.null.expand(b,-1,-1)],1)
             valid=torch.cat([valid,~mask.any(1,keepdim=True)],1)
             expanded_context=F.pad(expanded_context,(0,0,0,1));times=F.pad(times,(0,1))
-            return tokens,valid,expanded_context,times,F.pad(velocities,(0,1)),F.pad(phases,(0,1)),F.pad(delays,(0,1)),F.pad(vv,(0,1))
-        return package(global_parts,global_times),package(local_parts,local_times)
+            result=(tokens,valid,expanded_context,times,F.pad(velocities,(0,1)),F.pad(phases,(0,1)),F.pad(delays,(0,1)),F.pad(vv,(0,1)))
+            if self.config.accuracy_version>=2:
+                widths=(pool_widths.reshape(b,m,k)*t*clock[:,:,0,None]).float().reshape(b,-1)
+                origins=clock[:,:,1,None].expand(b,m,k).reshape(b,-1)
+                result=(*result,F.pad(widths,(0,1)),F.pad(origins,(0,1)))
+            return result
+        return package(global_parts,global_times,global_widths),package(local_parts,local_times,local_widths)
 
     def attend(self,module,query,xy,memory):
         return module(query,memory[0],memory[1],xy,*memory[2:])
+
+    def refine_batched(self,features,raw,memory,obs,xy):
+        b,_,size,_=raw.shape;device=raw.device;extent=self.config.roi_extent
+        scores=raw[:,[3,0]].detach().sigmoid().float().cpu().numpy()
+        counts=obs.get("record_counts_cpu")
+        if counts is None:counts=obs["observed"].sum(1).detach().cpu()
+        plates=obs.get("plate_xy_cpu")
+        if plates is None:
+            plates=torch.where(obs["observed"][:,:,None],obs["context"][:,:,7:9],0.).amax(1).detach().cpu()
+        proposals=[];sizes=[]
+        for i in range(b):
+            picked=propose_regions(scores[i,0],scores[i,1],plates[i].tolist(),self.config.roi_count,self.config.roi_threshold,self.config.roi_min_separation_mm) if counts[i]>0 else []
+            proposals.extend((i,(x+.5)/size,(y+.5)/size) for y,x,_,_ in picked);sizes.append(len(picked))
+        if not proposals:return raw,torch.zeros_like(raw[:,:1])
+        centers=torch.tensor(proposals,device=device,dtype=torch.float32)
+        owner=centers[:,0].long();centers=centers[:,1:]
+        n=len(proposals);points=(self.grid(16,n,device,torch.float32)-.5)*extent+centers[:,None]
+        inside=((points>=0)&(points<=1)).all(-1);points=points.clamp(0,1)
+        local=tuple(v.index_select(0,owner) for v in memory)
+        z=(self.attend(self.local_attention,self.query(points),points,local)*inside[:,:,None]).transpose(1,2).reshape(n,-1,16,16)
+        high=(self.grid(self.config.roi_size,n,device,torch.float32)-.5)*extent+centers[:,None]
+        with torch.autocast(device_type=device.type,enabled=False):
+            crop=F.grid_sample(features.index_select(0,owner).float(),high.reshape(n,self.config.roi_size,self.config.roi_size,2)*2-1,align_corners=False)
+        z=F.interpolate(self.local_project(z),size=self.config.roi_size,mode="bilinear",align_corners=False)
+        delta=self.local_refine(torch.cat([crop,z],1))
+        inv=(xy.index_select(0,owner)-centers[:,None])/extent*2
+        radial=(1-inv.abs()).clamp_min(0).prod(-1).reshape(n,1,size,size)
+        with torch.autocast(device_type=device.type,enabled=False):placed=F.grid_sample(delta.float(),inv.reshape(n,size,size,2),align_corners=False)
+        totals=[];weights=[];start=0
+        for count in sizes:
+            totals.append((placed[start:start+count]*radial[start:start+count]).sum(0,keepdim=True))
+            weights.append(radial[start:start+count].sum(0,keepdim=True));start+=count
+        weight=torch.cat(weights);return raw+torch.cat(totals)/weight.clamp_min(1.),(weight>0).float()
 
     def forward(self,obs):
         memory,local_memory=self.memory(obs)
         b=len(obs["signals"]);device=obs["signals"].device;dtype=obs["signals"].dtype
         h=obs["thickness_mm"].reshape(b,1,1,1)
-        if not torch.isfinite(h).all() or (h<=0).any():raise ValueError("invalid plate thickness")
+        require_tensor(torch.isfinite(h).all()&(h>0).all(),"invalid plate thickness")
         size=self.config.output_size
         if size<32:raise ValueError("accuracy model output must be at least 32")
         maps=obs.get("physics_maps")
         if self.config.physics_mode=="none":maps=torch.zeros(b,4,size,size,device=device,dtype=dtype)
-        if maps is None or maps.shape!=(b,4,size,size) or not torch.isfinite(maps).all():raise ValueError("explicit acquired-only physics maps required")
+        if maps is None or maps.shape!=(b,4,size,size):raise ValueError("explicit acquired-only physics maps required")
+        require_tensor(torch.isfinite(maps).all(),"nonfinite physics maps")
         if self.config.accuracy_version:
             maps=torch.cat([torch.tanh(maps[:,0:1]),maps[:,1:2].clamp(0,1),torch.tanh(maps[:,2:3]),maps[:,3:4].clamp(0,1)],1)
             if self.training and self.config.physics_dropout:
@@ -292,7 +412,9 @@ class AccuracyReconstructor(nn.Module):
             features=self.up[up_index](torch.cat([F.interpolate(features,size=skips[index].shape[-2:],mode="bilinear",align_corners=False),skips[index]],1))
         raw=self.head(features).float()
         global_raw=raw
-        if self.config.roi_count:
+        if self.config.roi_count and self.config.accuracy_version>=2:
+            raw,coverage=self.refine_batched(features,raw,local_memory,obs,xy)
+        elif self.config.roi_count:
             total=torch.zeros_like(raw);weight=torch.zeros_like(raw[:,:1])
             for sample in range(b):
                 centers=raw[sample,3].sigmoid().detach()
@@ -339,7 +461,7 @@ class AccuracyReconstructor(nn.Module):
         if self.config.accuracy_version:
             for key in ("footprint_logits","center_logits","center","surrogate_center_logits","surrogate_center","alpha","beta","conditional_variance_mm2","aleatoric_variance_mm2"):
                 result["global_"+key]=global_outputs[key]
-            result["roi_coverage"]=(weight>0).float() if self.config.roi_count else torch.zeros_like(raw[:,:1])
+            result["roi_coverage"]=(coverage if self.config.accuracy_version>=2 else (weight>0).float()) if self.config.roi_count else torch.zeros_like(raw[:,:1])
         return result
 
     @staticmethod

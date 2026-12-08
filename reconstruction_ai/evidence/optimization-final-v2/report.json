@@ -1,0 +1,207 @@
+{
+  "base": "4584815",
+  "branch": "research/ai-reconstruction-v2",
+  "tests": 108,
+  "failures": 0,
+  "errors": 0,
+  "skipped": [
+    {
+      "test": "test_cuda_pinned_prefetch_and_bf16_batch (test_optimization.OptimizationTests.test_cuda_pinned_prefetch_and_bf16_batch)",
+      "reason": "CUDA pipeline/evaluation verification unavailable in the CPU-only environment"
+    },
+    {
+      "test": "test_cuda_bf16_small_forward_backward (test_refinement.RefinementTests.test_cuda_bf16_small_forward_backward)",
+      "reason": "CUDA verification unavailable in this CPU-only AI environment"
+    }
+  ],
+  "measurements": {
+    "model": {
+      "executed": true,
+      "parameters": 4770897,
+      "accuracy_version": 2,
+      "output_shape": [
+        1,
+        1,
+        256,
+        256
+      ],
+      "records": 2,
+      "time_samples": 512,
+      "forward_s": 1.042789199971594,
+      "backward_s": 1.868402500054799,
+      "sampled_rss_before_mib": 474.72265625,
+      "sampled_rss_forward_mib": 1007.9765625,
+      "sampled_rss_backward_mib": 602.15234375,
+      "available_ram_before_mib": 5205.00390625,
+      "finite_gradients": true,
+      "optimizer_updates": 0,
+      "scope": "full intended 256-grid model on random inputs, not reconstruction accuracy",
+      "actual_length_encoder": {
+        "samples": 65537,
+        "global_tokens": 64,
+        "local_tokens": 128,
+        "forward_s": 0.15442829998210073,
+        "backward_s": 0.16984340001363307,
+        "sampled_rss_mib": 528.8203125,
+        "source_sha256": "3a48dfbaab4fe4e3110d0be5a101f1434dd57690bc6c769b921e60706d6a6c89",
+        "source_unchanged": true,
+        "scope": "one archived numerical voltage channel; absent healthy baseline gives zero residual placeholder for timing only"
+      }
+    },
+    "numeric": {
+      "executed": true,
+      "reference": "CPU FP32",
+      "comparison": "CPU BF16 autocast, FP32 FFT/physical outputs",
+      "max_depth_abs_difference_mm": 0.008827567100524902,
+      "depth_difference_rmse_mm": 0.0025742908474057913,
+      "scope": "random fixture numerical comparison, not depth accuracy or CUDA compatibility"
+    },
+    "dataflow": {
+      "executed": true,
+      "time_samples": 65537,
+      "records_per_case": 2,
+      "measurements": [
+        {
+          "phase": "process-cache-cold",
+          "elapsed_s": 0.033376900013536215,
+          "fixture_cases_per_second": 59.92168233685235,
+          "cache": {
+            "arrays": {
+              "payload_bytes": 2123808,
+              "payload_limit_bytes": 33554432,
+              "items": 12,
+              "hits": 4,
+              "misses": 12
+            },
+            "array_hash_checks": 12,
+            "physics": {
+              "payload_bytes": 0,
+              "payload_limit_bytes": 0,
+              "items": 0,
+              "hits": 0,
+              "misses": 0
+            },
+            "targets": {
+              "payload_bytes": 20105,
+              "payload_limit_bytes": 4194304,
+              "items": 2,
+              "hits": 0,
+              "misses": 2
+            }
+          }
+        },
+        {
+          "phase": "process-cache-warm",
+          "elapsed_s": 0.013619399978779256,
+          "fixture_cases_per_second": 146.84934748346126,
+          "cache": {
+            "arrays": {
+              "payload_bytes": 2123808,
+              "payload_limit_bytes": 33554432,
+              "items": 12,
+              "hits": 20,
+              "misses": 12
+            },
+            "array_hash_checks": 12,
+            "physics": {
+              "payload_bytes": 0,
+              "payload_limit_bytes": 0,
+              "items": 0,
+              "hits": 0,
+              "misses": 0
+            },
+            "targets": {
+              "payload_bytes": 20105,
+              "payload_limit_bytes": 4194304,
+              "items": 2,
+              "hits": 2,
+              "misses": 2
+            }
+          }
+        }
+      ],
+      "max_signal_abs_difference": 0.0,
+      "ram": {
+        "before_mib": 496.53125,
+        "peak_sampled_mib": 507.3046875,
+        "after_mib": 507.3046875
+      },
+      "source_unchanged": true,
+      "source_sha256": "3a48dfbaab4fe4e3110d0be5a101f1434dd57690bc6c769b921e60706d6a6c89",
+      "scope": "two duplicate archival-channel plumbing cases, not independent physical specimens; host preparation only; OS disk caches uncontrolled"
+    },
+    "gpu": {
+      "executed": false,
+      "reason": "GPU probe not requested; current CUDA availability recorded separately",
+      "peak_allocated_mib": null,
+      "peak_reserved_mib": null
+    },
+    "ram": {
+      "before_mib": 459.578125,
+      "peak_sampled_mib": 1018.05859375,
+      "after_mib": 498.609375
+    }
+  },
+  "elapsed_s": 50.021496600005776,
+  "protected": {
+    "base": "54a25d9d12216871bba2a4ec1c1cecec3814b226",
+    "protected_files": 1389,
+    "changed_protected_files": [],
+    "outside_allowlist": [],
+    "simulation_imports": [],
+    "passed": true,
+    "simulation_runtime_regression_measured": false
+  },
+  "changed_previous_evidence": [],
+  "inventoried_source_files": 22,
+  "changed_inventoried_data": [],
+  "source_sha256": {
+    "__init__.py": "b59fbb7f52650875b742f0a0c508755ccdd29f49388bb6be2b9a2ec082ea470d",
+    "__main__.py": "96b2b780fb3748da9e7d57c78e2eb0216634b0ba58e130da57f297966c730ea5",
+    "accuracy.py": "a6d7e733ed134e87ec59c73e18489617512643085d4b9682e16ddceffd94d7a7",
+    "accuracy_context.py": "757b75450d3a31e07290692849a0c217c1d796c2aa7213cba77ab73dbee69bd9",
+    "accuracy_loss.py": "581a8ba138b527b9e5d13d0cc6f3c7b091c5a9a05269cb95a8069f2824884f2e",
+    "active_learning.py": "f80eba3a21edf0a834fc62411ab810bbc070a0602c9815d399f7fb88297ad1ae",
+    "adapters.py": "1eb48ed34c8fd88d6c4e62a98c52242f34e67b3389b4b9971ec68bcb4747248f",
+    "aggregate.py": "8ef12c982d46af3ba8419e314f7fbb60e2e7187d365c67cbd388517ac78bab7d",
+    "audit.py": "fa30dfd37b3af3ee5c3f2eb1ea40eb05a326716ed4f4a1440a9f4912b273eb9a",
+    "augmentation.py": "35934df0592f039f3fb04b5bf76f24dbfd5a2b685d74e22854bc5d54756e4852",
+    "center_metrics.py": "76ed185e4638b65d17d711f28e6084faac2ba2f9bfbd578e4c2ee4cb4cf692a2",
+    "data.py": "900e4e8cc0091a853b27ff745120a026e0bc58b1543990bf0755743a5b6bce2d",
+    "evaluate.py": "ffe6d2fe8581f2487de518583289cdeedc1ee950fc67767a70925fafe7e9ff1b",
+    "fidelity.py": "3d0165e76e02e520593de166e4dd0d44892ee7c23a3dae41e65d55e0d73edf4f",
+    "final_checks.py": "adcb0ee12e4db4e0491e40fdf7a0f648c26e10a3f9da0e18c6b02b8d273cc658",
+    "fixtures.py": "4ebb52e6aa1040c72cbdc8b4946f35206fdf15028d53d7eec6d69de53f1cd2e0",
+    "grids.py": "f330e200cfd22a7db048bbbc455571ca6034914af7ce7d3ba6329b3b33550768",
+    "information.py": "8342a459681537fd404f3a25945bf6a10947b01b4f290f109500d6ca87c4ace7",
+    "ingest.py": "1027519ece1382ebef1404b48e9cc507ea468d320869fe83a1761efc9cf7a734",
+    "instances.py": "681b2505b804f6fa0aa62c4e23d04493adecacbdfee93c02d1386464ba578c1e",
+    "inventory.py": "fddc590d7185c69420a18402a24b46c3e488dad3e81746bcf9eb9e921f41d12c",
+    "metrics.py": "49e189feba1d94d8af99942ff1433eafa44dafb17db5f75ab5264f67b2604780",
+    "model.py": "68afeaa04ed1a9a8c4ba22d8c61cb551917a96c2c427358e12a2b287ab6d317f",
+    "performance.py": "3f4e5ca48510d56c04a2c44aa6959232285867ad735d63338e37b44f23a66cd9",
+    "physics.py": "cd43b5ea1f8e1505d54eacd5597ca203d9f9bd621580b3584a31e7f4c24c16e2",
+    "pipeline.py": "172f3d465ee2b8d434aa5f001b853cd6573f276a01934085458c39f7d7e409ed",
+    "plan.py": "2ac15222ccdddb6346ff3337b3696b6568b9ec6a5b42b144ceda6f5d8066eb5c",
+    "probability_calibration.py": "1a131ce9ab425bd471149aa818034c3e0d3c9db6f070a8d15b7b7b469036a2a1",
+    "profiling.py": "cd668634351fbf157a1d958d0fbf36da00eacf18c4d88360e4c34031dda6f3df",
+    "refinement.py": "71561c6d94bc91e1c6b52078c70c2fcd7a657e8274cea413ea361ca8bc20af92",
+    "runtime.py": "1c0f625b9e42baaa38e33e0357fc0438acb49285ab5cd086be2030c6c1af95ce",
+    "setup_environment.py": "d663948da722b0bcb6259855673590e4732404d8e0667092baff3b69c4549adb",
+    "storage.py": "b1ab3862a13e538ba40fa4954804563a2a47aadaa413fe676620a57304a33055",
+    "targets.py": "600a64cb4638e2e5f4c0e9680d60208095aece32c5b350659931d66678919151",
+    "train.py": "43659531e8c50f60deb51518ae70047c937733d9b139cc53d3adb074d1d9d124",
+    "uncertainty.py": "8807ef1030ebc08b7749701cf04cc88952cdaf5cd3bbc1922334d31afafc4f97",
+    "verify.py": "88b56ee8a1b7797046603aa1a79f7a3f592a8f2631f2983d856ff28a8d231a66",
+    "verify_accuracy.py": "3c302d2eb1b7cec2cbb0e63b4deec8dd9cea7a71a68b1c37ebc8c7aad7459ce3",
+    "verify_optimization.py": "d3bdab10fb235d6d1393b5e4cf1c4e0cc25a0daab612877300cab13d3184b53b",
+    "verify_phase2.py": "364728f5627245f0c0d35b2e755392a206130d3417879c9765bacd532204ead3",
+    "verify_refinement.py": "25b086eac20fe72d45eaf42519b4484c1de137536b9cfc408085f47814daec2d"
+  },
+  "cuda_build": null,
+  "cuda_available": false,
+  "full_training": false,
+  "simulation_invoked": false,
+  "accuracy_claim": false,
+  "passed": true
+}

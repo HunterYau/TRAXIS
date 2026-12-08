@@ -44,6 +44,7 @@ def attach_accuracy_context(observation,sample,config):
     physical=values+known+[float(sample["observable"]==x) for x in OBSERVABLES]+[float(sample["domain_type"]==x) for x in DOMAINS]
     c=observation["context"]
     velocity=torch.zeros(c.shape[:2]);phase=velocity.clone();delay=velocity.clone();valid=torch.zeros_like(velocity,dtype=torch.bool)
+    if config.accuracy_version>=2:delay=delay.double()
     # A guidance-off control disables both map inputs and the travel prior.
     # Metadata may remain in the manifest without silently enabling physics.
     meta=sample.get("physics",{}) if config.physics_mode!="none" and config.accuracy_travel_time else {}
