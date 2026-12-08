@@ -17,8 +17,15 @@ def sha(p):
     with Path(p).open('rb') as f:
         for b in iter(lambda:f.read(8*2**20),b''):h.update(b)
     return h.hexdigest()
+def json_scalar(value):
+    """Preserve numeric JSON types; do not stringify metrics or accept NaN."""
+    if isinstance(value,np.bool_):return bool(value)
+    if isinstance(value,np.integer):return int(value)
+    if isinstance(value,np.floating) and value.dtype.itemsize<=8:return float(value)
+    raise TypeError(f'Unsupported JSON value: {type(value).__name__}')
+
 def save(p,d):
-    p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);temp=p.with_suffix(p.suffix+'.tmp');temp.write_text(json.dumps(d,indent=2,allow_nan=False)+'\n',encoding='utf-8');os.replace(temp,p)
+    p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);temp=p.with_suffix(p.suffix+'.tmp');temp.write_text(json.dumps(d,indent=2,allow_nan=False,default=json_scalar)+'\n',encoding='utf-8');os.replace(temp,p)
 def manifest():
     # Complete code closure avoids a forgotten dependency invalidating reuse.
     return {p.relative_to(ROOT).as_posix():sha(p) for folder in ('traxis','examples') for p in sorted((ROOT/folder).glob('*.py'))}

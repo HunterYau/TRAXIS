@@ -66,6 +66,11 @@ mesh after an interruption, for the same code, configuration and source archive.
 It never accepts incomplete preparation as permission to propagate. Preserve
 old packages and outputs; use a fresh production output folder for this version.
 
+The aggregate writer also preserves NumPy numeric/boolean scalar types in JSON;
+see [completed-run reporting recovery](../../docs/defect-json-reporting-fix.md).
+This reporting-only correction can use `--postprocess` on a complete existing
+study, without repeating either physical propagation or stability screening.
+
 Optional static dense-axis experiment (disabled in all launch profiles):
 
 ```bash

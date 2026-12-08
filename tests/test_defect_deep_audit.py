@@ -101,6 +101,29 @@ class DeepAuditTests(unittest.TestCase):
             with patch('sys.argv',['study','--postprocess','--output',d]),patch.object(study.regional,'execute') as execute,patch.object(study.previous,'reconstruct') as reconstruct,patch.object(study,'postprocess') as post:
                 study.main();execute.assert_not_called();reconstruct.assert_called_once();post.assert_called_once()
 
+    def test_nested_numpy_metrics_keep_json_numeric_types(self):
+        from examples.defect_h100_study import save
+        value=np.float64(np.pi)
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'summary.json';save(path,dict(comparisons=[dict(thresholds={'1.0':dict(passed=np.bool_(False))},count=np.int64(58800),error=value,small=np.float32(.125))]))
+            row=json.loads(path.read_bytes())['comparisons'][0]
+            self.assertIs(row['thresholds']['1.0']['passed'],False)
+            self.assertIs(type(row['count']),int);self.assertEqual(row['count'],58800)
+            self.assertEqual(row['error'].hex(),float(value).hex());self.assertEqual(row['small'],.125)
+
+    def test_nonfinite_json_metrics_cannot_replace_existing_report(self):
+        from examples.defect_h100_study import save
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'summary.json';save(path,dict(passed=False));before=path.read_bytes()
+            for value in (np.float32(np.nan),np.float64(np.inf),float('-inf')):
+                with self.assertRaises(ValueError):save(path,dict(value=value))
+                self.assertEqual(path.read_bytes(),before)
+
+    def test_unknown_json_values_are_not_silently_stringified(self):
+        from examples.defect_h100_study import save
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(TypeError):save(Path(d)/'summary.json',dict(unknown=object()))
+
     def test_prepared_time_grid_cannot_override_configured_step(self):
         from examples import defect_vram_study as study
         from examples.defect_h100_study import ROOT
