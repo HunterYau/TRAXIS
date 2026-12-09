@@ -15,6 +15,7 @@ class MeshEdgeLimitTests(unittest.TestCase):
         for resolution in config['meshes']:
             with self.subTest(mesh=resolution['id']):
                 host, body = make_mesh(config, resolution)
+                self.assertEqual(host.mesh_version, 'v2')
                 limit = config['geometry']['bulk_parent_spacing_m']/(2*resolution['subdivisions'])
                 measured = element_edge_lengths(host).max()
                 self.assertLessEqual(measured, limit*(1+1e-9))
@@ -22,6 +23,14 @@ class MeshEdgeLimitTests(unittest.TestCase):
                 counts = topology_counts(config, resolution)
                 self.assertEqual(counts['host_elements'], len(host.hexahedra))
                 self.assertEqual(counts['host_nodes'], len(host.points_m))
+
+    def test_legacy_v1_reproduces_archived_meshes(self):
+        config = json.loads(CONFIG.read_text())
+        for resolution, elements in zip(config['meshes'], (42688, 143856)):
+            with self.subTest(mesh=resolution['id']):
+                host, _ = make_mesh(config, dict(resolution, mesh_version='v1'))
+                self.assertEqual((host.mesh_version, len(host.hexahedra)), ('v1', elements))
+                self.assertEqual(topology_counts(config, dict(resolution, mesh_version='v1'))['host_elements'], elements)
 
     def test_unattainable_limit_is_rejected(self):
         config = json.loads(CONFIG.read_text())

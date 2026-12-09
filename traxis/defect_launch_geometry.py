@@ -31,6 +31,13 @@ def requested_edge_m(config,resolution):
     return float(resolution.get('max_element_edge_m',config['geometry']['bulk_parent_spacing_m']/(2*resolution['subdivisions'])))
 
 
+def mesh_version(resolution):
+    """'v2' (default): hard maximum edge. 'v1': exact archived dd828e8 meshes (strips/patches may exceed)."""
+    v=resolution.get('mesh_version','v2')
+    if v not in ('v1','v2'):raise ValueError("mesh_version must be 'v1' or 'v2'")
+    return v
+
+
 def effective_subdivisions(config,resolution):
     """Smallest subdivision count >= the requested one for which every patch atlas
     (PZT and recess) and every patch-width strip has edges <= the requested limit.
@@ -44,6 +51,7 @@ def effective_subdivisions(config,resolution):
     from pathlib import Path
     g=config['geometry'];w=g['patch_halfwidth_m'];n=resolution['subdivisions'];limit=requested_edge_m(config,resolution)
     if type(n) is not int or not 1<=n<=12:raise ValueError('Explicit atlas subdivision 1..12')
+    if mesh_version(resolution)=='v1':return n
     if np.max(np.diff(resolution['host_z_m']))>limit*(1+1e-12):raise ValueError('Host thickness layer exceeds the maximum element edge')
     pm=PiezoMaterial.from_profile(read_profile(Path(__file__).resolve().parents[1]/config['material_profile']))
     radii=sorted({g['defect_diameter_m']/2,g['pzt_radius_m']})
@@ -59,7 +67,7 @@ def effective_subdivisions(config,resolution):
 
 def topology_counts(config,resolution):
     """Euler count of this conforming quadrilateral atlas, no 3-D allocation."""
-    g=config['geometry'];n=effective_subdivisions(config,resolution);w=g['patch_halfwidth_m'];parent=2*n*requested_edge_m(config,resolution)
+    g=config['geometry'];n=effective_subdivisions(config,resolution);w=g['patch_halfwidth_m'];parent=2*n*requested_edge_m(config,resolution) if mesh_version(resolution)=='v2' else g['bulk_parent_spacing_m']
     centers=np.unique(np.array([p['center_xy_m'] for p in config['ports']]+[g['defect_center_xy_m']]),axis=0);counts=[]
     for axis,L in enumerate(g['dimensions_m']):
         edges=np.unique(np.r_[0.,L,centers[:,axis]-w,centers[:,axis]+w]);parents=0
@@ -73,7 +81,7 @@ def topology_counts(config,resolution):
     pzt=pztxy*(2*len(resolution['pzt_z_m'])-1);free=pzt-pztxy
     return dict(host_nodes=host,pzt_nodes_each=pzt,mechanical_dofs=3*host+3*free*len(config['ports']),
         host_elements=quads*(len(resolution['host_z_m'])-1)-12*n*n*(floor//2),pzt_elements_each=12*n*n*(len(resolution['pzt_z_m'])-1),
-        exterior_max_requested_edge_m=requested_edge_m(config,resolution),effective_subdivisions=n,patch_square_edge_m=2*w/(2*n),count_method='Exact Euler/topological count for this atlas; verified on actual component mesh')
+        exterior_max_requested_edge_m=requested_edge_m(config,resolution),effective_subdivisions=n,mesh_version=mesh_version(resolution),patch_square_edge_m=2*w/(2*n),count_method='Exact Euler/topological count for this atlas; verified on actual component mesh')
 
 
 def make_mesh(config, resolution):
@@ -86,7 +94,8 @@ def make_mesh(config, resolution):
     root=Path(__file__).resolve().parents[1]
     pm=PiezoMaterial.from_profile(read_profile(root/config['material_profile']))
     g=config['geometry'];L=np.asarray(g['dimensions_m']);w=g['patch_halfwidth_m']
-    limit=requested_edge_m(config,resolution);n=effective_subdivisions(config,resolution);parent=2*n*limit
+    limit=requested_edge_m(config,resolution);n=effective_subdivisions(config,resolution);version=mesh_version(resolution)
+    parent=2*n*limit if version=='v2' else g['bulk_parent_spacing_m']
     centers=[np.asarray(p['center_xy_m']) for p in config['ports']]
     center=np.asarray(g['defect_center_xy_m']);unique=[]
     for c in centers+[center]:
@@ -131,10 +140,10 @@ def make_mesh(config, resolution):
     xyz=xyz[used];cells=lookup[cells];_,first,inverse=np.unique(np.round(xyz,13),axis=0,return_index=True,return_inverse=True)
     xyz=xyz[first];cells=inverse[cells]
     host=SimpleNamespace(points_m=xyz,hexahedra=cells,element_nodes=cells,geometry_points_m=xyz,geometry_elements=cells,order=2,geometry_order=2,
-        requested_max_edge_m=limit,effective_subdivisions=n)
+        requested_max_edge_m=limit,effective_subdivisions=n,mesh_version=version)
     if body is None:raise ValueError('A PZT patch separate from the defect is required')
     host.max_edge_m=float(element_edge_lengths(host).max())
-    if host.max_edge_m>limit*(1+1e-9):raise ValueError(f'Element edge {host.max_edge_m} m exceeds the hard limit {limit} m')
+    if version=='v2' and host.max_edge_m>limit*(1+1e-9):raise ValueError(f'Element edge {host.max_edge_m} m exceeds the hard limit {limit} m')
     return host,body
 
 
