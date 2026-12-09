@@ -1,0 +1,130 @@
+{
+ "stable_dt_s": {
+  "dense": 6.933165088350134e-09,
+  "sparse": 6.933165088350134e-09
+ },
+ "bodies": [
+  {
+   "quadrant": "quarter",
+   "z_order": 3,
+   "nodes": 1324,
+   "mech_dofs": 3804,
+   "free_dofs": 2853,
+   "interior_potential": 662,
+   "capacitance_f": 3.503337930968472e-10,
+   "electrical": "voltage",
+   "nnz": {
+    "K": 1990416,
+    "M": 666096,
+    "B": 344328,
+    "D": 59644
+   }
+  },
+  {
+   "quadrant": "half",
+   "z_order": 3,
+   "nodes": 1744,
+   "mech_dofs": 5108,
+   "free_dofs": 3831,
+   "interior_potential": 872,
+   "capacitance_f": 7.00667586193697e-10,
+   "electrical": "open",
+   "nnz": {
+    "K": 2739664,
+    "M": 915472,
+    "B": 466176,
+    "D": 79384
+   }
+  }
+ ],
+ "step_s": {
+  "dense": 0.003819579366672163,
+  "gpu": 0.006393992233400544,
+  "cpu": 0.0770546646672301
+ },
+ "sparse_gpu_vs_dense": {
+  "disp": 7.256038621899931e-14,
+  "volt": 2.93233326361567e-14
+ },
+ "cpu_vs_gpu": {
+  "disp": 6.0879004362644826e-15,
+  "volt": 1.0559735474655526e-14,
+  "disp_abs": 1.729183104244458e-27,
+  "volt_abs": 7.634877053864445e-22
+ },
+ "energy_drift_rel": 1.0954606878067302e-14,
+ "peak": {
+  "device_bytes": 1118294528,
+  "rss_bytes": 2056626176
+ },
+ "cg_iterations": {
+  "potential": 50,
+  "mass": 64
+ },
+ "body_device_bytes": 117174536,
+ "full_disks": {
+  "actuator (2 in-rim rings)": {
+   "body_dofs": 14892,
+   "free_dofs": 11169,
+   "nnz": {
+    "K": 8507664,
+    "M": 2835888,
+    "B": 1417944,
+    "D": 236324
+   },
+   "it": {
+    "potential": 50,
+    "mass": 62
+   },
+   "operator_bytes": 209245588,
+   "pool_bytes": 209158144,
+   "dense_blocks_bytes_estimate": 7096693248,
+   "step_s": 0.007551653999835253
+  },
+  "receiver (1 in-rim ring)": {
+   "body_dofs": 10092,
+   "free_dofs": 7569,
+   "nnz": {
+    "K": 5685264,
+    "M": 1895088,
+    "B": 947544,
+    "D": 157924
+   },
+   "it": {
+    "potential": 49,
+    "mass": 64
+   },
+   "operator_bytes": 139850404,
+   "pool_bytes": -69362688,
+   "dense_blocks_bytes_estimate": 3259150848,
+   "step_s": 0.005431023999117315
+  },
+  "receiver (2 in-rim rings)": {
+   "body_dofs": 14892,
+   "free_dofs": 11169,
+   "nnz": {
+    "K": 8507664,
+    "M": 2835888,
+    "B": 1417944,
+    "D": 236324
+   },
+   "it": {
+    "potential": 50,
+    "mass": 62
+   },
+   "operator_bytes": 209245588,
+   "pool_bytes": 69362688,
+   "dense_blocks_bytes_estimate": 7096693248,
+   "step_s": 0.007599570001475513
+  },
+  "actuator + receiver, one group": {
+   "body_dofs": 29784,
+   "operator_bytes": 418489320,
+   "step_s": 0.01420804999768734,
+   "it": {
+    "potential": 50,
+    "mass": 64
+   }
+  }
+ }
+}

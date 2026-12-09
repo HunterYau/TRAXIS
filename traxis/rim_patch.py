@@ -349,7 +349,7 @@ def conforming_disk(mesh, patch, geometry, quadrant, z_order=ORDER):
     X = []
     for q in quads:
         m = q.mean(axis=0)
-        if m[1] <= 0 or (quadrant == 'quarter' and m[0] <= 0): continue
+        if quadrant != 'full' and (m[1] <= 0 or (quadrant == 'quarter' and m[0] <= 0)): continue
         z = T*(line_rule(z_order)[0]+1)/2; X.append(np.c_[np.repeat(q, len(z), axis=0), np.tile(z, len(q))])
     X = np.array(X); key = np.rint(X.reshape(-1, 3)*1e10).astype(np.int64)
     _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)

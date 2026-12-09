@@ -1,0 +1,277 @@
+"""Sparse conforming PZT body operator (no dense per-disk blocks), CPU and GPU backends.
+
+Body (Q5 in-plane x Qr through thickness, `pzt_aniso`), conforming to the host patch: bonded-face
+DOFs ARE host DOFs, so the tie is an index map. Symmetry-constrained DOFs are removed.
+
+Stiffness  f = K_uu u + B_ui D_ii^-1 B_ui' u  + sum_open g (g.u)/C
+           = the electrode-condensed stiffness of `electrode_port` (short circuit, plus the open-circuit
+           rank-one term), applied without forming it.
+Mass       (D_host + M_b) a = r on the body DOFs (host DOFs elsewhere: a = r / D).
+Both solves: Jacobi-preconditioned CG with an iteration count fixed at setup (to 1e-15 relative residual on
+random right-hand sides, x1.25 + 2), so the time loop never synchronises with the host. All bodies form one
+block-diagonal system. GPU: fused RawKernels (CSR matvec + dot, update + dot, direction), scalars on device,
+each operator captured once as a CUDA graph (launch overhead dominates otherwise).
+"""
+import math
+from types import SimpleNamespace
+
+import numpy as np
+from scipy import sparse
+from scipy.sparse.linalg import splu
+from scipy.spatial import cKDTree
+
+_SRC = r'''
+#define T 256
+__device__ void block_add(double d, double* s) {
+    __shared__ double sh[T]; sh[threadIdx.x] = d; __syncthreads();
+    for (int o = T/2; o > 0; o >>= 1) { if (threadIdx.x < o) sh[threadIdx.x] += sh[threadIdx.x+o]; __syncthreads(); }
+    if (threadIdx.x == 0) atomicAdd(s, sh[0]);
+}
+extern "C" __global__ void csr_dot(const int* p, const int* j, const double* v, const double* x, double* y,
+                                   const double* w, double* s, int n, int dot) {
+    // one warp per row (8 rows per 256-thread block), coalesced over the row's nonzeros
+    __shared__ double sh[8];
+    int lane = threadIdx.x & 31, wrp = threadIdx.x >> 5, r = blockIdx.x*8 + wrp; double a = 0.;
+    if (r < n) for (int k = p[r]+lane; k < p[r+1]; k += 32) a += v[k]*x[j[k]];
+    for (int o = 16; o > 0; o >>= 1) a += __shfl_down_sync(0xffffffff, a, o);
+    if (lane == 0) { double d = 0.; if (r < n) { y[r] = a; if (dot) d = w[r]*a; } sh[wrp] = d; }
+    if (!dot) return;
+    __syncthreads();
+    if (threadIdx.x == 0) { double t = 0.; for (int i = 0; i < 8; ++i) t += sh[i]; atomicAdd(s, t); }
+}
+extern "C" __global__ void cg_init(const double* b, double* x, double* r, double* z, double* p, const double* dinv,
+                                   double* s, int n) {
+    int i = blockIdx.x*T + threadIdx.x; double d = 0.;
+    if (i < n) { double zi = dinv[i]*b[i]; x[i] = 0.; r[i] = b[i]; z[i] = zi; p[i] = zi; d = b[i]*zi; }
+    block_add(d, s);
+}
+extern "C" __global__ void cg_a(double* x, double* r, double* z, const double* p, const double* q, const double* dinv,
+                                const double* sc, double* rz_new, int n) {
+    int i = blockIdx.x*T + threadIdx.x; double d = 0.;
+    double alpha = sc[1] != 0. ? sc[0]/sc[1] : 0.;
+    if (i < n) { x[i] += alpha*p[i]; double ri = r[i]-alpha*q[i]; r[i] = ri; double zi = dinv[i]*ri; z[i] = zi; d = ri*zi; }
+    block_add(d, rz_new);
+}
+extern "C" __global__ void cg_b(double* p, const double* z, const double* sc, int n) {
+    int i = blockIdx.x*T + threadIdx.x; if (i >= n) return;
+    double beta = sc[0] != 0. ? sc[2]/sc[0] : 0.; p[i] = z[i] + beta*p[i];
+}
+'''
+
+
+def build_body(mesh, patch, geometry, quadrant, material, *, z_order, electrical, fixed, first_dof):
+    """CPU (scipy) description of one conforming sparse body."""
+    from traxis.pzt_aniso import assemble
+    from traxis.rim_patch import ORDER, conforming_disk
+    bm = conforming_disk(mesh, patch, geometry, quadrant, z_order); n = len(bm.points_m); T = geometry.thickness_m
+    ns = len(mesh.points); zl = bm.points_m[:, 2]
+    lower = np.flatnonzero(abs(zl) < 1e-9*T); upper = np.flatnonzero(abs(zl-T) < 1e-9*T)
+    xyz = bm.points_m.copy(); xyz[:, :2] += geometry.center_xy_m; xyz[:, 2] += mesh.thickness
+    bfix = np.zeros(3*n, bool)
+    if quadrant != 'full':
+        bfix[n+np.flatnonzero(abs(xyz[:, 1]) < 1e-12)] = True
+        if quadrant == 'quarter': bfix[np.flatnonzero(abs(xyz[:, 0]) < 1e-12)] = True
+    tops = np.flatnonzero(abs(mesh.points[:, 2]-mesh.thickness) < 1e-12)
+    dist, near = cKDTree(mesh.points[tops, :2]).query(xyz[lower, :2])
+    if dist.max() > 1e-9: raise ValueError('body face does not match host nodes')
+    hostnode = np.full(n, -1); hostnode[lower] = tops[near]
+    keep = np.flatnonzero(~bfix); gmap = np.empty(len(keep), dtype=np.int64); nfree = 0; tied = np.zeros(len(keep), bool)
+    for k, d in enumerate(keep):
+        node, c = d % n, d//n
+        if hostnode[node] >= 0:
+            gmap[k] = hostnode[node]+c*ns; tied[k] = True
+            if fixed[gmap[k]]: raise ValueError('symmetry mismatch between body and host')
+        else: gmap[k] = first_dof+nfree; nfree += 1
+    a = assemble(bm, material, ORDER, z_order)
+    inside = np.setdiff1d(np.arange(n), np.r_[lower, upper])
+    K = a.stiffness[keep][:, keep].tocsr(); M = a.mass[keep][:, keep].tocsr(); B = a.coupling.tocsr()[keep]
+    D = a.dielectric.tocsc(); Dii = D[inside][:, inside].tocsc(); Bui = B[:, inside].tocsr()
+    psi = np.zeros(n); psi[upper] = 1.; psi[inside] = -splu(Dii).solve(D[inside][:, upper]@np.ones(len(upper)))
+    cap = float(psi@(D@psi)); g = np.asarray(B@psi).ravel()*geometry.poling_sign
+    return SimpleNamespace(K=K, M=M, B=Bui, D=Dii.tocsr(), g=g, cap=cap, electrical=electrical,
+                           gmap=gmap, tied=tied, nfree=nfree, next_dof=first_dof+nfree,
+                           report=dict(quadrant=quadrant, z_order=z_order, nodes=n, mech_dofs=len(keep), free_dofs=nfree,
+                                       interior_potential=len(inside), capacitance_f=cap, electrical=electrical,
+                                       nnz=dict(K=K.nnz, M=M.nnz, B=Bui.nnz, D=Dii.nnz)))
+
+
+def _iterations(A, dinv, tol=1e-15, cap=1000, trials=3):
+    rng = np.random.default_rng(7); worst = 0
+    for _ in range(trials):
+        b = rng.standard_normal(A.shape[0]); x = 0*b; r = b.copy(); z = dinv*r; p = z.copy(); rz = r@z; nb = np.linalg.norm(b)
+        for k in range(1, cap+1):
+            q = A@p; alpha = rz/(p@q); x += alpha*p; r -= alpha*q
+            if np.linalg.norm(r) < tol*nb: break
+            z = dinv*r; rz_new = r@z; p = z+(rz_new/rz)*p; rz = rz_new
+        worst = max(worst, k)
+    if worst >= cap: raise ArithmeticError('CG did not reach roundoff')
+    return int(math.ceil(1.25*worst))+2
+
+
+def _cg_cpu(A, b, dinv, it):
+    x = 0*b; r = b.copy(); z = dinv*r; p = z.copy(); rz = r@z
+    for _ in range(it):
+        q = A@p; pq = p@q; alpha = rz/pq if pq != 0 else 0.; x += alpha*p; r -= alpha*q
+        z = dinv*r; rz_new = r@z; beta = rz_new/rz if rz != 0 else 0.; p = z+beta*p; rz = rz_new
+    return x
+
+
+class _Csr:
+    def __init__(self, A, cp):
+        A = sparse.csr_matrix(A); A.sort_indices(); self.n = A.shape[0]; self.nnz = A.nnz
+        self.p, self.j = cp.asarray(A.indptr.astype(np.int32)), cp.asarray(A.indices.astype(np.int32)); self.v = cp.asarray(A.data)
+
+    def bytes(self):
+        return self.nnz*12+(self.n+1)*4
+
+
+class BodyGroup:
+    """All bodies as one block-diagonal sparse system; `xp` = numpy (CPU) or cupy (GPU)."""
+    def __init__(self, bodies, host_mass, xp):
+        self.xp = xp; nb = len(bodies)
+        self.K = sparse.block_diag([b.K for b in bodies], format='csr'); self.M = sparse.block_diag([b.M for b in bodies], format='csr')
+        self.B = sparse.block_diag([b.B for b in bodies], format='csr'); self.BT = self.B.T.tocsr()
+        self.D = sparse.block_diag([b.D for b in bodies], format='csr')
+        off = np.cumsum([0]+[len(b.gmap) for b in bodies]); self.off = off; N = int(off[-1])
+        rows = np.concatenate([np.full(len(b.g), i) for i, b in enumerate(bodies)])
+        self.G = sparse.csr_matrix((np.concatenate([b.g for b in bodies]), (rows, np.arange(N))), shape=(nb, N)); self.GT = self.G.T.tocsr()
+        self.cap = np.array([b.cap for b in bodies]); self.open = np.array([1/b.cap if b.electrical == 'open' else 0. for b in bodies])
+        gmap = np.concatenate([b.gmap for b in bodies]); tied = np.concatenate([b.tied for b in bodies])
+        dvec = np.zeros(N); dvec[tied] = host_mass[gmap[tied]]; self.dvec = dvec
+        self.A_m = (sparse.diags(dvec)+self.M).tocsr(); self.dinv_m = 1/self.A_m.diagonal(); self.dinv_d = 1/self.D.diagonal()
+        self.it_m = _iterations(self.A_m, self.dinv_m); self.it_d = _iterations(self.D, self.dinv_d)
+        self.gmap = gmap; self.N = N; self.nd = self.D.shape[0]
+        if xp is not np: self._gpu_setup()
+
+    def _gpu_setup(self):
+        cp = self.xp; mod = cp.RawModule(code=_SRC)
+        self.k = {n: mod.get_function(n) for n in ('csr_dot', 'cg_init', 'cg_a', 'cg_b')}
+        self.g = {n: _Csr(getattr(self, n), cp) for n in ('K', 'B', 'BT', 'G', 'GT', 'A_m', 'D', 'M')}
+        self.d_dinv_m, self.d_dinv_d = cp.asarray(self.dinv_m), cp.asarray(self.dinv_d); self.d_open = cp.asarray(self.open)
+        self.d_cap = cp.asarray(self.cap)
+        mk = lambda n: SimpleNamespace(**{k: cp.zeros(n) for k in ('x', 'r', 'z', 'p', 'q')})
+        self.w_m, self.w_d = mk(self.N), mk(self.nd)
+        self.S_m, self.S_d = cp.zeros(2*self.it_m+4), cp.zeros(2*self.it_d+4)
+        self.sv_m = [self.S_m[2*k:] for k in range(self.it_m+1)]; self.sv_d = [self.S_d[2*k:] for k in range(self.it_d+1)]
+        self.bt, self.t, self.s = cp.zeros(self.nd), cp.zeros(self.N), cp.zeros(len(self.cap)); self.dummy = cp.zeros(1)
+        self.u_in, self.f_out, self.r_in = cp.zeros(self.N), cp.zeros(self.N), cp.zeros(self.N)
+        # capture each operator as one CUDA graph (allocation-free; warm-up run first compiles the kernels)
+        self.graphs = {}
+        for name, fn in (('stiffness', self._stiff_kernels), ('mass', self._mass_kernels)):
+            fn(); stream = cp.cuda.Stream(non_blocking=True)
+            with stream:
+                stream.begin_capture(); fn(); self.graphs[name] = stream.end_capture()
+        cp.cuda.Device().synchronize()
+
+    def _stiff_kernels(self):
+        u, f = self.u_in, self.f_out
+        self._mv('BT', u, self.bt); phi = self._cg('D', self.bt, self.w_d, self.S_d, self.sv_d, self.d_dinv_d, self.it_d)
+        self._mv('K', u, f); self._mv('B', phi, self.t); f += self.t
+        self._mv('G', u, self.s); self.s *= self.d_open; self._mv('GT', self.s, self.t); f += self.t
+
+    def _mass_kernels(self):
+        self._cg('A_m', self.r_in, self.w_m, self.S_m, self.sv_m, self.d_dinv_m, self.it_m)
+
+    def _mv(self, name, x, y, w=None, s=None):
+        A = self.g[name]; n = A.n
+        self.k['csr_dot'](((n+7)//8,), (256,), (A.p, A.j, A.v, x, y, self.dummy if w is None else w,
+                                                   self.dummy if s is None else s, np.int32(n), np.int32(w is not None)))
+
+    def _cg(self, name, b, w, S, sv, dinv, it):
+        n = len(b); grid = ((n+255)//256,); S.fill(0.)
+        self.k['cg_init'](grid, (256,), (b, w.x, w.r, w.z, w.p, dinv, S, np.int32(n)))
+        for k in range(it):
+            self._mv(name, w.p, w.q, w.p, sv[k][1:])
+            self.k['cg_a'](grid, (256,), (w.x, w.r, w.z, w.p, w.q, dinv, sv[k], sv[k+1], np.int32(n)))
+            self.k['cg_b'](grid, (256,), (w.p, w.z, sv[k], np.int32(n)))
+        return w.x
+
+    # body-space interface
+    def stiffness(self, u):
+        if self.xp is np:
+            phi = _cg_cpu(self.D, self.BT@u, self.dinv_d, self.it_d)
+            return self.K@u+self.B@phi+self.GT@(self.open*(self.G@u))
+        self.u_in[...] = u; self.graphs['stiffness'].launch(); return self.f_out
+
+    def mass_solve(self, r):
+        if self.xp is np: return _cg_cpu(self.A_m, r, self.dinv_m, self.it_m)
+        self.r_in[...] = r; self.graphs['mass'].launch(); return self.w_m.x
+
+    def mass_body(self, v):
+        if self.xp is np: return self.M@v
+        y = self.xp.empty(self.N); self._mv('M', v, y); return y
+
+    def voltages(self, u):
+        if self.xp is np: return (self.G@u)/self.cap
+        y = self.xp.empty(len(self.cap)); self._mv('G', u, y); return y/self.d_cap
+
+    def device_bytes(self):
+        if self.xp is np: return 0
+        return (sum(A.bytes() for A in self.g.values())+8*(11*self.N+6*self.nd)+8*(len(self.S_m)+len(self.S_d)+len(self.gmap)))
+
+
+class SparseCoupledSlab:
+    """Global CD: host on the GPU (mapped-GLL kernel), bodies sparse on 'gpu' or 'cpu'."""
+    def __init__(self, base, fixed, bodies, eta_host, *, body_backend='gpu'):
+        import cupy as cp
+        self.cp = cp; self.st = base.stiffness.storage; nh = 3*self.st.ns; D = base.mass_diagonal
+        self.nh = nh; self.backend = body_backend
+        self.group = BodyGroup(bodies, D, cp if body_backend == 'gpu' else np)
+        self.n = max([nh]+[b.next_dof for b in bodies]); self.Dinv = cp.asarray(np.r_[1/D, np.zeros(self.n-nh)])
+        self.Dvec = cp.asarray(np.r_[D, np.zeros(self.n-nh)])
+        eta = np.zeros(self.n); eta[:nh] = eta_host
+        if np.any(eta[self.group.gmap] != 0): raise ValueError('PZT overlaps the absorbing frame')
+        self.eta = eta; keep = np.ones(self.n); keep[:nh][fixed] = 0.; self.keep = cp.asarray(keep)
+        self.map = cp.asarray(self.group.gmap); o = self.group.off
+        self.gforce = [cp.asarray(np.r_[np.zeros(o[i]), b.g, np.zeros(self.group.N-o[i+1])]) for i, b in enumerate(bodies)]
+        self.update = cp.ElementwiseKernel('float64 u, float64 uo, float64 a, float64 c, float64 dt2', 'float64 un',
+                                           'un = (2*u - (1-c)*uo + dt2*a)/(1+c)', 'sparse_cd')
+
+    def _get(self, x):
+        v = x[self.map]; return v if self.backend == 'gpu' else self.cp.asnumpy(v)
+
+    def _put(self, v):
+        return v if self.backend == 'gpu' else self.cp.asarray(v)
+
+    def stiffness(self, x, y):
+        self.st._launch(x[:self.nh], y[:self.nh], 1.); y[self.nh:] = 0.
+        y[self.map] += self._put(self.group.stiffness(self._get(x)))
+
+    def force(self, i, y, scale):
+        y[self.map] += self.gforce[i]*scale
+
+    def mass_solve(self, r):
+        a = r*self.Dinv; a[self.map] = self._put(self.group.mass_solve(self._get(r))); return a
+
+    def mass_apply(self, v):
+        y = v*self.Dvec; y[self.map] += self._put(self.group.mass_body(self._get(v))); return y
+
+    def voltages(self, x):
+        return self._put(self.group.voltages(self._get(x)))
+
+    def stable_dt(self, iterations=200):
+        cp = self.cp; v = cp.asarray(np.random.default_rng(0).random(self.n)-.5)*self.keep; y = cp.empty(self.n); lam = 0.
+        for _ in range(iterations):
+            self.stiffness(v, y); w = self.mass_solve(y)*self.keep; lam = float(cp.sqrt((w*w).sum())/cp.sqrt((v*v).sum()))
+            v = w/cp.sqrt((w*w).sum())
+        return 2/math.sqrt(1.02*lam)
+
+    def run(self, dt, signal_v, steps, *, actuator=0, receivers=(1,), probes=None, energy_every=0, damping=True):
+        cp = self.cp; n = self.n; c = cp.asarray(self.eta*dt/2 if damping else 0*self.eta)
+        u = cp.zeros(n); uo = cp.zeros(n); r = cp.empty(n)
+        P = len(probes) if probes is not None else 0; pr = None if probes is None else cp.asarray(probes)
+        ns = self.nh//3; disp = cp.zeros((steps, 3, P)); volt = cp.zeros((steps, len(receivers))); energy = []
+        sig = np.zeros(steps); sig[:min(steps, len(signal_v))] = signal_v[:steps]; rec = list(receivers)
+        for k in range(steps):
+            self.stiffness(u, r); r *= -1.
+            if sig[k] != 0.: self.force(actuator, r, -sig[k])
+            a = self.mass_solve(r); un = self.update(u, uo, a, c, dt*dt); un *= self.keep
+            if energy_every and k % energy_every == 0:
+                Ku = cp.empty(n); self.stiffness(un, Ku); v = (un-u)/dt
+                energy.append(float(.5*(v*self.mass_apply(v)).sum()+.5*(u*Ku).sum()))
+            uo, u = u, un
+            if pr is not None:
+                for cc in range(3): disp[k, cc] = u[pr+cc*ns]
+            if rec: volt[k] = self.voltages(u)[rec]
+        cp.cuda.Device().synchronize()
+        return SimpleNamespace(disp=cp.asnumpy(disp), volt=cp.asnumpy(volt), energy=np.array(energy))
