@@ -1,0 +1,57 @@
+{
+ "slabs": [
+  {
+   "h_m": 0.0025,
+   "order": 5,
+   "cells": [
+    50,
+    50,
+    2
+   ],
+   "vector_dofs": 2079033,
+   "action_s": 0.002036903332918882,
+   "cd_update_s": 0.0006630999967455864,
+   "ns_per_dof_step": 1.298682286266966,
+   "stable_dt_power_s": 2.1468818828410084e-08,
+   "stable_dt_gershgorin_s": 1.5284990672666078e-08,
+   "device_pool_bytes": 216221696,
+   "device": "RTX 3060 Ti"
+  },
+  {
+   "h_m": 0.002,
+   "order": 5,
+   "cells": [
+    50,
+    50,
+    2
+   ],
+   "vector_dofs": 2079033,
+   "action_s": 0.0018010099961732824,
+   "cd_update_s": 0.0006068466619277994,
+   "ns_per_dof_step": 1.1581618272057643,
+   "stable_dt_power_s": 1.9469953403687098e-08,
+   "stable_dt_gershgorin_s": 1.4120468879310943e-08,
+   "device_pool_bytes": 216221696,
+   "device": "RTX 3060 Ti"
+  }
+ ],
+ "pzt": {
+  "P1_tet_layers_2": {
+   "free_body_dofs": 294,
+   "stable_dt_cd_upper_bound_s": 1.0789096310263896e-08,
+   "element_thickness_m": 0.0001
+  },
+  "P1_tet_layers_3": {
+   "free_body_dofs": 441,
+   "stable_dt_cd_upper_bound_s": 6.987428387875671e-09,
+   "element_thickness_m": 6.666666666666667e-05
+  },
+  "pzt_max_speed_stiffened_m_s": 4441.742065362165,
+  "density_kg_m3": 7850.0
+ },
+ "q5_gll_pzt_estimate": {
+  "1_elements_through_0.2mm": 3.395687296102689e-09,
+  "2_elements_through_0.2mm": 1.6978436480513446e-09
+ },
+ "calibration_factor_dt_c_over_gap": 0.64181987676235
+}
