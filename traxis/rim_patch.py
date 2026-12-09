@@ -216,11 +216,12 @@ extern "C" __global__ void matvec(const double* A, const double* x, double* y, i
 '''
 
 
-def body_blocks(mesh, loc, fixed, material, geometry, quadrant, *, electrical, patch=None):
+def body_blocks(mesh, loc, fixed, material, geometry, quadrant, *, electrical, patch=None, z_order=None):
     """Body-space operators for a clipped Q5 PZT tied by surface interpolation (symmetry removed)."""
     from traxis.piezoelectric import PiezoSystem, electrode_port
     from traxis.spectral_piezoelectric import assemble as spectral_assemble
-    bm = clipped_disk(geometry, quadrant) if patch is None else conforming_disk(mesh, patch, geometry, quadrant)
+    bm = (clipped_disk(geometry, quadrant) if patch is None else
+          conforming_disk(mesh, patch, geometry, quadrant, z_order or ORDER))
     n = len(bm.points_m); T = geometry.thickness_m; ns = len(mesh.points)
     zl = bm.points_m[:, 2]; lower = np.flatnonzero(abs(zl) < 1e-9*T); upper = np.flatnonzero(abs(zl-T) < 1e-9*T)
     xyz = bm.points_m.copy(); xyz[:, :2] += geometry.center_xy_m; xyz[:, 2] += mesh.thickness
@@ -241,7 +242,10 @@ def body_blocks(mesh, loc, fixed, material, geometry, quadrant, *, electrical, p
             hc = ids+c*ns; keep = ~fixed[hc]; rows.extend([pos[d]]*int(keep.sum())); cols.extend(hc[keep]); vals.extend(w[keep])
     hcols = np.unique(cols); Th = np.zeros((len(tied), len(hcols)))
     np.add.at(Th, (np.array(rows), np.searchsorted(hcols, cols)), vals)
-    a = spectral_assemble(bm, material, max_workspace_mib=3072)
+    if z_order is None: a = spectral_assemble(bm, material, max_workspace_mib=3072)
+    else:
+        from traxis.pzt_aniso import assemble as aniso_assemble
+        a = aniso_assemble(bm, material, ORDER, z_order)
     port = electrode_port(PiezoSystem(a.stiffness.toarray(), a.mass.toarray(), a.coupling.toarray(),
                                       a.dielectric.toarray(), a.volume_m3), lower, upper)
     keep = np.r_[tied, free]; K = port.stiffness_sc[np.ix_(keep, keep)]; M = port.mass[np.ix_(keep, keep)]
@@ -250,7 +254,7 @@ def body_blocks(mesh, loc, fixed, material, geometry, quadrant, *, electrical, p
     return SimpleNamespace(Th=Th, hcols=hcols, nt=len(tied), nf=len(free), K=(K+K.T)/2, M=(M+M.T)/2, g=g, cap=cap,
                            electrical=electrical, xyz=xyz, report=dict(nodes=n, tied=len(tied), free=len(free),
                            host_columns=len(hcols), capacitance_f=cap, quadrant=quadrant,
-                           tie='conforming' if patch is not None else 'interpolation'))
+                           tie='conforming' if patch is not None else 'interpolation', z_order=z_order or ORDER))
 
 
 class CoupledSlab:
@@ -337,7 +341,7 @@ class CoupledSlab:
             y[b.hc] += self.mv(b.ThT, fb[:b.nt]); y[b.f] += fb[b.nt:]
 
 
-def conforming_disk(mesh, patch, geometry, quadrant):
+def conforming_disk(mesh, patch, geometry, quadrant, z_order=ORDER):
     """Q5 PZT body built on the patch's own in-rim quads (core + rings), clipped, one Q5 layer
     through the thickness: its bonded face nodes coincide with the host's top nodes."""
     g = _gll(); s = int(round(2*patch['P']/mesh.h)); T = geometry.thickness_m
@@ -346,7 +350,7 @@ def conforming_disk(mesh, patch, geometry, quadrant):
     for q in quads:
         m = q.mean(axis=0)
         if m[1] <= 0 or (quadrant == 'quarter' and m[0] <= 0): continue
-        z = T*g; X.append(np.c_[np.repeat(q, len(z), axis=0), np.tile(z, len(q))])
+        z = T*(line_rule(z_order)[0]+1)/2; X.append(np.c_[np.repeat(q, len(z), axis=0), np.tile(z, len(q))])
     X = np.array(X); key = np.rint(X.reshape(-1, 3)*1e10).astype(np.int64)
     _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
-    return SimpleNamespace(points_m=X.reshape(-1, 3)[first], hexahedra=inv.reshape(len(X), -1), order=ORDER)
+    return SimpleNamespace(points_m=X.reshape(-1, 3)[first], hexahedra=inv.reshape(len(X), -1), order=ORDER, z_order=z_order)

@@ -48,15 +48,15 @@ CONFIGS = {
 }
 
 
-def build(name, pm):
+def build(name, pm, z_order=None):
     from traxis.config import Material
     from traxis.pzt_receiver import DiskGeometry
     from traxis.rim_patch import CoupledSlab, body_blocks, build_mesh, host_system, top_face_locator
     cfg = CONFIGS[name]; mesh = build_mesh(L, cfg['h'], TH, cfg.get('patches', ()))
     base, fixed, info = host_system(mesh, Material()); loc = top_face_locator(mesh)
     pa, pr = (cfg['patches'] if cfg.get('conforming') else (None, None))
-    bodies = [body_blocks(mesh, loc, fixed, pm, DiskGeometry((0., 0.), .0035, .0002, 'top', 1), 'quarter', electrical='voltage', patch=pa),
-              body_blocks(mesh, loc, fixed, pm, DiskGeometry((RX, 0.), .0035, .0002, 'top', 1), 'half', electrical='open', patch=pr)]
+    bodies = [body_blocks(mesh, loc, fixed, pm, DiskGeometry((0., 0.), .0035, .0002, 'top', 1), 'quarter', electrical='voltage', patch=pa, z_order=z_order),
+              body_blocks(mesh, loc, fixed, pm, DiskGeometry((RX, 0.), .0035, .0002, 'top', 1), 'half', electrical='open', patch=pr, z_order=z_order)]
     p = mesh.points; eta = 9*5400*4/W*np.clip((np.maximum(p[:, 0], p[:, 1])-INT)/W, 0, 1)**3
     slab = CoupledSlab(base, fixed, bodies, np.tile(eta, 3))
     probe = []
