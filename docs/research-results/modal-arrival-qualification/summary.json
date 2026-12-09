@@ -1,0 +1,4113 @@
+{
+  "scope": "Existing numerical recordings and explicitly synthetic/component qualification only",
+  "new_plate_steps": 0,
+  "RunPod_operations": 0,
+  "primary_convergence_modified": false,
+  "input_sha256": {
+    "recordings": "3caf253068d89d47549e5407922c903cb2705ab55d3ead2b3b34af4e9da67597",
+    "benchmark": "5f4fabafb6973610ee3227b8dbf0c675a83eab345ea408114e9b8248ac88afaf",
+    "controls": "41c1f2968f9eef3af1c51c9bc9ec3d00e0a39b751cd41ac8d79bacd85acbd4fd",
+    "adversarial": "7eb8739d4c4ef5e7b987a38d9ecaa97f339a16f8d782c52519417439bb24966b",
+    "audit": "fd10d8c4b41445c38e19e46abda51fc9a9991df3357354299ef4e9f1d4f4e6f9"
+  },
+  "original_waveform_sha256": {
+    "runs/coarse/50khz/waveforms.npz": "11c4e3e86284e89a34e63b2f9e893900b58751593943608c9bc25aa6f94c750c",
+    "runs/coarse/100khz/waveforms.npz": "c444807f1fae988c70619c49a6effde06ec9b1fd055005c9d4fd92ff264372a7",
+    "runs/coarse/150khz/waveforms.npz": "9323c4650ad5c38300dbacc0a4890aee854332b4ef136b31a3c82c0651a6766a",
+    "runs/coarse/200khz/waveforms.npz": "6c56e6516912901f213864d8b384ac915a4b8a61b82d3cbbcc58f7c33c89ad50",
+    "runs/coarse/250khz/waveforms.npz": "694cce89180b1aeb1fc638edcd1dbacc55789f5d44f34bcf967e12a2d0ece937",
+    "runs/coarse/300khz/waveforms.npz": "91024a0d4321fb8fc94e990b8e800b4b17a1470837a120055a92b54503b3f571",
+    "runs/fine/50khz/waveforms.npz": "ec858b5a58cf1ce98d137f6ee13184b69fcd055c7f3d41be2b0471e4d8516a8d",
+    "runs/fine/100khz/waveforms.npz": "09765a6059974d828193d0cfd9b530d29dec66ce1bbafa6bb7136ef0b39a0d86",
+    "runs/fine/150khz/waveforms.npz": "2871edf0a98ce55f4bb2182173fa88184757ead3524d107fe07e9aefe05066bd",
+    "runs/fine/200khz/waveforms.npz": "91931c68b2e4a0b58e255a41d4056166df5d625beb2775c1614c3913283753fe",
+    "runs/fine/250khz/waveforms.npz": "f453c12d0559fd84726cb4de3c2e9e07fe386adb1210345aa1446ba2220299ef",
+    "runs/fine/300khz/waveforms.npz": "940f6befc427a5a8311a3f3ecaa0a0e003fcbd2164b9cf3888bb01adc077af40"
+  },
+  "mechanical": [
+    {
+      "mesh": "coarse",
+      "frequency_khz": 50.0,
+      "region": "upstream",
+      "mode": "S0",
+      "reference_x_mm": 200.0,
+      "reliability": "unresolved",
+      "accepted_variants": 0,
+      "tested_variants": 5,
+      "packet_peak_us": null,
+      "sensitivity_min_us": null,
+      "sensitivity_max_us": null,
+      "group_delay_median_us": null,
+      "group_delay_min_us": null,
+      "group_delay_max_us": null,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "coarse",
+      "frequency_khz": 50.0,
+      "region": "upstream",
+      "mode": "A0",
+      "reference_x_mm": 200.0,
+      "reliability": "unresolved",
+      "accepted_variants": 0,
+      "tested_variants": 5,
+      "packet_peak_us": null,
+      "sensitivity_min_us": null,
+      "sensitivity_max_us": null,
+      "group_delay_median_us": null,
+      "group_delay_min_us": null,
+      "group_delay_max_us": null,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "coarse",
+      "frequency_khz": 50.0,
+      "region": "downstream",
+      "mode": "S0",
+      "reference_x_mm": 300.0,
+      "reliability": "unresolved",
+      "accepted_variants": 0,
+      "tested_variants": 6,
+      "packet_peak_us": null,
+      "sensitivity_min_us": null,
+      "sensitivity_max_us": null,
+      "group_delay_median_us": null,
+      "group_delay_min_us": null,
+      "group_delay_max_us": null,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "coarse",
+      "frequency_khz": 50.0,
+      "region": "downstream",
+      "mode": "A0",
+      "reference_x_mm": 300.0,
+      "reliability": "unresolved",
+      "accepted_variants": 0,
+      "tested_variants": 6,
+      "packet_peak_us": null,
+      "sensitivity_min_us": null,
+      "sensitivity_max_us": null,
+      "group_delay_median_us": null,
+      "group_delay_min_us": null,
+      "group_delay_max_us": null,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "coarse",
+      "frequency_khz": 100.0,
+      "region": "upstream",
+      "mode": "S0",
+      "reference_x_mm": 200.0,
+      "reliability": "conditional_model_window_agreement",
+      "accepted_variants": 2,
+      "tested_variants": 5,
+      "packet_peak_us": 34.232419421806526,
+      "sensitivity_min_us": 34.17479456521616,
+      "sensitivity_max_us": 34.2900442783969,
+      "group_delay_median_us": 9.155102336072119,
+      "group_delay_min_us": 9.071416837463115,
+      "group_delay_max_us": 9.238787834681121,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "coarse",
+      "frequency_khz": 100.0,
+      "region": "upstream",
+      "mode": "A0",
+      "reference_x_mm": 200.0,
+      "reliability": "conditional_model_window_agreement",
+      "accepted_variants": 2,
+      "tested_variants": 5,
+      "packet_peak_us": 43.865555104512325,
+      "sensitivity_min_us": 43.86172236503322,
+      "sensitivity_max_us": 43.86938784399143,
+      "group_delay_median_us": 18.741530922484735,
+      "group_delay_min_us": 18.741180693627093,
+      "group_delay_max_us": 18.741881151342373,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "coarse",
+      "frequency_khz": 100.0,
+      "region": "downstream",
+      "mode": "S0",
+      "reference_x_mm": 300.0,
+      "reliability": "unresolved",
+      "accepted_variants": 0,
+      "tested_variants": 6,
+      "packet_peak_us": null,
+      "sensitivity_min_us": null,
+      "sensitivity_max_us": null,
+      "group_delay_median_us": null,
+      "group_delay_min_us": null,
+      "group_delay_max_us": null,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "coarse",
+      "frequency_khz": 100.0,
+      "region": "downstream",
+      "mode": "A0",
+      "reference_x_mm": 300.0,
+      "reliability": "unresolved",
+      "accepted_variants": 0,
+      "tested_variants": 6,
+      "packet_peak_us": null,
+      "sensitivity_min_us": null,
+      "sensitivity_max_us": null,
+      "group_delay_median_us": null,
+      "group_delay_min_us": null,
+      "group_delay_max_us": null,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "coarse",
+      "frequency_khz": 150.0,
+      "region": "upstream",
+      "mode": "S0",
+      "reference_x_mm": 200.0,
+      "reliability": "conditional_model_window_agreement",
+      "accepted_variants": 4,
+      "tested_variants": 5,
+      "packet_peak_us": 25.970068803200636,
+      "sensitivity_min_us": 25.85617350834904,
+      "sensitivity_max_us": 26.146788401698103,
+      "group_delay_median_us": 9.388237517073883,
+      "group_delay_min_us": 9.198445671699389,
+      "group_delay_max_us": 9.594563733855923,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "coarse",
+      "frequency_khz": 150.0,
+      "region": "upstream",
+      "mode": "A0",
+      "reference_x_mm": 200.0,
+      "reliability": "conditional_model_window_agreement",
+      "accepted_variants": 4,
+      "tested_variants": 5,
+      "packet_peak_us": 33.69862841776389,
+      "sensitivity_min_us": 33.697330350650795,
+      "sensitivity_max_us": 33.69991834009791,
+      "group_delay_median_us": 16.979419609504543,
+      "group_delay_min_us": 16.975246986078897,
+      "group_delay_max_us": 16.979900978798298,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "coarse",
+      "frequency_khz": 150.0,
+      "region": "downstream",
+      "mode": "S0",
+      "reference_x_mm": 300.0,
+      "reliability": "unresolved",
+      "accepted_variants": 0,
+      "tested_variants": 6,
+      "packet_peak_us": null,
+      "sensitivity_min_us": null,
+      "sensitivity_max_us": null,
+      "group_delay_median_us": null,
+      "group_delay_min_us": null,
+      "group_delay_max_us": null,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "coarse",
+      "frequency_khz": 150.0,
+      "region": "downstream",
+      "mode": "A0",
+      "reference_x_mm": 300.0,
+      "reliability": "unresolved",
+      "accepted_variants": 0,
+      "tested_variants": 6,
+      "packet_peak_us": null,
+      "sensitivity_min_us": null,
+      "sensitivity_max_us": null,
+      "group_delay_median_us": null,
+      "group_delay_min_us": null,
+      "group_delay_max_us": null,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "coarse",
+      "frequency_khz": 200.0,
+      "region": "upstream",
+      "mode": "S0",
+      "reference_x_mm": 200.0,
+      "reliability": "conditional_model_window_agreement",
+      "accepted_variants": 4,
+      "tested_variants": 5,
+      "packet_peak_us": 22.042016714939134,
+      "sensitivity_min_us": 22.009572426495442,
+      "sensitivity_max_us": 22.097170362699412,
+      "group_delay_median_us": 9.486701194060561,
+      "group_delay_min_us": 9.467062479893796,
+      "group_delay_max_us": 9.58709773387517,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "coarse",
+      "frequency_khz": 200.0,
+      "region": "upstream",
+      "mode": "A0",
+      "reference_x_mm": 200.0,
+      "reliability": "conditional_model_window_agreement",
+      "accepted_variants": 4,
+      "tested_variants": 5,
+      "packet_peak_us": 28.730155151295342,
+      "sensitivity_min_us": 28.72556333691248,
+      "sensitivity_max_us": 28.732054507683003,
+      "group_delay_median_us": 16.17809998594914,
+      "group_delay_min_us": 16.112389135351634,
+      "group_delay_max_us": 16.18451690684161,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "coarse",
+      "frequency_khz": 200.0,
+      "region": "downstream",
+      "mode": "S0",
+      "reference_x_mm": 300.0,
+      "reliability": "unresolved",
+      "accepted_variants": 0,
+      "tested_variants": 6,
+      "packet_peak_us": null,
+      "sensitivity_min_us": null,
+      "sensitivity_max_us": null,
+      "group_delay_median_us": null,
+      "group_delay_min_us": null,
+      "group_delay_max_us": null,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "coarse",
+      "frequency_khz": 200.0,
+      "region": "downstream",
+      "mode": "A0",
+      "reference_x_mm": 300.0,
+      "reliability": "unresolved",
+      "accepted_variants": 0,
+      "tested_variants": 6,
+      "packet_peak_us": null,
+      "sensitivity_min_us": null,
+      "sensitivity_max_us": null,
+      "group_delay_median_us": null,
+      "group_delay_min_us": null,
+      "group_delay_max_us": null,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "coarse",
+      "frequency_khz": 250.0,
+      "region": "upstream",
+      "mode": "S0",
+      "reference_x_mm": 200.0,
+      "reliability": "conditional_model_window_agreement",
+      "accepted_variants": 2,
+      "tested_variants": 5,
+      "packet_peak_us": 19.69685404558321,
+      "sensitivity_min_us": 19.69267919149206,
+      "sensitivity_max_us": 19.701028899674355,
+      "group_delay_median_us": 9.699804568319635,
+      "group_delay_min_us": 9.69819877587653,
+      "group_delay_max_us": 9.701410360762742,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "coarse",
+      "frequency_khz": 250.0,
+      "region": "upstream",
+      "mode": "A0",
+      "reference_x_mm": 200.0,
+      "reliability": "conditional_model_window_agreement",
+      "accepted_variants": 3,
+      "tested_variants": 5,
+      "packet_peak_us": 25.215878925700544,
+      "sensitivity_min_us": 25.21126009649309,
+      "sensitivity_max_us": 25.229273151689142,
+      "group_delay_median_us": 15.505464194012996,
+      "group_delay_min_us": 15.49746782644462,
+      "group_delay_max_us": 15.554638206885366,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "coarse",
+      "frequency_khz": 250.0,
+      "region": "downstream",
+      "mode": "S0",
+      "reference_x_mm": 300.0,
+      "reliability": "unresolved",
+      "accepted_variants": 0,
+      "tested_variants": 6,
+      "packet_peak_us": null,
+      "sensitivity_min_us": null,
+      "sensitivity_max_us": null,
+      "group_delay_median_us": null,
+      "group_delay_min_us": null,
+      "group_delay_max_us": null,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "coarse",
+      "frequency_khz": 250.0,
+      "region": "downstream",
+      "mode": "A0",
+      "reference_x_mm": 300.0,
+      "reliability": "tentative_single_variant",
+      "accepted_variants": 1,
+      "tested_variants": 6,
+      "packet_peak_us": 57.63486457566793,
+      "sensitivity_min_us": 57.63486457566793,
+      "sensitivity_max_us": 57.63486457566793,
+      "group_delay_median_us": 47.549496809171856,
+      "group_delay_min_us": 47.549496809171856,
+      "group_delay_max_us": 47.549496809171856,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "coarse",
+      "frequency_khz": 300.0,
+      "region": "upstream",
+      "mode": "S0",
+      "reference_x_mm": 200.0,
+      "reliability": "tentative_single_variant",
+      "accepted_variants": 1,
+      "tested_variants": 5,
+      "packet_peak_us": 18.18816560564715,
+      "sensitivity_min_us": 18.18816560564715,
+      "sensitivity_max_us": 18.18816560564715,
+      "group_delay_median_us": 9.820751812937434,
+      "group_delay_min_us": 9.820751812937434,
+      "group_delay_max_us": 9.820751812937434,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "coarse",
+      "frequency_khz": 300.0,
+      "region": "upstream",
+      "mode": "A0",
+      "reference_x_mm": 200.0,
+      "reliability": "conditional_model_window_agreement",
+      "accepted_variants": 2,
+      "tested_variants": 5,
+      "packet_peak_us": 22.247279809985002,
+      "sensitivity_min_us": 22.246376625436074,
+      "sensitivity_max_us": 22.24818299453393,
+      "group_delay_median_us": 13.572644419795132,
+      "group_delay_min_us": 13.56824199287995,
+      "group_delay_max_us": 13.577046846710314,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "coarse",
+      "frequency_khz": 300.0,
+      "region": "downstream",
+      "mode": "S0",
+      "reference_x_mm": 300.0,
+      "reliability": "unresolved",
+      "accepted_variants": 0,
+      "tested_variants": 6,
+      "packet_peak_us": null,
+      "sensitivity_min_us": null,
+      "sensitivity_max_us": null,
+      "group_delay_median_us": null,
+      "group_delay_min_us": null,
+      "group_delay_max_us": null,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "coarse",
+      "frequency_khz": 300.0,
+      "region": "downstream",
+      "mode": "A0",
+      "reference_x_mm": 300.0,
+      "reliability": "unresolved",
+      "accepted_variants": 0,
+      "tested_variants": 6,
+      "packet_peak_us": null,
+      "sensitivity_min_us": null,
+      "sensitivity_max_us": null,
+      "group_delay_median_us": null,
+      "group_delay_min_us": null,
+      "group_delay_max_us": null,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 50.0,
+      "region": "upstream",
+      "mode": "S0",
+      "reference_x_mm": 200.0,
+      "reliability": "unresolved",
+      "accepted_variants": 0,
+      "tested_variants": 5,
+      "packet_peak_us": null,
+      "sensitivity_min_us": null,
+      "sensitivity_max_us": null,
+      "group_delay_median_us": null,
+      "group_delay_min_us": null,
+      "group_delay_max_us": null,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 50.0,
+      "region": "upstream",
+      "mode": "A0",
+      "reference_x_mm": 200.0,
+      "reliability": "tentative_single_variant",
+      "accepted_variants": 1,
+      "tested_variants": 5,
+      "packet_peak_us": 73.28732466716684,
+      "sensitivity_min_us": 73.28732466716684,
+      "sensitivity_max_us": 73.28732466716684,
+      "group_delay_median_us": 23.01996918490468,
+      "group_delay_min_us": 23.01996918490468,
+      "group_delay_max_us": 23.01996918490468,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 50.0,
+      "region": "downstream",
+      "mode": "S0",
+      "reference_x_mm": 300.0,
+      "reliability": "unresolved",
+      "accepted_variants": 0,
+      "tested_variants": 6,
+      "packet_peak_us": null,
+      "sensitivity_min_us": null,
+      "sensitivity_max_us": null,
+      "group_delay_median_us": null,
+      "group_delay_min_us": null,
+      "group_delay_max_us": null,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 50.0,
+      "region": "downstream",
+      "mode": "A0",
+      "reference_x_mm": 300.0,
+      "reliability": "unresolved",
+      "accepted_variants": 0,
+      "tested_variants": 6,
+      "packet_peak_us": null,
+      "sensitivity_min_us": null,
+      "sensitivity_max_us": null,
+      "group_delay_median_us": null,
+      "group_delay_min_us": null,
+      "group_delay_max_us": null,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 100.0,
+      "region": "upstream",
+      "mode": "S0",
+      "reference_x_mm": 200.0,
+      "reliability": "conditional_model_window_agreement",
+      "accepted_variants": 3,
+      "tested_variants": 5,
+      "packet_peak_us": 34.19402562059974,
+      "sensitivity_min_us": 34.186880038195504,
+      "sensitivity_max_us": 34.45697046088651,
+      "group_delay_median_us": 9.104237225163228,
+      "group_delay_min_us": 9.086840545673532,
+      "group_delay_max_us": 9.258642993266598,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 100.0,
+      "region": "upstream",
+      "mode": "A0",
+      "reference_x_mm": 200.0,
+      "reliability": "conditional_model_window_agreement",
+      "accepted_variants": 3,
+      "tested_variants": 5,
+      "packet_peak_us": 44.11294256387852,
+      "sensitivity_min_us": 44.10916914326086,
+      "sensitivity_max_us": 44.11634686603328,
+      "group_delay_median_us": 19.010539701041193,
+      "group_delay_min_us": 19.00785161324585,
+      "group_delay_max_us": 19.01705708234541,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 100.0,
+      "region": "downstream",
+      "mode": "S0",
+      "reference_x_mm": 300.0,
+      "reliability": "unresolved",
+      "accepted_variants": 0,
+      "tested_variants": 6,
+      "packet_peak_us": null,
+      "sensitivity_min_us": null,
+      "sensitivity_max_us": null,
+      "group_delay_median_us": null,
+      "group_delay_min_us": null,
+      "group_delay_max_us": null,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 100.0,
+      "region": "downstream",
+      "mode": "A0",
+      "reference_x_mm": 300.0,
+      "reliability": "unresolved",
+      "accepted_variants": 0,
+      "tested_variants": 6,
+      "packet_peak_us": null,
+      "sensitivity_min_us": null,
+      "sensitivity_max_us": null,
+      "group_delay_median_us": null,
+      "group_delay_min_us": null,
+      "group_delay_max_us": null,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 150.0,
+      "region": "upstream",
+      "mode": "S0",
+      "reference_x_mm": 200.0,
+      "reliability": "conditional_model_window_agreement",
+      "accepted_variants": 3,
+      "tested_variants": 5,
+      "packet_peak_us": 26.058282232207162,
+      "sensitivity_min_us": 26.05288701632725,
+      "sensitivity_max_us": 26.16094404501767,
+      "group_delay_median_us": 9.5401522714,
+      "group_delay_min_us": 9.534742109374397,
+      "group_delay_max_us": 9.617439677079942,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 150.0,
+      "region": "upstream",
+      "mode": "A0",
+      "reference_x_mm": 200.0,
+      "reliability": "conditional_model_window_agreement",
+      "accepted_variants": 3,
+      "tested_variants": 5,
+      "packet_peak_us": 34.09420162555907,
+      "sensitivity_min_us": 34.09345335804579,
+      "sensitivity_max_us": 34.094469123198145,
+      "group_delay_median_us": 17.354144427233926,
+      "group_delay_min_us": 17.350133451758364,
+      "group_delay_max_us": 17.35537099794632,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 150.0,
+      "region": "downstream",
+      "mode": "S0",
+      "reference_x_mm": 300.0,
+      "reliability": "unresolved",
+      "accepted_variants": 0,
+      "tested_variants": 6,
+      "packet_peak_us": null,
+      "sensitivity_min_us": null,
+      "sensitivity_max_us": null,
+      "group_delay_median_us": null,
+      "group_delay_min_us": null,
+      "group_delay_max_us": null,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 150.0,
+      "region": "downstream",
+      "mode": "A0",
+      "reference_x_mm": 300.0,
+      "reliability": "unresolved",
+      "accepted_variants": 0,
+      "tested_variants": 6,
+      "packet_peak_us": null,
+      "sensitivity_min_us": null,
+      "sensitivity_max_us": null,
+      "group_delay_median_us": null,
+      "group_delay_min_us": null,
+      "group_delay_max_us": null,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 200.0,
+      "region": "upstream",
+      "mode": "S0",
+      "reference_x_mm": 200.0,
+      "reliability": "conditional_model_window_agreement",
+      "accepted_variants": 2,
+      "tested_variants": 5,
+      "packet_peak_us": 22.02862565521572,
+      "sensitivity_min_us": 22.020011714629675,
+      "sensitivity_max_us": 22.037239595801765,
+      "group_delay_median_us": 9.462779292339729,
+      "group_delay_min_us": 9.456087377623595,
+      "group_delay_max_us": 9.46947120705586,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 200.0,
+      "region": "upstream",
+      "mode": "A0",
+      "reference_x_mm": 200.0,
+      "reliability": "conditional_model_window_agreement",
+      "accepted_variants": 2,
+      "tested_variants": 5,
+      "packet_peak_us": 29.06688375568879,
+      "sensitivity_min_us": 29.064932593060217,
+      "sensitivity_max_us": 29.06883491831736,
+      "group_delay_median_us": 16.526634814864316,
+      "group_delay_min_us": 16.52418568340864,
+      "group_delay_max_us": 16.52908394631999,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 200.0,
+      "region": "downstream",
+      "mode": "S0",
+      "reference_x_mm": 300.0,
+      "reliability": "tentative_single_variant",
+      "accepted_variants": 1,
+      "tested_variants": 6,
+      "packet_peak_us": 41.427922132032954,
+      "sensitivity_min_us": 41.427922132032954,
+      "sensitivity_max_us": 41.427922132032954,
+      "group_delay_median_us": 29.934450900800048,
+      "group_delay_min_us": 29.934450900800048,
+      "group_delay_max_us": 29.934450900800048,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 200.0,
+      "region": "downstream",
+      "mode": "A0",
+      "reference_x_mm": 300.0,
+      "reliability": "tentative_single_variant",
+      "accepted_variants": 1,
+      "tested_variants": 6,
+      "packet_peak_us": 63.660281176702334,
+      "sensitivity_min_us": 63.660281176702334,
+      "sensitivity_max_us": 63.660281176702334,
+      "group_delay_median_us": 51.12747450779989,
+      "group_delay_min_us": 51.12747450779989,
+      "group_delay_max_us": 51.12747450779989,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 250.0,
+      "region": "upstream",
+      "mode": "S0",
+      "reference_x_mm": 200.0,
+      "reliability": "conditional_model_window_agreement",
+      "accepted_variants": 3,
+      "tested_variants": 5,
+      "packet_peak_us": 19.71104695154233,
+      "sensitivity_min_us": 19.701406353265178,
+      "sensitivity_max_us": 19.7802942922935,
+      "group_delay_median_us": 9.707288914808563,
+      "group_delay_min_us": 9.700578110432446,
+      "group_delay_max_us": 9.74072966657872,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 250.0,
+      "region": "upstream",
+      "mode": "A0",
+      "reference_x_mm": 200.0,
+      "reliability": "conditional_model_window_agreement",
+      "accepted_variants": 3,
+      "tested_variants": 5,
+      "packet_peak_us": 26.07906107971885,
+      "sensitivity_min_us": 26.066369154291742,
+      "sensitivity_max_us": 26.08226606705293,
+      "group_delay_median_us": 16.04150717102747,
+      "group_delay_min_us": 16.021465853182402,
+      "group_delay_max_us": 16.042022129614782,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 250.0,
+      "region": "downstream",
+      "mode": "S0",
+      "reference_x_mm": 300.0,
+      "reliability": "unresolved",
+      "accepted_variants": 0,
+      "tested_variants": 6,
+      "packet_peak_us": null,
+      "sensitivity_min_us": null,
+      "sensitivity_max_us": null,
+      "group_delay_median_us": null,
+      "group_delay_min_us": null,
+      "group_delay_max_us": null,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 250.0,
+      "region": "downstream",
+      "mode": "A0",
+      "reference_x_mm": 300.0,
+      "reliability": "unresolved",
+      "accepted_variants": 0,
+      "tested_variants": 6,
+      "packet_peak_us": null,
+      "sensitivity_min_us": null,
+      "sensitivity_max_us": null,
+      "group_delay_median_us": null,
+      "group_delay_min_us": null,
+      "group_delay_max_us": null,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 300.0,
+      "region": "upstream",
+      "mode": "S0",
+      "reference_x_mm": 200.0,
+      "reliability": "conditional_model_window_agreement",
+      "accepted_variants": 3,
+      "tested_variants": 5,
+      "packet_peak_us": 18.248023915266906,
+      "sensitivity_min_us": 18.239330098578247,
+      "sensitivity_max_us": 18.252721225285892,
+      "group_delay_median_us": 9.881719087516265,
+      "group_delay_min_us": 9.872096396671584,
+      "group_delay_max_us": 9.888578882783333,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 300.0,
+      "region": "upstream",
+      "mode": "A0",
+      "reference_x_mm": 200.0,
+      "reliability": "conditional_model_window_agreement",
+      "accepted_variants": 3,
+      "tested_variants": 5,
+      "packet_peak_us": 24.114674103676172,
+      "sensitivity_min_us": 24.101549444641883,
+      "sensitivity_max_us": 24.1162089575134,
+      "group_delay_median_us": 15.721964964345023,
+      "group_delay_min_us": 15.712056187109692,
+      "group_delay_max_us": 15.723920680054736,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 300.0,
+      "region": "downstream",
+      "mode": "S0",
+      "reference_x_mm": 300.0,
+      "reliability": "tentative_single_variant",
+      "accepted_variants": 1,
+      "tested_variants": 6,
+      "packet_peak_us": 38.00580497731099,
+      "sensitivity_min_us": 38.00580497731099,
+      "sensitivity_max_us": 38.00580497731099,
+      "group_delay_median_us": 30.00573357892945,
+      "group_delay_min_us": 30.00573357892945,
+      "group_delay_max_us": 30.00573357892945,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 300.0,
+      "region": "downstream",
+      "mode": "A0",
+      "reference_x_mm": 300.0,
+      "reliability": "conditional_model_window_agreement",
+      "accepted_variants": 2,
+      "tested_variants": 6,
+      "packet_peak_us": 56.6696459091641,
+      "sensitivity_min_us": 56.669143356673366,
+      "sensitivity_max_us": 56.67014846165484,
+      "group_delay_median_us": 48.17926617828786,
+      "group_delay_min_us": 48.178867397743474,
+      "group_delay_max_us": 48.17966495883224,
+      "uncertainty": "Model/window/aperture sensitivity range only; no calibrated total-error confidence interval",
+      "event": "Local component envelope maximum; not a wavefront or a unique scattering path"
+    }
+  ],
+  "voltage": [
+    {
+      "mesh": "coarse",
+      "frequency_khz": 50.0,
+      "receiver_x_mm": 350.0,
+      "S0_arrival_us": null,
+      "A0_arrival_us": null,
+      "reliability": "unidentifiable_scalar_mixture_without_qualified_PZT_modal_transfer",
+      "composite_envelope_peak_us": 147.51783871928154,
+      "composite_peak_status": "interior_peak",
+      "composite_packet_clipped": false,
+      "composite_multiple_packets": false,
+      "composite_group_delay_us": 95.56456357694576,
+      "group_delay_conditional_95_halfwidth_us": 4.7852732761787715,
+      "voltage_dt_ns": 5.9523809523809526
+    },
+    {
+      "mesh": "coarse",
+      "frequency_khz": 100.0,
+      "receiver_x_mm": 350.0,
+      "S0_arrival_us": null,
+      "A0_arrival_us": null,
+      "reliability": "unidentifiable_scalar_mixture_without_qualified_PZT_modal_transfer",
+      "composite_envelope_peak_us": 222.0774871652247,
+      "composite_peak_status": "interior_peak",
+      "composite_packet_clipped": false,
+      "composite_multiple_packets": true,
+      "composite_group_delay_us": -39.637350366978794,
+      "group_delay_conditional_95_halfwidth_us": 22.087740269518523,
+      "voltage_dt_ns": 5.9523809523809526
+    },
+    {
+      "mesh": "coarse",
+      "frequency_khz": 150.0,
+      "receiver_x_mm": 350.0,
+      "S0_arrival_us": null,
+      "A0_arrival_us": null,
+      "reliability": "unidentifiable_scalar_mixture_without_qualified_PZT_modal_transfer",
+      "composite_envelope_peak_us": 261.6479079914098,
+      "composite_peak_status": "interior_peak",
+      "composite_packet_clipped": false,
+      "composite_multiple_packets": true,
+      "composite_group_delay_us": -69.29108686543928,
+      "group_delay_conditional_95_halfwidth_us": 7.033390855098377,
+      "voltage_dt_ns": 5.9523809523809526
+    },
+    {
+      "mesh": "coarse",
+      "frequency_khz": 200.0,
+      "receiver_x_mm": 350.0,
+      "S0_arrival_us": null,
+      "A0_arrival_us": null,
+      "reliability": "unidentifiable_scalar_mixture_without_qualified_PZT_modal_transfer",
+      "composite_envelope_peak_us": 241.96437367679093,
+      "composite_peak_status": "interior_peak",
+      "composite_packet_clipped": false,
+      "composite_multiple_packets": true,
+      "composite_group_delay_us": -58.216031527548814,
+      "group_delay_conditional_95_halfwidth_us": 5.095374305126508,
+      "voltage_dt_ns": 5.9523809523809526
+    },
+    {
+      "mesh": "coarse",
+      "frequency_khz": 250.0,
+      "receiver_x_mm": 350.0,
+      "S0_arrival_us": null,
+      "A0_arrival_us": null,
+      "reliability": "unidentifiable_scalar_mixture_without_qualified_PZT_modal_transfer",
+      "composite_envelope_peak_us": 239.8389422806047,
+      "composite_peak_status": "interior_peak",
+      "composite_packet_clipped": false,
+      "composite_multiple_packets": true,
+      "composite_group_delay_us": -29.91615329020279,
+      "group_delay_conditional_95_halfwidth_us": 7.497208742685409,
+      "voltage_dt_ns": 5.9523809523809526
+    },
+    {
+      "mesh": "coarse",
+      "frequency_khz": 300.0,
+      "receiver_x_mm": 350.0,
+      "S0_arrival_us": null,
+      "A0_arrival_us": null,
+      "reliability": "unidentifiable_scalar_mixture_without_qualified_PZT_modal_transfer",
+      "composite_envelope_peak_us": 106.66814952410789,
+      "composite_peak_status": "interior_peak",
+      "composite_packet_clipped": false,
+      "composite_multiple_packets": false,
+      "composite_group_delay_us": 18.98826756952215,
+      "group_delay_conditional_95_halfwidth_us": 4.158078255426395,
+      "voltage_dt_ns": 5.9523809523809526
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 50.0,
+      "receiver_x_mm": 350.0,
+      "S0_arrival_us": null,
+      "A0_arrival_us": null,
+      "reliability": "unidentifiable_scalar_mixture_without_qualified_PZT_modal_transfer",
+      "composite_envelope_peak_us": 350.0,
+      "composite_peak_status": "boundary_peak",
+      "composite_packet_clipped": true,
+      "composite_multiple_packets": true,
+      "composite_group_delay_us": 95.93251467763,
+      "group_delay_conditional_95_halfwidth_us": 4.671011510219893,
+      "voltage_dt_ns": 5.9523809523809526
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 100.0,
+      "receiver_x_mm": 350.0,
+      "S0_arrival_us": null,
+      "A0_arrival_us": null,
+      "reliability": "unidentifiable_scalar_mixture_without_qualified_PZT_modal_transfer",
+      "composite_envelope_peak_us": 225.1488029814452,
+      "composite_peak_status": "interior_peak",
+      "composite_packet_clipped": false,
+      "composite_multiple_packets": true,
+      "composite_group_delay_us": -35.057014223119566,
+      "group_delay_conditional_95_halfwidth_us": 20.62778535218271,
+      "voltage_dt_ns": 5.9523809523809526
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 150.0,
+      "receiver_x_mm": 350.0,
+      "S0_arrival_us": null,
+      "A0_arrival_us": null,
+      "reliability": "unidentifiable_scalar_mixture_without_qualified_PZT_modal_transfer",
+      "composite_envelope_peak_us": 263.13670907648645,
+      "composite_peak_status": "interior_peak",
+      "composite_packet_clipped": false,
+      "composite_multiple_packets": false,
+      "composite_group_delay_us": -69.24442140994432,
+      "group_delay_conditional_95_halfwidth_us": 10.900224226403639,
+      "voltage_dt_ns": 5.9523809523809526
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 200.0,
+      "receiver_x_mm": 350.0,
+      "S0_arrival_us": null,
+      "A0_arrival_us": null,
+      "reliability": "unidentifiable_scalar_mixture_without_qualified_PZT_modal_transfer",
+      "composite_envelope_peak_us": 248.02359741545467,
+      "composite_peak_status": "interior_peak",
+      "composite_packet_clipped": false,
+      "composite_multiple_packets": true,
+      "composite_group_delay_us": -55.375604372149304,
+      "group_delay_conditional_95_halfwidth_us": 7.20909094584008,
+      "voltage_dt_ns": 5.9523809523809526
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 250.0,
+      "receiver_x_mm": 350.0,
+      "S0_arrival_us": null,
+      "A0_arrival_us": null,
+      "reliability": "unidentifiable_scalar_mixture_without_qualified_PZT_modal_transfer",
+      "composite_envelope_peak_us": 238.6773102755006,
+      "composite_peak_status": "interior_peak",
+      "composite_packet_clipped": false,
+      "composite_multiple_packets": true,
+      "composite_group_delay_us": 15.299586494959383,
+      "group_delay_conditional_95_halfwidth_us": 15.373563566358202,
+      "voltage_dt_ns": 5.9523809523809526
+    },
+    {
+      "mesh": "fine",
+      "frequency_khz": 300.0,
+      "receiver_x_mm": 350.0,
+      "S0_arrival_us": null,
+      "A0_arrival_us": null,
+      "reliability": "unidentifiable_scalar_mixture_without_qualified_PZT_modal_transfer",
+      "composite_envelope_peak_us": 107.5457849643105,
+      "composite_peak_status": "interior_peak",
+      "composite_packet_clipped": false,
+      "composite_multiple_packets": false,
+      "composite_group_delay_us": 51.57698996896808,
+      "group_delay_conditional_95_halfwidth_us": 6.847341181875986,
+      "voltage_dt_ns": 5.9523809523809526
+    }
+  ],
+  "spectral_benchmark": [
+    {
+      "method": "fixed_polarization_spatial_fit",
+      "trials": 288,
+      "strong_mode_median_abs_k_error_rad_m": 0.016205087407911378,
+      "false_identification_rate": 0.0,
+      "strong_mode_identification_rate": 1.0,
+      "conditional_interval_coverage": null,
+      "median_runtime_s": 0.04622010001912713
+    },
+    {
+      "method": "free_numerical_branch_fit",
+      "trials": 288,
+      "strong_mode_median_abs_k_error_rad_m": 0.07791696542760462,
+      "false_identification_rate": 0.0,
+      "strong_mode_identification_rate": 0.9583333333333334,
+      "conditional_interval_coverage": 0.9583333333333334,
+      "median_runtime_s": 0.07520820002537221
+    },
+    {
+      "method": "nonuniform_fk_peak",
+      "trials": 288,
+      "strong_mode_median_abs_k_error_rad_m": 2.9462967646726383,
+      "false_identification_rate": 0.0,
+      "strong_mode_identification_rate": 0.0,
+      "conditional_interval_coverage": null,
+      "median_runtime_s": 0.0013001000043004751
+    }
+  ],
+  "timing_benchmark": [
+    {
+      "method": "CWT_carrier_ridge",
+      "trials": 96,
+      "missing_estimates": 0,
+      "median_absolute_error_us": 2.34017110231568,
+      "systematic_mean_bias_us": 12.098607826576073,
+      "p95_absolute_error_us": 89.99283451613971,
+      "conditional_noise_interval_coverage": 0.16666666666666666,
+      "interval_trials": 24,
+      "median_runtime_ms": 0.5738000036217272
+    },
+    {
+      "method": "dispersion_matched_filter",
+      "trials": 96,
+      "missing_estimates": 0,
+      "median_absolute_error_us": 0.8422357607721005,
+      "systematic_mean_bias_us": -3.1750577923614753,
+      "p95_absolute_error_us": 16.445886103172434,
+      "conditional_noise_interval_coverage": 0.16666666666666666,
+      "interval_trials": 24,
+      "median_runtime_ms": 3.769350005313754
+    },
+    {
+      "method": "dispersion_matching_pursuit",
+      "trials": 96,
+      "missing_estimates": 4,
+      "median_absolute_error_us": 1.2346406247748352,
+      "systematic_mean_bias_us": -5.848411069723867,
+      "p95_absolute_error_us": 21.306151600601478,
+      "conditional_noise_interval_coverage": null,
+      "interval_trials": 0,
+      "median_runtime_ms": 67.31155002489686
+    },
+    {
+      "method": "raw_envelope",
+      "trials": 96,
+      "missing_estimates": 0,
+      "median_absolute_error_us": 2.3639074199696606,
+      "systematic_mean_bias_us": 4.141788391820991,
+      "p95_absolute_error_us": 59.53349552577371,
+      "conditional_noise_interval_coverage": 0.3333333333333333,
+      "interval_trials": 24,
+      "median_runtime_ms": 0.7710999925620854
+    }
+  ],
+  "controls_summary": {
+    "absence_trials": 96,
+    "false_identifications": 0,
+    "present_mode_identifications": 92,
+    "combined_max_arrival_error_s": 6.3217931210732075e-09,
+    "maximum_profile_traction_relative": 4.238130901582921e-13,
+    "maximum_profile_navier_relative": 2.5272083408753326e-13,
+    "maximum_SAFE_frequency_relative_error": 2.3283064365386963e-10
+  },
+  "combined_accepted": 8,
+  "combined_trials": 12,
+  "combined_max_accepted_arrival_error_ns": 5.307308305448142,
+  "combined_waveform_error_range": [
+    0.006244981676941971,
+    0.009538620851584818
+  ],
+  "component_checks": [
+    {
+      "frequency_hz": 50000,
+      "mode": "S0",
+      "actual_numerical_frequency_hz": 50000.02062864521,
+      "k_error_rad_m": 7.53427542576901e-09,
+      "status": "conditional_mode",
+      "eigen_residual": 2.766727376623776e-12
+    },
+    {
+      "frequency_hz": 50000,
+      "mode": "A0",
+      "actual_numerical_frequency_hz": 50083.818125622434,
+      "k_error_rad_m": 1.198827703774441e-10,
+      "status": "conditional_mode",
+      "eigen_residual": 1.1446458782473944e-12
+    },
+    {
+      "frequency_hz": 100000,
+      "mode": "S0",
+      "actual_numerical_frequency_hz": 100000.66234949556,
+      "k_error_rad_m": 2.914097763095924e-08,
+      "status": "conditional_mode",
+      "eigen_residual": 3.1270388354871603e-13
+    },
+    {
+      "frequency_hz": 100000,
+      "mode": "A0",
+      "actual_numerical_frequency_hz": 100414.5569985252,
+      "k_error_rad_m": 5.236756805970799e-09,
+      "status": "conditional_mode",
+      "eigen_residual": 3.771757971735055e-13
+    },
+    {
+      "frequency_hz": 150000,
+      "mode": "S0",
+      "actual_numerical_frequency_hz": 150005.05932297165,
+      "k_error_rad_m": -1.4779288903810084e-11,
+      "status": "conditional_mode",
+      "eigen_residual": 1.9391658656255422e-13
+    },
+    {
+      "frequency_hz": 150000,
+      "mode": "A0",
+      "actual_numerical_frequency_hz": 151148.86629054038,
+      "k_error_rad_m": 2.1568735064647626e-07,
+      "status": "conditional_mode",
+      "eigen_residual": 1.442103488354568e-13
+    },
+    {
+      "frequency_hz": 200000,
+      "mode": "S0",
+      "actual_numerical_frequency_hz": 200021.50723062595,
+      "k_error_rad_m": -1.496687218605075e-09,
+      "status": "conditional_mode",
+      "eigen_residual": 1.2900731485842484e-13
+    },
+    {
+      "frequency_hz": 200000,
+      "mode": "A0",
+      "actual_numerical_frequency_hz": 202492.23518892413,
+      "k_error_rad_m": 1.1522099612193415e-06,
+      "status": "conditional_mode",
+      "eigen_residual": 1.6557318825314935e-13
+    },
+    {
+      "frequency_hz": 250000,
+      "mode": "S0",
+      "actual_numerical_frequency_hz": 250066.44123996052,
+      "k_error_rad_m": 2.0486197627178626e-08,
+      "status": "conditional_mode",
+      "eigen_residual": 1.0053363314853301e-13
+    },
+    {
+      "frequency_hz": 250000,
+      "mode": "A0",
+      "actual_numerical_frequency_hz": 254697.06067074687,
+      "k_error_rad_m": 1.7676443349046167e-06,
+      "status": "conditional_mode",
+      "eigen_residual": 7.402664233574867e-14
+    },
+    {
+      "frequency_hz": 300000,
+      "mode": "S0",
+      "actual_numerical_frequency_hz": 300168.08136685484,
+      "k_error_rad_m": 1.481681692894199e-07,
+      "status": "conditional_mode",
+      "eigen_residual": 6.331123880602224e-14
+    },
+    {
+      "frequency_hz": 300000,
+      "mode": "A0",
+      "actual_numerical_frequency_hz": 308057.5426397221,
+      "k_error_rad_m": -1.3873560533284035e-05,
+      "status": "conditional_mode",
+      "eigen_residual": 5.010924400217482e-14
+    }
+  ],
+  "adaptive_fk_median_present_waveform_error": 0.016291299444854274,
+  "adaptive_fk_absent_leakage_p95": 0.01827084073433346,
+  "adversarial": [
+    {
+      "frequency_hz": 50000,
+      "case": "SH_only",
+      "true_modes": [],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [],
+      "aperture_m": 0.05190019491109277,
+      "runtime_s": 0.05203279992565513
+    },
+    {
+      "frequency_hz": 50000,
+      "case": "evanescent_only",
+      "true_modes": [],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [],
+      "aperture_m": 0.05190019491109277,
+      "runtime_s": 0.05823319999035448
+    },
+    {
+      "frequency_hz": 50000,
+      "case": "S0_plus_SH",
+      "true_modes": [
+        "S0"
+      ],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [
+        "S0"
+      ],
+      "aperture_m": 0.05190019491109277,
+      "runtime_s": 0.027687199995853007
+    },
+    {
+      "frequency_hz": 50000,
+      "case": "oblique_A0",
+      "true_modes": [
+        "A0"
+      ],
+      "accepted_modes": [
+        "A0"
+      ],
+      "false_identifications": [],
+      "missed_identifications": [],
+      "aperture_m": 0.05190019491109277,
+      "runtime_s": 0.020809699897654355
+    },
+    {
+      "frequency_hz": 50000,
+      "case": "short_aperture",
+      "true_modes": [
+        "S0",
+        "A0"
+      ],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [
+        "S0",
+        "A0"
+      ],
+      "aperture_m": 0.005190019491109282,
+      "runtime_s": 0.018633800093084574
+    },
+    {
+      "frequency_hz": 50000,
+      "case": "noise_only",
+      "true_modes": [],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [],
+      "aperture_m": 0.05190019491109277,
+      "runtime_s": 0.0617795999860391
+    },
+    {
+      "frequency_hz": 100000,
+      "case": "SH_only",
+      "true_modes": [],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [],
+      "aperture_m": 0.058052376918795445,
+      "runtime_s": 0.04790609993506223
+    },
+    {
+      "frequency_hz": 100000,
+      "case": "evanescent_only",
+      "true_modes": [],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [],
+      "aperture_m": 0.058052376918795445,
+      "runtime_s": 0.02672079997137189
+    },
+    {
+      "frequency_hz": 100000,
+      "case": "S0_plus_SH",
+      "true_modes": [
+        "S0"
+      ],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [
+        "S0"
+      ],
+      "aperture_m": 0.058052376918795445,
+      "runtime_s": 0.025517000001855195
+    },
+    {
+      "frequency_hz": 100000,
+      "case": "oblique_A0",
+      "true_modes": [
+        "A0"
+      ],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [
+        "A0"
+      ],
+      "aperture_m": 0.058052376918795445,
+      "runtime_s": 0.045548300025984645
+    },
+    {
+      "frequency_hz": 100000,
+      "case": "short_aperture",
+      "true_modes": [
+        "S0",
+        "A0"
+      ],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [
+        "S0",
+        "A0"
+      ],
+      "aperture_m": 0.0058052376918795445,
+      "runtime_s": 0.027708600042387843
+    },
+    {
+      "frequency_hz": 100000,
+      "case": "noise_only",
+      "true_modes": [],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [],
+      "aperture_m": 0.058052376918795445,
+      "runtime_s": 0.03305159998126328
+    },
+    {
+      "frequency_hz": 150000,
+      "case": "SH_only",
+      "true_modes": [],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [],
+      "aperture_m": 0.05925768317682664,
+      "runtime_s": 0.07166860008146614
+    },
+    {
+      "frequency_hz": 150000,
+      "case": "evanescent_only",
+      "true_modes": [],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [],
+      "aperture_m": 0.05925768317682664,
+      "runtime_s": 0.05305220000445843
+    },
+    {
+      "frequency_hz": 150000,
+      "case": "S0_plus_SH",
+      "true_modes": [
+        "S0"
+      ],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [
+        "S0"
+      ],
+      "aperture_m": 0.05925768317682664,
+      "runtime_s": 0.06007479992695153
+    },
+    {
+      "frequency_hz": 150000,
+      "case": "oblique_A0",
+      "true_modes": [
+        "A0"
+      ],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [
+        "A0"
+      ],
+      "aperture_m": 0.05925768317682664,
+      "runtime_s": 0.027526400052011013
+    },
+    {
+      "frequency_hz": 150000,
+      "case": "short_aperture",
+      "true_modes": [
+        "S0",
+        "A0"
+      ],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [
+        "S0",
+        "A0"
+      ],
+      "aperture_m": 0.005925768317682656,
+      "runtime_s": 0.02631920005660504
+    },
+    {
+      "frequency_hz": 150000,
+      "case": "noise_only",
+      "true_modes": [],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [],
+      "aperture_m": 0.05925768317682664,
+      "runtime_s": 0.076727099949494
+    },
+    {
+      "frequency_hz": 200000,
+      "case": "SH_only",
+      "true_modes": [],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [],
+      "aperture_m": 0.057034354048289465,
+      "runtime_s": 0.052418600069358945
+    },
+    {
+      "frequency_hz": 200000,
+      "case": "evanescent_only",
+      "true_modes": [],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [],
+      "aperture_m": 0.057034354048289465,
+      "runtime_s": 0.04208609997294843
+    },
+    {
+      "frequency_hz": 200000,
+      "case": "S0_plus_SH",
+      "true_modes": [
+        "S0"
+      ],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [
+        "S0"
+      ],
+      "aperture_m": 0.057034354048289465,
+      "runtime_s": 0.022560000070370734
+    },
+    {
+      "frequency_hz": 200000,
+      "case": "oblique_A0",
+      "true_modes": [
+        "A0"
+      ],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [
+        "A0"
+      ],
+      "aperture_m": 0.057034354048289465,
+      "runtime_s": 0.05793639994226396
+    },
+    {
+      "frequency_hz": 200000,
+      "case": "short_aperture",
+      "true_modes": [
+        "S0",
+        "A0"
+      ],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [
+        "S0",
+        "A0"
+      ],
+      "aperture_m": 0.005703435404828927,
+      "runtime_s": 0.026638200040906668
+    },
+    {
+      "frequency_hz": 200000,
+      "case": "noise_only",
+      "true_modes": [],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [],
+      "aperture_m": 0.057034354048289465,
+      "runtime_s": 0.10333910002373159
+    },
+    {
+      "frequency_hz": 250000,
+      "case": "SH_only",
+      "true_modes": [],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [],
+      "aperture_m": 0.051090004395828115,
+      "runtime_s": 0.04494339996017516
+    },
+    {
+      "frequency_hz": 250000,
+      "case": "evanescent_only",
+      "true_modes": [],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [],
+      "aperture_m": 0.051090004395828115,
+      "runtime_s": 0.025970699964091182
+    },
+    {
+      "frequency_hz": 250000,
+      "case": "S0_plus_SH",
+      "true_modes": [
+        "S0"
+      ],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [
+        "S0"
+      ],
+      "aperture_m": 0.051090004395828115,
+      "runtime_s": 0.033729400020092726
+    },
+    {
+      "frequency_hz": 250000,
+      "case": "oblique_A0",
+      "true_modes": [
+        "A0"
+      ],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [
+        "A0"
+      ],
+      "aperture_m": 0.051090004395828115,
+      "runtime_s": 0.014403699897229671
+    },
+    {
+      "frequency_hz": 250000,
+      "case": "short_aperture",
+      "true_modes": [
+        "S0",
+        "A0"
+      ],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [
+        "S0",
+        "A0"
+      ],
+      "aperture_m": 0.005109000439582817,
+      "runtime_s": 0.021641099941916764
+    },
+    {
+      "frequency_hz": 250000,
+      "case": "noise_only",
+      "true_modes": [],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [],
+      "aperture_m": 0.051090004395828115,
+      "runtime_s": 0.04771219997201115
+    },
+    {
+      "frequency_hz": 300000,
+      "case": "SH_only",
+      "true_modes": [],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [],
+      "aperture_m": 0.058791875497036544,
+      "runtime_s": 0.0778709000442177
+    },
+    {
+      "frequency_hz": 300000,
+      "case": "evanescent_only",
+      "true_modes": [],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [],
+      "aperture_m": 0.058791875497036544,
+      "runtime_s": 0.07995209994260222
+    },
+    {
+      "frequency_hz": 300000,
+      "case": "S0_plus_SH",
+      "true_modes": [
+        "S0"
+      ],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [
+        "S0"
+      ],
+      "aperture_m": 0.058791875497036544,
+      "runtime_s": 0.02985559997614473
+    },
+    {
+      "frequency_hz": 300000,
+      "case": "oblique_A0",
+      "true_modes": [
+        "A0"
+      ],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [
+        "A0"
+      ],
+      "aperture_m": 0.058791875497036544,
+      "runtime_s": 0.02765249996446073
+    },
+    {
+      "frequency_hz": 300000,
+      "case": "short_aperture",
+      "true_modes": [
+        "S0",
+        "A0"
+      ],
+      "accepted_modes": [
+        "S0",
+        "A0"
+      ],
+      "false_identifications": [],
+      "missed_identifications": [],
+      "aperture_m": 0.005879187549703652,
+      "runtime_s": 0.01874049997422844
+    },
+    {
+      "frequency_hz": 300000,
+      "case": "noise_only",
+      "true_modes": [],
+      "accepted_modes": [],
+      "false_identifications": [],
+      "missed_identifications": [],
+      "aperture_m": 0.058791875497036544,
+      "runtime_s": 0.08697350008878857
+    }
+  ],
+  "adversarial_false_identifications": 0,
+  "additional_timing_controls": [
+    {
+      "frequency_hz": 50000,
+      "reflection": 0.0,
+      "overlap": false,
+      "seed": 0,
+      "true_packet_time_s": 7.99595089730814e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3135.8535083087113,
+        "delay_slope_s_m": 0.00031889244741516615,
+        "slope_95_interval": [
+          0.00027595812333412804,
+          0.0003608628887924453
+        ],
+        "residual_rms_s": 9.134646472159285e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 0.01156564784151981,
+      "ridge_time_error_s": 4.049102691859466e-08,
+      "track_runtime_s": 0.01279800001066178,
+      "ridge_runtime_s": 0.002137299976311624
+    },
+    {
+      "frequency_hz": 50000,
+      "reflection": 0.0,
+      "overlap": false,
+      "seed": 1,
+      "true_packet_time_s": 8.002458658587752e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3180.2317746199,
+        "delay_slope_s_m": 0.00031444249063246956,
+        "slope_95_interval": [
+          0.00028863129979861223,
+          0.0003506234597577693
+        ],
+        "residual_rms_s": 1.1372542737396136e-06,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 0.025881217619322605,
+      "ridge_time_error_s": -2.45865858775258e-08,
+      "track_runtime_s": 0.011341399978846312,
+      "ridge_runtime_s": 0.0020669000223279
+    },
+    {
+      "frequency_hz": 50000,
+      "reflection": 0.0,
+      "overlap": false,
+      "seed": 2,
+      "true_packet_time_s": 8.00361448001473e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3195.0659981741096,
+        "delay_slope_s_m": 0.00031298258019442224,
+        "slope_95_interval": [
+          0.0002923830558891717,
+          0.0003317043371494233
+        ],
+        "residual_rms_s": 9.157666319320697e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 0.030666451023906305,
+      "ridge_time_error_s": -3.614480014730692e-08,
+      "track_runtime_s": 0.011941100005060434,
+      "ridge_runtime_s": 0.0018125000642612576
+    },
+    {
+      "frequency_hz": 50000,
+      "reflection": 0.0,
+      "overlap": false,
+      "seed": 3,
+      "true_packet_time_s": 8.003519106027645e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3073.1245238035244,
+        "delay_slope_s_m": 0.00032540171810621155,
+        "slope_95_interval": [
+          0.0003011037152277643,
+          0.00036139447107911036
+        ],
+        "residual_rms_s": 8.071621021425109e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": -0.008669508450475982,
+      "ridge_time_error_s": -3.51910602764549e-08,
+      "track_runtime_s": 0.011459599947556853,
+      "ridge_runtime_s": 0.001791600021533668
+    },
+    {
+      "frequency_hz": 50000,
+      "reflection": 0.0,
+      "overlap": true,
+      "seed": 0,
+      "true_packet_time_s": 7.99595089730814e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": null,
+        "delay_slope_s_m": -7.65872602118843e-05,
+        "slope_95_interval": [
+          -0.0002259713632922439,
+          8.05734198633305e-05
+        ],
+        "residual_rms_s": 2.8600900622376526e-06,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": null,
+      "ridge_time_error_s": 1.165491026918595e-06,
+      "track_runtime_s": 0.011890299967490137,
+      "ridge_runtime_s": 0.0019260999979451299
+    },
+    {
+      "frequency_hz": 50000,
+      "reflection": 0.0,
+      "overlap": true,
+      "seed": 1,
+      "true_packet_time_s": 8.002458658587752e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": null,
+        "delay_slope_s_m": -5.540674926469587e-05,
+        "slope_95_interval": [
+          -0.0001530909496310734,
+          8.820467625944898e-05
+        ],
+        "residual_rms_s": 2.471891796509275e-06,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": null,
+      "ridge_time_error_s": 1.2254134141224775e-06,
+      "track_runtime_s": 0.011683199903927743,
+      "ridge_runtime_s": 0.001863999990746379
+    },
+    {
+      "frequency_hz": 50000,
+      "reflection": 0.0,
+      "overlap": true,
+      "seed": 2,
+      "true_packet_time_s": 8.00361448001473e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": null,
+        "delay_slope_s_m": -3.506647767406624e-05,
+        "slope_95_interval": [
+          -0.00014669652291975023,
+          8.9621178376762e-05
+        ],
+        "residual_rms_s": 2.603292451686248e-06,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": null,
+      "ridge_time_error_s": 1.2138551998526964e-06,
+      "track_runtime_s": 0.011983699980191886,
+      "ridge_runtime_s": 0.0017288000090047717
+    },
+    {
+      "frequency_hz": 50000,
+      "reflection": 0.0,
+      "overlap": true,
+      "seed": 3,
+      "true_packet_time_s": 8.003519106027645e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": null,
+        "delay_slope_s_m": -8.168252295231215e-05,
+        "slope_95_interval": [
+          -0.00019396683630894975,
+          5.5840453690158264e-05
+        ],
+        "residual_rms_s": 2.568957016585409e-06,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": null,
+      "ridge_time_error_s": 1.2148089397235484e-06,
+      "track_runtime_s": 0.011227899929508567,
+      "ridge_runtime_s": 0.0018427000613883138
+    },
+    {
+      "frequency_hz": 50000,
+      "reflection": 0.6,
+      "overlap": false,
+      "seed": 0,
+      "true_packet_time_s": 7.99595089730814e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3135.8549903337316,
+        "delay_slope_s_m": 0.00031889229670456655,
+        "slope_95_interval": [
+          0.00027595876997781326,
+          0.0003608633786368398
+        ],
+        "residual_rms_s": 9.134614436413008e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 0.011566125914106884,
+      "ridge_time_error_s": 4.049102691859466e-08,
+      "track_runtime_s": 0.011923499987460673,
+      "ridge_runtime_s": 0.0017299000173807144
+    },
+    {
+      "frequency_hz": 50000,
+      "reflection": 0.6,
+      "overlap": false,
+      "seed": 1,
+      "true_packet_time_s": 8.002458658587752e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3180.2322899105875,
+        "delay_slope_s_m": 0.00031444243968358523,
+        "slope_95_interval": [
+          0.0002886309823490889,
+          0.0003506252144547919
+        ],
+        "residual_rms_s": 1.1372482407206882e-06,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 0.025881383842125016,
+      "ridge_time_error_s": -2.45865858775258e-08,
+      "track_runtime_s": 0.011739699984900653,
+      "ridge_runtime_s": 0.0019378999713808298
+    },
+    {
+      "frequency_hz": 50000,
+      "reflection": 0.6,
+      "overlap": false,
+      "seed": 2,
+      "true_packet_time_s": 8.00361448001473e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3195.069543453768,
+        "delay_slope_s_m": 0.0003129822329059642,
+        "slope_95_interval": [
+          0.0002923837673221427,
+          0.0003317038723372933
+        ],
+        "residual_rms_s": 9.157558012970471e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 0.03066759466250568,
+      "ridge_time_error_s": -3.614480014730692e-08,
+      "track_runtime_s": 0.012577899964526296,
+      "ridge_runtime_s": 0.0018482999876141548
+    },
+    {
+      "frequency_hz": 50000,
+      "reflection": 0.6,
+      "overlap": false,
+      "seed": 3,
+      "true_packet_time_s": 8.003519106027645e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3073.124758390463,
+        "delay_slope_s_m": 0.00032540169326667563,
+        "slope_95_interval": [
+          0.0003011035186234101,
+          0.00036139431877963443
+        ],
+        "residual_rms_s": 8.071577949606859e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": -0.008669432777270059,
+      "ridge_time_error_s": -3.51910602764549e-08,
+      "track_runtime_s": 0.01292410003952682,
+      "ridge_runtime_s": 0.0018061000155285
+    },
+    {
+      "frequency_hz": 50000,
+      "reflection": 0.6,
+      "overlap": true,
+      "seed": 0,
+      "true_packet_time_s": 7.99595089730814e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 1784.5876779950931,
+        "delay_slope_s_m": 0.0005603535272211767,
+        "slope_95_interval": [
+          0.00028260560346270196,
+          0.003671761892993377
+        ],
+        "residual_rms_s": 6.282259112485289e-05,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": -0.42432655548545384,
+      "ridge_time_error_s": 1.165491026918595e-06,
+      "track_runtime_s": 0.012182999984361231,
+      "ridge_runtime_s": 0.0019341000588610768
+    },
+    {
+      "frequency_hz": 50000,
+      "reflection": 0.6,
+      "overlap": true,
+      "seed": 1,
+      "true_packet_time_s": 8.002458658587752e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 2103.7943064643637,
+        "delay_slope_s_m": 0.00047533164099136665,
+        "slope_95_interval": [
+          0.00021013784727000342,
+          0.0036008937074918468
+        ],
+        "residual_rms_s": 6.365585789818436e-05,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": -0.3213566753340762,
+      "ridge_time_error_s": 1.2254134141224775e-06,
+      "track_runtime_s": 0.011959499912336469,
+      "ridge_runtime_s": 0.0018518000142648816
+    },
+    {
+      "frequency_hz": 50000,
+      "reflection": 0.6,
+      "overlap": true,
+      "seed": 2,
+      "true_packet_time_s": 8.00361448001473e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 1356.265499686343,
+        "delay_slope_s_m": 0.0007373187626104661,
+        "slope_95_interval": [
+          0.00016058721985164187,
+          0.0036425417697956955
+        ],
+        "residual_rms_s": 5.972814082150512e-05,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": -0.5624950001011797,
+      "ridge_time_error_s": 1.2138551998526964e-06,
+      "track_runtime_s": 0.018845700076781213,
+      "ridge_runtime_s": 0.004233299987390637
+    },
+    {
+      "frequency_hz": 50000,
+      "reflection": 0.6,
+      "overlap": true,
+      "seed": 3,
+      "true_packet_time_s": 8.003519106027645e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 1818.862201175931,
+        "delay_slope_s_m": 0.000549794261133955,
+        "slope_95_interval": [
+          0.00014408016972762864,
+          0.0036747014421640743
+        ],
+        "residual_rms_s": 6.308251023737025e-05,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": -0.41327025768518355,
+      "ridge_time_error_s": 1.2148089397235484e-06,
+      "track_runtime_s": 0.02267600002232939,
+      "ridge_runtime_s": 0.004497100017033517
+    },
+    {
+      "frequency_hz": 150000,
+      "reflection": 0.0,
+      "overlap": false,
+      "seed": 0,
+      "true_packet_time_s": 7.997851200176871e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3074.701926299599,
+        "delay_slope_s_m": 0.00032523477851509954,
+        "slope_95_interval": [
+          0.0003088798615428681,
+          0.0003432183448568246
+        ],
+        "residual_rms_s": 4.974353984525113e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": -0.00816066893561318,
+      "ridge_time_error_s": 2.1487998231280235e-08,
+      "track_runtime_s": 0.014538699993863702,
+      "ridge_runtime_s": 0.0035783000057563186
+    },
+    {
+      "frequency_hz": 150000,
+      "reflection": 0.0,
+      "overlap": false,
+      "seed": 1,
+      "true_packet_time_s": 8.004676151897483e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3109.0266963073022,
+        "delay_slope_s_m": 0.0003216440698909837,
+        "slope_95_interval": [
+          0.0003125198403327741,
+          0.0003315294497400078
+        ],
+        "residual_rms_s": 5.901046684525933e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 0.0029118375184846723,
+      "ridge_time_error_s": -4.676151897483802e-08,
+      "track_runtime_s": 0.014382400084286928,
+      "ridge_runtime_s": 0.0033706999383866787
+    },
+    {
+      "frequency_hz": 150000,
+      "reflection": 0.0,
+      "overlap": false,
+      "seed": 2,
+      "true_packet_time_s": 8.003626263227657e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3115.3747478973655,
+        "delay_slope_s_m": 0.0003209886710017541,
+        "slope_95_interval": [
+          0.0003108945903626109,
+          0.0003307946208389413
+        ],
+        "residual_rms_s": 2.2608005515405794e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 0.004959596095924335,
+      "ridge_time_error_s": -3.626263227657399e-08,
+      "track_runtime_s": 0.014723700005561113,
+      "ridge_runtime_s": 0.0034224000992253423
+    },
+    {
+      "frequency_hz": 150000,
+      "reflection": 0.0,
+      "overlap": false,
+      "seed": 3,
+      "true_packet_time_s": 8.002276417581689e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3035.08925734798,
+        "delay_slope_s_m": 0.0003294796018202728,
+        "slope_95_interval": [
+          0.00031894758563291763,
+          0.00033903049347209986
+        ],
+        "residual_rms_s": 6.0594726149521e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": -0.0209389492425871,
+      "ridge_time_error_s": -2.2764175816898245e-08,
+      "track_runtime_s": 0.014795900089666247,
+      "ridge_runtime_s": 0.0031964000081643462
+    },
+    {
+      "frequency_hz": 150000,
+      "reflection": 0.0,
+      "overlap": true,
+      "seed": 0,
+      "true_packet_time_s": 7.997851200176871e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 5591.259361660053,
+        "delay_slope_s_m": 0.00017885058361934018,
+        "slope_95_interval": [
+          0.00013612900692949856,
+          0.0002250676179225352
+        ],
+        "residual_rms_s": 1.2319378836207003e-06,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 0.8036320521484044,
+      "ridge_time_error_s": 3.396487998231281e-06,
+      "track_runtime_s": 0.014878100017085671,
+      "ridge_runtime_s": 0.0031692999182268977
+    },
+    {
+      "frequency_hz": 150000,
+      "reflection": 0.0,
+      "overlap": true,
+      "seed": 1,
+      "true_packet_time_s": 8.004676151897483e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 5277.716177313191,
+        "delay_slope_s_m": 0.00018947589571008072,
+        "slope_95_interval": [
+          0.00013194206796238286,
+          0.00022920892757569857
+        ],
+        "residual_rms_s": 1.505936886794291e-06,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 0.7024890894558682,
+      "ridge_time_error_s": 3.3282384810251627e-06,
+      "track_runtime_s": 0.014737799996510148,
+      "ridge_runtime_s": 0.003317599999718368
+    },
+    {
+      "frequency_hz": 150000,
+      "reflection": 0.0,
+      "overlap": true,
+      "seed": 2,
+      "true_packet_time_s": 8.003626263227657e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 5609.145827814938,
+        "delay_slope_s_m": 0.00017828026417875348,
+        "slope_95_interval": [
+          0.00013466929834282058,
+          0.00022423259679024287
+        ],
+        "residual_rms_s": 1.2544100014790841e-06,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 0.8094018799403024,
+      "ridge_time_error_s": 3.3387373677234267e-06,
+      "track_runtime_s": 0.014979000086896122,
+      "ridge_runtime_s": 0.0032863999949768186
+    },
+    {
+      "frequency_hz": 150000,
+      "reflection": 0.0,
+      "overlap": true,
+      "seed": 3,
+      "true_packet_time_s": 8.002276417581689e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 5562.044705684633,
+        "delay_slope_s_m": 0.00017978999682939618,
+        "slope_95_interval": [
+          0.00012660391485940742,
+          0.00022185978528421434
+        ],
+        "residual_rms_s": 1.4298491700036917e-06,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 0.7942079695756881,
+      "ridge_time_error_s": 3.3522358241831025e-06,
+      "track_runtime_s": 0.014271499938331544,
+      "ridge_runtime_s": 0.003307800041511655
+    },
+    {
+      "frequency_hz": 150000,
+      "reflection": 0.6,
+      "overlap": false,
+      "seed": 0,
+      "true_packet_time_s": 7.997851200176871e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3074.701926299639,
+        "delay_slope_s_m": 0.0003252347785150953,
+        "slope_95_interval": [
+          0.0003088798615428735,
+          0.0003432183448568251
+        ],
+        "residual_rms_s": 4.974353984524256e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": -0.008160668935600301,
+      "ridge_time_error_s": 2.1487998231280235e-08,
+      "track_runtime_s": 0.014726800029166043,
+      "ridge_runtime_s": 0.003397700027562678
+    },
+    {
+      "frequency_hz": 150000,
+      "reflection": 0.6,
+      "overlap": false,
+      "seed": 1,
+      "true_packet_time_s": 8.004676151897483e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3109.026696307399,
+        "delay_slope_s_m": 0.00032164406989097365,
+        "slope_95_interval": [
+          0.0003125198403327889,
+          0.0003315294497400139
+        ],
+        "residual_rms_s": 5.90104668452982e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 0.0029118375185157586,
+      "ridge_time_error_s": -4.676151897483802e-08,
+      "track_runtime_s": 0.014107599970884621,
+      "ridge_runtime_s": 0.003293100045993924
+    },
+    {
+      "frequency_hz": 150000,
+      "reflection": 0.6,
+      "overlap": false,
+      "seed": 2,
+      "true_packet_time_s": 8.003626263227657e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3115.374747897351,
+        "delay_slope_s_m": 0.0003209886710017556,
+        "slope_95_interval": [
+          0.000310894590362788,
+          0.0003307946208389603
+        ],
+        "residual_rms_s": 2.260800551539942e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 0.004959596095919672,
+      "ridge_time_error_s": -3.626263227657399e-08,
+      "track_runtime_s": 0.014789999928325415,
+      "ridge_runtime_s": 0.003231000038795173
+    },
+    {
+      "frequency_hz": 150000,
+      "reflection": 0.6,
+      "overlap": false,
+      "seed": 3,
+      "true_packet_time_s": 8.002276417581689e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3035.089257348008,
+        "delay_slope_s_m": 0.0003294796018202698,
+        "slope_95_interval": [
+          0.0003189475856329151,
+          0.00033903049347210745
+        ],
+        "residual_rms_s": 6.059472614953026e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": -0.02093894924257811,
+      "ridge_time_error_s": -2.2764175816898245e-08,
+      "track_runtime_s": 0.014422800042666495,
+      "ridge_runtime_s": 0.003426700015552342
+    },
+    {
+      "frequency_hz": 150000,
+      "reflection": 0.6,
+      "overlap": true,
+      "seed": 0,
+      "true_packet_time_s": 7.997851200176871e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 5174.2164084042415,
+        "delay_slope_s_m": 0.00019326597905254718,
+        "slope_95_interval": [
+          0.000157060641022315,
+          0.0002355014591583752
+        ],
+        "residual_rms_s": 1.0833932278079144e-06,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 0.6691020672271746,
+      "ridge_time_error_s": 3.396487998231281e-06,
+      "track_runtime_s": 0.01477620005607605,
+      "ridge_runtime_s": 0.003491699928417802
+    },
+    {
+      "frequency_hz": 150000,
+      "reflection": 0.6,
+      "overlap": true,
+      "seed": 1,
+      "true_packet_time_s": 8.004676151897483e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 5013.401602192852,
+        "delay_slope_s_m": 0.00019946536889496385,
+        "slope_95_interval": [
+          0.00015460546237348478,
+          0.0002416766777168748
+        ],
+        "residual_rms_s": 1.2607931484720923e-06,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 0.6172263232880166,
+      "ridge_time_error_s": 3.3282384810251627e-06,
+      "track_runtime_s": 0.014783199992962182,
+      "ridge_runtime_s": 0.0033873000647872686
+    },
+    {
+      "frequency_hz": 150000,
+      "reflection": 0.6,
+      "overlap": true,
+      "seed": 2,
+      "true_packet_time_s": 8.003626263227657e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 5084.0294024775685,
+        "delay_slope_s_m": 0.00019669437779267683,
+        "slope_95_interval": [
+          0.0001480948484094326,
+          0.00023154267945096397
+        ],
+        "residual_rms_s": 1.0204423818477454e-06,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 0.6400094846701834,
+      "ridge_time_error_s": 3.3387373677234267e-06,
+      "track_runtime_s": 0.014670700067654252,
+      "ridge_runtime_s": 0.0034126999089494348
+    },
+    {
+      "frequency_hz": 150000,
+      "reflection": 0.6,
+      "overlap": true,
+      "seed": 3,
+      "true_packet_time_s": 8.002276417581689e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 5025.962808949444,
+        "delay_slope_s_m": 0.00019896685232516194,
+        "slope_95_interval": [
+          0.00014796242929626677,
+          0.00023421461005832913
+        ],
+        "residual_rms_s": 1.0383129747134308e-06,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 0.6212783254675625,
+      "ridge_time_error_s": 3.3522358241831025e-06,
+      "track_runtime_s": 0.014395000063814223,
+      "ridge_runtime_s": 0.0033147999783977866
+    },
+    {
+      "frequency_hz": 300000,
+      "reflection": 0.0,
+      "overlap": false,
+      "seed": 0,
+      "true_packet_time_s": 7.996830926534055e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3106.374523220733,
+        "delay_slope_s_m": 0.00032191868447439684,
+        "slope_95_interval": [
+          0.0003165731175672621,
+          0.0003269162073371957
+        ],
+        "residual_rms_s": 1.2458675693430502e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 0.0020562978131397625,
+      "ridge_time_error_s": 3.169073465943855e-08,
+      "track_runtime_s": 0.013516200007870793,
+      "ridge_runtime_s": 0.0031649000011384487
+    },
+    {
+      "frequency_hz": 300000,
+      "reflection": 0.0,
+      "overlap": false,
+      "seed": 1,
+      "true_packet_time_s": 8.0023848126097e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3055.0606217905133,
+        "delay_slope_s_m": 0.000327325746948327,
+        "slope_95_interval": [
+          0.00032141852904062887,
+          0.0003326597526116477
+        ],
+        "residual_rms_s": 1.4602662689165362e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": -0.01449657361596346,
+      "ridge_time_error_s": -2.3848126097004724e-08,
+      "track_runtime_s": 0.013621299993246794,
+      "ridge_runtime_s": 0.0030345000559464097
+    },
+    {
+      "frequency_hz": 300000,
+      "reflection": 0.0,
+      "overlap": false,
+      "seed": 2,
+      "true_packet_time_s": 8.002538195720143e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3116.0430153190255,
+        "delay_slope_s_m": 0.00032091983168519204,
+        "slope_95_interval": [
+          0.0003168801621354451,
+          0.00032662944588288903
+        ],
+        "residual_rms_s": 1.2467983903997323e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 0.005175166231943695,
+      "ridge_time_error_s": -2.5381957201436596e-08,
+      "track_runtime_s": 0.013170800055377185,
+      "ridge_runtime_s": 0.002964999992400408
+    },
+    {
+      "frequency_hz": 300000,
+      "reflection": 0.0,
+      "overlap": false,
+      "seed": 3,
+      "true_packet_time_s": 7.997473972226557e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3102.265037735807,
+        "delay_slope_s_m": 0.000322345121334266,
+        "slope_95_interval": [
+          0.0003177986086865376,
+          0.0003299659944538713
+        ],
+        "residual_rms_s": 1.4455748018727148e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 0.0007306573341312461,
+      "ridge_time_error_s": 2.5260277734424365e-08,
+      "track_runtime_s": 0.013527299975976348,
+      "ridge_runtime_s": 0.0029719999292865396
+    },
+    {
+      "frequency_hz": 300000,
+      "reflection": 0.0,
+      "overlap": true,
+      "seed": 0,
+      "true_packet_time_s": 7.996830926534055e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 10079.323759222152,
+        "delay_slope_s_m": 9.921300514680288e-05,
+        "slope_95_interval": [
+          6.46120302174631e-05,
+          0.00043156544415309
+        ],
+        "residual_rms_s": 5.743178351513449e-06,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 2.251394761039404,
+      "ridge_time_error_s": -2.8433092653405636e-06,
+      "track_runtime_s": 0.013338399934582412,
+      "ridge_runtime_s": 0.0030175000429153442
+    },
+    {
+      "frequency_hz": 300000,
+      "reflection": 0.0,
+      "overlap": true,
+      "seed": 1,
+      "true_packet_time_s": 8.0023848126097e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 9581.681568984173,
+        "delay_slope_s_m": 0.00010436581437197745,
+        "slope_95_interval": [
+          7.048599289375098e-05,
+          0.00041316853189188167
+        ],
+        "residual_rms_s": 5.6255679855239045e-06,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 2.090865022252959,
+      "ridge_time_error_s": -2.898848126097007e-06,
+      "track_runtime_s": 0.013885200023651123,
+      "ridge_runtime_s": 0.003111699945293367
+    },
+    {
+      "frequency_hz": 300000,
+      "reflection": 0.0,
+      "overlap": true,
+      "seed": 2,
+      "true_packet_time_s": 8.002538195720143e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 10246.845937180675,
+        "delay_slope_s_m": 9.759100567439006e-05,
+        "slope_95_interval": [
+          7.221929669607554e-05,
+          0.00042777749622380934
+        ],
+        "residual_rms_s": 5.5805604408284694e-06,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 2.305434173284089,
+      "ridge_time_error_s": -2.9003819572014387e-06,
+      "track_runtime_s": 0.013512899982742965,
+      "ridge_runtime_s": 0.0030433000065386295
+    },
+    {
+      "frequency_hz": 300000,
+      "reflection": 0.0,
+      "overlap": true,
+      "seed": 3,
+      "true_packet_time_s": 7.997473972226557e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 9991.777046590973,
+        "delay_slope_s_m": 0.0001000822972066999,
+        "slope_95_interval": [
+          7.013115139305529e-05,
+          0.0004249917708674708
+        ],
+        "residual_rms_s": 5.699760305022447e-06,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 2.223153885997088,
+      "ridge_time_error_s": -2.8497397222655778e-06,
+      "track_runtime_s": 0.013678499963134527,
+      "ridge_runtime_s": 0.003153400029987097
+    },
+    {
+      "frequency_hz": 300000,
+      "reflection": 0.6,
+      "overlap": false,
+      "seed": 0,
+      "true_packet_time_s": 7.996830926534055e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3106.374523220756,
+        "delay_slope_s_m": 0.0003219186844743944,
+        "slope_95_interval": [
+          0.0003165731175672444,
+          0.00032691620733718904
+        ],
+        "residual_rms_s": 1.245867569343265e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 0.00205629781314709,
+      "ridge_time_error_s": 3.169073465943855e-08,
+      "track_runtime_s": 0.013146399985998869,
+      "ridge_runtime_s": 0.0029064000118523836
+    },
+    {
+      "frequency_hz": 300000,
+      "reflection": 0.6,
+      "overlap": false,
+      "seed": 1,
+      "true_packet_time_s": 8.0023848126097e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3055.0606217906125,
+        "delay_slope_s_m": 0.00032732574694831635,
+        "slope_95_interval": [
+          0.00032141852904034047,
+          0.00033265975261163253
+        ],
+        "residual_rms_s": 1.460266268920777e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": -0.014496573615931485,
+      "ridge_time_error_s": -2.3848126097004724e-08,
+      "track_runtime_s": 0.013293300056830049,
+      "ridge_runtime_s": 0.0030083999736234546
+    },
+    {
+      "frequency_hz": 300000,
+      "reflection": 0.6,
+      "overlap": false,
+      "seed": 2,
+      "true_packet_time_s": 8.002538195720143e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3116.043015319048,
+        "delay_slope_s_m": 0.0003209198316851897,
+        "slope_95_interval": [
+          0.0003168801621354413,
+          0.00032662944588288903
+        ],
+        "residual_rms_s": 1.2467983903994838e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 0.005175166231951023,
+      "ridge_time_error_s": -2.5381957201436596e-08,
+      "track_runtime_s": 0.013819799991324544,
+      "ridge_runtime_s": 0.0031652000034227967
+    },
+    {
+      "frequency_hz": 300000,
+      "reflection": 0.6,
+      "overlap": false,
+      "seed": 3,
+      "true_packet_time_s": 7.997473972226557e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3102.265037734127,
+        "delay_slope_s_m": 0.0003223451213344406,
+        "slope_95_interval": [
+          0.00031779860868663245,
+          0.00032996599445386413
+        ],
+        "residual_rms_s": 1.445574801871378e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 0.0007306573335892352,
+      "ridge_time_error_s": 2.5260277734424365e-08,
+      "track_runtime_s": 0.013211900019086897,
+      "ridge_runtime_s": 0.003143100067973137
+    },
+    {
+      "frequency_hz": 300000,
+      "reflection": 0.6,
+      "overlap": true,
+      "seed": 0,
+      "true_packet_time_s": 7.996830926534055e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 8600.33124865831,
+        "delay_slope_s_m": 0.00011627459118577605,
+        "slope_95_interval": [
+          6.907308714840138e-05,
+          0.00047310949902886867
+        ],
+        "residual_rms_s": 5.864549959282983e-06,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 1.7743004027930036,
+      "ridge_time_error_s": -2.8433092653405636e-06,
+      "track_runtime_s": 0.01355969998985529,
+      "ridge_runtime_s": 0.003085699980147183
+    },
+    {
+      "frequency_hz": 300000,
+      "reflection": 0.6,
+      "overlap": true,
+      "seed": 1,
+      "true_packet_time_s": 8.0023848126097e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 5809.71586376948,
+        "delay_slope_s_m": 0.00017212545732850633,
+        "slope_95_interval": [
+          7.071499913520994e-05,
+          0.00046346937825685953
+        ],
+        "residual_rms_s": 5.098862764871939e-06,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 0.8741018915385419,
+      "ridge_time_error_s": -2.898848126097007e-06,
+      "track_runtime_s": 0.01316570001654327,
+      "ridge_runtime_s": 0.0031678000232204795
+    },
+    {
+      "frequency_hz": 300000,
+      "reflection": 0.6,
+      "overlap": true,
+      "seed": 2,
+      "true_packet_time_s": 8.002538195720143e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 8987.8815201081,
+        "delay_slope_s_m": 0.00011126092369628529,
+        "slope_95_interval": [
+          7.019796954612202e-05,
+          0.00046734206778974597
+        ],
+        "residual_rms_s": 5.719704791896804e-06,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 1.8993166193897095,
+      "ridge_time_error_s": -2.9003819572014387e-06,
+      "track_runtime_s": 0.014053900027647614,
+      "ridge_runtime_s": 0.002975999959744513
+    },
+    {
+      "frequency_hz": 300000,
+      "reflection": 0.6,
+      "overlap": true,
+      "seed": 3,
+      "true_packet_time_s": 7.997473972226557e-05,
+      "true_group_speed_m_s": 3100.0,
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 6648.713838733326,
+        "delay_slope_s_m": 0.0001504050293418124,
+        "slope_95_interval": [
+          6.877765154454735e-05,
+          0.0004752202537831979
+        ],
+        "residual_rms_s": 5.365210189194829e-06,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      },
+      "speed_error_fraction": 1.1447463995913956,
+      "ridge_time_error_s": -2.8497397222655778e-06,
+      "track_runtime_s": 0.013595900032669306,
+      "ridge_runtime_s": 0.002934299991466105
+    }
+  ],
+  "location_inventory": [
+    {
+      "mesh": "coarse",
+      "requested_points": 826,
+      "unique_selected_nodes": 759,
+      "duplicate_requests": 67,
+      "maximum_selection_distance_m": 0.0010416666666667074,
+      "missing_unique_nodes": 0
+    },
+    {
+      "mesh": "fine",
+      "requested_points": 826,
+      "unique_selected_nodes": 801,
+      "duplicate_requests": 25,
+      "maximum_selection_distance_m": 0.0008478552393802472,
+      "missing_unique_nodes": 0
+    }
+  ],
+  "future_recording": [
+    {
+      "mesh": "coarse",
+      "assembly_only_s": 0.2373501000693068,
+      "extra_columns": 198,
+      "extra_observer_nnz": 2358,
+      "estimated_uncompressed_bytes_per_run": 93140784,
+      "extra_GPU_ring_buffer_bytes": 6488064,
+      "source": "Actual archived Q2 mesh observation-only assembly; no physical simulation or final higher-order memory-fit claim"
+    },
+    {
+      "mesh": "fine",
+      "assembly_only_s": 0.8799212999874726,
+      "extra_columns": 282,
+      "extra_observer_nnz": 3522,
+      "estimated_uncompressed_bytes_per_run": 132655056,
+      "extra_GPU_ring_buffer_bytes": 9240576,
+      "source": "Actual archived Q2 mesh observation-only assembly; no physical simulation or final higher-order memory-fit claim"
+    }
+  ],
+  "tracking": [
+    {
+      "mesh": "coarse",
+      "frequency_hz": 50000,
+      "region": "upstream",
+      "mode": "S0",
+      "polarization": {
+        "maximum_polarization_condition": 1.412977491507107,
+        "band_hz": [
+          30000.0,
+          70000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "insufficient_track",
+        "speed_m_s": null
+      }
+    },
+    {
+      "mesh": "coarse",
+      "frequency_hz": 50000,
+      "region": "upstream",
+      "mode": "A0",
+      "polarization": {
+        "maximum_polarization_condition": 1.412977491507107,
+        "band_hz": [
+          30000.0,
+          70000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "insufficient_track",
+        "speed_m_s": null
+      }
+    },
+    {
+      "mesh": "coarse",
+      "frequency_hz": 50000,
+      "region": "downstream",
+      "mode": "S0",
+      "polarization": {
+        "maximum_polarization_condition": 1.412977491507107,
+        "band_hz": [
+          30000.0,
+          70000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "insufficient_track",
+        "speed_m_s": null
+      }
+    },
+    {
+      "mesh": "coarse",
+      "frequency_hz": 50000,
+      "region": "downstream",
+      "mode": "A0",
+      "polarization": {
+        "maximum_polarization_condition": 1.412977491507107,
+        "band_hz": [
+          30000.0,
+          70000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "insufficient_track",
+        "speed_m_s": null
+      }
+    },
+    {
+      "mesh": "coarse",
+      "frequency_hz": 100000,
+      "region": "upstream",
+      "mode": "S0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4629627702142347,
+        "band_hz": [
+          60000.0,
+          140000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 4885.861029525157,
+        "delay_slope_s_m": 0.00020467221518520904,
+        "slope_95_interval": [
+          0.00019172771591760134,
+          0.0002173078684039633
+        ],
+        "residual_rms_s": 3.975462422927762e-06,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "coarse",
+      "frequency_hz": 100000,
+      "region": "upstream",
+      "mode": "A0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4629627702142347,
+        "band_hz": [
+          60000.0,
+          140000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 2636.120261239298,
+        "delay_slope_s_m": 0.0003793453639819444,
+        "slope_95_interval": [
+          0.00037574347541974166,
+          0.0003830401871207854
+        ],
+        "residual_rms_s": 2.5533533482766244e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "coarse",
+      "frequency_hz": 100000,
+      "region": "downstream",
+      "mode": "S0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4629627702142347,
+        "band_hz": [
+          60000.0,
+          140000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 5386.40860595313,
+        "delay_slope_s_m": 0.00018565245846644213,
+        "slope_95_interval": [
+          0.00016821112260109335,
+          0.00020887012787863446
+        ],
+        "residual_rms_s": 5.430218538588034e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "coarse",
+      "frequency_hz": 100000,
+      "region": "downstream",
+      "mode": "A0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4629627702142347,
+        "band_hz": [
+          60000.0,
+          140000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "insufficient_track",
+        "speed_m_s": null
+      }
+    },
+    {
+      "mesh": "coarse",
+      "frequency_hz": 150000,
+      "region": "upstream",
+      "mode": "S0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4629627702142347,
+        "band_hz": [
+          90000.0,
+          210000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 4994.537340697148,
+        "delay_slope_s_m": 0.00020021874535838748,
+        "slope_95_interval": [
+          0.0001927994554244929,
+          0.00020779065740000738
+        ],
+        "residual_rms_s": 3.9575634558578927e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "coarse",
+      "frequency_hz": 150000,
+      "region": "upstream",
+      "mode": "A0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4629627702142347,
+        "band_hz": [
+          90000.0,
+          210000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 2910.24754364113,
+        "delay_slope_s_m": 0.00034361338168122253,
+        "slope_95_interval": [
+          0.0003419449476284668,
+          0.0003456638849442195
+        ],
+        "residual_rms_s": 1.5961457473224376e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "coarse",
+      "frequency_hz": 150000,
+      "region": "downstream",
+      "mode": "S0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4629627702142347,
+        "band_hz": [
+          90000.0,
+          210000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 5360.219968499124,
+        "delay_slope_s_m": 0.00018655950798228207,
+        "slope_95_interval": [
+          0.00018513472820080987,
+          0.0001882106615236637
+        ],
+        "residual_rms_s": 6.901124237032357e-08,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "coarse",
+      "frequency_hz": 150000,
+      "region": "downstream",
+      "mode": "A0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4629627702142347,
+        "band_hz": [
+          90000.0,
+          210000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3292.138347728981,
+        "delay_slope_s_m": 0.00030375394177763854,
+        "slope_95_interval": [
+          0.0002938214308070871,
+          0.0003095282346455168
+        ],
+        "residual_rms_s": 1.9129877900869923e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "coarse",
+      "frequency_hz": 200000,
+      "region": "upstream",
+      "mode": "S0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4629627702142347,
+        "band_hz": [
+          120000.0,
+          280000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 5283.294596452972,
+        "delay_slope_s_m": 0.00018927583570133808,
+        "slope_95_interval": [
+          0.00018602795642922847,
+          0.0001937097721212319
+        ],
+        "residual_rms_s": 2.880189928798385e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "coarse",
+      "frequency_hz": 200000,
+      "region": "upstream",
+      "mode": "A0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4629627702142347,
+        "band_hz": [
+          120000.0,
+          280000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3134.2489260921807,
+        "delay_slope_s_m": 0.00031905570475757077,
+        "slope_95_interval": [
+          0.0003176982663360293,
+          0.00032039708142122603
+        ],
+        "residual_rms_s": 1.530959281788304e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "coarse",
+      "frequency_hz": 200000,
+      "region": "downstream",
+      "mode": "S0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4629627702142347,
+        "band_hz": [
+          120000.0,
+          280000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 5299.943808373597,
+        "delay_slope_s_m": 0.00018868124571812616,
+        "slope_95_interval": [
+          0.0001852025307116663,
+          0.00019138540333575048
+        ],
+        "residual_rms_s": 1.9103487930019306e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "coarse",
+      "frequency_hz": 200000,
+      "region": "downstream",
+      "mode": "A0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4629627702142347,
+        "band_hz": [
+          120000.0,
+          280000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3139.99491138353,
+        "delay_slope_s_m": 0.00031847185368825477,
+        "slope_95_interval": [
+          0.00031604693574969393,
+          0.00032028920484134817
+        ],
+        "residual_rms_s": 1.5350034500961988e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "coarse",
+      "frequency_hz": 250000,
+      "region": "upstream",
+      "mode": "S0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4607451491318604,
+        "band_hz": [
+          150000.0,
+          350000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 5193.745858870275,
+        "delay_slope_s_m": 0.0001925392630238393,
+        "slope_95_interval": [
+          0.00018999672779875887,
+          0.00019538645996368154
+        ],
+        "residual_rms_s": 2.69458621701195e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "coarse",
+      "frequency_hz": 250000,
+      "region": "upstream",
+      "mode": "A0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4607451491318604,
+        "band_hz": [
+          150000.0,
+          350000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3183.046692817945,
+        "delay_slope_s_m": 0.00031416441431925774,
+        "slope_95_interval": [
+          0.0003126761649457498,
+          0.0003159483502499129
+        ],
+        "residual_rms_s": 1.2065450014205934e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "coarse",
+      "frequency_hz": 250000,
+      "region": "downstream",
+      "mode": "S0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4607451491318604,
+        "band_hz": [
+          150000.0,
+          350000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 5152.815394081319,
+        "delay_slope_s_m": 0.00019406866412265234,
+        "slope_95_interval": [
+          0.0001929077807302553,
+          0.00019515906438393957
+        ],
+        "residual_rms_s": 7.995889584302403e-08,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "coarse",
+      "frequency_hz": 250000,
+      "region": "downstream",
+      "mode": "A0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4607451491318604,
+        "band_hz": [
+          150000.0,
+          350000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3074.5722226428143,
+        "delay_slope_s_m": 0.0003252484988433378,
+        "slope_95_interval": [
+          0.00032137735611051756,
+          0.0003274660387446344
+        ],
+        "residual_rms_s": 2.481155013552634e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "coarse",
+      "frequency_hz": 300000,
+      "region": "upstream",
+      "mode": "S0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4460434610045223,
+        "band_hz": [
+          180000.0,
+          420000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 5133.8558507769385,
+        "delay_slope_s_m": 0.00019478536777550224,
+        "slope_95_interval": [
+          0.0001931617791943218,
+          0.00019656758481188344
+        ],
+        "residual_rms_s": 2.2516981217509106e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "coarse",
+      "frequency_hz": 300000,
+      "region": "upstream",
+      "mode": "A0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4460434610045223,
+        "band_hz": [
+          180000.0,
+          420000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3404.831495274131,
+        "delay_slope_s_m": 0.00029370029071570475,
+        "slope_95_interval": [
+          0.00029207833178122243,
+          0.0002953730396776333
+        ],
+        "residual_rms_s": 1.3698536569158994e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "coarse",
+      "frequency_hz": 300000,
+      "region": "downstream",
+      "mode": "S0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4460434610045223,
+        "band_hz": [
+          180000.0,
+          420000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 5090.385499220022,
+        "delay_slope_s_m": 0.0001964487758644656,
+        "slope_95_interval": [
+          0.00019538583172360363,
+          0.00019784522317064677
+        ],
+        "residual_rms_s": 6.904761846881318e-08,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "coarse",
+      "frequency_hz": 300000,
+      "region": "downstream",
+      "mode": "A0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4460434610045223,
+        "band_hz": [
+          180000.0,
+          420000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3300.0764255858703,
+        "delay_slope_s_m": 0.0003030232852326951,
+        "slope_95_interval": [
+          0.0003002758271789834,
+          0.0003053594667165597
+        ],
+        "residual_rms_s": 1.4345872898610584e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "fine",
+      "frequency_hz": 50000,
+      "region": "upstream",
+      "mode": "S0",
+      "polarization": {
+        "maximum_polarization_condition": 1.412977491507107,
+        "band_hz": [
+          30000.0,
+          70000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "insufficient_track",
+        "speed_m_s": null
+      }
+    },
+    {
+      "mesh": "fine",
+      "frequency_hz": 50000,
+      "region": "upstream",
+      "mode": "A0",
+      "polarization": {
+        "maximum_polarization_condition": 1.412977491507107,
+        "band_hz": [
+          30000.0,
+          70000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "insufficient_track",
+        "speed_m_s": null
+      }
+    },
+    {
+      "mesh": "fine",
+      "frequency_hz": 50000,
+      "region": "downstream",
+      "mode": "S0",
+      "polarization": {
+        "maximum_polarization_condition": 1.412977491507107,
+        "band_hz": [
+          30000.0,
+          70000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "insufficient_track",
+        "speed_m_s": null
+      }
+    },
+    {
+      "mesh": "fine",
+      "frequency_hz": 50000,
+      "region": "downstream",
+      "mode": "A0",
+      "polarization": {
+        "maximum_polarization_condition": 1.412977491507107,
+        "band_hz": [
+          30000.0,
+          70000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "insufficient_track",
+        "speed_m_s": null
+      }
+    },
+    {
+      "mesh": "fine",
+      "frequency_hz": 100000,
+      "region": "upstream",
+      "mode": "S0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4629627702142347,
+        "band_hz": [
+          60000.0,
+          140000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 4940.396605289372,
+        "delay_slope_s_m": 0.00020241289918492835,
+        "slope_95_interval": [
+          0.00019403745044022528,
+          0.00021349977944374658
+        ],
+        "residual_rms_s": 4.703722652870207e-06,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "fine",
+      "frequency_hz": 100000,
+      "region": "upstream",
+      "mode": "A0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4629627702142347,
+        "band_hz": [
+          60000.0,
+          140000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 2616.7388504284345,
+        "delay_slope_s_m": 0.00038215506290827285,
+        "slope_95_interval": [
+          0.0003790468333281299,
+          0.0003852331927655019
+        ],
+        "residual_rms_s": 2.541757113403738e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "fine",
+      "frequency_hz": 100000,
+      "region": "downstream",
+      "mode": "S0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4629627702142347,
+        "band_hz": [
+          60000.0,
+          140000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 5508.175788668459,
+        "delay_slope_s_m": 0.00018154830898048352,
+        "slope_95_interval": [
+          0.00017078013162620583,
+          0.0001944256704596545
+        ],
+        "residual_rms_s": 4.88662500476418e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "fine",
+      "frequency_hz": 100000,
+      "region": "downstream",
+      "mode": "A0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4629627702142347,
+        "band_hz": [
+          60000.0,
+          140000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "insufficient_track",
+        "speed_m_s": null
+      }
+    },
+    {
+      "mesh": "fine",
+      "frequency_hz": 150000,
+      "region": "upstream",
+      "mode": "S0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4629627702142347,
+        "band_hz": [
+          90000.0,
+          210000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 4991.408374356357,
+        "delay_slope_s_m": 0.00020034425657046147,
+        "slope_95_interval": [
+          0.00019563161284110847,
+          0.00020654210887513058
+        ],
+        "residual_rms_s": 4.184210785766086e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "fine",
+      "frequency_hz": 150000,
+      "region": "upstream",
+      "mode": "A0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4629627702142347,
+        "band_hz": [
+          90000.0,
+          210000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 2865.419603773975,
+        "delay_slope_s_m": 0.0003489890271857302,
+        "slope_95_interval": [
+          0.0003472266969346141,
+          0.00035056055030564684
+        ],
+        "residual_rms_s": 1.6942297777819224e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "fine",
+      "frequency_hz": 150000,
+      "region": "downstream",
+      "mode": "S0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4629627702142347,
+        "band_hz": [
+          90000.0,
+          210000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 5392.414229757988,
+        "delay_slope_s_m": 0.00018544569415337368,
+        "slope_95_interval": [
+          0.000184504550674286,
+          0.00018655040733117487
+        ],
+        "residual_rms_s": 7.692546559282461e-08,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "fine",
+      "frequency_hz": 150000,
+      "region": "downstream",
+      "mode": "A0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4629627702142347,
+        "band_hz": [
+          90000.0,
+          210000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3300.9992717764385,
+        "delay_slope_s_m": 0.0003029385703141486,
+        "slope_95_interval": [
+          0.00029586517744856504,
+          0.00030848348915872093
+        ],
+        "residual_rms_s": 1.5678394905265475e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "fine",
+      "frequency_hz": 200000,
+      "region": "upstream",
+      "mode": "S0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4629627702142347,
+        "band_hz": [
+          120000.0,
+          280000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 5255.100499480949,
+        "delay_slope_s_m": 0.000190291317948871,
+        "slope_95_interval": [
+          0.00018699211460834162,
+          0.0001938718216225608
+        ],
+        "residual_rms_s": 3.014124833009613e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "fine",
+      "frequency_hz": 200000,
+      "region": "upstream",
+      "mode": "A0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4629627702142347,
+        "band_hz": [
+          120000.0,
+          280000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3015.3402236026095,
+        "delay_slope_s_m": 0.00033163753535089965,
+        "slope_95_interval": [
+          0.0003306210897211667,
+          0.0003336987568539548
+        ],
+        "residual_rms_s": 1.890785423114438e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "fine",
+      "frequency_hz": 200000,
+      "region": "downstream",
+      "mode": "S0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4629627702142347,
+        "band_hz": [
+          120000.0,
+          280000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 5295.195430358102,
+        "delay_slope_s_m": 0.00018885044247221906,
+        "slope_95_interval": [
+          0.00018680453596592387,
+          0.0001913606042469325
+        ],
+        "residual_rms_s": 1.615007225625456e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "fine",
+      "frequency_hz": 200000,
+      "region": "downstream",
+      "mode": "A0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4629627702142347,
+        "band_hz": [
+          120000.0,
+          280000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3164.258638704517,
+        "delay_slope_s_m": 0.0003160297921820358,
+        "slope_95_interval": [
+          0.0003129203428440906,
+          0.00031864188892670984
+        ],
+        "residual_rms_s": 2.675382695139095e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "fine",
+      "frequency_hz": 250000,
+      "region": "upstream",
+      "mode": "S0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4607451491318604,
+        "band_hz": [
+          150000.0,
+          350000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 5215.895863662769,
+        "delay_slope_s_m": 0.00019172161909263423,
+        "slope_95_interval": [
+          0.00019031630805456927,
+          0.00019331667076826647
+        ],
+        "residual_rms_s": 2.562862237395888e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "fine",
+      "frequency_hz": 250000,
+      "region": "upstream",
+      "mode": "A0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4607451491318604,
+        "band_hz": [
+          150000.0,
+          350000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3107.264033632176,
+        "delay_slope_s_m": 0.00032182652944077924,
+        "slope_95_interval": [
+          0.00032088651016948277,
+          0.00032283604342917227
+        ],
+        "residual_rms_s": 9.255303299813834e-08,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "fine",
+      "frequency_hz": 250000,
+      "region": "downstream",
+      "mode": "S0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4607451491318604,
+        "band_hz": [
+          150000.0,
+          350000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 5162.898713390289,
+        "delay_slope_s_m": 0.0001936896413261875,
+        "slope_95_interval": [
+          0.00019277707318922564,
+          0.0001947195738212621
+        ],
+        "residual_rms_s": 6.009112063431099e-08,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "fine",
+      "frequency_hz": 250000,
+      "region": "downstream",
+      "mode": "A0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4607451491318604,
+        "band_hz": [
+          150000.0,
+          350000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3178.325927354515,
+        "delay_slope_s_m": 0.0003146310425225495,
+        "slope_95_interval": [
+          0.00031263614713888005,
+          0.0003160781249887278
+        ],
+        "residual_rms_s": 1.3570696458737716e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "fine",
+      "frequency_hz": 300000,
+      "region": "upstream",
+      "mode": "S0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4460434610045223,
+        "band_hz": [
+          180000.0,
+          420000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 5106.705490016824,
+        "delay_slope_s_m": 0.0001958209655823926,
+        "slope_95_interval": [
+          0.0001950252292177366,
+          0.00019656697184836197
+        ],
+        "residual_rms_s": 2.197076699970678e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "fine",
+      "frequency_hz": 300000,
+      "region": "upstream",
+      "mode": "A0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4460434610045223,
+        "band_hz": [
+          180000.0,
+          420000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3177.05765276493,
+        "delay_slope_s_m": 0.00031475664255879016,
+        "slope_95_interval": [
+          0.0003133984629361778,
+          0.0003162319093166191
+        ],
+        "residual_rms_s": 1.377625576972612e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "fine",
+      "frequency_hz": 300000,
+      "region": "downstream",
+      "mode": "S0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4460434610045223,
+        "band_hz": [
+          180000.0,
+          420000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 5053.3742912463185,
+        "delay_slope_s_m": 0.00019788757815391683,
+        "slope_95_interval": [
+          0.00019705245339955138,
+          0.0001993883876943084
+        ],
+        "residual_rms_s": 6.809832052233146e-08,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    },
+    {
+      "mesh": "fine",
+      "frequency_hz": 300000,
+      "region": "downstream",
+      "mode": "A0",
+      "polarization": {
+        "maximum_polarization_condition": 1.4460434610045223,
+        "band_hz": [
+          180000.0,
+          420000.0
+        ],
+        "not_bidirectionally_separated": true
+      },
+      "independent_of_fitted_wavenumbers": true,
+      "limitations": "Forward-polarization proxy tracking; backward/oblique waves leak. It does not independently prove modal separation.",
+      "track": {
+        "status": "conditional_packet_track",
+        "speed_m_s": 3246.068643127593,
+        "delay_slope_s_m": 0.00030806495793523893,
+        "slope_95_interval": [
+          0.0003059701651700149,
+          0.0003098654520058953
+        ],
+        "residual_rms_s": 1.568062013812744e-07,
+        "limitations": "Envelope maxima can switch reflected packets; interval assumes one track and does not establish mode identity"
+      }
+    }
+  ],
+  "maximum_fullrate_reconstruction_relative_error": 4.77291980490867e-16,
+  "full_record_qualified_fits": 0,
+  "timings": {
+    "cold_recording_analysis_s": 340.8896038000239,
+    "validated_cache_analysis_s": 69.12444519996643,
+    "benchmark_s": 55.8207054999657,
+    "controls_s": 23.730878600035794
+  },
+  "limitations": [
+    "Top surface only; no measured symmetry decomposition.",
+    "Single scalar receiver voltage lacks a calibrated mode-specific PZT transfer function.",
+    "Conditional local modal estimates are separate from immutable primary convergence scores.",
+    "Intervals condition on an imperfect local model. No universal total-error 95% coverage has been demonstrated.",
+    "Displacement squared-norm fractions are not elastic modal energies.",
+    "Six bursts reconstructed from one input impulse response are not independent modal illuminations."
+  ],
+  "analysis_source_sha256": {
+    "traxis/modal_arrival.py": "88826c5859ae2c3cdb3d33bcd351ed2380fa1c409a07a534968adf5f42d29a58",
+    "traxis/modal_spatial.py": "37e5db73a27b22b14db0afdf6c31b1ba9c429ce81ca73f20bbe252d8d253f1c1",
+    "traxis/modal_pipeline.py": "71a6ca8a0a8ec1ceda95f8baf70633f320b3d58e462cacc9f00f179231110bc6",
+    "traxis/modal_recording.py": "4059d5c56edff24bfec3e6d2f97c23242b0887d74cb49cb551bad40398194385",
+    "examples/qualify_modal_arrivals.py": "18510fa200dcf7da5a556a803f3a3ef3a55457ce7c1cf5ee84ed87c4dd2a9698",
+    "examples/qualify_modal_controls.py": "fcf73c8d259f07ff39b831e096e70f823bd42fdd567b5573bee21f126ee0b55b",
+    "examples/qualify_modal_adversarial.py": "80b8b9cb3f8695e273ec79b4e509d79ee9be2828a6860bb0640cdd00cb6abc96",
+    "examples/reprocess_modal_arrivals.py": "19409f9876b8d3396094ae22612b1c1ceda0149003cdde997163209d7a3ae70d",
+    "examples/audit_modal_recordings.py": "be856bb2c86205bbe453e8e26f6702e02a05c5a00e5fbc169dd5311804a81c54",
+    "examples/summarize_modal_arrivals.py": "3fe4fdc952d3ef7e3f957d9dd362e6153bb45e1ffbb20669c310029b6a4fe690"
+  }
+}

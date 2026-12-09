@@ -143,10 +143,15 @@ def probe_plan(plate,config):
     rows=np.concatenate([ids+a*len(xyz) for a in range(3)])
     nodal=sparse.coo_matrix((np.ones(len(rows)),(np.arange(len(rows)),rows)),shape=(len(rows),plate.n)).tocsr()
     R=sparse.vstack([nodal,plate.g.T],format='csr')
-    return R,dict(host_node_ids=ids.tolist(),coordinates_m=xyz[ids].tolist(),displacement_columns=[0,len(rows)],
+    metadata=dict(host_node_ids=ids.tolist(),coordinates_m=xyz[ids].tolist(),displacement_columns=[0,len(rows)],
         charge_coupling_columns=[len(rows),R.shape[0]],units=['m']*len(rows)+['C']*len(plate.maps),
         nearest_actual_node_selection=True,spatial_interpolation=False,layout='component-major displacement, then g.T*u at every electrode',
         strain_stress='Recovered from saved actual Q2 full-state snapshots; not invented from a surface displacement map')
+    optional=config['recording'].get('modal_histories',{})
+    if optional.get('enabled',False):
+        from .modal_recording import append_modal_observations
+        return append_modal_observations(plate,R,metadata,optional)
+    return R,metadata
 
 
 WRITE_CODE=r'''

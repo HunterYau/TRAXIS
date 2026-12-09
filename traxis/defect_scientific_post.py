@@ -65,10 +65,14 @@ def reconstruct_probes(directory,sources,ratio,amplitudes,caps,driven,interval_s
             output.attrs['source']='Simulated electrode burst fields, exact discrete convolution before visualization resampling'
             output.attrs['visual_resampling']=f'FP64 polyphase FIR antialias, Kaiser 5, down={down}; quantitative voltage metrics use full rate'
             output.create_dataset('time_s',data=times);output.create_dataset('coordinates_m',data=metadata['coordinates_m'])
+            additional=metadata.get('modal_histories')
+            if additional:output.attrs['modal_histories_metadata_json']=json.dumps(additional)
             for f in sources:
                 group=output.create_group(str(f));group.create_dataset('displacement_m',shape=(len(times),nodes,3),dtype='f8',compression='lzf')
                 group.create_dataset('velocity_m_s',shape=(len(times),nodes,3),dtype='f8',compression='lzf')
                 group.create_dataset('electrode_charge_c',shape=(len(times),len(caps)),dtype='f8',compression='lzf')
+                if additional:
+                    group.create_dataset('additional_linear_observables',shape=(len(times),additional['additional_column_range'][1]-additional['additional_column_range'][0]),dtype='f8',compression='lzf')
             for start in range(0,width,32):
                 stop=min(start+32,width);kernels=np.stack([f['linear_kernels'][:,start:stop] for f in files])
                 for f,source in sources.items():
@@ -78,10 +82,13 @@ def reconstruct_probes(directory,sources,ratio,amplitudes,caps,driven,interval_s
                             axis,node=divmod(column,nodes);output[str(f)]['displacement_m'][:,node,axis]=visible[:,local]
                             velocity=np.gradient(response[:,local],H,edge_order=2)
                             output[str(f)]['velocity_m_s'][:,node,axis]=resample_poly(velocity,1,down)[:len(times)] if down>1 else velocity
-                        else:
+                        elif column<metadata['charge_coupling_columns'][1]:
                             port=column-3*nodes
                             q=caps[port]*amplitudes[port]*source[::ratio]-response[:,local] if port in driven else np.zeros(count)
                             output[str(f)]['electrode_charge_c'][:,port]=resample_poly(q,1,down)[:len(times)] if down>1 else q
+                        elif additional:
+                            output[str(f)]['additional_linear_observables'][:,column-additional['additional_column_range'][0]]=visible[:,local]
+                        else:raise ValueError('Undocumented scientific observation column')
             output.attrs['postprocessing_s']=time.perf_counter()-tick
             output.attrs['complete']=True
     finally:

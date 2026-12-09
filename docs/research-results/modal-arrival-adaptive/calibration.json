@@ -1,0 +1,202 @@
+{
+ "scope": "Ground-truth calibration of the E1 timing floor, with held-out coverage check.\n\nfloor(fc) = 95th percentile of |E1 - unbanded direct truth| (carrier periods)\nover ALL calibration scenarios (including undetectable converted mergers and\nweak-mode leakage). Reported half-width u = max(sensitivity half-width,\nfloor/fc). Coverage is then measured on independently seeded, independently\nperturbed held-out cases. Synthetic calibration does not bound real-plate\nmodel error beyond what the scenarios represent.\n",
+ "floors_periods": {
+  "50000": 0.00960030363735425,
+  "100000": 0.06259224270535906,
+  "150000": 0.009668482364040935,
+  "200000": 0.009795075980905992,
+  "250000": 0.010096089810325226,
+  "300000": 0.018294991835527043
+ },
+ "floors_s": {
+  "50000": 1.92006072747085e-07,
+  "100000": 6.259224270535906e-07,
+  "150000": 6.445654909360623e-08,
+  "200000": 4.897537990452996e-08,
+  "250000": 4.0384359241300905e-08,
+  "300000": 6.098330611842347e-08
+ },
+ "calibration_seeds": [
+  0,
+  1
+ ],
+ "heldout_seeds": [
+  2,
+  3
+ ],
+ "calibration": {
+  "cases": 108,
+  "failed": [
+   {
+    "frequency_hz": 250000,
+    "scenario": "strong_backward",
+    "status": "no_window"
+   },
+   {
+    "frequency_hz": 300000,
+    "scenario": "strong_backward",
+    "status": "no_window"
+   }
+  ],
+  "present_modes": 188,
+  "missed": 0,
+  "absent_modes": 24,
+  "false_detections": 0,
+  "false_detection_95_upper_bound": 0.11734615615494881,
+  "estimator_error_periods": {
+   "E1_envelope_peak_s": {
+    "n": 188,
+    "median_abs": 0.002602551367197152,
+    "bias": -0.0012468034962030653,
+    "p95_abs": 0.018204257274808115
+   },
+   "E2_group_delay_peak_s": {
+    "n": 188,
+    "median_abs": 0.012222842627806551,
+    "bias": -0.030917967752841075,
+    "p95_abs": 0.03180063569075633
+   },
+   "E3_track_s": {
+    "n": 188,
+    "median_abs": 0.009905523262019144,
+    "bias": -0.00023683520042700945,
+    "p95_abs": 0.08738814765166089
+   },
+   "E4_point_peak_s": {
+    "n": 188,
+    "median_abs": 0.008353692466572114,
+    "bias": -0.0016199348258460395,
+    "p95_abs": 0.0587797145974382
+   }
+  },
+  "coverage_sensitivity_only": [
+   71,
+   188
+  ],
+  "coverage_with_floor": [
+   176,
+   188
+  ],
+  "coverage_by_scenario": {
+   "baseline": [
+    24,
+    24
+   ],
+   "noise_1pct": [
+    24,
+    24
+   ],
+   "noise_5pct": [
+    23,
+    24
+   ],
+   "weak_S0": [
+    24,
+    24
+   ],
+   "absent_S0": [
+    12,
+    12
+   ],
+   "absent_A0": [
+    12,
+    12
+   ],
+   "converted_S0_to_A0": [
+    14,
+    24
+   ],
+   "strong_backward": [
+    20,
+    20
+   ],
+   "spreading_mismatch": [
+    23,
+    24
+   ]
+  },
+  "median_case_cost_s": 3.637544950004667
+ },
+ "heldout": {
+  "cases": 108,
+  "failed": [],
+  "present_modes": 192,
+  "missed": 5,
+  "absent_modes": 24,
+  "false_detections": 0,
+  "false_detection_95_upper_bound": 0.11734615615494881,
+  "estimator_error_periods": {
+   "E1_envelope_peak_s": {
+    "n": 187,
+    "median_abs": 0.0029166393340087997,
+    "bias": 0.005249129582331778,
+    "p95_abs": 0.018083076324019745
+   },
+   "E2_group_delay_peak_s": {
+    "n": 185,
+    "median_abs": 0.012247081037161526,
+    "bias": -0.01924272290946397,
+    "p95_abs": 0.0509581528511569
+   },
+   "E3_track_s": {
+    "n": 187,
+    "median_abs": 0.008847866700701501,
+    "bias": 0.005086222746029559,
+    "p95_abs": 0.07275094729639048
+   },
+   "E4_point_peak_s": {
+    "n": 187,
+    "median_abs": 0.00864772851551701,
+    "bias": 0.0068355579279426055,
+    "p95_abs": 0.05535355097071491
+   }
+  },
+  "coverage_sensitivity_only": [
+   53,
+   187
+  ],
+  "coverage_with_floor": [
+   176,
+   187
+  ],
+  "coverage_by_scenario": {
+   "baseline": [
+    24,
+    24
+   ],
+   "noise_1pct": [
+    24,
+    24
+   ],
+   "noise_5pct": [
+    23,
+    24
+   ],
+   "weak_S0": [
+    16,
+    19
+   ],
+   "absent_S0": [
+    12,
+    12
+   ],
+   "absent_A0": [
+    12,
+    12
+   ],
+   "converted_S0_to_A0": [
+    17,
+    24
+   ],
+   "strong_backward": [
+    24,
+    24
+   ],
+   "spreading_mismatch": [
+    24,
+    24
+   ]
+  },
+  "median_case_cost_s": 3.518062200048007
+ }
+}

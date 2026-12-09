@@ -1,0 +1,2686 @@
+[
+  {
+    "mesh": "coarse",
+    "frequency_hz": 50000,
+    "mode_S0_arrival_s": null,
+    "mode_A0_arrival_s": null,
+    "modal_status": "unidentifiable_scalar_mixture_without_qualified_PZT_modal_transfer",
+    "composite_packet": {
+      "status": "interior_peak",
+      "time_s": 0.00014751783871928153,
+      "sample_index": 24783,
+      "subsample_offset": -0.003095160705575726,
+      "sampling_halfwidth_s": 2.976190476192646e-09,
+      "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+      "subsample_is_not_uncertainty": true,
+      "packet_interval_s": [
+        9.813690476190477e-05,
+        0.0001907440476190476
+      ],
+      "packet_clipped": false,
+      "multiple_comparable_packets": false,
+      "candidate_packet_peaks_s": [
+        0.00014751785714285716
+      ],
+      "packet_extent_definition": "Contiguous 10% envelope support; comparable peaks separated by more than the primary envelope FWHM"
+    },
+    "source_matched_lag": {
+      "status": "interior_peak",
+      "time_s": 2.168154762160749e-05,
+      "sample_index": 62443,
+      "subsample_offset": -0.4999995699411885,
+      "sampling_halfwidth_s": 2.976190476192646e-09,
+      "definition": "Analytic matched-template lag, allowing diagnostic constant carrier phase",
+      "subsample_is_not_uncertainty": true,
+      "not_used_for_primary_convergence": true
+    },
+    "CWT_unlabelled_scale_peaks": [
+      {
+        "status": "interior_peak",
+        "time_s": 0.00015121823380852433,
+        "sample_index": 25405,
+        "subsample_offset": -0.33672016791342074,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 40000.0,
+        "cone_of_influence_halfwidth_s": 3.376186185589148e-05,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.0001497274037063995,
+        "sample_index": 25154,
+        "subsample_offset": 0.20382267511648167,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 43333.333333333336,
+        "cone_of_influence_halfwidth_s": 3.116479555928444e-05,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00014843574587235597,
+        "sample_index": 24937,
+        "subsample_offset": 0.20530655580538842,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 46666.666666666664,
+        "cone_of_influence_halfwidth_s": 2.8938738733621275e-05,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00014739401263148675,
+        "sample_index": 24762,
+        "subsample_offset": 0.19412208977632261,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 50000.0,
+        "cone_of_influence_halfwidth_s": 2.7009489484713187e-05,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00014662938336520444,
+        "sample_index": 24634,
+        "subsample_offset": -0.2635946456560478,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 53333.333333333336,
+        "cone_of_influence_halfwidth_s": 2.5321396391918615e-05,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.0001461330301593498,
+        "sample_index": 24550,
+        "subsample_offset": 0.34906677076741477,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 56666.66666666667,
+        "cone_of_influence_halfwidth_s": 2.3831902486511632e-05,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00014587213729056074,
+        "sample_index": 24507,
+        "subsample_offset": -0.4809351857982605,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 60000.0,
+        "cone_of_influence_halfwidth_s": 2.2507907903927653e-05,
+        "near_record_edge": false
+      }
+    ],
+    "CWT_unlabelled_ridges": [
+      {
+        "points": [
+          {
+            "frequency_hz": 40000.0,
+            "time_s": 0.0001512202380952381,
+            "wavelet_sigma_s": 2.38732414637843e-05
+          },
+          {
+            "frequency_hz": 43333.333333333336,
+            "time_s": 0.00014972619047619047,
+            "wavelet_sigma_s": 2.203683827426243e-05
+          },
+          {
+            "frequency_hz": 46666.666666666664,
+            "time_s": 0.0001484345238095238,
+            "wavelet_sigma_s": 2.0462778397529404e-05
+          },
+          {
+            "frequency_hz": 50000.0,
+            "time_s": 0.00014739285714285714,
+            "wavelet_sigma_s": 1.9098593171027442e-05
+          },
+          {
+            "frequency_hz": 53333.333333333336,
+            "time_s": 0.0001466309523809524,
+            "wavelet_sigma_s": 1.7904931097838228e-05
+          },
+          {
+            "frequency_hz": 56666.66666666667,
+            "time_s": 0.00014613095238095238,
+            "wavelet_sigma_s": 1.6851699856788917e-05
+          },
+          {
+            "frequency_hz": 60000.0,
+            "time_s": 0.000145875,
+            "wavelet_sigma_s": 1.5915494309189534e-05
+          }
+        ],
+        "mode": null,
+        "definition": "Amplitude/smoothness ridge; no physical mode label",
+        "regularization": "Squared interscale time jump divided by (2 sigma)^2"
+      },
+      {
+        "points": [
+          {
+            "frequency_hz": 40000.0,
+            "time_s": 0.00012734523809523809,
+            "wavelet_sigma_s": 2.38732414637843e-05
+          },
+          {
+            "frequency_hz": 43333.333333333336,
+            "time_s": 0.0001276845238095238,
+            "wavelet_sigma_s": 2.203683827426243e-05
+          },
+          {
+            "frequency_hz": 46666.666666666664,
+            "time_s": 0.0001279702380952381,
+            "wavelet_sigma_s": 2.0462778397529404e-05
+          },
+          {
+            "frequency_hz": 50000.0,
+            "time_s": 0.00012829166666666666,
+            "wavelet_sigma_s": 1.9098593171027442e-05
+          },
+          {
+            "frequency_hz": 53333.333333333336,
+            "time_s": 0.0001287202380952381,
+            "wavelet_sigma_s": 1.7904931097838228e-05
+          },
+          {
+            "frequency_hz": 56666.66666666667,
+            "time_s": 0.00012927380952380954,
+            "wavelet_sigma_s": 1.6851699856788917e-05
+          },
+          {
+            "frequency_hz": 60000.0,
+            "time_s": 0.00012995833333333333,
+            "wavelet_sigma_s": 1.5915494309189534e-05
+          }
+        ],
+        "mode": null,
+        "definition": "Amplitude/smoothness ridge; no physical mode label",
+        "regularization": "Squared interscale time jump divided by (2 sigma)^2"
+      }
+    ],
+    "composite_source_relative_group_delay": {
+      "status": "composite_phase_slope",
+      "delay_s": 9.556456357694575e-05,
+      "conditional_95_halfwidth_s": 4.785273276178771e-06,
+      "phase_residual_rms_rad": 0.22160559098690738,
+      "bins": 7,
+      "band_hz": [
+        42856.41400656451,
+        59998.97960919032
+      ],
+      "phase_unwrap_delay_alias_period_s": 0.00035000595238095233,
+      "limitations": "OLS conditional interval; interference, correlated bins, phase-gauge and model bias not covered. Negative group delay is not clipped."
+    },
+    "sampling_interval_s": 5.9523809523809525e-09,
+    "elapsed_frequency_s": 2.275515399989672
+  },
+  {
+    "mesh": "coarse",
+    "frequency_hz": 100000,
+    "mode_S0_arrival_s": null,
+    "mode_A0_arrival_s": null,
+    "modal_status": "unidentifiable_scalar_mixture_without_qualified_PZT_modal_transfer",
+    "composite_packet": {
+      "status": "interior_peak",
+      "time_s": 0.00022207748716522471,
+      "sample_index": 37309,
+      "subsample_offset": 0.017843757752174845,
+      "sampling_halfwidth_s": 2.976190476192646e-09,
+      "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+      "subsample_is_not_uncertainty": true,
+      "packet_interval_s": [
+        0.00019266071428571428,
+        0.0002506904761904762
+      ],
+      "packet_clipped": false,
+      "multiple_comparable_packets": true,
+      "candidate_packet_peaks_s": [
+        0.00022207738095238096,
+        0.0002912797619047619
+      ],
+      "packet_extent_definition": "Contiguous 10% envelope support; comparable peaks separated by more than the primary envelope FWHM"
+    },
+    "source_matched_lag": {
+      "status": "interior_peak",
+      "time_s": 1.083630953268745e-05,
+      "sample_index": 60621,
+      "subsample_offset": -0.499998508508061,
+      "sampling_halfwidth_s": 2.976190476192646e-09,
+      "definition": "Analytic matched-template lag, allowing diagnostic constant carrier phase",
+      "subsample_is_not_uncertainty": true,
+      "not_used_for_primary_convergence": true
+    },
+    "CWT_unlabelled_scale_peaks": [
+      {
+        "status": "interior_peak",
+        "time_s": 0.0002263116276018755,
+        "sample_index": 38020,
+        "subsample_offset": 0.35343711508575865,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 80000.0,
+        "cone_of_influence_halfwidth_s": 1.688093092794574e-05,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00022432792420386973,
+        "sample_index": 37687,
+        "subsample_offset": 0.09126625011229773,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 86666.66666666667,
+        "cone_of_influence_halfwidth_s": 1.558239777964222e-05,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.0002227178220384336,
+        "sample_index": 37417,
+        "subsample_offset": -0.4058975431527423,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 93333.33333333333,
+        "cone_of_influence_halfwidth_s": 1.4469369366810638e-05,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.0002213397014316124,
+        "sample_index": 37185,
+        "subsample_offset": 0.06984051087847563,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 100000.0,
+        "cone_of_influence_halfwidth_s": 1.3504744742356594e-05,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00022019499934225755,
+        "sample_index": 36993,
+        "subsample_offset": -0.2401105007296553,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 106666.66666666667,
+        "cone_of_influence_halfwidth_s": 1.2660698195959307e-05,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00021928996385845101,
+        "sample_index": 36841,
+        "subsample_offset": -0.2860717802337052,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 113333.33333333334,
+        "cone_of_influence_halfwidth_s": 1.1915951243255816e-05,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00021858774232134053,
+        "sample_index": 36723,
+        "subsample_offset": -0.2592900147918657,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 120000.0,
+        "cone_of_influence_halfwidth_s": 1.1253953951963827e-05,
+        "near_record_edge": false
+      }
+    ],
+    "CWT_unlabelled_ridges": [
+      {
+        "points": [
+          {
+            "frequency_hz": 80000.0,
+            "time_s": 0.0002263095238095238,
+            "wavelet_sigma_s": 1.193662073189215e-05
+          },
+          {
+            "frequency_hz": 86666.66666666667,
+            "time_s": 0.00022432738095238096,
+            "wavelet_sigma_s": 1.1018419137131215e-05
+          },
+          {
+            "frequency_hz": 93333.33333333333,
+            "time_s": 0.0002227202380952381,
+            "wavelet_sigma_s": 1.0231389198764702e-05
+          },
+          {
+            "frequency_hz": 100000.0,
+            "time_s": 0.00022133928571428573,
+            "wavelet_sigma_s": 9.549296585513721e-06
+          },
+          {
+            "frequency_hz": 106666.66666666667,
+            "time_s": 0.00022019642857142857,
+            "wavelet_sigma_s": 8.952465548919114e-06
+          },
+          {
+            "frequency_hz": 113333.33333333334,
+            "time_s": 0.00021929166666666668,
+            "wavelet_sigma_s": 8.425849928394459e-06
+          },
+          {
+            "frequency_hz": 120000.0,
+            "time_s": 0.00021858928571428572,
+            "wavelet_sigma_s": 7.957747154594767e-06
+          }
+        ],
+        "mode": null,
+        "definition": "Amplitude/smoothness ridge; no physical mode label",
+        "regularization": "Squared interscale time jump divided by (2 sigma)^2"
+      },
+      {
+        "points": [
+          {
+            "frequency_hz": 80000.0,
+            "time_s": 0.00030051190476190477,
+            "wavelet_sigma_s": 1.193662073189215e-05
+          },
+          {
+            "frequency_hz": 86666.66666666667,
+            "time_s": 0.0002974761904761905,
+            "wavelet_sigma_s": 1.1018419137131215e-05
+          },
+          {
+            "frequency_hz": 93333.33333333333,
+            "time_s": 0.0002946309523809524,
+            "wavelet_sigma_s": 1.0231389198764702e-05
+          },
+          {
+            "frequency_hz": 100000.0,
+            "time_s": 0.00029224404761904764,
+            "wavelet_sigma_s": 9.549296585513721e-06
+          },
+          {
+            "frequency_hz": 106666.66666666667,
+            "time_s": 0.00029033333333333336,
+            "wavelet_sigma_s": 8.952465548919114e-06
+          },
+          {
+            "frequency_hz": 113333.33333333334,
+            "time_s": 0.00028885714285714284,
+            "wavelet_sigma_s": 8.425849928394459e-06
+          },
+          {
+            "frequency_hz": 120000.0,
+            "time_s": 0.00028778571428571427,
+            "wavelet_sigma_s": 7.957747154594767e-06
+          }
+        ],
+        "mode": null,
+        "definition": "Amplitude/smoothness ridge; no physical mode label",
+        "regularization": "Squared interscale time jump divided by (2 sigma)^2"
+      }
+    ],
+    "composite_source_relative_group_delay": {
+      "status": "composite_phase_slope",
+      "delay_s": -3.963735036697879e-05,
+      "conditional_95_halfwidth_s": 2.2087740269518523e-05,
+      "phase_residual_rms_rad": 2.5123790057651116,
+      "bins": 14,
+      "band_hz": [
+        82855.73374602472,
+        119997.95921838064
+      ],
+      "phase_unwrap_delay_alias_period_s": 0.00035000595238095233,
+      "limitations": "OLS conditional interval; interference, correlated bins, phase-gauge and model bias not covered. Negative group delay is not clipped."
+    },
+    "sampling_interval_s": 5.9523809523809525e-09,
+    "elapsed_frequency_s": 2.8552150999894366
+  },
+  {
+    "mesh": "coarse",
+    "frequency_hz": 150000,
+    "mode_S0_arrival_s": null,
+    "mode_A0_arrival_s": null,
+    "modal_status": "unidentifiable_scalar_mixture_without_qualified_PZT_modal_transfer",
+    "composite_packet": {
+      "status": "interior_peak",
+      "time_s": 0.0002616479079914098,
+      "sample_index": 43957,
+      "subsample_offset": -0.15145744315549728,
+      "sampling_halfwidth_s": 2.976190476192646e-09,
+      "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+      "subsample_is_not_uncertainty": true,
+      "packet_interval_s": [
+        0.00021640476190476192,
+        0.00027752976190476193
+      ],
+      "packet_clipped": false,
+      "multiple_comparable_packets": true,
+      "candidate_packet_peaks_s": [
+        8.651190476190476e-05,
+        0.00026164880952380954
+      ],
+      "packet_extent_definition": "Contiguous 10% envelope support; comparable peaks separated by more than the primary envelope FWHM"
+    },
+    "source_matched_lag": {
+      "status": "interior_peak",
+      "time_s": -1.6554048609678197e-05,
+      "sample_index": 56019,
+      "subsample_offset": -0.08016642593736481,
+      "sampling_halfwidth_s": 2.976190476192646e-09,
+      "definition": "Analytic matched-template lag, allowing diagnostic constant carrier phase",
+      "subsample_is_not_uncertainty": true,
+      "not_used_for_primary_convergence": true
+    },
+    "CWT_unlabelled_scale_peaks": [
+      {
+        "status": "interior_peak",
+        "time_s": 0.0002651534738741463,
+        "sample_index": 44546,
+        "subsample_offset": -0.21638914342427432,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 120000.0,
+        "cone_of_influence_halfwidth_s": 1.1253953951963827e-05,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00026339771277169444,
+        "sample_index": 44251,
+        "subsample_offset": -0.1842543553300993,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 130000.0,
+        "cone_of_influence_halfwidth_s": 1.0388265186428148e-05,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.0002620830409400177,
+        "sample_index": 44030,
+        "subsample_offset": -0.04912207703275142,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 140000.0,
+        "cone_of_influence_halfwidth_s": 9.646246244540424e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.0002610426693415798,
+        "sample_index": 43855,
+        "subsample_offset": 0.16844938539892162,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 150000.0,
+        "cone_of_influence_halfwidth_s": 9.003163161571061e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00026016823097739,
+        "sample_index": 43708,
+        "subsample_offset": 0.26280420152030753,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 160000.0,
+        "cone_of_influence_halfwidth_s": 8.44046546397287e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00025938432916793475,
+        "sample_index": 43577,
+        "subsample_offset": -0.4326997869636959,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 170000.0,
+        "cone_of_influence_halfwidth_s": 7.943967495503878e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00025863549465809905,
+        "sample_index": 43451,
+        "subsample_offset": -0.23689743935863292,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 180000.0,
+        "cone_of_influence_halfwidth_s": 7.502635967975884e-06,
+        "near_record_edge": false
+      }
+    ],
+    "CWT_unlabelled_ridges": [
+      {
+        "points": [
+          {
+            "frequency_hz": 120000.0,
+            "time_s": 0.0002651547619047619,
+            "wavelet_sigma_s": 7.957747154594767e-06
+          },
+          {
+            "frequency_hz": 130000.0,
+            "time_s": 0.0002633988095238095,
+            "wavelet_sigma_s": 7.345612758087477e-06
+          },
+          {
+            "frequency_hz": 140000.0,
+            "time_s": 0.00026208333333333335,
+            "wavelet_sigma_s": 6.820926132509801e-06
+          },
+          {
+            "frequency_hz": 150000.0,
+            "time_s": 0.0002610416666666667,
+            "wavelet_sigma_s": 6.366197723675813e-06
+          },
+          {
+            "frequency_hz": 160000.0,
+            "time_s": 0.0002601666666666667,
+            "wavelet_sigma_s": 5.968310365946075e-06
+          },
+          {
+            "frequency_hz": 170000.0,
+            "time_s": 0.0002593869047619048,
+            "wavelet_sigma_s": 5.617233285596307e-06
+          },
+          {
+            "frequency_hz": 180000.0,
+            "time_s": 0.00025863690476190474,
+            "wavelet_sigma_s": 5.305164769729844e-06
+          }
+        ],
+        "mode": null,
+        "definition": "Amplitude/smoothness ridge; no physical mode label",
+        "regularization": "Squared interscale time jump divided by (2 sigma)^2"
+      },
+      {
+        "points": [
+          {
+            "frequency_hz": 120000.0,
+            "time_s": 0.00025719642857142857,
+            "wavelet_sigma_s": 7.957747154594767e-06
+          },
+          {
+            "frequency_hz": 130000.0,
+            "time_s": 0.00025604761904761907,
+            "wavelet_sigma_s": 7.345612758087477e-06
+          },
+          {
+            "frequency_hz": 140000.0,
+            "time_s": 0.0002552619047619048,
+            "wavelet_sigma_s": 6.820926132509801e-06
+          },
+          {
+            "frequency_hz": 150000.0,
+            "time_s": 0.00025467261904761905,
+            "wavelet_sigma_s": 6.366197723675813e-06
+          },
+          {
+            "frequency_hz": 160000.0,
+            "time_s": 0.00025419642857142855,
+            "wavelet_sigma_s": 5.968310365946075e-06
+          },
+          {
+            "frequency_hz": 170000.0,
+            "time_s": 0.00025376785714285714,
+            "wavelet_sigma_s": 5.617233285596307e-06
+          },
+          {
+            "frequency_hz": 180000.0,
+            "time_s": 0.00025332738095238094,
+            "wavelet_sigma_s": 5.305164769729844e-06
+          }
+        ],
+        "mode": null,
+        "definition": "Amplitude/smoothness ridge; no physical mode label",
+        "regularization": "Squared interscale time jump divided by (2 sigma)^2"
+      }
+    ],
+    "composite_source_relative_group_delay": {
+      "status": "composite_phase_slope",
+      "delay_s": -6.929108686543928e-05,
+      "conditional_95_halfwidth_s": 7.033390855098377e-06,
+      "phase_residual_rms_rad": 1.4548462459915628,
+      "bins": 21,
+      "band_hz": [
+        122855.05348548494,
+        179996.93882757096
+      ],
+      "phase_unwrap_delay_alias_period_s": 0.00035000595238095055,
+      "limitations": "OLS conditional interval; interference, correlated bins, phase-gauge and model bias not covered. Negative group delay is not clipped."
+    },
+    "sampling_interval_s": 5.9523809523809525e-09,
+    "elapsed_frequency_s": 3.0876432999502867
+  },
+  {
+    "mesh": "coarse",
+    "frequency_hz": 200000,
+    "mode_S0_arrival_s": null,
+    "mode_A0_arrival_s": null,
+    "modal_status": "unidentifiable_scalar_mixture_without_qualified_PZT_modal_transfer",
+    "composite_packet": {
+      "status": "interior_peak",
+      "time_s": 0.00024196437367679093,
+      "sample_index": 40650,
+      "subsample_offset": 0.014777700874788014,
+      "sampling_halfwidth_s": 2.976190476192646e-09,
+      "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+      "subsample_is_not_uncertainty": true,
+      "packet_interval_s": [
+        0.00022861309523809523,
+        0.000279375
+      ],
+      "packet_clipped": false,
+      "multiple_comparable_packets": true,
+      "candidate_packet_peaks_s": [
+        7.924404761904762e-05,
+        0.00017923214285714287,
+        0.00024196428571428573
+      ],
+      "packet_extent_definition": "Contiguous 10% envelope support; comparable peaks separated by more than the primary envelope FWHM"
+    },
+    "source_matched_lag": {
+      "status": "interior_peak",
+      "time_s": -1.2119686270227055e-05,
+      "sample_index": 56764,
+      "subsample_offset": -0.10729339814503953,
+      "sampling_halfwidth_s": 2.976190476192646e-09,
+      "definition": "Analytic matched-template lag, allowing diagnostic constant carrier phase",
+      "subsample_is_not_uncertainty": true,
+      "not_used_for_primary_convergence": true
+    },
+    "CWT_unlabelled_scale_peaks": [
+      {
+        "status": "interior_peak",
+        "time_s": 0.0001826417050122689,
+        "sample_index": 30684,
+        "subsample_offset": -0.19355793882729472,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 160000.0,
+        "cone_of_influence_halfwidth_s": 8.44046546397287e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.0001815455259523821,
+        "sample_index": 30500,
+        "subsample_offset": -0.3516399998092686,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 173333.33333333334,
+        "cone_of_influence_halfwidth_s": 7.79119888982111e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00018047546024356378,
+        "sample_index": 30320,
+        "subsample_offset": -0.12267908128361461,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 186666.66666666666,
+        "cone_of_influence_halfwidth_s": 7.234684683405319e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00017939744038317218,
+        "sample_index": 30139,
+        "subsample_offset": -0.23001562707402196,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 200000.0,
+        "cone_of_influence_halfwidth_s": 6.752372371178297e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00024097007922485665,
+        "sample_index": 40483,
+        "subsample_offset": -0.02669022408509744,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 213333.33333333334,
+        "cone_of_influence_halfwidth_s": 6.330349097979654e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00024102417842455822,
+        "sample_index": 40492,
+        "subsample_offset": 0.06197532578395178,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 226666.6666666667,
+        "cone_of_influence_halfwidth_s": 5.957975621627908e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00024115828801912992,
+        "sample_index": 40515,
+        "subsample_offset": -0.40761278617530455,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 240000.0,
+        "cone_of_influence_halfwidth_s": 5.626976975981913e-06,
+        "near_record_edge": false
+      }
+    ],
+    "CWT_unlabelled_ridges": [
+      {
+        "points": [
+          {
+            "frequency_hz": 160000.0,
+            "time_s": 0.00018264285714285716,
+            "wavelet_sigma_s": 5.968310365946075e-06
+          },
+          {
+            "frequency_hz": 173333.33333333334,
+            "time_s": 0.00018154761904761905,
+            "wavelet_sigma_s": 5.509209568565608e-06
+          },
+          {
+            "frequency_hz": 186666.66666666666,
+            "time_s": 0.00018047619047619048,
+            "wavelet_sigma_s": 5.115694599382351e-06
+          },
+          {
+            "frequency_hz": 200000.0,
+            "time_s": 0.00017939880952380952,
+            "wavelet_sigma_s": 4.774648292756861e-06
+          },
+          {
+            "frequency_hz": 213333.33333333334,
+            "time_s": 0.00017845833333333334,
+            "wavelet_sigma_s": 4.476232774459557e-06
+          },
+          {
+            "frequency_hz": 226666.6666666667,
+            "time_s": 0.00017772619047619047,
+            "wavelet_sigma_s": 4.212924964197229e-06
+          },
+          {
+            "frequency_hz": 240000.0,
+            "time_s": 0.00017719047619047619,
+            "wavelet_sigma_s": 3.9788735772973834e-06
+          }
+        ],
+        "mode": null,
+        "definition": "Amplitude/smoothness ridge; no physical mode label",
+        "regularization": "Squared interscale time jump divided by (2 sigma)^2"
+      },
+      {
+        "points": [
+          {
+            "frequency_hz": 160000.0,
+            "time_s": 0.0002451071428571429,
+            "wavelet_sigma_s": 5.968310365946075e-06
+          },
+          {
+            "frequency_hz": 173333.33333333334,
+            "time_s": 0.00024241666666666666,
+            "wavelet_sigma_s": 5.509209568565608e-06
+          },
+          {
+            "frequency_hz": 186666.66666666666,
+            "time_s": 0.0002414404761904762,
+            "wavelet_sigma_s": 5.115694599382351e-06
+          },
+          {
+            "frequency_hz": 200000.0,
+            "time_s": 0.0002410654761904762,
+            "wavelet_sigma_s": 4.774648292756861e-06
+          },
+          {
+            "frequency_hz": 213333.33333333334,
+            "time_s": 0.0002409702380952381,
+            "wavelet_sigma_s": 4.476232774459557e-06
+          },
+          {
+            "frequency_hz": 226666.6666666667,
+            "time_s": 0.00024102380952380952,
+            "wavelet_sigma_s": 4.212924964197229e-06
+          },
+          {
+            "frequency_hz": 240000.0,
+            "time_s": 0.0002411607142857143,
+            "wavelet_sigma_s": 3.9788735772973834e-06
+          }
+        ],
+        "mode": null,
+        "definition": "Amplitude/smoothness ridge; no physical mode label",
+        "regularization": "Squared interscale time jump divided by (2 sigma)^2"
+      }
+    ],
+    "composite_source_relative_group_delay": {
+      "status": "composite_phase_slope",
+      "delay_s": -5.8216031527548814e-05,
+      "conditional_95_halfwidth_s": 5.0953743051265076e-06,
+      "phase_residual_rms_rad": 1.971745298323659,
+      "bins": 28,
+      "band_hz": [
+        162854.37322494516,
+        239995.91843676128
+      ],
+      "phase_unwrap_delay_alias_period_s": 0.00035000595238095055,
+      "limitations": "OLS conditional interval; interference, correlated bins, phase-gauge and model bias not covered. Negative group delay is not clipped."
+    },
+    "sampling_interval_s": 5.9523809523809525e-09,
+    "elapsed_frequency_s": 3.0401535000419244
+  },
+  {
+    "mesh": "coarse",
+    "frequency_hz": 250000,
+    "mode_S0_arrival_s": null,
+    "mode_A0_arrival_s": null,
+    "modal_status": "unidentifiable_scalar_mixture_without_qualified_PZT_modal_transfer",
+    "composite_packet": {
+      "status": "interior_peak",
+      "time_s": 0.0002398389422806047,
+      "sample_index": 40293,
+      "subsample_offset": -0.0576968584092847,
+      "sampling_halfwidth_s": 2.976190476192646e-09,
+      "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+      "subsample_is_not_uncertainty": true,
+      "packet_interval_s": [
+        0.00021226785714285716,
+        0.0002678690476190476
+      ],
+      "packet_clipped": false,
+      "multiple_comparable_packets": true,
+      "candidate_packet_peaks_s": [
+        0.00010898214285714286,
+        0.00023983928571428572,
+        0.0003259464285714286
+      ],
+      "packet_extent_definition": "Contiguous 10% envelope support; comparable peaks separated by more than the primary envelope FWHM"
+    },
+    "source_matched_lag": {
+      "status": "interior_peak",
+      "time_s": -9.751909105464283e-06,
+      "sample_index": 57162,
+      "subsample_offset": -0.3207297179992523,
+      "sampling_halfwidth_s": 2.976190476192646e-09,
+      "definition": "Analytic matched-template lag, allowing diagnostic constant carrier phase",
+      "subsample_is_not_uncertainty": true,
+      "not_used_for_primary_convergence": true
+    },
+    "CWT_unlabelled_scale_peaks": [
+      {
+        "status": "interior_peak",
+        "time_s": 0.00023900697130618633,
+        "sample_index": 40153,
+        "subsample_offset": 0.1711794393021579,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 200000.0,
+        "cone_of_influence_halfwidth_s": 6.752372371178297e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00024015923583330247,
+        "sample_index": 40347,
+        "subsample_offset": -0.24838000518722606,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 216666.66666666666,
+        "cone_of_influence_halfwidth_s": 6.23295911185689e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.000240778985480213,
+        "sample_index": 40451,
+        "subsample_offset": -0.13043932421260263,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 233333.33333333334,
+        "cone_of_influence_halfwidth_s": 5.7877477467242545e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00010920070032758089,
+        "sample_index": 18346,
+        "subsample_offset": -0.2823449664103561,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 250000.0,
+        "cone_of_influence_halfwidth_s": 5.401897896942637e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00010979614536781578,
+        "sample_index": 18446,
+        "subsample_offset": -0.24757820694951482,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 266666.6666666667,
+        "cone_of_influence_halfwidth_s": 5.0642792783837215e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00011007324790350289,
+        "sample_index": 18492,
+        "subsample_offset": 0.3056477884858556,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 283333.3333333334,
+        "cone_of_influence_halfwidth_s": 4.766380497302326e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00011024585123849698,
+        "sample_index": 18521,
+        "subsample_offset": 0.3030080674927852,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 300000.0,
+        "cone_of_influence_halfwidth_s": 4.501581580785531e-06,
+        "near_record_edge": false
+      }
+    ],
+    "CWT_unlabelled_ridges": [
+      {
+        "points": [
+          {
+            "frequency_hz": 200000.0,
+            "time_s": 0.00023900595238095237,
+            "wavelet_sigma_s": 4.774648292756861e-06
+          },
+          {
+            "frequency_hz": 216666.66666666666,
+            "time_s": 0.0002401607142857143,
+            "wavelet_sigma_s": 4.407367654852487e-06
+          },
+          {
+            "frequency_hz": 233333.33333333334,
+            "time_s": 0.0002407797619047619,
+            "wavelet_sigma_s": 4.0925556795058805e-06
+          },
+          {
+            "frequency_hz": 250000.0,
+            "time_s": 0.00024083928571428572,
+            "wavelet_sigma_s": 3.819718634205488e-06
+          },
+          {
+            "frequency_hz": 266666.6666666667,
+            "time_s": 0.00024066666666666667,
+            "wavelet_sigma_s": 3.580986219567645e-06
+          },
+          {
+            "frequency_hz": 283333.3333333334,
+            "time_s": 0.00024044642857142857,
+            "wavelet_sigma_s": 3.3703399713577833e-06
+          },
+          {
+            "frequency_hz": 300000.0,
+            "time_s": 0.0002402202380952381,
+            "wavelet_sigma_s": 3.1830988618379067e-06
+          }
+        ],
+        "mode": null,
+        "definition": "Amplitude/smoothness ridge; no physical mode label",
+        "regularization": "Squared interscale time jump divided by (2 sigma)^2"
+      },
+      {
+        "points": [
+          {
+            "frequency_hz": 200000.0,
+            "time_s": 0.0002437857142857143,
+            "wavelet_sigma_s": 4.774648292756861e-06
+          },
+          {
+            "frequency_hz": 216666.66666666666,
+            "time_s": 0.0002445714285714286,
+            "wavelet_sigma_s": 4.407367654852487e-06
+          },
+          {
+            "frequency_hz": 233333.33333333334,
+            "time_s": 0.00024487500000000003,
+            "wavelet_sigma_s": 4.0925556795058805e-06
+          },
+          {
+            "frequency_hz": 250000.0,
+            "time_s": 0.0002446607142857143,
+            "wavelet_sigma_s": 3.819718634205488e-06
+          },
+          {
+            "frequency_hz": 266666.6666666667,
+            "time_s": 0.00024425,
+            "wavelet_sigma_s": 3.580986219567645e-06
+          },
+          {
+            "frequency_hz": 283333.3333333334,
+            "time_s": 0.00024382142857142859,
+            "wavelet_sigma_s": 3.3703399713577833e-06
+          },
+          {
+            "frequency_hz": 300000.0,
+            "time_s": 0.0002434047619047619,
+            "wavelet_sigma_s": 3.1830988618379067e-06
+          }
+        ],
+        "mode": null,
+        "definition": "Amplitude/smoothness ridge; no physical mode label",
+        "regularization": "Squared interscale time jump divided by (2 sigma)^2"
+      }
+    ],
+    "composite_source_relative_group_delay": {
+      "status": "composite_phase_slope",
+      "delay_s": -2.991615329020279e-05,
+      "conditional_95_halfwidth_s": 7.497208742685409e-06,
+      "phase_residual_rms_rad": 4.205088480169961,
+      "bins": 35,
+      "band_hz": [
+        202853.69296440535,
+        299994.89804595156
+      ],
+      "phase_unwrap_delay_alias_period_s": 0.000350005952380947,
+      "limitations": "OLS conditional interval; interference, correlated bins, phase-gauge and model bias not covered. Negative group delay is not clipped."
+    },
+    "sampling_interval_s": 5.9523809523809525e-09,
+    "elapsed_frequency_s": 3.12499239994213
+  },
+  {
+    "mesh": "coarse",
+    "frequency_hz": 300000,
+    "mode_S0_arrival_s": null,
+    "mode_A0_arrival_s": null,
+    "modal_status": "unidentifiable_scalar_mixture_without_qualified_PZT_modal_transfer",
+    "composite_packet": {
+      "status": "interior_peak",
+      "time_s": 0.00010666814952410789,
+      "sample_index": 17920,
+      "subsample_offset": 0.24912005012553112,
+      "sampling_halfwidth_s": 2.976190476192646e-09,
+      "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+      "subsample_is_not_uncertainty": true,
+      "packet_interval_s": [
+        9.886309523809523e-05,
+        0.0001204702380952381
+      ],
+      "packet_clipped": false,
+      "multiple_comparable_packets": false,
+      "candidate_packet_peaks_s": [
+        0.00010666666666666667
+      ],
+      "packet_extent_definition": "Contiguous 10% envelope support; comparable peaks separated by more than the primary envelope FWHM"
+    },
+    "source_matched_lag": {
+      "status": "interior_peak",
+      "time_s": -8.119975338897325e-06,
+      "sample_index": 57436,
+      "subsample_offset": -0.15585693475050397,
+      "sampling_halfwidth_s": 2.976190476192646e-09,
+      "definition": "Analytic matched-template lag, allowing diagnostic constant carrier phase",
+      "subsample_is_not_uncertainty": true,
+      "not_used_for_primary_convergence": true
+    },
+    "CWT_unlabelled_scale_peaks": [
+      {
+        "status": "interior_peak",
+        "time_s": 0.0001082857698871432,
+        "sample_index": 18192,
+        "subsample_offset": 0.009341040056227027,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 240000.0,
+        "cone_of_influence_halfwidth_s": 5.626976975981913e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00010823286602816261,
+        "sample_index": 18183,
+        "subsample_offset": 0.12149273131958549,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 260000.0,
+        "cone_of_influence_halfwidth_s": 5.194132593214074e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00010783753127301528,
+        "sample_index": 18117,
+        "subsample_offset": -0.29474613343519107,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 280000.0,
+        "cone_of_influence_halfwidth_s": 4.823123122270212e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.0001072756945558026,
+        "sample_index": 18022,
+        "subsample_offset": 0.31668537483417514,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 300000.0,
+        "cone_of_influence_halfwidth_s": 4.501581580785531e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00010676706070524784,
+        "sample_index": 17937,
+        "subsample_offset": -0.13380151836324683,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 320000.0,
+        "cone_of_influence_halfwidth_s": 4.220232731986435e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00010640336678563893,
+        "sample_index": 17876,
+        "subsample_offset": -0.2343800126579005,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 340000.0,
+        "cone_of_influence_halfwidth_s": 3.971983747751939e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00010616816610521088,
+        "sample_index": 17836,
+        "subsample_offset": 0.251905675426411,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 360000.0,
+        "cone_of_influence_halfwidth_s": 3.751317983987942e-06,
+        "near_record_edge": false
+      }
+    ],
+    "CWT_unlabelled_ridges": [
+      {
+        "points": [
+          {
+            "frequency_hz": 240000.0,
+            "time_s": 0.00010828571428571429,
+            "wavelet_sigma_s": 3.9788735772973834e-06
+          },
+          {
+            "frequency_hz": 260000.0,
+            "time_s": 0.00010823214285714285,
+            "wavelet_sigma_s": 3.6728063790437384e-06
+          },
+          {
+            "frequency_hz": 280000.0,
+            "time_s": 0.00010783928571428572,
+            "wavelet_sigma_s": 3.4104630662549004e-06
+          },
+          {
+            "frequency_hz": 300000.0,
+            "time_s": 0.00010727380952380953,
+            "wavelet_sigma_s": 3.1830988618379067e-06
+          },
+          {
+            "frequency_hz": 320000.0,
+            "time_s": 0.00010676785714285714,
+            "wavelet_sigma_s": 2.9841551829730376e-06
+          },
+          {
+            "frequency_hz": 340000.0,
+            "time_s": 0.0001064047619047619,
+            "wavelet_sigma_s": 2.8086166427981533e-06
+          },
+          {
+            "frequency_hz": 360000.0,
+            "time_s": 0.00010616666666666667,
+            "wavelet_sigma_s": 2.652582384864922e-06
+          }
+        ],
+        "mode": null,
+        "definition": "Amplitude/smoothness ridge; no physical mode label",
+        "regularization": "Squared interscale time jump divided by (2 sigma)^2"
+      },
+      {
+        "points": [
+          {
+            "frequency_hz": 240000.0,
+            "time_s": 0.00011226785714285714,
+            "wavelet_sigma_s": 3.9788735772973834e-06
+          },
+          {
+            "frequency_hz": 260000.0,
+            "time_s": 0.0001119107142857143,
+            "wavelet_sigma_s": 3.6728063790437384e-06
+          },
+          {
+            "frequency_hz": 280000.0,
+            "time_s": 0.00011125000000000001,
+            "wavelet_sigma_s": 3.4104630662549004e-06
+          },
+          {
+            "frequency_hz": 300000.0,
+            "time_s": 0.00011045833333333334,
+            "wavelet_sigma_s": 3.1830988618379067e-06
+          },
+          {
+            "frequency_hz": 320000.0,
+            "time_s": 0.00010975595238095239,
+            "wavelet_sigma_s": 2.9841551829730376e-06
+          },
+          {
+            "frequency_hz": 340000.0,
+            "time_s": 0.00010921428571428571,
+            "wavelet_sigma_s": 2.8086166427981533e-06
+          },
+          {
+            "frequency_hz": 360000.0,
+            "time_s": 0.00010882142857142857,
+            "wavelet_sigma_s": 2.652582384864922e-06
+          }
+        ],
+        "mode": null,
+        "definition": "Amplitude/smoothness ridge; no physical mode label",
+        "regularization": "Squared interscale time jump divided by (2 sigma)^2"
+      }
+    ],
+    "composite_source_relative_group_delay": {
+      "status": "composite_phase_slope",
+      "delay_s": 1.898826756952215e-05,
+      "conditional_95_halfwidth_s": 4.158078255426395e-06,
+      "phase_residual_rms_rad": 2.8150146293371257,
+      "bins": 42,
+      "band_hz": [
+        242853.01270386556,
+        359993.8776551419
+      ],
+      "phase_unwrap_delay_alias_period_s": 0.000350005952380947,
+      "limitations": "OLS conditional interval; interference, correlated bins, phase-gauge and model bias not covered. Negative group delay is not clipped."
+    },
+    "sampling_interval_s": 5.9523809523809525e-09,
+    "elapsed_frequency_s": 3.1912722000852227
+  },
+  {
+    "mesh": "fine",
+    "frequency_hz": 50000,
+    "mode_S0_arrival_s": null,
+    "mode_A0_arrival_s": null,
+    "modal_status": "unidentifiable_scalar_mixture_without_qualified_PZT_modal_transfer",
+    "composite_packet": {
+      "status": "boundary_peak",
+      "time_s": 0.00035,
+      "sample_index": 58800,
+      "packet_interval_s": [
+        0.0003398452380952381,
+        0.00035
+      ],
+      "packet_clipped": true,
+      "multiple_comparable_packets": true,
+      "candidate_packet_peaks_s": [
+        0.00014807738095238095
+      ],
+      "packet_extent_definition": "Contiguous 10% envelope support; comparable peaks separated by more than the primary envelope FWHM"
+    },
+    "source_matched_lag": {
+      "status": "interior_peak",
+      "time_s": 2.1681547621542095e-05,
+      "sample_index": 62443,
+      "subsample_offset": -0.49999958092791,
+      "sampling_halfwidth_s": 2.976190476192646e-09,
+      "definition": "Analytic matched-template lag, allowing diagnostic constant carrier phase",
+      "subsample_is_not_uncertainty": true,
+      "not_used_for_primary_convergence": true
+    },
+    "CWT_unlabelled_scale_peaks": [
+      {
+        "status": "interior_peak",
+        "time_s": 0.00015162303074060985,
+        "sample_index": 25473,
+        "subsample_offset": -0.33083557754700177,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 40000.0,
+        "cone_of_influence_halfwidth_s": 3.376186185589148e-05,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00015014904010127528,
+        "sample_index": 25225,
+        "subsample_offset": 0.03873701424552059,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 43333.333333333336,
+        "cone_of_influence_halfwidth_s": 3.116479555928444e-05,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00014889746842385032,
+        "sample_index": 25015,
+        "subsample_offset": -0.22530479314597046,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 46666.666666666664,
+        "cone_of_influence_halfwidth_s": 2.8938738733621275e-05,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.0001479023108841856,
+        "sample_index": 24848,
+        "subsample_offset": -0.41177145681792104,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 50000.0,
+        "cone_of_influence_halfwidth_s": 2.7009489484713187e-05,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.0001471790214308797,
+        "sample_index": 24726,
+        "subsample_offset": 0.07560038778803511,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 53333.333333333336,
+        "cone_of_influence_halfwidth_s": 2.5321396391918615e-05,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.0001467164579910756,
+        "sample_index": 24648,
+        "subsample_offset": 0.3649425006996155,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 56666.66666666667,
+        "cone_of_influence_halfwidth_s": 2.3831902486511632e-05,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00014648353229168635,
+        "sample_index": 24609,
+        "subsample_offset": 0.23342500330821997,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 60000.0,
+        "cone_of_influence_halfwidth_s": 2.2507907903927653e-05,
+        "near_record_edge": false
+      }
+    ],
+    "CWT_unlabelled_ridges": [
+      {
+        "points": [
+          {
+            "frequency_hz": 40000.0,
+            "time_s": 0.000151625,
+            "wavelet_sigma_s": 2.38732414637843e-05
+          },
+          {
+            "frequency_hz": 43333.333333333336,
+            "time_s": 0.00015014880952380952,
+            "wavelet_sigma_s": 2.203683827426243e-05
+          },
+          {
+            "frequency_hz": 46666.666666666664,
+            "time_s": 0.00014889880952380951,
+            "wavelet_sigma_s": 2.0462778397529404e-05
+          },
+          {
+            "frequency_hz": 50000.0,
+            "time_s": 0.0001479047619047619,
+            "wavelet_sigma_s": 1.9098593171027442e-05
+          },
+          {
+            "frequency_hz": 53333.333333333336,
+            "time_s": 0.00014717857142857143,
+            "wavelet_sigma_s": 1.7904931097838228e-05
+          },
+          {
+            "frequency_hz": 56666.66666666667,
+            "time_s": 0.00014671428571428572,
+            "wavelet_sigma_s": 1.6851699856788917e-05
+          },
+          {
+            "frequency_hz": 60000.0,
+            "time_s": 0.00014648214285714286,
+            "wavelet_sigma_s": 1.5915494309189534e-05
+          }
+        ],
+        "mode": null,
+        "definition": "Amplitude/smoothness ridge; no physical mode label",
+        "regularization": "Squared interscale time jump divided by (2 sigma)^2"
+      },
+      {
+        "points": [
+          {
+            "frequency_hz": 40000.0,
+            "time_s": 0.00012775000000000002,
+            "wavelet_sigma_s": 2.38732414637843e-05
+          },
+          {
+            "frequency_hz": 43333.333333333336,
+            "time_s": 0.00012810714285714286,
+            "wavelet_sigma_s": 2.203683827426243e-05
+          },
+          {
+            "frequency_hz": 46666.666666666664,
+            "time_s": 0.0001284345238095238,
+            "wavelet_sigma_s": 2.0462778397529404e-05
+          },
+          {
+            "frequency_hz": 50000.0,
+            "time_s": 0.00012880357142857143,
+            "wavelet_sigma_s": 1.9098593171027442e-05
+          },
+          {
+            "frequency_hz": 53333.333333333336,
+            "time_s": 0.00012926785714285715,
+            "wavelet_sigma_s": 1.7904931097838228e-05
+          },
+          {
+            "frequency_hz": 56666.66666666667,
+            "time_s": 0.00012985714285714285,
+            "wavelet_sigma_s": 1.6851699856788917e-05
+          },
+          {
+            "frequency_hz": 60000.0,
+            "time_s": 0.0001305654761904762,
+            "wavelet_sigma_s": 1.5915494309189534e-05
+          }
+        ],
+        "mode": null,
+        "definition": "Amplitude/smoothness ridge; no physical mode label",
+        "regularization": "Squared interscale time jump divided by (2 sigma)^2"
+      }
+    ],
+    "composite_source_relative_group_delay": {
+      "status": "composite_phase_slope",
+      "delay_s": 9.593251467763e-05,
+      "conditional_95_halfwidth_s": 4.671011510219893e-06,
+      "phase_residual_rms_rad": 0.21366013091520977,
+      "bins": 7,
+      "band_hz": [
+        42856.41400656451,
+        59998.97960919032
+      ],
+      "phase_unwrap_delay_alias_period_s": 0.00035000595238095233,
+      "limitations": "OLS conditional interval; interference, correlated bins, phase-gauge and model bias not covered. Negative group delay is not clipped."
+    },
+    "sampling_interval_s": 5.9523809523809525e-09,
+    "elapsed_frequency_s": 2.8837457000045106
+  },
+  {
+    "mesh": "fine",
+    "frequency_hz": 100000,
+    "mode_S0_arrival_s": null,
+    "mode_A0_arrival_s": null,
+    "modal_status": "unidentifiable_scalar_mixture_without_qualified_PZT_modal_transfer",
+    "composite_packet": {
+      "status": "interior_peak",
+      "time_s": 0.0002251488029814452,
+      "sample_index": 37825,
+      "subsample_offset": -0.0010991172058113674,
+      "sampling_halfwidth_s": 2.976190476192646e-09,
+      "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+      "subsample_is_not_uncertainty": true,
+      "packet_interval_s": [
+        0.0001946845238095238,
+        0.00025547619047619046
+      ],
+      "packet_clipped": false,
+      "multiple_comparable_packets": true,
+      "candidate_packet_peaks_s": [
+        0.00010400000000000001,
+        0.00022514880952380952,
+        0.0002929345238095238
+      ],
+      "packet_extent_definition": "Contiguous 10% envelope support; comparable peaks separated by more than the primary envelope FWHM"
+    },
+    "source_matched_lag": {
+      "status": "interior_peak",
+      "time_s": 1.0836309532688561e-05,
+      "sample_index": 60621,
+      "subsample_offset": -0.4999985083213218,
+      "sampling_halfwidth_s": 2.976190476192646e-09,
+      "definition": "Analytic matched-template lag, allowing diagnostic constant carrier phase",
+      "subsample_is_not_uncertainty": true,
+      "not_used_for_primary_convergence": true
+    },
+    "CWT_unlabelled_scale_peaks": [
+      {
+        "status": "interior_peak",
+        "time_s": 0.00022911794460855046,
+        "sample_index": 38492,
+        "subsample_offset": -0.1853057635250984,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 80000.0,
+        "cone_of_influence_halfwidth_s": 1.688093092794574e-05,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00022738510069067526,
+        "sample_index": 38201,
+        "subsample_offset": -0.3030839665589372,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 86666.66666666667,
+        "cone_of_influence_halfwidth_s": 1.558239777964222e-05,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00022589113926436806,
+        "sample_index": 37950,
+        "subsample_offset": -0.28860358616843496,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 93333.33333333333,
+        "cone_of_influence_halfwidth_s": 1.4469369366810638e-05,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00022453967070458342,
+        "sample_index": 37723,
+        "subsample_offset": -0.33532162998406345,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 100000.0,
+        "cone_of_influence_halfwidth_s": 1.3504744742356594e-05,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00029153129276087477,
+        "sample_index": 48977,
+        "subsample_offset": 0.25718382696167374,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 106666.66666666667,
+        "cone_of_influence_halfwidth_s": 1.2660698195959307e-05,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.0002902415899110265,
+        "sample_index": 48761,
+        "subsample_offset": -0.4128949475553363,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 113333.33333333334,
+        "cone_of_influence_halfwidth_s": 1.1915951243255816e-05,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.0002894773949713102,
+        "sample_index": 48632,
+        "subsample_offset": 0.2023551801182516,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 120000.0,
+        "cone_of_influence_halfwidth_s": 1.1253953951963827e-05,
+        "near_record_edge": false
+      }
+    ],
+    "CWT_unlabelled_ridges": [
+      {
+        "points": [
+          {
+            "frequency_hz": 80000.0,
+            "time_s": 0.00022911904761904763,
+            "wavelet_sigma_s": 1.193662073189215e-05
+          },
+          {
+            "frequency_hz": 86666.66666666667,
+            "time_s": 0.00022738690476190477,
+            "wavelet_sigma_s": 1.1018419137131215e-05
+          },
+          {
+            "frequency_hz": 93333.33333333333,
+            "time_s": 0.00022589285714285715,
+            "wavelet_sigma_s": 1.0231389198764702e-05
+          },
+          {
+            "frequency_hz": 100000.0,
+            "time_s": 0.00022454166666666667,
+            "wavelet_sigma_s": 9.549296585513721e-06
+          },
+          {
+            "frequency_hz": 106666.66666666667,
+            "time_s": 0.0002233809523809524,
+            "wavelet_sigma_s": 8.952465548919114e-06
+          },
+          {
+            "frequency_hz": 113333.33333333334,
+            "time_s": 0.00022244642857142857,
+            "wavelet_sigma_s": 8.425849928394459e-06
+          },
+          {
+            "frequency_hz": 120000.0,
+            "time_s": 0.00022170238095238097,
+            "wavelet_sigma_s": 7.957747154594767e-06
+          }
+        ],
+        "mode": null,
+        "definition": "Amplitude/smoothness ridge; no physical mode label",
+        "regularization": "Squared interscale time jump divided by (2 sigma)^2"
+      },
+      {
+        "points": [
+          {
+            "frequency_hz": 80000.0,
+            "time_s": 0.0003035714285714286,
+            "wavelet_sigma_s": 1.193662073189215e-05
+          },
+          {
+            "frequency_hz": 86666.66666666667,
+            "time_s": 0.0003002857142857143,
+            "wavelet_sigma_s": 1.1018419137131215e-05
+          },
+          {
+            "frequency_hz": 93333.33333333333,
+            "time_s": 0.0002966011904761905,
+            "wavelet_sigma_s": 1.0231389198764702e-05
+          },
+          {
+            "frequency_hz": 100000.0,
+            "time_s": 0.00029357738095238097,
+            "wavelet_sigma_s": 9.549296585513721e-06
+          },
+          {
+            "frequency_hz": 106666.66666666667,
+            "time_s": 0.0002915297619047619,
+            "wavelet_sigma_s": 8.952465548919114e-06
+          },
+          {
+            "frequency_hz": 113333.33333333334,
+            "time_s": 0.00029024404761904764,
+            "wavelet_sigma_s": 8.425849928394459e-06
+          },
+          {
+            "frequency_hz": 120000.0,
+            "time_s": 0.0002894761904761905,
+            "wavelet_sigma_s": 7.957747154594767e-06
+          }
+        ],
+        "mode": null,
+        "definition": "Amplitude/smoothness ridge; no physical mode label",
+        "regularization": "Squared interscale time jump divided by (2 sigma)^2"
+      }
+    ],
+    "composite_source_relative_group_delay": {
+      "status": "composite_phase_slope",
+      "delay_s": -3.505701422311957e-05,
+      "conditional_95_halfwidth_s": 2.0627785352182708e-05,
+      "phase_residual_rms_rad": 2.4331350027467007,
+      "bins": 14,
+      "band_hz": [
+        82855.73374602472,
+        119997.95921838064
+      ],
+      "phase_unwrap_delay_alias_period_s": 0.00035000595238095233,
+      "limitations": "OLS conditional interval; interference, correlated bins, phase-gauge and model bias not covered. Negative group delay is not clipped."
+    },
+    "sampling_interval_s": 5.9523809523809525e-09,
+    "elapsed_frequency_s": 8.298930900054984
+  },
+  {
+    "mesh": "fine",
+    "frequency_hz": 150000,
+    "mode_S0_arrival_s": null,
+    "mode_A0_arrival_s": null,
+    "modal_status": "unidentifiable_scalar_mixture_without_qualified_PZT_modal_transfer",
+    "composite_packet": {
+      "status": "interior_peak",
+      "time_s": 0.00026313670907648646,
+      "sample_index": 44207,
+      "subsample_offset": -0.0328751502715841,
+      "sampling_halfwidth_s": 2.976190476192646e-09,
+      "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+      "subsample_is_not_uncertainty": true,
+      "packet_interval_s": [
+        0.0002448452380952381,
+        0.00031811309523809526
+      ],
+      "packet_clipped": false,
+      "multiple_comparable_packets": false,
+      "candidate_packet_peaks_s": [
+        0.00026313690476190474
+      ],
+      "packet_extent_definition": "Contiguous 10% envelope support; comparable peaks separated by more than the primary envelope FWHM"
+    },
+    "source_matched_lag": {
+      "status": "interior_peak",
+      "time_s": -1.6541924423122346e-05,
+      "sample_index": 56021,
+      "subsample_offset": -0.04330308455392794,
+      "sampling_halfwidth_s": 2.976190476192646e-09,
+      "definition": "Analytic matched-template lag, allowing diagnostic constant carrier phase",
+      "subsample_is_not_uncertainty": true,
+      "not_used_for_primary_convergence": true
+    },
+    "CWT_unlabelled_scale_peaks": [
+      {
+        "status": "interior_peak",
+        "time_s": 0.0002676486801741365,
+        "sample_index": 44965,
+        "subsample_offset": -0.021730745061353793,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 120000.0,
+        "cone_of_influence_halfwidth_s": 1.1253953951963827e-05,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00026610199554375413,
+        "sample_index": 44705,
+        "subsample_offset": 0.1352513506921618,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 130000.0,
+        "cone_of_influence_halfwidth_s": 1.0388265186428148e-05,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.0002648965128722321,
+        "sample_index": 44503,
+        "subsample_offset": -0.3858374650156389,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 140000.0,
+        "cone_of_influence_halfwidth_s": 9.646246244540424e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.0002637401386346215,
+        "sample_index": 44308,
+        "subsample_offset": 0.3432906164133899,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 150000.0,
+        "cone_of_influence_halfwidth_s": 9.003163161571061e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.000262589601430053,
+        "sample_index": 44115,
+        "subsample_offset": 0.05304024890138908,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 160000.0,
+        "cone_of_influence_halfwidth_s": 8.44046546397287e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.0002615453147905676,
+        "sample_index": 43940,
+        "subsample_offset": -0.3871151846377832,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 170000.0,
+        "cone_of_influence_halfwidth_s": 7.943967495503878e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00026070172688559686,
+        "sample_index": 43798,
+        "subsample_offset": -0.10988321972915041,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 180000.0,
+        "cone_of_influence_halfwidth_s": 7.502635967975884e-06,
+        "near_record_edge": false
+      }
+    ],
+    "CWT_unlabelled_ridges": [
+      {
+        "points": [
+          {
+            "frequency_hz": 120000.0,
+            "time_s": 0.00026764880952380953,
+            "wavelet_sigma_s": 7.957747154594767e-06
+          },
+          {
+            "frequency_hz": 130000.0,
+            "time_s": 0.00026610119047619046,
+            "wavelet_sigma_s": 7.345612758087477e-06
+          },
+          {
+            "frequency_hz": 140000.0,
+            "time_s": 0.00026489880952380954,
+            "wavelet_sigma_s": 6.820926132509801e-06
+          },
+          {
+            "frequency_hz": 150000.0,
+            "time_s": 0.00026373809523809526,
+            "wavelet_sigma_s": 6.366197723675813e-06
+          },
+          {
+            "frequency_hz": 160000.0,
+            "time_s": 0.0002625892857142857,
+            "wavelet_sigma_s": 5.968310365946075e-06
+          },
+          {
+            "frequency_hz": 170000.0,
+            "time_s": 0.00026154761904761904,
+            "wavelet_sigma_s": 5.617233285596307e-06
+          },
+          {
+            "frequency_hz": 180000.0,
+            "time_s": 0.00026070238095238094,
+            "wavelet_sigma_s": 5.305164769729844e-06
+          }
+        ],
+        "mode": null,
+        "definition": "Amplitude/smoothness ridge; no physical mode label",
+        "regularization": "Squared interscale time jump divided by (2 sigma)^2"
+      },
+      {
+        "points": [
+          {
+            "frequency_hz": 120000.0,
+            "time_s": 0.0002596904761904762,
+            "wavelet_sigma_s": 7.957747154594767e-06
+          },
+          {
+            "frequency_hz": 130000.0,
+            "time_s": 0.00025875000000000003,
+            "wavelet_sigma_s": 7.345612758087477e-06
+          },
+          {
+            "frequency_hz": 140000.0,
+            "time_s": 0.00025807738095238097,
+            "wavelet_sigma_s": 6.820926132509801e-06
+          },
+          {
+            "frequency_hz": 150000.0,
+            "time_s": 0.0002573690476190476,
+            "wavelet_sigma_s": 6.366197723675813e-06
+          },
+          {
+            "frequency_hz": 160000.0,
+            "time_s": 0.0002566190476190476,
+            "wavelet_sigma_s": 5.968310365946075e-06
+          },
+          {
+            "frequency_hz": 170000.0,
+            "time_s": 0.00025592857142857145,
+            "wavelet_sigma_s": 5.617233285596307e-06
+          },
+          {
+            "frequency_hz": 180000.0,
+            "time_s": 0.00025539285714285714,
+            "wavelet_sigma_s": 5.305164769729844e-06
+          }
+        ],
+        "mode": null,
+        "definition": "Amplitude/smoothness ridge; no physical mode label",
+        "regularization": "Squared interscale time jump divided by (2 sigma)^2"
+      }
+    ],
+    "composite_source_relative_group_delay": {
+      "status": "composite_phase_slope",
+      "delay_s": -6.924442140994432e-05,
+      "conditional_95_halfwidth_s": 1.0900224226403638e-05,
+      "phase_residual_rms_rad": 1.9582214996910445,
+      "bins": 21,
+      "band_hz": [
+        122855.05348548494,
+        179996.93882757096
+      ],
+      "phase_unwrap_delay_alias_period_s": 0.00035000595238095055,
+      "limitations": "OLS conditional interval; interference, correlated bins, phase-gauge and model bias not covered. Negative group delay is not clipped."
+    },
+    "sampling_interval_s": 5.9523809523809525e-09,
+    "elapsed_frequency_s": 7.657393299974501
+  },
+  {
+    "mesh": "fine",
+    "frequency_hz": 200000,
+    "mode_S0_arrival_s": null,
+    "mode_A0_arrival_s": null,
+    "modal_status": "unidentifiable_scalar_mixture_without_qualified_PZT_modal_transfer",
+    "composite_packet": {
+      "status": "interior_peak",
+      "time_s": 0.00024802359741545466,
+      "sample_index": 41668,
+      "subsample_offset": -0.035634203618359936,
+      "sampling_halfwidth_s": 2.976190476192646e-09,
+      "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+      "subsample_is_not_uncertainty": true,
+      "packet_interval_s": [
+        0.0002318154761904762,
+        0.00026932738095238095
+      ],
+      "packet_clipped": false,
+      "multiple_comparable_packets": true,
+      "candidate_packet_peaks_s": [
+        0.00018873809523809525,
+        0.0002480238095238095
+      ],
+      "packet_extent_definition": "Contiguous 10% envelope support; comparable peaks separated by more than the primary envelope FWHM"
+    },
+    "source_matched_lag": {
+      "status": "interior_peak",
+      "time_s": -1.2386813325204777e-05,
+      "sample_index": 56719,
+      "subsample_offset": 0.015361365597303722,
+      "sampling_halfwidth_s": 2.976190476192646e-09,
+      "definition": "Analytic matched-template lag, allowing diagnostic constant carrier phase",
+      "subsample_is_not_uncertainty": true,
+      "not_used_for_primary_convergence": true
+    },
+    "CWT_unlabelled_scale_peaks": [
+      {
+        "status": "interior_peak",
+        "time_s": 0.0002515955890281528,
+        "sample_index": 42268,
+        "subsample_offset": 0.0589567296769885,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 160000.0,
+        "cone_of_influence_halfwidth_s": 8.44046546397287e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00024947386346192067,
+        "sample_index": 41912,
+        "subsample_offset": -0.39093839732432933,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 173333.33333333334,
+        "cone_of_influence_halfwidth_s": 7.79119888982111e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.0002481999515753221,
+        "sample_index": 41698,
+        "subsample_offset": -0.40813534588956957,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 186666.66666666666,
+        "cone_of_influence_halfwidth_s": 7.234684683405319e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00024741975603518424,
+        "sample_index": 41567,
+        "subsample_offset": -0.48098608904677564,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 200000.0,
+        "cone_of_influence_halfwidth_s": 6.752372371178297e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.000246855247555116,
+        "sample_index": 41472,
+        "subsample_offset": -0.3184107405168956,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 213333.33333333334,
+        "cone_of_influence_halfwidth_s": 6.330349097979654e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.0002463556391548449,
+        "sample_index": 41388,
+        "subsample_offset": -0.25262198605357805,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 226666.6666666667,
+        "cone_of_influence_halfwidth_s": 5.957975621627908e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00024586399101062987,
+        "sample_index": 41305,
+        "subsample_offset": 0.1504897858122464,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 240000.0,
+        "cone_of_influence_halfwidth_s": 5.626976975981913e-06,
+        "near_record_edge": false
+      }
+    ],
+    "CWT_unlabelled_ridges": [
+      {
+        "points": [
+          {
+            "frequency_hz": 160000.0,
+            "time_s": 0.0002515952380952381,
+            "wavelet_sigma_s": 5.968310365946075e-06
+          },
+          {
+            "frequency_hz": 173333.33333333334,
+            "time_s": 0.0002494761904761905,
+            "wavelet_sigma_s": 5.509209568565608e-06
+          },
+          {
+            "frequency_hz": 186666.66666666666,
+            "time_s": 0.00024820238095238096,
+            "wavelet_sigma_s": 5.115694599382351e-06
+          },
+          {
+            "frequency_hz": 200000.0,
+            "time_s": 0.00024742261904761906,
+            "wavelet_sigma_s": 4.774648292756861e-06
+          },
+          {
+            "frequency_hz": 213333.33333333334,
+            "time_s": 0.00024685714285714285,
+            "wavelet_sigma_s": 4.476232774459557e-06
+          },
+          {
+            "frequency_hz": 226666.6666666667,
+            "time_s": 0.00024635714285714284,
+            "wavelet_sigma_s": 4.212924964197229e-06
+          },
+          {
+            "frequency_hz": 240000.0,
+            "time_s": 0.00024586309523809527,
+            "wavelet_sigma_s": 3.9788735772973834e-06
+          }
+        ],
+        "mode": null,
+        "definition": "Amplitude/smoothness ridge; no physical mode label",
+        "regularization": "Squared interscale time jump divided by (2 sigma)^2"
+      },
+      {
+        "points": [
+          {
+            "frequency_hz": 160000.0,
+            "time_s": 0.000245625,
+            "wavelet_sigma_s": 5.968310365946075e-06
+          },
+          {
+            "frequency_hz": 173333.33333333334,
+            "time_s": 0.00024396428571428572,
+            "wavelet_sigma_s": 5.509209568565608e-06
+          },
+          {
+            "frequency_hz": 186666.66666666666,
+            "time_s": 0.00024308333333333335,
+            "wavelet_sigma_s": 5.115694599382351e-06
+          },
+          {
+            "frequency_hz": 200000.0,
+            "time_s": 0.00024264285714285715,
+            "wavelet_sigma_s": 4.774648292756861e-06
+          },
+          {
+            "frequency_hz": 213333.33333333334,
+            "time_s": 0.000242375,
+            "wavelet_sigma_s": 4.476232774459557e-06
+          },
+          {
+            "frequency_hz": 226666.6666666667,
+            "time_s": 0.00024214285714285714,
+            "wavelet_sigma_s": 4.212924964197229e-06
+          },
+          {
+            "frequency_hz": 240000.0,
+            "time_s": 0.00024188095238095238,
+            "wavelet_sigma_s": 3.9788735772973834e-06
+          }
+        ],
+        "mode": null,
+        "definition": "Amplitude/smoothness ridge; no physical mode label",
+        "regularization": "Squared interscale time jump divided by (2 sigma)^2"
+      }
+    ],
+    "composite_source_relative_group_delay": {
+      "status": "composite_phase_slope",
+      "delay_s": -5.53756043721493e-05,
+      "conditional_95_halfwidth_s": 7.2090909458400795e-06,
+      "phase_residual_rms_rad": 3.027152163494291,
+      "bins": 28,
+      "band_hz": [
+        162854.37322494516,
+        239995.91843676128
+      ],
+      "phase_unwrap_delay_alias_period_s": 0.00035000595238095055,
+      "limitations": "OLS conditional interval; interference, correlated bins, phase-gauge and model bias not covered. Negative group delay is not clipped."
+    },
+    "sampling_interval_s": 5.9523809523809525e-09,
+    "elapsed_frequency_s": 5.790413099923171
+  },
+  {
+    "mesh": "fine",
+    "frequency_hz": 250000,
+    "mode_S0_arrival_s": null,
+    "mode_A0_arrival_s": null,
+    "modal_status": "unidentifiable_scalar_mixture_without_qualified_PZT_modal_transfer",
+    "composite_packet": {
+      "status": "interior_peak",
+      "time_s": 0.0002386773102755006,
+      "sample_index": 40098,
+      "subsample_offset": -0.2118737158987014,
+      "sampling_halfwidth_s": 2.976190476192646e-09,
+      "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+      "subsample_is_not_uncertainty": true,
+      "packet_interval_s": [
+        0.00021676785714285716,
+        0.00028175
+      ],
+      "packet_clipped": false,
+      "multiple_comparable_packets": true,
+      "candidate_packet_peaks_s": [
+        7.542857142857144e-05,
+        0.00011076785714285714,
+        0.0001817797619047619,
+        0.00023867857142857143
+      ],
+      "packet_extent_definition": "Contiguous 10% envelope support; comparable peaks separated by more than the primary envelope FWHM"
+    },
+    "source_matched_lag": {
+      "status": "interior_peak",
+      "time_s": -9.382523787769853e-06,
+      "sample_index": 57224,
+      "subsample_offset": -0.2639963453351823,
+      "sampling_halfwidth_s": 2.976190476192646e-09,
+      "definition": "Analytic matched-template lag, allowing diagnostic constant carrier phase",
+      "subsample_is_not_uncertainty": true,
+      "not_used_for_primary_convergence": true
+    },
+    "CWT_unlabelled_scale_peaks": [
+      {
+        "status": "interior_peak",
+        "time_s": 0.00024219461256062765,
+        "sample_index": 40689,
+        "subsample_offset": -0.30508981455611545,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 200000.0,
+        "cone_of_influence_halfwidth_s": 6.752372371178297e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.0002405409358776426,
+        "sample_index": 40411,
+        "subsample_offset": -0.12277255604637824,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 216666.66666666666,
+        "cone_of_influence_halfwidth_s": 6.23295911185689e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00023915093501597603,
+        "sample_index": 40177,
+        "subsample_offset": 0.357082683972147,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 233333.33333333334,
+        "cone_of_influence_halfwidth_s": 5.7877477467242545e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00023800701124354143,
+        "sample_index": 39985,
+        "subsample_offset": 0.17788891496005782,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 250000.0,
+        "cone_of_influence_halfwidth_s": 5.401897896942637e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00011052749455539388,
+        "sample_index": 18569,
+        "subsample_offset": -0.38091469382896714,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 266666.6666666667,
+        "cone_of_influence_halfwidth_s": 5.0642792783837215e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00011074422465838897,
+        "sample_index": 18605,
+        "subsample_offset": 0.02974260934721766,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 283333.3333333334,
+        "cone_of_influence_halfwidth_s": 4.766380497302326e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.0001109271917852282,
+        "sample_index": 18636,
+        "subsample_offset": -0.23178008166097994,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 300000.0,
+        "cone_of_influence_halfwidth_s": 4.501581580785531e-06,
+        "near_record_edge": false
+      }
+    ],
+    "CWT_unlabelled_ridges": [
+      {
+        "points": [
+          {
+            "frequency_hz": 200000.0,
+            "time_s": 0.00024219642857142859,
+            "wavelet_sigma_s": 4.774648292756861e-06
+          },
+          {
+            "frequency_hz": 216666.66666666666,
+            "time_s": 0.00024054166666666668,
+            "wavelet_sigma_s": 4.407367654852487e-06
+          },
+          {
+            "frequency_hz": 233333.33333333334,
+            "time_s": 0.00023914880952380954,
+            "wavelet_sigma_s": 4.0925556795058805e-06
+          },
+          {
+            "frequency_hz": 250000.0,
+            "time_s": 0.00023800595238095238,
+            "wavelet_sigma_s": 3.819718634205488e-06
+          },
+          {
+            "frequency_hz": 266666.6666666667,
+            "time_s": 0.00023704166666666668,
+            "wavelet_sigma_s": 3.580986219567645e-06
+          },
+          {
+            "frequency_hz": 283333.3333333334,
+            "time_s": 0.00023629166666666666,
+            "wavelet_sigma_s": 3.3703399713577833e-06
+          },
+          {
+            "frequency_hz": 300000.0,
+            "time_s": 0.00023575,
+            "wavelet_sigma_s": 3.1830988618379067e-06
+          }
+        ],
+        "mode": null,
+        "definition": "Amplitude/smoothness ridge; no physical mode label",
+        "regularization": "Squared interscale time jump divided by (2 sigma)^2"
+      },
+      {
+        "points": [
+          {
+            "frequency_hz": 200000.0,
+            "time_s": 0.00023741666666666667,
+            "wavelet_sigma_s": 4.774648292756861e-06
+          },
+          {
+            "frequency_hz": 216666.66666666666,
+            "time_s": 0.0002361309523809524,
+            "wavelet_sigma_s": 4.407367654852487e-06
+          },
+          {
+            "frequency_hz": 233333.33333333334,
+            "time_s": 0.00023505357142857144,
+            "wavelet_sigma_s": 4.0925556795058805e-06
+          },
+          {
+            "frequency_hz": 250000.0,
+            "time_s": 0.00023418452380952382,
+            "wavelet_sigma_s": 3.819718634205488e-06
+          },
+          {
+            "frequency_hz": 266666.6666666667,
+            "time_s": 0.00023345833333333335,
+            "wavelet_sigma_s": 3.580986219567645e-06
+          },
+          {
+            "frequency_hz": 283333.3333333334,
+            "time_s": 0.00023291666666666667,
+            "wavelet_sigma_s": 3.3703399713577833e-06
+          },
+          {
+            "frequency_hz": 300000.0,
+            "time_s": 0.0002325654761904762,
+            "wavelet_sigma_s": 3.1830988618379067e-06
+          }
+        ],
+        "mode": null,
+        "definition": "Amplitude/smoothness ridge; no physical mode label",
+        "regularization": "Squared interscale time jump divided by (2 sigma)^2"
+      }
+    ],
+    "composite_source_relative_group_delay": {
+      "status": "composite_phase_slope",
+      "delay_s": 1.5299586494959383e-05,
+      "conditional_95_halfwidth_s": 1.5373563566358202e-05,
+      "phase_residual_rms_rad": 8.126594542644341,
+      "bins": 35,
+      "band_hz": [
+        202853.69296440535,
+        299994.89804595156
+      ],
+      "phase_unwrap_delay_alias_period_s": 0.000350005952380947,
+      "limitations": "OLS conditional interval; interference, correlated bins, phase-gauge and model bias not covered. Negative group delay is not clipped."
+    },
+    "sampling_interval_s": 5.9523809523809525e-09,
+    "elapsed_frequency_s": 4.365145199932158
+  },
+  {
+    "mesh": "fine",
+    "frequency_hz": 300000,
+    "mode_S0_arrival_s": null,
+    "mode_A0_arrival_s": null,
+    "modal_status": "unidentifiable_scalar_mixture_without_qualified_PZT_modal_transfer",
+    "composite_packet": {
+      "status": "interior_peak",
+      "time_s": 0.0001075457849643105,
+      "sample_index": 18068,
+      "subsample_offset": -0.30812599583732886,
+      "sampling_halfwidth_s": 2.976190476192646e-09,
+      "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+      "subsample_is_not_uncertainty": true,
+      "packet_interval_s": [
+        9.885119047619048e-05,
+        0.00012493452380952383
+      ],
+      "packet_clipped": false,
+      "multiple_comparable_packets": false,
+      "candidate_packet_peaks_s": [
+        0.00010754761904761905
+      ],
+      "packet_extent_definition": "Contiguous 10% envelope support; comparable peaks separated by more than the primary envelope FWHM"
+    },
+    "source_matched_lag": {
+      "status": "interior_peak",
+      "time_s": -8.251093929608635e-06,
+      "sample_index": 57414,
+      "subsample_offset": -0.18378017425037235,
+      "sampling_halfwidth_s": 2.976190476192646e-09,
+      "definition": "Analytic matched-template lag, allowing diagnostic constant carrier phase",
+      "subsample_is_not_uncertainty": true,
+      "not_used_for_primary_convergence": true
+    },
+    "CWT_unlabelled_scale_peaks": [
+      {
+        "status": "interior_peak",
+        "time_s": 0.00010894622627840583,
+        "sample_index": 18303,
+        "subsample_offset": -0.03398522782246669,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 240000.0,
+        "cone_of_influence_halfwidth_s": 5.626976975981913e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.0001090065389426177,
+        "sample_index": 18313,
+        "subsample_offset": 0.09854235977273704,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 260000.0,
+        "cone_of_influence_halfwidth_s": 5.194132593214074e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00010872882847918313,
+        "sample_index": 18266,
+        "subsample_offset": 0.44318450276585675,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 280000.0,
+        "cone_of_influence_halfwidth_s": 4.823123122270212e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00010815390533303748,
+        "sample_index": 18170,
+        "subsample_offset": -0.14390404970363782,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 300000.0,
+        "cone_of_influence_halfwidth_s": 4.501581580785531e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00010759123007410776,
+        "sample_index": 18075,
+        "subsample_offset": 0.32665245010417654,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 320000.0,
+        "cone_of_influence_halfwidth_s": 4.220232731986435e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00010722028511523789,
+        "sample_index": 18013,
+        "subsample_offset": 0.007899359964561349,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 340000.0,
+        "cone_of_influence_halfwidth_s": 3.971983747751939e-06,
+        "near_record_edge": false
+      },
+      {
+        "status": "interior_peak",
+        "time_s": 0.00010701645659652552,
+        "sample_index": 17979,
+        "subsample_offset": -0.23529178371374196,
+        "sampling_halfwidth_s": 2.976190476192646e-09,
+        "definition": "Log-envelope parabolic maximum, not a wavefront or onset",
+        "subsample_is_not_uncertainty": true,
+        "frequency_hz": 360000.0,
+        "cone_of_influence_halfwidth_s": 3.751317983987942e-06,
+        "near_record_edge": false
+      }
+    ],
+    "CWT_unlabelled_ridges": [
+      {
+        "points": [
+          {
+            "frequency_hz": 240000.0,
+            "time_s": 0.00010894642857142857,
+            "wavelet_sigma_s": 3.9788735772973834e-06
+          },
+          {
+            "frequency_hz": 260000.0,
+            "time_s": 0.00010900595238095239,
+            "wavelet_sigma_s": 3.6728063790437384e-06
+          },
+          {
+            "frequency_hz": 280000.0,
+            "time_s": 0.00010872619047619047,
+            "wavelet_sigma_s": 3.4104630662549004e-06
+          },
+          {
+            "frequency_hz": 300000.0,
+            "time_s": 0.0001081547619047619,
+            "wavelet_sigma_s": 3.1830988618379067e-06
+          },
+          {
+            "frequency_hz": 320000.0,
+            "time_s": 0.00010758928571428572,
+            "wavelet_sigma_s": 2.9841551829730376e-06
+          },
+          {
+            "frequency_hz": 340000.0,
+            "time_s": 0.0001072202380952381,
+            "wavelet_sigma_s": 2.8086166427981533e-06
+          },
+          {
+            "frequency_hz": 360000.0,
+            "time_s": 0.00010701785714285715,
+            "wavelet_sigma_s": 2.652582384864922e-06
+          }
+        ],
+        "mode": null,
+        "definition": "Amplitude/smoothness ridge; no physical mode label",
+        "regularization": "Squared interscale time jump divided by (2 sigma)^2"
+      },
+      {
+        "points": [
+          {
+            "frequency_hz": 240000.0,
+            "time_s": 0.00011292857142857143,
+            "wavelet_sigma_s": 3.9788735772973834e-06
+          },
+          {
+            "frequency_hz": 260000.0,
+            "time_s": 0.00011268452380952381,
+            "wavelet_sigma_s": 3.6728063790437384e-06
+          },
+          {
+            "frequency_hz": 280000.0,
+            "time_s": 0.00011213690476190476,
+            "wavelet_sigma_s": 3.4104630662549004e-06
+          },
+          {
+            "frequency_hz": 300000.0,
+            "time_s": 0.00011133928571428571,
+            "wavelet_sigma_s": 3.1830988618379067e-06
+          },
+          {
+            "frequency_hz": 320000.0,
+            "time_s": 0.00011057738095238095,
+            "wavelet_sigma_s": 2.9841551829730376e-06
+          },
+          {
+            "frequency_hz": 340000.0,
+            "time_s": 0.00011002976190476191,
+            "wavelet_sigma_s": 2.8086166427981533e-06
+          },
+          {
+            "frequency_hz": 360000.0,
+            "time_s": 0.00010967261904761905,
+            "wavelet_sigma_s": 2.652582384864922e-06
+          }
+        ],
+        "mode": null,
+        "definition": "Amplitude/smoothness ridge; no physical mode label",
+        "regularization": "Squared interscale time jump divided by (2 sigma)^2"
+      }
+    ],
+    "composite_source_relative_group_delay": {
+      "status": "composite_phase_slope",
+      "delay_s": 5.157698996896808e-05,
+      "conditional_95_halfwidth_s": 6.847341181875986e-06,
+      "phase_residual_rms_rad": 4.355803635076059,
+      "bins": 42,
+      "band_hz": [
+        242853.01270386556,
+        359993.8776551419
+      ],
+      "phase_unwrap_delay_alias_period_s": 0.000350005952380947,
+      "limitations": "OLS conditional interval; interference, correlated bins, phase-gauge and model bias not covered. Negative group delay is not clipped."
+    },
+    "sampling_interval_s": 5.9523809523809525e-09,
+    "elapsed_frequency_s": 5.225338599993847
+  }
+]
