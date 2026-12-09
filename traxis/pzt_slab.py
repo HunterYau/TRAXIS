@@ -135,7 +135,7 @@ class SlabRun:
     is exact. Records host-point displacements (top/bottom) and open-circuit body voltages
     V = g.u / C (sign convention of piezoelectric.py).
     """
-    def __init__(self, coupled, eta_host, dt, *, actuator=None, receivers=(), probes=None):
+    def __init__(self, coupled, eta_host, dt, *, actuator=None, receivers=(), probes=None, fixed=None):
         import cupy as cp
         self.cp = cp; self.sys = coupled; self.st = coupled.stiffness.storage; self.dt = dt
         n = len(coupled.mass_diagonal); nh = self.st.host_dofs
@@ -143,6 +143,9 @@ class SlabRun:
         for p in coupled.body_patches:
             if np.any(eta[p.indices] != 0): raise ValueError('PZT patch overlaps the absorbing frame')
         self.c = cp.asarray(eta*dt/2); self.n = n
+        self.keep = None
+        if fixed is not None:
+            k = np.ones(n); k[:nh][fixed] = 0.; self.keep = cp.asarray(k)   # symmetry-plane host DOFs
         self.act = None if actuator is None else (cp.asarray(actuator.indices), cp.asarray(actuator.coupling))
         self.rec = [(cp.asarray(r.indices), cp.asarray(r.coupling), r.total_capacitance_f) for r in receivers]
         self.probes = None
@@ -165,6 +168,7 @@ class SlabRun:
                 ids, g = self.act; r[ids] -= g*sig[k]       # f = -g V
             self.sys.inverse_mass_inplace(r)
             un = self.update(u, uo, r, self.c, dt2)
+            if self.keep is not None: un *= self.keep
             if energy_every and k % energy_every == 0:
                 v = (un-u)/self.dt; Kun = cp.zeros(n); self.st._launch(un, Kun, 1.)
                 energy.append(float(.5*self.sys.mass_quadratic(v)+.5*(u*Kun).sum()))
