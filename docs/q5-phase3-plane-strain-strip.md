@@ -94,3 +94,25 @@ the PZT coupling.
 Outputs: `docs/research-results/q5-phase3/` (results.json, mesh-comparisons.csv, figure). Raw impulse responses are in
 the ignored `outputs/q5-phase3/`. Reproduce with `python -m examples.q5_phase3_strip --stage run|analyze --output
 outputs/q5-phase3`.
+
+## Follow-ups (after Phase 3 review)
+
+**1. Windowed metrics at 50–100 kHz with an extended window.** The absorbing ends reflect < 1%, so the window can run past
+the geometric first-edge-reflection time.
+- New end: the tail of the excited mode's direct packet leaves the recording span. That is
+  (350 − 150 mm)/c_g,analytical(mode, fc) + 5/fc (burst) + 2/fc. It comes from the setup only, not the data.
+- Ends: S0 177/108 µs and A0 235/146 µs at 50/100 kHz.
+- **All 50/100 kHz windowed comparisons now apply and pass.**
+  - Q5 2.5 vs 2.0, Q4 vs Q5, and floor 1 vs 2: worst envelope 0.26% and phase 0.11% (Q4 vs Q5, notch, A0).
+  - The archive-like Q2 S0 pair also passes at 50/100 kHz (envelope ≤ 1.7%).
+- Table: `docs/research-results/q5-phase3/mesh-comparisons-extended-window.csv`. The original geometric-window table is
+  unchanged.
+
+**2. Q2 pure-S0 check with consistent mass**, as in the archived Q2 study. Mass is exactly integrated and factorized once;
+the step is the same 11.5 ns, below the consistent-mass limit of 21 ns.
+- S0 envelope error at 200 mm (notch, geometric window): 3.3 / 2.3 / 8.3 / 17% at 150 / 200 / 250 / 300 kHz.
+- Intact: up to 2.3%.
+- **The error persists, so the conclusion stands:** the Phase 2 S0 envelope error is consistent with Q2 discretization,
+  not A0 leakage.
+- Consistent-mass Q2 at 4.0 mm also fails the exact-Lamb S0 arrival check at 250 and 300 kHz (−0.059 and −0.155 T).
+  Lumped-mass Q2 passes it.

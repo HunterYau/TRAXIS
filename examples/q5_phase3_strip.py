@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 from scipy.signal import fftconvolve
 
-from traxis.plane_strain_sem import build_strip, memory_estimate_bytes, run, stable_dt
+from traxis.plane_strain_sem import build_strip, memory_estimate_bytes, run, run_consistent, stable_dt
 
 warnings.filterwarnings('ignore')
 FREQS = (50e3, 100e3, 150e3, 200e3, 250e3, 300e3)
@@ -28,6 +28,8 @@ MESHES = {  # name: (order, h, z edges); f2 = two elements through the 1.675 mm 
     'Q5-2.0-f1': (5, 2.0e-3, [0, 1.5e-3, TOP]),
     'Q2-4.0-archive': (2, 4.0e-3, [0, 1.5e-3, TOP]), 'Q2-2.667-archive': (2, 8/3*1e-3, [0, .75e-3, 1.5e-3, TOP])}
 Q2_MODES = ('S0',)
+# Follow-up: same archive-like Q2 meshes with CONSISTENT mass (as in the archived Q2 study).
+CONSISTENT = {'Q2c-4.0-archive': MESHES['Q2-4.0-archive'], 'Q2c-2.667-archive': MESHES['Q2-2.667-archive']}
 T_MAIN, T_REFL, T_ME4 = 250e-6, 400e-6, 150e-6
 LIMIT_S, LIMIT_B = 600., 6e9
 
@@ -44,7 +46,7 @@ def burst_second(t, fc, cycles=5):
 
 
 def strip_for(name, plate, layer=.36):
-    p, h, z = MESHES[name]
+    p, h, z = {**MESHES, **CONSISTENT}[name]
     return build_strip(p, h, z, breakpoints_x=[.15, *OBS], notch=NOTCH if plate == 'notch' else None, layer_m=layer)
 
 
@@ -77,8 +79,9 @@ def stage_run(out):
     def go(tag, s, mode, signal, T, **kw):
         path = out/f'{tag}.npz'
         if path.exists(): print('SKIP', tag); return
-        keys, dofs = channels(s); guarded(s, len(signal), rate*(2 if kw.get('method') == 'me4' else 1), tag)
-        rec, info = run(s, load_for(s, mode), signal, dt, dofs, **kw)
+        keys, dofs = channels(s); guarded(s, len(signal), rate*(2 if kw.get('method') == 'me4' else 1)*(4 if kw.get('consistent') else 1), tag)
+        rec, info = (run_consistent(s, load_for(s, mode), signal, dt, dofs) if kw.pop('consistent', False)
+                     else run(s, load_for(s, mode), signal, dt, dofs, **kw))
         np.savez(path, rec=rec, keys=np.array([f'{x}|{a}|{c}' for x, a, c in keys]), dt=dt)
         info.update(tag=tag, mesh_info=s.info); runs.append(info); print('DONE', tag, f'{info["wall_s"]:.1f} s', flush=True)
 
@@ -86,6 +89,9 @@ def stage_run(out):
     for (m, p), s in built.items():
         for mode in (Q2_MODES if m.startswith('Q2') else ('S0', 'A0')):
             go(f'impulse-{m}-{p}-{mode}', s, mode, impulse, T_MAIN)
+    for m in CONSISTENT:
+        for plate in ('intact', 'notch'):
+            go(f'impulse-{m}-{plate}-S0', strip_for(m, plate), 'S0', impulse, T_MAIN, consistent=True)
     # Absorbing layer: standard (0.36 m) vs reference (0.72 m) layer, longer record.
     nr = int(round(T_REFL/dt)); imp_r = np.zeros(nr); imp_r[0] = 1.
     for layer, tag in ((.36, 'std'), (.72, 'ref')):

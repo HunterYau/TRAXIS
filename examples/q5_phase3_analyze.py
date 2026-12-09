@@ -8,14 +8,16 @@ import numpy as np
 from scipy.fft import irfft, next_fast_len, rfft, rfftfreq
 from scipy.signal import fftconvolve
 
-from examples.q5_phase3_strip import FREQS, MESHES, burst
+from examples.q5_phase3_strip import CONSISTENT, FREQS, MESHES, burst
 from traxis.dispersion import wavenumber_rad_m
 from traxis.mesh_pass_metrics import (analytical_group_velocity, band_limit, compare, defect_induced, e1_arrival,
                                       first_edge_reflection_s, padded_analytic)
 
 DOCS = Path(__file__).resolve().parents[1]/'docs/research-results/q5-phase3'
 PAIRS = [('Q5-2.5-f2', 'Q5-2.0-f2', 'h: Q5 2.5 vs 2.0 mm'), ('Q4-2.0-f2', 'Q5-2.0-f2', 'p: Q4 vs Q5 at 2.0 mm'),
-         ('Q5-2.0-f1', 'Q5-2.0-f2', 'floor: 1 vs 2 elements (Q5 2.0)'), ('Q2-4.0-archive', 'Q2-2.667-archive', 'Q2 archive-like 4.0 vs 2.667 mm')]
+         ('Q5-2.0-f1', 'Q5-2.0-f2', 'floor: 1 vs 2 elements (Q5 2.0)'), ('Q2-4.0-archive', 'Q2-2.667-archive', 'Q2 archive-like 4.0 vs 2.667 mm'),
+         ('Q2c-4.0-archive', 'Q2c-2.667-archive', 'Q2 archive-like, CONSISTENT mass')]
+ALL = {**MESHES, **CONSISTENT}
 
 
 def load(out, tag):
@@ -48,7 +50,7 @@ def propagate(t, y, fc, mode, dx):
 def analyze(out):
     out = Path(out); DOCS.mkdir(parents=True, exist_ok=True); runs = json.loads((out/'runs.json').read_text())
     dt = runs['dt_s']; B = {}
-    for m in MESHES:
+    for m in ALL:
         for plate in ('intact', 'notch'):
             for mode in ('S0', 'A0'):
                 if (out/f'impulse-{m}-{plate}-{mode}.npz').exists():
@@ -59,7 +61,7 @@ def analyze(out):
 
     # (a) intact: arrival at 350 mm vs exact-Lamb propagation of the 200 mm signal.
     rows_a = []
-    for m in MESHES:
+    for m in ALL:
         for mode in ('S0', 'A0'):
             if (m, 'intact', mode) not in B: continue
             for fc in FREQS:
@@ -93,6 +95,21 @@ def analyze(out):
                                                                                  'envelope_relative', 'phase_periods', 'windowed_pass', 'direct_packet_inside_window')}))
     result['mesh_comparisons'] = rows_b
 
+    # Follow-up: window extended past the geometric edge-reflection time. Valid only because the
+    # strip has absorbing ends (reflection < 1 %). End = tail of the direct packet of the excited
+    # mode leaving the recording span: (350-150 mm)/c_g,analytical + 5-cycle burst + 2 periods.
+    rows_x = []
+    for c, f, label in PAIRS:
+        for plate in ('intact', 'notch'):
+            for mode in ('S0', 'A0'):
+                if (c, plate, mode) not in B or (f, plate, mode) not in B: continue
+                for x in (.20, .30, .35):
+                    for fc in FREQS:
+                        end = .2/analytical_group_velocity(int(fc), mode)+7/fc
+                        r = compare(t, B[c, plate, mode][x][fc], B[f, plate, mode][x][fc], fc, end)
+                        rows_x.append(dict(comparison=label, plate=plate, mode=mode, x_mm=x*1e3, **r))
+    result['mesh_comparisons_extended_window'] = rows_x
+
     # Absorbing layer reflection: (standard - reference layer) / incident, at 450 and 350 mm.
     refl = []
     for mode in ('S0', 'A0'):
@@ -124,6 +141,8 @@ def analyze(out):
             'envelope_relative', 'phase_periods', 'windowed_pass', 'raw_l2_relative']
     with (DOCS/'mesh-comparisons.csv').open('w', newline='') as fh:
         w = csv.DictWriter(fh, keys, extrasaction='ignore'); w.writeheader(); w.writerows(rows_b)
+    with (DOCS/'mesh-comparisons-extended-window.csv').open('w', newline='') as fh:
+        w = csv.DictWriter(fh, keys, extrasaction='ignore'); w.writeheader(); w.writerows(rows_x)
     figure(rows_a); print('ANALYSIS WRITTEN', DOCS)
     return result
 
@@ -131,7 +150,8 @@ def analyze(out):
 def figure(rows):
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
     style = {'Q5-2.5-f2': ('#257de0', 'o'), 'Q5-2.0-f2': ('#f47230', 's'), 'Q4-2.0-f2': ('#2e9e57', '^'),
-             'Q5-2.0-f1': ('#8a5cd1', 'D'), 'Q2-4.0-archive': ('#6b6b6b', 'v'), 'Q2-2.667-archive': ('#b0b0b0', 'P')}
+             'Q5-2.0-f1': ('#8a5cd1', 'D'), 'Q2-4.0-archive': ('#6b6b6b', 'v'), 'Q2-2.667-archive': ('#b0b0b0', 'P'),
+             'Q2c-4.0-archive': ('#3b3b3b', '<'), 'Q2c-2.667-archive': ('#8f8f8f', '>')}
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.8), sharey=True, constrained_layout=True)
     for ax, mode in zip(axes, ('S0', 'A0')):
         ax.axhspan(-.05, .05, color='#eeeeee', zorder=0); ax.axhline(0, color='#999999', lw=.8)

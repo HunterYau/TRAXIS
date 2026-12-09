@@ -130,6 +130,38 @@ class _GPU:
         self.mv(self.grid, self.block, (np.int32(self.n), self.rp, self.ci, self.kv, x, scale, out))
 
 
+def consistent_mass(strip):
+    """Consistent (exactly integrated) mass matrix on the same nodes/elements, for
+    comparison with archived consistent-mass Q2 runs. Sparse, per-component."""
+    p = strip.order; q = p+1; *_, mass1, _, _ = line_rule(p); xe, ze = strip.x_edges, strip.z_edges
+    gx = np.unique(np.round(strip.points[:, 0], 13)); lookup = {}
+    for i, (x, z) in enumerate(np.round(strip.points, 13)): lookup[(x, z)] = i
+    nodes1 = line_rule(p)[0]; rows = []; cols = []; vals = []
+    for i in range(len(xe)-1):
+        for k in range(len(ze)-1):
+            if not strip.kept[i, k]: continue
+            hx, hz = xe[i+1]-xe[i], ze[k+1]-ze[k]
+            xs = np.round(xe[i]+(nodes1+1)/2*hx, 13); zs = np.round(ze[k]+(nodes1+1)/2*hz, 13)
+            e = np.array([lookup[(a_, b_)] for a_ in xs for b_ in zs]); Me = RHO*np.kron(mass1*hx/2, mass1*hz/2)
+            for c in (0, 1):
+                d = 2*e+c; rows.append(np.repeat(d, len(d))); cols.append(np.tile(d, len(d))); vals.append(Me.ravel())
+    M = sparse.csr_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(strip.dofs,)*2); M.sum_duplicates()
+    return M
+
+
+def run_consistent(strip, load, signal, dt, record_dofs, *, damping=True):
+    """Central difference with the consistent mass M (factorized once, CPU):
+    (M/dt^2 + C/2dt) u+ = M/dt^2 (2u - u-) + C/2dt u- - K u + f, C = diag(eta * lumped mass)."""
+    from scipy.sparse.linalg import splu
+    M = consistent_mass(strip); C = sparse.diags((strip.eta if damping else 0*strip.eta)*strip.mass)
+    A = splu((M/dt**2+C/(2*dt)).tocsc()); sig = np.asarray(signal, float); f = np.asarray(load, float)
+    u = np.zeros(strip.dofs); old = np.zeros(strip.dofs); idx = np.asarray(record_dofs); rec = np.zeros((len(sig)+1, len(idx)))
+    tick = time.perf_counter()
+    for n in range(len(sig)):
+        new = A.solve(M@(2*u-old)/dt**2+C@old/(2*dt)-strip.K@u+f*sig[n]); old, u = u, new; rec[n+1] = u[idx]
+    return rec, dict(wall_s=time.perf_counter()-tick, steps=len(sig), dt_s=dt, dofs=strip.dofs, method='cd-consistent', damping=damping, device='cpu')
+
+
 def stable_dt(strip, iterations=300, seed=0):
     """Central-difference limit 2/sqrt(lambda_max(M^-1 K)) by power iteration on the
     symmetric form M^-1/2 K M^-1/2; a 2 % safety margin covers the estimate."""
