@@ -125,4 +125,3 @@ checks.
      agreement;
    - an `attach_disk` + masked host test on a coupon;
    - a P1-vs-Q5 PZT component comparison.
-EOF
