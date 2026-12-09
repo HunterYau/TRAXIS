@@ -37,9 +37,10 @@ straight-sided cells, so these conditions hold if:
 
 **No new PZT-coupling code is needed for the PZT bodies.** A mirror PZT (`surface='bottom'`) is already supported.
 
-Caveat: the body is linear tetrahedra with consistent mass. In the 7 mm disk the radial resonance is about 285 kHz, inside
-the band, and stiff P1 tets may shift it. The source-isolation test (§5) measures that. If it matters, the existing
-`spectral_piezoelectric.py` (all-hexahedral Qp PZT) is the upgrade path; that changes the time step (below).
+**Update after validation step (a):** the P1 bodies are 3–35% off (`docs/q5-validation-a-pzt.md`).
+- The production body is the curved Q5 GLL PZT, `pzt_slab.attach_spectral_disk`. It uses the same tie and the same
+  `BodyAttachment`, and `couple_gpu_bodies` runs it unchanged.
+- Coupled CD limit at h = 2.5 mm: 3.59 ns.
 
 ## 3. Time step and stepping scheme
 
@@ -60,30 +61,37 @@ For 350 µs of record:
   - p = 2 for the P1 PZT and p = 5 for a Q5 PZT.
   - ME4 needs the source's second derivative; the burst's analytic f'' is available (Phase 3).
 
-**Recommendation.** ME4-LTS for the production runs: fourth order in time, and its cost does not change if the PZT becomes
-Q5. Global CD with the P1 PZT costs about the same and is the simpler first implementation. The existing ME4 code is
-verified only for components (≤ 650 DOFs; Phase 3 verified the p = 1 algebra), so p > 1 needs a validated GPU scheduler.
+**Decision (accepted plan): global central difference first**, with the existing PZT body, at the coupled step
+certified by `couple_gpu_bodies`. ME4 local time stepping is deferred until a GPU scheduler with p > 1 is validated on its
+own. The existing ME4 code is verified only for components (≤ 650 DOFs; Phase 3 verified the p = 1 algebra).
 
-## 4. Cost
+## 4. Cost (updated after validation step (a))
 
-Measured on the 3060 Ti, 3-D Q5 slab with 2.08 M DOFs (FP64):
-- action 1.80 ms, CD update 0.61 ms → **1.16 ns per DOF-step** for CD and about 2.2 ns for ME4;
-- device memory about 104 B/DOF (5 vectors) for CD, about 120 B/DOF for ME4.
+**Inputs.**
+- Step (a) showed that P1 PZT bodies miss the 2% criteria by 3–35%, so the production body is the Q5 PZT.
+- Its coupled CD limit is 3.59 ns, so the run step is 3.41 ns. A 350 µs record takes **103 k steps**.
+- Measured throughput in the step (a) slab (3.84 M DOFs, Q5 PZT patches, probes): 137 s for 26.4 k steps, i.e.
+  **1.35 ns per DOF-step** on the 3060 Ti.
+- H100: **memory-bandwidth scaling, 7.5× the 3060 Ti** (the requested 7–8×). This is not measured.
 
-| | Q5 2.5 mm (33.1 M DOFs) | Q5 2.0 mm (51.6 M DOFs) |
+| per run | Q5 2.5 mm (33.1 M DOFs) | Q5 2.0 mm (51.6 M DOFs) |
 |---|---|---|
-| device memory, CD / ME4 | 3.4 / 4.0 GB | 5.4 / 6.2 GB |
-| 3060 Ti (8 GB), global CD, P1 PZT (36 k steps) | ≈ 23 min | ≈ 36 min (tight: 6.8 GB free) |
-| 3060 Ti, ME4-LTS (15.2 k steps) | ≈ 18 min | ≈ 29 min (6.2 GB, at the limit) |
-| 3060 Ti, global CD, Q5 PZT (114 k steps) | ≈ 1.2 h | ≈ 1.9 h |
-| H100 80 GB (projected), ME4-LTS | ≈ 0.6–1.2 min | ≈ 1–2 min |
-| H100 (projected), global CD, P1 PZT | ≈ 0.7–1.4 min | ≈ 1.1–2.2 min |
+| device memory (CD + two Q5 PZT patches) | ≈ 3.5 GB | ≈ 5.5 GB (8 GB card: tight) |
+| 3060 Ti, global CD | **≈ 77 min** | **≈ 2.0 h** |
+| H100 (7.5×, projected) | ≈ 10 min | ≈ 16 min |
 
-- The H100 projection assumes the kernel is bandwidth-bound: about 70 B/DOF-step for CD and 140 for ME4, at 50–100% of
-  2–3.35 TB/s. The 3060 Ti result is FP64-compute-bound (about 150 GFLOP/s), so the speedup is about 30×, not the 130×
-  FP64 peak ratio.
-- Add CPU setup (patch, PZT condensation, certificates): minutes.
-- Before relying on these numbers, run one 20-step H100 timing of the real kernel.
+**Whole run matrix (§5), 8 runs per mesh:**
+
+| | 3060 Ti | H100 (projected) |
+|---|---|---|
+| 2.5 mm | **≈ 10.3 h** (A + C only: 4 runs, ≈ 5.1 h) | ≈ 1.4 h |
+| 2.0 mm | ≈ 16 h | ≈ 2.1 h |
+| both meshes, 16 runs | ≈ 26 h | ≈ 3.5 h |
+
+- The fine run's refined PZT (Q5 side 2) may lower the coupled step slightly. Its limit is not yet measured.
+- CPU setup (PZT condensation, patch mass inverse, step bound) takes minutes.
+- ME4 local time stepping, deferred, would cut these roughly 3–6×.
+- Before relying on H100 numbers, run one 20-step timing on the H100 (needs approval).
 
 ## 5. Run matrix (6 bursts from one broadband run each, by convolution as in Phase 3)
 
@@ -92,6 +100,9 @@ Measured on the 3060 Ti, 3-D Q5 slab with 2.08 M DOFs (FP64):
 | A | 2.0, 2.5 | defect + healthy | top PZT actuator (as in the archive) | 4 | coarse/fine qualification; defect-induced metric |
 | B | 2.0, 2.5 | defect + healthy | top + bottom mirror PZT, in phase / anti-phase | 8 | mode-pure S0 and A0 (optional) |
 | C | 2.0, 2.5 | defect | surface tractions on the PZT footprint, S0 / A0 pattern, no PZT body | 4 | **source isolation** |
+
+**The PZT body is refined together with the plate** between the coarse and fine runs of every pair. If the same PZT mesh
+were used in both runs, the pair would not test PZT discretization error, and the report must say so.
 
 For the electrical voltage drive, linearity holds for a fixed electrical state; the drive is a voltage impulse.
 
@@ -103,8 +114,7 @@ For the electrical voltage drive, linearity holds for a fixed electrical state; 
 - Disagreement present in C comes from the plate and recess.
 - Pass criteria: Phase 2's, unchanged.
 
-**Total:** 16 runs, about 20–40 H100-minutes of stepping. Locally, the 2.5 mm meshes fit the 3060 Ti at about 20 min per
-run; the 2.0 mm meshes are at the 8 GB limit. All of this needs explicit approval and, for RunPod, the AGENTS.md pod
+**Total:** 16 runs; see §4 for cost. All of this needs explicit approval and, for RunPod, the AGENTS.md pod
 checks.
 
 ## 6. Missing pieces (to build and component-test first)
@@ -118,8 +128,9 @@ checks.
    Alternatively, global CD as the first version.
 4. **Traction-footprint source** (run C) and the mirror-PZT drive pattern (B; `attach_disk` already supports
    `surface='bottom'`).
-5. **Healthy-plate companion** on the *same* mesh. Keep the patch topology with the recess cells filled, so that
-   defect − healthy isolates the recess, as in Phase 3.
+5. **Healthy-plate companion: same nodes and elements as the defect mesh.** The recess cells are filled with
+   aluminium, not regenerated as a separate mesh. The defect plate drops those cells' contributions (their interior nodes
+   become inert), so defect − healthy isolates the recess, as in Phase 3.
 6. **Validation before any full plate:**
    - a small 3-D slab with a recess patch (≤ 10 min, ≤ 6 GB): a Lamb arrival check like Phase 3 (a), patch-vs-uniform
      agreement;

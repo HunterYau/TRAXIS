@@ -1,0 +1,44 @@
+[
+ {
+  "model": "P1 24/2/2 (slab coarse)",
+  "body_dofs": 1317,
+  "capacitance_pf": 1385.3822739422967,
+  "equibiaxial strain 1e-6": -0.7347692429598791,
+  "bending kappa 1e-3 /m": 1.221454950354561
+ },
+ {
+  "model": "P1 48/4/4 (slab fine)",
+  "body_dofs": 3339,
+  "capacitance_pf": 1397.3366829725876,
+  "equibiaxial strain 1e-6": -0.7159029682259362,
+  "bending kappa 1e-3 /m": 1.1990150450350272
+ },
+ {
+  "model": "P1 48/6/6",
+  "body_dofs": 6225,
+  "capacitance_pf": 1397.3366829725846,
+  "equibiaxial strain 1e-6": -0.703661409653457,
+  "bending kappa 1e-3 /m": 1.1814094035608673
+ },
+ {
+  "model": "Q3 side2",
+  "body_dofs": 2112,
+  "capacitance_pf": 1401.3308838745097,
+  "equibiaxial strain 1e-6": -0.6735743084706499,
+  "bending kappa 1e-3 /m": 1.1347141645935197
+ },
+ {
+  "model": "Q5 side1 (slab ref)",
+  "body_dofs": 3063,
+  "capacitance_pf": 1401.3351577198148,
+  "equibiaxial strain 1e-6": -0.6638908417155691,
+  "bending kappa 1e-3 /m": 1.1182749230566698
+ },
+ {
+  "model": "Q5 side2",
+  "body_dofs": 5838,
+  "capacitance_pf": 1401.3351723726325,
+  "equibiaxial strain 1e-6": -0.6638725645444686,
+  "bending kappa 1e-3 /m": 1.1182439376581996
+ }
+]
