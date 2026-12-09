@@ -83,7 +83,7 @@ with Q2 discretization. For Q4/Q5 the S0 envelope differences are ≤ 0.25%.
 | Q4 2.0 f2 | 63,466 | 16 s |
 | Q2 | 6–13 k | < 1 s |
 
-- Throughput is about 1.45 ns of wall time per DOF-step for Q5.
+- Throughput is about 15 ns of wall time per DOF-step for Q5 (32 s / (97,632 × 21,739)), i.e. 1.65e-10 s per stored nonzero per step.
 - The double-length reference layer: 124,192 DOFs, 65 s. ME4 costs 2.1× central difference per step.
 - 27 runs in total, the longest 65 s. Every run printed its estimates first and stayed within 10 min / 6 GB.
 
