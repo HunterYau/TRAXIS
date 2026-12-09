@@ -10,7 +10,6 @@ warnings.filterwarnings('ignore')
 from traxis.config import Material, Plate
 from traxis.gpu_tensor import make_layout
 from traxis.piezoelectric import PiezoMaterial, read_profile
-from traxis.pzt_body import attach_disk
 from traxis.pzt_receiver import DiskGeometry
 from traxis.pzt_slab import attach_spectral_disk, spectral_disk_mesh
 
@@ -46,14 +45,17 @@ class Coupling(unittest.TestCase):
         global MASS
         from traxis.gpu_tensor import mass_diagonal
         MASS = mass_diagonal(cls.lay, Material())
-        cls.bodies = {'P1': attach_disk(cls.lay, PM, GEOM, electrical='open'),
-                      'Q5': attach_spectral_disk(cls.lay, PM, GEOM, electrical='open', order=5)}
+        # Linear-tet bodies are retired (validation step (a)); the Q5 hex body is the production PZT.
+        cls.bodies = {'Q5 side1': attach_spectral_disk(cls.lay, PM, GEOM, electrical='open', order=5, side_cells=1),
+                      'Q5 side2': attach_spectral_disk(cls.lay, PM, GEOM, electrical='open', order=5, side_cells=2)}
 
     def test_q5_disk_boundary_on_circle(self):
-        m = spectral_disk_mesh(GEOM, order=5)
-        r = np.hypot(m.points_m[:, 0], m.points_m[:, 1])
-        self.assertLess(abs(r.max()-GEOM.radius_m), 1e-15)
-        self.assertLess(abs(self.bodies['Q5'].report['volume_relative_error']), 1e-6)
+        for side in (1, 2):
+            m = spectral_disk_mesh(GEOM, order=5, side_cells=side)
+            r = np.hypot(m.points_m[:, 0], m.points_m[:, 1])
+            self.assertLess(abs(r.max()-GEOM.radius_m), 1e-15)
+        self.assertLess(abs(self.bodies['Q5 side1'].report['volume_relative_error']), 1e-6)
+        self.assertLess(abs(self.bodies['Q5 side2'].report['volume_relative_error']), 1e-6)
 
     def test_tie_reproduces_affine_host_fields(self):
         rng = np.random.default_rng(1); A = rng.normal(size=(3, 3)); b = rng.normal(size=3)
@@ -87,20 +89,22 @@ class Coupling(unittest.TestCase):
 
 class CoupledCD(unittest.TestCase):
     def test_energy_conserved_after_voltage_pulse(self):
-        """Undamped global CD with a P1 actuator (voltage) and a Q3 spectral receiver (open)."""
+        """Undamped global CD with a Q5 actuator (voltage) and a Q5 receiver (open)."""
         from traxis.gpu_pzt_body import couple_gpu_bodies
         from traxis.gpu_tensor import build_gpu_tensor
         from traxis.pzt_slab import SlabRun
         lay = make_layout(Plate(.03, .02, .003175), (12, 8, 2), 5)
-        a = attach_disk(lay, PM, DiskGeometry((.0075, .01), .0035, .0002, 'top', 1), electrical='voltage')
+        a = attach_spectral_disk(lay, PM, DiskGeometry((.0075, .01), .0035, .0002, 'top', 1), electrical='voltage',
+                                 order=5, side_cells=1)
         r = attach_spectral_disk(lay, PM, DiskGeometry((.0225, .01), .0035, .0002, 'top', 1), first_dof=a.next_dof,
-                                 electrical='open', order=3)
+                                 electrical='open', order=5, side_cells=1)
         sys = couple_gpu_bodies(build_gpu_tensor(lay, Material()), [a, r], max_workspace_mib=2048)
         run = SlabRun(sys, np.zeros(lay.screen['vector_dofs']), .9*sys.stable_dt_s, actuator=a, receivers=[r])
         pulse = np.r_[np.hanning(40)[1:-1], np.zeros(1)]
         out = run.run(pulse, 1500, energy_every=50)
         e = out.energy[2:]                                      # after the pulse has ended (step 39)
         self.assertGreater(e.min(), 0)
+        print(f'energy drift {(e.max()-e.min())/e.mean():.2e}')
         self.assertLess((e.max()-e.min())/e.mean(), 1e-9)
         self.assertGreater(abs(out.volt).max(), 0)
 
