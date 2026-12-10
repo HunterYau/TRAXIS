@@ -281,7 +281,7 @@ Ratios are the 5-cycle value divided by the 10-cycle value at x = 65 and 80 mm, 
 
 ## 9. Commit
 
-See the commit that adds this file (`git log -- docs/q5-step1b-recess-rerun.md`). The hash is given in the reply.
+`ecc2e33` (Step 1b code, results and this report).
 
 ## 10. Recommendation
 
