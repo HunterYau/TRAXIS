@@ -246,7 +246,7 @@ The residual is located at r ≈ 18 mm, near the end of the smoothstep in the pa
 - The 1e-12 "roundoff level" and all window definitions were fixed before the runs.
 
 ## 9. Commit
-See the reply (hash recorded in the follow-up commit).
+`5bbbb5e` ("Step 1: 3-D recess patch test"); this line is added in a follow-up commit.
 
 ## 10. Recommendation (needs your decision before Step 2)
 - **Interface (item 1):** I recommend switching to a flat interface at z = depth for all later 3-D meshes. It gives an
