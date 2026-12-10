@@ -57,6 +57,29 @@ class RecessSlab(unittest.TestCase):
             self.assertLess(abs(removed/(2700*np.pi*REC['R']**2*REC['depth']/2)-1), 1e-6)
             self.assertTrue(np.all(d.fixed[np.tile(d.mass[:ns] == 1., 3)]))           # inert nodes are fixed
 
+    def test_flat_interface_and_deterministic_kernel(self):
+        import cupy as cp
+        from examples.q5_recess_patch import material
+        from traxis.recess_slab import HostOperator, build_mesh, geometry
+        A = np.array([[1., .3, -.2], [.5, -1., .7], [.1, .4, .9]])*1e-6
+        with self.assertRaises(ValueError): build_mesh(.05, .025, .0025, T, 5, recess=REC, interface_z=.001)
+        default = build_mesh(.05, .025, .0025, T, 5, recess=REC)
+        self.assertIsNone(default.interface_z)                                    # warped interface stays the default
+        m = build_mesh(.05, .025, .0025, T, 5, recess=REC, interface_z=REC['depth'])
+        self.assertLess(abs(geometry(m)[1].sum()/(.05*.025*T)-1), 1e-12)
+        self.assertTrue(np.all(np.isclose(m.points[:, 2], 0) | np.isclose(m.points[:, 2], T) | (m.points[:, 2] > 0)))
+        P = m.points; u = cp.asarray((P@A.T).T.ravel())
+        inner = np.tile((P[:, 0] > 1e-9) & (P[:, 0] < .05-1e-9) & (P[:, 1] > 1e-9) & (P[:, 1] < .025-1e-9)
+                        & (P[:, 2] > 1e-9) & (P[:, 2] < T-1e-9), 3)
+        ys = {}
+        for det in (False, True):
+            op = HostOperator(m, material(), power_iterations=2, deterministic=det)
+            y = cp.empty_like(u); op.apply(u, y); ys[det] = cp.asnumpy(y)
+            self.assertLess(abs(ys[det][inner]).max()/abs(ys[det]).max(), 1e-10)    # exact patch test, flat interface
+        self.assertLess(abs(ys[True]-ys[False]).max()/abs(ys[False]).max(), 1e-14)
+        x = cp.asarray(np.random.default_rng(0).standard_normal(3*len(P))); y1, y2 = cp.empty_like(x), cp.empty_like(x)
+        op.apply(x, y1); op.apply(x, y2); self.assertTrue(bool(cp.all(y1 == y2)))  # bitwise reproducible
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -51,8 +51,10 @@ def patch_quads(c, R, P, s, n_in, n_out, order, a_frac=.55):
     return quads
 
 
-def build_mesh(Lx, Ly, h, thickness, order, *, recess=None, full_width=False):
-    """recess: dict(c=(xc, 0.), R, depth, P, n_in, n_out[, a_frac]) or None (plain grid)."""
+def build_mesh(Lx, Ly, h, thickness, order, *, recess=None, full_width=False, interface_z=None):
+    """recess: dict(c=(xc, 0.), R, depth, P, n_in, n_out[, a_frac]) or None (plain grid).
+    interface_z: None (default) = warped interface (T/2 outside the patch, recess floor inside); a value =
+    flat layer interface at that height everywhere (use the recess depth: exact constant-strain patch test)."""
     g = _gll(order); U, V = (x.ravel() for x in np.meshgrid(g, g, indexing='ij')); y0 = -Ly if full_width else 0.
     nx, ny = int(round(Lx/h)), int(round((Ly-y0)/h))
     if abs(nx*h-Lx) > 1e-12 or abs(ny*h-(Ly-y0)) > 1e-12: raise ValueError('domain must be a multiple of h')
@@ -73,7 +75,10 @@ def build_mesh(Lx, Ly, h, thickness, order, *, recess=None, full_width=False):
             quads.append(np.c_[i*h+h*U, y0+j*h+h*V])
     quads = np.array(quads)                                                   # (nq, q*q, 2)
     T = thickness
-    if recess is None: zi = np.full(quads.shape[:2], T/2)
+    if interface_z is not None:
+        zi = np.full(quads.shape[:2], float(interface_z))
+        if recess is not None and abs(interface_z-recess['depth']) > 1e-15: raise ValueError('flat interface must be at the recess floor')
+    elif recess is None: zi = np.full(quads.shape[:2], T/2)
     else:
         r = np.linalg.norm(quads-recess['c'], axis=2)
         zi = recess['depth']+(T/2-recess['depth'])*_smoothstep((r-recess['R'])/(recess['P']-recess['R']))
@@ -92,27 +97,33 @@ def build_mesh(Lx, Ly, h, thickness, order, *, recess=None, full_width=False):
     if recess is not None:
         cen = X[:, :, :2].mean(axis=1); rec = (layer == 0) & (np.linalg.norm(cen-recess['c'], axis=1) < recess['R'])
     return SimpleNamespace(points=points, elements=elements, X=X, order=order, Lx=Lx, Ly=Ly, y0=y0, h=h,
-                           thickness=T, recess=recess, recess_elements=rec, full_width=full_width)
+                           thickness=T, recess=recess, recess_elements=rec, full_width=full_width, interface_z=interface_z)
 
 
-def geometry(mesh, subset=None):
-    """Inverse Jacobians (ne, n, 3, 3), GLL volume weights (ne, n), min det, and min edge length."""
+def geometry(mesh, subset=None, chunk=2000):
+    """Inverse Jacobians (ne, n, 3, 3), GLL volume weights (ne, n), min det, min edge length and the largest
+    per-element det ratio. Computed in element chunks (bounded host memory; identical values)."""
     p = mesh.order; _, w, D, *_ = line_rule(p); q = p+1
-    X = (mesh.X if subset is None else mesh.X[subset]).reshape(-1, q, q, q, 3)
-    d = [np.einsum('il,eljkc->eijkc', D, X), np.einsum('jl,eilkc->eijkc', D, X), np.einsum('kl,eijlc->eijkc', D, X)]
-    jac = np.stack(d, axis=-1).reshape(len(X), q**3, 3, 3); det = np.linalg.det(jac)
-    if np.any(det <= 0): raise ValueError('inverted element')
+    Xall = mesh.X if subset is None else mesh.X[subset]; ne = len(Xall)
     weights = np.einsum('i,j,k->ijk', w, w, w).ravel()
-    corners = X[:, [0, -1]][:, :, [0, -1]][:, :, :, [0, -1]].reshape(len(X), 8, 3)
+    inv = np.empty((ne, q**3, 3, 3)); vol = np.empty((ne, q**3)); detmin = np.inf; ratio = 0.; hmin = np.inf
     edges = [(0, 1), (2, 3), (4, 5), (6, 7), (0, 2), (1, 3), (4, 6), (5, 7), (0, 4), (1, 5), (2, 6), (3, 7)]
-    hmin = min(float(np.linalg.norm(corners[:, a]-corners[:, b], axis=1).min()) for a, b in edges)
-    ratio = det.max(axis=1)/det.min(axis=1)
-    return np.linalg.inv(jac), weights*det, float(det.min()), hmin, float(ratio.max())
+    for a in range(0, ne, chunk):
+        X = Xall[a:a+chunk].reshape(-1, q, q, q, 3)
+        d = [np.einsum('il,eljkc->eijkc', D, X), np.einsum('jl,eilkc->eijkc', D, X), np.einsum('kl,eijlc->eijkc', D, X)]
+        jac = np.stack(d, axis=-1).reshape(len(X), q**3, 3, 3); del d; det = np.linalg.det(jac)
+        if np.any(det <= 0): raise ValueError('inverted element')
+        inv[a:a+chunk] = np.linalg.inv(jac); vol[a:a+chunk] = weights*det
+        detmin = min(detmin, float(det.min())); ratio = max(ratio, float((det.max(axis=1)/det.min(axis=1)).max()))
+        corners = X[:, [0, -1]][:, :, [0, -1]][:, :, :, [0, -1]].reshape(len(X), 8, 3)
+        hmin = min(hmin, min(float(np.linalg.norm(corners[:, i]-corners[:, j], axis=1).min()) for i, j in edges))
+    return inv, vol, detmin, hmin, ratio
 
 
 class HostOperator:
     """Stiffness (mapped-GLL CUDA kernel) and lumped mass on an element subset of a shared mesh."""
-    def __init__(self, mesh, material, *, keep_elements=None, power_iterations=200):
+    def __init__(self, mesh, material, *, keep_elements=None, power_iterations=200, deterministic=False):
+        """deterministic=True (default False): fixed-order summation kernel (traxis.deterministic_mapped)."""
         import cupy as cp
         from traxis.gpu_mapped_tensor import MappedTensorStorage
         sub = np.ones(len(mesh.elements), bool) if keep_elements is None else np.asarray(keep_elements, bool)
@@ -122,7 +133,11 @@ class HostOperator:
         sysns = SimpleNamespace(mesh=SimpleNamespace(order=mesh.order, element_nodes=els), inverse_jacobians=inv,
                                 volume_weights_m3=vol, material=material)
         screen = dict(scalar_dofs=ns, elements=ne, local_scalar_dofs=(mesh.order+1)**3, kernel_threads=256)
-        self.st = MappedTensorStorage(cp, sysns, screen, 0, None); self.cp = cp; self.ns = ns
+        if deterministic:
+            from traxis.deterministic_mapped import DeterministicMappedStorage
+            self.st = DeterministicMappedStorage(cp, sysns, ns)
+        else: self.st = MappedTensorStorage(cp, sysns, screen, 0, None)
+        self.cp = cp; self.ns = ns
         fixed = np.zeros(3*ns, bool); fixed[np.tile(inert, 3)] = True
         if not mesh.full_width: fixed[ns+np.flatnonzero(abs(mesh.points[:, 1]) < 1e-12)] = True     # u_y = 0 on y = 0
         self.fixed = fixed; self.mass = np.tile(mass, 3); self.keep = cp.asarray((~fixed).astype(float))
@@ -132,7 +147,7 @@ class HostOperator:
         for _ in range(power_iterations):
             self.st._launch(s*v, w, 1.); w *= s*self.keep; lam = float(cp.sqrt((w*w).sum())/cp.sqrt((v*v).sum())); v = w/cp.sqrt((w*w).sum())
         self.stable_dt = 2/math.sqrt(1.02*lam)
-        self.info = dict(vector_dofs=3*ns, elements=ne, inert_nodes=int(inert.sum()), min_gll_det=detmin, min_edge_m=hmin,
+        self.info = dict(deterministic=deterministic, vector_dofs=3*ns, elements=ne, inert_nodes=int(inert.sum()), min_gll_det=detmin, min_edge_m=hmin,
                          max_det_ratio=ratio, stable_dt_s=self.stable_dt, mass_kg=float(mass[~inert].sum()))
 
     def apply(self, x, y):

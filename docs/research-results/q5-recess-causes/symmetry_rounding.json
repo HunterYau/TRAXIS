@@ -1,0 +1,150 @@
+{
+ "runs": {
+  "half_atomic": {
+   "tag": "half_atomic",
+   "dofs": 2319108,
+   "steps": 19213,
+   "dt_s": 7.807314408132652e-09,
+   "wall_s": 47.39323429996148,
+   "deterministic": false,
+   "full_width": false,
+   "uy_plane_max": 0.0,
+   "u_max": 1.3099089339838687e-12,
+   "peak_rss_bytes": 680255488,
+   "process_lifetime_peak_bytes": 687030272,
+   "peak_cupy_pool_bytes": 301976576,
+   "peak_device_used_bytes": 1417150464,
+   "samples": 800
+  },
+  "full_atomic_A": {
+   "tag": "full_atomic_A",
+   "dofs": 4623993,
+   "steps": 19213,
+   "dt_s": 7.807314408132652e-09,
+   "wall_s": 94.52852490008809,
+   "deterministic": false,
+   "full_width": true,
+   "uy_plane_max": 9.378653289008111e-24,
+   "u_max": 1.3099089339852593e-12,
+   "peak_rss_bytes": 1247969280,
+   "process_lifetime_peak_bytes": 1303908352,
+   "peak_cupy_pool_bytes": 835419136,
+   "peak_device_used_bytes": 1960312832,
+   "samples": 1597
+  },
+  "full_atomic_B": {
+   "tag": "full_atomic_B",
+   "dofs": 4623993,
+   "steps": 19213,
+   "dt_s": 7.807314408132652e-09,
+   "wall_s": 94.43898370000534,
+   "deterministic": false,
+   "full_width": true,
+   "uy_plane_max": 9.37817221304143e-24,
+   "u_max": 1.3099089339852413e-12,
+   "peak_rss_bytes": 1330888704,
+   "process_lifetime_peak_bytes": 1370533888,
+   "peak_cupy_pool_bytes": 835419136,
+   "peak_device_used_bytes": 1960312832,
+   "samples": 1599
+  },
+  "full_det_A": {
+   "tag": "full_det_A",
+   "dofs": 4623993,
+   "steps": 19213,
+   "dt_s": 7.807314408132652e-09,
+   "wall_s": 101.31483199982904,
+   "deterministic": true,
+   "full_width": true,
+   "uy_plane_max": 9.377887190853804e-24,
+   "u_max": 1.3099089339852518e-12,
+   "peak_rss_bytes": 1335336960,
+   "process_lifetime_peak_bytes": 1380925440,
+   "peak_cupy_pool_bytes": 872411136,
+   "peak_device_used_bytes": 1998061568,
+   "samples": 1704
+  },
+  "full_det_B": {
+   "tag": "full_det_B",
+   "dofs": 4623993,
+   "steps": 2000,
+   "dt_s": 7.807314408132652e-09,
+   "wall_s": 10.60905580013059,
+   "deterministic": true,
+   "full_width": true,
+   "uy_plane_max": 2.3138244504850047e-25,
+   "u_max": 1.0822896602410199e-12,
+   "peak_rss_bytes": 1330556928,
+   "process_lifetime_peak_bytes": 1380925440,
+   "peak_cupy_pool_bytes": 872411136,
+   "peak_device_used_bytes": 1998061568,
+   "samples": 246
+  },
+  "half_det": {
+   "tag": "half_det",
+   "dofs": 2319108,
+   "steps": 19213,
+   "dt_s": 7.807314408132652e-09,
+   "wall_s": 51.27785890013911,
+   "deterministic": true,
+   "full_width": false,
+   "uy_plane_max": 0.0,
+   "u_max": 1.3099089339838616e-12,
+   "peak_rss_bytes": 1129463808,
+   "process_lifetime_peak_bytes": 1380925440,
+   "peak_cupy_pool_bytes": 872411136,
+   "peak_device_used_bytes": 1998061568,
+   "samples": 864
+  }
+ },
+ "full_atomic_A": {
+  "asymmetry_final": 5.992652795186836e-12,
+  "checkpoints": {
+   "1000": 2.386894743240544e-13,
+   "2000": 2.386894743240544e-13,
+   "5000": 7.600533977765644e-13,
+   "10000": 2.5150912826804987e-12,
+   "19213": 5.992652795186836e-12
+  },
+  "loglog_slope_after_1000": 1.3286201248623817,
+  "uy_plane_all_nodes_final_rel": 7.15977503907432e-12,
+  "full_vs_half_rel": 8.395979404278592e-12
+ },
+ "full_atomic_B": {
+  "asymmetry_final": 5.990728673502369e-12,
+  "checkpoints": {
+   "1000": 2.3795172096843105e-13,
+   "2000": 2.3795172096843105e-13,
+   "5000": 7.613353654944042e-13,
+   "10000": 2.5117789648871223e-12,
+   "19213": 5.990728673502369e-12
+  },
+  "loglog_slope_after_1000": 1.3301963526872764,
+  "uy_plane_all_nodes_final_rel": 7.1594077799816686e-12,
+  "full_vs_half_rel": 8.396886569966383e-12
+ },
+ "full_det_A": {
+  "asymmetry_final": 5.99329292851316e-12,
+  "checkpoints": {
+   "1000": 2.375645964541301e-13,
+   "2000": 2.375645964541301e-13,
+   "5000": 7.609180911757986e-13,
+   "10000": 2.514860536946563e-12,
+   "19213": 5.99329292851316e-12
+  },
+  "loglog_slope_after_1000": 1.33013200015634,
+  "uy_plane_all_nodes_final_rel": 7.159190190666636e-12,
+  "full_vs_half_rel": 8.393703581435114e-12
+ },
+ "run_to_run": {
+  "atomic_rel": 1.3159950244244873e-14,
+  "deterministic_max_abs": 0.0,
+  "deterministic_bitwise_identical": true,
+  "atomic_rel_checkpoints": {
+   "1000": 5.448576684834416e-15,
+   "5000": 1.1455409177541211e-14,
+   "10000": 1.2683571954860443e-14,
+   "19213": 1.3159950244244873e-14
+  }
+ }
+}

@@ -30,6 +30,8 @@ MESHES = {  # name: (order, h, patch half-width P, n_in, n_out) ; None = plain g
     'Q5-2.5-plain': (5, .0025, None, 0, 0)}
 DOCS = Path('docs/research-results/q5-recess-patch')
 C_L = None
+INTERFACE_Z = None      # Step 1 used the warped interface (None); later studies set the flat value
+DETERMINISTIC = False
 
 
 def material():
@@ -46,7 +48,7 @@ def mesh_for(name, full_width=False):
     from traxis.recess_slab import build_mesh
     p, h, P, ni, no = MESHES[name]
     rec = None if P is None else dict(c=tuple(C), R=R, depth=DEPTH, P=P, n_in=ni, n_out=no)
-    return build_mesh(LX, LY, h, T, p, recess=rec, full_width=full_width)
+    return build_mesh(LX, LY, h, T, p, recess=rec, full_width=full_width, interface_z=INTERFACE_Z)
 
 
 def eta_for(mesh):

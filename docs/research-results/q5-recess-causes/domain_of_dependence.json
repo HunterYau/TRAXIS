@@ -1,0 +1,141 @@
+{
+ "source_to_recess_hops": 13,
+ "probes": [
+  {
+   "probe": "pre65-top",
+   "recess_to_probe_hops": 10,
+   "bound_record_index": 23,
+   "det": {
+    "exactly_zero_before_bound": true,
+    "first_nonzero_index": 115,
+    "first_nonzero_healthy_index": 2,
+    "max_rel_before_bound": 0.0
+   },
+   "atomic": {
+    "exactly_zero_before_bound": false,
+    "first_nonzero_index": 12,
+    "first_nonzero_healthy_index": 2,
+    "max_rel_before_bound": 4.199489503912535e-18
+   }
+  },
+  {
+   "probe": "pre65-bot",
+   "recess_to_probe_hops": 11,
+   "bound_record_index": 24,
+   "det": {
+    "exactly_zero_before_bound": true,
+    "first_nonzero_index": 126,
+    "first_nonzero_healthy_index": 2,
+    "max_rel_before_bound": 0.0
+   },
+   "atomic": {
+    "exactly_zero_before_bound": false,
+    "first_nonzero_index": 16,
+    "first_nonzero_healthy_index": 2,
+    "max_rel_before_bound": 1.0387305303966672e-17
+   }
+  },
+  {
+   "probe": "pre70-top",
+   "recess_to_probe_hops": 9,
+   "bound_record_index": 22,
+   "det": {
+    "exactly_zero_before_bound": true,
+    "first_nonzero_index": 100,
+    "first_nonzero_healthy_index": 4,
+    "max_rel_before_bound": 0.0
+   },
+   "atomic": {
+    "exactly_zero_before_bound": false,
+    "first_nonzero_index": 14,
+    "first_nonzero_healthy_index": 4,
+    "max_rel_before_bound": 7.989013110442567e-21
+   }
+  },
+  {
+   "probe": "pre70-bot",
+   "recess_to_probe_hops": 9,
+   "bound_record_index": 22,
+   "det": {
+    "exactly_zero_before_bound": true,
+    "first_nonzero_index": 102,
+    "first_nonzero_healthy_index": 3,
+    "max_rel_before_bound": 0.0
+   },
+   "atomic": {
+    "exactly_zero_before_bound": false,
+    "first_nonzero_index": 9,
+    "first_nonzero_healthy_index": 3,
+    "max_rel_before_bound": 4.265311123392522e-21
+   }
+  },
+  {
+   "probe": "pre75-top",
+   "recess_to_probe_hops": 6,
+   "bound_record_index": 19,
+   "det": {
+    "exactly_zero_before_bound": true,
+    "first_nonzero_index": 76,
+    "first_nonzero_healthy_index": 6,
+    "max_rel_before_bound": 0.0
+   },
+   "atomic": {
+    "exactly_zero_before_bound": false,
+    "first_nonzero_index": 13,
+    "first_nonzero_healthy_index": 6,
+    "max_rel_before_bound": 9.759135815682762e-25
+   }
+  },
+  {
+   "probe": "pre75-bot",
+   "recess_to_probe_hops": 7,
+   "bound_record_index": 20,
+   "det": {
+    "exactly_zero_before_bound": true,
+    "first_nonzero_index": 83,
+    "first_nonzero_healthy_index": 6,
+    "max_rel_before_bound": 0.0
+   },
+   "atomic": {
+    "exactly_zero_before_bound": false,
+    "first_nonzero_index": 10,
+    "first_nonzero_healthy_index": 6,
+    "max_rel_before_bound": 6.209147679021703e-24
+   }
+  },
+  {
+   "probe": "pre80-top",
+   "recess_to_probe_hops": 5,
+   "bound_record_index": 18,
+   "det": {
+    "exactly_zero_before_bound": true,
+    "first_nonzero_index": 60,
+    "first_nonzero_healthy_index": 8,
+    "max_rel_before_bound": 0.0
+   },
+   "atomic": {
+    "exactly_zero_before_bound": false,
+    "first_nonzero_index": 9,
+    "first_nonzero_healthy_index": 8,
+    "max_rel_before_bound": 3.2228859924348384e-29
+   }
+  },
+  {
+   "probe": "pre80-bot",
+   "recess_to_probe_hops": 5,
+   "bound_record_index": 18,
+   "det": {
+    "exactly_zero_before_bound": true,
+    "first_nonzero_index": 53,
+    "first_nonzero_healthy_index": 7,
+    "max_rel_before_bound": 0.0
+   },
+   "atomic": {
+    "exactly_zero_before_bound": false,
+    "first_nonzero_index": 11,
+    "first_nonzero_healthy_index": 7,
+    "max_rel_before_bound": 1.0437229050556043e-28
+   }
+  }
+ ]
+}

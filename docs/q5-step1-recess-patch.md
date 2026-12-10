@@ -257,3 +257,6 @@ The residual is located at r ≈ 18 mm, near the end of the smoothstep in the pa
   the bulk-P bound with a numerical-precursor allowance, or using impulse responses.
 
 Then proceed to Step 2 (2-D free-edge test). **Stopped; waiting for approval.**
+
+---
+**Follow-up:** see `docs/q5-step1b-recess-rerun.md`. It covers the large-domain windowed verdict, the redefined causality, pre-recess and symmetry checks, the cause tests, and the flat floor interface adopted for later 3-D meshes.
