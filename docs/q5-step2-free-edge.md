@@ -208,7 +208,7 @@ This is negligible against the 2% thresholds. **The Phase 3 conclusions are unaf
 
 ## 9. Commit
 
-See the commit that adds this file (hash in the reply).
+`74ea868` (Step 2 code, results and this report).
 
 ## 10. Recommendation
 
