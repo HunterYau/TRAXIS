@@ -294,3 +294,35 @@ Ratios are the 5-cycle value divided by the 10-cycle value at x = 65 and 80 mm, 
 - **For long full-plate runs, use `deterministic=True`** where bitwise reproducibility matters, e.g. defect−healthy differencing, at about +6% cost. It makes the defect − healthy difference exactly zero outside the recess's domain of dependence.
 
 STOP — waiting for approval before Step 2 (2D free-edge reflection).
+
+---
+
+## Decisions after review (user, approved Step 1b)
+
+1. **The ring-causality "finer < coarser" sub-check is recorded as FAIL (informational).** The supporting evidence is the sin⁴ diagnostic in section 7; the main 1e-6 limit passed at all 156 points.
+2. **Burst for causality checks in all future steps (decided before their results):** the causality and "finer mesh smaller" checks use a band-limited reference burst (5-cycle sin⁴ window, same centre frequencies). Convergence verdicts still use the 5-cycle Hann burst.
+3. **Kernel:** `deterministic=True` for all defect − healthy differencing in convergence runs.
+
+## Pre-Step-2 confirmation: patch-filled vs plain-grid healthy, flat interface
+
+Setup: Step 1 domain (180 × 90 mm), Q5-2.5, flat floor interface at z = 1.5 mm, deterministic kernel, same dt (7.807 ns), steps (19,213) and probes as Step 1. Code: `examples/q5_recess_flat_plain.py`; results: `docs/research-results/q5-recess-flat-plain/results.json`.
+
+Two plain grids:
+- **plain-flat** (new): plain grid with its layer interface at 1.5 mm;
+- **plain-mid** (reused): the Step 1 plain runs, layer interface at T/2.
+
+| run | DOFs | wall | peak RSS | lifetime | CuPy pool | device used |
+|---|---|---|---|---|---|---|
+| Q5-2.5 patch, healthy and defect × S0, A0 (4 runs) | 2,319,108 | 52–53 s | ≤ 0.79 GB | ≤ 0.80 GB | ≤ 0.33 GB | ≤ 1.45 GB |
+| Q5-2.5 plain-flat, healthy × S0, A0 (2 runs) | 2,156,253 | 50 s | ≤ 0.77 GB | ≤ 0.80 GB | ≤ 0.31 GB | ≤ 1.44 GB |
+
+| comparison (all ring channels, 50–300 kHz) | max / local defect signal | max / ring-maximum defect signal |
+|---|---|---|
+| patch-filled vs plain-flat | **1.03e-4** (S0 incidence, 300 kHz, S0 channel, 30°) | 5.95e-5 |
+| patch-filled vs plain-mid | 1.06e-4 | 6.08e-5 |
+| Step 1 (warped interface) vs plain-mid | 1.02e-4 | 5.87e-5 |
+
+- **Result: ≈ 1e-4.** The worst point is 3% above the expected ≤ 1e-4, and only at 300 kHz.
+- **Correction:** the Step 1 report rounded its value to "≤ 1.0e-4"; it was 1.016e-4.
+- **The flat interface changes this number by under 4%.** The difference is therefore the discretization difference between the patch and the regular grid, not the warp.
+- **Conclusion:** one plain-grid healthy run can serve many defect runs at a level of about 1e-4 of the local defect signal.

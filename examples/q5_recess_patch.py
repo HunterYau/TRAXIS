@@ -118,7 +118,7 @@ def stage_run(out, which):
         if path.exists(): print('SKIP', tag); continue
         with PeakMonitor() as mon:
             keep = ~mesh.recess_elements if plate == 'defect' else None
-            op = HostOperator(mesh, material(), keep_elements=keep)
+            op = HostOperator(mesh, material(), keep_elements=keep, deterministic=DETERMINISTIC)
             f = 2*line_source(mesh, XS, 'top') if mode == 'top2' else line_source(mesh, XS, mode)
             key = f'{name}|{plate}'; est = n*setup['configs'][key]['step_s']*(2.05 if full else 1.)
             print(f"ESTIMATE {tag}: {op.info['vector_dofs']:,} DOFs, dt {dt*1e9:.3f} ns (limit {op.stable_dt*1e9:.3f}), {n} steps, "
