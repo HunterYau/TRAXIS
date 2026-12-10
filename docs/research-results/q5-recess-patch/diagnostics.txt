@@ -1,0 +1,24 @@
+PP 100-300k ('S0', 'S0') max over defect here 1.02e-04  over ring max 5.87e-05
+PP 100-300k ('S0', 'A0') max over defect here 3.68e-06  over ring max 3.68e-06
+PP 100-300k ('S0', 'SH0') max over defect here 5.49e-05  over ring max 2.26e-05
+PP 100-300k ('A0', 'S0') max over defect here 4.26e-06  over ring max 3.62e-06
+PP 100-300k ('A0', 'A0') max over defect here 3.39e-05  over ring max 4.67e-06
+PP 100-300k ('A0', 'SH0') max over defect here 1.71e-06  over ring max 7.35e-07
+CAUS before bulk-P, S0 inc, ring 180 100 kHz: ['6.82e-09', '8.98e-10', '1.73e-09']
+CAUS before bulk-P, S0 inc, ring 180 300 kHz: ['6.25e-07', '8.20e-08', '1.63e-07']
+CAUS before bulk-P, S0 inc, ring 90 100 kHz: ['2.40e-09', '9.21e-10', '7.73e-10']
+CAUS before bulk-P, S0 inc, ring 90 300 kHz: ['2.07e-07', '7.87e-08', '6.59e-08']
+CAUS before bulk-P, S0 inc, ring 0 100 kHz: ['3.00e-11', '3.49e-11', '2.07e-11']
+CAUS before bulk-P, S0 inc, ring 0 300 kHz: ['3.17e-09', '3.70e-09', '2.16e-09']
+PRE d-h before bulk-P 0.065 S0 100 ['1.03e-10', '6.41e-11', '6.34e-11']
+PRE d-h before bulk-P 0.065 S0 300 ['9.13e-09', '5.75e-09', '5.62e-09']
+PRE d-h before bulk-P 0.065 A0 100 ['8.62e-11', '5.21e-12', '1.26e-12']
+PRE d-h before bulk-P 0.065 A0 300 ['7.06e-09', '4.26e-10', '1.03e-10']
+PRE d-h before bulk-P 0.08 S0 100 ['3.09e-10', '1.99e-10', '5.99e-10']
+PRE d-h before bulk-P 0.08 S0 300 ['3.20e-08', '1.85e-08', '5.21e-08']
+PRE d-h before bulk-P 0.08 A0 100 ['2.49e-10', '6.40e-11', '3.02e-11']
+PRE d-h before bulk-P 0.08 A0 300 ['1.99e-08', '5.10e-09', '2.42e-09']
+ARR Q5-2.5 S0 50 SH0 135 top peaks (us, rel): [(np.float64(48.1), np.float64(1.0)), (np.float64(48.1), np.float64(1.0)), (np.float64(48.1), np.float64(1.0))]
+ARR Q5-2.0 S0 50 SH0 135 top peaks (us, rel): [(np.float64(48.1), np.float64(1.0)), (np.float64(48.1), np.float64(1.0)), (np.float64(48.1), np.float64(1.0))]
+ARR Q4-2.0 S0 250 A0 120 top peaks (us, rel): [(np.float64(34.7), np.float64(1.0)), (np.float64(19.7), np.float64(0.997)), (np.float64(48.6), np.float64(0.152))]
+ARR Q5-2.0 S0 250 A0 120 top peaks (us, rel): [(np.float64(19.7), np.float64(1.0)), (np.float64(34.7), np.float64(0.997)), (np.float64(48.7), np.float64(0.153))]
