@@ -199,7 +199,7 @@ raises a clear error.
   ("let the patch grow or shift").
 
 ## 9. Commit
-See the hash recorded below.
+Step 3 commit: `7657243` (this hash is recorded in a follow-up commit).
 
 ## 10. Recommendation
 - Accept Step 3. Perfect bond reproduces the current C2 results to roundoff: 1.6e-13 disp, 2.9e-14 volt, with
