@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "default": "nce51",
+  "profiles": {
+    "nce51": "configs/pzt/nce51-noliac-ver1404.json",
+    "sm412": "configs/pzt/steminc-smd07t02s412.json"
+  },
+  "notes": "nce51 (full 3-D strain-charge tensor) is the current default. sm412 is the STEMINC SMD07T02S412 planar reference profile: its full 3-D tensor is not available yet, so loading it for the 3-D body raises until those coefficients are supplied."
+}

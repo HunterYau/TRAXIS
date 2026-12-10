@@ -28,9 +28,13 @@ def _gll():
     return (line_rule(ORDER)[0]+1)/2
 
 
-def patch_quads(c, R, P, s, n_in, n_out, grade=1., a_frac=.45, inside_only=False):
+def patch_quads(c, R, P, s, n_in, n_out, grade=1., a_frac=.45, inside_only=False, disk_offset=None):
     """List of (q*q, 2) GLL node arrays for a full disk-in-square patch centred at c
-    (only the core and rings inside the rim if ``inside_only``)."""
+    (only the core and rings inside the rim if ``inside_only``).
+    disk_offset (default None): the rim circle and core are centred at c + disk_offset while the outer square stays at
+    c (grid aligned); the outer rings blend the shifted circle into the square."""
+    if disk_offset is not None and np.any(np.asarray(disk_offset, float) != 0):
+        return _patch_quads_offset(c, R, P, s, n_in, n_out, grade, a_frac, inside_only, np.asarray(disk_offset, float))
     g = _gll(); U, V = (x.ravel() for x in np.meshgrid(g, g, indexing='ij')); a = a_frac*R; c = np.asarray(c, float)
     quads = []; e = np.linspace(-a, a, s+1)
     for i in range(s):
@@ -49,6 +53,27 @@ def patch_quads(c, R, P, s, n_in, n_out, grade=1., a_frac=.45, inside_only=False
     return quads
 
 
+def _patch_quads_offset(c, R, P, s, n_in, n_out, grade, a_frac, inside_only, off):
+    g = _gll(); U, V = (x.ravel() for x in np.meshgrid(g, g, indexing='ij')); a = a_frac*R; c = np.asarray(c, float); cd = c+off
+    if np.any(abs(off)+R >= P): raise ValueError('offset disk leaves the patch square')
+    quads = []; e = np.linspace(-a, a, s+1)
+    for i in range(s):
+        for j in range(s):
+            quads.append(np.c_[e[i]+(e[i+1]-e[i])*U, e[j]+(e[j+1]-e[j])*V]+cd)
+    w = grade**np.arange(n_out); uo = np.r_[0., np.cumsum(w)/w.sum()]
+    for side in range(4):
+        co, si = math.cos(side*math.pi/2), math.sin(side*math.pi/2); rot = np.array([[co, -si], [si, co]])
+        for j in range(s):
+            v = -1+2*(j+V)/s; th = np.pi*v/4
+            core = np.c_[np.full_like(v, a), a*v]@rot.T+cd; circ = (R*np.c_[np.cos(th), np.sin(th)])@rot.T+cd
+            sq = np.c_[np.full_like(v, P), P*v]@rot.T+c
+            for i in range(n_in):
+                u = (i+U)/n_in; quads.append((1-u)[:, None]*core+u[:, None]*circ)
+            for i in range(0 if inside_only else n_out):
+                u = uo[i]+(uo[i+1]-uo[i])*U; quads.append((1-u)[:, None]*circ+u[:, None]*sq)
+    return quads
+
+
 def build_mesh(L, h, thickness, patches=(), z_layers=2):
     """patches: dicts with c, R, P, n_in, n_out, grade. Domain [0, L]^2 x [0, thickness]."""
     g = _gll(); U, V = (x.ravel() for x in np.meshgrid(g, g, indexing='ij')); n = int(round(L/h))
@@ -60,7 +85,7 @@ def build_mesh(L, h, thickness, patches=(), z_layers=2):
         for k in (0, 1):
             if abs(round((p['c'][k]-p['P'])/h)*h-(p['c'][k]-p['P'])) > 1e-12: raise ValueError('patch not grid aligned')
         boxes.append((np.asarray(p['c'])-p['P'], np.asarray(p['c'])+p['P']))
-        for q in patch_quads(p['c'], p['R'], p['P'], s, p['n_in'], p['n_out'], p.get('grade', 1.)):
+        for q in patch_quads(p['c'], p['R'], p['P'], s, p['n_in'], p['n_out'], p.get('grade', 1.), disk_offset=p.get('disk_offset')):
             m = q.mean(axis=0)
             if m[0] > 0 and m[1] > 0 and m[0] < L and m[1] < L: quads.append(q)
     for i in range(n):
@@ -345,7 +370,15 @@ def conforming_disk(mesh, patch, geometry, quadrant, z_order=ORDER):
     """Q5 PZT body built on the patch's own in-rim quads (core + rings), clipped, one Q5 layer
     through the thickness: its bonded face nodes coincide with the host's top nodes."""
     g = _gll(); s = int(round(2*patch['P']/mesh.h)); T = geometry.thickness_m
-    quads = patch_quads((0., 0.), patch['R'], patch['P'], s, patch['n_in'], patch['n_out'], patch.get('grade', 1.), inside_only=True)
+    off = patch.get('disk_offset')
+    if off is not None and np.any(np.asarray(off, float) != 0):
+        off = np.asarray(off, float)
+        if quadrant == 'quarter' or (quadrant == 'half' and off[1] != 0):
+            raise ValueError('disk offset breaks the symmetry plane of this quadrant')
+        quads = patch_quads(-off, patch['R'], patch['P'], s, patch['n_in'], patch['n_out'], patch.get('grade', 1.), inside_only=True,
+                            disk_offset=off)               # disk centred at the body origin
+    else:
+        quads = patch_quads((0., 0.), patch['R'], patch['P'], s, patch['n_in'], patch['n_out'], patch.get('grade', 1.), inside_only=True)
     X = []
     for q in quads:
         m = q.mean(axis=0)

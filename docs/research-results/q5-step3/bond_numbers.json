@@ -1,0 +1,65 @@
+{
+ "thin_limit_face_slip_over_top": {
+  "6e-05": 0.6108259560564081,
+  "3e-05": 0.4332049138007265,
+  "1e-05": 0.20633898469921594,
+  "1e-07": 0.00537689149095858,
+  "1e-09": 5.7145025335154286e-05
+ },
+ "coverage_achieved_for_0.8": {
+  "edge": [
+   0.7716462214232969,
+   0.7716462214232969,
+   0.7716462214232969,
+   0.7716462214232969,
+   0.7716462214232969
+  ],
+  "patch": [
+   0.8021342727711492,
+   0.7969657496203277,
+   0.8022041936081451,
+   0.7992255783833762,
+   0.8008073237341645
+  ],
+  "nodes": [
+   0.799176139983646,
+   0.7998479566217218,
+   0.7998626694082599,
+   0.7988584806764114,
+   0.7998611926797419
+  ]
+ },
+ "nominal_bond_full_disk_report": {
+  "model": "zero-thickness springs (G/t shear, M/t normal) + lumped adhesive mass",
+  "material": "solid_salol",
+  "thickness_m": 3e-05,
+  "loss_factor": 0.02,
+  "damper": false,
+  "reference_frequency_hz": null,
+  "coverage_requested": 1.0,
+  "coverage_achieved": 1.0,
+  "void_kind": "edge",
+  "bonded_face_area_m2": 3.848451000647464e-05,
+  "bonded_nodes": 1241,
+  "face_nodes": 1241,
+  "spring_dofs": 3723,
+  "adhesive_mass_kg": 1.4200784192389142e-06
+ },
+ "nominal_bond_used": {
+  "thickness_m": {
+   "source": "nominal_bond_thickness_m",
+   "value": 3e-05,
+   "note": "nominal (assumed), measured value is null"
+  },
+  "loss_factor": {
+   "source": "nominal_mechanical_loss_factor",
+   "value": 0.02,
+   "note": "nominal (assumed), measured value is null"
+  },
+  "coverage_fraction": {
+   "source": "nominal_coverage_fraction",
+   "value": 1.0,
+   "note": "nominal (assumed), measured value is null"
+  }
+ }
+}

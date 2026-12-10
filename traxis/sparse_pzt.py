@@ -59,8 +59,10 @@ extern "C" __global__ void cg_b(double* p, const double* z, const double* sc, in
 '''
 
 
-def build_body(mesh, patch, geometry, quadrant, material, *, z_order, electrical, fixed, first_dof):
-    """CPU (scipy) description of one conforming sparse body."""
+def build_body(mesh, patch, geometry, quadrant, material, *, z_order, electrical, fixed, first_dof, bond=None):
+    """CPU (scipy) description of one conforming sparse body.
+    bond: None (default) = perfect bond (bonded-face body DOFs ARE host DOFs); or a conforming_bond.load_bond(...)
+    namespace = zero-thickness spring bond (body face DOFs separate, springs + lumped adhesive mass to the host)."""
     from traxis.pzt_aniso import assemble
     from traxis.rim_patch import ORDER, conforming_disk
     bm = conforming_disk(mesh, patch, geometry, quadrant, z_order); n = len(bm.points_m); T = geometry.thickness_m
@@ -88,11 +90,49 @@ def build_body(mesh, patch, geometry, quadrant, material, *, z_order, electrical
     D = a.dielectric.tocsc(); Dii = D[inside][:, inside].tocsc(); Bui = B[:, inside].tocsr()
     psi = np.zeros(n); psi[upper] = 1.; psi[inside] = -splu(Dii).solve(D[inside][:, upper]@np.ones(len(upper)))
     cap = float(psi@(D@psi)); g = np.asarray(B@psi).ravel()*geometry.poling_sign
-    return SimpleNamespace(K=K, M=M, B=Bui, D=Dii.tocsr(), g=g, cap=cap, electrical=electrical,
-                           gmap=gmap, tied=tied, nfree=nfree, next_dof=first_dof+nfree,
-                           report=dict(quadrant=quadrant, z_order=z_order, nodes=n, mech_dofs=len(keep), free_dofs=nfree,
-                                       interior_potential=len(inside), capacitance_f=cap, electrical=electrical,
-                                       nnz=dict(K=K.nnz, M=M.nnz, B=Bui.nnz, D=Dii.nnz)))
+    report = dict(quadrant=quadrant, z_order=z_order, nodes=n, mech_dofs=len(keep), free_dofs=nfree,
+                  interior_potential=len(inside), capacitance_f=cap, electrical=electrical,
+                  nnz=dict(K=K.nnz, M=M.nnz, B=Bui.nnz, D=Dii.nnz), bond='perfect')
+    C = None
+    if bond is not None:
+        K, M, Bui, g, C, gmap, tied, nfree, report['bond'] = _spring_bond(bm, keep, n, ns, hostnode, gmap, first_dof, K, M, Bui, g,
+                                                                           bond, geometry, fixed)
+    return SimpleNamespace(K=K, M=M, B=Bui, D=Dii.tocsr(), g=g, cap=cap, electrical=electrical, C=C,
+                           gmap=gmap, tied=tied, nfree=nfree, next_dof=first_dof+nfree, report=report)
+
+
+def _spring_bond(bm, keep, n, ns, hostnode, gmap_tied, first_dof, K, M, Bui, g, bond, geometry, fixed):
+    """Spring-bonded body: all kept body DOFs are free; the host DOFs of bonded face nodes are appended as tied
+    entries. Returns the augmented K, M, B, g, damper C (or None), gmap, tied, nfree and a report."""
+    from traxis.conforming_bond import coverage_factors, face_areas
+    areas = face_areas(bm); lower = np.flatnonzero(hostnode >= 0)
+    factor = np.zeros(n); f, achieved = coverage_factors(bm.points_m[lower, :2], areas[lower], geometry.radius_m, bond.coverage,
+                                                         bond.void_kind, bond.void_seed)
+    factor[lower] = f
+    nb = len(keep); gmap = first_dof+np.arange(nb, dtype=np.int64)
+    rows, hosts, kk, mm = [], [], [], []
+    for k, d in enumerate(keep):
+        node, c = d % n, d//n
+        if hostnode[node] < 0 or factor[node] == 0: continue
+        a = areas[node]*factor[node]; h = hostnode[node]+c*ns
+        if fixed[h]: raise ValueError('symmetry mismatch between body and host')
+        rows.append(k); hosts.append(h); kk.append(a*(bond.constrained_modulus_pa if c == 2 else bond.shear_modulus_pa)/bond.thickness_m)
+        mm.append(a*bond.density_kg_m3*bond.thickness_m)
+    ne = len(rows); kk = np.array(kk); mm = np.array(mm)
+    P = sparse.csr_matrix((np.ones(ne), (rows, np.arange(ne))), shape=(nb, ne)); Kd = sparse.diags(kk)
+    Kb = sparse.bmat([[P@Kd@P.T, -P@Kd], [-Kd@P.T, Kd]]).tocsr()
+    Kz = sparse.bmat([[K, None], [None, sparse.csr_matrix((ne, ne))]]).tocsr()+Kb
+    Mz = (sparse.bmat([[M, None], [None, sparse.csr_matrix((ne, ne))]])+sparse.diags(np.r_[P@(mm/2), mm/2])).tocsr()
+    Bz = sparse.vstack([Bui, sparse.csr_matrix((ne, Bui.shape[1]))]).tocsr(); gz = np.r_[g, np.zeros(ne)]
+    C = (bond.loss_factor/(2*math.pi*bond.reference_frequency_hz))*Kb if bond.damper else None
+    gm = np.r_[gmap, np.array(hosts, dtype=np.int64)]; tied = np.r_[np.zeros(nb, bool), np.ones(ne, bool)]
+    face_area = float(areas[lower].sum())
+    rep = dict(model='zero-thickness springs (G/t shear, M/t normal) + lumped adhesive mass', material=bond.material,
+               thickness_m=bond.thickness_m, loss_factor=bond.loss_factor, damper=bond.damper,
+               reference_frequency_hz=bond.reference_frequency_hz, coverage_requested=bond.coverage, coverage_achieved=achieved,
+               void_kind=bond.void_kind, bonded_face_area_m2=face_area, bonded_nodes=int((factor[lower] > 0).sum()),
+               face_nodes=len(lower), spring_dofs=ne, adhesive_mass_kg=float(mm[::1].sum()/3), used=bond.used)
+    return Kz, Mz, Bz, gz, C, gm, tied, nb, rep
 
 
 def _iterations(A, dinv, tol=1e-15, cap=1000, trials=3):
@@ -133,6 +173,8 @@ class BodyGroup:
         self.K = sparse.block_diag([b.K for b in bodies], format='csr'); self.M = sparse.block_diag([b.M for b in bodies], format='csr')
         self.B = sparse.block_diag([b.B for b in bodies], format='csr'); self.BT = self.B.T.tocsr()
         self.D = sparse.block_diag([b.D for b in bodies], format='csr')
+        Cs = [getattr(b, 'C', None) for b in bodies]
+        self.C = None if all(c is None for c in Cs) else sparse.block_diag([c if c is not None else sparse.csr_matrix(b.K.shape) for c, b in zip(Cs, bodies)], format='csr')
         off = np.cumsum([0]+[len(b.gmap) for b in bodies]); self.off = off; N = int(off[-1])
         rows = np.concatenate([np.full(len(b.g), i) for i, b in enumerate(bodies)])
         self.G = sparse.csr_matrix((np.concatenate([b.g for b in bodies]), (rows, np.arange(N))), shape=(nb, N)); self.GT = self.G.T.tocsr()
@@ -148,7 +190,7 @@ class BodyGroup:
     def _gpu_setup(self):
         cp = self.xp; mod = cp.RawModule(code=_SRC)
         self.k = {n: mod.get_function(n) for n in ('csr_dot', 'cg_init', 'cg_a', 'cg_b')}
-        self.g = {n: _Csr(getattr(self, n), cp) for n in ('K', 'B', 'BT', 'G', 'GT', 'A_m', 'D', 'M')}
+        self.g = {n: _Csr(getattr(self, n), cp) for n in ('K', 'B', 'BT', 'G', 'GT', 'A_m', 'D', 'M')+(('C',) if self.C is not None else ())}
         self.d_dinv_m, self.d_dinv_d = cp.asarray(self.dinv_m), cp.asarray(self.dinv_d); self.d_open = cp.asarray(self.open)
         self.d_cap = cp.asarray(self.cap)
         mk = lambda n: SimpleNamespace(**{k: cp.zeros(n) for k in ('x', 'r', 'z', 'p', 'q')})
@@ -195,23 +237,45 @@ class BodyGroup:
             return self.K@u+self.B@phi+self.GT@(self.open*(self.G@u))
         self.u_in[...] = u; self.graphs['stiffness'].launch(); return self.f_out
 
-    def mass_solve(self, r):
+    def mass_solve(self, r, damped=False):
+        self._last_mass = 'A_c' if damped else 'A_m'
         if self.xp is np:
-            self._last_r = r.copy(); self._last_a = _cg_cpu(self.A_m, r, self.dinv_m, self.it_m); return self._last_a
-        self.r_in[...] = r; self.graphs['mass'].launch(); return self.w_m.x
+            A, dinv, it = (self.A_c, self.dinv_c, self.it_c) if damped else (self.A_m, self.dinv_m, self.it_m)
+            self._last_r = r.copy(); self._last_a = _cg_cpu(A, r, dinv, it); return self._last_a
+        self.r_in[...] = r; self.graphs['mass_c' if damped else 'mass'].launch(); return self.w_m.x
 
     def residuals(self):
         """Relative residuals ||b - A x|| / ||b|| of the latest potential and mass solves (0 if b = 0)."""
         xp = self.xp
-        if xp is np: pairs = [(self.D, self._last_d, self._last_phi), (self.A_m, self._last_r, self._last_a)]
-        else: pairs = [(self.D, self.bt, self.w_d.x), (self.A_m, self.r_in, self.w_m.x)]
+        mname = getattr(self, '_last_mass', 'A_m'); Am = getattr(self, mname)
+        if xp is np: pairs = [(self.D, self._last_d, self._last_phi), (Am, self._last_r, self._last_a)]
+        else: pairs = [(self.D, self.bt, self.w_d.x), (Am, self.r_in, self.w_m.x)]
         out = []
         for A, b, x in pairs:
             if xp is np: res = b-A@x
             else:
-                res = self.xp.empty(len(b)); self._mv('D' if A is self.D else 'A_m', x, res); res = b-res
+                res = self.xp.empty(len(b)); self._mv('D' if A is self.D else mname, x, res); res = b-res
             nb = float(xp.sqrt((b*b).sum())); out.append(float(xp.sqrt((res*res).sum()))/nb if nb > 0 else 0.)
         return dict(potential=out[0], mass=out[1])
+
+    def set_damping_dt(self, dt):
+        """Centred bond dashpot: build A_c = A_m + dt/2 C (used by mass_solve(..., damped=True)). Only with a damper."""
+        if self.C is None or getattr(self, '_dt_c', None) == dt: return
+        self._dt_c = dt; self.A_c = (self.A_m+(dt/2)*self.C).tocsr(); self.dinv_c = 1/self.A_c.diagonal()
+        self.it_c = _iterations(self.A_c, self.dinv_c)
+        if self.xp is not np:
+            cp = self.xp; self.g['A_c'] = _Csr(self.A_c, cp); self.d_dinv_c = cp.asarray(self.dinv_c)
+            self.S_c = cp.zeros(2*self.it_c+4); self.sv_c = [self.S_c[2*k:] for k in range(self.it_c+1)]
+            fn = lambda: self._cg('A_c', self.r_in, self.w_m, self.S_c, self.sv_c, self.d_dinv_c, self.it_c)
+            fn(); stream = cp.cuda.Stream(non_blocking=True)
+            with stream:
+                stream.begin_capture(); fn(); self.graphs['mass_c'] = stream.end_capture()
+            cp.cuda.Device().synchronize()
+
+    def damper(self, v):
+        """Bond dashpot force C v (body space); only when a damped bond is present."""
+        if self.xp is np: return self.C@v
+        y = self.xp.empty(self.N); self._mv('C', v, y); return y
 
     def mass_body(self, v):
         if self.xp is np: return self.M@v
@@ -256,8 +320,8 @@ class SparseCoupledSlab:
     def force(self, i, y, scale):
         y[self.map] += self.gforce[i]*scale
 
-    def mass_solve(self, r):
-        a = r*self.Dinv; a[self.map] = self._put(self.group.mass_solve(self._get(r))); return a
+    def mass_solve(self, r, damped=False):
+        a = r*self.Dinv; a[self.map] = self._put(self.group.mass_solve(self._get(r), damped)); return a
 
     def mass_apply(self, v):
         y = v*self.Dvec; y[self.map] += self._put(self.group.mass_body(self._get(v))); return y
@@ -277,14 +341,18 @@ class SparseCoupledSlab:
         """residual_check_every > 0 (default 0 = off): every that many steps, log the CG residuals of the
         step's potential and mass solves and stop (ArithmeticError) if either exceeds residual_limit."""
         cp = self.cp; n = self.n; c = cp.asarray(self.eta*dt/2 if damping else 0*self.eta); self.residual_log = []
+        damped = bool(damping and self.group.C is not None)       # bond dashpot present: centred (implicit-in-C) form
+        if damped: self.group.set_damping_dt(dt)
         u = cp.zeros(n); uo = cp.zeros(n); r = cp.empty(n)
         P = len(probes) if probes is not None else 0; pr = None if probes is None else cp.asarray(probes)
         ns = self.nh//3; disp = cp.zeros((steps, 3, P)); volt = cp.zeros((steps, len(receivers))); energy = []
         sig = np.zeros(steps); sig[:min(steps, len(signal_v))] = signal_v[:steps]; rec = list(receivers)
         for k in range(steps):
             self.stiffness(u, r); r *= -1.
+            if damped:      # (M + dt/2 C)(u+ - 2u + u-)/dt^2 = f - K u - C (u - u-)/dt  (centred dashpot, stable for any C)
+                r[self.map] -= self._put(self.group.damper(self._get((u-uo)/dt)))
             if sig[k] != 0.: self.force(actuator, r, -sig[k])
-            a = self.mass_solve(r); un = self.update(u, uo, a, c, dt*dt); un *= self.keep
+            a = self.mass_solve(r, damped); un = self.update(u, uo, a, c, dt*dt); un *= self.keep
             if energy_every and k % energy_every == 0:
                 Ku = cp.empty(n); self.stiffness(un, Ku); v = (un-u)/dt
                 energy.append(float(.5*(v*self.mass_apply(v)).sum()+.5*(u*Ku).sum()))

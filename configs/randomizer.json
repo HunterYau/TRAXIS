@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "pzt_position_offset_m": 0.0005,
+  "pzt_radius_relative": 0.10,
+  "pzt_coupling_relative": 0.10,
+  "bond_config": "configs/pzt/salol-bond.json",
+  "bond_thickness_distribution": "log-uniform",
+  "bond_loss_factor_distribution": "log-uniform",
+  "bond_coverage_distribution": "uniform",
+  "bond_void_kind": "patch",
+  "recess_nominal_depth_m": 0.0015,
+  "recess_nominal_diameter_m": 0.030,
+  "recess_depth_tolerance_m": 0.0001,
+  "recess_diameter_tolerance_m": 0.0002,
+  "assumptions": [
+    "Position offsets are independent uniform in x and y within +/- pzt_position_offset_m.",
+    "Radius and coupling scale factors are uniform within +/- their relative range.",
+    "Bond thickness and loss factor are log-uniform (scale parameters spanning a factor 6 and 10); coverage is uniform.",
+    "Coverage below 1 is modelled as one circular void (bond_void_kind 'patch') at a random position inside the disk.",
+    "Recess depth and diameter tolerances (0.1 mm, 0.2 mm) are PLACEHOLDERS: no machining tolerance has been supplied. Replace with the real values."
+  ]
+}

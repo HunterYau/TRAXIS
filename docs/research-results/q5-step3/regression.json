@@ -1,0 +1,62 @@
+{
+ "build_identity": {
+  "mesh_points_identical": true,
+  "mesh_elements_identical": true,
+  "bodies_identical": true
+ },
+ "run_old": {
+  "wall_s": 176.85449500009418,
+  "max_cg_residual": 6.585985370192848e-16,
+  "materials": {
+   "host": "Material()",
+   "pzt": "examples.q5_pzt_refinement.material()"
+  },
+  "peak_rss_bytes": 701333504,
+  "process_lifetime_peak_bytes": 703688704,
+  "peak_cupy_pool_bytes": 307536896,
+  "peak_device_used_bytes": 1450704896,
+  "samples": 2886
+ },
+ "run_new": {
+  "wall_s": 177.64761579991318,
+  "max_cg_residual": 6.618575907795549e-16,
+  "materials": {
+   "host": {
+    "file": "configs\\materials\\aluminum-plate.json",
+    "id": "aluminum-plate-code-default",
+    "young_pa": 68900000000.0,
+    "poisson": 0.33,
+    "density_kg_m3": 2700.0,
+    "source": "traxis.config.Material() code defaults used by all qualification runs to date"
+   },
+   "pzt": {
+    "selection": "nce51",
+    "file": "configs\\pzt\\nce51-noliac-ver1404.json",
+    "id": "NCE51-Noliac-Ver1404-strain-charge",
+    "density_kg_m3": 7850
+   }
+  },
+  "peak_rss_bytes": 727506944,
+  "process_lifetime_peak_bytes": 743878656,
+  "peak_cupy_pool_bytes": 307536896,
+  "peak_device_used_bytes": 1450704896,
+  "samples": 2896
+ },
+ "new_vs_old": {
+  "disp": 1.6109973245223766e-13,
+  "volt": 2.889317266509418e-14,
+  "disp_abs": 3.301856204893067e-25,
+  "volt_abs": 4.701879890208621e-18,
+  "bitwise_identical": false
+ },
+ "new_vs_stored_C2_z3_dense": {
+  "disp": 2.7859907859860247e-13,
+  "volt": 4.01829027156419e-14
+ },
+ "old_vs_stored_C2_z3_dense": {
+  "disp": 1.751898007951601e-13,
+  "volt": 3.747628232546913e-14
+ },
+ "dt_s": 3.251658366518472e-09,
+ "steps": 27678
+}

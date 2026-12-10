@@ -223,3 +223,10 @@ This is negligible against the 2% thresholds. **The Phase 3 conclusions are unaf
 **Lesson recorded:** a healthy companion must always be built with the defect mesh's breakpoints. Step 1's design already does this (one mesh, elements removed).
 
 STOP — waiting for approval before Step 3.
+
+---
+
+## Decisions after review (user, approved Step 2)
+
+- **"Finer mesh smaller" tie rule.** When both values are below 1e-12 relative, the row counts as a **tie**. This applies from Step 3 on. Ties are labelled "tie" in reports and are not counted as PASS.
+- **Kept:** the Phase 3 erratum, and the same-mesh lesson (a healthy companion always uses the defect mesh's breakpoints).

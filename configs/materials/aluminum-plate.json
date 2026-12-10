@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "aluminum-plate-code-default",
+  "material": "aluminum (alloy unidentified)",
+  "young_pa": 68.9e9,
+  "poisson": 0.33,
+  "density_kg_m3": 2700.0,
+  "source": "traxis.config.Material() code defaults used by all qualification runs to date",
+  "notes": "Modeling values, not measurements of the test plate. Selecting another file changes the host material; this file reproduces the current defaults exactly."
+}
