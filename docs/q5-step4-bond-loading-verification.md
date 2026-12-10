@@ -367,7 +367,7 @@ All values are %. The 50 kHz peak-relative values are small because the 50 kHz w
   frequency domain, and the exponential window, given a uniform α.
 
 ## 9. Commit
-{{COMMIT}}
+Step 4 commit: `29e914e` (this hash is recorded in a follow-up commit). Not pushed or merged.
 
 ## 10. Recommendation
 - **Accept Step 4.**
