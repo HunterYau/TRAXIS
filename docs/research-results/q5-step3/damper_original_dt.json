@@ -1,0 +1,77 @@
+{
+ "perfect/centred/gpu": {
+  "dt_s": 6.24875364867484e-09,
+  "dt_over_stable300": 0.9013853873440549,
+  "finite": true,
+  "max_volt": 0.14355906161735438,
+  "energy_first": 7.645969928199015e-11,
+  "energy_last": 7.645969928199011e-11,
+  "energy_nonincreasing": true
+ },
+ "perfect/centred/cpu": {
+  "dt_s": 6.24875364867484e-09,
+  "dt_over_stable300": 0.9013853873440549,
+  "finite": true,
+  "max_volt": 0.1435590616173545,
+  "energy_first": 7.645969928199014e-11,
+  "energy_last": 7.645969928199011e-11,
+  "energy_nonincreasing": true
+ },
+ "bond/centred/gpu": {
+  "dt_s": 6.15475224816683e-09,
+  "dt_over_stable300": 0.9029718345855631,
+  "finite": true,
+  "max_volt": 0.21875342259914027,
+  "energy_first": 1.0627876305877601e-10,
+  "energy_last": 1.0627876305877614e-10,
+  "energy_nonincreasing": true
+ },
+ "bond/centred/cpu": {
+  "dt_s": 6.15475224816683e-09,
+  "dt_over_stable300": 0.9029718345855631,
+  "finite": true,
+  "max_volt": 0.2187534225991404,
+  "energy_first": 1.0627876305877604e-10,
+  "energy_last": 1.062787630587761e-10,
+  "energy_nonincreasing": true
+ },
+ "damped/centred/gpu": {
+  "dt_s": 6.15475224816683e-09,
+  "dt_over_stable300": 0.9029718345855631,
+  "finite": true,
+  "max_volt": 0.1445560567687061,
+  "energy_first": 2.2779395928616706e-11,
+  "energy_last": 3.550909969304289e-12,
+  "energy_nonincreasing": true
+ },
+ "damped/centred/cpu": {
+  "dt_s": 6.15475224816683e-09,
+  "dt_over_stable300": 0.9029718345855631,
+  "finite": true,
+  "max_volt": 0.14455605676870675,
+  "energy_first": 2.277939592861671e-11,
+  "energy_last": 3.55090996930429e-12,
+  "energy_nonincreasing": true
+ },
+ "damped/explicit/gpu": {
+  "dt_s": 6.15475224816683e-09,
+  "dt_over_stable300": 0.9029718345855631,
+  "finite": false,
+  "max_volt": 1.4544983727728894e+143,
+  "energy_first": 0.0007906268852654054,
+  "energy_last": NaN,
+  "energy_nonincreasing": false
+ },
+ "damped/explicit/cpu": {
+  "dt_s": 6.15475224816683e-09,
+  "dt_over_stable300": 0.9029718345855631,
+  "finite": false,
+  "max_volt": 1.4544983727979225e+143,
+  "energy_first": 0.0007906268852654056,
+  "energy_last": NaN,
+  "energy_nonincreasing": false
+ },
+ "explicit_limit_dt_s": 2.5194917035773064e-09,
+ "centred_undamped_stable_dt300_s": 6.816106563270245e-09,
+ "beta_s": 7.957747154594767e-08
+}

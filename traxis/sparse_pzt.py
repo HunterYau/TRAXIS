@@ -59,10 +59,13 @@ extern "C" __global__ void cg_b(double* p, const double* z, const double* sc, in
 '''
 
 
-def build_body(mesh, patch, geometry, quadrant, material, *, z_order, electrical, fixed, first_dof, bond=None):
+def build_body(mesh, patch, geometry, quadrant, material, *, z_order, electrical, fixed, first_dof, bond=None, body_damping=None):
     """CPU (scipy) description of one conforming sparse body.
     bond: None (default) = perfect bond (bonded-face body DOFs ARE host DOFs); or a conforming_bond.load_bond(...)
-    namespace = zero-thickness spring bond (body face DOFs separate, springs + lumped adhesive mass to the host)."""
+    namespace = zero-thickness spring bond (body face DOFs separate, springs + lumped adhesive mass to the host).
+    body_damping: None (default, undamped) or dict(quality_factor=Q, reference_frequency_hz=f): PZT internal loss as a
+    stiffness-proportional dashpot C = K_uu/(Q 2 pi f) on the body's mechanical stiffness (loss factor 1/Q at f;
+    the electromechanical coupling term is not damped). Integrated with the centred dashpot form in run()."""
     from traxis.pzt_aniso import assemble
     from traxis.rim_patch import ORDER, conforming_disk
     bm = conforming_disk(mesh, patch, geometry, quadrant, z_order); n = len(bm.points_m); T = geometry.thickness_m
@@ -93,10 +96,16 @@ def build_body(mesh, patch, geometry, quadrant, material, *, z_order, electrical
     report = dict(quadrant=quadrant, z_order=z_order, nodes=n, mech_dofs=len(keep), free_dofs=nfree,
                   interior_potential=len(inside), capacitance_f=cap, electrical=electrical,
                   nnz=dict(K=K.nnz, M=M.nnz, B=Bui.nnz, D=Dii.nnz), bond='perfect')
-    C = None
+    C = None; Kmech = K
     if bond is not None:
         K, M, Bui, g, C, gmap, tied, nfree, report['bond'] = _spring_bond(bm, keep, n, ns, hostnode, gmap, first_dof, K, M, Bui, g,
                                                                            bond, geometry, fixed)
+    if body_damping is not None:
+        beta = 1/(float(body_damping['quality_factor'])*2*math.pi*float(body_damping['reference_frequency_hz']))
+        Cb = beta*Kmech
+        if Cb.shape != K.shape: Cb = sparse.bmat([[Cb, None], [None, sparse.csr_matrix((K.shape[0]-Cb.shape[0],)*2)]]).tocsr()
+        C = Cb if C is None else (C+Cb).tocsr()
+        report['body_damping'] = dict(model='stiffness-proportional, C = K_uu/(Q 2 pi f_ref)', beta_s=beta, **body_damping)
     return SimpleNamespace(K=K, M=M, B=Bui, D=Dii.tocsr(), g=g, cap=cap, electrical=electrical, C=C,
                            gmap=gmap, tied=tied, nfree=nfree, next_dof=first_dof+nfree, report=report)
 
@@ -337,9 +346,16 @@ class SparseCoupledSlab:
         return 2/math.sqrt(1.02*lam)
 
     def run(self, dt, signal_v, steps, *, actuator=0, receivers=(1,), probes=None, energy_every=0, damping=True,
-            residual_check_every=0, residual_limit=1e-12, log=print):
+            residual_check_every=0, residual_limit=1e-12, log=print, circuit=None):
         """residual_check_every > 0 (default 0 = off): every that many steps, log the CG residuals of the
-        step's potential and mass solves and stop (ArithmeticError) if either exceeds residual_limit."""
+        step's potential and mass solves and stop (ArithmeticError) if either exceeds residual_limit.
+        circuit (default None = ideal voltage source on `actuator`, open-circuit receivers): external electrical
+        network, trapezoidal in time. Bodies it names must be built with electrical='voltage'.
+          dict(source_series_ohm=R_s, source_scale=s_a,
+               loads={body: dict(capacitance_f=C_L, resistance_ohm=R_L, scale=s_r)})
+        scale = full-device charge / modelled charge (quarter body 4, half body 2, full 1); R_s, C_L, R_L are
+        full-device values. Generator: (V+V-)/2 = (Vg+Vg-)/2 - R_s s (Q-Q-)/dt; load: s Q + C_L V + int V/R_L = 0,
+        with electrode charge Q = C V - g.u (modelled body). Recorded voltages are the electrode voltages."""
         cp = self.cp; n = self.n; c = cp.asarray(self.eta*dt/2 if damping else 0*self.eta); self.residual_log = []
         damped = bool(damping and self.group.C is not None)       # bond dashpot present: centred (implicit-in-C) form
         if damped: self.group.set_damping_dt(dt)
@@ -347,11 +363,31 @@ class SparseCoupledSlab:
         P = len(probes) if probes is not None else 0; pr = None if probes is None else cp.asarray(probes)
         ns = self.nh//3; disp = cp.zeros((steps, 3, P)); volt = cp.zeros((steps, len(receivers))); energy = []
         sig = np.zeros(steps); sig[:min(steps, len(signal_v))] = signal_v[:steps]; rec = list(receivers)
+        if circuit is not None:
+            cap = self.group.cap; Rs = float(circuit.get('source_series_ohm', 0.)); sa = float(circuit.get('source_scale', 1.))
+            loads = {int(i): dict(C=float(v.get('capacitance_f', 0.)), R=float(v.get('resistance_ohm', np.inf)), s=float(v.get('scale', 1.)))
+                     for i, v in (circuit.get('loads') or {}).items()}
+            for i in [actuator]+list(loads):
+                if self.group.open[i] != 0: raise ValueError('circuit bodies must be built with electrical="voltage"')
+            Vs_prev = Vg_prev = Qs_prev = 0.; VL = {i: 0. for i in loads}; SL = {i: 0. for i in loads}; vhost = np.zeros((steps, len(rec)))
         for k in range(steps):
             self.stiffness(u, r); r *= -1.
+            if circuit is not None:
+                gu = cp.asnumpy(self.voltages(u))*cap if (Rs or loads) else np.zeros(len(cap)); now = {}
+                a_ = actuator; c_ = Rs*sa/dt
+                Vs = (.5*(sig[k]+Vg_prev)-.5*Vs_prev+c_*(gu[a_]+Qs_prev))/(.5+c_*cap[a_])
+                Qs_prev = cap[a_]*Vs-gu[a_]; Vs_prev, Vg_prev = Vs, sig[k]; now[a_] = Vs
+                if Vs != 0.: self.force(a_, r, -Vs)
+                for i, L in loads.items():
+                    h = dt/(2*L['R']); V = (L['s']*gu[i]-SL[i]-h*VL[i])/(L['s']*cap[i]+L['C']+h)
+                    SL[i] += h*(V+VL[i]); VL[i] = V; now[i] = V
+                    if V != 0.: self.force(i, r, -V)
+                if k and rec:                      # load voltages belong to u^k: the previous step's record slot
+                    for j, i in enumerate(rec):
+                        if i in loads: vhost[k-1, j] = now[i]
             if damped:      # (M + dt/2 C)(u+ - 2u + u-)/dt^2 = f - K u - C (u - u-)/dt  (centred dashpot, stable for any C)
                 r[self.map] -= self._put(self.group.damper(self._get((u-uo)/dt)))
-            if sig[k] != 0.: self.force(actuator, r, -sig[k])
+            if circuit is None and sig[k] != 0.: self.force(actuator, r, -sig[k])
             a = self.mass_solve(r, damped); un = self.update(u, uo, a, c, dt*dt); un *= self.keep
             if energy_every and k % energy_every == 0:
                 Ku = cp.empty(n); self.stiffness(un, Ku); v = (un-u)/dt
@@ -359,10 +395,20 @@ class SparseCoupledSlab:
             uo, u = u, un
             if pr is not None:
                 for cc in range(3): disp[k, cc] = u[pr+cc*ns]
-            if rec: volt[k] = self.voltages(u)[rec]
+            if rec:
+                if circuit is None: volt[k] = self.voltages(u)[rec]
+                else:
+                    gv = cp.asnumpy(self.voltages(u)); vhost[k] = [gv[i] for i in rec]
             if residual_check_every and k and k % residual_check_every == 0:
                 res = self.group.residuals(); self.residual_log.append(dict(step=k, **res)); log(f'CG residuals at step {k}: {res}')
                 if max(res.values()) > residual_limit:
                     raise ArithmeticError(f'CG residual {max(res.values()):.3e} > {residual_limit:.1e} at step {k}')
         cp.cuda.Device().synchronize()
-        return SimpleNamespace(disp=cp.asnumpy(disp), volt=cp.asnumpy(volt), energy=np.array(energy))
+        if circuit is not None:
+            if rec and loads:
+                gu = cp.asnumpy(self.voltages(u))*cap
+                for j, i in enumerate(rec):
+                    if i in loads:
+                        L = loads[i]; h = dt/(2*L['R']); vhost[-1, j] = (L['s']*gu[i]-SL[i]-h*VL[i])/(L['s']*cap[i]+L['C']+h)
+            volt = vhost
+        return SimpleNamespace(disp=cp.asnumpy(disp), volt=volt if isinstance(volt, np.ndarray) else cp.asnumpy(volt), energy=np.array(energy))

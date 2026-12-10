@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "electrical-loading-defaults",
+  "generator_series_resistance_ohm": 50.0,
+  "cable_capacitance_f_per_m": 100e-12,
+  "cable_length_m": 1.0,
+  "scope_input_capacitance_f": 15e-12,
+  "scope_input_resistance_ohm": 1e6,
+  "notes": "Defaults from the Step 4 specification (function generator 50 ohm; coax ~100 pF/m, 1 m; scope 1 MOhm || 15 pF). Assumed, not measured for the user's instruments. All values are full-device (whole PZT) quantities."
+}

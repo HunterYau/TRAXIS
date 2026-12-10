@@ -1,0 +1,1145 @@
+{
+ "runs": {
+  "adaptive": {
+   "variant": "adaptive",
+   "dt_s": 3.3221302355833554e-09,
+   "steps": 18061,
+   "stable_dt_s": {
+    "adaptive": 7.484917822316018e-09,
+    "refined": 3.4969791953509007e-09
+   },
+   "wall_s": 294.33787030004896,
+   "max_cg_residual": 6.260176147663612e-16,
+   "dofs": 3479553,
+   "patch": {
+    "c": [
+     0.08,
+     0.08
+    ],
+    "R": 0.00385,
+    "P": 0.005,
+    "n_in": 2,
+    "n_out": 1,
+    "grade": 1.5,
+    "disk_offset": [
+     0.0005,
+     0.0005
+    ]
+   },
+   "body_dofs": [
+    14892,
+    10092
+   ],
+   "peak_rss_bytes": 1668186112,
+   "process_lifetime_peak_bytes": 1761177600,
+   "peak_cupy_pool_bytes": 839455232,
+   "peak_device_used_bytes": 1983381504,
+   "samples": 4840
+  },
+  "refined": {
+   "variant": "refined",
+   "dt_s": 3.3221302355833554e-09,
+   "steps": 18061,
+   "stable_dt_s": {
+    "adaptive": 7.484917822316018e-09,
+    "refined": 3.4969791953509007e-09
+   },
+   "wall_s": 334.2910589000676,
+   "max_cg_residual": 6.476172085133268e-16,
+   "dofs": 3519153,
+   "patch": {
+    "c": [
+     0.08,
+     0.08
+    ],
+    "R": 0.00385,
+    "P": 0.005,
+    "n_in": 3,
+    "n_out": 3,
+    "grade": 1.0,
+    "disk_offset": [
+     0.0005,
+     0.0005
+    ]
+   },
+   "body_dofs": [
+    19692,
+    10092
+   ],
+   "peak_rss_bytes": 1922154496,
+   "process_lifetime_peak_bytes": 1922154496,
+   "peak_cupy_pool_bytes": 898930176,
+   "peak_device_used_bytes": 2029518848,
+   "samples": 5480
+  }
+ },
+ "judged": {
+  "env_pre": 0.004304516843913557,
+  "phase_pre": 0.0005854075201593698,
+  "peakrel_pre": 0.001368213285060714,
+  "env_full": 0.004316691950746569,
+  "peakrel_full": 0.00157208301239702
+ },
+ "by_quantity": {
+  "S0": {
+   "env_pre": 0.0019099363431281026,
+   "peakrel_pre": 0.0009312519450637607,
+   "env_full": 0.0017222019707004935
+  },
+  "A0": {
+   "env_pre": 0.004304516843913557,
+   "peakrel_pre": 0.001368213285060714,
+   "env_full": 0.004316691950746569
+  },
+  "receiver": {
+   "env_pre": 0.0011722084279292542,
+   "peakrel_pre": 0.0009718604053426644,
+   "env_full": 0.0027244423686714403
+  }
+ },
+ "dip_env_pre": 0.003512207707269628,
+ "f50_env_full": 0.0017520884085102236,
+ "pass_": true,
+ "rows": [
+  {
+   "quantity": "S0 launched +y r=15mm",
+   "frequency_hz": 50000.0,
+   "in_dip": false,
+   "env_pre": 0.001536128334174183,
+   "phase_pre": 8.082409530468493e-06,
+   "env_full": 0.0017359873701476506,
+   "peakrel_pre": 9.242653884244445e-05,
+   "peakrel_full": 0.0008387625952534359
+  },
+  {
+   "quantity": "S0 launched +y r=15mm",
+   "frequency_hz": 100000.0,
+   "in_dip": false,
+   "env_pre": 0.001339761806996836,
+   "phase_pre": 1.519205544748897e-05,
+   "env_full": 0.0015558733460798583,
+   "peakrel_pre": 0.0003248685590897332,
+   "peakrel_full": 0.00104017790500602
+  },
+  {
+   "quantity": "S0 launched +y r=15mm",
+   "frequency_hz": 150000.0,
+   "in_dip": false,
+   "env_pre": 0.0011149351645398774,
+   "phase_pre": 2.480182401164212e-05,
+   "env_full": 0.0012268916159020398,
+   "peakrel_pre": 0.0005757504913612348,
+   "peakrel_full": 0.000994225340450593
+  },
+  {
+   "quantity": "S0 launched +y r=15mm",
+   "frequency_hz": 200000.0,
+   "in_dip": false,
+   "env_pre": 0.0007780569755103464,
+   "phase_pre": 2.9848190749080928e-05,
+   "env_full": 0.0007772778351683453,
+   "peakrel_pre": 0.000670814397358035,
+   "peakrel_full": 0.0008569779376380022
+  },
+  {
+   "quantity": "S0 launched +y r=15mm",
+   "frequency_hz": 250000.0,
+   "in_dip": false,
+   "env_pre": 0.00034838243752323655,
+   "phase_pre": 3.348094727564589e-05,
+   "env_full": 0.00029116985931724055,
+   "peakrel_pre": 0.0005201227825115535,
+   "peakrel_full": 0.0006291272277430574
+  },
+  {
+   "quantity": "S0 launched +y r=15mm",
+   "frequency_hz": 270000.0,
+   "in_dip": true,
+   "env_pre": 0.0001594304754191396,
+   "phase_pre": 3.560080166436624e-05,
+   "env_full": 0.00011009507145240065,
+   "peakrel_pre": 0.0004895645236868764,
+   "peakrel_full": 0.0005916506939503996
+  },
+  {
+   "quantity": "S0 launched +y r=15mm",
+   "frequency_hz": 285000.0,
+   "in_dip": true,
+   "env_pre": 6.502016015612355e-05,
+   "phase_pre": 3.761993711253147e-05,
+   "env_full": 0.00014941317139248285,
+   "peakrel_pre": 0.0005234907008678977,
+   "peakrel_full": 0.0005951826221018466
+  },
+  {
+   "quantity": "S0 launched +y r=15mm",
+   "frequency_hz": 300000.0,
+   "in_dip": false,
+   "env_pre": 0.00018074756051544144,
+   "phase_pre": 4.0239017946725613e-05,
+   "env_full": 0.00028373030765313815,
+   "peakrel_pre": 0.0005940017991415535,
+   "peakrel_full": 0.0006237200094830178
+  },
+  {
+   "quantity": "A0 launched +y r=15mm",
+   "frequency_hz": 50000.0,
+   "in_dip": false,
+   "env_pre": 0.001482904178589089,
+   "phase_pre": 2.334914983395808e-05,
+   "env_full": 0.0015614441568154443,
+   "peakrel_pre": 0.0007133282246798493,
+   "peakrel_full": 0.0015837754192747323
+  },
+  {
+   "quantity": "A0 launched +y r=15mm",
+   "frequency_hz": 100000.0,
+   "in_dip": false,
+   "env_pre": 0.0011423033474759268,
+   "phase_pre": 3.8382248333038574e-05,
+   "env_full": 0.0012230883474005495,
+   "peakrel_pre": 0.0008629495463036989,
+   "peakrel_full": 0.0010309648881003145
+  },
+  {
+   "quantity": "A0 launched +y r=15mm",
+   "frequency_hz": 150000.0,
+   "in_dip": false,
+   "env_pre": 0.0005378877076587014,
+   "phase_pre": 6.097547225414663e-05,
+   "env_full": 0.0006124818531899021,
+   "peakrel_pre": 0.0005931203967480782,
+   "peakrel_full": 0.0006133882358051085
+  },
+  {
+   "quantity": "A0 launched +y r=15mm",
+   "frequency_hz": 200000.0,
+   "in_dip": false,
+   "env_pre": 0.00046050938540966713,
+   "phase_pre": 9.729856429932357e-05,
+   "env_full": 0.00045325293961500875,
+   "peakrel_pre": 0.0005750421514952049,
+   "peakrel_full": 0.0005750421514952049
+  },
+  {
+   "quantity": "A0 launched +y r=15mm",
+   "frequency_hz": 250000.0,
+   "in_dip": false,
+   "env_pre": 0.0020124393059197726,
+   "phase_pre": 0.00016449851218936013,
+   "env_full": 0.0019809817991691,
+   "peakrel_pre": 0.0009281116289785869,
+   "peakrel_full": 0.0009281116289785869
+  },
+  {
+   "quantity": "A0 launched +y r=15mm",
+   "frequency_hz": 270000.0,
+   "in_dip": true,
+   "env_pre": 0.0028082715502426715,
+   "phase_pre": 0.00021617328310971783,
+   "env_full": 0.0027797694059668765,
+   "peakrel_pre": 0.0011060614384550917,
+   "peakrel_full": 0.0011060614384550917
+  },
+  {
+   "quantity": "A0 launched +y r=15mm",
+   "frequency_hz": 285000.0,
+   "in_dip": true,
+   "env_pre": 0.003512207707269628,
+   "phase_pre": 0.00027042893419978575,
+   "env_full": 0.0034777658657287568,
+   "peakrel_pre": 0.0012420619366275867,
+   "peakrel_full": 0.0012420619366275867
+  },
+  {
+   "quantity": "A0 launched +y r=15mm",
+   "frequency_hz": 300000.0,
+   "in_dip": false,
+   "env_pre": 0.004304516843913557,
+   "phase_pre": 0.00033784653544202654,
+   "env_full": 0.004279969107952202,
+   "peakrel_pre": 0.001368213285060714,
+   "peakrel_full": 0.001368213285060714
+  },
+  {
+   "quantity": "S0 launched +y r=25mm",
+   "frequency_hz": 50000.0,
+   "in_dip": false,
+   "env_pre": 0.0016001131462634085,
+   "phase_pre": 1.9304376078699585e-05,
+   "env_full": 0.0017520884085102236,
+   "peakrel_pre": 3.847639220491712e-05,
+   "peakrel_full": 0.000940920368137848
+  },
+  {
+   "quantity": "S0 launched +y r=25mm",
+   "frequency_hz": 100000.0,
+   "in_dip": false,
+   "env_pre": 0.0014212741965613765,
+   "phase_pre": 3.1619847397117134e-05,
+   "env_full": 0.001525457556361404,
+   "peakrel_pre": 0.00014578532316437064,
+   "peakrel_full": 0.0009955625174477183
+  },
+  {
+   "quantity": "S0 launched +y r=25mm",
+   "frequency_hz": 150000.0,
+   "in_dip": false,
+   "env_pre": 0.0011781580333677618,
+   "phase_pre": 5.84513014555308e-05,
+   "env_full": 0.0012576427074059964,
+   "peakrel_pre": 0.000260625895007707,
+   "peakrel_full": 0.0009630707569305303
+  },
+  {
+   "quantity": "S0 launched +y r=25mm",
+   "frequency_hz": 200000.0,
+   "in_dip": false,
+   "env_pre": 0.0009486048671797947,
+   "phase_pre": 6.854215805500272e-05,
+   "env_full": 0.0009070151099323251,
+   "peakrel_pre": 0.00035137715066884344,
+   "peakrel_full": 0.000864491455463639
+  },
+  {
+   "quantity": "S0 launched +y r=25mm",
+   "frequency_hz": 250000.0,
+   "in_dip": false,
+   "env_pre": 0.0005912948773757438,
+   "phase_pre": 8.293808617729304e-05,
+   "env_full": 0.0005017999098692747,
+   "peakrel_pre": 0.0003050783965989182,
+   "peakrel_full": 0.0006269840268324963
+  },
+  {
+   "quantity": "S0 launched +y r=25mm",
+   "frequency_hz": 270000.0,
+   "in_dip": true,
+   "env_pre": 0.0004324480736832028,
+   "phase_pre": 8.852879356129716e-05,
+   "env_full": 0.00031921183233062566,
+   "peakrel_pre": 0.00022483591863222974,
+   "peakrel_full": 0.0005526108413055562
+  },
+  {
+   "quantity": "S0 launched +y r=25mm",
+   "frequency_hz": 285000.0,
+   "in_dip": true,
+   "env_pre": 0.00032010431863654015,
+   "phase_pre": 9.24078117443785e-05,
+   "env_full": 0.00018134672618626377,
+   "peakrel_pre": 0.00014993863908825743,
+   "peakrel_full": 0.0005363916450172181
+  },
+  {
+   "quantity": "S0 launched +y r=25mm",
+   "frequency_hz": 300000.0,
+   "in_dip": false,
+   "env_pre": 0.00022535775107879996,
+   "phase_pre": 9.564638669493281e-05,
+   "env_full": 7.274326645583142e-05,
+   "peakrel_pre": 0.00016300472967567406,
+   "peakrel_full": 0.0005550029101785655
+  },
+  {
+   "quantity": "A0 launched +y r=25mm",
+   "frequency_hz": 50000.0,
+   "in_dip": false,
+   "env_pre": 0.0014426793781893421,
+   "phase_pre": 1.4274868201556062e-05,
+   "env_full": 0.0015959168250634945,
+   "peakrel_pre": 0.0003051966648880966,
+   "peakrel_full": 0.0016140280047363786
+  },
+  {
+   "quantity": "A0 launched +y r=25mm",
+   "frequency_hz": 100000.0,
+   "in_dip": false,
+   "env_pre": 0.0010792989243317917,
+   "phase_pre": 2.267932287864972e-05,
+   "env_full": 0.001264063635894429,
+   "peakrel_pre": 0.000422618547862589,
+   "peakrel_full": 0.0010328271439769645
+  },
+  {
+   "quantity": "A0 launched +y r=25mm",
+   "frequency_hz": 150000.0,
+   "in_dip": false,
+   "env_pre": 0.0005825536669335009,
+   "phase_pre": 4.856562699175229e-05,
+   "env_full": 0.0006462238012821444,
+   "peakrel_pre": 0.00029002143007250236,
+   "peakrel_full": 0.0006076520890708685
+  },
+  {
+   "quantity": "A0 launched +y r=25mm",
+   "frequency_hz": 200000.0,
+   "in_dip": false,
+   "env_pre": 0.0003124984080532675,
+   "phase_pre": 8.785250996044564e-05,
+   "env_full": 0.0003941907919501509,
+   "peakrel_pre": 0.0002792673168255012,
+   "peakrel_full": 0.0005526809625606844
+  },
+  {
+   "quantity": "A0 launched +y r=25mm",
+   "frequency_hz": 250000.0,
+   "in_dip": false,
+   "env_pre": 0.00167772035025214,
+   "phase_pre": 0.0001600918539540191,
+   "env_full": 0.0019538162681031904,
+   "peakrel_pre": 0.000863428559908254,
+   "peakrel_full": 0.0009080354420088381
+  },
+  {
+   "quantity": "A0 launched +y r=25mm",
+   "frequency_hz": 270000.0,
+   "in_dip": true,
+   "env_pre": 0.002481104632445412,
+   "phase_pre": 0.0002057378813178312,
+   "env_full": 0.0027830562364383814,
+   "peakrel_pre": 0.0010828172734202455,
+   "peakrel_full": 0.0010873254636011253
+  },
+  {
+   "quantity": "A0 launched +y r=25mm",
+   "frequency_hz": 285000.0,
+   "in_dip": true,
+   "env_pre": 0.003183884230692891,
+   "phase_pre": 0.00025265579679496547,
+   "env_full": 0.00349835202530944,
+   "peakrel_pre": 0.001223540200392018,
+   "peakrel_full": 0.001223540200392018
+  },
+  {
+   "quantity": "A0 launched +y r=25mm",
+   "frequency_hz": 300000.0,
+   "in_dip": false,
+   "env_pre": 0.004005692357872783,
+   "phase_pre": 0.0003110525817737251,
+   "env_full": 0.004316691950746569,
+   "peakrel_pre": 0.001349590277147872,
+   "peakrel_full": 0.001349590277147872
+  },
+  {
+   "quantity": "S0 launched -y r=15mm",
+   "frequency_hz": 50000.0,
+   "in_dip": false,
+   "env_pre": 0.0019009715421778508,
+   "phase_pre": 3.0890679901993014e-05,
+   "env_full": 0.0016682929526697962,
+   "peakrel_pre": 9.825781302620663e-05,
+   "peakrel_full": 0.0008020014634835622
+  },
+  {
+   "quantity": "S0 launched -y r=15mm",
+   "frequency_hz": 100000.0,
+   "in_dip": false,
+   "env_pre": 0.0017886150585839312,
+   "phase_pre": 7.452999249534835e-05,
+   "env_full": 0.0016518967214393997,
+   "peakrel_pre": 0.0003684683038941903,
+   "peakrel_full": 0.0011071362207837098
+  },
+  {
+   "quantity": "S0 launched -y r=15mm",
+   "frequency_hz": 150000.0,
+   "in_dip": false,
+   "env_pre": 0.001536876077110785,
+   "phase_pre": 9.092872484656268e-05,
+   "env_full": 0.0015763898302015313,
+   "peakrel_pre": 0.0007210490369051004,
+   "peakrel_full": 0.0011870100629232255
+  },
+  {
+   "quantity": "S0 launched -y r=15mm",
+   "frequency_hz": 200000.0,
+   "in_dip": false,
+   "env_pre": 0.0012023584890524166,
+   "phase_pre": 0.00010569077697484803,
+   "env_full": 0.0011638752526514785,
+   "peakrel_pre": 0.0009312519450637607,
+   "peakrel_full": 0.0010641020667353457
+  },
+  {
+   "quantity": "S0 launched -y r=15mm",
+   "frequency_hz": 250000.0,
+   "in_dip": false,
+   "env_pre": 0.0007492480662368643,
+   "phase_pre": 0.00011792859917873607,
+   "env_full": 0.0006701564046067332,
+   "peakrel_pre": 0.0007230432778327872,
+   "peakrel_full": 0.0007230432778327872
+  },
+  {
+   "quantity": "S0 launched -y r=15mm",
+   "frequency_hz": 270000.0,
+   "in_dip": true,
+   "env_pre": 0.0005281753193086146,
+   "phase_pre": 0.00012262396599964934,
+   "env_full": 0.0004463571895214205,
+   "peakrel_pre": 0.0006302906391162926,
+   "peakrel_full": 0.0006302906391162926
+  },
+  {
+   "quantity": "S0 launched -y r=15mm",
+   "frequency_hz": 285000.0,
+   "in_dip": true,
+   "env_pre": 0.000366945447377994,
+   "phase_pre": 0.00012651783513099575,
+   "env_full": 0.0002825797165827295,
+   "peakrel_pre": 0.0006062556395564725,
+   "peakrel_full": 0.0006062556395564725
+  },
+  {
+   "quantity": "S0 launched -y r=15mm",
+   "frequency_hz": 300000.0,
+   "in_dip": false,
+   "env_pre": 0.0002054244889441411,
+   "phase_pre": 0.0001282916752680724,
+   "env_full": 0.0001564651627638532,
+   "peakrel_pre": 0.0006151830132098234,
+   "peakrel_full": 0.0006151830132098234
+  },
+  {
+   "quantity": "A0 launched -y r=15mm",
+   "frequency_hz": 50000.0,
+   "in_dip": false,
+   "env_pre": 0.0016768754454812333,
+   "phase_pre": 6.144850199568925e-05,
+   "env_full": 0.0015891955352547334,
+   "peakrel_pre": 0.0007451979316791793,
+   "peakrel_full": 0.0016104786712867025
+  },
+  {
+   "quantity": "A0 launched -y r=15mm",
+   "frequency_hz": 100000.0,
+   "in_dip": false,
+   "env_pre": 0.0013697910853045306,
+   "phase_pre": 0.00011086530112459965,
+   "env_full": 0.001263155432539458,
+   "peakrel_pre": 0.0009323355088126024,
+   "peakrel_full": 0.0010494972539016696
+  },
+  {
+   "quantity": "A0 launched -y r=15mm",
+   "frequency_hz": 150000.0,
+   "in_dip": false,
+   "env_pre": 0.0007438940442803691,
+   "phase_pre": 0.0001483300562076344,
+   "env_full": 0.0006735033379826528,
+   "peakrel_pre": 0.0005961408966656964,
+   "peakrel_full": 0.0005961408966656964
+  },
+  {
+   "quantity": "A0 launched -y r=15mm",
+   "frequency_hz": 200000.0,
+   "in_dip": false,
+   "env_pre": 0.00031740791493000645,
+   "phase_pre": 0.0001811554485443831,
+   "env_full": 0.0003395255782454181,
+   "peakrel_pre": 0.0005209836419278251,
+   "peakrel_full": 0.0005209836419278251
+  },
+  {
+   "quantity": "A0 launched -y r=15mm",
+   "frequency_hz": 250000.0,
+   "in_dip": false,
+   "env_pre": 0.0018578934710036877,
+   "phase_pre": 0.00023364909275555996,
+   "env_full": 0.001834755716929575,
+   "peakrel_pre": 0.0008879287450670946,
+   "peakrel_full": 0.0008879287450670946
+  },
+  {
+   "quantity": "A0 launched -y r=15mm",
+   "frequency_hz": 270000.0,
+   "in_dip": true,
+   "env_pre": 0.002679247366570493,
+   "phase_pre": 0.0002743135680124777,
+   "env_full": 0.00264146319139105,
+   "peakrel_pre": 0.0010768804980868206,
+   "peakrel_full": 0.0010768804980868206
+  },
+  {
+   "quantity": "A0 launched -y r=15mm",
+   "frequency_hz": 285000.0,
+   "in_dip": true,
+   "env_pre": 0.003393251631626728,
+   "phase_pre": 0.00032178241747467354,
+   "env_full": 0.003352174405024558,
+   "peakrel_pre": 0.001220100715319054,
+   "peakrel_full": 0.001220100715319054
+  },
+  {
+   "quantity": "A0 launched -y r=15mm",
+   "frequency_hz": 300000.0,
+   "in_dip": false,
+   "env_pre": 0.0042144456469061274,
+   "phase_pre": 0.0003853482462186867,
+   "env_full": 0.004176428792173304,
+   "peakrel_pre": 0.001352557716537155,
+   "peakrel_full": 0.001352557716537155
+  },
+  {
+   "quantity": "S0 launched -y r=25mm",
+   "frequency_hz": 50000.0,
+   "in_dip": false,
+   "env_pre": 0.002226190730934774,
+   "phase_pre": 5.08954828368092e-05,
+   "env_full": 0.0017271648919405145,
+   "peakrel_pre": 4.31339456626057e-05,
+   "peakrel_full": 0.0009375192888311684
+  },
+  {
+   "quantity": "S0 launched -y r=25mm",
+   "frequency_hz": 100000.0,
+   "in_dip": false,
+   "env_pre": 0.0019099363431281026,
+   "phase_pre": 8.752052437690049e-05,
+   "env_full": 0.0016994169970443805,
+   "peakrel_pre": 0.00017010344325152783,
+   "peakrel_full": 0.0011207374449292613
+  },
+  {
+   "quantity": "S0 launched -y r=25mm",
+   "frequency_hz": 150000.0,
+   "in_dip": false,
+   "env_pre": 0.0017127161779222492,
+   "phase_pre": 0.00016560663231450707,
+   "env_full": 0.0015720422650141697,
+   "peakrel_pre": 0.0003288604748032561,
+   "peakrel_full": 0.0011631202419965466
+  },
+  {
+   "quantity": "S0 launched -y r=25mm",
+   "frequency_hz": 200000.0,
+   "in_dip": false,
+   "env_pre": 0.0014228843569202222,
+   "phase_pre": 0.00017607563823415485,
+   "env_full": 0.0011317067338192798,
+   "peakrel_pre": 0.0005042817970520354,
+   "peakrel_full": 0.0010267391091527327
+  },
+  {
+   "quantity": "S0 launched -y r=25mm",
+   "frequency_hz": 250000.0,
+   "in_dip": false,
+   "env_pre": 0.0009952309809506043,
+   "phase_pre": 0.00021594992658366662,
+   "env_full": 0.0006653825667163267,
+   "peakrel_pre": 0.0006162570541741925,
+   "peakrel_full": 0.0007687919382920122
+  },
+  {
+   "quantity": "S0 launched -y r=25mm",
+   "frequency_hz": 270000.0,
+   "in_dip": true,
+   "env_pre": 0.0008038247291685699,
+   "phase_pre": 0.0002247001609666561,
+   "env_full": 0.0004661741786374033,
+   "peakrel_pre": 0.0006414716477236614,
+   "peakrel_full": 0.000702168890387622
+  },
+  {
+   "quantity": "S0 launched -y r=25mm",
+   "frequency_hz": 285000.0,
+   "in_dip": true,
+   "env_pre": 0.0006574957335818641,
+   "phase_pre": 0.00023041757869732242,
+   "env_full": 0.0003206657970317097,
+   "peakrel_pre": 0.0006588445281050227,
+   "peakrel_full": 0.0006803065074366279
+  },
+  {
+   "quantity": "S0 launched -y r=25mm",
+   "frequency_hz": 300000.0,
+   "in_dip": false,
+   "env_pre": 0.0005185777405732713,
+   "phase_pre": 0.00023590147779011287,
+   "env_full": 0.00018875646252282347,
+   "peakrel_pre": 0.0006800882623887517,
+   "peakrel_full": 0.0006837790095353498
+  },
+  {
+   "quantity": "A0 launched -y r=25mm",
+   "frequency_hz": 50000.0,
+   "in_dip": false,
+   "env_pre": 0.001754572122306345,
+   "phase_pre": 8.83031734971767e-05,
+   "env_full": 0.001600208936830977,
+   "peakrel_pre": 0.0003236287404870419,
+   "peakrel_full": 0.0016320219650100482
+  },
+  {
+   "quantity": "A0 launched -y r=25mm",
+   "frequency_hz": 100000.0,
+   "in_dip": false,
+   "env_pre": 0.0014158064888124481,
+   "phase_pre": 0.0001637056206545128,
+   "env_full": 0.0012634123966277727,
+   "peakrel_pre": 0.0004972482925999402,
+   "peakrel_full": 0.0010430002827161659
+  },
+  {
+   "quantity": "A0 launched -y r=25mm",
+   "frequency_hz": 150000.0,
+   "in_dip": false,
+   "env_pre": 0.0009696796053483493,
+   "phase_pre": 0.0002347671188586301,
+   "env_full": 0.0006846345866378701,
+   "peakrel_pre": 0.0005109452458981813,
+   "peakrel_full": 0.0006079560088232972
+  },
+  {
+   "quantity": "A0 launched -y r=25mm",
+   "frequency_hz": 200000.0,
+   "in_dip": false,
+   "env_pre": 0.0003084878488576478,
+   "phase_pre": 0.00031000828742072293,
+   "env_full": 0.0003160325249891455,
+   "peakrel_pre": 0.0005327658731763887,
+   "peakrel_full": 0.0005327658731763887
+  },
+  {
+   "quantity": "A0 launched -y r=25mm",
+   "frequency_hz": 250000.0,
+   "in_dip": false,
+   "env_pre": 0.0014803835896394955,
+   "phase_pre": 0.0004187694997909354,
+   "env_full": 0.0018335665848747465,
+   "peakrel_pre": 0.0008906973853744194,
+   "peakrel_full": 0.0008906973853744194
+  },
+  {
+   "quantity": "A0 launched -y r=25mm",
+   "frequency_hz": 270000.0,
+   "in_dip": true,
+   "env_pre": 0.002347990632538111,
+   "phase_pre": 0.0004694103383342422,
+   "env_full": 0.0026715846546740154,
+   "peakrel_pre": 0.0010796945043440149,
+   "peakrel_full": 0.0010796945043440149
+  },
+  {
+   "quantity": "A0 launched -y r=25mm",
+   "frequency_hz": 285000.0,
+   "in_dip": true,
+   "env_pre": 0.003130379092763471,
+   "phase_pre": 0.0005220929354040705,
+   "env_full": 0.0034047313217210762,
+   "peakrel_pre": 0.001223429949093314,
+   "peakrel_full": 0.001223429949093314
+  },
+  {
+   "quantity": "A0 launched -y r=25mm",
+   "frequency_hz": 300000.0,
+   "in_dip": false,
+   "env_pre": 0.004014180913903888,
+   "phase_pre": 0.0005854075201593698,
+   "env_full": 0.004246221026037611,
+   "peakrel_pre": 0.001355883208123995,
+   "peakrel_full": 0.001355883208123995
+  },
+  {
+   "quantity": "S0 launched -x r=15mm",
+   "frequency_hz": 50000.0,
+   "in_dip": false,
+   "env_pre": 0.0019010221982105526,
+   "phase_pre": 3.08839524844656e-05,
+   "env_full": 0.0016767829060361271,
+   "peakrel_pre": 9.784175933457897e-05,
+   "peakrel_full": 0.0008066981980613634
+  },
+  {
+   "quantity": "S0 launched -x r=15mm",
+   "frequency_hz": 100000.0,
+   "in_dip": false,
+   "env_pre": 0.0017883974942267344,
+   "phase_pre": 7.451668199480425e-05,
+   "env_full": 0.001663367790101345,
+   "peakrel_pre": 0.0003680723405215983,
+   "peakrel_full": 0.0010673537324131024
+  },
+  {
+   "quantity": "S0 launched -x r=15mm",
+   "frequency_hz": 150000.0,
+   "in_dip": false,
+   "env_pre": 0.0015369592261106158,
+   "phase_pre": 9.094305048760962e-05,
+   "env_full": 0.001545016326417424,
+   "peakrel_pre": 0.0007209293071627293,
+   "peakrel_full": 0.0012073747678216452
+  },
+  {
+   "quantity": "S0 launched -x r=15mm",
+   "frequency_hz": 200000.0,
+   "in_dip": false,
+   "env_pre": 0.0012025886752676648,
+   "phase_pre": 0.00010566977253959543,
+   "env_full": 0.0011805494286910195,
+   "peakrel_pre": 0.0009276480534049901,
+   "peakrel_full": 0.0010590066106155225
+  },
+  {
+   "quantity": "S0 launched -x r=15mm",
+   "frequency_hz": 250000.0,
+   "in_dip": false,
+   "env_pre": 0.000748713994014165,
+   "phase_pre": 0.00011793446357384547,
+   "env_full": 0.0006656936445000707,
+   "peakrel_pre": 0.0007134462205188562,
+   "peakrel_full": 0.0007134462205188562
+  },
+  {
+   "quantity": "S0 launched -x r=15mm",
+   "frequency_hz": 270000.0,
+   "in_dip": true,
+   "env_pre": 0.0005273243663525427,
+   "phase_pre": 0.00012268463671521318,
+   "env_full": 0.00043585282497665483,
+   "peakrel_pre": 0.0006262533864327454,
+   "peakrel_full": 0.0006262533864327454
+  },
+  {
+   "quantity": "S0 launched -x r=15mm",
+   "frequency_hz": 285000.0,
+   "in_dip": true,
+   "env_pre": 0.0003661694005867212,
+   "phase_pre": 0.00012662333024055406,
+   "env_full": 0.00027553093772658243,
+   "peakrel_pre": 0.0006047251814304451,
+   "peakrel_full": 0.0006047251814304451
+  },
+  {
+   "quantity": "S0 launched -x r=15mm",
+   "frequency_hz": 300000.0,
+   "in_dip": false,
+   "env_pre": 0.0002050072933716244,
+   "phase_pre": 0.000128423354117643,
+   "env_full": 0.00015356948252669955,
+   "peakrel_pre": 0.0006132610841836744,
+   "peakrel_full": 0.0006132610841836744
+  },
+  {
+   "quantity": "A0 launched -x r=15mm",
+   "frequency_hz": 50000.0,
+   "in_dip": false,
+   "env_pre": 0.0016770565613137586,
+   "phase_pre": 6.139994297068343e-05,
+   "env_full": 0.0015887395197536377,
+   "peakrel_pre": 0.0007479417875213186,
+   "peakrel_full": 0.0016109234582607267
+  },
+  {
+   "quantity": "A0 launched -x r=15mm",
+   "frequency_hz": 100000.0,
+   "in_dip": false,
+   "env_pre": 0.0013689499333944194,
+   "phase_pre": 0.00011085237358495507,
+   "env_full": 0.0012573605258026966,
+   "peakrel_pre": 0.0009364658840728228,
+   "peakrel_full": 0.001056323286569284
+  },
+  {
+   "quantity": "A0 launched -x r=15mm",
+   "frequency_hz": 150000.0,
+   "in_dip": false,
+   "env_pre": 0.000743516661417548,
+   "phase_pre": 0.00014861983547539257,
+   "env_full": 0.0006720892102957417,
+   "peakrel_pre": 0.000596767733652512,
+   "peakrel_full": 0.000596767733652512
+  },
+  {
+   "quantity": "A0 launched -x r=15mm",
+   "frequency_hz": 200000.0,
+   "in_dip": false,
+   "env_pre": 0.0003142493089876879,
+   "phase_pre": 0.00018138472499577921,
+   "env_full": 0.0003352255552130727,
+   "peakrel_pre": 0.0005242787450459537,
+   "peakrel_full": 0.0005242787450459537
+  },
+  {
+   "quantity": "A0 launched -x r=15mm",
+   "frequency_hz": 250000.0,
+   "in_dip": false,
+   "env_pre": 0.0018489832684313052,
+   "phase_pre": 0.0002327877201443424,
+   "env_full": 0.0018243985671293449,
+   "peakrel_pre": 0.0008904339310344381,
+   "peakrel_full": 0.0008904339310344381
+  },
+  {
+   "quantity": "A0 launched -x r=15mm",
+   "frequency_hz": 270000.0,
+   "in_dip": true,
+   "env_pre": 0.0026701248320826093,
+   "phase_pre": 0.00027310817378810466,
+   "env_full": 0.002631497170434219,
+   "peakrel_pre": 0.0010804999586427352,
+   "peakrel_full": 0.0010804999586427352
+  },
+  {
+   "quantity": "A0 launched -x r=15mm",
+   "frequency_hz": 285000.0,
+   "in_dip": true,
+   "env_pre": 0.0033848499049804162,
+   "phase_pre": 0.00032091501763509435,
+   "env_full": 0.003342303179034545,
+   "peakrel_pre": 0.0012246356147408142,
+   "peakrel_full": 0.0012246356147408142
+  },
+  {
+   "quantity": "A0 launched -x r=15mm",
+   "frequency_hz": 300000.0,
+   "in_dip": false,
+   "env_pre": 0.004207407754789227,
+   "phase_pre": 0.00038595308574457406,
+   "env_full": 0.004166038879044291,
+   "peakrel_pre": 0.001357559202214707,
+   "peakrel_full": 0.001357559202214707
+  },
+  {
+   "quantity": "S0 launched -x r=25mm",
+   "frequency_hz": 50000.0,
+   "in_dip": false,
+   "env_pre": 0.0022261724341107957,
+   "phase_pre": 5.089929451092527e-05,
+   "env_full": 0.0017375031440323193,
+   "peakrel_pre": 4.2868833201543876e-05,
+   "peakrel_full": 0.0009537558980046798
+  },
+  {
+   "quantity": "S0 launched -x r=25mm",
+   "frequency_hz": 100000.0,
+   "in_dip": false,
+   "env_pre": 0.0019099344160188711,
+   "phase_pre": 8.752940718258032e-05,
+   "env_full": 0.0017222019707004935,
+   "peakrel_pre": 0.0001720341661929631,
+   "peakrel_full": 0.0010797840320898755
+  },
+  {
+   "quantity": "S0 launched -x r=25mm",
+   "frequency_hz": 150000.0,
+   "in_dip": false,
+   "env_pre": 0.0017128219914952121,
+   "phase_pre": 0.00016559881032926008,
+   "env_full": 0.0015424868305727402,
+   "peakrel_pre": 0.0003297259776520665,
+   "peakrel_full": 0.0011925414286044547
+  },
+  {
+   "quantity": "S0 launched -x r=25mm",
+   "frequency_hz": 200000.0,
+   "in_dip": false,
+   "env_pre": 0.0014229318680324477,
+   "phase_pre": 0.00017605675585388272,
+   "env_full": 0.001141762202835092,
+   "peakrel_pre": 0.0005057715292767405,
+   "peakrel_full": 0.0010344327313180032
+  },
+  {
+   "quantity": "S0 launched -x r=25mm",
+   "frequency_hz": 250000.0,
+   "in_dip": false,
+   "env_pre": 0.0009951805256178238,
+   "phase_pre": 0.00021594213499781975,
+   "env_full": 0.000668088681460629,
+   "peakrel_pre": 0.0006153402712249502,
+   "peakrel_full": 0.0007623695452671171
+  },
+  {
+   "quantity": "S0 launched -x r=25mm",
+   "frequency_hz": 270000.0,
+   "in_dip": true,
+   "env_pre": 0.000803746809258799,
+   "phase_pre": 0.00022469888325144088,
+   "env_full": 0.00046208253556359835,
+   "peakrel_pre": 0.0006410593046917393,
+   "peakrel_full": 0.0006981123499661515
+  },
+  {
+   "quantity": "S0 launched -x r=25mm",
+   "frequency_hz": 285000.0,
+   "in_dip": true,
+   "env_pre": 0.0006574048060154823,
+   "phase_pre": 0.00023041890477616317,
+   "env_full": 0.00031476396760330696,
+   "peakrel_pre": 0.0006591579143976684,
+   "peakrel_full": 0.0006798395478365341
+  },
+  {
+   "quantity": "S0 launched -x r=25mm",
+   "frequency_hz": 300000.0,
+   "in_dip": false,
+   "env_pre": 0.0005184853866176978,
+   "phase_pre": 0.00023590480407394222,
+   "env_full": 0.0001860876399641684,
+   "peakrel_pre": 0.0006809634523518703,
+   "peakrel_full": 0.0006847831321586244
+  },
+  {
+   "quantity": "A0 launched -x r=25mm",
+   "frequency_hz": 50000.0,
+   "in_dip": false,
+   "env_pre": 0.0017545227156765758,
+   "phase_pre": 8.826445567063627e-05,
+   "env_full": 0.0016001077835718605,
+   "peakrel_pre": 0.00032523634026872483,
+   "peakrel_full": 0.0016327622653527765
+  },
+  {
+   "quantity": "A0 launched -x r=25mm",
+   "frequency_hz": 100000.0,
+   "in_dip": false,
+   "env_pre": 0.0014154672757529315,
+   "phase_pre": 0.00016368145440829844,
+   "env_full": 0.001261571874242088,
+   "peakrel_pre": 0.0005002450084198427,
+   "peakrel_full": 0.0010530904338853103
+  },
+  {
+   "quantity": "A0 launched -x r=25mm",
+   "frequency_hz": 150000.0,
+   "in_dip": false,
+   "env_pre": 0.0009693348785041356,
+   "phase_pre": 0.00023483229173981406,
+   "env_full": 0.0006826244876277442,
+   "peakrel_pre": 0.0005123115420404387,
+   "peakrel_full": 0.0006091056028274184
+  },
+  {
+   "quantity": "A0 launched -x r=25mm",
+   "frequency_hz": 200000.0,
+   "in_dip": false,
+   "env_pre": 0.0003087360012910624,
+   "phase_pre": 0.0003102116992631174,
+   "env_full": 0.0003276739579140627,
+   "peakrel_pre": 0.000535458076006387,
+   "peakrel_full": 0.000535458076006387
+  },
+  {
+   "quantity": "A0 launched -x r=25mm",
+   "frequency_hz": 250000.0,
+   "in_dip": false,
+   "env_pre": 0.0014781382345694562,
+   "phase_pre": 0.00041901810206114996,
+   "env_full": 0.0018350368302684976,
+   "peakrel_pre": 0.0008963839973067101,
+   "peakrel_full": 0.0008963839973067101
+  },
+  {
+   "quantity": "A0 launched -x r=25mm",
+   "frequency_hz": 270000.0,
+   "in_dip": true,
+   "env_pre": 0.0023436708791222645,
+   "phase_pre": 0.00046947776388403794,
+   "env_full": 0.0026535551593279564,
+   "peakrel_pre": 0.001084973725888938,
+   "peakrel_full": 0.001084973725888938
+  },
+  {
+   "quantity": "A0 launched -x r=25mm",
+   "frequency_hz": 285000.0,
+   "in_dip": true,
+   "env_pre": 0.0031241281098288083,
+   "phase_pre": 0.0005218257289829694,
+   "env_full": 0.0033734768146972366,
+   "peakrel_pre": 0.001228630373112098,
+   "peakrel_full": 0.001228630373112098
+  },
+  {
+   "quantity": "A0 launched -x r=25mm",
+   "frequency_hz": 300000.0,
+   "in_dip": false,
+   "env_pre": 0.004006043934271241,
+   "phase_pre": 0.0005845822403114267,
+   "env_full": 0.004206066742522953,
+   "peakrel_pre": 0.001361546059463883,
+   "peakrel_full": 0.001361546059463883
+  },
+  {
+   "quantity": "receiver voltage",
+   "frequency_hz": 50000.0,
+   "in_dip": false,
+   "env_pre": 0.0012502874899195282,
+   "phase_pre": 3.882699195657544e-05,
+   "env_full": 0.001588962075291255,
+   "peakrel_pre": 2.238065234040063e-05,
+   "peakrel_full": 0.0008521777419516814
+  },
+  {
+   "quantity": "receiver voltage",
+   "frequency_hz": 100000.0,
+   "in_dip": false,
+   "env_pre": 0.0011722084279292542,
+   "phase_pre": 4.996608773662055e-05,
+   "env_full": 0.0012857690548709142,
+   "peakrel_pre": 0.00010357340025961102,
+   "peakrel_full": 0.0011873067096369464
+  },
+  {
+   "quantity": "receiver voltage",
+   "frequency_hz": 150000.0,
+   "in_dip": false,
+   "env_pre": 0.0010602228834628742,
+   "phase_pre": 7.607768908792017e-05,
+   "env_full": 0.0007167509248823087,
+   "peakrel_pre": 0.00021126099009762968,
+   "peakrel_full": 0.0008719018737694826
+  },
+  {
+   "quantity": "receiver voltage",
+   "frequency_hz": 200000.0,
+   "in_dip": false,
+   "env_pre": 0.0009581829431779584,
+   "phase_pre": 9.08588297272476e-05,
+   "env_full": 0.0003646682037003485,
+   "peakrel_pre": 0.00030230879042329685,
+   "peakrel_full": 0.0005735093595848818
+  },
+  {
+   "quantity": "receiver voltage",
+   "frequency_hz": 250000.0,
+   "in_dip": false,
+   "env_pre": 0.0008917607662655836,
+   "phase_pre": 9.554909833056582e-05,
+   "env_full": 0.0015618395914358213,
+   "peakrel_pre": 0.0006359992266222864,
+   "peakrel_full": 0.0010981208501341171
+  },
+  {
+   "quantity": "receiver voltage",
+   "frequency_hz": 270000.0,
+   "in_dip": true,
+   "env_pre": 0.0008579614196931335,
+   "phase_pre": 8.895269221038833e-05,
+   "env_full": 0.0020230976871384136,
+   "peakrel_pre": 0.0007993792889000063,
+   "peakrel_full": 0.0013351628458254513
+  },
+  {
+   "quantity": "receiver voltage",
+   "frequency_hz": 285000.0,
+   "in_dip": true,
+   "env_pre": 0.0008271728244023878,
+   "phase_pre": 7.858387715243519e-05,
+   "env_full": 0.002520315240963351,
+   "peakrel_pre": 0.0008958203963595001,
+   "peakrel_full": 0.001472173298289823
+  },
+  {
+   "quantity": "receiver voltage",
+   "frequency_hz": 300000.0,
+   "in_dip": false,
+   "env_pre": 0.0007806142419861644,
+   "phase_pre": 6.602433744978338e-05,
+   "env_full": 0.0027244423686714403,
+   "peakrel_pre": 0.0009718604053426644,
+   "peakrel_full": 0.00157208301239702
+  }
+ ]
+}

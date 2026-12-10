@@ -58,7 +58,10 @@
 **Bond defaults**
 - Defaults come from the salol json nominal values: t = 30 µm, η = 0.02, coverage 1.0, damper off. All measured
   fields are null, and the log says so.
-- Moduli: G = 1.0 GPa, M = 4.5 GPa (from the json E and ν); ρ = 1230 kg/m³.
+- Moduli: G = 1.228873 GPa, M = 8.909331 GPa, ρ = 1230 kg/m³, taken directly from the json `shear_modulus_pa` and
+  `constrained_modulus_pa`. (Erratum, Step 4: this line first said "G = 1.0 GPa, M = 4.5 GPa (from E and ν)". That was a
+  writing error in the report only; the code and all Step 3 results used the json values, confirmed from the built
+  operator: Σk·t / bonded area = 1.228873e9 Pa in x and y, 8.909331e9 Pa in z.)
 
 **Randomizer ranges**
 - PZT offset ±0.5 mm in x and y (uniform).

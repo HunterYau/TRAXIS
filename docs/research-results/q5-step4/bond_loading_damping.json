@@ -1,0 +1,3995 @@
+{
+ "runs": {
+  "P": {
+   "name": "P",
+   "case": {
+    "cfg": "C2",
+    "bond": null
+   },
+   "mode": "normal",
+   "host_dofs": 1367388,
+   "body_dofs": 8912,
+   "stable_dt_s": 6.933165088350133e-09,
+   "dt_s": 3.251658366518472e-09,
+   "steps": 27678,
+   "wall_s": 175.11854420020245,
+   "max_cg_residual": 6.361139060557157e-16,
+   "mass_cg_iterations": 64,
+   "capacitance_f": [
+    3.503337930968472e-10,
+    7.00667586193697e-10
+   ],
+   "peak_rss_bytes": 702984192,
+   "process_lifetime_peak_bytes": 702984192,
+   "peak_cupy_pool_bytes": 307536896,
+   "peak_device_used_bytes": 1450704896,
+   "samples": 2885
+  },
+  "T10": {
+   "name": "T10",
+   "case": {
+    "cfg": "C2",
+    "bond": {
+     "thickness_m": 1e-05,
+     "loss_factor": 0.02,
+     "damper": true
+    }
+   },
+   "mode": "normal",
+   "host_dofs": 1367388,
+   "body_dofs": 11140,
+   "stable_dt_s": 6.473611999509909e-09,
+   "dt_s": 3.251658366518472e-09,
+   "steps": 27678,
+   "wall_s": 201.5969960000366,
+   "max_cg_residual": 5.059431730227134e-16,
+   "mass_cg_iterations": 69,
+   "capacitance_f": [
+    3.503337930968472e-10,
+    7.00667586193697e-10
+   ],
+   "peak_rss_bytes": 722116608,
+   "process_lifetime_peak_bytes": 727044096,
+   "peak_cupy_pool_bytes": 342539776,
+   "peak_device_used_bytes": 1492647936,
+   "samples": 3296
+  },
+  "T20": {
+   "name": "T20",
+   "case": {
+    "cfg": "C2",
+    "bond": {
+     "thickness_m": 2e-05,
+     "loss_factor": 0.02,
+     "damper": true
+    }
+   },
+   "mode": "normal",
+   "host_dofs": 1367388,
+   "body_dofs": 11140,
+   "stable_dt_s": 6.7141113352117036e-09,
+   "dt_s": 3.251658366518472e-09,
+   "steps": 27678,
+   "wall_s": 197.4662772999145,
+   "max_cg_residual": 5.012824311896575e-16,
+   "mass_cg_iterations": 67,
+   "capacitance_f": [
+    3.503337930968472e-10,
+    7.00667586193697e-10
+   ],
+   "peak_rss_bytes": 685871104,
+   "process_lifetime_peak_bytes": 728875008,
+   "peak_cupy_pool_bytes": 342539776,
+   "peak_device_used_bytes": 1492647936,
+   "samples": 3231
+  },
+  "T30": {
+   "name": "T30",
+   "case": {
+    "cfg": "C2",
+    "bond": {
+     "thickness_m": 3e-05,
+     "loss_factor": 0.02,
+     "damper": true
+    }
+   },
+   "mode": "normal",
+   "host_dofs": 1367388,
+   "body_dofs": 11140,
+   "stable_dt_s": 6.81633221104841e-09,
+   "dt_s": 3.251658366518472e-09,
+   "steps": 27678,
+   "wall_s": 197.53446430014446,
+   "max_cg_residual": 4.963994125720004e-16,
+   "mass_cg_iterations": 67,
+   "capacitance_f": [
+    3.503337930968472e-10,
+    7.00667586193697e-10
+   ],
+   "peak_rss_bytes": 728719360,
+   "process_lifetime_peak_bytes": 728875008,
+   "peak_cupy_pool_bytes": 342539776,
+   "peak_device_used_bytes": 1492647936,
+   "samples": 3237
+  },
+  "T60": {
+   "name": "T60",
+   "case": {
+    "cfg": "C2",
+    "bond": {
+     "thickness_m": 6e-05,
+     "loss_factor": 0.02,
+     "damper": true
+    }
+   },
+   "mode": "normal",
+   "host_dofs": 1367388,
+   "body_dofs": 11140,
+   "stable_dt_s": 6.933311842009164e-09,
+   "dt_s": 3.251658366518472e-09,
+   "steps": 27678,
+   "wall_s": 196.2505282999482,
+   "max_cg_residual": 4.73462665784628e-16,
+   "mass_cg_iterations": 66,
+   "capacitance_f": [
+    3.503337930968472e-10,
+    7.00667586193697e-10
+   ],
+   "peak_rss_bytes": 728514560,
+   "process_lifetime_peak_bytes": 728875008,
+   "peak_cupy_pool_bytes": 342539776,
+   "peak_device_used_bytes": 1492647936,
+   "samples": 3200
+  },
+  "T30-undamped": {
+   "name": "T30-undamped",
+   "case": {
+    "cfg": "C2",
+    "bond": {
+     "thickness_m": 3e-05,
+     "loss_factor": 0.02,
+     "damper": false
+    }
+   },
+   "mode": "normal",
+   "host_dofs": 1367388,
+   "body_dofs": 11140,
+   "stable_dt_s": 6.81633221104841e-09,
+   "dt_s": 3.251658366518472e-09,
+   "steps": 27678,
+   "wall_s": 186.22940989979543,
+   "max_cg_residual": 7.211638983352282e-16,
+   "mass_cg_iterations": 64,
+   "capacitance_f": [
+    3.503337930968472e-10,
+    7.00667586193697e-10
+   ],
+   "peak_rss_bytes": 728596480,
+   "process_lifetime_peak_bytes": 728875008,
+   "peak_cupy_pool_bytes": 307812352,
+   "peak_device_used_bytes": 1452802048,
+   "samples": 3049
+  },
+  "ETA01": {
+   "name": "ETA01",
+   "case": {
+    "cfg": "C2",
+    "bond": {
+     "thickness_m": 3e-05,
+     "loss_factor": 0.01,
+     "damper": true
+    }
+   },
+   "mode": "normal",
+   "host_dofs": 1367388,
+   "body_dofs": 11140,
+   "stable_dt_s": 6.816332211048413e-09,
+   "dt_s": 3.251658366518472e-09,
+   "steps": 27678,
+   "wall_s": 198.74642560002394,
+   "max_cg_residual": 5.054792220537459e-16,
+   "mass_cg_iterations": 67,
+   "capacitance_f": [
+    3.503337930968472e-10,
+    7.00667586193697e-10
+   ],
+   "peak_rss_bytes": 729026560,
+   "process_lifetime_peak_bytes": 729026560,
+   "peak_cupy_pool_bytes": 342539776,
+   "peak_device_used_bytes": 1492647936,
+   "samples": 3248
+  },
+  "ETA10": {
+   "name": "ETA10",
+   "case": {
+    "cfg": "C2",
+    "bond": {
+     "thickness_m": 3e-05,
+     "loss_factor": 0.1,
+     "damper": true
+    }
+   },
+   "mode": "normal",
+   "host_dofs": 1367388,
+   "body_dofs": 11140,
+   "stable_dt_s": 6.816332211048413e-09,
+   "dt_s": 3.251658366518472e-09,
+   "steps": 27678,
+   "wall_s": 200.40432279999368,
+   "max_cg_residual": 4.657645795182679e-16,
+   "mass_cg_iterations": 67,
+   "capacitance_f": [
+    3.503337930968472e-10,
+    7.00667586193697e-10
+   ],
+   "peak_rss_bytes": 702296064,
+   "process_lifetime_peak_bytes": 729337856,
+   "peak_cupy_pool_bytes": 342539776,
+   "peak_device_used_bytes": 1492647936,
+   "samples": 3279
+  },
+  "COV80": {
+   "name": "COV80",
+   "case": {
+    "cfg": "C2",
+    "bond": {
+     "thickness_m": 3e-05,
+     "loss_factor": 0.02,
+     "damper": true,
+     "coverage": 0.8
+    }
+   },
+   "mode": "normal",
+   "host_dofs": 1367388,
+   "body_dofs": 10715,
+   "stable_dt_s": 6.606185864726155e-09,
+   "dt_s": 3.251658366518472e-09,
+   "steps": 27678,
+   "wall_s": 200.32599349995144,
+   "max_cg_residual": 1.073810100470926e-15,
+   "mass_cg_iterations": 69,
+   "capacitance_f": [
+    3.503337930968472e-10,
+    7.00667586193697e-10
+   ],
+   "peak_rss_bytes": 691535872,
+   "process_lifetime_peak_bytes": 729337856,
+   "peak_cupy_pool_bytes": 342508032,
+   "peak_device_used_bytes": 1492647936,
+   "samples": 3278
+  },
+  "C1-T30": {
+   "name": "C1-T30",
+   "case": {
+    "cfg": "C1",
+    "bond": {
+     "thickness_m": 3e-05,
+     "loss_factor": 0.02,
+     "damper": true
+    }
+   },
+   "mode": "normal",
+   "host_dofs": 1353693,
+   "body_dofs": 9615,
+   "stable_dt_s": 7.01544329135201e-09,
+   "dt_s": 3.251658366518472e-09,
+   "steps": 27678,
+   "wall_s": 178.13373159989715,
+   "max_cg_residual": 5.191103495043936e-16,
+   "mass_cg_iterations": 67,
+   "capacitance_f": [
+    3.503337930968484e-10,
+    7.00667586193697e-10
+   ],
+   "peak_rss_bytes": 675221504,
+   "process_lifetime_peak_bytes": 729337856,
+   "peak_cupy_pool_bytes": 326507008,
+   "peak_device_used_bytes": 1475870720,
+   "samples": 2914
+  },
+  "C3-T30": {
+   "name": "C3-T30",
+   "case": {
+    "cfg": "C3",
+    "bond": {
+     "thickness_m": 3e-05,
+     "loss_factor": 0.02,
+     "damper": true
+    }
+   },
+   "mode": "normal",
+   "host_dofs": 1381083,
+   "body_dofs": 12665,
+   "stable_dt_s": 5.989505527914393e-09,
+   "dt_s": 3.251658366518472e-09,
+   "steps": 27678,
+   "wall_s": 216.4392665999476,
+   "max_cg_residual": 6.019137596955972e-16,
+   "mass_cg_iterations": 67,
+   "capacitance_f": [
+    3.503337930968462e-10,
+    7.00667586193697e-10
+   ],
+   "peak_rss_bytes": 730181632,
+   "process_lifetime_peak_bytes": 744677376,
+   "peak_cupy_pool_bytes": 365809664,
+   "peak_device_used_bytes": 1507328000,
+   "samples": 3546
+  },
+  "PZTQ": {
+   "name": "PZTQ",
+   "case": {
+    "cfg": "C2",
+    "bond": {
+     "thickness_m": 3e-05,
+     "loss_factor": 0.02,
+     "damper": true
+    },
+    "body_damping": {
+     "quality_factor": 100.0,
+     "reference_frequency_hz": 300000.0
+    }
+   },
+   "mode": "normal",
+   "host_dofs": 1367388,
+   "body_dofs": 11140,
+   "stable_dt_s": 6.816332211048411e-09,
+   "dt_s": 3.251658366518472e-09,
+   "steps": 27678,
+   "wall_s": 364.0742377000861,
+   "max_cg_residual": 7.513063569851384e-16,
+   "mass_cg_iterations": 66,
+   "capacitance_f": [
+    3.503337930968472e-10,
+    7.00667586193697e-10
+   ],
+   "peak_rss_bytes": 809553920,
+   "process_lifetime_peak_bytes": 849481728,
+   "peak_cupy_pool_bytes": 432502272,
+   "peak_device_used_bytes": 1587019776,
+   "samples": 5908
+  },
+  "RXDRIVE": {
+   "name": "RXDRIVE",
+   "case": {
+    "cfg": "C2",
+    "bond": {
+     "thickness_m": 3e-05,
+     "loss_factor": 0.02,
+     "damper": true
+    },
+    "mode": "rxdrive"
+   },
+   "mode": "rxdrive",
+   "host_dofs": 1367388,
+   "body_dofs": 11140,
+   "stable_dt_s": 6.816332211048411e-09,
+   "dt_s": 3.251658366518472e-09,
+   "steps": 27678,
+   "wall_s": 197.88993429997936,
+   "max_cg_residual": 4.995757540458899e-16,
+   "mass_cg_iterations": 67,
+   "capacitance_f": [
+    3.503337930968472e-10,
+    7.00667586193697e-10
+   ],
+   "peak_rss_bytes": 732880896,
+   "process_lifetime_peak_bytes": 849481728,
+   "peak_cupy_pool_bytes": 342539776,
+   "peak_device_used_bytes": 1492647936,
+   "samples": 3241
+  },
+  "E1-LOAD": {
+   "name": "E1-LOAD",
+   "case": {
+    "cfg": "C2",
+    "bond": {
+     "thickness_m": 3e-05,
+     "loss_factor": 0.02,
+     "damper": true
+    },
+    "mode": "circuit"
+   },
+   "mode": "circuit",
+   "host_dofs": 1367388,
+   "body_dofs": 11140,
+   "stable_dt_s": 6.816332211048411e-09,
+   "dt_s": 3.251658366518472e-09,
+   "steps": 27678,
+   "wall_s": 207.20558850001544,
+   "max_cg_residual": 5.738013834215202e-16,
+   "mass_cg_iterations": 67,
+   "capacitance_f": [
+    3.503337930968472e-10,
+    7.00667586193697e-10
+   ],
+   "circuit": {
+    "source_series_ohm": 50.0,
+    "load_capacitance_f": 1.15e-10,
+    "load_resistance_ohm": 1000000.0,
+    "file": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\.worktrees\\q5-spectral-qualification\\configs\\electrical-loading.json"
+   },
+   "peak_rss_bytes": 718770176,
+   "process_lifetime_peak_bytes": 849481728,
+   "peak_cupy_pool_bytes": 342539776,
+   "peak_device_used_bytes": 1492647936,
+   "samples": 3389
+  },
+  "E2-AL300": {
+   "name": "E2-AL300",
+   "case": {
+    "cfg": "C2",
+    "bond": {
+     "thickness_m": 3e-05,
+     "loss_factor": 0.02,
+     "damper": true
+    },
+    "mode": "alpha",
+    "fc": 300000.0
+   },
+   "mode": "alpha",
+   "host_dofs": 1367388,
+   "body_dofs": 11140,
+   "stable_dt_s": 6.816332211048411e-09,
+   "dt_s": 3.251658366518472e-09,
+   "steps": 27678,
+   "wall_s": 198.11615010001697,
+   "max_cg_residual": 5.121914863060955e-16,
+   "mass_cg_iterations": 67,
+   "capacitance_f": [
+    3.503337930968472e-10,
+    7.00667586193697e-10
+   ],
+   "alpha_per_s": 2210.861615814628,
+   "eta": 0.0011728985154967763,
+   "fc": 300000.0,
+   "peak_rss_bytes": 715296768,
+   "process_lifetime_peak_bytes": 849481728,
+   "peak_cupy_pool_bytes": 342539776,
+   "peak_device_used_bytes": 1492647936,
+   "samples": 3236
+  },
+  "E3-AL100": {
+   "name": "E3-AL100",
+   "case": {
+    "cfg": "C2",
+    "bond": {
+     "thickness_m": 3e-05,
+     "loss_factor": 0.02,
+     "damper": true
+    },
+    "mode": "alpha",
+    "fc": 100000.0
+   },
+   "mode": "alpha",
+   "host_dofs": 1367388,
+   "body_dofs": 11140,
+   "stable_dt_s": 6.816332211048411e-09,
+   "dt_s": 3.251658366518472e-09,
+   "steps": 27678,
+   "wall_s": 198.30340720014647,
+   "max_cg_residual": 5.232926301999403e-16,
+   "mass_cg_iterations": 67,
+   "capacitance_f": [
+    3.503337930968472e-10,
+    7.00667586193697e-10
+   ],
+   "alpha_per_s": 736.9538719382093,
+   "eta": 0.0011728985154967763,
+   "fc": 100000.0,
+   "peak_rss_bytes": 732729344,
+   "process_lifetime_peak_bytes": 849481728,
+   "peak_cupy_pool_bytes": 342539776,
+   "peak_device_used_bytes": 1492647936,
+   "samples": 3243
+  }
+ },
+ "bond_reports": {
+  "P": "perfect",
+  "T10": {
+   "model": "zero-thickness springs (G/t shear, M/t normal) + lumped adhesive mass",
+   "material": "solid_salol",
+   "thickness_m": 1e-05,
+   "loss_factor": 0.02,
+   "damper": true,
+   "reference_frequency_hz": 175000.0,
+   "coverage_requested": 1.0,
+   "coverage_achieved": 1.0,
+   "void_kind": "edge",
+   "bonded_face_area_m2": 9.62112750161866e-06,
+   "bonded_nodes": 331,
+   "face_nodes": 331,
+   "spring_dofs": 951,
+   "adhesive_mass_kg": 1.1743207737165179e-07,
+   "used": {
+    "thickness_m": {
+     "source": "override",
+     "value": 1e-05
+    },
+    "loss_factor": {
+     "source": "override",
+     "value": 0.02
+    },
+    "coverage_fraction": {
+     "source": "nominal_coverage_fraction",
+     "value": 1.0,
+     "note": "nominal (assumed), measured value is null"
+    }
+   }
+  },
+  "T20": {
+   "model": "zero-thickness springs (G/t shear, M/t normal) + lumped adhesive mass",
+   "material": "solid_salol",
+   "thickness_m": 2e-05,
+   "loss_factor": 0.02,
+   "damper": true,
+   "reference_frequency_hz": 175000.0,
+   "coverage_requested": 1.0,
+   "coverage_achieved": 1.0,
+   "void_kind": "edge",
+   "bonded_face_area_m2": 9.62112750161866e-06,
+   "bonded_nodes": 331,
+   "face_nodes": 331,
+   "spring_dofs": 951,
+   "adhesive_mass_kg": 2.3486415474330358e-07,
+   "used": {
+    "thickness_m": {
+     "source": "override",
+     "value": 2e-05
+    },
+    "loss_factor": {
+     "source": "override",
+     "value": 0.02
+    },
+    "coverage_fraction": {
+     "source": "nominal_coverage_fraction",
+     "value": 1.0,
+     "note": "nominal (assumed), measured value is null"
+    }
+   }
+  },
+  "T30": {
+   "model": "zero-thickness springs (G/t shear, M/t normal) + lumped adhesive mass",
+   "material": "solid_salol",
+   "thickness_m": 3e-05,
+   "loss_factor": 0.02,
+   "damper": true,
+   "reference_frequency_hz": 175000.0,
+   "coverage_requested": 1.0,
+   "coverage_achieved": 1.0,
+   "void_kind": "edge",
+   "bonded_face_area_m2": 9.62112750161866e-06,
+   "bonded_nodes": 331,
+   "face_nodes": 331,
+   "spring_dofs": 951,
+   "adhesive_mass_kg": 3.522962321149554e-07,
+   "used": {
+    "thickness_m": {
+     "source": "override",
+     "value": 3e-05
+    },
+    "loss_factor": {
+     "source": "override",
+     "value": 0.02
+    },
+    "coverage_fraction": {
+     "source": "nominal_coverage_fraction",
+     "value": 1.0,
+     "note": "nominal (assumed), measured value is null"
+    }
+   }
+  },
+  "T60": {
+   "model": "zero-thickness springs (G/t shear, M/t normal) + lumped adhesive mass",
+   "material": "solid_salol",
+   "thickness_m": 6e-05,
+   "loss_factor": 0.02,
+   "damper": true,
+   "reference_frequency_hz": 175000.0,
+   "coverage_requested": 1.0,
+   "coverage_achieved": 1.0,
+   "void_kind": "edge",
+   "bonded_face_area_m2": 9.62112750161866e-06,
+   "bonded_nodes": 331,
+   "face_nodes": 331,
+   "spring_dofs": 951,
+   "adhesive_mass_kg": 7.045924642299108e-07,
+   "used": {
+    "thickness_m": {
+     "source": "override",
+     "value": 6e-05
+    },
+    "loss_factor": {
+     "source": "override",
+     "value": 0.02
+    },
+    "coverage_fraction": {
+     "source": "nominal_coverage_fraction",
+     "value": 1.0,
+     "note": "nominal (assumed), measured value is null"
+    }
+   }
+  },
+  "T30-undamped": {
+   "model": "zero-thickness springs (G/t shear, M/t normal) + lumped adhesive mass",
+   "material": "solid_salol",
+   "thickness_m": 3e-05,
+   "loss_factor": 0.02,
+   "damper": false,
+   "reference_frequency_hz": 175000.0,
+   "coverage_requested": 1.0,
+   "coverage_achieved": 1.0,
+   "void_kind": "edge",
+   "bonded_face_area_m2": 9.62112750161866e-06,
+   "bonded_nodes": 331,
+   "face_nodes": 331,
+   "spring_dofs": 951,
+   "adhesive_mass_kg": 3.522962321149554e-07,
+   "used": {
+    "thickness_m": {
+     "source": "override",
+     "value": 3e-05
+    },
+    "loss_factor": {
+     "source": "override",
+     "value": 0.02
+    },
+    "coverage_fraction": {
+     "source": "nominal_coverage_fraction",
+     "value": 1.0,
+     "note": "nominal (assumed), measured value is null"
+    }
+   }
+  },
+  "ETA01": {
+   "model": "zero-thickness springs (G/t shear, M/t normal) + lumped adhesive mass",
+   "material": "solid_salol",
+   "thickness_m": 3e-05,
+   "loss_factor": 0.01,
+   "damper": true,
+   "reference_frequency_hz": 175000.0,
+   "coverage_requested": 1.0,
+   "coverage_achieved": 1.0,
+   "void_kind": "edge",
+   "bonded_face_area_m2": 9.62112750161866e-06,
+   "bonded_nodes": 331,
+   "face_nodes": 331,
+   "spring_dofs": 951,
+   "adhesive_mass_kg": 3.522962321149554e-07,
+   "used": {
+    "thickness_m": {
+     "source": "override",
+     "value": 3e-05
+    },
+    "loss_factor": {
+     "source": "override",
+     "value": 0.01
+    },
+    "coverage_fraction": {
+     "source": "nominal_coverage_fraction",
+     "value": 1.0,
+     "note": "nominal (assumed), measured value is null"
+    }
+   }
+  },
+  "ETA10": {
+   "model": "zero-thickness springs (G/t shear, M/t normal) + lumped adhesive mass",
+   "material": "solid_salol",
+   "thickness_m": 3e-05,
+   "loss_factor": 0.1,
+   "damper": true,
+   "reference_frequency_hz": 175000.0,
+   "coverage_requested": 1.0,
+   "coverage_achieved": 1.0,
+   "void_kind": "edge",
+   "bonded_face_area_m2": 9.62112750161866e-06,
+   "bonded_nodes": 331,
+   "face_nodes": 331,
+   "spring_dofs": 951,
+   "adhesive_mass_kg": 3.522962321149554e-07,
+   "used": {
+    "thickness_m": {
+     "source": "override",
+     "value": 3e-05
+    },
+    "loss_factor": {
+     "source": "override",
+     "value": 0.1
+    },
+    "coverage_fraction": {
+     "source": "nominal_coverage_fraction",
+     "value": 1.0,
+     "note": "nominal (assumed), measured value is null"
+    }
+   }
+  },
+  "COV80": {
+   "model": "zero-thickness springs (G/t shear, M/t normal) + lumped adhesive mass",
+   "material": "solid_salol",
+   "thickness_m": 3e-05,
+   "loss_factor": 0.02,
+   "damper": true,
+   "reference_frequency_hz": 175000.0,
+   "coverage_requested": 0.8,
+   "coverage_achieved": 0.7716462214232969,
+   "void_kind": "edge",
+   "bonded_face_area_m2": 9.62112750161866e-06,
+   "bonded_nodes": 268,
+   "face_nodes": 331,
+   "spring_dofs": 768,
+   "adhesive_mass_kg": 2.717404406542662e-07,
+   "used": {
+    "thickness_m": {
+     "source": "override",
+     "value": 3e-05
+    },
+    "loss_factor": {
+     "source": "override",
+     "value": 0.02
+    },
+    "coverage_fraction": {
+     "source": "override",
+     "value": 0.8
+    }
+   }
+  },
+  "C1-T30": {
+   "model": "zero-thickness springs (G/t shear, M/t normal) + lumped adhesive mass",
+   "material": "solid_salol",
+   "thickness_m": 3e-05,
+   "loss_factor": 0.02,
+   "damper": true,
+   "reference_frequency_hz": 175000.0,
+   "coverage_requested": 1.0,
+   "coverage_achieved": 1.0,
+   "void_kind": "edge",
+   "bonded_face_area_m2": 9.621127501618662e-06,
+   "bonded_nodes": 226,
+   "face_nodes": 226,
+   "spring_dofs": 646,
+   "adhesive_mass_kg": 3.5229623211495544e-07,
+   "used": {
+    "thickness_m": {
+     "source": "override",
+     "value": 3e-05
+    },
+    "loss_factor": {
+     "source": "override",
+     "value": 0.02
+    },
+    "coverage_fraction": {
+     "source": "nominal_coverage_fraction",
+     "value": 1.0,
+     "note": "nominal (assumed), measured value is null"
+    }
+   }
+  },
+  "C3-T30": {
+   "model": "zero-thickness springs (G/t shear, M/t normal) + lumped adhesive mass",
+   "material": "solid_salol",
+   "thickness_m": 3e-05,
+   "loss_factor": 0.02,
+   "damper": true,
+   "reference_frequency_hz": 175000.0,
+   "coverage_requested": 1.0,
+   "coverage_achieved": 1.0,
+   "void_kind": "edge",
+   "bonded_face_area_m2": 9.621127501618655e-06,
+   "bonded_nodes": 436,
+   "face_nodes": 436,
+   "spring_dofs": 1256,
+   "adhesive_mass_kg": 3.522962321149552e-07,
+   "used": {
+    "thickness_m": {
+     "source": "override",
+     "value": 3e-05
+    },
+    "loss_factor": {
+     "source": "override",
+     "value": 0.02
+    },
+    "coverage_fraction": {
+     "source": "nominal_coverage_fraction",
+     "value": 1.0,
+     "note": "nominal (assumed), measured value is null"
+    }
+   }
+  },
+  "PZTQ": {
+   "model": "zero-thickness springs (G/t shear, M/t normal) + lumped adhesive mass",
+   "material": "solid_salol",
+   "thickness_m": 3e-05,
+   "loss_factor": 0.02,
+   "damper": true,
+   "reference_frequency_hz": 175000.0,
+   "coverage_requested": 1.0,
+   "coverage_achieved": 1.0,
+   "void_kind": "edge",
+   "bonded_face_area_m2": 9.62112750161866e-06,
+   "bonded_nodes": 331,
+   "face_nodes": 331,
+   "spring_dofs": 951,
+   "adhesive_mass_kg": 3.522962321149554e-07,
+   "used": {
+    "thickness_m": {
+     "source": "override",
+     "value": 3e-05
+    },
+    "loss_factor": {
+     "source": "override",
+     "value": 0.02
+    },
+    "coverage_fraction": {
+     "source": "nominal_coverage_fraction",
+     "value": 1.0,
+     "note": "nominal (assumed), measured value is null"
+    }
+   }
+  },
+  "RXDRIVE": {
+   "model": "zero-thickness springs (G/t shear, M/t normal) + lumped adhesive mass",
+   "material": "solid_salol",
+   "thickness_m": 3e-05,
+   "loss_factor": 0.02,
+   "damper": true,
+   "reference_frequency_hz": 175000.0,
+   "coverage_requested": 1.0,
+   "coverage_achieved": 1.0,
+   "void_kind": "edge",
+   "bonded_face_area_m2": 9.62112750161866e-06,
+   "bonded_nodes": 331,
+   "face_nodes": 331,
+   "spring_dofs": 951,
+   "adhesive_mass_kg": 3.522962321149554e-07,
+   "used": {
+    "thickness_m": {
+     "source": "override",
+     "value": 3e-05
+    },
+    "loss_factor": {
+     "source": "override",
+     "value": 0.02
+    },
+    "coverage_fraction": {
+     "source": "nominal_coverage_fraction",
+     "value": 1.0,
+     "note": "nominal (assumed), measured value is null"
+    }
+   }
+  },
+  "E1-LOAD": {
+   "model": "zero-thickness springs (G/t shear, M/t normal) + lumped adhesive mass",
+   "material": "solid_salol",
+   "thickness_m": 3e-05,
+   "loss_factor": 0.02,
+   "damper": true,
+   "reference_frequency_hz": 175000.0,
+   "coverage_requested": 1.0,
+   "coverage_achieved": 1.0,
+   "void_kind": "edge",
+   "bonded_face_area_m2": 9.62112750161866e-06,
+   "bonded_nodes": 331,
+   "face_nodes": 331,
+   "spring_dofs": 951,
+   "adhesive_mass_kg": 3.522962321149554e-07,
+   "used": {
+    "thickness_m": {
+     "source": "override",
+     "value": 3e-05
+    },
+    "loss_factor": {
+     "source": "override",
+     "value": 0.02
+    },
+    "coverage_fraction": {
+     "source": "nominal_coverage_fraction",
+     "value": 1.0,
+     "note": "nominal (assumed), measured value is null"
+    }
+   }
+  },
+  "E2-AL300": {
+   "model": "zero-thickness springs (G/t shear, M/t normal) + lumped adhesive mass",
+   "material": "solid_salol",
+   "thickness_m": 3e-05,
+   "loss_factor": 0.02,
+   "damper": true,
+   "reference_frequency_hz": 175000.0,
+   "coverage_requested": 1.0,
+   "coverage_achieved": 1.0,
+   "void_kind": "edge",
+   "bonded_face_area_m2": 9.62112750161866e-06,
+   "bonded_nodes": 331,
+   "face_nodes": 331,
+   "spring_dofs": 951,
+   "adhesive_mass_kg": 3.522962321149554e-07,
+   "used": {
+    "thickness_m": {
+     "source": "override",
+     "value": 3e-05
+    },
+    "loss_factor": {
+     "source": "override",
+     "value": 0.02
+    },
+    "coverage_fraction": {
+     "source": "nominal_coverage_fraction",
+     "value": 1.0,
+     "note": "nominal (assumed), measured value is null"
+    }
+   }
+  },
+  "E3-AL100": {
+   "model": "zero-thickness springs (G/t shear, M/t normal) + lumped adhesive mass",
+   "material": "solid_salol",
+   "thickness_m": 3e-05,
+   "loss_factor": 0.02,
+   "damper": true,
+   "reference_frequency_hz": 175000.0,
+   "coverage_requested": 1.0,
+   "coverage_achieved": 1.0,
+   "void_kind": "edge",
+   "bonded_face_area_m2": 9.62112750161866e-06,
+   "bonded_nodes": 331,
+   "face_nodes": 331,
+   "spring_dofs": 951,
+   "adhesive_mass_kg": 3.522962321149554e-07,
+   "used": {
+    "thickness_m": {
+     "source": "override",
+     "value": 3e-05
+    },
+    "loss_factor": {
+     "source": "override",
+     "value": 0.02
+    },
+    "coverage_fraction": {
+     "source": "nominal_coverage_fraction",
+     "value": 1.0,
+     "note": "nominal (assumed), measured value is null"
+    }
+   }
+  }
+ },
+ "bond_sensitivity": {
+  "T10": {
+   "vs_perfect": {
+    "all": {
+     "env_pre": 0.15374535009295764,
+     "phase_pre": 0.014756211536031539,
+     "peakrel_pre": 0.07737833556298752,
+     "env_full": 0.14970840445223083,
+     "peakrel_full": 0.12337565056251153
+    },
+    "S0": {
+     "env_pre": 0.06558853941556307,
+     "phase_pre": 0.0032762627767743287,
+     "peakrel_pre": 0.0389015760135727,
+     "env_full": 0.0657465657716832,
+     "peakrel_full": 0.042222738596058275
+    },
+    "A0": {
+     "env_pre": 0.07809226689859525,
+     "phase_pre": 0.006817507326470763,
+     "peakrel_pre": 0.04388647395055482,
+     "env_full": 0.07780397514474104,
+     "peakrel_full": 0.04388647395055482
+    },
+    "voltage": {
+     "env_pre": 0.15374535009295764,
+     "phase_pre": 0.014756211536031539,
+     "peakrel_pre": 0.07737833556298752,
+     "env_full": 0.14970840445223083,
+     "peakrel_full": 0.12337565056251153
+    },
+    "dip_270_285_env_pre": 0.17224977308796607,
+    "f50_env_full_frame_affected": 0.15296301248836291
+   },
+   "per_freq_vs_perfect": {
+    "50kHz": {
+     "S0": {
+      "env_pre": 0.07084559042442846,
+      "phase_pre": 0.0007043945867628284,
+      "peakrel_pre": 0.006519555950339171
+     },
+     "A0": {
+      "env_pre": 0.06461544584214185,
+      "phase_pre": 0.0009763056527985575,
+      "peakrel_pre": 0.04771388460346707
+     },
+     "voltage": {
+      "env_pre": 0.14969146232951375,
+      "phase_pre": 0.0037424877379220105,
+      "peakrel_pre": 0.004514247975970519
+     }
+    },
+    "100kHz": {
+     "S0": {
+      "env_pre": 0.06558853941556307,
+      "phase_pre": 0.001661647574595501,
+      "peakrel_pre": 0.022370744004192367
+     },
+     "A0": {
+      "env_pre": 0.05464461387954661,
+      "phase_pre": 0.0014546748695009792,
+      "peakrel_pre": 0.04388647395055482
+     },
+     "voltage": {
+      "env_pre": 0.1436328735010418,
+      "phase_pre": 0.005763364039729158,
+      "peakrel_pre": 0.030219027700242526
+     }
+    },
+    "150kHz": {
+     "S0": {
+      "env_pre": 0.056925971938962136,
+      "phase_pre": 0.00203294353226521,
+      "peakrel_pre": 0.03727392675998764
+     },
+     "A0": {
+      "env_pre": 0.03898306776780925,
+      "phase_pre": 0.0019250080699585164,
+      "peakrel_pre": 0.027162021409545493
+     },
+     "voltage": {
+      "env_pre": 0.1327241201713187,
+      "phase_pre": 0.0077084390268873934,
+      "peakrel_pre": 0.07038374825247608
+     }
+    },
+    "200kHz": {
+     "S0": {
+      "env_pre": 0.04449451284515068,
+      "phase_pre": 0.00242351030623223,
+      "peakrel_pre": 0.0389015760135727
+     },
+     "A0": {
+      "env_pre": 0.0148701595673018,
+      "phase_pre": 0.002342332806678038,
+      "peakrel_pre": 0.009736224134769076
+     },
+     "voltage": {
+      "env_pre": 0.12182903263912857,
+      "phase_pre": 0.010390296827261192,
+      "peakrel_pre": 0.07528233557518757
+     }
+    },
+    "250kHz": {
+     "S0": {
+      "env_pre": 0.027472201307765284,
+      "phase_pre": 0.0028016712467663282,
+      "peakrel_pre": 0.02575344970538818
+     },
+     "A0": {
+      "env_pre": 0.024707873356176725,
+      "phase_pre": 0.004076266290760432,
+      "peakrel_pre": 0.013480678920873436
+     },
+     "voltage": {
+      "env_pre": 0.12958473865726064,
+      "phase_pre": 0.014756211536031539,
+      "peakrel_pre": 0.06715659993213884
+     }
+    },
+    "270kHz": {
+     "S0": {
+      "env_pre": 0.01900032203616694,
+      "phase_pre": 0.0029851001452628977,
+      "peakrel_pre": 0.018481824637807707
+     },
+     "A0": {
+      "env_pre": 0.043349108964078426,
+      "phase_pre": 0.004960275823338595,
+      "peakrel_pre": 0.020544327428005642
+     },
+     "voltage": {
+      "env_pre": 0.15170964717601296,
+      "phase_pre": 0.014903988454007935,
+      "peakrel_pre": 0.07061422215255402
+     }
+    },
+    "285kHz": {
+     "S0": {
+      "env_pre": 0.012436534219172034,
+      "phase_pre": 0.0031315261468421694,
+      "peakrel_pre": 0.016616745427929912
+     },
+     "A0": {
+      "env_pre": 0.060007606255930636,
+      "phase_pre": 0.005807771446942095,
+      "peakrel_pre": 0.026009793581940437
+     },
+     "voltage": {
+      "env_pre": 0.17224977308796607,
+      "phase_pre": 0.009517295981532208,
+      "peakrel_pre": 0.07382848821669327
+     }
+    },
+    "300kHz": {
+     "S0": {
+      "env_pre": 0.005817344076353966,
+      "phase_pre": 0.0032762627767743287,
+      "peakrel_pre": 0.017327827393283625
+     },
+     "A0": {
+      "env_pre": 0.07809226689859525,
+      "phase_pre": 0.006817507326470763,
+      "peakrel_pre": 0.031459141529599416
+     },
+     "voltage": {
+      "env_pre": 0.15374535009295764,
+      "phase_pre": 0.012947941142077616,
+      "peakrel_pre": 0.07737833556298752
+     }
+    }
+   },
+   "dip_hz": 286807.4667496971,
+   "dip_shift_hz": 4166.694432199001,
+   "stable_dt_s": 6.473611999509909e-09
+  },
+  "T20": {
+   "vs_perfect": {
+    "all": {
+     "env_pre": 0.2271958159890773,
+     "phase_pre": 0.023503632314694243,
+     "peakrel_pre": 0.12052671650598722,
+     "env_full": 0.2234560137610693,
+     "peakrel_full": 0.19598268329351207
+    },
+    "S0": {
+     "env_pre": 0.10525244804634876,
+     "phase_pre": 0.006102669396229986,
+     "peakrel_pre": 0.06073306397645579,
+     "env_full": 0.1052663914105308,
+     "peakrel_full": 0.06761377900976456
+    },
+    "A0": {
+     "env_pre": 0.12179519298513265,
+     "phase_pre": 0.011085034841178237,
+     "peakrel_pre": 0.07279594784338081,
+     "env_full": 0.12136985805082492,
+     "peakrel_full": 0.07279594784338081
+    },
+    "voltage": {
+     "env_pre": 0.2271958159890773,
+     "phase_pre": 0.023503632314694243,
+     "peakrel_pre": 0.12052671650598722,
+     "env_full": 0.2234560137610693,
+     "peakrel_full": 0.19598268329351207
+    },
+    "dip_270_285_env_pre": 0.25005028872983726,
+    "f50_env_full_frame_affected": 0.2404827383942092
+   },
+   "per_freq_vs_perfect": {
+    "50kHz": {
+     "S0": {
+      "env_pre": 0.11396072458649542,
+      "phase_pre": 0.0012352883622452576,
+      "peakrel_pre": 0.01047461426535518
+     },
+     "A0": {
+      "env_pre": 0.10538634219168122,
+      "phase_pre": 0.0015275465160769686,
+      "peakrel_pre": 0.0777432021256234
+     },
+     "voltage": {
+      "env_pre": 0.2367366481434711,
+      "phase_pre": 0.0062367193893443085,
+      "peakrel_pre": 0.007127925441026043
+     }
+    },
+    "100kHz": {
+     "S0": {
+      "env_pre": 0.10525244804634876,
+      "phase_pre": 0.002926347954766134,
+      "peakrel_pre": 0.03584900283397401
+     },
+     "A0": {
+      "env_pre": 0.09069233210798246,
+      "phase_pre": 0.002332654337338908,
+      "peakrel_pre": 0.07279594784338081
+     },
+     "voltage": {
+      "env_pre": 0.2271958159890773,
+      "phase_pre": 0.009453041377344781,
+      "peakrel_pre": 0.047945531177580776
+     }
+    },
+    "150kHz": {
+     "S0": {
+      "env_pre": 0.09069708961460933,
+      "phase_pre": 0.0036108835363076654,
+      "peakrel_pre": 0.05933661957777943
+     },
+     "A0": {
+      "env_pre": 0.06706243653070283,
+      "phase_pre": 0.003119432037837091,
+      "peakrel_pre": 0.046745634498083284
+     },
+     "voltage": {
+      "env_pre": 0.21018121318533386,
+      "phase_pre": 0.012463304713891378,
+      "peakrel_pre": 0.11258680251282951
+     }
+    },
+    "200kHz": {
+     "S0": {
+      "env_pre": 0.06973583344127855,
+      "phase_pre": 0.00435559043365394,
+      "peakrel_pre": 0.06073306397645579
+     },
+     "A0": {
+      "env_pre": 0.029598662114120947,
+      "phase_pre": 0.0037929971984203854,
+      "peakrel_pre": 0.0176946463770882
+     },
+     "voltage": {
+      "env_pre": 0.19209378428792434,
+      "phase_pre": 0.016413902750940783,
+      "peakrel_pre": 0.12052671650598722
+     }
+    },
+    "250kHz": {
+     "S0": {
+      "env_pre": 0.0403288846141617,
+      "phase_pre": 0.005112174974845685,
+      "peakrel_pre": 0.03752163746083166
+     },
+     "A0": {
+      "env_pre": 0.03372068612860233,
+      "phase_pre": 0.006559997401216877,
+      "peakrel_pre": 0.02043802858267772
+     },
+     "voltage": {
+      "env_pre": 0.19825954347431474,
+      "phase_pre": 0.022461597892476134,
+      "peakrel_pre": 0.10023171763178126
+     }
+    },
+    "270kHz": {
+     "S0": {
+      "env_pre": 0.025459268691384356,
+      "phase_pre": 0.005488520483948464,
+      "peakrel_pre": 0.029013838959518444
+     },
+     "A0": {
+      "env_pre": 0.06411183412010225,
+      "phase_pre": 0.008016942195845618,
+      "peakrel_pre": 0.030678884691451896
+     },
+     "voltage": {
+      "env_pre": 0.22591061581807778,
+      "phase_pre": 0.022440737812565118,
+      "peakrel_pre": 0.10283274414819822
+     }
+    },
+    "285kHz": {
+     "S0": {
+      "env_pre": 0.014165770282483059,
+      "phase_pre": 0.0057926172764372445,
+      "peakrel_pre": 0.028135243822702844
+     },
+     "A0": {
+      "env_pre": 0.09160092427907998,
+      "phase_pre": 0.009419030774946761,
+      "peakrel_pre": 0.0398961573135254
+     },
+     "voltage": {
+      "env_pre": 0.25005028872983726,
+      "phase_pre": 0.014972932960274245,
+      "peakrel_pre": 0.10654447649157352
+     }
+    },
+    "300kHz": {
+     "S0": {
+      "env_pre": 0.008293988441295511,
+      "phase_pre": 0.006102669396229986,
+      "peakrel_pre": 0.03140974311130393
+     },
+     "A0": {
+      "env_pre": 0.12179519298513265,
+      "phase_pre": 0.011085034841178237,
+      "peakrel_pre": 0.04924908815754779
+     },
+     "voltage": {
+      "env_pre": 0.20680153524681524,
+      "phase_pre": 0.023503632314694243,
+      "peakrel_pre": 0.11313455192007775
+     }
+    }
+   },
+   "dip_hz": 288196.36489376344,
+   "dip_shift_hz": 5555.592576265335,
+   "stable_dt_s": 6.7141113352117036e-09
+  },
+  "T30": {
+   "vs_perfect": {
+    "all": {
+     "env_pre": 0.29212666897733447,
+     "phase_pre": 0.03400405451872588,
+     "peakrel_pre": 0.15675775816469892,
+     "env_full": 0.2881194106099687,
+     "peakrel_full": 0.25271517739061267
+    },
+    "S0": {
+     "env_pre": 0.13773530875465917,
+     "phase_pre": 0.008952795021317054,
+     "peakrel_pre": 0.07801437243595298,
+     "env_full": 0.13752138939134606,
+     "peakrel_full": 0.0883509811485435
+    },
+    "A0": {
+     "env_pre": 0.15732072729825358,
+     "phase_pre": 0.014779814926792144,
+     "peakrel_pre": 0.09739342383875374,
+     "env_full": 0.15680258075478318,
+     "peakrel_full": 0.09739342383875374
+    },
+    "voltage": {
+     "env_pre": 0.29212666897733447,
+     "phase_pre": 0.03400405451872588,
+     "peakrel_pre": 0.15675775816469892,
+     "env_full": 0.2881194106099687,
+     "peakrel_full": 0.25271517739061267
+    },
+    "dip_270_285_env_pre": 0.30131168329483865,
+    "f50_env_full_frame_affected": 0.3078620733651931
+   },
+   "per_freq_vs_perfect": {
+    "50kHz": {
+     "S0": {
+      "env_pre": 0.14930601936435936,
+      "phase_pre": 0.0017180041168673146,
+      "peakrel_pre": 0.01371476808579608
+     },
+     "A0": {
+      "env_pre": 0.13934274414931397,
+      "phase_pre": 0.0019650694925275615,
+      "peakrel_pre": 0.10272470975225927
+     },
+     "voltage": {
+      "env_pre": 0.3041841230218497,
+      "phase_pre": 0.008368617373860222,
+      "peakrel_pre": 0.009148668004487891
+     }
+    },
+    "100kHz": {
+     "S0": {
+      "env_pre": 0.13773530875465917,
+      "phase_pre": 0.004082397056321553,
+      "peakrel_pre": 0.04687133855661731
+     },
+     "A0": {
+      "env_pre": 0.12135789936602281,
+      "phase_pre": 0.0030555451423806518,
+      "peakrel_pre": 0.09739342383875374
+     },
+     "voltage": {
+      "env_pre": 0.29212666897733447,
+      "phase_pre": 0.012537109620135855,
+      "peakrel_pre": 0.06176962343969231
+     }
+    },
+    "150kHz": {
+     "S0": {
+      "env_pre": 0.11823767006862979,
+      "phase_pre": 0.005071296956910221,
+      "peakrel_pre": 0.07727907259042208
+     },
+     "A0": {
+      "env_pre": 0.09188461694812025,
+      "phase_pre": 0.004118297794621933,
+      "peakrel_pre": 0.06406145621910021
+     },
+     "voltage": {
+      "env_pre": 0.27069504143445244,
+      "phase_pre": 0.016368725987840706,
+      "peakrel_pre": 0.14598340877476373
+     }
+    },
+    "200kHz": {
+     "S0": {
+      "env_pre": 0.08985647131603093,
+      "phase_pre": 0.006179258653015692,
+      "peakrel_pre": 0.07801437243595298
+     },
+     "A0": {
+      "env_pre": 0.04408569184076421,
+      "phase_pre": 0.005011469522316648,
+      "peakrel_pre": 0.025760526598301903
+     },
+     "voltage": {
+      "env_pre": 0.24696408252856672,
+      "phase_pre": 0.021200645381994624,
+      "peakrel_pre": 0.15675775816469892
+     }
+    },
+    "250kHz": {
+     "S0": {
+      "env_pre": 0.049271672008302195,
+      "phase_pre": 0.007350941055906578,
+      "peakrel_pre": 0.045869011562477933
+     },
+     "A0": {
+      "env_pre": 0.038790289253174424,
+      "phase_pre": 0.008650118357586889,
+      "peakrel_pre": 0.026141705567224227
+     },
+     "voltage": {
+      "env_pre": 0.24980587269770005,
+      "phase_pre": 0.02814374699314252,
+      "peakrel_pre": 0.12400309634801696
+     }
+    },
+    "270kHz": {
+     "S0": {
+      "env_pre": 0.028507402542883975,
+      "phase_pre": 0.007947723612835392,
+      "peakrel_pre": 0.03852473334588466
+     },
+     "A0": {
+      "env_pre": 0.07920755862307738,
+      "phase_pre": 0.010618958404498136,
+      "peakrel_pre": 0.03835137726695459
+     },
+     "voltage": {
+      "env_pre": 0.2788230301035713,
+      "phase_pre": 0.027747008905894103,
+      "peakrel_pre": 0.12464767223765051
+     }
+    },
+    "285kHz": {
+     "S0": {
+      "env_pre": 0.013659401596470326,
+      "phase_pre": 0.008437047816265785,
+      "peakrel_pre": 0.03913113407383928
+     },
+     "A0": {
+      "env_pre": 0.11620797285994769,
+      "phase_pre": 0.012520171448328192,
+      "peakrel_pre": 0.05083525259121369
+     },
+     "voltage": {
+      "env_pre": 0.30131168329483865,
+      "phase_pre": 0.01956093050229275,
+      "peakrel_pre": 0.1281719632920143
+     }
+    },
+    "300kHz": {
+     "S0": {
+      "env_pre": 0.01917647643864629,
+      "phase_pre": 0.008952795021317054,
+      "peakrel_pre": 0.04593990577135497
+     },
+     "A0": {
+      "env_pre": 0.15732072729825358,
+      "phase_pre": 0.014779814926792144,
+      "peakrel_pre": 0.06380198436499189
+     },
+     "voltage": {
+      "env_pre": 0.22724741121181588,
+      "phase_pre": 0.03400405451872588,
+      "peakrel_pre": 0.13844959922822372
+     }
+    }
+   },
+   "dip_hz": 289585.2630378298,
+   "dip_shift_hz": 6944.490720331669,
+   "stable_dt_s": 6.81633221104841e-09
+  },
+  "T60": {
+   "vs_perfect": {
+    "all": {
+     "env_pre": 0.43234903181445833,
+     "phase_pre": 0.057800405210851794,
+     "peakrel_pre": 0.23913688723453932,
+     "env_full": 0.428615215183785,
+     "peakrel_full": 0.3814389999143382
+    },
+    "S0": {
+     "env_pre": 0.21412579829992165,
+     "phase_pre": 0.018383402313323492,
+     "peakrel_pre": 0.11929753402924577,
+     "env_full": 0.21306947286537628,
+     "peakrel_full": 0.13698546212633014
+    },
+    "A0": {
+     "env_pre": 0.24791122860786446,
+     "phase_pre": 0.02502377891752072,
+     "peakrel_pre": 0.15779137409062446,
+     "env_full": 0.24733171870128737,
+     "peakrel_full": 0.15779137409062446
+    },
+    "voltage": {
+     "env_pre": 0.43234903181445833,
+     "phase_pre": 0.057800405210851794,
+     "peakrel_pre": 0.23913688723453932,
+     "env_full": 0.428615215183785,
+     "peakrel_full": 0.3814389999143382
+    },
+    "dip_270_285_env_pre": 0.378790033892684,
+    "f50_env_full_frame_affected": 0.45154657973740076
+   },
+   "per_freq_vs_perfect": {
+    "50kHz": {
+     "S0": {
+      "env_pre": 0.2323095542223501,
+      "phase_pre": 0.00301244107716628,
+      "peakrel_pre": 0.021327413202411646
+     },
+     "A0": {
+      "env_pre": 0.22053381774997052,
+      "phase_pre": 0.002960574230305333,
+      "peakrel_pre": 0.1623911071968398
+     },
+     "voltage": {
+      "env_pre": 0.44887578798182054,
+      "phase_pre": 0.013737207148519035,
+      "peakrel_pre": 0.013472956504944369
+     }
+    },
+    "100kHz": {
+     "S0": {
+      "env_pre": 0.21412579829992165,
+      "phase_pre": 0.007207307045915422,
+      "peakrel_pre": 0.07277362715971385
+     },
+     "A0": {
+      "env_pre": 0.19658809936826732,
+      "phase_pre": 0.0047844731707018685,
+      "peakrel_pre": 0.15779137409062446
+     },
+     "voltage": {
+      "env_pre": 0.43234903181445833,
+      "phase_pre": 0.020058533330288536,
+      "peakrel_pre": 0.09173241891193376
+     }
+    },
+    "150kHz": {
+     "S0": {
+      "env_pre": 0.18295043693807003,
+      "phase_pre": 0.009099891924052729,
+      "peakrel_pre": 0.11929753402924577
+     },
+     "A0": {
+      "env_pre": 0.15553546215811184,
+      "phase_pre": 0.006568301322701514,
+      "peakrel_pre": 0.10846869674814202
+     },
+     "voltage": {
+      "env_pre": 0.40287645578258496,
+      "phase_pre": 0.025713161583708188,
+      "peakrel_pre": 0.21998801770884
+     }
+    },
+    "200kHz": {
+     "S0": {
+      "env_pre": 0.13595933122957862,
+      "phase_pre": 0.01138467808901873,
+      "peakrel_pre": 0.11712307454248205
+     },
+     "A0": {
+      "env_pre": 0.08537753014503013,
+      "phase_pre": 0.008047608070984792,
+      "peakrel_pre": 0.049712641542665456
+     },
+     "voltage": {
+      "env_pre": 0.3674838158599382,
+      "phase_pre": 0.03212227120328465,
+      "peakrel_pre": 0.23913688723453932
+     }
+    },
+    "250kHz": {
+     "S0": {
+      "env_pre": 0.06520025989361153,
+      "phase_pre": 0.014056676444155541,
+      "peakrel_pre": 0.06578319755310279
+     },
+     "A0": {
+      "env_pre": 0.04521343018380616,
+      "phase_pre": 0.0139866076877061,
+      "peakrel_pre": 0.04062154183593156
+     },
+     "voltage": {
+      "env_pre": 0.3575337453078472,
+      "phase_pre": 0.03941838253887123,
+      "peakrel_pre": 0.1711364135340351
+     }
+    },
+    "270kHz": {
+     "S0": {
+      "env_pre": 0.02914721849305485,
+      "phase_pre": 0.015523816051426073,
+      "peakrel_pre": 0.0652520365640962
+     },
+     "A0": {
+      "env_pre": 0.11161896079391055,
+      "phase_pre": 0.017429429675658983,
+      "peakrel_pre": 0.056899152619853594
+     },
+     "voltage": {
+      "env_pre": 0.378790033892684,
+      "phase_pre": 0.03712811613635335,
+      "peakrel_pre": 0.1635551085263611
+     }
+    },
+    "285kHz": {
+     "S0": {
+      "env_pre": 0.024554510166785525,
+      "phase_pre": 0.016832758270264394,
+      "peakrel_pre": 0.07313395656791612
+     },
+     "A0": {
+      "env_pre": 0.17483194719101758,
+      "phase_pre": 0.020813976847179463,
+      "peakrel_pre": 0.07736841116648295
+     },
+     "voltage": {
+      "env_pre": 0.37161622146121825,
+      "phase_pre": 0.04222590580825192,
+      "peakrel_pre": 0.1663894536190226
+     }
+    },
+    "300kHz": {
+     "S0": {
+      "env_pre": 0.06953348914322723,
+      "phase_pre": 0.018383402313323492,
+      "peakrel_pre": 0.09929103085062524
+     },
+     "A0": {
+      "env_pre": 0.24791122860786446,
+      "phase_pre": 0.02502377891752072,
+      "peakrel_pre": 0.10102490951431672
+     },
+     "voltage": {
+      "env_pre": 0.1964198203944973,
+      "phase_pre": 0.057800405210851794,
+      "peakrel_pre": 0.19600642280382877
+     }
+    }
+   },
+   "dip_hz": 290279.71210986294,
+   "dip_shift_hz": 7638.939792364836,
+   "stable_dt_s": 6.933311842009164e-09
+  },
+  "T30-undamped": {
+   "vs_perfect": {
+    "all": {
+     "env_pre": 0.29297545473729997,
+     "phase_pre": 0.03405959595309341,
+     "peakrel_pre": 0.1572908844462968,
+     "env_full": 0.2880450089903149,
+     "peakrel_full": 0.25276079508792115
+    },
+    "S0": {
+     "env_pre": 0.13827899677588093,
+     "phase_pre": 0.008873287022895249,
+     "peakrel_pre": 0.07800448611421808,
+     "env_full": 0.1374901935290278,
+     "peakrel_full": 0.08835794621878804
+    },
+    "A0": {
+     "env_pre": 0.1576065320996142,
+     "phase_pre": 0.014730370285989301,
+     "peakrel_pre": 0.09741311570691756,
+     "env_full": 0.15705257052906613,
+     "peakrel_full": 0.09741311570691756
+    },
+    "voltage": {
+     "env_pre": 0.29297545473729997,
+     "phase_pre": 0.03405959595309341,
+     "peakrel_pre": 0.1572908844462968,
+     "env_full": 0.2880450089903149,
+     "peakrel_full": 0.25276079508792115
+    },
+    "dip_270_285_env_pre": 0.30204297051815326,
+    "f50_env_full_frame_affected": 0.3078394041551935
+   },
+   "per_freq_vs_perfect": {
+    "50kHz": {
+     "S0": {
+      "env_pre": 0.1499741421762663,
+      "phase_pre": 0.0018163551269589453,
+      "peakrel_pre": 0.013733373225516913
+     },
+     "A0": {
+      "env_pre": 0.13961993802208103,
+      "phase_pre": 0.0020732862651969344,
+      "peakrel_pre": 0.1027790650993323
+     },
+     "voltage": {
+      "env_pre": 0.30525755661751325,
+      "phase_pre": 0.008811966564833911,
+      "peakrel_pre": 0.009170841644554298
+     }
+    },
+    "100kHz": {
+     "S0": {
+      "env_pre": 0.13827899677588093,
+      "phase_pre": 0.004307923486577844,
+      "peakrel_pre": 0.04693569342798123
+     },
+     "A0": {
+      "env_pre": 0.12150551667534125,
+      "phase_pre": 0.003232382467875813,
+      "peakrel_pre": 0.09741311570691756
+     },
+     "voltage": {
+      "env_pre": 0.29297545473729997,
+      "phase_pre": 0.01315578279585848,
+      "peakrel_pre": 0.06192407623792067
+     }
+    },
+    "150kHz": {
+     "S0": {
+      "env_pre": 0.1183664535494681,
+      "phase_pre": 0.005327151408201468,
+      "peakrel_pre": 0.07732517908915797
+     },
+     "A0": {
+      "env_pre": 0.09183630473911034,
+      "phase_pre": 0.004318943265261961,
+      "peakrel_pre": 0.06410154602169929
+     },
+     "voltage": {
+      "env_pre": 0.27091741457676427,
+      "phase_pre": 0.0170799604860722,
+      "peakrel_pre": 0.14637051054741368
+     }
+    },
+    "200kHz": {
+     "S0": {
+      "env_pre": 0.08953443989771691,
+      "phase_pre": 0.006412935730773559,
+      "peakrel_pre": 0.07800448611421808
+     },
+     "A0": {
+      "env_pre": 0.04385357352434024,
+      "phase_pre": 0.005141872037695215,
+      "peakrel_pre": 0.025879977032657365
+     },
+     "voltage": {
+      "env_pre": 0.24634993315928969,
+      "phase_pre": 0.021953725223580717,
+      "peakrel_pre": 0.1572908844462968
+     }
+    },
+    "250kHz": {
+     "S0": {
+      "env_pre": 0.04837953701768114,
+      "phase_pre": 0.007479000251838329,
+      "peakrel_pre": 0.046014114050444754
+     },
+     "A0": {
+      "env_pre": 0.03874603526044903,
+      "phase_pre": 0.008660135294385422,
+      "peakrel_pre": 0.026288592668352543
+     },
+     "voltage": {
+      "env_pre": 0.24838122058490622,
+      "phase_pre": 0.028958401935986398,
+      "peakrel_pre": 0.12448947507760613
+     }
+    },
+    "270kHz": {
+     "S0": {
+      "env_pre": 0.02729005122512127,
+      "phase_pre": 0.008007402708221496,
+      "peakrel_pre": 0.03875258439761016
+     },
+     "A0": {
+      "env_pre": 0.07936522938121963,
+      "phase_pre": 0.010606591897409683,
+      "peakrel_pre": 0.03842672648213294
+     },
+     "voltage": {
+      "env_pre": 0.2777807608522635,
+      "phase_pre": 0.028695902696668545,
+      "peakrel_pre": 0.12517771515999956
+     }
+    },
+    "285kHz": {
+     "S0": {
+      "env_pre": 0.012304233230454762,
+      "phase_pre": 0.00843139013532081,
+      "peakrel_pre": 0.039333395744453194
+     },
+     "A0": {
+      "env_pre": 0.1164009980866675,
+      "phase_pre": 0.012488435507223951,
+      "peakrel_pre": 0.050877087684548516
+     },
+     "voltage": {
+      "env_pre": 0.30204297051815326,
+      "phase_pre": 0.020316273182514943,
+      "peakrel_pre": 0.12885022229316698
+     }
+    },
+    "300kHz": {
+     "S0": {
+      "env_pre": 0.019055760759187166,
+      "phase_pre": 0.008873287022895249,
+      "peakrel_pre": 0.046131284607157576
+     },
+     "A0": {
+      "env_pre": 0.1576065320996142,
+      "phase_pre": 0.014730370285989301,
+      "peakrel_pre": 0.06385644659454068
+     },
+     "voltage": {
+      "env_pre": 0.23117670944498442,
+      "phase_pre": 0.03405959595309341,
+      "peakrel_pre": 0.13938458993728534
+     }
+    }
+   },
+   "dip_hz": 289585.2630378298,
+   "dip_shift_hz": 6944.490720331669,
+   "stable_dt_s": 6.81633221104841e-09,
+   "vs_T30": {
+    "all": {
+     "env_pre": 0.008445558297779885,
+     "phase_pre": 0.0008932178384446419,
+     "peakrel_pre": 0.0037295655958053853,
+     "env_full": 0.008893720654200394,
+     "peakrel_full": 0.0037295655958053853
+    },
+    "S0": {
+     "env_pre": 0.0019458654371632205,
+     "phase_pre": 0.0002673140725351295,
+     "peakrel_pre": 0.0016842713807768014,
+     "env_full": 0.0019177347194598174,
+     "peakrel_full": 0.0016842713807768014
+    },
+    "A0": {
+     "env_pre": 0.0024516677413380875,
+     "phase_pre": 0.0004975553885265098,
+     "peakrel_pre": 0.001748473631533807,
+     "env_full": 0.002497745023431846,
+     "peakrel_full": 0.001748473631533807
+    },
+    "voltage": {
+     "env_pre": 0.008445558297779885,
+     "phase_pre": 0.0008932178384446419,
+     "peakrel_pre": 0.0037295655958053853,
+     "env_full": 0.008893720654200394,
+     "peakrel_full": 0.0037295655958053853
+    },
+    "dip_270_285_env_pre": 0.005131073704914317,
+    "f50_env_full_frame_affected": 0.00017469986199592074
+   },
+   "per_freq_vs_T30": {
+    "50kHz": {
+     "S0": {
+      "env_pre": 0.0008357842944328811,
+      "phase_pre": 0.00012015667953577888,
+      "peakrel_pre": 5.4890353301340635e-05
+     },
+     "A0": {
+      "env_pre": 0.0003280622110666447,
+      "phase_pre": 0.00010903874156460022,
+      "peakrel_pre": 0.00046746245487964364
+     },
+     "voltage": {
+      "env_pre": 0.001761164106183238,
+      "phase_pre": 0.0004487578225453563,
+      "peakrel_pre": 6.348840661454627e-05
+     }
+    },
+    "100kHz": {
+     "S0": {
+      "env_pre": 0.0006439026701106503,
+      "phase_pre": 0.0002323527116412491,
+      "peakrel_pre": 0.00035130678269611453
+     },
+     "A0": {
+      "env_pre": 0.00018203969147549809,
+      "phase_pre": 0.000182529315282353,
+      "peakrel_pre": 0.0009180367360716467
+     },
+     "voltage": {
+      "env_pre": 0.001391071695679198,
+      "phase_pre": 0.0006257725861078529,
+      "peakrel_pre": 0.0006270447840412639
+     }
+    },
+    "150kHz": {
+     "S0": {
+      "env_pre": 0.00023666878954818054,
+      "phase_pre": 0.0002673140725351295,
+      "peakrel_pre": 0.0008455271217137251
+     },
+     "A0": {
+      "env_pre": 7.794576320077437e-05,
+      "phase_pre": 0.00021329875582205016,
+      "peakrel_pre": 0.0009693673646341956
+     },
+     "voltage": {
+      "env_pre": 0.0008494443570109953,
+      "phase_pre": 0.0007173241133153341,
+      "peakrel_pre": 0.0021085210951832427
+     }
+    },
+    "200kHz": {
+     "S0": {
+      "env_pre": 0.0004229287954150664,
+      "phase_pre": 0.0002450597165121175,
+      "peakrel_pre": 0.0011031741414919522
+     },
+     "A0": {
+      "env_pre": 0.000341233580687292,
+      "phase_pre": 0.00015982088959290406,
+      "peakrel_pre": 0.0006215277944533054
+     },
+     "voltage": {
+      "env_pre": 0.0013483655441917839,
+      "phase_pre": 0.0007609446911284858,
+      "peakrel_pre": 0.0029179185633295608
+     }
+    },
+    "250kHz": {
+     "S0": {
+      "env_pre": 0.0010650412645840806,
+      "phase_pre": 0.00013494254020128234,
+      "peakrel_pre": 0.0007473077416781808
+     },
+     "A0": {
+      "env_pre": 0.0010450118057766722,
+      "phase_pre": 7.6215245843851e-05,
+      "peakrel_pre": 0.0005534619155830855
+     },
+     "voltage": {
+      "env_pre": 0.0031409276907906516,
+      "phase_pre": 0.0008932178384446419,
+      "peakrel_pre": 0.002384699983550059
+     }
+    },
+    "270kHz": {
+     "S0": {
+      "env_pre": 0.0013722459570578648,
+      "phase_pre": 8.242498458830654e-05,
+      "peakrel_pre": 0.0008907777429557974
+     },
+     "A0": {
+      "env_pre": 0.0014891331288462342,
+      "phase_pre": 0.00020622659972411298,
+      "peakrel_pre": 0.0008466364134563358
+     },
+     "voltage": {
+      "env_pre": 0.004098167774406139,
+      "phase_pre": 0.001072417490128206,
+      "peakrel_pre": 0.002443512295488818
+     }
+    },
+    "285kHz": {
+     "S0": {
+      "env_pre": 0.0016333452012588393,
+      "phase_pre": 0.00010506081576761843,
+      "peakrel_pre": 0.001113455272805683
+     },
+     "A0": {
+      "env_pre": 0.0019237769798315354,
+      "phase_pre": 0.00033795765715011845,
+      "peakrel_pre": 0.0012423161372891202
+     },
+     "voltage": {
+      "env_pre": 0.005131073704914317,
+      "phase_pre": 0.001146354242508381,
+      "peakrel_pre": 0.0027263297215915
+     }
+    },
+    "300kHz": {
+     "S0": {
+      "env_pre": 0.0019458654371632205,
+      "phase_pre": 0.00022176785312417327,
+      "peakrel_pre": 0.0016842713807768014
+     },
+     "A0": {
+      "env_pre": 0.0024516677413380875,
+      "phase_pre": 0.0004975553885265098,
+      "peakrel_pre": 0.001748473631533807
+     },
+     "voltage": {
+      "env_pre": 0.008445558297779885,
+      "phase_pre": 0.0006680215582117451,
+      "peakrel_pre": 0.0037295655958053853
+     }
+    }
+   }
+  },
+  "ETA01": {
+   "vs_perfect": {
+    "all": {
+     "env_pre": 0.29255822586353647,
+     "phase_pre": 0.034045799255792944,
+     "peakrel_pre": 0.15702937068548184,
+     "env_full": 0.2880873229096342,
+     "peakrel_full": 0.2527402387997046
+    },
+    "S0": {
+     "env_pre": 0.1380098793741357,
+     "phase_pre": 0.008915884503307377,
+     "peakrel_pre": 0.07801236807271242,
+     "env_full": 0.13750822324787051,
+     "peakrel_full": 0.08835533009962684
+    },
+    "A0": {
+     "env_pre": 0.1574832331282429,
+     "phase_pre": 0.014756499143548176,
+     "peakrel_pre": 0.09740434950302466,
+     "env_full": 0.15694649995909588,
+     "peakrel_full": 0.09740434950302466
+    },
+    "voltage": {
+     "env_pre": 0.29255822586353647,
+     "phase_pre": 0.034045799255792944,
+     "peakrel_pre": 0.15702937068548184,
+     "env_full": 0.2880873229096342,
+     "peakrel_full": 0.2527402387997046
+    },
+    "dip_270_285_env_pre": 0.3016937382357838,
+    "f50_env_full_frame_affected": 0.30785212875814255
+   },
+   "per_freq_vs_perfect": {
+    "50kHz": {
+     "S0": {
+      "env_pre": 0.14964021609343803,
+      "phase_pre": 0.0017668154075760902,
+      "peakrel_pre": 0.01372408602636829
+     },
+     "A0": {
+      "env_pre": 0.13948199530371902,
+      "phase_pre": 0.002019031026198225,
+      "peakrel_pre": 0.10275214835740372
+     },
+     "voltage": {
+      "env_pre": 0.3047240634613012,
+      "phase_pre": 0.00858881581958086,
+      "peakrel_pre": 0.009159773792643603
+     }
+    },
+    "100kHz": {
+     "S0": {
+      "env_pre": 0.1380098793741357,
+      "phase_pre": 0.004194493184234032,
+      "peakrel_pre": 0.046904025575268675
+     },
+     "A0": {
+      "env_pre": 0.12143420861626862,
+      "phase_pre": 0.0031436806020770282,
+      "peakrel_pre": 0.09740434950302466
+     },
+     "voltage": {
+      "env_pre": 0.29255822586353647,
+      "phase_pre": 0.01284481450290373,
+      "peakrel_pre": 0.06184733979270445
+     }
+    },
+    "150kHz": {
+     "S0": {
+      "env_pre": 0.11830748761379938,
+      "phase_pre": 0.00519867021409455,
+      "peakrel_pre": 0.07730390320327112
+     },
+     "A0": {
+      "env_pre": 0.09186517166385852,
+      "phase_pre": 0.004218342524358462,
+      "peakrel_pre": 0.06408321814096639
+     },
+     "voltage": {
+      "env_pre": 0.27081814990986103,
+      "phase_pre": 0.016723055386303334,
+      "peakrel_pre": 0.14617968562379213
+     }
+    },
+    "200kHz": {
+     "S0": {
+      "env_pre": 0.08970235163575893,
+      "phase_pre": 0.006296149461207359,
+      "peakrel_pre": 0.07801236807271242
+     },
+     "A0": {
+      "env_pre": 0.043974884842683186,
+      "phase_pre": 0.005076581688201998,
+      "peakrel_pre": 0.025821298321961117
+     },
+     "voltage": {
+      "env_pre": 0.24667387911072414,
+      "phase_pre": 0.021576649424343796,
+      "peakrel_pre": 0.15702937068548184
+     }
+    },
+    "250kHz": {
+     "S0": {
+      "env_pre": 0.04882942054301702,
+      "phase_pre": 0.007416173779769409,
+      "peakrel_pre": 0.04594287620220436
+     },
+     "A0": {
+      "env_pre": 0.03876603333261488,
+      "phase_pre": 0.008656053885560951,
+      "peakrel_pre": 0.02621666709317229
+     },
+     "voltage": {
+      "env_pre": 0.24911519777737648,
+      "phase_pre": 0.02855133829640675,
+      "peakrel_pre": 0.12425030301022412
+     }
+    },
+    "270kHz": {
+     "S0": {
+      "env_pre": 0.02789904257931164,
+      "phase_pre": 0.00797938547321602,
+      "peakrel_pre": 0.03864261783087403
+     },
+     "A0": {
+      "env_pre": 0.07929100239961337,
+      "phase_pre": 0.010613980069615121,
+      "peakrel_pre": 0.03839146340055467
+     },
+     "voltage": {
+      "env_pre": 0.27832445094372515,
+      "phase_pre": 0.028220576984727373,
+      "peakrel_pre": 0.12491658381768889
+     }
+    },
+    "285kHz": {
+     "S0": {
+      "env_pre": 0.012976904823358183,
+      "phase_pre": 0.008436530732582622,
+      "peakrel_pre": 0.03923736816779177
+     },
+     "A0": {
+      "env_pre": 0.11631552572059828,
+      "phase_pre": 0.012505638873781267,
+      "peakrel_pre": 0.05086067028095652
+     },
+     "voltage": {
+      "env_pre": 0.3016937382357838,
+      "phase_pre": 0.01992973879903154,
+      "peakrel_pre": 0.1285157171422739
+     }
+    },
+    "300kHz": {
+     "S0": {
+      "env_pre": 0.019119119694765308,
+      "phase_pre": 0.008915884503307377,
+      "peakrel_pre": 0.04604485885014474
+     },
+     "A0": {
+      "env_pre": 0.1574832331282429,
+      "phase_pre": 0.014756499143548176,
+      "peakrel_pre": 0.06383632957024563
+     },
+     "voltage": {
+      "env_pre": 0.22914083853108774,
+      "phase_pre": 0.034045799255792944,
+      "peakrel_pre": 0.1389264693057896
+     }
+    }
+   },
+   "dip_hz": 289585.2630378298,
+   "dip_shift_hz": 6944.490720331669,
+   "stable_dt_s": 6.816332211048413e-09,
+   "vs_T30": {
+    "all": {
+     "env_pre": 0.004106017803624545,
+     "phase_pre": 0.00044460286459815376,
+     "peakrel_pre": 0.0018562768592706232,
+     "env_full": 0.004305650194853325,
+     "peakrel_full": 0.0018562768592706232
+    },
+    "S0": {
+     "env_pre": 0.0009781435112681705,
+     "phase_pre": 0.0001332376494014849,
+     "peakrel_pre": 0.0008414941605392976,
+     "env_full": 0.0009433866999816867,
+     "peakrel_full": 0.0008414941605392976
+    },
+    "A0": {
+     "env_pre": 0.001225941958134156,
+     "phase_pre": 0.00024853266809768724,
+     "peakrel_pre": 0.0008735963129897336,
+     "env_full": 0.0012485112392071394,
+     "peakrel_full": 0.0008735963129897336
+    },
+    "voltage": {
+     "env_pre": 0.004106017803624545,
+     "phase_pre": 0.00044460286459815376,
+     "peakrel_pre": 0.0018562768592706232,
+     "env_full": 0.004305650194853325,
+     "peakrel_full": 0.0018562768592706232
+    },
+    "dip_270_285_env_pre": 0.0024808750765147004,
+    "f50_env_full_frame_affected": 8.461489281351759e-05
+   },
+   "per_freq_vs_T30": {
+    "50kHz": {
+     "S0": {
+      "env_pre": 0.0004178293626725392,
+      "phase_pre": 5.984156121185352e-05,
+      "peakrel_pre": 2.7413338142633915e-05
+     },
+     "A0": {
+      "env_pre": 0.00016479202838859966,
+      "phase_pre": 5.438569099196898e-05,
+      "peakrel_pre": 0.0002336599648479397
+     },
+     "voltage": {
+      "env_pre": 0.0008803955773711518,
+      "phase_pre": 0.00022275939150981025,
+      "peakrel_pre": 3.162626801657535e-05
+     }
+    },
+    "100kHz": {
+     "S0": {
+      "env_pre": 0.0003249089589844939,
+      "phase_pre": 0.0001155838708361469,
+      "peakrel_pre": 0.00017551417051598264
+     },
+     "A0": {
+      "env_pre": 9.365962847697376e-05,
+      "phase_pre": 9.107429675064613e-05,
+      "peakrel_pre": 0.00045900986178372036
+     },
+     "voltage": {
+      "env_pre": 0.0006974896060702792,
+      "phase_pre": 0.0003110895486521789,
+      "peakrel_pre": 0.00031316620482376735
+     }
+    },
+    "150kHz": {
+     "S0": {
+      "env_pre": 0.00012165174832098759,
+      "phase_pre": 0.0001332376494014849,
+      "peakrel_pre": 0.000422585782839032
+     },
+     "A0": {
+      "env_pre": 3.493539607421149e-05,
+      "phase_pre": 0.00010654564860145445,
+      "peakrel_pre": 0.0004846454390637698
+     },
+     "voltage": {
+      "env_pre": 0.00041745280546177845,
+      "phase_pre": 0.0003571760083336726,
+      "peakrel_pre": 0.0010528018570006349
+     }
+    },
+    "200kHz": {
+     "S0": {
+      "env_pre": 0.00020387642613564524,
+      "phase_pre": 0.000122645253757524,
+      "peakrel_pre": 0.0005516442699498339
+     },
+     "A0": {
+      "env_pre": 0.00017028992318649267,
+      "phase_pre": 8.000629609199605e-05,
+      "peakrel_pre": 0.0003107354050503677
+     },
+     "voltage": {
+      "env_pre": 0.0006447603966015676,
+      "phase_pre": 0.00037948150508737154,
+      "peakrel_pre": 0.001456522871700412
+     }
+    },
+    "250kHz": {
+     "S0": {
+      "env_pre": 0.000527311661043543,
+      "phase_pre": 6.853267955602614e-05,
+      "peakrel_pre": 0.0003725770505141534
+     },
+     "A0": {
+      "env_pre": 0.0005217555150384811,
+      "phase_pre": 3.8233901515418955e-05,
+      "peakrel_pre": 0.00027604390731302876
+     },
+     "voltage": {
+      "env_pre": 0.0015159107556750261,
+      "phase_pre": 0.00044460286459815376,
+      "peakrel_pre": 0.0011892853325797385
+     }
+    },
+    "270kHz": {
+     "S0": {
+      "env_pre": 0.0006838150796448354,
+      "phase_pre": 4.232230396325735e-05,
+      "peakrel_pre": 0.0004441652796495066
+     },
+     "A0": {
+      "env_pre": 0.0007441212410319171,
+      "phase_pre": 0.00010306058046218237,
+      "peakrel_pre": 0.0004224726073175421
+     },
+     "voltage": {
+      "env_pre": 0.0019675410228814656,
+      "phase_pre": 0.000530546036688384,
+      "peakrel_pre": 0.001217352928911773
+     }
+    },
+    "285kHz": {
+     "S0": {
+      "env_pre": 0.0008176655649193386,
+      "phase_pre": 5.242628684674163e-05,
+      "peakrel_pre": 0.0005559349104529675
+     },
+     "A0": {
+      "env_pre": 0.0009617289324991985,
+      "phase_pre": 0.00016886035456653063,
+      "peakrel_pre": 0.0006206352306989484
+     },
+     "voltage": {
+      "env_pre": 0.0024808750765147004,
+      "phase_pre": 0.0005604244388339306,
+      "peakrel_pre": 0.0013563990427764262
+     }
+    },
+    "300kHz": {
+     "S0": {
+      "env_pre": 0.0009781435112681705,
+      "phase_pre": 0.00011062217226521007,
+      "peakrel_pre": 0.0008414941605392976
+     },
+     "A0": {
+      "env_pre": 0.001225941958134156,
+      "phase_pre": 0.00024853266809768724,
+      "peakrel_pre": 0.0008735963129897336
+     },
+     "voltage": {
+      "env_pre": 0.004106017803624545,
+      "phase_pre": 0.0003191201521072289,
+      "peakrel_pre": 0.0018562768592706232
+     }
+    }
+   }
+  },
+  "ETA10": {
+   "vs_perfect": {
+    "all": {
+     "env_pre": 0.28819996152559385,
+     "phase_pre": 0.0331495850207809,
+     "peakrel_pre": 0.1542463761101453,
+     "env_full": 0.28800797164498293,
+     "peakrel_full": 0.25235442199438246
+    },
+    "S0": {
+     "env_pre": 0.13550757167331534,
+     "phase_pre": 0.009038422546343537,
+     "peakrel_pre": 0.07781984180104819,
+     "env_full": 0.137444183650025,
+     "peakrel_full": 0.08825197763773439
+    },
+    "A0": {
+     "env_pre": 0.15467293025548154,
+     "phase_pre": 0.01486825100623182,
+     "peakrel_pre": 0.09722862575085883,
+     "env_full": 0.1543487404681491,
+     "peakrel_full": 0.09722862575085883
+    },
+    "voltage": {
+     "env_pre": 0.28819996152559385,
+     "phase_pre": 0.0331495850207809,
+     "peakrel_pre": 0.1542463761101453,
+     "env_full": 0.28800797164498293,
+     "peakrel_full": 0.25235442199438246
+    },
+    "dip_270_285_env_pre": 0.2973728941537467,
+    "f50_env_full_frame_affected": 0.3078454122410914
+   },
+   "per_freq_vs_perfect": {
+    "50kHz": {
+     "S0": {
+      "env_pre": 0.14662714745244018,
+      "phase_pre": 0.0013545620244402395,
+      "peakrel_pre": 0.013637192068760727
+     },
+     "A0": {
+      "env_pre": 0.13821258301407954,
+      "phase_pre": 0.0015443958151131949,
+      "peakrel_pre": 0.1024861096846833
+     },
+     "voltage": {
+      "env_pre": 0.2996543790313948,
+      "phase_pre": 0.006712006512308181,
+      "peakrel_pre": 0.009058059389975746
+     }
+    },
+    "100kHz": {
+     "S0": {
+      "env_pre": 0.13550757167331534,
+      "phase_pre": 0.003236366874183459,
+      "peakrel_pre": 0.0465767040727991
+     },
+     "A0": {
+      "env_pre": 0.12057408452967691,
+      "phase_pre": 0.0023745509896861638,
+      "peakrel_pre": 0.09722862575085883
+     },
+     "voltage": {
+      "env_pre": 0.28819996152559385,
+      "phase_pre": 0.010195566841408701,
+      "peakrel_pre": 0.06111384482015954
+     }
+    },
+    "150kHz": {
+     "S0": {
+      "env_pre": 0.11745982525608853,
+      "phase_pre": 0.004099427158659318,
+      "peakrel_pre": 0.07695459361895172
+     },
+     "A0": {
+      "env_pre": 0.09170536502945861,
+      "phase_pre": 0.0033456642420095265,
+      "peakrel_pre": 0.06376539964015468
+     },
+     "voltage": {
+      "env_pre": 0.26890648151077673,
+      "phase_pre": 0.013636790883265141,
+      "peakrel_pre": 0.14422726694032598
+     }
+    },
+    "200kHz": {
+     "S0": {
+      "env_pre": 0.09060002947679155,
+      "phase_pre": 0.005251703142928358,
+      "peakrel_pre": 0.07781984180104819
+     },
+     "A0": {
+      "env_pre": 0.04459855325036373,
+      "phase_pre": 0.004796512603931479,
+      "peakrel_pre": 0.02521255083159512
+     },
+     "voltage": {
+      "env_pre": 0.2481257982623981,
+      "phase_pre": 0.018248765921147526,
+      "peakrel_pre": 0.1542463761101453
+     }
+    },
+    "250kHz": {
+     "S0": {
+      "env_pre": 0.05246632521171425,
+      "phase_pre": 0.006752856014339401,
+      "peakrel_pre": 0.045216629317396645
+     },
+     "A0": {
+      "env_pre": 0.03912374015533395,
+      "phase_pre": 0.008538639657648372,
+      "peakrel_pre": 0.025443967141793113
+     },
+     "voltage": {
+      "env_pre": 0.25382465790171704,
+      "phase_pre": 0.024890668251855486,
+      "peakrel_pre": 0.12176613362591501
+     }
+    },
+    "270kHz": {
+     "S0": {
+      "env_pre": 0.033208520616235145,
+      "phase_pre": 0.007571028072992435,
+      "peakrel_pre": 0.03732969312793026
+     },
+     "A0": {
+      "env_pre": 0.07825513129436795,
+      "phase_pre": 0.01057538731269523,
+      "peakrel_pre": 0.03787592989025475
+     },
+     "voltage": {
+      "env_pre": 0.2813175143480018,
+      "phase_pre": 0.024032754001961164,
+      "peakrel_pre": 0.12226263014433619
+     }
+    },
+    "285kHz": {
+     "S0": {
+      "env_pre": 0.019229878595515913,
+      "phase_pre": 0.008277073465167872,
+      "peakrel_pre": 0.03793762919690384
+     },
+     "A0": {
+      "env_pre": 0.11458040858739266,
+      "phase_pre": 0.012543603900699744,
+      "peakrel_pre": 0.05032395711389585
+     },
+     "voltage": {
+      "env_pre": 0.2973728941537467,
+      "phase_pre": 0.01712621140581426,
+      "peakrel_pre": 0.12517718525853058
+     }
+    },
+    "300kHz": {
+     "S0": {
+      "env_pre": 0.01944059092201317,
+      "phase_pre": 0.009038422546343537,
+      "peakrel_pre": 0.044464709081347656
+     },
+     "A0": {
+      "env_pre": 0.15467293025548154,
+      "phase_pre": 0.01486825100623182,
+      "peakrel_pre": 0.06304170717590067
+     },
+     "voltage": {
+      "env_pre": 0.21589082905452758,
+      "phase_pre": 0.0331495850207809,
+      "peakrel_pre": 0.1341336702921051
+     }
+    }
+   },
+   "dip_hz": 288890.8139657966,
+   "dip_shift_hz": 6250.041648298502,
+   "stable_dt_s": 6.816332211048413e-09,
+   "vs_T30": {
+    "all": {
+     "env_pre": 0.026422757300497295,
+     "phase_pre": 0.0034577137992958767,
+     "peakrel_pre": 0.014075322864885003,
+     "env_full": 0.027958847205357136,
+     "peakrel_full": 0.014569475208278287
+    },
+    "S0": {
+     "env_pre": 0.007937523777351067,
+     "phase_pre": 0.001030936544771041,
+     "peakrel_pre": 0.006532623221789328,
+     "env_full": 0.006949619605070893,
+     "peakrel_full": 0.006532623221789328
+    },
+    "A0": {
+     "env_pre": 0.009692374401759586,
+     "phase_pre": 0.001941464867246424,
+     "peakrel_pre": 0.006849393087841001,
+     "env_full": 0.009848117570529391,
+     "peakrel_full": 0.006849393087841001
+    },
+    "voltage": {
+     "env_pre": 0.026422757300497295,
+     "phase_pre": 0.0034577137992958767,
+     "peakrel_pre": 0.014075322864885003,
+     "env_full": 0.027958847205357136,
+     "peakrel_full": 0.014569475208278287
+    },
+    "dip_270_285_env_pre": 0.01582593360631312,
+    "f50_env_full_frame_affected": 0.0006484111643641277
+   },
+   "per_freq_vs_T30": {
+    "50kHz": {
+     "S0": {
+      "env_pre": 0.003333463188435568,
+      "phase_pre": 0.0004617426737610813,
+      "peakrel_pre": 0.00021705908698436936
+     },
+     "A0": {
+      "env_pre": 0.0013707442070089268,
+      "phase_pre": 0.00042531689484481843,
+      "peakrel_pre": 0.0018640284380978527
+     },
+     "voltage": {
+      "env_pre": 0.007115506680879697,
+      "phase_pre": 0.0016754514278871488,
+      "peakrel_pre": 0.0002530396913009236
+     }
+    },
+    "100kHz": {
+     "S0": {
+      "env_pre": 0.0027928392925668415,
+      "phase_pre": 0.0008809737018620208,
+      "peakrel_pre": 0.0013932925902288504
+     },
+     "A0": {
+      "env_pre": 0.0009350048077235008,
+      "phase_pre": 0.0007133468159920916,
+      "peakrel_pre": 0.0036666657900845836
+     },
+     "voltage": {
+      "env_pre": 0.005884938039101097,
+      "phase_pre": 0.002363879998891185,
+      "peakrel_pre": 0.002473532812529636
+     }
+    },
+    "150kHz": {
+     "S0": {
+      "env_pre": 0.0012498960168253119,
+      "phase_pre": 0.001030936544771041,
+      "peakrel_pre": 0.003360574965607179
+     },
+     "A0": {
+      "env_pre": 0.00024795017301077794,
+      "phase_pre": 0.0008402202992124505,
+      "peakrel_pre": 0.0038637587751149515
+     },
+     "voltage": {
+      "env_pre": 0.0033606268194390256,
+      "phase_pre": 0.002747674662000989,
+      "peakrel_pre": 0.008298834578426591
+     }
+    },
+    "200kHz": {
+     "S0": {
+      "env_pre": 0.0011065317753052148,
+      "phase_pre": 0.0009796721431746941,
+      "peakrel_pre": 0.004398753118881856
+     },
+     "A0": {
+      "env_pre": 0.0014020037443799342,
+      "phase_pre": 0.0006398585988184555,
+      "peakrel_pre": 0.002471829565871361
+     },
+     "voltage": {
+      "env_pre": 0.003502518932262831,
+      "phase_pre": 0.002961612990928125,
+      "peakrel_pre": 0.011435971751216516
+     }
+    },
+    "250kHz": {
+     "S0": {
+      "env_pre": 0.0037686112063880996,
+      "phase_pre": 0.000616260681870659,
+      "peakrel_pre": 0.002885518695842716
+     },
+     "A0": {
+      "env_pre": 0.004072664873625319,
+      "phase_pre": 0.00031916648864289217,
+      "peakrel_pre": 0.0022338795309394654
+     },
+     "voltage": {
+      "env_pre": 0.00906698941969549,
+      "phase_pre": 0.0034577137992958767,
+      "peakrel_pre": 0.00926325141239045
+     }
+    },
+    "270kHz": {
+     "S0": {
+      "env_pre": 0.005177043304931708,
+      "phase_pre": 0.00042117708052630726,
+      "peakrel_pre": 0.003421994595676858
+     },
+     "A0": {
+      "env_pre": 0.005841622760385095,
+      "phase_pre": 0.0008167318432674999,
+      "peakrel_pre": 0.0032870849891168913
+     },
+     "voltage": {
+      "env_pre": 0.011439830817928548,
+      "phase_pre": 0.003973228084644984,
+      "peakrel_pre": 0.0093956946713252
+     }
+    },
+    "285kHz": {
+     "S0": {
+      "env_pre": 0.00642662057838721,
+      "phase_pre": 0.0004102139280321199,
+      "peakrel_pre": 0.004322663837571624
+     },
+     "A0": {
+      "env_pre": 0.007581783988823219,
+      "phase_pre": 0.0013269780886392903,
+      "peakrel_pre": 0.004873894601387703
+     },
+     "voltage": {
+      "env_pre": 0.01582593360631312,
+      "phase_pre": 0.0038406161177968407,
+      "peakrel_pre": 0.010312281305261257
+     }
+    },
+    "300kHz": {
+     "S0": {
+      "env_pre": 0.007937523777351067,
+      "phase_pre": 0.0008437095158369859,
+      "peakrel_pre": 0.006532623221789328
+     },
+     "A0": {
+      "env_pre": 0.009692374401759586,
+      "phase_pre": 0.001941464867246424,
+      "peakrel_pre": 0.006849393087841001
+     },
+     "voltage": {
+      "env_pre": 0.026422757300497295,
+      "phase_pre": 0.001979233231758536,
+      "peakrel_pre": 0.014075322864885003
+     }
+    }
+   }
+  },
+  "COV80": {
+   "vs_perfect": {
+    "all": {
+     "env_pre": 0.6080011617082839,
+     "phase_pre": 0.0834867520089801,
+     "peakrel_pre": 0.3149187915461014,
+     "env_full": 0.8077901282881789,
+     "peakrel_full": 0.6183160909190724
+    },
+    "S0": {
+     "env_pre": 0.3337962327306028,
+     "phase_pre": 0.02552640101157605,
+     "peakrel_pre": 0.21022120196699617,
+     "env_full": 0.331218885666109,
+     "peakrel_full": 0.2110004629210514
+    },
+    "A0": {
+     "env_pre": 0.32249783278255456,
+     "phase_pre": 0.0316945358916189,
+     "peakrel_pre": 0.2607264293711961,
+     "env_full": 0.7051628200144943,
+     "peakrel_full": 0.2607264293711961
+    },
+    "voltage": {
+     "env_pre": 0.6080011617082839,
+     "phase_pre": 0.0834867520089801,
+     "peakrel_pre": 0.3149187915461014,
+     "env_full": 0.8077901282881789,
+     "peakrel_full": 0.6183160909190724
+    },
+    "dip_270_285_env_pre": 0.5883504543931606,
+    "f50_env_full_frame_affected": 0.631303942589147
+   },
+   "per_freq_vs_perfect": {
+    "50kHz": {
+     "S0": {
+      "env_pre": 0.3554798283110266,
+      "phase_pre": 0.005090841118614622,
+      "peakrel_pre": 0.03267445217626236
+     },
+     "A0": {
+      "env_pre": 0.34639654808303055,
+      "phase_pre": 0.0037183282481100246,
+      "peakrel_pre": 0.25521946756305847
+     },
+     "voltage": {
+      "env_pre": 0.631047363443892,
+      "phase_pre": 0.019371894742127964,
+      "peakrel_pre": 0.018975175192020657
+     }
+    },
+    "100kHz": {
+     "S0": {
+      "env_pre": 0.3337962327306028,
+      "phase_pre": 0.012551527264146952,
+      "peakrel_pre": 0.11216754824584227
+     },
+     "A0": {
+      "env_pre": 0.32249783278255456,
+      "phase_pre": 0.006308525732867793,
+      "peakrel_pre": 0.2607264293711961
+     },
+     "voltage": {
+      "env_pre": 0.6080011617082839,
+      "phase_pre": 0.026447006706799857,
+      "peakrel_pre": 0.13176075365034962
+     }
+    },
+    "150kHz": {
+     "S0": {
+      "env_pre": 0.2980946581184183,
+      "phase_pre": 0.0164842983999847,
+      "peakrel_pre": 0.18101576000376607
+     },
+     "A0": {
+      "env_pre": 0.29529595032535827,
+      "phase_pre": 0.006450594500292155,
+      "peakrel_pre": 0.2090392806201647
+     },
+     "voltage": {
+      "env_pre": 0.5700897982955206,
+      "phase_pre": 0.03450412077262237,
+      "peakrel_pre": 0.31475164300962527
+     }
+    },
+    "200kHz": {
+     "S0": {
+      "env_pre": 0.24988625421161378,
+      "phase_pre": 0.02057748884955724,
+      "peakrel_pre": 0.21022120196699617
+     },
+     "A0": {
+      "env_pre": 0.15283511799996116,
+      "phase_pre": 0.0316945358916189,
+      "peakrel_pre": 0.1548518923154799
+     },
+     "voltage": {
+      "env_pre": 0.5242473000536333,
+      "phase_pre": 0.0471429167884796,
+      "peakrel_pre": 0.3149187915461014
+     }
+    },
+    "250kHz": {
+     "S0": {
+      "env_pre": 0.18438434067144838,
+      "phase_pre": 0.023419802877676744,
+      "peakrel_pre": 0.18668343361622636
+     },
+     "A0": {
+      "env_pre": 0.1873951173889615,
+      "phase_pre": 0.019274083556776275,
+      "peakrel_pre": 0.1250993314800918
+     },
+     "voltage": {
+      "env_pre": 0.515713886034242,
+      "phase_pre": 0.06896344953326296,
+      "peakrel_pre": 0.24787005666355938
+     }
+    },
+    "270kHz": {
+     "S0": {
+      "env_pre": 0.14964621683979215,
+      "phase_pre": 0.024310245652859566,
+      "peakrel_pre": 0.1598822908521662
+     },
+     "A0": {
+      "env_pre": 0.1598658452294194,
+      "phase_pre": 0.026096916991976693,
+      "peakrel_pre": 0.11777483151969255
+     },
+     "voltage": {
+      "env_pre": 0.555028157310769,
+      "phase_pre": 0.07925238510588671,
+      "peakrel_pre": 0.24108334550695104
+     }
+    },
+    "285kHz": {
+     "S0": {
+      "env_pre": 0.11646545983928566,
+      "phase_pre": 0.02487075004086957,
+      "peakrel_pre": 0.13230046531492487
+     },
+     "A0": {
+      "env_pre": 0.15712333361513917,
+      "phase_pre": 0.028672507626785776,
+      "peakrel_pre": 0.11791969157153691
+     },
+     "voltage": {
+      "env_pre": 0.5883504543931606,
+      "phase_pre": 0.0915721996143686,
+      "peakrel_pre": 0.24047533885267125
+     }
+    },
+    "300kHz": {
+     "S0": {
+      "env_pre": 0.07372562491665992,
+      "phase_pre": 0.02552640101157605,
+      "peakrel_pre": 0.1263775744644977
+     },
+     "A0": {
+      "env_pre": 0.18577030620668689,
+      "phase_pre": 0.030053149606508615,
+      "peakrel_pre": 0.11910605360045835
+     },
+     "voltage": {
+      "env_pre": 0.4389316492640538,
+      "phase_pre": 0.0834867520089801,
+      "peakrel_pre": 0.24163631764950327
+     }
+    }
+   },
+   "dip_hz": 252779.46222007205,
+   "dip_shift_hz": -29861.31009742606,
+   "stable_dt_s": 6.606185864726155e-09,
+   "vs_T30": {
+    "all": {
+     "env_pre": 0.4462541956648735,
+     "phase_pre": 0.045917188056841036,
+     "peakrel_pre": 0.2281273748530515,
+     "env_full": 0.7258061754201196,
+     "peakrel_full": 0.4983310228132532
+    },
+    "S0": {
+     "env_pre": 0.2273804274977728,
+     "phase_pre": 0.01642402280061661,
+     "peakrel_pre": 0.1425107091938344,
+     "env_full": 0.32108341983149913,
+     "peakrel_full": 0.14307688212260597
+    },
+    "A0": {
+     "env_pre": 0.22892203070412342,
+     "phase_pre": 0.027910575464802783,
+     "peakrel_pre": 0.18980801808821224,
+     "env_full": 0.6004625496461352,
+     "peakrel_full": 0.18980801808821224
+    },
+    "voltage": {
+     "env_pre": 0.4462541956648735,
+     "phase_pre": 0.045917188056841036,
+     "peakrel_pre": 0.2281273748530515,
+     "env_full": 0.7258061754201196,
+     "peakrel_full": 0.4983310228132532
+    },
+    "dip_270_285_env_pre": 0.41020797647653057,
+    "f50_env_full_frame_affected": 0.467356471675859
+   },
+   "per_freq_vs_T30": {
+    "50kHz": {
+     "S0": {
+      "env_pre": 0.24233752697149102,
+      "phase_pre": 0.0033759980587963552,
+      "peakrel_pre": 0.018589539329269444
+     },
+     "A0": {
+      "env_pre": 0.24057913751559662,
+      "phase_pre": 0.0017552010382819985,
+      "peakrel_pre": 0.17721041823710343
+     },
+     "voltage": {
+      "env_pre": 0.46980877390920756,
+      "phase_pre": 0.011091510424311467,
+      "peakrel_pre": 0.013091413769340237
+     }
+    },
+    "100kHz": {
+     "S0": {
+      "env_pre": 0.2273804274977728,
+      "phase_pre": 0.00849471097845534,
+      "peakrel_pre": 0.06402347929073755
+     },
+     "A0": {
+      "env_pre": 0.22892203070412342,
+      "phase_pre": 0.003261973913406718,
+      "peakrel_pre": 0.18980801808821224
+     },
+     "voltage": {
+      "env_pre": 0.4462541956648735,
+      "phase_pre": 0.014149547370816364,
+      "peakrel_pre": 0.09334669152359913
+     }
+    },
+    "150kHz": {
+     "S0": {
+      "env_pre": 0.20396528511127315,
+      "phase_pre": 0.01145526589876617,
+      "peakrel_pre": 0.1019416106234278
+     },
+     "A0": {
+      "env_pre": 0.22408659428056588,
+      "phase_pre": 0.0031885814136641166,
+      "peakrel_pre": 0.16848601722656623
+     },
+     "voltage": {
+      "env_pre": 0.4104795387745813,
+      "phase_pre": 0.018289373833224765,
+      "peakrel_pre": 0.2281273748530515
+     }
+    },
+    "200kHz": {
+     "S0": {
+      "env_pre": 0.17582896166898174,
+      "phase_pre": 0.014507959749417742,
+      "peakrel_pre": 0.13248347665869592
+     },
+     "A0": {
+      "env_pre": 0.11384855034493731,
+      "phase_pre": 0.027910575464802783,
+      "peakrel_pre": 0.15934761144816809
+     },
+     "voltage": {
+      "env_pre": 0.3679341430502599,
+      "phase_pre": 0.02600413898572337,
+      "peakrel_pre": 0.21533311410562045
+     }
+    },
+    "250kHz": {
+     "S0": {
+      "env_pre": 0.14329828397367142,
+      "phase_pre": 0.01620017953105496,
+      "peakrel_pre": 0.1425107091938344
+     },
+     "A0": {
+      "env_pre": 0.17131339962870773,
+      "phase_pre": 0.016428601591265937,
+      "peakrel_pre": 0.14447724193561545
+     },
+     "voltage": {
+      "env_pre": 0.3547414800276107,
+      "phase_pre": 0.04147844541565927,
+      "peakrel_pre": 0.16746199975200293
+     }
+    },
+    "270kHz": {
+     "S0": {
+      "env_pre": 0.12758466375126004,
+      "phase_pre": 0.016405190832680154,
+      "peakrel_pre": 0.1363127956462255
+     },
+     "A0": {
+      "env_pre": 0.12678558391323413,
+      "phase_pre": 0.02341767805686232,
+      "peakrel_pre": 0.1344582365522489
+     },
+     "voltage": {
+      "env_pre": 0.38343623285320183,
+      "phase_pre": 0.04938743803568278,
+      "peakrel_pre": 0.15627795512484918
+     }
+    },
+    "285kHz": {
+     "S0": {
+      "env_pre": 0.11173773225815908,
+      "phase_pre": 0.016389885758998298,
+      "peakrel_pre": 0.12365295842453404
+     },
+     "A0": {
+      "env_pre": 0.1041839111383252,
+      "phase_pre": 0.024621307500761136,
+      "peakrel_pre": 0.13670366784785443
+     },
+     "voltage": {
+      "env_pre": 0.41020797647653057,
+      "phase_pre": 0.05006445337968291,
+      "peakrel_pre": 0.15241885912247272
+     }
+    },
+    "300kHz": {
+     "S0": {
+      "env_pre": 0.08895542252325744,
+      "phase_pre": 0.01642402280061661,
+      "peakrel_pre": 0.10334135147005984
+     },
+     "A0": {
+      "env_pre": 0.10836905627280341,
+      "phase_pre": 0.023644049936763837,
+      "peakrel_pre": 0.13622055500845381
+     },
+     "voltage": {
+      "env_pre": 0.28873173100634325,
+      "phase_pre": 0.045917188056841036,
+      "peakrel_pre": 0.1465517302985792
+     }
+    }
+   }
+  },
+  "PZTQ": {
+   "vs_perfect": {
+    "all": {
+     "env_pre": 0.29259229480199833,
+     "phase_pre": 0.033441925685351835,
+     "peakrel_pre": 0.15727770137383465,
+     "env_full": 0.2882831400912241,
+     "peakrel_full": 0.2528859974616525
+    },
+    "S0": {
+     "env_pre": 0.13839720006200829,
+     "phase_pre": 0.009298244824392688,
+     "peakrel_pre": 0.07840465711672141,
+     "env_full": 0.13759914857839575,
+     "peakrel_full": 0.08841278116973504
+    },
+    "A0": {
+     "env_pre": 0.15597927655581406,
+     "phase_pre": 0.01480822144846642,
+     "peakrel_pre": 0.0975260965345307,
+     "env_full": 0.15546633465178822,
+     "peakrel_full": 0.0975260965345307
+    },
+    "voltage": {
+     "env_pre": 0.29259229480199833,
+     "phase_pre": 0.033441925685351835,
+     "peakrel_pre": 0.15727770137383465,
+     "env_full": 0.2882831400912241,
+     "peakrel_full": 0.2528859974616525
+    },
+    "dip_270_285_env_pre": 0.3010434193018566,
+    "f50_env_full_frame_affected": 0.3079032529271138
+   },
+   "per_freq_vs_perfect": {
+    "50kHz": {
+     "S0": {
+      "env_pre": 0.1498043228091454,
+      "phase_pre": 0.001766098347806826,
+      "peakrel_pre": 0.013732208717185735
+     },
+     "A0": {
+      "env_pre": 0.13956440885285346,
+      "phase_pre": 0.0020313963053731135,
+      "peakrel_pre": 0.10278732784687468
+     },
+     "voltage": {
+      "env_pre": 0.3045501985082727,
+      "phase_pre": 0.008421317729103536,
+      "peakrel_pre": 0.009155948309900803
+     }
+    },
+    "100kHz": {
+     "S0": {
+      "env_pre": 0.13839720006200829,
+      "phase_pre": 0.004209279014672614,
+      "peakrel_pre": 0.04696415995184969
+     },
+     "A0": {
+      "env_pre": 0.12162398103233384,
+      "phase_pre": 0.0031700212338113772,
+      "peakrel_pre": 0.0975260965345307
+     },
+     "voltage": {
+      "env_pre": 0.29259229480199833,
+      "phase_pre": 0.012623367970747725,
+      "peakrel_pre": 0.061845551322323014
+     }
+    },
+    "150kHz": {
+     "S0": {
+      "env_pre": 0.1189489611270572,
+      "phase_pre": 0.0052494874503731725,
+      "peakrel_pre": 0.07752081075774479
+     },
+     "A0": {
+      "env_pre": 0.09215592243279554,
+      "phase_pre": 0.0042723261076164495,
+      "peakrel_pre": 0.0642846152509357
+     },
+     "voltage": {
+      "env_pre": 0.27121454436114895,
+      "phase_pre": 0.01648705369664223,
+      "peakrel_pre": 0.1462853277757333
+     }
+    },
+    "200kHz": {
+     "S0": {
+      "env_pre": 0.09071946831481549,
+      "phase_pre": 0.006413221996723708,
+      "peakrel_pre": 0.07840465711672141
+     },
+     "A0": {
+      "env_pre": 0.04460695097607524,
+      "phase_pre": 0.0051708358491054,
+      "peakrel_pre": 0.02631205778607639
+     },
+     "voltage": {
+      "env_pre": 0.24745813905927483,
+      "phase_pre": 0.02136367198415085,
+      "peakrel_pre": 0.15727770137383465
+     }
+    },
+    "250kHz": {
+     "S0": {
+      "env_pre": 0.050360264581996224,
+      "phase_pre": 0.0076458417407597005,
+      "peakrel_pre": 0.04552727725422619
+     },
+     "A0": {
+      "env_pre": 0.038041222756031494,
+      "phase_pre": 0.008674027807335404,
+      "peakrel_pre": 0.02649097720640408
+     },
+     "voltage": {
+      "env_pre": 0.24993103606146602,
+      "phase_pre": 0.028396871621359995,
+      "peakrel_pre": 0.12417686689682873
+     }
+    },
+    "270kHz": {
+     "S0": {
+      "env_pre": 0.02968757963764602,
+      "phase_pre": 0.008267723702778817,
+      "peakrel_pre": 0.037156999507946646
+     },
+     "A0": {
+      "env_pre": 0.07823931008966124,
+      "phase_pre": 0.01065126223708618,
+      "peakrel_pre": 0.03829293430952689
+     },
+     "voltage": {
+      "env_pre": 0.2785956444633684,
+      "phase_pre": 0.028089429987668252,
+      "peakrel_pre": 0.12450540730134577
+     }
+    },
+    "285kHz": {
+     "S0": {
+      "env_pre": 0.014764261855087151,
+      "phase_pre": 0.008772571611689232,
+      "peakrel_pre": 0.03762687898462799
+     },
+     "A0": {
+      "env_pre": 0.11506004569268366,
+      "phase_pre": 0.012553491874699976,
+      "peakrel_pre": 0.05055500982513392
+     },
+     "voltage": {
+      "env_pre": 0.3010434193018566,
+      "phase_pre": 0.01981140314257663,
+      "peakrel_pre": 0.1275280647326283
+     }
+    },
+    "300kHz": {
+     "S0": {
+      "env_pre": 0.018373019774201877,
+      "phase_pre": 0.009298244824392688,
+      "peakrel_pre": 0.044513221257955385
+     },
+     "A0": {
+      "env_pre": 0.15597927655581406,
+      "phase_pre": 0.01480822144846642,
+      "peakrel_pre": 0.0634249749045784
+     },
+     "voltage": {
+      "env_pre": 0.2287880360375694,
+      "phase_pre": 0.033441925685351835,
+      "peakrel_pre": 0.13696462015412852
+     }
+    }
+   },
+   "dip_hz": 289585.2630378298,
+   "dip_shift_hz": 6944.490720331669,
+   "stable_dt_s": 6.816332211048411e-09,
+   "vs_T30": {
+    "all": {
+     "env_pre": 0.0026920119099758067,
+     "phase_pre": 0.0008609290925024058,
+     "peakrel_pre": 0.0031533243670608334,
+     "env_full": 0.00405100406240486,
+     "peakrel_full": 0.0031533243670608334
+    },
+    "S0": {
+     "env_pre": 0.0014066143203807107,
+     "phase_pre": 0.00046742367276681195,
+     "peakrel_pre": 0.0031533243670608334,
+     "env_full": 0.0011050299167242364,
+     "peakrel_full": 0.0031533243670608334
+    },
+    "A0": {
+     "env_pre": 0.0011978943612279244,
+     "phase_pre": 0.0003232724475495295,
+     "peakrel_pre": 0.0012160079687460383,
+     "env_full": 0.0011952722357819504,
+     "peakrel_full": 0.0012160079687460383
+    },
+    "voltage": {
+     "env_pre": 0.0026920119099758067,
+     "phase_pre": 0.0008609290925024058,
+     "peakrel_pre": 0.0023237801477821876,
+     "env_full": 0.00405100406240486,
+     "peakrel_full": 0.0023237801477821876
+    },
+    "dip_270_285_env_pre": 0.0022639125009715224,
+    "f50_env_full_frame_affected": 8.395398896808855e-05
+   },
+   "per_freq_vs_T30": {
+    "50kHz": {
+     "S0": {
+      "env_pre": 0.0006100513499627056,
+      "phase_pre": 7.129401434695731e-05,
+      "peakrel_pre": 3.7656550324481115e-05
+     },
+     "A0": {
+      "env_pre": 0.00026158649655274213,
+      "phase_pre": 6.704447303543856e-05,
+      "peakrel_pre": 0.00030985988939353197
+     },
+     "voltage": {
+      "env_pre": 0.0005636185381186246,
+      "phase_pre": 6.360323424097469e-05,
+      "peakrel_pre": 1.571270927168077e-05
+     }
+    },
+    "100kHz": {
+     "S0": {
+      "env_pre": 0.0007799199120425044,
+      "phase_pre": 0.0001361606711041157,
+      "peakrel_pre": 0.00025854734931687526
+     },
+     "A0": {
+      "env_pre": 0.0003093723676107136,
+      "phase_pre": 0.00012325263176142488,
+      "peakrel_pre": 0.0006975366285268338
+     },
+     "voltage": {
+      "env_pre": 0.0006775039521969977,
+      "phase_pre": 9.277203359436318e-05,
+      "peakrel_pre": 0.0001449171390540667
+     }
+    },
+    "150kHz": {
+     "S0": {
+      "env_pre": 0.000820106619516112,
+      "phase_pre": 0.00020022576229081665,
+      "peakrel_pre": 0.0007858896310377211
+     },
+     "A0": {
+      "env_pre": 0.00040384280446671716,
+      "phase_pre": 0.0001716128741180613,
+      "peakrel_pre": 0.0008445019165876217
+     },
+     "voltage": {
+      "env_pre": 0.0007309950614917774,
+      "phase_pre": 0.00012230110038109429,
+      "peakrel_pre": 0.0005383535283386495
+     }
+    },
+    "200kHz": {
+     "S0": {
+      "env_pre": 0.000965845821830356,
+      "phase_pre": 0.00027507128017996375,
+      "peakrel_pre": 0.0014612359244888283
+     },
+     "A0": {
+      "env_pre": 0.0005504781185424989,
+      "phase_pre": 0.00023202036772723833,
+      "peakrel_pre": 0.000981440422659392
+     },
+     "voltage": {
+      "env_pre": 0.0006951068110871607,
+      "phase_pre": 0.00016692842161346154,
+      "peakrel_pre": 0.000823085045809888
+     }
+    },
+    "250kHz": {
+     "S0": {
+      "env_pre": 0.001159229748272749,
+      "phase_pre": 0.00036037803285952056,
+      "peakrel_pre": 0.002184262694767753
+     },
+     "A0": {
+      "env_pre": 0.0008025189705528432,
+      "phase_pre": 0.0002719601144642232,
+      "peakrel_pre": 0.0010930643829252316
+     },
+     "voltage": {
+      "env_pre": 0.0008646016297380946,
+      "phase_pre": 0.0002952119971786222,
+      "peakrel_pre": 0.0006963331304928671
+     }
+    },
+    "270kHz": {
+     "S0": {
+      "env_pre": 0.001236524035298903,
+      "phase_pre": 0.0004015582136207826,
+      "peakrel_pre": 0.002527089354610475
+     },
+     "A0": {
+      "env_pre": 0.0009414987560337136,
+      "phase_pre": 0.00029298833173051696,
+      "peakrel_pre": 0.001139486396917694
+     },
+     "voltage": {
+      "env_pre": 0.0016813709848878494,
+      "phase_pre": 0.00046147100624966975,
+      "peakrel_pre": 0.0010446059857401142
+     }
+    },
+    "285kHz": {
+     "S0": {
+      "env_pre": 0.0013312384098413386,
+      "phase_pre": 0.0004326627005507196,
+      "peakrel_pre": 0.0028097413911733673
+     },
+     "A0": {
+      "env_pre": 0.0010674829985640262,
+      "phase_pre": 0.0003073007328398124,
+      "peakrel_pre": 0.001173395208130897
+     },
+     "voltage": {
+      "env_pre": 0.0022639125009715224,
+      "phase_pre": 0.0006750484441931352,
+      "peakrel_pre": 0.0015177036996501057
+     }
+    },
+    "300kHz": {
+     "S0": {
+      "env_pre": 0.0014066143203807107,
+      "phase_pre": 0.00046742367276681195,
+      "peakrel_pre": 0.0031533243670608334
+     },
+     "A0": {
+      "env_pre": 0.0011978943612279244,
+      "phase_pre": 0.0003232724475495295,
+      "peakrel_pre": 0.0012160079687460383
+     },
+     "voltage": {
+      "env_pre": 0.0026920119099758067,
+      "phase_pre": 0.0008609290925024058,
+      "peakrel_pre": 0.0023237801477821876
+     }
+    }
+   }
+  },
+  "P": {
+   "dip_hz": 282640.7723174981,
+   "stable_dt_s": 6.933165088350133e-09
+  }
+ },
+ "refinement_nominal_bond": {
+  "C1-T30 vs T30": {
+   "all": {
+    "env_pre": 0.0017985272740134392,
+    "phase_pre": 0.00032738197773269853,
+    "peakrel_pre": 0.0016892006552791739,
+    "env_full": 0.0022139331036129008,
+    "peakrel_full": 0.0016892006552791739
+   },
+   "S0": {
+    "env_pre": 0.001199199972042999,
+    "phase_pre": 6.529517723951068e-05,
+    "peakrel_pre": 0.0006291997082277268,
+    "env_full": 0.001184009549760208,
+    "peakrel_full": 0.0006455947115687287
+   },
+   "A0": {
+    "env_pre": 0.0017985272740134392,
+    "phase_pre": 0.0001512181751661548,
+    "peakrel_pre": 0.0009578817790398565,
+    "env_full": 0.0017947127557614475,
+    "peakrel_full": 0.0009578817790398565
+   },
+   "voltage": {
+    "env_pre": 0.0017338944670821912,
+    "phase_pre": 0.00032738197773269853,
+    "peakrel_pre": 0.0016892006552791739,
+    "env_full": 0.0022139331036129008,
+    "peakrel_full": 0.0016892006552791739
+   },
+   "dip_270_285_env_pre": 0.002641123881680184,
+   "f50_env_full_frame_affected": 0.0017115174525734874
+  },
+  "T30 vs C3-T30": {
+   "all": {
+    "env_pre": 0.0002682877179153222,
+    "phase_pre": 4.774908229393244e-05,
+    "peakrel_pre": 0.00024704433350940757,
+    "env_full": 0.0003234291033338326,
+    "peakrel_full": 0.00024704433350940757
+   },
+   "S0": {
+    "env_pre": 0.00018616271496919797,
+    "phase_pre": 1.0036055953541012e-05,
+    "peakrel_pre": 9.744317315983328e-05,
+    "env_full": 0.00018339892808093535,
+    "peakrel_full": 0.00010000126088265256
+   },
+   "A0": {
+    "env_pre": 0.0002682877179153222,
+    "phase_pre": 2.2638105554908824e-05,
+    "peakrel_pre": 0.00014286344251172953,
+    "env_full": 0.0002677032700037923,
+    "peakrel_full": 0.00014286344251172953
+   },
+   "voltage": {
+    "env_pre": 0.00024396561823390592,
+    "phase_pre": 4.774908229393244e-05,
+    "peakrel_pre": 0.00024704433350940757,
+    "env_full": 0.0003234291033338326,
+    "peakrel_full": 0.00024704433350940757
+   },
+   "dip_270_285_env_pre": 0.00037708046954786236,
+   "f50_env_full_frame_affected": 0.0002416074002926408
+  },
+  "C1-T30 vs C3-T30": {
+   "all": {
+    "env_pre": 0.0020663320160627537,
+    "phase_pre": 0.0003750877523562911,
+    "peakrel_pre": 0.001936497431443192,
+    "env_full": 0.0025370117045574805,
+    "peakrel_full": 0.001936497431443192
+   },
+   "S0": {
+    "env_pre": 0.001385585747588322,
+    "phase_pre": 7.532995317904437e-05,
+    "peakrel_pre": 0.0007266343416031463,
+    "env_full": 0.001367621953362479,
+    "peakrel_full": 0.0007455874319655007
+   },
+   "A0": {
+    "env_pre": 0.0020663320160627537,
+    "phase_pre": 0.00017384294751103795,
+    "peakrel_pre": 0.0011009262149142365,
+    "env_full": 0.0020619334125323153,
+    "peakrel_full": 0.0011009262149142365
+   },
+   "voltage": {
+    "env_pre": 0.0019781285240681435,
+    "phase_pre": 0.0003750877523562911,
+    "peakrel_pre": 0.001936497431443192,
+    "env_full": 0.0025370117045574805,
+    "peakrel_full": 0.001936497431443192
+   },
+   "dip_270_285_env_pre": 0.003018910947661229,
+   "f50_env_full_frame_affected": 0.001953538226432162
+  }
+ },
+ "electrical": {
+  "config": {
+   "source_series_ohm": 50.0,
+   "load_capacitance_f": 1.15e-10,
+   "load_resistance_ohm": 1000000.0,
+   "file": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\.worktrees\\q5-spectral-qualification\\configs\\electrical-loading.json"
+  },
+  "table": {
+   "50kHz": {
+    "Z_actuator_ohm": [
+     1376.0985544005748,
+     -89.43380111577174
+    ],
+    "C_eff_actuator_nf": 2.313004559634676,
+    "Z_receiver_ohm": [
+     1375.1731622112773,
+     -89.54626345516326
+    ],
+    "C_eff_receiver_nf": 2.3146014824991177,
+    "source_factor": [
+     0.9989823995438013,
+     -2.080056496432054
+    ],
+    "receiver_factor": [
+     0.9526596622506621,
+     0.0535836661431052
+    ]
+   },
+   "100kHz": {
+    "Z_actuator_ohm": [
+     688.9142342872802,
+     -88.90993488376566
+    ],
+    "C_eff_actuator_nf": 2.3097952092866487,
+    "Z_receiver_ohm": [
+     689.9079583553731,
+     -89.1152171071937
+    ],
+    "C_eff_receiver_nf": 2.3066106792121905,
+    "source_factor": [
+     0.9960095035706891,
+     -4.144681752561518
+    ],
+    "receiver_factor": [
+     0.952512063706119,
+     -0.00436368901562073
+    ]
+   },
+   "150kHz": {
+    "Z_actuator_ohm": [
+     459.3377950484101,
+     -88.4860685207558
+    ],
+    "C_eff_actuator_nf": 2.309096972232762,
+    "Z_receiver_ohm": [
+     461.2186742414947,
+     -88.2979026998145
+    ],
+    "C_eff_receiver_nf": 2.299468321810403,
+    "source_factor": [
+     0.9913141916848065,
+     -6.192499712109661
+    ],
+    "receiver_factor": [
+     0.9523976089701739,
+     -0.055867886245224874
+    ]
+   },
+   "200kHz": {
+    "Z_actuator_ohm": [
+     344.56296812401996,
+     -88.1058263588042
+    ],
+    "C_eff_actuator_nf": 2.3082416386867357,
+    "Z_receiver_ohm": [
+     343.8869261681598,
+     -88.01491633249859
+    ],
+    "C_eff_receiver_nf": 2.3126551028844546,
+    "source_factor": [
+     0.9850184269042579,
+     -8.213333114364888
+    ],
+    "receiver_factor": [
+     0.9526717033299812,
+     -0.07520453051405612
+    ]
+   },
+   "250kHz": {
+    "Z_actuator_ohm": [
+     274.80601255334585,
+     -87.75270890543908
+    ],
+    "C_eff_actuator_nf": 2.3148179971846283,
+    "Z_receiver_ohm": [
+     274.14920153954046,
+     -87.98786423800134
+    ],
+    "C_eff_receiver_nf": 2.3207180521805695,
+    "source_factor": [
+     0.977122836105315,
+     -10.23275580399722
+    ],
+    "receiver_factor": [
+     0.9528317898021137,
+     -0.07997001698712977
+    ]
+   },
+   "283kHz": {
+    "Z_actuator_ohm": [
+     241.63946398679002,
+     -87.50856050211534
+    ],
+    "C_eff_actuator_nf": 2.3224211728905524,
+    "Z_receiver_ohm": [
+     241.66691976298674,
+     -87.08417735268227
+    ],
+    "C_eff_receiver_nf": 2.321345239528965,
+    "source_factor": [
+     0.9709170377960278,
+     -11.5786034376017
+    ],
+    "receiver_factor": [
+     0.9529011381329534,
+     -0.12423240063958106
+    ]
+   },
+   "300kHz": {
+    "Z_actuator_ohm": [
+     227.71293932915947,
+     -87.36860577421265
+    ],
+    "C_eff_actuator_nf": 2.327287818517506,
+    "Z_receiver_ohm": [
+     229.46355008128566,
+     -87.15837305620167
+    ],
+    "C_eff_receiver_nf": 2.30912758861517,
+    "source_factor": [
+     0.9674716169758328,
+     -12.251795290931385
+    ],
+    "receiver_factor": [
+     0.9526588411317831,
+     -0.12208965183328538
+    ]
+   }
+  },
+  "loaded_vs_ideal": {
+   "all": {
+    "env_pre": 0.0978245098371733,
+    "phase_pre": 0.03757734961982774,
+    "peakrel_pre": 0.21560282317032664,
+    "env_full": 0.08952601005874206,
+    "peakrel_full": 0.21560282317032664
+   },
+   "S0": {
+    "env_pre": 0.05783932652946565,
+    "phase_pre": 0.03430052167062948,
+    "peakrel_pre": 0.21560282317032664,
+    "env_full": 0.041350367768821304,
+    "peakrel_full": 0.21560282317032664
+   },
+   "A0": {
+    "env_pre": 0.039478184570837446,
+    "phase_pre": 0.03329750059352089,
+    "peakrel_pre": 0.10754344945180275,
+    "env_full": 0.039477801894629634,
+    "peakrel_full": 0.10754344945180275
+   },
+   "voltage": {
+    "env_pre": 0.0978245098371733,
+    "phase_pre": 0.03757734961982774,
+    "peakrel_pre": 0.11363361704928562,
+    "env_full": 0.08952601005874206,
+    "peakrel_full": 0.13195385454317313
+   },
+   "dip_270_285_env_pre": 0.08623420845996271,
+   "f50_env_full_frame_affected": 0.0485486856218486
+  },
+  "verification_vs_E1": {
+   "summary": {
+    "all": {
+     "env_pre": 0.00025885485979305965,
+     "phase_pre": 2.4253744432822074e-05,
+     "peakrel_pre": 0.0003331000463243921,
+     "env_full": 0.00046666345332265185,
+     "peakrel_full": 0.00039208140702249266
+    },
+    "S0": {
+     "env_pre": 6.131238889963828e-05,
+     "phase_pre": 5.5511546477656846e-06,
+     "peakrel_pre": 0.0001355798203302599,
+     "env_full": 0.00042944098604136234,
+     "peakrel_full": 0.0002828785945532933
+    },
+    "A0": {
+     "env_pre": 0.00025885485979305965,
+     "phase_pre": 2.4253744432822074e-05,
+     "peakrel_pre": 0.0003331000463243921,
+     "env_full": 0.00046666345332265185,
+     "peakrel_full": 0.00039208140702249266
+    },
+    "voltage": {
+     "env_pre": 9.205937548779408e-05,
+     "phase_pre": 1.195219298598699e-05,
+     "peakrel_pre": 7.767180741965006e-06,
+     "env_full": 1.2276920625036822e-05,
+     "peakrel_full": 1.188354525643646e-05
+    },
+    "dip_270_285_env_pre": 0.0001591135976454125,
+    "f50_env_full_frame_affected": 0.0001899482378283791
+   },
+   "per_freq": {
+    "50kHz": {
+     "S0": {
+      "env_pre": 3.6602824320306297e-06,
+      "phase_pre": 4.2311028711845424e-07,
+      "peakrel_pre": 4.502590577353254e-06
+     },
+     "A0": {
+      "env_pre": 3.343565384414397e-05,
+      "phase_pre": 2.2360017304496174e-06,
+      "peakrel_pre": 7.14496544278912e-05
+     },
+     "voltage": {
+      "env_pre": 0.00025580545836737905,
+      "phase_pre": 4.991734846464027e-05,
+      "peakrel_pre": 5.210940404089405e-06
+     }
+    },
+    "100kHz": {
+     "S0": {
+      "env_pre": 5.435358926150037e-06,
+      "phase_pre": 1.4244403248208342e-06,
+      "peakrel_pre": 1.382788735062305e-05
+     },
+     "A0": {
+      "env_pre": 7.618570257402522e-05,
+      "phase_pre": 8.024075766939814e-06,
+      "peakrel_pre": 0.0002212186704435653
+     },
+     "voltage": {
+      "env_pre": 9.205937548779408e-05,
+      "phase_pre": 1.195219298598699e-05,
+      "peakrel_pre": 7.661975578551122e-06
+     }
+    },
+    "150kHz": {
+     "S0": {
+      "env_pre": 1.2975225122904761e-05,
+      "phase_pre": 1.7540607384321877e-06,
+      "peakrel_pre": 4.606596566194836e-05
+     },
+     "A0": {
+      "env_pre": 0.00016804293363346877,
+      "phase_pre": 9.862931006999655e-06,
+      "peakrel_pre": 0.0003331000463243921
+     },
+     "voltage": {
+      "env_pre": 3.4359786965915605e-05,
+      "phase_pre": 3.169734151802871e-06,
+      "peakrel_pre": 7.767180741965006e-06
+     }
+    },
+    "200kHz": {
+     "S0": {
+      "env_pre": 2.1447824615059192e-05,
+      "phase_pre": 2.7245604844621157e-06,
+      "peakrel_pre": 8.42388716421378e-05
+     },
+     "A0": {
+      "env_pre": 0.00025885485979305965,
+      "phase_pre": 1.4909220362939995e-05,
+      "peakrel_pre": 0.0002744464868537051
+     },
+     "voltage": {
+      "env_pre": 5.9487704976337066e-06,
+      "phase_pre": 3.113319050364431e-06,
+      "peakrel_pre": 6.034362483795905e-06
+     }
+    },
+    "250kHz": {
+     "S0": {
+      "env_pre": 2.206857936333107e-05,
+      "phase_pre": 5.5511546477656846e-06,
+      "peakrel_pre": 9.004849535903011e-05
+     },
+     "A0": {
+      "env_pre": 0.00015871967219169373,
+      "phase_pre": 2.3154736671813685e-05,
+      "peakrel_pre": 0.00013901854451105948
+     },
+     "voltage": {
+      "env_pre": 1.51642167521493e-05,
+      "phase_pre": 6.607763207333148e-07,
+      "peakrel_pre": 4.7372237289663755e-06
+     }
+    },
+    "270kHz": {
+     "S0": {
+      "env_pre": 1.240335515884378e-05,
+      "phase_pre": 7.833986431012105e-06,
+      "peakrel_pre": 9.490328070722135e-05
+     },
+     "A0": {
+      "env_pre": 0.0001591135976454125,
+      "phase_pre": 1.1017495913873634e-05,
+      "peakrel_pre": 0.00010287917741742861
+     },
+     "voltage": {
+      "env_pre": 1.4344255298978535e-05,
+      "phase_pre": 9.103135136961638e-07,
+      "peakrel_pre": 4.34161180641378e-06
+     }
+    },
+    "285kHz": {
+     "S0": {
+      "env_pre": 3.487252297677984e-05,
+      "phase_pre": 7.3339895202509256e-06,
+      "peakrel_pre": 0.00011305172308789703
+     },
+     "A0": {
+      "env_pre": 0.00013980370102295068,
+      "phase_pre": 1.8545693977604443e-05,
+      "peakrel_pre": 9.675540341030676e-05
+     },
+     "voltage": {
+      "env_pre": 1.192600653299391e-05,
+      "phase_pre": 1.2522064171832392e-06,
+      "peakrel_pre": 4.009508336279147e-06
+     }
+    },
+    "300kHz": {
+     "S0": {
+      "env_pre": 6.131238889963828e-05,
+      "phase_pre": 4.579000011321097e-06,
+      "peakrel_pre": 0.0001355798203302599
+     },
+     "A0": {
+      "env_pre": 0.00011797363331663654,
+      "phase_pre": 2.4253744432822074e-05,
+      "peakrel_pre": 9.768300411552024e-05
+     },
+     "voltage": {
+      "env_pre": 7.593628895270508e-06,
+      "phase_pre": 1.364106883652649e-06,
+      "peakrel_pre": 3.7359415173570958e-06
+     }
+    }
+   }
+  }
+ },
+ "aluminum_damping": {
+  "eta": 0.0011728985154967763,
+  "log": {
+   "source": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\.worktrees\\q5-spectral-qualification\\configs\\pzt\\aluminum-damping-ono2022.json",
+   "per_wave": {
+    "longitudinal": 0.0011492430190429429,
+    "transverse": 0.0011965540119506096
+   },
+   "eta": 0.0011728985154967763,
+   "model": "narrowband_mass_proportional"
+  },
+  "E2-AL300": {
+   "fc": 300000.0,
+   "alpha": 2210.861615814628,
+   "matched_fc": {
+    "env_pre": 1.6502577769850085e-06,
+    "env_full": 8.64091289890749e-06,
+    "peakrel_full": 3.1264729700676903e-06
+   },
+   "all_fc_same_rate": {
+    "all": {
+     "env_pre": 4.1617246328370345e-06,
+     "phase_pre": 1.5470891710725608e-06,
+     "peakrel_pre": 7.5200707309031215e-06,
+     "env_full": 0.00014043251854188184,
+     "peakrel_full": 0.00011565361315938677
+    },
+    "S0": {
+     "env_pre": 1.0620135921568977e-06,
+     "phase_pre": 4.5941565898930536e-07,
+     "peakrel_pre": 2.952339045388237e-06,
+     "env_full": 0.00011324027045398792,
+     "peakrel_full": 6.821485277672004e-05
+    },
+    "A0": {
+     "env_pre": 2.2335505881670993e-06,
+     "phase_pre": 1.5470891710725608e-06,
+     "peakrel_pre": 7.5200707309031215e-06,
+     "env_full": 0.00014043251854188184,
+     "peakrel_full": 0.00011565361315938677
+    },
+    "voltage": {
+     "env_pre": 4.1617246328370345e-06,
+     "phase_pre": 6.376812475412406e-07,
+     "peakrel_pre": 3.8965632079122665e-06,
+     "env_full": 6.595121126862377e-06,
+     "peakrel_full": 7.300642559153571e-06
+    },
+    "dip_270_285_env_pre": 4.628429158934198e-06,
+    "f50_env_full_frame_affected": 0.0008292071550992844
+   },
+   "damped_vs_undamped": {
+    "all": {
+     "env_pre": 0.010554038616053116,
+     "phase_pre": 0.0005308382972320794,
+     "peakrel_pre": 0.007475923385670865,
+     "env_full": 0.010824036035272603,
+     "peakrel_full": 0.008700108955701481
+    },
+    "S0": {
+     "env_pre": 0.005531099091904553,
+     "phase_pre": 9.260262213707388e-05,
+     "peakrel_pre": 0.005567936972345822,
+     "env_full": 0.005809133890390717,
+     "peakrel_full": 0.005567936972345822
+    },
+    "A0": {
+     "env_pre": 0.010554038616053116,
+     "phase_pre": 7.50077580051181e-05,
+     "peakrel_pre": 0.007475923385670865,
+     "env_full": 0.010824036035272603,
+     "peakrel_full": 0.008700108955701481
+    },
+    "voltage": {
+     "env_pre": 0.005641715199422822,
+     "phase_pre": 0.0005308382972320794,
+     "peakrel_pre": 0.00459876925907835,
+     "env_full": 0.007999867986828007,
+     "peakrel_full": 0.007051165016947825
+    },
+    "dip_270_285_env_pre": 0.009060576955155013,
+    "f50_env_full_frame_affected": 0.01375702743225344
+   }
+  },
+  "E3-AL100": {
+   "fc": 100000.0,
+   "alpha": 736.9538719382093,
+   "matched_fc": {
+    "env_pre": 1.3671897432905304e-06,
+    "env_full": 3.865013233772608e-05,
+    "peakrel_full": 2.6715192628570637e-05
+   },
+   "all_fc_same_rate": {
+    "all": {
+     "env_pre": 1.3671897432905304e-06,
+     "phase_pre": 2.006981191657458e-07,
+     "peakrel_pre": 9.925998017753825e-07,
+     "env_full": 3.865013233772608e-05,
+     "peakrel_full": 2.6715192628570637e-05
+    },
+    "S0": {
+     "env_pre": 5.383811423466455e-07,
+     "phase_pre": 7.925198626101021e-08,
+     "peakrel_pre": 8.625610668358799e-07,
+     "env_full": 3.865013233772608e-05,
+     "peakrel_full": 2.317874217364748e-05
+    },
+    "A0": {
+     "env_pre": 6.180728794539933e-07,
+     "phase_pre": 1.7813966451155653e-07,
+     "peakrel_pre": 9.862432281425712e-07,
+     "env_full": 3.247691343835471e-05,
+     "peakrel_full": 2.6715192628570637e-05
+    },
+    "voltage": {
+     "env_pre": 1.3671897432905304e-06,
+     "phase_pre": 2.006981191657458e-07,
+     "peakrel_pre": 9.925998017753825e-07,
+     "env_full": 2.2384357313476153e-06,
+     "peakrel_full": 2.4021381966243636e-06
+    },
+    "dip_270_285_env_pre": 1.4030862332514774e-06,
+    "f50_env_full_frame_affected": 0.00028487305196066515
+   },
+   "damped_vs_undamped": {
+    "all": {
+     "env_pre": 0.0035314840936645107,
+     "phase_pre": 0.00017736390413912104,
+     "peakrel_pre": 0.002500979570457602,
+     "env_full": 0.003629712380644115,
+     "peakrel_full": 0.0029101884395757137
+    },
+    "S0": {
+     "env_pre": 0.0018471989825003178,
+     "phase_pre": 3.0828854839308305e-05,
+     "peakrel_pre": 0.0018594384224239224,
+     "env_full": 0.0019425993286702927,
+     "peakrel_full": 0.0018594384224239224
+    },
+    "A0": {
+     "env_pre": 0.0035314840936645107,
+     "phase_pre": 2.510252126656743e-05,
+     "peakrel_pre": 0.002500979570457602,
+     "env_full": 0.003629712380644115,
+     "peakrel_full": 0.0029101884395757137
+    },
+    "voltage": {
+     "env_pre": 0.0018852881731891724,
+     "phase_pre": 0.00017736390413912104,
+     "peakrel_pre": 0.0015365707618833408,
+     "env_full": 0.0026744544181619453,
+     "peakrel_full": 0.0023563713372157825
+    },
+    "dip_270_285_env_pre": 0.003029365310477461,
+    "f50_env_full_frame_affected": 0.00462442314815651
+   }
+  }
+ }
+}
