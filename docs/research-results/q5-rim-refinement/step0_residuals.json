@@ -1,0 +1,277 @@
+{
+ "full_disks": {
+  "actuator, C2 patch (2 in-rim rings, 2 out)": {
+   "fixed 50/64": {
+    "iterations": {
+     "potential": 50,
+     "mass": 64
+    },
+    "body_dofs": 14892,
+    "interior_potential": 2482,
+    "rows": [
+     {
+      "field": "random",
+      "potential": 3.7475465445310973e-16,
+      "mass_rhs_Ku": 5.893888832528062e-16,
+      "mass_rhs_u": 6.114895847323122e-16
+     },
+     {
+      "field": "sine over DOF index, 1.3 cycles",
+      "potential": 5.280339941322857e-16,
+      "mass_rhs_Ku": 5.498260649210081e-16,
+      "mass_rhs_u": 3.3331731743283377e-16
+     },
+     {
+      "field": "sine over DOF index, 3.9 cycles",
+      "potential": 5.085349738913652e-16,
+      "mass_rhs_Ku": 5.205836857145151e-16,
+      "mass_rhs_u": 3.27801488567407e-16
+     },
+     {
+      "field": "alternating sign",
+      "potential": 2.647422774213169e-16,
+      "mass_rhs_Ku": 5.748888541926418e-16,
+      "mass_rhs_u": 5.783804490770766e-16
+     }
+    ],
+    "max": {
+     "potential": 5.280339941322857e-16,
+     "mass": 6.114895847323122e-16
+    }
+   },
+   "auto": {
+    "iterations": {
+     "potential": 50,
+     "mass": 62
+    },
+    "body_dofs": 14892,
+    "interior_potential": 2482,
+    "rows": [
+     {
+      "field": "random",
+      "potential": 3.4577824337990826e-16,
+      "mass_rhs_Ku": 5.684940741930859e-16,
+      "mass_rhs_u": 6.16495842789103e-16
+     },
+     {
+      "field": "sine over DOF index, 1.3 cycles",
+      "potential": 5.573832821032074e-16,
+      "mass_rhs_Ku": 5.382450516681866e-16,
+      "mass_rhs_u": 3.3108283020202213e-16
+     },
+     {
+      "field": "sine over DOF index, 3.9 cycles",
+      "potential": 5.098358338659514e-16,
+      "mass_rhs_Ku": 5.138261588431022e-16,
+      "mass_rhs_u": 3.2895359588871003e-16
+     },
+     {
+      "field": "alternating sign",
+      "potential": 2.673285058145268e-16,
+      "mass_rhs_Ku": 5.689670501438598e-16,
+      "mass_rhs_u": 5.760661092731636e-16
+     }
+    ],
+    "max": {
+     "potential": 5.573832821032074e-16,
+     "mass": 6.16495842789103e-16
+    }
+   }
+  },
+  "receiver, C2 patch (1 in-rim ring, 2 out)": {
+   "fixed 50/64": {
+    "iterations": {
+     "potential": 50,
+     "mass": 64
+    },
+    "body_dofs": 10092,
+    "interior_potential": 1682,
+    "rows": [
+     {
+      "field": "random",
+      "potential": 3.427598092034709e-16,
+      "mass_rhs_Ku": 5.765625640486658e-16,
+      "mass_rhs_u": 6.220523020810423e-16
+     },
+     {
+      "field": "sine over DOF index, 1.3 cycles",
+      "potential": 5.227210375640453e-16,
+      "mass_rhs_Ku": 5.493912563485882e-16,
+      "mass_rhs_u": 3.304011414683105e-16
+     },
+     {
+      "field": "sine over DOF index, 3.9 cycles",
+      "potential": 5.578667111470792e-16,
+      "mass_rhs_Ku": 5.223301977589019e-16,
+      "mass_rhs_u": 3.347032952234936e-16
+     },
+     {
+      "field": "alternating sign",
+      "potential": 2.570550632615812e-16,
+      "mass_rhs_Ku": 5.996077840403451e-16,
+      "mass_rhs_u": 5.45191258840051e-16
+     }
+    ],
+    "max": {
+     "potential": 5.578667111470792e-16,
+     "mass": 6.220523020810423e-16
+    }
+   },
+   "auto": {
+    "iterations": {
+     "potential": 49,
+     "mass": 64
+    },
+    "body_dofs": 10092,
+    "interior_potential": 1682,
+    "rows": [
+     {
+      "field": "random",
+      "potential": 3.5446309699216017e-16,
+      "mass_rhs_Ku": 7.088659602848678e-16,
+      "mass_rhs_u": 6.302504919939026e-16
+     },
+     {
+      "field": "sine over DOF index, 1.3 cycles",
+      "potential": 5.263851893890297e-16,
+      "mass_rhs_Ku": 5.424164901154763e-16,
+      "mass_rhs_u": 3.262625318549694e-16
+     },
+     {
+      "field": "sine over DOF index, 3.9 cycles",
+      "potential": 5.460948722373033e-16,
+      "mass_rhs_Ku": 5.042831214776694e-16,
+      "mass_rhs_u": 3.387757324710668e-16
+     },
+     {
+      "field": "alternating sign",
+      "potential": 2.4875164800359573e-16,
+      "mass_rhs_Ku": 5.848228993814103e-16,
+      "mass_rhs_u": 5.267050272587359e-16
+     }
+    ],
+    "max": {
+     "potential": 5.460948722373033e-16,
+     "mass": 7.088659602848678e-16
+    }
+   }
+  },
+  "receiver, 2 in-rim rings (candidate for Step 5)": {
+   "fixed 50/64": {
+    "iterations": {
+     "potential": 50,
+     "mass": 64
+    },
+    "body_dofs": 14892,
+    "interior_potential": 2482,
+    "rows": [
+     {
+      "field": "random",
+      "potential": 3.4823966175801536e-16,
+      "mass_rhs_Ku": 6.165237777257112e-16,
+      "mass_rhs_u": 6.113964480515502e-16
+     },
+     {
+      "field": "sine over DOF index, 1.3 cycles",
+      "potential": 5.278511624197097e-16,
+      "mass_rhs_Ku": 5.372677699682038e-16,
+      "mass_rhs_u": 3.3166138391537744e-16
+     },
+     {
+      "field": "sine over DOF index, 3.9 cycles",
+      "potential": 5.076808040273314e-16,
+      "mass_rhs_Ku": 5.121817336949293e-16,
+      "mass_rhs_u": 3.2802753444355776e-16
+     },
+     {
+      "field": "alternating sign",
+      "potential": 2.677011390887013e-16,
+      "mass_rhs_Ku": 5.683605906709721e-16,
+      "mass_rhs_u": 5.858749408428188e-16
+     }
+    ],
+    "max": {
+     "potential": 5.278511624197097e-16,
+     "mass": 6.165237777257112e-16
+    }
+   },
+   "auto": {
+    "iterations": {
+     "potential": 50,
+     "mass": 62
+    },
+    "body_dofs": 14892,
+    "interior_potential": 2482,
+    "rows": [
+     {
+      "field": "random",
+      "potential": 3.6465319491716737e-16,
+      "mass_rhs_Ku": 6.149481803832147e-16,
+      "mass_rhs_u": 6.11479853504202e-16
+     },
+     {
+      "field": "sine over DOF index, 1.3 cycles",
+      "potential": 5.41144344601889e-16,
+      "mass_rhs_Ku": 5.257987341016479e-16,
+      "mass_rhs_u": 3.3174677728983346e-16
+     },
+     {
+      "field": "sine over DOF index, 3.9 cycles",
+      "potential": 5.031922800177374e-16,
+      "mass_rhs_Ku": 5.053814214320378e-16,
+      "mass_rhs_u": 3.289002497308838e-16
+     },
+     {
+      "field": "alternating sign",
+      "potential": 2.646666390161153e-16,
+      "mass_rhs_Ku": 5.709103300818628e-16,
+      "mass_rhs_u": 5.825554852829654e-16
+     }
+    ],
+    "max": {
+     "potential": 5.41144344601889e-16,
+     "mass": 6.149481803832147e-16
+    }
+   }
+  }
+ },
+ "c2_quarter_slab_run": {
+  "dofs": 1374072,
+  "dt_s": 6.584825e-09,
+  "steps": 6000,
+  "wall_s": 39.14750940003432,
+  "iterations": {
+   "potential": 50,
+   "mass": 64
+  },
+  "log": [
+   {
+    "step": 1000,
+    "potential": 3.1351658080001184e-16,
+    "mass": 5.988785028466118e-16
+   },
+   {
+    "step": 2000,
+    "potential": 3.438744342547956e-16,
+    "mass": 5.542368017368574e-16
+   },
+   {
+    "step": 3000,
+    "potential": 3.4256192655429697e-16,
+    "mass": 5.8887921094173925e-16
+   },
+   {
+    "step": 4000,
+    "potential": 3.1321078423633454e-16,
+    "mass": 6.13296966788943e-16
+   },
+   {
+    "step": 5000,
+    "potential": 2.9968719071721277e-16,
+    "mass": 5.764704210921367e-16
+   }
+  ],
+  "device_bytes": 307536896,
+  "rss_bytes": 863657984
+ }
+}

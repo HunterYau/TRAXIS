@@ -127,7 +127,8 @@ class _Csr:
 
 class BodyGroup:
     """All bodies as one block-diagonal sparse system; `xp` = numpy (CPU) or cupy (GPU)."""
-    def __init__(self, bodies, host_mass, xp):
+    def __init__(self, bodies, host_mass, xp, iterations=None):
+        """iterations: optional (potential, mass) CG counts; default None = computed at setup."""
         self.xp = xp; nb = len(bodies)
         self.K = sparse.block_diag([b.K for b in bodies], format='csr'); self.M = sparse.block_diag([b.M for b in bodies], format='csr')
         self.B = sparse.block_diag([b.B for b in bodies], format='csr'); self.BT = self.B.T.tocsr()
@@ -139,7 +140,8 @@ class BodyGroup:
         gmap = np.concatenate([b.gmap for b in bodies]); tied = np.concatenate([b.tied for b in bodies])
         dvec = np.zeros(N); dvec[tied] = host_mass[gmap[tied]]; self.dvec = dvec
         self.A_m = (sparse.diags(dvec)+self.M).tocsr(); self.dinv_m = 1/self.A_m.diagonal(); self.dinv_d = 1/self.D.diagonal()
-        self.it_m = _iterations(self.A_m, self.dinv_m); self.it_d = _iterations(self.D, self.dinv_d)
+        if iterations is None: self.it_m = _iterations(self.A_m, self.dinv_m); self.it_d = _iterations(self.D, self.dinv_d)
+        else: self.it_d, self.it_m = (int(i) for i in iterations)
         self.gmap = gmap; self.N = N; self.nd = self.D.shape[0]
         if xp is not np: self._gpu_setup()
 
@@ -189,13 +191,27 @@ class BodyGroup:
     # body-space interface
     def stiffness(self, u):
         if self.xp is np:
-            phi = _cg_cpu(self.D, self.BT@u, self.dinv_d, self.it_d)
+            self._last_d = self.BT@u; phi = _cg_cpu(self.D, self._last_d, self.dinv_d, self.it_d); self._last_phi = phi
             return self.K@u+self.B@phi+self.GT@(self.open*(self.G@u))
         self.u_in[...] = u; self.graphs['stiffness'].launch(); return self.f_out
 
     def mass_solve(self, r):
-        if self.xp is np: return _cg_cpu(self.A_m, r, self.dinv_m, self.it_m)
+        if self.xp is np:
+            self._last_r = r.copy(); self._last_a = _cg_cpu(self.A_m, r, self.dinv_m, self.it_m); return self._last_a
         self.r_in[...] = r; self.graphs['mass'].launch(); return self.w_m.x
+
+    def residuals(self):
+        """Relative residuals ||b - A x|| / ||b|| of the latest potential and mass solves (0 if b = 0)."""
+        xp = self.xp
+        if xp is np: pairs = [(self.D, self._last_d, self._last_phi), (self.A_m, self._last_r, self._last_a)]
+        else: pairs = [(self.D, self.bt, self.w_d.x), (self.A_m, self.r_in, self.w_m.x)]
+        out = []
+        for A, b, x in pairs:
+            if xp is np: res = b-A@x
+            else:
+                res = self.xp.empty(len(b)); self._mv('D' if A is self.D else 'A_m', x, res); res = b-res
+            nb = float(xp.sqrt((b*b).sum())); out.append(float(xp.sqrt((res*res).sum()))/nb if nb > 0 else 0.)
+        return dict(potential=out[0], mass=out[1])
 
     def mass_body(self, v):
         if self.xp is np: return self.M@v
@@ -212,11 +228,11 @@ class BodyGroup:
 
 class SparseCoupledSlab:
     """Global CD: host on the GPU (mapped-GLL kernel), bodies sparse on 'gpu' or 'cpu'."""
-    def __init__(self, base, fixed, bodies, eta_host, *, body_backend='gpu'):
+    def __init__(self, base, fixed, bodies, eta_host, *, body_backend='gpu', iterations=None):
         import cupy as cp
         self.cp = cp; self.st = base.stiffness.storage; nh = 3*self.st.ns; D = base.mass_diagonal
         self.nh = nh; self.backend = body_backend
-        self.group = BodyGroup(bodies, D, cp if body_backend == 'gpu' else np)
+        self.group = BodyGroup(bodies, D, cp if body_backend == 'gpu' else np, iterations)
         self.n = max([nh]+[b.next_dof for b in bodies]); self.Dinv = cp.asarray(np.r_[1/D, np.zeros(self.n-nh)])
         self.Dvec = cp.asarray(np.r_[D, np.zeros(self.n-nh)])
         eta = np.zeros(self.n); eta[:nh] = eta_host
@@ -256,8 +272,11 @@ class SparseCoupledSlab:
             v = w/cp.sqrt((w*w).sum())
         return 2/math.sqrt(1.02*lam)
 
-    def run(self, dt, signal_v, steps, *, actuator=0, receivers=(1,), probes=None, energy_every=0, damping=True):
-        cp = self.cp; n = self.n; c = cp.asarray(self.eta*dt/2 if damping else 0*self.eta)
+    def run(self, dt, signal_v, steps, *, actuator=0, receivers=(1,), probes=None, energy_every=0, damping=True,
+            residual_check_every=0, residual_limit=1e-12, log=print):
+        """residual_check_every > 0 (default 0 = off): every that many steps, log the CG residuals of the
+        step's potential and mass solves and stop (ArithmeticError) if either exceeds residual_limit."""
+        cp = self.cp; n = self.n; c = cp.asarray(self.eta*dt/2 if damping else 0*self.eta); self.residual_log = []
         u = cp.zeros(n); uo = cp.zeros(n); r = cp.empty(n)
         P = len(probes) if probes is not None else 0; pr = None if probes is None else cp.asarray(probes)
         ns = self.nh//3; disp = cp.zeros((steps, 3, P)); volt = cp.zeros((steps, len(receivers))); energy = []
@@ -273,5 +292,9 @@ class SparseCoupledSlab:
             if pr is not None:
                 for cc in range(3): disp[k, cc] = u[pr+cc*ns]
             if rec: volt[k] = self.voltages(u)[rec]
+            if residual_check_every and k and k % residual_check_every == 0:
+                res = self.group.residuals(); self.residual_log.append(dict(step=k, **res)); log(f'CG residuals at step {k}: {res}')
+                if max(res.values()) > residual_limit:
+                    raise ArithmeticError(f'CG residual {max(res.values()):.3e} > {residual_limit:.1e} at step {k}')
         cp.cuda.Device().synchronize()
         return SimpleNamespace(disp=cp.asnumpy(disp), volt=cp.asnumpy(volt), energy=np.array(energy))
