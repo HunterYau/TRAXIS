@@ -91,7 +91,7 @@ auto counts already stop at 1e-15 on random RHS, and the fixed counts are 1.25×
   right-hand sides.
 
 ## 9. Commit
-See the commit "Step 0: sparse PZT CG residual check" (hash in the reply).
+`c40a870` ("Step 0: sparse PZT CG residual check"); this line was added in a follow-up commit.
 
 ## 10. Recommendation
 Keep the fixed 50/64 counts. Turn on `residual_check_every=1000` in all later validation and full-plate runs: it costs
