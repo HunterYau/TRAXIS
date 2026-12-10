@@ -116,3 +116,9 @@ the step is the same 11.5 ns, below the consistent-mass limit of 21 ns.
   not A0 leakage.
 - Consistent-mass Q2 at 4.0 mm also fails the exact-Lamb S0 arrival check at 250 and 300 kHz (−0.059 and −0.155 T).
   Lumped-mass Q2 passes it.
+
+## Erratum (found in Step 2, `docs/q5-step2-free-edge.md`)
+
+**The problem.** The intact strips were built without the notch breakpoints (235/265 mm). At h = 2.0 mm (Q5-2.0-f2, Q4-2.0-f2, Q5-2.0-f1), the intact mesh therefore differs from the notch mesh on 200–300 mm, so "notch − intact" was not a same-mesh difference. At 2.5 mm the element edges coincide.
+
+**Its size.** Rerunning the intact strips on the notch mesh shows that the mismatch is ≤ 5.7e-5 of the defect-induced signal (≤ 1.3e-5 for Q5). **The Phase 3 verdicts are unaffected.**
