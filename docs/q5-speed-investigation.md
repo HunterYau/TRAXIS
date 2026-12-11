@@ -315,4 +315,4 @@ fixed per step.
 - Then the 1000-step H100 timing run (plan item 0) should time the production path and, if implemented, the fused and
   batched paths.
 
-**Commit:** recorded below after the commit.
+**Commit:** `07f942b` (script, report, results; hash recorded in a follow-up commit). Not pushed or merged.
