@@ -43,6 +43,7 @@ CASES = {
     'E1-LOAD': dict(cfg='C2', bond=T30, mode='circuit'),
     'E2-AL300': dict(cfg='C2', bond=T30, mode='alpha', fc=300e3),
     'E3-AL100': dict(cfg='C2', bond=T30, mode='alpha', fc=100e3),
+    'SM412-T30': dict(cfg='C2', bond=T30, material='sm412-fitted'),        # Step 5 prerequisite 3
 }
 
 
@@ -53,7 +54,7 @@ def build(case):
     from traxis.rim_patch import build_mesh, host_system
     from traxis.sparse_pzt import SparseCoupledSlab, build_body
     cfg = Q.CONFIGS[case['cfg']]; mesh = build_mesh(Q.L, cfg['h'], Q.TH, cfg['patches'])
-    hm, _ = plate_material(); pm, _ = pzt_material(); base, fixed, info = host_system(mesh, hm)
+    hm, _ = plate_material(); pm, _ = pzt_material(case.get('material')); base, fixed, info = host_system(mesh, hm)
     mode = case.get('mode', 'normal'); first = 3*len(mesh.points); bodies = []
     el = dict(normal=('voltage', 'open'), rxdrive=('voltage', 'voltage'), circuit=('voltage', 'voltage'), alpha=('voltage', 'open'))[mode]
     bk = case.get('bond')
@@ -81,6 +82,9 @@ def run_case(name):
         print(f"ESTIMATE {name}: {info['vector_dofs']:,} host + {slab.group.N:,} body DOFs, {STEPS} steps, dt {DT*1e9:.4f} ns "
               f"(stable {sdt*1e9:.4f} ns, ratio {DT/sdt:.3f}), ~{est:.0f} s, RAM < 1 GB, device < 2 GB", flush=True)
         if DT > .95*sdt: raise RuntimeError(f'{name}: dt above 0.95 x stable')
+        if 'material' in case:                                  # Step 5 rule: own coupled step x safety
+            from traxis.time_step import coupled_step
+            coupled_step(slab, DT, policy='raise')
         if est > LIMIT_S: raise RuntimeError(f'{name}: over the time limit')
         kw = dict(probes=probes, receivers=(1, 0), residual_check_every=1000, log=lambda s: None); extra = {}
         imp = np.zeros(STEPS); imp[0] = 1.

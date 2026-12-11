@@ -1,0 +1,619 @@
+{
+ "runs": {
+  "F-T30": {
+   "case": "F-T30",
+   "spec": {
+    "coverage": 1.0
+   },
+   "dt_s": 5.945469299481535e-09,
+   "steps": 10092,
+   "time_step": {
+    "stable_dt_s": 6.816028114159156e-09,
+    "stable_dt_iterations": {
+     "200": 6.818091606383742e-09,
+     "400": 6.816028114159156e-09
+    },
+    "safety": 0.9,
+    "limit_dt_s": 6.134425302743241e-09,
+    "requested_dt_s": null,
+    "policy": "adjust",
+    "action": "computed",
+    "dt_s": 6.134425302743241e-09
+   },
+   "wall_s": 184.5061131999828,
+   "max_cg_residual": 4.502964178791016e-16,
+   "dofs": 3492753,
+   "body_dofs": [
+    14892,
+    10092
+   ],
+   "bonds": [
+    {
+     "model": "zero-thickness springs (G/t shear, M/t normal) + lumped adhesive mass",
+     "material": "solid_salol",
+     "thickness_m": 3e-05,
+     "loss_factor": 0.02,
+     "damper": true,
+     "reference_frequency_hz": 175000.0,
+     "coverage_requested": 1.0,
+     "coverage_achieved": 1.0,
+     "void_kind": "edge",
+     "bonded_face_area_m2": 3.848451000647464e-05,
+     "bonded_nodes": 1241,
+     "face_nodes": 1241,
+     "spring_dofs": 3723,
+     "adhesive_mass_kg": 1.4200784192389142e-06,
+     "used": {
+      "thickness_m": {
+       "source": "override",
+       "value": 3e-05
+      },
+      "loss_factor": {
+       "source": "override",
+       "value": 0.02
+      },
+      "coverage_fraction": {
+       "source": "override",
+       "value": 1.0
+      }
+     }
+    },
+    {
+     "model": "zero-thickness springs (G/t shear, M/t normal) + lumped adhesive mass",
+     "material": "solid_salol",
+     "thickness_m": 3e-05,
+     "loss_factor": 0.02,
+     "damper": true,
+     "reference_frequency_hz": 175000.0,
+     "coverage_requested": 1.0,
+     "coverage_achieved": 1.0,
+     "void_kind": "edge",
+     "bonded_face_area_m2": 3.8484510006474647e-05,
+     "bonded_nodes": 841,
+     "face_nodes": 841,
+     "spring_dofs": 2523,
+     "adhesive_mass_kg": 1.4200784192389142e-06,
+     "used": {
+      "thickness_m": {
+       "source": "override",
+       "value": 3e-05
+      },
+      "loss_factor": {
+       "source": "override",
+       "value": 0.02
+      },
+      "coverage_fraction": {
+       "source": "override",
+       "value": 1.0
+      }
+     }
+    }
+   ],
+   "peak_rss_bytes": 1583894528,
+   "process_lifetime_peak_bytes": 1583894528,
+   "peak_cupy_pool_bytes": 927565312,
+   "peak_device_used_bytes": 2075656192,
+   "samples": 3166
+  },
+  "F-COV80-EDGE": {
+   "case": "F-COV80-EDGE",
+   "spec": {
+    "coverage": 0.8,
+    "void_kind": "edge"
+   },
+   "dt_s": 5.945469299481535e-09,
+   "steps": 10092,
+   "time_step": {
+    "stable_dt_s": 6.606076999423928e-09,
+    "stable_dt_iterations": {
+     "200": 6.6069410654330746e-09,
+     "400": 6.606076999423928e-09
+    },
+    "safety": 0.9,
+    "limit_dt_s": 5.945469299481535e-09,
+    "requested_dt_s": null,
+    "policy": "adjust",
+    "action": "computed",
+    "dt_s": 5.945469299481535e-09
+   },
+   "wall_s": 186.59062259993516,
+   "max_cg_residual": 7.839546950094268e-16,
+   "dofs": 3492753,
+   "body_dofs": [
+    14892,
+    10092
+   ],
+   "bonds": [
+    {
+     "model": "zero-thickness springs (G/t shear, M/t normal) + lumped adhesive mass",
+     "material": "solid_salol",
+     "thickness_m": 3e-05,
+     "loss_factor": 0.02,
+     "damper": true,
+     "reference_frequency_hz": 175000.0,
+     "coverage_requested": 0.8,
+     "coverage_achieved": 0.7716462214232969,
+     "void_kind": "edge",
+     "bonded_face_area_m2": 3.848451000647464e-05,
+     "bonded_nodes": 1001,
+     "face_nodes": 1241,
+     "spring_dofs": 3003,
+     "adhesive_mass_kg": 1.0957981463304767e-06,
+     "used": {
+      "thickness_m": {
+       "source": "override",
+       "value": 3e-05
+      },
+      "loss_factor": {
+       "source": "override",
+       "value": 0.02
+      },
+      "coverage_fraction": {
+       "source": "override",
+       "value": 0.8
+      }
+     }
+    },
+    {
+     "model": "zero-thickness springs (G/t shear, M/t normal) + lumped adhesive mass",
+     "material": "solid_salol",
+     "thickness_m": 3e-05,
+     "loss_factor": 0.02,
+     "damper": true,
+     "reference_frequency_hz": 175000.0,
+     "coverage_requested": 0.8,
+     "coverage_achieved": 0.7945361402985877,
+     "void_kind": "edge",
+     "bonded_face_area_m2": 3.8484510006474647e-05,
+     "bonded_nodes": 681,
+     "face_nodes": 841,
+     "spring_dofs": 2043,
+     "adhesive_mass_kg": 1.1283036261434068e-06,
+     "used": {
+      "thickness_m": {
+       "source": "override",
+       "value": 3e-05
+      },
+      "loss_factor": {
+       "source": "override",
+       "value": 0.02
+      },
+      "coverage_fraction": {
+       "source": "override",
+       "value": 0.8
+      }
+     }
+    }
+   ],
+   "peak_rss_bytes": 1595019264,
+   "process_lifetime_peak_bytes": 1595019264,
+   "peak_cupy_pool_bytes": 927455232,
+   "peak_device_used_bytes": 2075656192,
+   "samples": 3134
+  },
+  "F-COV80-PATCH": {
+   "case": "F-COV80-PATCH",
+   "spec": {
+    "coverage": 0.8,
+    "void_kind": "patch"
+   },
+   "dt_s": 5.945469299481535e-09,
+   "steps": 10092,
+   "time_step": {
+    "stable_dt_s": 6.613399714784583e-09,
+    "stable_dt_iterations": {
+     "200": 6.613434827448149e-09,
+     "400": 6.613399714784583e-09
+    },
+    "safety": 0.9,
+    "limit_dt_s": 5.9520597433061246e-09,
+    "requested_dt_s": null,
+    "policy": "adjust",
+    "action": "computed",
+    "dt_s": 5.9520597433061246e-09
+   },
+   "wall_s": 187.16275850008242,
+   "max_cg_residual": 7.810466877599687e-16,
+   "dofs": 3492753,
+   "body_dofs": [
+    14892,
+    10092
+   ],
+   "bonds": [
+    {
+     "model": "zero-thickness springs (G/t shear, M/t normal) + lumped adhesive mass",
+     "material": "solid_salol",
+     "thickness_m": 3e-05,
+     "loss_factor": 0.02,
+     "damper": true,
+     "reference_frequency_hz": 175000.0,
+     "coverage_requested": 0.8,
+     "coverage_achieved": 0.7969657496203277,
+     "void_kind": "patch",
+     "bonded_face_area_m2": 3.848451000647464e-05,
+     "bonded_nodes": 954,
+     "face_nodes": 1241,
+     "spring_dofs": 2862,
+     "adhesive_mass_kg": 1.131753861908391e-06,
+     "used": {
+      "thickness_m": {
+       "source": "override",
+       "value": 3e-05
+      },
+      "loss_factor": {
+       "source": "override",
+       "value": 0.02
+      },
+      "coverage_fraction": {
+       "source": "override",
+       "value": 0.8
+      }
+     }
+    },
+    {
+     "model": "zero-thickness springs (G/t shear, M/t normal) + lumped adhesive mass",
+     "material": "solid_salol",
+     "thickness_m": 3e-05,
+     "loss_factor": 0.02,
+     "damper": true,
+     "reference_frequency_hz": 175000.0,
+     "coverage_requested": 0.8,
+     "coverage_achieved": 0.7962762450692636,
+     "void_kind": "patch",
+     "bonded_face_area_m2": 3.8484510006474647e-05,
+     "bonded_nodes": 579,
+     "face_nodes": 841,
+     "spring_dofs": 1737,
+     "adhesive_mass_kg": 1.1307747113754583e-06,
+     "used": {
+      "thickness_m": {
+       "source": "override",
+       "value": 3e-05
+      },
+      "loss_factor": {
+       "source": "override",
+       "value": 0.02
+      },
+      "coverage_fraction": {
+       "source": "override",
+       "value": 0.8
+      }
+     }
+    }
+   ],
+   "peak_rss_bytes": 1596190720,
+   "process_lifetime_peak_bytes": 1596190720,
+   "peak_cupy_pool_bytes": 927413248,
+   "peak_device_used_bytes": 2075656192,
+   "samples": 3130
+  },
+  "F-COV90-PATCH": {
+   "case": "F-COV90-PATCH",
+   "spec": {
+    "coverage": 0.9,
+    "void_kind": "patch"
+   },
+   "dt_s": 5.945469299481535e-09,
+   "steps": 10092,
+   "time_step": {
+    "stable_dt_s": 6.629412036098322e-09,
+    "stable_dt_iterations": {
+     "200": 6.629453507149786e-09,
+     "400": 6.629412036098322e-09
+    },
+    "safety": 0.9,
+    "limit_dt_s": 5.96647083248849e-09,
+    "requested_dt_s": null,
+    "policy": "adjust",
+    "action": "computed",
+    "dt_s": 5.96647083248849e-09
+   },
+   "wall_s": 186.9358499001246,
+   "max_cg_residual": 8.265530732827486e-16,
+   "dofs": 3492753,
+   "body_dofs": [
+    14892,
+    10092
+   ],
+   "bonds": [
+    {
+     "model": "zero-thickness springs (G/t shear, M/t normal) + lumped adhesive mass",
+     "material": "solid_salol",
+     "thickness_m": 3e-05,
+     "loss_factor": 0.02,
+     "damper": true,
+     "reference_frequency_hz": 175000.0,
+     "coverage_requested": 0.9,
+     "coverage_achieved": 0.9002302480859473,
+     "void_kind": "patch",
+     "bonded_face_area_m2": 3.848451000647464e-05,
+     "bonded_nodes": 1102,
+     "face_nodes": 1241,
+     "spring_dofs": 3306,
+     "adhesive_mass_kg": 1.2783975476529474e-06,
+     "used": {
+      "thickness_m": {
+       "source": "override",
+       "value": 3e-05
+      },
+      "loss_factor": {
+       "source": "override",
+       "value": 0.02
+      },
+      "coverage_fraction": {
+       "source": "override",
+       "value": 0.9
+      }
+     }
+    },
+    {
+     "model": "zero-thickness springs (G/t shear, M/t normal) + lumped adhesive mass",
+     "material": "solid_salol",
+     "thickness_m": 3e-05,
+     "loss_factor": 0.02,
+     "damper": true,
+     "reference_frequency_hz": 175000.0,
+     "coverage_requested": 0.9,
+     "coverage_achieved": 0.900266810213316,
+     "void_kind": "patch",
+     "bonded_face_area_m2": 3.8484510006474647e-05,
+     "bonded_nodes": 719,
+     "face_nodes": 841,
+     "spring_dofs": 2157,
+     "adhesive_mass_kg": 1.278449468740986e-06,
+     "used": {
+      "thickness_m": {
+       "source": "override",
+       "value": 3e-05
+      },
+      "loss_factor": {
+       "source": "override",
+       "value": 0.02
+      },
+      "coverage_fraction": {
+       "source": "override",
+       "value": 0.9
+      }
+     }
+    }
+   ],
+   "peak_rss_bytes": 1581514752,
+   "process_lifetime_peak_bytes": 1596190720,
+   "peak_cupy_pool_bytes": 927492608,
+   "peak_device_used_bytes": 2075656192,
+   "samples": 3150
+  }
+ },
+ "cases": {
+  "F-COV80-EDGE": {
+   "S0": {
+    "env_pre": 0.2374815781827209,
+    "phase_pre": 0.03412501187876027,
+    "peakrel_pre": 0.14003597559134823,
+    "env_full": 0.2969992199426454
+   },
+   "A0": {
+    "env_pre": 0.2306162773342047,
+    "phase_pre": 0.023532271110248266,
+    "peakrel_pre": 0.16703943612115119,
+    "env_full": 0.5010657128267526
+   },
+   "receiver": {
+    "env_pre": 0.45265690383809637,
+    "phase_pre": 0.04073717501799227,
+    "peakrel_pre": 0.15704992610652094,
+    "env_full": 0.5424048226812963
+   },
+   "receiver_per_freq": {
+    "50kHz": {
+     "env_pre": 0.4599081283845916,
+     "peakrel_pre": 0.0060323091182140865
+    },
+    "100kHz": {
+     "env_pre": 0.45265690383809637,
+     "peakrel_pre": 0.0396215042395941
+    },
+    "150kHz": {
+     "env_pre": 0.4297247960505492,
+     "peakrel_pre": 0.09292364595533462
+    },
+    "200kHz": {
+     "env_pre": 0.4060687194725022,
+     "peakrel_pre": 0.15083645015301475
+    },
+    "250kHz": {
+     "env_pre": 0.35753184497817664,
+     "peakrel_pre": 0.15704992610652094
+    },
+    "270kHz": {
+     "env_pre": 0.3137999247126031,
+     "peakrel_pre": 0.15182177513490658
+    },
+    "285kHz": {
+     "env_pre": 0.26166667776254027,
+     "peakrel_pre": 0.1483213970556887
+    },
+    "300kHz": {
+     "env_pre": 0.19330634154320878,
+     "peakrel_pre": 0.1418299873720849
+    }
+   },
+   "receiver_spectrum_ratio": {
+    "50kHz": 0.530994835980184,
+    "100kHz": 0.5251749996186376,
+    "150kHz": 0.5347378131659472,
+    "200kHz": 0.770786683208538,
+    "250kHz": 0.8817582603513743,
+    "300kHz": 1.8755613914213105
+   },
+   "coverage_achieved": [
+    0.7716462214232969,
+    0.7945361402985877
+   ]
+  },
+  "F-COV80-PATCH": {
+   "S0": {
+    "env_pre": 0.16358526057573547,
+    "phase_pre": 0.008213474374843559,
+    "peakrel_pre": 0.2847730474108844,
+    "env_full": 0.47243573979723885
+   },
+   "A0": {
+    "env_pre": 0.037164217560667547,
+    "phase_pre": 0.010033608398479733,
+    "peakrel_pre": 0.03965207564961772,
+    "env_full": 0.17506139041994176
+   },
+   "receiver": {
+    "env_pre": 0.27267815031987336,
+    "phase_pre": 0.04148178731135594,
+    "peakrel_pre": 0.3394904855628844,
+    "env_full": 0.5752377702895245
+   },
+   "receiver_per_freq": {
+    "50kHz": {
+     "env_pre": 0.06050501934770374,
+     "peakrel_pre": 0.0005308104121199924
+    },
+    "100kHz": {
+     "env_pre": 0.0565972542057374,
+     "peakrel_pre": 0.004420771773112958
+    },
+    "150kHz": {
+     "env_pre": 0.06270295487346254,
+     "peakrel_pre": 0.004079864322471744
+    },
+    "200kHz": {
+     "env_pre": 0.08330022857966685,
+     "peakrel_pre": 0.018299201986787646
+    },
+    "250kHz": {
+     "env_pre": 0.134783044469368,
+     "peakrel_pre": 0.12058729500703545
+    },
+    "270kHz": {
+     "env_pre": 0.17765453091202993,
+     "peakrel_pre": 0.19558246857369593
+    },
+    "285kHz": {
+     "env_pre": 0.2171527614609422,
+     "peakrel_pre": 0.262604241006962
+    },
+    "300kHz": {
+     "env_pre": 0.27267815031987336,
+     "peakrel_pre": 0.3394904855628844
+    }
+   },
+   "receiver_spectrum_ratio": {
+    "50kHz": 1.0038470182602537,
+    "100kHz": 0.8269346875471145,
+    "150kHz": 0.9337481840575373,
+    "200kHz": 1.0818103512393136,
+    "250kHz": 1.276585275320708,
+    "300kHz": 1.3416376199022149
+   },
+   "coverage_achieved": [
+    0.7969657496203277,
+    0.7962762450692636
+   ],
+   "voids": [
+    {
+     "centre_m": [
+      0.0013176501843332714,
+      -0.0004238902492602173
+     ],
+     "void_radius_m": 0.0015652475842498526
+    },
+    {
+     "centre_m": [
+      -0.0002968633040692121,
+      0.0009440107118845245
+     ],
+     "void_radius_m": 0.0015652475842498526
+    }
+   ]
+  },
+  "F-COV90-PATCH": {
+   "S0": {
+    "env_pre": 0.06037274352304691,
+    "phase_pre": 0.0028120823554113974,
+    "peakrel_pre": 0.07812025003040339,
+    "env_full": 0.1159747525879527
+   },
+   "A0": {
+    "env_pre": 0.03534626483325933,
+    "phase_pre": 0.009325889301024076,
+    "peakrel_pre": 0.048980685746223496,
+    "env_full": 0.2062069927630876
+   },
+   "receiver": {
+    "env_pre": 0.08529098229215161,
+    "phase_pre": 0.02174564858309034,
+    "peakrel_pre": 0.15689472135053098,
+    "env_full": 0.635444000835185
+   },
+   "receiver_per_freq": {
+    "50kHz": {
+     "env_pre": 0.02271694214114048,
+     "peakrel_pre": 8.644021729290388e-05
+    },
+    "100kHz": {
+     "env_pre": 0.020594066693489378,
+     "peakrel_pre": 0.0016394142498630895
+    },
+    "150kHz": {
+     "env_pre": 0.02073839982863896,
+     "peakrel_pre": 0.0037879515431928973
+    },
+    "200kHz": {
+     "env_pre": 0.027182879144463715,
+     "peakrel_pre": 0.005171676169629155
+    },
+    "250kHz": {
+     "env_pre": 0.04161542806481651,
+     "peakrel_pre": 0.04855849218678615
+    },
+    "270kHz": {
+     "env_pre": 0.05411118731052254,
+     "peakrel_pre": 0.08505925348527846
+    },
+    "285kHz": {
+     "env_pre": 0.06573439095433906,
+     "peakrel_pre": 0.11737950180711346
+    },
+    "300kHz": {
+     "env_pre": 0.08529098229215161,
+     "peakrel_pre": 0.15689472135053098
+    }
+   },
+   "receiver_spectrum_ratio": {
+    "50kHz": 1.0026574253008957,
+    "100kHz": 0.9844017354353566,
+    "150kHz": 1.0399043678275266,
+    "200kHz": 1.0523239965767193,
+    "250kHz": 1.1438676843050408,
+    "300kHz": 0.5369798072673718
+   },
+   "coverage_achieved": [
+    0.9002302480859473,
+    0.900266810213316
+   ],
+   "voids": [
+    {
+     "centre_m": [
+      0.001629874763227498,
+      -0.0005243334140290277
+     ],
+     "void_radius_m": 0.0011067971810589327
+    },
+    {
+     "centre_m": [
+      -0.000367206723896576,
+      0.0011676993285555152
+     ],
+     "void_radius_m": 0.0011067971810589327
+    }
+   ]
+  }
+ }
+}

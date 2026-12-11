@@ -10,6 +10,8 @@ Helpers turn a sample into model inputs:
     pzt_geometry(sample, center, thickness)  DiskGeometry at the sampled position / radius
     bond(sample, **kw)                       conforming_bond.load_bond with the sampled thickness / loss / coverage
     recess(sample, base)                     recess dict + interface_z = sampled depth (floor on the layer boundary)
+    time_step(sample, slab, requested_dt)    the sample's own coupled stable step x safety (traxis.time_step); stored
+                                             in the sample as dt_s / time_step
 """
 import json
 import math
@@ -89,3 +91,14 @@ def recess(sample, base):
     r = dict(base); r['depth'] = sample['recess_depth_m']; r['R'] = sample['recess_diameter_m']/2
     if not r['R'] < r['P']: raise ValueError('sampled recess radius reaches the patch boundary')
     return r, r['depth']
+
+
+def time_step(sample, slab, requested_dt=None, randomizer=None, policy='adjust', **kw):
+    """Coupled stable step of this sample's assembled operator (bond included) times the configured safety factor;
+    a requested dt above it is lowered ('adjust') or rejected ('raise'). Stores dt_s and the report in the sample."""
+    from traxis.time_step import coupled_step
+    safety = kw.pop('safety', None)
+    if safety is None and randomizer is not None: safety = randomizer.config.get('time_step_safety_factor')
+    dt, rep = coupled_step(slab, requested_dt, safety=safety, policy=policy, **kw)
+    sample['dt_s'] = dt; sample['time_step'] = rep
+    return dt

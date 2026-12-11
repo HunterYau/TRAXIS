@@ -11,6 +11,7 @@ K_s = K + B D^-1 B' (short-circuit, interior potential condensed) is applied thr
 python -m examples.q5_step4_datasheet
 """
 import json
+import sys
 import math
 import time
 from pathlib import Path
@@ -67,8 +68,10 @@ def modes(b, f_shift=150e3, k=60, open_circuit=False):
 def main():
     from traxis.material_config import pzt_material
     from traxis.peak_monitor import PeakMonitor
-    pm, log = pzt_material(); spec = json.loads(Path('configs/pzt/steminc-smd07t02s412.json').read_text()); res = dict(material=log, cases={})
-    for n_in, zo in ((2, 3), (3, 3), (2, 5)):
+    name = sys.argv[1] if len(sys.argv) > 1 else None
+    pm, log = pzt_material(name); spec = json.loads(Path('configs/pzt/steminc-smd07t02s412.json').read_text()); res = dict(material=log, cases={})
+    meshes = [tuple(int(x) for x in m.split('x')) for m in sys.argv[2].split(',')] if len(sys.argv) > 2 else ((2, 3), (3, 3), (2, 5))
+    for n_in, zo in meshes:
         mon = PeakMonitor().__enter__()
         t0 = time.perf_counter(); b = disk(n_in, zo, pm); CT = free_capacitance(b)
         fr, cr, Vr = modes(b); fa, ca, Va = modes(b, open_circuit=True)
@@ -89,7 +92,7 @@ def main():
                           radial_resonance=dict(model_khz=c['radial_resonance_khz'], datasheet_khz=f0, band_khz=[f0-ft, f0+ft],
                                                 deviation_khz=c['radial_resonance_khz']-f0, pass_=bool(abs(c['radial_resonance_khz']-f0) <= ft)))
     print(json.dumps(res['verdict'], indent=1)); DOCS.mkdir(parents=True, exist_ok=True)
-    (DOCS/'datasheet_check.json').write_text(json.dumps(res, indent=1))
+    (DOCS/(f'datasheet_check_{name}.json' if name else 'datasheet_check.json')).write_text(json.dumps(res, indent=1))
 
 
 if __name__ == '__main__':
