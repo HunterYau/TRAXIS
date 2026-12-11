@@ -291,7 +291,8 @@ class Progress:
         det = f"{self.name} | t {done*self.dt*1e6:.1f} us"
         if phase == 'propagating' and not done: self.t_prop = time.perf_counter()
         if phase == 'propagating' and done:
-            rate = (time.perf_counter()-getattr(self, 't_prop', self.t0))/done           # propagation only (build excluded) e['eta_seconds'] = rate*(self.steps-done); det += f" | ETA {e['eta_seconds']/60:.1f} min"
+            # rate over propagation only (build excluded)
+            rate = (time.perf_counter()-getattr(self, 't_prop', self.t0))/done; e['eta_seconds'] = rate*(self.steps-done); det += f" | ETA {e['eta_seconds']/60:.1f} min"
         if extra and 'cg_residuals' in extra: det += f" | CG pot {extra['cg_residuals']['potential']:.1e} mass {extra['cg_residuals']['mass']:.1e}"
         e['detail'] = det+f" | peak RAM {peak_rss/1e9:.2f} GB | peak GPU (incl. display) {self.peak_dev/1e9:.2f} GB"
         self.fh.write(json.dumps(e, default=float)+'\n'); self.fh.flush(); return e
