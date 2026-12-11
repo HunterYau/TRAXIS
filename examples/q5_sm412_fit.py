@@ -1,17 +1,12 @@
-"""Build configs/pzt/sm412-fitted.json: NCE51's full 3-D strain-charge set, adjusted to the STEMINC SM412 values
-the user specified (in-plane Young's modulus 76 GPa, d31 = -190 pC/N, eps33T = 1850), kept physically consistent:
-  - the WHOLE NCE51 elastic compliance sE is scaled by one factor k = (1/76 GPa)/s11E_NCE51 (all moduli x 1/k):
-    every Poisson ratio, the anisotropy shape and transverse isotropy are kept; Y33 follows (60.7 GPa vs 56 GPa
-    reported for SM412);
-  - d31 = d32 = -190 pC/N; d33, d15 from NCE51;
-  - eps33T = 1850; eps11T from NCE51;
-  - density 7800 kg/m^3 from the SM412 product data (same file as the targets).
-A first variant scaled only s11/s12/s66 and kept NCE51's s13/s33: positive definite but near-incompressible
-(c11E 289 GPa, bulk modulus 2.1 x NCE51), found from its coupled stable step; rejected (kept as a record in the
-Step 5 report).
-Checks: the 9 x 9 strain-charge matrix is positive definite; coupling factors k31, kp, k33, k15 < 1; stiffness cE
-and bulk modulus vs NCE51; planar frequency constant (thin-disk formula) compared with ~2080 Hz m. Nothing is tuned
-to the 300 kHz resonance.
+"""Build configs/pzt/sm412-fitted.json (version 2, user specification 2026-12-10): NCE51's full 3-D strain-charge set
+with only the IN-PLANE elastic compliances changed:
+  - s11E = s22E and s12E scaled by one factor (in-plane Poisson ratio kept), s66E = 2 (s11E - s12E), chosen so the
+    planar frequency constant (thin free disk, eta1(nu)/pi sqrt(1/(rho s11 (1 - nu^2)))) is 2080 Hz m;
+  - thickness-direction terms s33E, s13E = s23E, s44E = s55E, and d33, d15, eps11T kept from NCE51;
+  - d31 = d32 = -190 pC/N, eps33T = 1850; density 7800 kg/m^3 (SM412 product data).
+Reported: k31, kp (SM412 target ~0.63), k33 (should stay <~ 0.75), k15, cE, bulk modulus, positive definiteness.
+Not adopted (records in the Step 5 report): v1a in-plane Y11 = 76 GPa keeping s13/s33 (near-incompressible);
+v1b uniform compliance scaling to Y11 = 76 GPa (k33 0.85).
 python -m examples.q5_sm412_fit
 """
 import json
@@ -23,7 +18,7 @@ import numpy as np
 EPS0 = 8.8541878128e-12
 SRC = Path('configs/pzt/nce51-noliac-ver1404.json'); SM = Path('configs/pzt/steminc-smd07t02s412.json')
 OUT = Path('configs/pzt/sm412-fitted.json')
-Y11, D31, EPS33 = 76e9, -190e-12, 1850.
+NP_TARGET, D31, EPS33 = 2080., -190e-12, 1850.
 
 
 def disk_eta1(nu):
@@ -51,25 +46,29 @@ def checks(s, d, epsr, rho):
 def main():
     n = json.loads(SRC.read_text(encoding='utf-8')); sm = json.loads(SM.read_text(encoding='utf-8'))
     s0 = np.array(n['compliance_E_m2_n']); d0 = np.array(n['d_c_n']); e0 = np.array(n['relative_permittivity_T'], float)
-    k = (1/Y11)/s0[0, 0]; s = s0*k; s11, s12 = s[0, 0], s[0, 1]
-    d = d0.copy(); d[2, 0] = d[2, 1] = D31; e = e0.copy(); e[2] = EPS33; rho = float(sm['density_kg_m3'])
+    rho = float(sm['density_kg_m3']); nu = -s0[0, 1]/s0[0, 0]
+    np_nce = checks(s0, d0, e0, rho)['planar_frequency_constant_hz_m']         # NCE51 compliances at the SM412 density
+    k = (np_nce/NP_TARGET)**2                                                   # Np ~ 1/sqrt(s11) at fixed nu
+    s = s0.copy(); s[0, 0] = s[1, 1] = s0[0, 0]*k; s[0, 1] = s[1, 0] = s0[0, 1]*k; s[5, 5] = 2*(s[0, 0]-s[0, 1]); s11, s12 = s[0, 0], s[0, 1]
+    d = d0.copy(); d[2, 0] = d[2, 1] = D31; e = e0.copy(); e[2] = EPS33
     c0 = checks(s0, d0, e0, n['density_kg_m3']); c1 = checks(s, d, e, rho)
-    prof = dict(schema=1, id='SM412-fitted-from-NCE51', basis='strain-charge-3d',
+    prof = dict(schema=1, id='SM412-fitted-from-NCE51-v2-inplane', basis='strain-charge-3d',
                 source=dict(publisher='derived (this repository)', script='examples/q5_sm412_fit.py',
                             base_profile=str(SRC).replace('\\', '/'), target_profile=str(SM).replace('\\', '/'),
                             conditions='Fitted reference set; NOT a measured identification of SM412'),
                 voigt_order=n['voigt_order'], shear_convention=n['shear_convention'], poling_axis=3,
                 compliance_E_m2_n=s.tolist(), d_c_n=d.tolist(), relative_permittivity_T=e.tolist(), density_kg_m3=rho,
-                fitted=dict(compliance_scale=dict(value=k, rule='all sE_ij = k * sE_ij(NCE51), k = (1/76 GPa)/s11E_NCE51 -> Y11 = 76 GPa (SM412 young_11)'),
+                fitted=dict(inplane_compliance_scale=dict(value=k, rule='s11E=s22E, s12E scaled by k (NCE51 in-plane Poisson kept), s66E = 2(s11E-s12E); k gives planar frequency constant 2080 Hz m (thin-disk formula, SM412 density)'),
                             d31_d32=dict(value=D31, rule='SM412 d31'),
                             eps33T_rel=dict(value=EPS33, rule='SM412 eps33T'),
                             density_kg_m3=dict(value=rho, rule='SM412 product density')),
-                kept_from_nce51=['all elastic ratios (Poisson ratios, anisotropy) via the uniform compliance scale', 'd33', 'd15 = d24', 'eps11T = eps22T'],
+                kept_from_nce51=['s33E', 's13E = s23E', 's44E = s55E', 'd33', 'd15 = d24', 'eps11T = eps22T'],
                 checks=dict(nce51=c0, sm412_fitted=c1, targets=dict(planar_frequency_constant_hz_m=2080, kp=sm['planar_coupling_kp'],
                                                                      young_33_pa=sm['reported_reference_only']['young_33_pa'])),
-                notes=['Only the user-specified SM412 values (Y11, d31, eps33T) and the SM412 density are fitted; every other coefficient is NCE51.',
-                       'SM412 also reports Y33 = 56 GPa, d33 = 450 pC/N and kp = 0.63; these were NOT fitted (see checks for the resulting values: Y33 60.7 GPa).',
+                notes=['Fitted: in-plane compliances (to Np = 2080 Hz m), d31, eps33T, density; every other coefficient is NCE51.',
+                       'SM412 also reports Y11 = 76 GPa, Y33 = 56 GPa, d33 = 450 pC/N and kp = 0.63; these were NOT fitted (see checks for the resulting values).',
                        'Not tuned to the 300 kHz radial resonance: the free-disk check is run afterwards as a prediction.'])
+    c1['inplane_scale_k'] = k; c1['planar_constant_target_hz_m'] = NP_TARGET
     if not (c1['positive_definite'] and c1['all_k_below_1'] and c1['symmetric']): raise ValueError(f'inconsistent fitted set: {c1}')
     OUT.write_text(json.dumps(prof, indent=2)+'\n', encoding='utf-8')
     print(json.dumps(dict(nce51=c0, sm412_fitted=c1), indent=1))

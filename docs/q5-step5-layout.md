@@ -399,3 +399,46 @@ Step 5 commit: `e6fe6af` (this hash is recorded in a follow-up commit). Not push
   (coarse/fine × defect/healthy), with 3060 Ti and H100 projections. No full-plate runs.
 
 STOP: awaiting approval.
+
+---
+## Addendum (after Step 5 approval, 2026-12-10)
+**Decisions recorded.**
+- Prerequisites 1, 2 and 4 accepted; Step 5 accepted. The 2.5 mm Q5 mesh with C2 patches is qualified for the
+  full-plate runs.
+- **Same-mesh roundoff check: FAIL (informational).** From now on it and all causality-type checks are evaluated on
+  band-limited signals (Hann / sin⁴ bursts), never on raw impulse responses. Raw impulse responses are never used for
+  analysis or training data.
+  - Existing in-band spectral quantities (Step 4 dip and Z(f); the coverage spectrum ratios) are FFTs of end-tapered
+    impulse responses evaluated only inside 50–340 kHz. By the convolution theorem these equal burst-spectrum ratios
+    at those frequencies.
+  - They are flagged here, and future versions will compute them from burst responses.
+- **SM412-fitted, uniform-scaling version (section 5): NOT adopted.**
+
+**SM412-fitted v2** (`configs/pzt/sm412-fitted.json`, `examples/q5_sm412_fit.py`; user specification):
+- Only the in-plane compliances are scaled: s11 = s22 and s12 by k = 0.8309 (ν12 kept), s66 = 2(s11 − s12), so the
+  planar constant = 2080 Hz·m (thin-disk formula, ρ 7800).
+- s33, s13, s44, d33, d15 and ε11T are NCE51's.
+- d31 = −190 pC/N; ε33T = 1850.
+
+| quantity | v2 | target / datasheet | |
+|---|---|---|---|
+| Y11 | 70.8 GPa | (76 reported, not fitted) | |
+| k31 / kp | 0.395 / **0.675** | kp ≈ 0.63 | kp above target (see below) |
+| k33 / k15 | **0.750** / 0.730 | k33 ≲ 0.75 | at the limit |
+| c11E / c33E / bulk modulus | 221 / 176 / 170 GPa | NCE51: 132 / 120 / 102 | in-plane-only scaling stiffens the bulk 1.67× |
+| positive definite (9×9) | yes | | |
+| free capacitance (meshes 2,3 and 3,3) | **3.152 nF** | 3 nF ± 15% | **PASS** |
+| radial resonance | **296.95 kHz** | 300 ± 10 kHz (target 297–300) | **PASS** |
+| antiresonance / k_eff | 369.6 kHz / 0.595 | | |
+| coupled stable step, C2 slab, 30 µm bond | **5.513 ns** | NCE51 6.816 ns | −19% |
+
+**kp = 0.63 is not reachable together with 2080 Hz·m.**
+- With d31 = −190 pC/N and ε33T = 1850, kp = 0.63 fixes s11(1 − ν) = 1.111e-11 m²/N.
+- The planar constant is then ≤ 1991 Hz·m even at ν = 0, and 2080 Hz·m would need ν ≈ −0.5.
+- The SM412 datasheet values are therefore not mutually consistent in the ideal planar model. v2 keeps 2080 Hz·m as
+  specified.
+- NCE51 stays the default and is used for the full-plate convergence runs.
+
+**Determinism measurement** (coarse Step 5 layout, 1000 steps, twice each; details in the plan §2):
+- The deterministic host kernel costs +2%.
+- The GPU body path is not bitwise repeatable (8e-16); CPU bodies are, at +0.175 s per step.

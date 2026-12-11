@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "id": "SM412-fitted-from-NCE51",
+  "id": "SM412-fitted-from-NCE51-v2-inplane",
   "basis": "strain-charge-3d",
   "source": {
     "publisher": "derived (this repository)",
@@ -21,34 +21,26 @@
   "poling_axis": 3,
   "compliance_E_m2_n": [
     [
-      1.3157894736842105e-11,
-      -4.148606811145511e-12,
-      -6.7260061919504645e-12,
+      1.4124840662762996e-11,
+      -4.453479173671156e-12,
+      -8.69e-12,
       0.0,
       0.0,
       0.0
     ],
     [
-      -4.148606811145511e-12,
-      1.3157894736842105e-11,
-      -6.7260061919504645e-12,
+      -4.453479173671156e-12,
+      1.4124840662762996e-11,
+      -8.69e-12,
       0.0,
       0.0,
       0.0
     ],
     [
-      -6.7260061919504645e-12,
-      -6.7260061919504645e-12,
-      1.648606811145511e-11,
+      -8.69e-12,
+      -8.69e-12,
+      2.13e-11,
       0.0,
-      0.0,
-      0.0
-    ],
-    [
-      0.0,
-      0.0,
-      0.0,
-      3.784829721362229e-11,
       0.0,
       0.0
     ],
@@ -56,8 +48,16 @@
       0.0,
       0.0,
       0.0,
+      4.89e-11,
       0.0,
-      3.784829721362229e-11,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      4.89e-11,
       0.0
     ],
     [
@@ -66,7 +66,7 @@
       0.0,
       0.0,
       0.0,
-      3.452012383900929e-11
+      3.715663967286831e-11
     ]
   ],
   "d_c_n": [
@@ -102,9 +102,9 @@
   ],
   "density_kg_m3": 7800.0,
   "fitted": {
-    "compliance_scale": {
-      "value": 0.7739938080495357,
-      "rule": "all sE_ij = k * sE_ij(NCE51), k = (1/76 GPa)/s11E_NCE51 -> Y11 = 76 GPa (SM412 young_11)"
+    "inplane_compliance_scale": {
+      "value": 0.8308729801625292,
+      "rule": "s11E=s22E, s12E scaled by k (NCE51 in-plane Poisson kept), s66E = 2(s11E-s12E); k gives planar frequency constant 2080 Hz m (thin-disk formula, SM412 density)"
     },
     "d31_d32": {
       "value": -1.9e-10,
@@ -120,7 +120,9 @@
     }
   },
   "kept_from_nce51": [
-    "all elastic ratios (Poisson ratios, anisotropy) via the uniform compliance scale",
+    "s33E",
+    "s13E = s23E",
+    "s44E = s55E",
     "d33",
     "d15 = d24",
     "eps11T = eps22T"
@@ -146,23 +148,25 @@
       "young_33_pa": 46948356807.511734
     },
     "sm412_fitted": {
-      "c11E_pa": 170891169651.55545,
-      "c33E_pa": 155200320330.89856,
-      "c13E_pa": 115866905814.04712,
-      "bulk_modulus_pa": 131568228105.90633,
+      "c11E_pa": 220662886663.2847,
+      "c33E_pa": 175945945422.0305,
+      "c13E_pa": 158092556817.56326,
+      "bulk_modulus_pa": 169989306603.17352,
       "symmetric": true,
       "positive_definite": true,
-      "min_scaled_eigenvalue": 0.14658014548444803,
+      "min_scaled_eigenvalue": 0.13220419432291466,
       "poisson_12": 0.31529411764705884,
-      "k31": 0.4092608179979578,
-      "kp": 0.6994604070898279,
-      "k33": 0.8524814787985625,
-      "k15": 0.8297126569292643,
+      "k31": 0.3950040905762538,
+      "kp": 0.6750944870515124,
+      "k33": 0.7499869305850867,
+      "k15": 0.7299556228658153,
       "all_k_below_1": true,
-      "planar_frequency_constant_hz_m": 2155.0726226502707,
-      "radial_resonance_7mm_thin_disk_hz": 307867.51752146723,
-      "young_11_pa": 76000000000.0,
-      "young_33_pa": 60657276995.30516
+      "planar_frequency_constant_hz_m": 2080.0000000000005,
+      "radial_resonance_7mm_thin_disk_hz": 297142.8571428572,
+      "young_11_pa": 70797258806.34377,
+      "young_33_pa": 46948356807.511734,
+      "inplane_scale_k": 0.8308729801625292,
+      "planar_constant_target_hz_m": 2080.0
     },
     "targets": {
       "planar_frequency_constant_hz_m": 2080,
@@ -171,8 +175,8 @@
     }
   },
   "notes": [
-    "Only the user-specified SM412 values (Y11, d31, eps33T) and the SM412 density are fitted; every other coefficient is NCE51.",
-    "SM412 also reports Y33 = 56 GPa, d33 = 450 pC/N and kp = 0.63; these were NOT fitted (see checks for the resulting values: Y33 60.7 GPa).",
+    "Fitted: in-plane compliances (to Np = 2080 Hz m), d31, eps33T, density; every other coefficient is NCE51.",
+    "SM412 also reports Y11 = 76 GPa, Y33 = 56 GPa, d33 = 450 pC/N and kp = 0.63; these were NOT fitted (see checks for the resulting values).",
     "Not tuned to the 300 kHz radial resonance: the free-disk check is run afterwards as a prediction."
   ]
 }

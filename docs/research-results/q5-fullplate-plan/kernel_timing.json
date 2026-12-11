@@ -1,0 +1,81 @@
+{
+ "det=False rep=0": {
+  "wall_s": 11.510129100177437,
+  "s_per_step": 0.011510129100177437,
+  "s_per_dof_step": 4.373441803166715e-09,
+  "dofs": 2631824,
+  "peak_rss_bytes": 1037770752,
+  "process_lifetime_peak_bytes": 1076621312,
+  "peak_cupy_pool_bytes": 625579008,
+  "peak_device_used_bytes": 1769472000,
+  "samples": 264
+ },
+ "det=False rep=1": {
+  "wall_s": 11.526497300015762,
+  "s_per_step": 0.011526497300015762,
+  "s_per_dof_step": 4.379661139960637e-09,
+  "dofs": 2631824,
+  "peak_rss_bytes": 1087590400,
+  "process_lifetime_peak_bytes": 1108234240,
+  "peak_cupy_pool_bytes": 625579008,
+  "peak_device_used_bytes": 1769472000,
+  "samples": 255
+ },
+ "det=False reproducible": {
+  "bitwise": false,
+  "max_rel": 8.112167426055346e-16
+ },
+ "det=True rep=0": {
+  "wall_s": 11.761092100059614,
+  "s_per_step": 0.011761092100059614,
+  "s_per_dof_step": 4.4687988634724864e-09,
+  "dofs": 2631824,
+  "peak_rss_bytes": 1086914560,
+  "process_lifetime_peak_bytes": 1108369408,
+  "peak_cupy_pool_bytes": 632839168,
+  "peak_device_used_bytes": 1782054912,
+  "samples": 260
+ },
+ "det=True rep=1": {
+  "wall_s": 11.705611400073394,
+  "s_per_step": 0.011705611400073394,
+  "s_per_dof_step": 4.447718160512783e-09,
+  "dofs": 2631824,
+  "peak_rss_bytes": 1108566016,
+  "process_lifetime_peak_bytes": 1108566016,
+  "peak_cupy_pool_bytes": 632839168,
+  "peak_device_used_bytes": 1782054912,
+  "samples": 261
+ },
+ "det=True reproducible": {
+  "bitwise": false,
+  "max_rel": 8.112167426055347e-16
+ },
+ "default_vs_deterministic_max_rel": 9.734600911266415e-16,
+ "det=True cpu_bodies rep=0": {
+  "wall_s": 187.000107599888,
+  "s_per_step": 0.187000107599888,
+  "s_per_dof_step": 7.105342439307796e-08,
+  "dofs": 2631824,
+  "peak_rss_bytes": 1029099520,
+  "process_lifetime_peak_bytes": 1029099520,
+  "peak_cupy_pool_bytes": 456694784,
+  "peak_device_used_bytes": 1595408384,
+  "samples": 3130
+ },
+ "det=True cpu_bodies rep=1": {
+  "wall_s": 188.49704040004872,
+  "s_per_step": 0.18849704040004872,
+  "s_per_dof_step": 7.162220589220583e-08,
+  "dofs": 2631824,
+  "peak_rss_bytes": 1017229312,
+  "process_lifetime_peak_bytes": 1029099520,
+  "peak_cupy_pool_bytes": 456694784,
+  "peak_device_used_bytes": 1595408384,
+  "samples": 3145
+ },
+ "det=True cpu_bodies reproducible": {
+  "bitwise": true,
+  "max_rel": 0.0
+ }
+}

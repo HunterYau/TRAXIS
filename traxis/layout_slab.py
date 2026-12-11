@@ -85,8 +85,10 @@ def build_mesh(Lx, Ly, h, thickness, *, pzt_patches=(), recess=None, interface_z
                            interface_z=zi, recess=recess, recess_elements=rec, patches=list(pzt_patches), full_width=False)
 
 
-def host_system(mesh, material, *, defect=False, power_iterations=150, device_id=0):
+def host_system(mesh, material, *, defect=False, power_iterations=150, device_id=0, deterministic=False):
     """Host operator on the shared mesh: all elements (healthy) or without the recess elements (defect).
+    deterministic=True (default False): fixed-order summation kernel (traxis.deterministic_mapped), bitwise
+    reproducible, so defect - healthy carries no run-to-run atomic-ordering roundoff.
     Returns (base, fixed, info) in the form traxis.sparse_pzt.SparseCoupledSlab expects (as rim_patch.host_system).
     Fixed: u_y on y = 0 and every DOF of inert nodes (nodes of dropped elements only)."""
     import cupy as cp
@@ -97,7 +99,11 @@ def host_system(mesh, material, *, defect=False, power_iterations=150, device_id
     mass = np.zeros(ns); np.add.at(mass, els, material.density_kg_m3*vol); inert = mass == 0.; mass[inert] = 1.; mass3 = np.tile(mass, 3)
     sysns = SimpleNamespace(mesh=SimpleNamespace(order=ORDER, element_nodes=els), inverse_jacobians=inv, volume_weights_m3=vol, material=material)
     screen = dict(scalar_dofs=ns, elements=ne, local_scalar_dofs=(ORDER+1)**3, kernel_threads=256)
-    st = MappedTensorStorage(cp, sysns, screen, device_id, None); del inv
+    if deterministic:
+        from traxis.deterministic_mapped import DeterministicMappedStorage
+        st = DeterministicMappedStorage(cp, sysns, ns)
+    else: st = MappedTensorStorage(cp, sysns, screen, device_id, None)
+    del inv
     fixed = np.zeros(3*ns, bool); fixed[np.tile(inert, 3)] = True
     fixed[ns+np.flatnonzero(abs(mesh.points[:, 1]) < 1e-12)] = True                       # u_y = 0 on y = 0
     free = cp.asarray(~fixed); s = cp.asarray(1/np.sqrt(mass3)); v = cp.asarray(np.random.default_rng(0).random(3*ns)-.5)*free
@@ -108,7 +114,8 @@ def host_system(mesh, material, *, defect=False, power_iterations=150, device_id
     base = SimpleNamespace(stiffness=SimpleNamespace(storage=st), mass_diagonal=mass3, stable_dt_s=dt,
                            screen=dict(vector_dofs=3*ns), layout=None, device=None)
     return base, fixed, dict(scalar_nodes=ns, vector_dofs=3*ns, elements=ne, dropped_elements=int((~keep).sum()), inert_nodes=int(inert.sum()),
-                             min_gll_det=detmin, min_edge_m=hmin, max_det_ratio=ratio, host_dt_s=dt, mass_kg=float(mass[~inert].sum()), defect=defect)
+                             min_gll_det=detmin, min_edge_m=hmin, max_det_ratio=ratio, host_dt_s=dt, mass_kg=float(mass[~inert].sum()), defect=defect,
+                             deterministic=deterministic)
 
 
 def frame_eta(points, Lx, Ly, width, cmax=5400.):
