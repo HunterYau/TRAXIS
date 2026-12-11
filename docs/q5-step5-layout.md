@@ -442,3 +442,5 @@ STOP: awaiting approval.
 **Determinism measurement** (coarse Step 5 layout, 1000 steps, twice each; details in the plan §2):
 - The deterministic host kernel costs +2%.
 - The GPU body path is not bitwise repeatable (8e-16); CPU bodies are, at +0.175 s per step.
+
+**Commit:** `b3253d4` (plan update, SM412-fitted v2, determinism measurement; hash recorded in a follow-up commit). Not pushed or merged.

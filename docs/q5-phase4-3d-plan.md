@@ -159,3 +159,5 @@ auto-stop the pod.
 - **Recess tolerances** (1.5 ± 0.1 mm, 30 ± 0.1 mm) are provisional, until the plates are measured.
 - **Data generation** (after convergence) needs full models wherever offsets or patch voids are sampled, and a
   per-sample coupled step (implemented).
+
+**Commit:** `b3253d4` (plan update, SM412-fitted v2, determinism measurement; hash recorded in a follow-up commit). Not pushed or merged.
