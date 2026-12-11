@@ -1,127 +1,219 @@
-# Q5 full-plate convergence runs: interim (coarse pair done, fine pair interrupted)
+# Q5 full-plate convergence runs: results (C-D, C-H, F-D, F-H), G and D4
 
-**Status: INTERRUPTED.**
-- C-D and C-H completed.
-- F-D was killed during its build. Claude Code's background-task memory guard stopped the queue process because the
-  system was critically low on memory.
-- F-H never started.
-- Per that guard's instruction, nothing has been restarted. G (coarse vs fine) needs the fine pair.
+**Status: ALL 4 RUNS COMPLETE. D4 PASS on both meshes.**
+
+**G (coarse vs fine, Phase 2 metrics on bursts, fixed criteria):**
+- defect: PASS in both windows;
+- healthy: PASS in both windows;
+- defect − healthy: **FAIL on 1 of 55 judged rows** in both windows. The failing metric is the E1 arrival of A0 at the
+  far probe at 250 kHz: 13.6 periods against the 0.05 limit.
+
+**Diagnosis of the failure:**
+- The defect − healthy burst on that channel has two packets whose heights differ by less than 0.07% (251.75 µs and
+  306.10 µs).
+- The strongest-peak E1 pick chooses a different packet on each mesh.
+- Matched packet by packet, the meshes agree to ≤ 0.0022 periods in timing and ≤ 0.11% in height.
+- This channel's envelope (0.17%) and phase (0.00035 periods) errors pass.
+
+The threshold and metric are unchanged. The verdict on this row is for you to decide (see Recommendation).
 
 ## Goal
 
-Run D1–D3 again with the approved source-hash split, then E (1000-step tests, then the 4 local runs if coarse
-≤ 6.5 GB and fine ≤ 7.2 GB), then F (light console) and G.
+Complete the 4 half-model convergence runs on the 3060 Ti, then:
+- run G: Phase 2 coarse-vs-fine comparison on bursts for defect, healthy and defect − healthy;
+- run the D4 physical check on both meshes.
 
-## What was built / changed
+## What was built / changed (this step)
 
 - **`examples/q5_fullplate_runs.py`:**
-  - Source hash split:
-    - `source_physical`: actuator, electrical conditions, signal, PZT A position/radius/thickness/face. Compared across
-      all 4 runs.
-    - `source_discrete`: PZT A electrode vector g. Compared defect vs healthy only.
-  - New D2 rows: PZT capacitance and electrode (bonded face) area, compared across meshes at rel. 1e-3. This is the
-    tolerance already stated in the D report.
-  - Test monitor sampling changed to 0.05 s.
-  - Each run now reads out the final-step CG residuals.
-  - D4 also reports, for information only, the difference relative to the healthy peak *before* the echo.
-  - In G, a row whose fine burst is exactly zero inside its window is marked `no_signal_in_window` and is not judged
-    for envelope/phase. This was found in a dry run on the 1000-step test records.
-- **`examples/pzt_terminal.py`:** minimal adapter.
-  - `--queue PATH` watches a list of {label, log, result, total} in order.
-  - The optional `detail` text of a log line (simulated time, ETA, CG residuals, peak RAM/GPU) is appended.
-  - The "setup check" closing note is suppressed in queue mode.
-  - Existing `tests/test_pzt_terminal.py`: 12/12 pass.
-- **`configs/pzt/steminc-smd07t02r412wl.json`:** `training_randomization` block, marked **PROVISIONAL** until the
-  real discs are measured.
-
-  | Parameter | Range | Covers |
-  |---|---|---|
-  | Base profile | SM412-fitted v2 | f_r 296.95 kHz, C 3151.9 pF, kp 0.675 |
-  | In-plane compliance scale (s11, s12, s66) | 0.8887–1.0856 | f_r 285–315 kHz |
-  | ε33T scale | 0.8090–1.0946 | C 2550–3450 pF |
-  | kp | 0.55–0.70 | spec minimum and above |
-
-  - d31 = −kp·√((s11+s12)·ε33T/2); d33 and d15 are scaled with d31.
-  - Per-sample time-step check; the stiffest draw is about 6% smaller.
-  - Recorded only: `traxis/randomizer.py` does not use these ranges yet.
+  - source-hash split, approved: physical part compared across all 4 runs; discrete electrode vector compared
+    defect vs healthy only;
+  - capacitance and electrode-area cross-mesh rows;
+  - 0.05 s peak sampling in the tests;
+  - final-step CG residual readout;
+  - informational pre-echo D4 ratio;
+  - `no_signal_in_window` guard in G;
+  - ETA computed over propagation only.
+- **`examples/pzt_terminal.py`:** minimal `--queue` adapter plus display of the log's `detail` text.
+  `tests.test_pzt_terminal`: 12/12 pass.
+- **`configs/pzt/steminc-smd07t02r412wl.json`:** provisional B4 training ranges.
+- **Fine-pair launcher** `outputs/q5-fullplate/launch_fine.ps1` (not committed; `outputs/` is ignored):
+  - one fresh Python process per run, in a separate window;
+  - starts a run only if ≥ 7 GB RAM is free.
+- **Diagnostic** `G_diagnostic_far_A0_250k` added to `analysis.json`: per-packet matched peaks with parabolic
+  interpolation. Informational only.
 
 ## Configuration
 
-As in `docs/q5-fullplate-setup.md`: dt = 4.611860 ns, 75,892 steps, 350 µs, NCE51, nominal 30 µm bond, deterministic
-host kernel, CG 50/64, residual check every 1000 steps.
+**Model:**
+- Half model 500 × 250 mm × 3.175 mm aluminium, all edges free, symmetry u_y = 0 on y = 0.
+- PZT A at 150 mm: drive, 1 V impulse at t = 0.
+- PZT B at 350 mm: open circuit, receiver.
+- NCE51, nominal 30 µm salol bond.
+- Recess R 15 mm, depth 1.5 mm, bottom face, at 250 mm. Flat interface at 1.5 mm.
+
+**Meshes:**
+- coarse: h 2.5 mm, PZT patch P 5 / 2 / 2;
+- fine: h 2.0 mm, PZT patch P 6 / 2 / 3.
+
+**Solver and record:**
+- Deterministic host kernel, CG 50 / 64, FP64.
+- dt = 4.611860 ns common to all 4 runs; 75,892 steps; 350 µs.
+- Residual check every 1000 steps.
+- Record slot k at t = (k+1)·dt.
+
+**Outputs:** `outputs/q5-fullplate/<run>/` holds `records.npz` (probe displacements, voltages, metadata), `config.json`
+(config and component hashes), `progress.log` and `result.json`. The D report and plan are copied to
+`docs/research-results/q5-fullplate/`.
+
+**G channels (11):**
+- S0 = mean of the top and bottom u_x, and A0 = mean of the top and bottom u_z, at 5 probes:
+  - pre x = 200;
+  - post x = 300;
+  - side (250, 20);
+  - far (250, 120);
+  - beyond x = 420 mm.
+- The receiver voltage.
+
+**G bursts:** 5-cycle Hann at 50, 100, 150, 200, 250, 270, 285 and 300 kHz.
+- Judged: 100–300 kHz, excluding the 270 and 285 kHz receiver dip. That gives 11 × 5 = 55 judged rows per tag and
+  window.
+- 50 kHz and the dip frequencies are reported only.
+
+**G windows:**
+- early: up to the first free-edge reflection at the channel (bulk-P, image sources, from the PZT A rim);
+- whole: the 350 µs record.
+
+**G limits:** windowed envelope < 2%, phase < 0.02 periods, E1 arrival < 0.05 periods.
 
 ## Every run
 
-| Run | DOFs | dt | Steps | Wall | Time/step | Peak RAM | Peak GPU (incl. display) | Max CG residual |
-|---|---|---|---|---|---|---|---|---|
-| D verify (CPU, 4 models) | 16.8M / 26.2M | – | – | 51 s | – | 2.75 GB | none | – |
-| C-D test (sampled every 1 s) | 16,781,564 | 4.6119 ns | 1000 | 67 s | 30.9 ms | 3.65 GB | 3.82 GB | (no check at 1000) |
-| C-D test (sampled every 0.05 s, 1049 samples) | 16,781,564 | 4.6119 ns | 1000 | 68 s | 31.1 ms | 3.64 GB | **3.82 GB** (≤ 6.5) | 3.3e-16 |
-| F-D test (0.05 s, 1697 samples) | 26,238,729 | 4.6119 ns | 1000 | 109 s | 51.4 ms | 4.91 GB | **5.33 GB** (≤ 7.2) | 3.6e-16 |
-| **C-D full** | 16,781,564 | 4.6119 ns | 75,892 | 39.5 min | 30.71 ms | 3.64 GB | 3.82 GB | 6.6e-16 |
-| **C-H full** | 16,781,564 | 4.6119 ns | 75,892 | 39.4 min | 30.69 ms | 4.02 GB (process lifetime) | 3.83 GB | 6.8e-16 |
-| F-D full | 26,238,729 | – | 0 | killed during build | – | – | – | – |
-| F-H full | – | – | – | not started | – | – | – | – |
-| Analyze (coarse D4 only, CPU) | records | – | – | < 2 min | – | ~1 GB | none | – |
+| Run | DOFs | dt | Steps | Free RAM at start | Wall | Time/step | Peak RAM | Peak GPU (incl. display) | Max CG residual |
+|---|---|---|---|---|---|---|---|---|---|
+| D verify (CPU) | 16.8M / 26.2M | – | – | 8.0 GB | 51 s | – | 2.75 GB | none | – |
+| C-D test | 16,781,564 | 4.6119 ns | 1000 | 7.5 GB | 68 s | 31.1 ms | 3.64 GB | 3.82 GB | 3.3e-16 |
+| F-D test | 26,238,729 | 4.6119 ns | 1000 | 7.4 GB | 109 s | 51.4 ms | 4.91 GB | 5.33 GB | 3.6e-16 |
+| **C-D** | 16,781,564 | 4.6119 ns | 75,892 | ~7.5 GB | 39.5 min | 30.71 ms | 3.64 GB | 3.82 GB | 6.6e-16 |
+| **C-H** | 16,781,564 | 4.6119 ns | 75,892 | (same process) | 39.4 min | 30.69 ms | 4.02 GB | 3.83 GB | 6.8e-16 |
+| F-D, 1st attempt | 26,238,729 | – | 0 | (same process) | killed in build by the Claude Code memory guard | – | – | – | – |
+| **F-D** (fresh process) | 26,238,729 | 4.6119 ns | 75,892 | 7.44 GB | 63.0 min | 49.05 ms | 4.90 GB | 5.35 GB | 7.7e-16 |
+| **F-H** (fresh process) | 26,238,729 | 4.6119 ns | 75,892 | 7.80 GB | 63.1 min | 49.10 ms | 4.91 GB | 5.36 GB | 7.8e-16 |
+| Analyze (G + D4, CPU) | 4 records | – | – | 7.9 GB | 70 s | – | ~1–2 GB | none | – |
 
-**Projections from the tests:**
-- coarse full run: 31.1 ms × 75,892 = 39.4 min (actual 39.5 min);
-- fine full run: 51.4 ms × 75,892 = 65.1 min.
-
-GPU "peak" is whole-device used memory (`memGetInfo`), which includes the display (about 0.94–1.02 GB at idle).
+- Every run passed its own coupled time-step check (policy `raise`): coarse limit 6.134 ns, fine limit 4.612 ns.
+- Every run's component hashes matched the D report before it started.
+- All CG residuals stayed ≤ 7.8e-16.
+- GPU peaks are whole-device used memory, including the display (about 1 GB).
+- The waiter script I used to detect the end of the fine pair was also stopped by the memory guard during F-H's
+  build. The runs themselves were not affected.
 
 ## Results
 
-**D1–D3 (re-run): PASS.**
-- **D1:** coarse drops 182 recess elements, fine 306. Everything else is identical, including both source hashes.
-- **D2:** all physical items are the same:
-  - source_physical hash 8c925c41…;
-  - PZT capacitance 700.66759 pF (Δ 1e-14);
-  - electrode area 1.9242255e-5 m² (= πR²/2, Δ 1e-14).
+### D1–D3: PASS
 
-  Only h and the patch parameters differ (allowed).
-- **D3:** hashes for all 4 runs are in `docs/research-results/q5-fullplate/D_report.json`.
+See the setup and interim sections in git history (`d50f6b5`). Recess elements: 182 coarse, 306 fine. All physical
+items match across the 4 runs. Hashes are in `D_report.json`.
 
-**E gates: PASS.** Coarse 3.82 GB ≤ 6.5 GB; fine 5.33 GB ≤ 7.2 GB.
+### D4: physical check on band-limited bursts: PASS (both meshes)
 
-**D4 (coarse pair): PASS.**
-- Earliest bulk-P recess echo at the pre-recess probe: 18.946 µs (c_L from the plate material).
-- Over all faces, non-zero components and the 8 burst frequencies, the maximum band-limited |defect − healthy| before
-  the echo is **7.5e-10** of the healthy burst peak (limit 1e-6). The worst row is top u_z at 300 kHz.
-- Relative to the healthy peak before the echo (informational): 5.2e-9.
+- **Check:** at the pre-recess probe (x = 200 mm, top and bottom, components x and z — y is zero on the symmetry
+  line), for all 8 burst frequencies (32 rows per mesh): band-limited |defect − healthy| for t < 18.946 µs, the
+  earliest bulk-P recess echo, relative to the healthy burst peak.
+- **Limit:** 1e-6.
 
-**D4 (fine pair) and G:** not available; the fine runs are missing.
+| Mesh | Max (limit 1e-6) | Worst row | Informational: relative to the healthy pre-echo peak |
+|---|---|---|---|
+| coarse | **7.5e-10** | top u_z, 300 kHz | 5.2e-9 |
+| fine | **2.8e-10** | top u_z, 300 kHz | 1.4e-9 |
+
+### G: coarse vs fine (judged rows: 100–300 kHz, excluding 270 and 285 kHz)
+
+| Comparison | Window | Rows inside window / judged | Worst envelope | Worst phase (periods) | Worst E1 arrival (periods) | Verdict |
+|---|---|---|---|---|---|---|
+| Defect | early | 21 / 55 | 0.088% (A0 post, 300 kHz) | 2.6e-4 | 3.7e-4 | **PASS** |
+| Defect | whole | 55 / 55 | 0.100% (A0 side, 300 kHz) | 2.1e-4 | 3.7e-4 | **PASS** |
+| Healthy | early | 23 / 55 | 0.0028% (S0 post, 300 kHz) | 4.5e-6 | 1.9e-5 | **PASS** |
+| Healthy | whole | 55 / 55 | 0.0068% (receiver, 300 kHz) | 1.3e-5 | 1.9e-5 | **PASS** |
+| Defect − healthy | early | 3 / 55 | 0.143% (S0 post, 300 kHz) | 1.8e-4 | **13.59** (A0 far, 250 kHz) | **FAIL** (1 row) |
+| Defect − healthy | whole | 55 / 55 | 0.180% (S0 side, 250 kHz) | 4.1e-4 | **13.59** (A0 far, 250 kHz) | **FAIL** (1 row) |
+
+- **Without the A0 far 250 kHz row,** the worst defect − healthy arrival is 0.0041 periods (A0 far, 300 kHz).
+- **Reported-only rows** (50 kHz, 270 and 285 kHz), worst values:
+  - defect: envelope 0.098%, arrival 3.5e-4;
+  - healthy: envelope 0.0065%;
+  - defect − healthy: envelope 0.175%, phase 4.1e-4, arrival 0.0072 periods.
+- **Early-window coverage:** in the early windows the Phase 2 rule judges the envelope only for rows whose whole
+  direct packet ends before the first edge reflection (21, 23 and 3 of 55 rows). The arrival is judged on all 55.
+- **No row** had an exactly-zero burst in its window (`no_signal_in_window` = 0).
+
+**Receiver voltage, whole window** (envelope / phase / arrival):
+
+| Frequency | Defect | Defect − healthy |
+|---|---|---|
+| 50 kHz | 0.017% / 3.7e-5 / 2e-5 | 0.012% / 4.6e-5 / 3e-5 |
+| 100 kHz | 0.030% / 5.5e-5 / 1e-5 | 0.018% / 7.6e-5 / 2e-5 |
+| 150 kHz | 0.053% / 6.5e-5 / 9e-5 | 0.045% / 8.4e-5 / 4e-5 |
+| 200 kHz | 0.059% / 7.7e-5 / 1.4e-4 | 0.069% / 9.0e-5 / 3e-5 |
+| 250 kHz | 0.061% / 9.1e-5 / 1.0e-4 | 0.087% / 9.7e-5 / 0 |
+| 270 kHz | 0.067% / 9.7e-5 / 1.9e-4 | 0.104% / 1.07e-4 / 3e-5 |
+| 285 kHz | 0.071% / 1.02e-4 / 8e-5 | 0.114% / 1.28e-4 / 1e-5 |
+| 300 kHz | 0.073% / 1.03e-4 / 5e-5 | 0.123% / 1.46e-4 / 8e-5 |
+
+**The failing row** (A0 far (250, 120) mm, 250 kHz, defect − healthy):
+- strongest-peak E1 arrival: coarse 306.095 µs, fine 251.751 µs, a difference of 13.586 periods;
+- the same row's windowed envelope error is 0.170% and its phase error 3.5e-4 periods, both passing;
+- matched packets (informational):
+
+| Packet (coarse / fine) | Timing difference (periods) | Height difference |
+|---|---|---|
+| 220.447 / 220.456 µs | −0.0022 | −0.039% |
+| 251.751 / 251.751 µs | −0.0001 | −0.058% |
+| 306.095 / 306.102 µs | −0.0019 | +0.011% |
+| 348.478 / 348.479 µs | −0.0004 | −0.110% |
+
+The two tallest packets differ in height by 0.005% (coarse) and 0.064% (fine), in opposite order.
+
+### Comparison with Step 5 (same meshes, layout slab)
+
+| Coarse vs fine, whole window | Step 5 layout | Full plate |
+|---|---|---|
+| Defect, worst envelope | 0.142% | 0.100% |
+| Healthy, worst envelope | 0.0059% | 0.0068% |
+| Defect − healthy, worst envelope | 0.195% | 0.180% |
+| Defect − healthy, worst arrival | 0.0011 periods | 0.0041 periods (excluding the failing row) |
 
 ## Tests
 
 - `tests.test_pzt_terminal`: 12/12 pass.
-- `tests.test_record_time`: 3/3 (previous step).
+- `tests.test_record_time`: 3/3 pass.
 
 ## Problems
 
-1. **The queue process was stopped by Claude Code's memory guard while F-D was building.** The queue ran all four
-   runs in one Python process:
-   - that process had a lifetime peak of 4.0 GB after the coarse runs;
-   - the fine build needs about 4.9 GB in a fresh process (F-D test);
-   - free RAM is about 6.8 GB of 16 GB.
-2. The progress-log ETA counts the build time in the rate, so it reads high early in a run (85 min at step 1000 for
-   a 39-min run). It is correct by the end. Cosmetic; **fixed** (the rate now counts propagation only).
-3. The test with exactly 1000 steps triggers no periodic residual check; a final-step readout was added.
+1. **D−H arrival metric on the A0 far 250 kHz channel.** Strongest-peak picking is ill-conditioned when two packets
+   are equally tall; this causes the one FAIL above. Not changed.
+2. **Claude Code's memory guard** killed the first queue process during the F-D build, and later my waiter script.
+   Resolved by running each fine run in its own detached process. No simulation result was affected.
+3. **Early windows** judge envelope and phase on few rows (3 of 55 for defect − healthy). That is how the Phase 2
+   rule works for long packets, but early-window coverage of defect − healthy is thin.
 
 ## Assumptions
 
-As in the setup doc. GB = 1e9 bytes.
+- Bond loss 0.02 and the 175 kHz damper reference are ASSUMED (as in Step 5).
+- c_L comes from the plate material json.
+- GB = 1e9 bytes.
 
 ## Commit
 
-d50f6b5 (this step). Hash recorded in the following commit.
+See the commit that adds this file (hash recorded in the following commit).
 
 ## Recommendation
 
-Restart only the fine pair (F-D, then F-H) on the 3060 Ti:
-- **One fresh Python process per run.** This avoids the carried-over memory of earlier runs.
-- **Launched detached from Claude Code** (a separate window via `Start-Process`), so the background-task memory
-  guard does not stop it. Alternatively, start Claude Code with `CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1`.
-- **Close memory-heavy applications** before the start.
-
-Expected: about 66 min per run, peak about 4.9 GB RAM and 5.3 GB GPU. Then run G and D4 (fine) and report.
+- **Decide the verdict for the single D−H row.** Options:
+  1. accept it as FAIL-informational, as in Step 1b: a metric pick artifact, with per-packet agreement ≤ 0.0022
+     periods;
+  2. ask for a re-analysis with a predefined packet-matched arrival, which would be a new metric and should then be
+     applied to all rows;
+  3. keep it as a FAIL.
+- **Everything else passes** with large margins: worst envelope 0.18% against 2%, phase 4e-4 against 0.02 periods,
+  arrival ≤ 0.0041 periods otherwise. D4 is 2.8e-10–7.5e-10 against 1e-6. The coarse mesh (h 2.5 mm) is therefore
+  converged relative to fine for this full-plate configuration, subject to your decision on that row.
