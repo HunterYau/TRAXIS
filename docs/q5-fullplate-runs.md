@@ -1,21 +1,22 @@
 # Q5 full-plate convergence runs: results (C-D, C-H, F-D, F-H), G and D4
 
-**Status: ALL 4 RUNS COMPLETE. D4 PASS on both meshes.**
+**Status: ACCEPTED (user, 2026-12-11).** The coarse 2.5 mm Q5 mesh is converged against the fine 2.0 mm mesh on the
+full plate. All 4 runs are complete, and D4 passes on both meshes.
 
 **G (coarse vs fine, Phase 2 metrics on bursts, fixed criteria):**
 - defect: PASS in both windows;
 - healthy: PASS in both windows;
-- defect − healthy: **FAIL on 1 of 55 judged rows** in both windows. The failing metric is the E1 arrival of A0 at the
-  far probe at 250 kHz: 13.6 periods against the 0.05 limit.
+- defect − healthy: 1 of 55 judged rows is recorded as **FAIL (informational)** in both windows. The row is the E1
+  arrival of A0 at the far probe (250, 120) mm at 250 kHz: 13.6 periods against the 0.05 limit.
 
-**Diagnosis of the failure:**
-- The defect − healthy burst on that channel has two packets whose heights differ by less than 0.07% (251.75 µs and
+**Cause of the failing row:**
+- The tallest-peak pick switches between two packets of near-equal height, less than 0.07% apart (251.75 µs and
   306.10 µs).
-- The strongest-peak E1 pick chooses a different packet on each mesh.
-- Matched packet by packet, the meshes agree to ≤ 0.0022 periods in timing and ≤ 0.11% in height.
-- This channel's envelope (0.17%) and phase (0.00035 periods) errors pass.
+- Packet-matched timing agrees to ≤ 0.0022 periods (height ≤ 0.11%).
+- The same row's envelope (0.17%) and phase (0.00035 periods) errors pass.
 
-The threshold and metric are unchanged. The verdict on this row is for you to decide (see Recommendation).
+The packet-matched numbers are kept in `analysis.json` (`G_diagnostic_far_A0_250k`); the verdict is recorded there
+under `verdict_record`. Thresholds are unchanged.
 
 ## Goal
 
@@ -186,6 +187,7 @@ The two tallest packets differ in height by 0.005% (coarse) and 0.064% (fine), i
 
 - `tests.test_pzt_terminal`: 12/12 pass.
 - `tests.test_record_time`: 3/3 pass.
+- `tests.test_packet_arrival` (new arrival metric): 4/4 pass.
 
 ## Problems
 
@@ -206,14 +208,21 @@ The two tallest packets differ in height by 0.005% (coarse) and 0.064% (fine), i
 
 c68fd0a (this step). Hash recorded in the following commit.
 
-## Recommendation
+## Decision and arrival metric from now on
 
-- **Decide the verdict for the single D−H row.** Options:
-  1. accept it as FAIL-informational, as in Step 1b: a metric pick artifact, with per-packet agreement ≤ 0.0022
-     periods;
-  2. ask for a re-analysis with a predefined packet-matched arrival, which would be a new metric and should then be
-     applied to all rows;
-  3. keep it as a FAIL.
-- **Everything else passes** with large margins: worst envelope 0.18% against 2%, phase 4e-4 against 0.02 periods,
-  arrival ≤ 0.0041 periods otherwise. D4 is 2.8e-10–7.5e-10 against 1e-6. The coarse mesh (h 2.5 mm) is therefore
-  converged relative to fine for this full-plate configuration, subject to your decision on that row.
+**Decision (user, 2026-12-11):**
+- Convergence results accepted.
+- The defect − healthy arrival row above is recorded as FAIL (informational), for the cause stated at the top.
+
+**Arrival metric from now on.** Defined 2026-12-11, before any result it will judge. Implemented in
+`traxis/packet_arrival.py`; `tests/test_packet_arrival.py` passes 4/4.
+1. Band-limit both signals and find envelope packets exactly as for E1.
+2. Significant packets: interior, ≥ 10% of that signal's maximum. Partner candidates: interior, ≥ 5% of the other
+   signal's maximum.
+3. Pair packets by time proximity: mutual nearest, |Δt| ≤ 0.5 period.
+4. Compare the matched pairs. The row passes iff every significant packet of both signals is matched and
+   max |Δt|·fc < 0.05 periods (threshold unchanged). An unmatched significant packet fails the row.
+5. Applied to every row.
+
+The tallest-peak E1 difference is reported alongside for continuity (`arrival_row` returns both). The results in
+this document were judged before this definition and are not re-evaluated with it.

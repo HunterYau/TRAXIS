@@ -8063,7 +8063,15 @@
     "judged": true,
     "window": "early"
    }
-  ]
+  ],
+  "verdict_record": {
+   "decision": "FAIL (informational)",
+   "decided_by": "user, 2026-12-11",
+   "row": "defect - healthy, A0 far x=250 y=120 mm, 250 kHz, E1 arrival 13.586 periods (both windows)",
+   "cause": "tallest-peak E1 pick switches between two packets of near-equal height (< 0.07 % apart: coarse ratio 1.00005, fine 0.99936)",
+   "evidence": "packet-matched timing agrees to <= 0.0022 periods (see G_diagnostic_far_A0_250k); the same row envelope 0.170 % and phase 3.5e-4 periods pass",
+   "overall": "convergence accepted: coarse 2.5 mm Q5 mesh converged against fine 2.0 mm on the full plate; thresholds unchanged"
+  }
  },
  "G_defect_minus_healthy_whole": {
   "verdict": {
@@ -9580,7 +9588,15 @@
     "judged": true,
     "window": "whole"
    }
-  ]
+  ],
+  "verdict_record": {
+   "decision": "FAIL (informational)",
+   "decided_by": "user, 2026-12-11",
+   "row": "defect - healthy, A0 far x=250 y=120 mm, 250 kHz, E1 arrival 13.586 periods (both windows)",
+   "cause": "tallest-peak E1 pick switches between two packets of near-equal height (< 0.07 % apart: coarse ratio 1.00005, fine 0.99936)",
+   "evidence": "packet-matched timing agrees to <= 0.0022 periods (see G_diagnostic_far_A0_250k); the same row envelope 0.170 % and phase 3.5e-4 periods pass",
+   "overall": "convergence accepted: coarse 2.5 mm Q5 mesh converged against fine 2.0 mm on the full plate; thresholds unchanged"
+  }
  },
  "G_diagnostic_far_A0_250k": {
   "note": "informational: per-packet matched envelope peaks (parabolic interpolation) of the D-H burst, A0 far x=250 y=120, 250 kHz; the two largest packets differ in height by < 0.07 %, so the strongest-peak E1 pick switches packets between meshes",
@@ -9610,5 +9626,6 @@
     "height_rel_diff": -0.0011035216264549952
    }
   ]
- }
+ },
+ "convergence_verdict": "convergence accepted: coarse 2.5 mm Q5 mesh converged against fine 2.0 mm on the full plate; thresholds unchanged"
 }
