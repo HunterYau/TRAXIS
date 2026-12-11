@@ -1,0 +1,21 @@
+{
+ "seconds": {
+  "mesh_build": 0.8978770999237895,
+  "geometry_alone (inside host_system)": 0.597768499981612,
+  "host_system_total": 1.2571268999017775,
+  "host_power_iterations_150 (estimated: 150 applications + vector ops)": 0.3670755701065063,
+  "pzt_bodies_build (2 half bodies, assembly + potential factor)": 1.6487832001876086,
+  "frame_eta": 0.02591650001704693,
+  "SparseCoupledSlab (CSR upload, CUDA-graph capture)": 0.24421839998103678,
+  "coupled_step (200 + 400 power iterations)": 6.619550599949434,
+  "set_damping_dt (A_c, CG count, graph; first part of run())": 0.2962692000437528,
+  "one coupled operator application (stiffness + mass solve), s": 0.010105036926269531
+ },
+ "total_s": 10.989741900004447,
+ "dofs": 2631824,
+ "peak_rss_bytes": 1067376640,
+ "process_lifetime_peak_bytes": 1088434176,
+ "peak_cupy_pool_bytes": 594456064,
+ "peak_device_used_bytes": 1735917568,
+ "samples": 190
+}

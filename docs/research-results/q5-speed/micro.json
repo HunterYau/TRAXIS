@@ -1,0 +1,58 @@
+{
+ "copy_bandwidth_Bps": 410176810972.34686,
+ "fma64_flops": 247313953314.37207,
+ "fma32_flops": 15940906120707.438,
+ "launch_gpu_s": 6.222320079803467e-06,
+ "launch_cpu_s": 5.755299935117364e-06,
+ "cupy_elementwise_op_cpu_s": 1.1716300039552153e-05,
+ "plate_kernel_atomic": {
+  "s": 0.003709163513183594,
+  "s_per_dof": 1.4174598257023908e-09,
+  "elements": 6098,
+  "local_nodes": 1317168,
+  "scalar_nodes": 872256,
+  "bytes_model": {
+   "geometry_and_ids": 110642112,
+   "x_gather_min": 20934144,
+   "y_fill": 20934144,
+   "y_atomic_rw_min": 41868288,
+   "x_gather_max": 31612032
+  },
+  "bytes_min": 194378688,
+  "achieved_min_traffic_Bps": 52404993015.03259,
+  "frac_peak_bw": 0.11697543083712632,
+  "flops": 528184368,
+  "achieved_flops": 142399860810.30347,
+  "frac_fp64_peak": 0.5757857933284196
+ },
+ "plate_kernel_deterministic": {
+  "s": 0.0022999961853027344,
+  "ratio_to_atomic": 0.6200848728096745,
+  "extra_bytes": 84298752
+ },
+ "body_stiffness_graph_s": 0.0011903539276123048,
+ "body_mass_damped_graph_s": 0.006595645141601563,
+ "body": {
+  "N": 18820,
+  "nd": 2564,
+  "it_d": 50,
+  "it_m": 64,
+  "it_c": 66,
+  "nnz": {
+   "K": 8244488,
+   "B": 1397712,
+   "BT": 1397712,
+   "G": 18820,
+   "GT": 18820,
+   "A_m": 2754228,
+   "D": 237448,
+   "M": 2754228,
+   "C": 15056,
+   "A_c": 2761756
+  },
+  "kernels_per_step": 360
+ },
+ "cd_update_s": 0.0002694963264465332,
+ "cd_update_bytes": 105272960,
+ "vector_pass_s (r *= -1)": 0.00010452992439270019
+}

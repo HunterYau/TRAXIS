@@ -1,0 +1,119 @@
+{
+ "uniform_cells": {
+  "elements": 6098,
+  "uniform": 2657,
+  "fraction": 0.435716628402755,
+  "classes": 4
+ },
+ "production_atomic_rounds_s (random, smooth)": [
+  [
+   0.002470625305175781,
+   0.0024104345703125
+  ],
+  [
+   0.002094633026123047,
+   0.002059898834228516
+  ],
+  [
+   0.0020766925048828124,
+   0.002091970520019531
+  ],
+  [
+   0.002077491149902344,
+   0.0020752178955078123
+  ],
+  [
+   0.0020820582580566406,
+   0.002080767974853516
+  ]
+ ],
+ "production_atomic_s": 0.0020820582580566406,
+ "f64": {
+  "s": 0.0019659776306152343,
+  "speedup_vs_production": 1.059044734606202,
+  "rel_err_smooth_field": 4.797167926490992e-18,
+  "rel_err_random_field": 5.831521049944678e-18
+ },
+ "f64+affine": {
+  "s": 0.0018300927734375,
+  "speedup_vs_production": 1.1376790774086654,
+  "rel_err_smooth_field": 4.295055031522255e-13,
+  "rel_err_random_field": 7.2822503385446e-14
+ },
+ "geom32": {
+  "s": 0.002103726043701172,
+  "speedup_vs_production": 0.9897002816933282,
+  "rel_err_smooth_field": 5.1053171823814324e-08,
+  "rel_err_random_field": 5.383197725492263e-08
+ },
+ "geom32+affine": {
+  "s": 0.0019058380126953127,
+  "speedup_vs_production": 1.0924633910056765,
+  "rel_err_smooth_field": 4.052811669806004e-08,
+  "rel_err_random_field": 3.960328288687575e-08
+ },
+ "f32": {
+  "s": 0.00035509246826171873,
+  "speedup_vs_production": 5.863425569821077,
+  "rel_err_smooth_field": 9.205119911828055e-07,
+  "rel_err_random_field": 1.0908613477849231e-07
+ },
+ "f32+affine": {
+  "s": 0.00034116607666015626,
+  "speedup_vs_production": 6.102770470144454,
+  "rel_err_smooth_field": 9.260380911220962e-07,
+  "rel_err_random_field": 1.269207620892625e-07
+ },
+ "uniform_cells_only": {
+  "mapped_s": 0.0008617062377929688,
+  "affine_s": 0.0006915379333496094
+ },
+ "batched": {
+  "deterministic_single_s": 0.0022849842834472655,
+  "1": {
+   "s": 0.002319496409098307,
+   "s_per_field": 0.002319496409098307,
+   "speedup_per_field": 0.9851208540286303,
+   "bitwise_equal_all_fields": true,
+   "device_bytes_fields": 73480320,
+   "device_free_drop": 75497472
+  },
+  "2": {
+   "s": 0.0046244522094726565,
+   "s_per_field": 0.0023122261047363282,
+   "speedup_per_field": 0.9882183575242659,
+   "bitwise_equal_all_fields": true,
+   "device_bytes_fields": 146960640,
+   "device_free_drop": 148897792
+  },
+  "4": {
+   "s": 0.009211732991536459,
+   "s_per_field": 0.0023029332478841148,
+   "speedup_per_field": 0.9922060422492314,
+   "bitwise_equal_all_fields": true,
+   "device_bytes_fields": 293921280,
+   "device_free_drop": 295698432
+  },
+  "8": {
+   "s": 0.018382472737630207,
+   "s_per_field": 0.002297809092203776,
+   "speedup_per_field": 0.9944186796022247,
+   "bitwise_equal_all_fields": true,
+   "device_bytes_fields": 587842560,
+   "device_free_drop": 589299712
+  }
+ },
+ "body_graphs": {
+  "stiffness_s": 0.0011878246307373047,
+  "mass_damped_s": 0.0066044311523437505,
+  "cg_iteration_s_x1": 0.00010608844757080078,
+  "cg_iteration_s_x2": 0.00020253695678710938,
+  "cg_iteration_s_x4": 0.000390582275390625,
+  "cg_iteration_s_x8": 0.0007650773315429687
+ },
+ "peak_rss_bytes": 1820061696,
+ "process_lifetime_peak_bytes": 1988472832,
+ "peak_cupy_pool_bytes": 1292058112,
+ "peak_device_used_bytes": 2427977728,
+ "samples": 220
+}

@@ -1,0 +1,57 @@
+{
+ "production_run_s_per_step_0": 0.01147451029997319,
+ "production_run_s_per_step_1": 0.011450017499970272,
+ "instrumented_s_per_step": 0.011552177399862558,
+ "gpu_s_per_step": {
+  "plate_kernel": 0.0021240269978046304,
+  "body_stiffness": 0.001273639945149427,
+  "negate_r": 0.00010443791802227542,
+  "bond_damper": 0.00039675455573201274,
+  "force": 1.4247072028229189e-05,
+  "mass_diag": 0.00015650966472923806,
+  "body_mass_solve": 0.006782283456802338,
+  "cd_update_keep": 0.00045393496844173096,
+  "record_disp": 2.564188833720968e-05,
+  "record_volt": 0.00017484607993811398,
+  "residual_check": 6.766912013292285e-06
+ },
+ "cpu_enqueue_s_per_step_in_loop": {
+  "plate_kernel": 8.808399643748999e-05,
+  "body_stiffness": 0.002065555001841858,
+  "negate_r": 0.00012197690014727414,
+  "bond_damper": 0.0006511386041529476,
+  "force": 0.0004174258974380791,
+  "mass_diag": 3.022620338015258e-05,
+  "body_mass_solve": 0.005160939696477726,
+  "cd_update_keep": 0.0013238773031625896,
+  "record_disp": 0.0011438874981831758,
+  "record_volt": 0.00036602310254238543,
+  "residual_check": 8.558598114177584e-06
+ },
+ "cpu_enqueue_s_per_step_idle_gpu": {
+  "plate_kernel": 0.0001588149811141193,
+  "body_stiffness": 0.0002461500116623938,
+  "negate_r": 1.5569990500807764e-05,
+  "bond_damper": 0.00013094999594613909,
+  "force": 5.826499545946717e-05,
+  "mass_diag": 1.0890013072639704e-05,
+  "body_mass_solve": 9.357498493045568e-05,
+  "cd_update_keep": 2.278501633554697e-05,
+  "record_disp": 0.0001193900010548532,
+  "record_volt": 0.00021104998886585237,
+  "residual_check": 1.7300248146057128e-06
+ },
+ "cpu_enqueue_one_step_idle_gpu_s": 0.0010691700037568808,
+ "dofs": 2631824,
+ "body_dofs": 18820,
+ "body_cg": {
+  "potential": 50,
+  "mass": 64,
+  "mass_damped": 66
+ },
+ "peak_rss_bytes": 1034854400,
+ "process_lifetime_peak_bytes": 1076084736,
+ "peak_cupy_pool_bytes": 625579008,
+ "peak_device_used_bytes": 1769472000,
+ "samples": 821
+}
