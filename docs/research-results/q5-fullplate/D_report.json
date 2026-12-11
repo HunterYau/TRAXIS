@@ -1,0 +1,556 @@
+{
+ "defect_vs_healthy": {
+  "coarse": {
+   "differences": [],
+   "pass_": true,
+   "recess_elements": {
+    "count": 182,
+    "equals_geometric_centroid_test": true,
+    "all_nodes_inside": true,
+    "removed_volume_m3": 5.301437602932752e-07,
+    "half_cylinder_volume_m3": 5.301437602932776e-07,
+    "volume_rel_error": -4.440892098500626e-15
+   },
+   "dropped_elements": 182,
+   "elements": 40520,
+   "nodes": 5588836,
+   "inert_nodes_defect": 22650,
+   "constraint_dofs_differing": 67455,
+   "constraint_differences_only_on_inert_nodes": true,
+   "body_dofs": [
+    7528,
+    7528
+   ]
+  },
+  "fine": {
+   "differences": [],
+   "pass_": true,
+   "recess_elements": {
+    "count": 306,
+    "equals_geometric_centroid_test": true,
+    "all_nodes_inside": true,
+    "removed_volume_m3": 5.30143760293275e-07,
+    "half_cylinder_volume_m3": 5.301437602932776e-07,
+    "volume_rel_error": -4.773959005888173e-15
+   },
+   "dropped_elements": 306,
+   "elements": 63388,
+   "nodes": 8737531,
+   "inert_nodes_defect": 38125,
+   "constraint_dofs_differing": 113730,
+   "constraint_differences_only_on_inert_nodes": true,
+   "body_dofs": [
+    13068,
+    13068
+   ]
+  }
+ },
+ "coarse_vs_fine": {
+  "rows": [
+   {
+    "item": "plate_x_m",
+    "coarse": [
+     0.0,
+     0.5
+    ],
+    "fine": [
+     0.0,
+     0.5
+    ],
+    "status": "same"
+   },
+   {
+    "item": "plate_y_half_m",
+    "coarse": [
+     0.0,
+     0.25
+    ],
+    "fine": [
+     0.0,
+     0.25
+    ],
+    "status": "same"
+   },
+   {
+    "item": "thickness_m",
+    "coarse": [
+     0.0,
+     0.003175
+    ],
+    "fine": [
+     0.0,
+     0.003175
+    ],
+    "status": "same"
+   },
+   {
+    "item": "interface_z_m",
+    "coarse": 0.0015,
+    "fine": 0.0015,
+    "status": "same"
+   },
+   {
+    "item": "recess_center_m",
+    "coarse": [
+     0.25,
+     0.0
+    ],
+    "fine": [
+     0.25,
+     0.0
+    ],
+    "status": "same"
+   },
+   {
+    "item": "recess_radius_m",
+    "coarse": 0.015,
+    "fine": 0.015,
+    "status": "same"
+   },
+   {
+    "item": "recess_depth_m",
+    "coarse": 0.0015,
+    "fine": 0.0015,
+    "status": "same"
+   },
+   {
+    "item": "recess_removed_volume_m3",
+    "coarse": 5.301437602932752e-07,
+    "fine": 5.30143760293275e-07,
+    "status": "same"
+   },
+   {
+    "item": "recess_max_node_radius_m",
+    "coarse": 0.015000000000000024,
+    "fine": 0.015000000000000024,
+    "status": "same"
+   },
+   {
+    "item": "recess_max_node_z_m",
+    "coarse": 0.0015,
+    "fine": 0.0015,
+    "status": "same"
+   },
+   {
+    "item": "pzt_centers_m",
+    "coarse": [
+     [
+      0.15,
+      0.0
+     ],
+     [
+      0.35,
+      0.0
+     ]
+    ],
+    "fine": [
+     [
+      0.15,
+      0.0
+     ],
+     [
+      0.35,
+      0.0
+     ]
+    ],
+    "status": "same"
+   },
+   {
+    "item": "pzt_radius_m",
+    "coarse": 0.0035,
+    "fine": 0.0035,
+    "status": "same"
+   },
+   {
+    "item": "pzt_thickness_m",
+    "coarse": 0.0002,
+    "fine": 0.0002,
+    "status": "same"
+   },
+   {
+    "item": "pzt_capacitance_f",
+    "coarse": [
+     7.006675861936952e-10,
+     7.006675861936952e-10
+    ],
+    "fine": [
+     7.006675861937014e-10,
+     7.006675861937014e-10
+    ],
+    "status": "same"
+   },
+   {
+    "item": "bond",
+    "coarse": {
+     "file": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\.worktrees\\q5-spectral-qualification\\configs\\pzt\\salol-bond.json",
+     "material": "solid_salol",
+     "density_kg_m3": 1230.0,
+     "shear_modulus_pa": 1228873000.0,
+     "constrained_modulus_pa": 8909331000.0,
+     "thickness_m": 3e-05,
+     "loss_factor": 0.02,
+     "coverage": 1.0,
+     "void_kind": "edge",
+     "void_seed": 0,
+     "damper": true,
+     "reference_frequency_hz": 175000.0,
+     "used": {
+      "thickness_m": {
+       "source": "override",
+       "value": 3e-05
+      },
+      "loss_factor": {
+       "source": "override",
+       "value": 0.02
+      },
+      "coverage_fraction": {
+       "source": "nominal_coverage_fraction",
+       "value": 1.0,
+       "note": "nominal (assumed), measured value is null"
+      }
+     }
+    },
+    "fine": {
+     "file": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\.worktrees\\q5-spectral-qualification\\configs\\pzt\\salol-bond.json",
+     "material": "solid_salol",
+     "density_kg_m3": 1230.0,
+     "shear_modulus_pa": 1228873000.0,
+     "constrained_modulus_pa": 8909331000.0,
+     "thickness_m": 3e-05,
+     "loss_factor": 0.02,
+     "coverage": 1.0,
+     "void_kind": "edge",
+     "void_seed": 0,
+     "damper": true,
+     "reference_frequency_hz": 175000.0,
+     "used": {
+      "thickness_m": {
+       "source": "override",
+       "value": 3e-05
+      },
+      "loss_factor": {
+       "source": "override",
+       "value": 0.02
+      },
+      "coverage_fraction": {
+       "source": "nominal_coverage_fraction",
+       "value": 1.0,
+       "note": "nominal (assumed), measured value is null"
+      }
+     }
+    },
+    "status": "same"
+   },
+   {
+    "item": "plate_material",
+    "coarse": {
+     "file": "configs\\materials\\aluminum-plate.json",
+     "id": "aluminum-plate-code-default",
+     "young_pa": 68900000000.0,
+     "poisson": 0.33,
+     "density_kg_m3": 2700.0,
+     "source": null
+    },
+    "fine": {
+     "file": "configs\\materials\\aluminum-plate.json",
+     "id": "aluminum-plate-code-default",
+     "young_pa": 68900000000.0,
+     "poisson": 0.33,
+     "density_kg_m3": 2700.0,
+     "source": null
+    },
+    "status": "same"
+   },
+   {
+    "item": "pzt_material",
+    "coarse": "NCE51-Noliac-Ver1404-strain-charge",
+    "fine": "NCE51-Noliac-Ver1404-strain-charge",
+    "status": "same"
+   },
+   {
+    "item": "material_hash",
+    "coarse": "5171dbc8e46137872e7348870b8c411aaa597ee046cc832a0688f0c75c517a30",
+    "fine": "5171dbc8e46137872e7348870b8c411aaa597ee046cc832a0688f0c75c517a30",
+    "status": "same"
+   },
+   {
+    "item": "source",
+    "coarse": {
+     "actuator": 0,
+     "waveform": "unit impulse (1 V) at step 0, t = 0",
+     "amplitude_v": 1.0
+    },
+    "fine": {
+     "actuator": 0,
+     "waveform": "unit impulse (1 V) at step 0, t = 0",
+     "amplitude_v": 1.0
+    },
+    "status": "same"
+   },
+   {
+    "item": "source_hash",
+    "coarse": "d1d9b2afaf5d7289",
+    "fine": "73c4592137ff0c5f",
+    "status": "DIFFERENT"
+   },
+   {
+    "item": "receivers",
+    "coarse": [
+     1,
+     0
+    ],
+    "fine": [
+     1,
+     0
+    ],
+    "status": "same"
+   },
+   {
+    "item": "dt_s",
+    "coarse": 4.6118600513066685e-09,
+    "fine": 4.6118600513066685e-09,
+    "status": "same"
+   },
+   {
+    "item": "steps",
+    "coarse": 75892,
+    "fine": 75892,
+    "status": "same"
+   },
+   {
+    "item": "record_s",
+    "coarse": 0.0003500032830137657,
+    "fine": 0.0003500032830137657,
+    "status": "same"
+   },
+   {
+    "item": "sampling",
+    "coarse": "every step",
+    "fine": "every step",
+    "status": "same"
+   },
+   {
+    "item": "probe_coordinates_m",
+    "coarse": [
+     [
+      0.2,
+      0.0,
+      0.003175
+     ],
+     [
+      0.3,
+      0.0,
+      0.003175
+     ],
+     [
+      0.25,
+      0.02,
+      0.003175
+     ],
+     [
+      0.25,
+      0.12000000000000001,
+      0.003175
+     ],
+     [
+      0.42,
+      0.0,
+      0.003175
+     ],
+     [
+      0.2,
+      0.0,
+      0.0
+     ],
+     [
+      0.3,
+      0.0,
+      0.0
+     ],
+     [
+      0.25,
+      0.02,
+      0.0
+     ],
+     [
+      0.25,
+      0.12000000000000001,
+      0.0
+     ],
+     [
+      0.42,
+      0.0,
+      0.0
+     ]
+    ],
+    "fine": [
+     [
+      0.2,
+      0.0,
+      0.003175
+     ],
+     [
+      0.3,
+      0.0,
+      0.003175
+     ],
+     [
+      0.25,
+      0.020000000000000004,
+      0.003175
+     ],
+     [
+      0.25,
+      0.12000000000000001,
+      0.003175
+     ],
+     [
+      0.42,
+      0.0,
+      0.003175
+     ],
+     [
+      0.2,
+      0.0,
+      0.0
+     ],
+     [
+      0.3,
+      0.0,
+      0.0
+     ],
+     [
+      0.25,
+      0.020000000000000004,
+      0.0
+     ],
+     [
+      0.25,
+      0.12000000000000001,
+      0.0
+     ],
+     [
+      0.42,
+      0.0,
+      0.0
+     ]
+    ],
+    "status": "same"
+   },
+   {
+    "item": "h_m",
+    "coarse": 0.0025,
+    "fine": 0.002,
+    "status": "allowed (mesh parameter)"
+   },
+   {
+    "item": "pzt_patch",
+    "coarse": {
+     "P": 0.005,
+     "n_in": 2,
+     "n_out": 2,
+     "grade": 1.5
+    },
+    "fine": {
+     "P": 0.006,
+     "n_in": 2,
+     "n_out": 3,
+     "grade": 1.5
+    },
+    "status": "allowed (mesh parameter)"
+   },
+   {
+    "item": "recess_patch",
+    "coarse": {
+     "P": 0.0175,
+     "n_in": 3,
+     "n_out": 4
+    },
+    "fine": {
+     "P": 0.018,
+     "n_in": 4,
+     "n_out": 5
+    },
+    "status": "allowed (mesh parameter)"
+   }
+  ],
+  "differences": [
+   "source_hash"
+  ],
+  "pass_": false
+ },
+ "hashes": {
+  "C-D": {
+   "mesh_nodes": "bc30ebf147cc1ea2d111d40978e7ea5adaca8d067fca3423433f2d19c77c9e38",
+   "all_elements": "6e85a2c5910833e3523b07eee57c634f95d42a1036842b8fcc0261a8c5675d1e",
+   "elements_kept": "5d276c054f7b8db1afde4bbf8916a35f56063c4e0fb9688a4cc8a9f51f46b01c",
+   "recess_elements": "1bb6733df95087214c2a238ed355b6b9394fd340106636279fcbdd3e376dc243",
+   "constraints": "4b32eadd76c790cdaa929c1f57ea2b8db04bd15ec0eba2b277e11f2aabc9cc29",
+   "pzt_bodies": "f16a06388ec99def47f68cddb9148a46fd12e7e55b35824c75e1dedc4ad144d1",
+   "bond": "07e08e9c722ebaa1cf5b874b2ea963f5ff8933c9a565b857f1e1e89b73d7b8dc",
+   "material": "5171dbc8e46137872e7348870b8c411aaa597ee046cc832a0688f0c75c517a30",
+   "source": "d1d9b2afaf5d7289b890278ac6ccda9cb5aab182243d993ffc73fe151cd9bc0e",
+   "probes": "cf19878a4fd1ac257028ae461e42c22b7377eb7b08140aba68162abea756698a",
+   "damping": "d07b757d47da1a31bdc5d31f56192c7cebbe7212e986b22f6ff687a37ca3c2d1",
+   "time": "baf07d2c31b29961e9281f6891c43218d5a87206921d48befee444c744d31029",
+   "config": "b7a88d08d477bd26154a28b90bcde0d21faa5ea7eb4585a39a4dc1dfba98736f"
+  },
+  "C-H": {
+   "mesh_nodes": "bc30ebf147cc1ea2d111d40978e7ea5adaca8d067fca3423433f2d19c77c9e38",
+   "all_elements": "6e85a2c5910833e3523b07eee57c634f95d42a1036842b8fcc0261a8c5675d1e",
+   "elements_kept": "b66473e959eaca9718b8b205b59853a738e9c1716f4e32fe11141f6877119c3e",
+   "recess_elements": "1bb6733df95087214c2a238ed355b6b9394fd340106636279fcbdd3e376dc243",
+   "constraints": "e839db08434d611f4b516fea5b45543ee515d61467516b7d36e5c21309e852ca",
+   "pzt_bodies": "f16a06388ec99def47f68cddb9148a46fd12e7e55b35824c75e1dedc4ad144d1",
+   "bond": "07e08e9c722ebaa1cf5b874b2ea963f5ff8933c9a565b857f1e1e89b73d7b8dc",
+   "material": "5171dbc8e46137872e7348870b8c411aaa597ee046cc832a0688f0c75c517a30",
+   "source": "d1d9b2afaf5d7289b890278ac6ccda9cb5aab182243d993ffc73fe151cd9bc0e",
+   "probes": "cf19878a4fd1ac257028ae461e42c22b7377eb7b08140aba68162abea756698a",
+   "damping": "d07b757d47da1a31bdc5d31f56192c7cebbe7212e986b22f6ff687a37ca3c2d1",
+   "time": "baf07d2c31b29961e9281f6891c43218d5a87206921d48befee444c744d31029",
+   "config": "04510e7ec1c42bbc9f3aa58dd2b07d5cb488881d1a9ec0cd565c07e359e94903"
+  },
+  "F-D": {
+   "mesh_nodes": "17aa85eb566bd536f1033840a1c99f5d5a0fc9f50b473e77374ee823da2c2f41",
+   "all_elements": "cda7c35de457f51d540014911a3647e91a222ccf555d3215e0fe906639053ea1",
+   "elements_kept": "231781e772f6dfddaec4a79b0bfa0e899fea29e8e1551a925c29268773f4df36",
+   "recess_elements": "5fe8884a71b206c7e8796708afe6a1f57fda95ad7ae68775f154cde8f406a70d",
+   "constraints": "7581c3637d30192b7cb35564992f7024291e75213a5b5d968f1b7da03eea2895",
+   "pzt_bodies": "bd0a3d2569a5861b9778e1823235e28daae79b992f1c575150c5d6c804fe26c0",
+   "bond": "07e08e9c722ebaa1cf5b874b2ea963f5ff8933c9a565b857f1e1e89b73d7b8dc",
+   "material": "5171dbc8e46137872e7348870b8c411aaa597ee046cc832a0688f0c75c517a30",
+   "source": "73c4592137ff0c5fdda6acc08cdb0d36e141fe214a01bf4711e2b574b0ab5b89",
+   "probes": "7b2eed7c487d1067f06b823aa9c0e8ed971e5d56f78605d269f741e60cc7cf00",
+   "damping": "9b592cfd3bd76d9e90803639ce3c8da4c8165441bd6f2d525b6a4bd4cf17e744",
+   "time": "baf07d2c31b29961e9281f6891c43218d5a87206921d48befee444c744d31029",
+   "config": "11a786e6474c02fe78dffe6e09a6623476900cc343507b7f9f548906e59ac044"
+  },
+  "F-H": {
+   "mesh_nodes": "17aa85eb566bd536f1033840a1c99f5d5a0fc9f50b473e77374ee823da2c2f41",
+   "all_elements": "cda7c35de457f51d540014911a3647e91a222ccf555d3215e0fe906639053ea1",
+   "elements_kept": "c11e0e74a495b6f2d7b7f2e7c129790655ce31f7ab8aeb6df8d242e5fc024604",
+   "recess_elements": "5fe8884a71b206c7e8796708afe6a1f57fda95ad7ae68775f154cde8f406a70d",
+   "constraints": "20a7c0df64d342a95c07bba220f1b14c9e9280d7f25a0a4f89289b78c0d04f4a",
+   "pzt_bodies": "bd0a3d2569a5861b9778e1823235e28daae79b992f1c575150c5d6c804fe26c0",
+   "bond": "07e08e9c722ebaa1cf5b874b2ea963f5ff8933c9a565b857f1e1e89b73d7b8dc",
+   "material": "5171dbc8e46137872e7348870b8c411aaa597ee046cc832a0688f0c75c517a30",
+   "source": "73c4592137ff0c5fdda6acc08cdb0d36e141fe214a01bf4711e2b574b0ab5b89",
+   "probes": "7b2eed7c487d1067f06b823aa9c0e8ed971e5d56f78605d269f741e60cc7cf00",
+   "damping": "9b592cfd3bd76d9e90803639ce3c8da4c8165441bd6f2d525b6a4bd4cf17e744",
+   "time": "baf07d2c31b29961e9281f6891c43218d5a87206921d48befee444c744d31029",
+   "config": "cf6c3b6dc6b11af2576eb279a84146aea4a2720d8db3fde38d56600d21226486"
+  }
+ },
+ "allowed_differences": {
+  "items": [
+   "h_m",
+   "pzt_patch",
+   "recess_patch"
+  ],
+  "note": "h (mesh size) and patch parameters: ring counts n_in/n_out, and the patch half-size P (5 vs 6 mm, 17.5 vs 18 mm), which must be an even number of grid cells of each mesh; the PZT capacitance of the discretized body may differ at the 1e-3 level"
+ },
+ "pass_": false,
+ "failures": [
+  "coarse vs fine: source_hash"
+ ]
+}

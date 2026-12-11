@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "id": "PZT-5A-Berlincourt-1964-strain-charge",
+  "basis": "strain-charge-3d",
+  "source": {
+    "citation": "D. A. Berlincourt, D. R. Curran, H. Jaffe, 'Piezoelectric and piezomagnetic materials and their function in transducers', in W. P. Mason (ed.), Physical Acoustics, Vol. I, Part A, Academic Press, 1964, ch. 3 (Clevite PZT-5A table).",
+    "secondary_checked_2026-12-10": [
+      "Sensors 2011, 11, 7285, Table 5 (https://pmc.ncbi.nlm.nih.gov/articles/PMC3231675/table/t5-sensors-11-07285): s11 16.4, s12 -5.74, s13 -7.2, s33 18.8, s44 47.5, s66 44.3 (1e-12 m2/N); d31 -171, d33 374, shear 584 (pC/N); eps11 1.53e-8 F/m (= 1728 eps0) -- seen in search-result extracts; the page itself was behind a bot check",
+      "arXiv:1912.13210, Table 2: s11E 16.4, s33E 18.8, d31 -171, d33 374 (pC/N), density 7750 kg/m3"
+    ],
+    "not_independently_verified": "eps33T/eps0 = 1700 (standard Berlincourt value; not seen in the secondary sources checked)",
+    "conditions": "Nominal published small-signal values for Clevite PZT-5A; batches and other PZT-5A-type ceramics differ (OSTI 5863615 notes manufacturer sets are often incomplete or inaccurate)"
+  },
+  "voigt_order": ["xx", "yy", "zz", "yz", "xz", "xy"],
+  "shear_convention": "engineering",
+  "poling_axis": 3,
+  "compliance_E_m2_n": [
+    [16.4e-12, -5.74e-12, -7.22e-12, 0, 0, 0],
+    [-5.74e-12, 16.4e-12, -7.22e-12, 0, 0, 0],
+    [-7.22e-12, -7.22e-12, 18.8e-12, 0, 0, 0],
+    [0, 0, 0, 47.5e-12, 0, 0],
+    [0, 0, 0, 0, 47.5e-12, 0],
+    [0, 0, 0, 0, 0, 44.28e-12]
+  ],
+  "d_c_n": [
+    [0, 0, 0, 0, 584e-12, 0],
+    [0, 0, 0, 584e-12, 0, 0],
+    [-171e-12, -171e-12, 374e-12, 0, 0, 0]
+  ],
+  "relative_permittivity_T": [1730, 1730, 1700],
+  "density_kg_m3": 7750,
+  "notes": [
+    "s66E = 2(s11E - s12E) = 44.28e-12 (transverse isotropy; the tables round to 44.3).",
+    "Candidate profile only; NCE51 stays the default and is used for the convergence runs."
+  ]
+}

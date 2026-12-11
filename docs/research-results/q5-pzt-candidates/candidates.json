@@ -1,0 +1,71 @@
+{
+ "spec": "configs\\pzt\\steminc-smd07t02r412wl.json",
+ "materials": {
+  "nce51": {
+   "profile": "NCE51-Noliac-Ver1404-strain-charge",
+   "k31": 0.38894456651686454,
+   "kp": 0.6647382619281678,
+   "k33": 0.7400528902470108,
+   "k15": 0.7299556228658153,
+   "poisson_12": 0.31529411764705884,
+   "planar_frequency_constant_hz_m": 1889.9187162356675,
+   "thin_disk_radial_khz": 269.98838803366675,
+   "free_capacitance_nf": 3.237116255068622,
+   "free_capacitance_nf_finer": 3.2371162550685444,
+   "radial_resonance_khz": 269.87907960771656,
+   "radial_resonance_khz_finer": 269.8791251383761,
+   "k_eff_fr_fa": 0.5863852433108558,
+   "coupled_stable_dt_s": 6.816026728122486e-09,
+   "pass": {
+    "capacitance": true,
+    "radial_resonance": false,
+    "kp_min": true
+   },
+   "pass_all": false
+  },
+  "sm412-fitted": {
+   "profile": "SM412-fitted-from-NCE51-v2-inplane",
+   "k31": 0.3950040905762538,
+   "kp": 0.6750944870515124,
+   "k33": 0.7499869305850867,
+   "k15": 0.7299556228658153,
+   "poisson_12": 0.31529411764705884,
+   "planar_frequency_constant_hz_m": 2080.0000000000005,
+   "thin_disk_radial_khz": 297.1428571428572,
+   "free_capacitance_nf": 3.151928985198377,
+   "free_capacitance_nf_finer": 3.1519289851982406,
+   "radial_resonance_khz": 296.9479498396972,
+   "radial_resonance_khz_finer": 296.9477276389875,
+   "k_eff_fr_fa": 0.5952780019729574,
+   "coupled_stable_dt_s": 5.512955795663031e-09,
+   "pass": {
+    "capacitance": true,
+    "radial_resonance": true,
+    "kp_min": true
+   },
+   "pass_all": true
+  },
+  "pzt5a": {
+   "profile": "PZT-5A-Berlincourt-1964-strain-charge",
+   "k31": 0.3441718614677321,
+   "kp": 0.6037173822402048,
+   "k33": 0.7030623669539371,
+   "k15": 0.6846500209670549,
+   "poisson_12": 0.35000000000000003,
+   "planar_frequency_constant_hz_m": 1982.048637815342,
+   "thin_disk_radial_khz": 283.1498054021917,
+   "free_capacitance_nf": 2.8963671755877165,
+   "free_capacitance_nf_finer": 2.8963671755876366,
+   "radial_resonance_khz": 283.04446431442665,
+   "radial_resonance_khz_finer": 283.0445372585517,
+   "k_eff_fr_fa": 0.5316437329692297,
+   "coupled_stable_dt_s": 6.931989195031167e-09,
+   "pass": {
+    "capacitance": true,
+    "radial_resonance": false,
+    "kp_min": true
+   },
+   "pass_all": false
+  }
+ }
+}

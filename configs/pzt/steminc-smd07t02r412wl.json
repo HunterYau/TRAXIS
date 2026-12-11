@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "STEMINC-SMD07T02R412WL-SM412-device-spec",
+  "basis": "device-spec",
+  "source": {
+    "publisher": "STEMINC (manufacturer specification of the part actually used)",
+    "provided_by": "user, 2026-12-10 (manufacturer spec for STEMINC SMD07T02R412WL)",
+    "retrieved_date": "2026-12-10",
+    "note": "Values transcribed from the user-supplied manufacturer specification; not independently re-fetched."
+  },
+  "part_number": "SMD07T02R412WL",
+  "material_name": "SM412 (PZT-5A equivalent, per manufacturer)",
+  "diameter_m": 0.007,
+  "thickness_m": 0.0002,
+  "vibration_mode": "radial",
+  "radial_resonance_hz": 300000,
+  "radial_resonance_tolerance_hz": 10000,
+  "resonant_impedance_max_ohm": 10,
+  "capacitance_f": 3000e-12,
+  "capacitance_relative_tolerance": 0.15,
+  "radial_coupling_kp_min": 0.55,
+  "electrodes": "silver",
+  "test_temperature_c": [20, 26],
+  "wires_attached": true,
+  "notes": [
+    "kp is a MINIMUM (>= 0.55) for this part, not a nominal 0.63 (the earlier SMD07T02S412 profile quoted the material value 0.63).",
+    "The 'R' in the part number may denote a wrap-around electrode (both electrodes reachable from one face); to be confirmed on the physical part. A wrap-around electrode changes the electroded area and the bonded face (part of the bottom face is the wrapped top electrode), which the current 3-D body does not model.",
+    "'WL' = wire leads attached (solder joints add mass and may locally stiffen the top face; not modelled).",
+    "Resonant impedance <= 10 ohm needs a loss model (Qm, tan delta) to check; not checked by the lossless free-disk model.",
+    "This file is a device specification (acceptance targets), not a 3-D material tensor; it cannot be loaded as a PZT body material."
+  ]
+}

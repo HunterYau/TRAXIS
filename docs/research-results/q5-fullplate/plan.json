@@ -1,0 +1,96 @@
+{
+ "limits": {
+  "C-D": {
+   "stable_dt_s": 6.816042951942416e-09,
+   "stable_dt_iterations": {
+    "200": 6.816273998972463e-09,
+    "400": 6.816042951942416e-09
+   },
+   "safety": 0.9,
+   "limit_dt_s": 6.134438656748175e-09,
+   "requested_dt_s": null,
+   "policy": "adjust",
+   "action": "computed",
+   "dt_s": 6.134438656748175e-09,
+   "dofs": 16781564,
+   "host_dofs": 16766508,
+   "source": "computed",
+   "build_s": 35.99978049984202,
+   "elements": 40338,
+   "min_edge_m": 0.0005999999999999894,
+   "host_dt_s": 6.930604919601711e-09
+  },
+  "C-H": {
+   "stable_dt_s": 6.816042951942415e-09,
+   "stable_dt_iterations": {
+    "200": 6.816273998972463e-09,
+    "400": 6.816042951942415e-09
+   },
+   "safety": 0.9,
+   "limit_dt_s": 6.134438656748174e-09,
+   "requested_dt_s": null,
+   "policy": "adjust",
+   "action": "computed",
+   "dt_s": 6.134438656748174e-09,
+   "dofs": 16781564,
+   "host_dofs": 16766508,
+   "source": "computed",
+   "build_s": 35.356596500147134,
+   "elements": 40520,
+   "min_edge_m": 0.0005999999999999894,
+   "host_dt_s": 6.930604919601713e-09
+  },
+  "F-D": {
+   "stable_dt_s": 5.124288945896298e-09,
+   "stable_dt_iterations": {
+    "200": 5.126051486440621e-09,
+    "400": 5.124288945896298e-09
+   },
+   "safety": 0.9,
+   "limit_dt_s": 4.6118600513066685e-09,
+   "requested_dt_s": null,
+   "policy": "adjust",
+   "action": "computed",
+   "dt_s": 4.6118600513066685e-09,
+   "dofs": 26238729,
+   "host_dofs": 26212593,
+   "source": "computed",
+   "build_s": 56.383362400112674,
+   "elements": 63082,
+   "min_edge_m": 0.0005249999999999977,
+   "host_dt_s": 5.132507430764847e-09
+  },
+  "F-H": {
+   "stable_dt_s": 5.124288945896299e-09,
+   "stable_dt_iterations": {
+    "200": 5.12605148644062e-09,
+    "400": 5.124288945896299e-09
+   },
+   "safety": 0.9,
+   "limit_dt_s": 4.6118600513066685e-09,
+   "requested_dt_s": null,
+   "policy": "adjust",
+   "action": "computed",
+   "dt_s": 4.6118600513066685e-09,
+   "dofs": 26238729,
+   "host_dofs": 26212593,
+   "source": "computed",
+   "build_s": 56.21569119999185,
+   "elements": 63388,
+   "min_edge_m": 0.0005249999999999977,
+   "host_dt_s": 5.132507430764846e-09
+  }
+ },
+ "common": {
+  "dt_s": 4.6118600513066685e-09,
+  "steps": 75892,
+  "record_s": 0.00035,
+  "limits_used": {
+   "C-D": 6.134438656748175e-09,
+   "C-H": 6.134438656748174e-09,
+   "F-D": 4.6118600513066685e-09,
+   "F-H": 4.6118600513066685e-09
+  },
+  "limits_from_step5_for": []
+ }
+}

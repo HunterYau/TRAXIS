@@ -1,0 +1,800 @@
+{
+ "reproduction": {
+  "q5-recess-causes\\burst10.json": {
+   "booleans": 0,
+   "flipped": [],
+   "numeric_changed": 0,
+   "largest_numeric_changes": []
+  },
+  "q5-recess-causes\\halfdt_precursor.json": {
+   "booleans": 0,
+   "flipped": [],
+   "numeric_changed": 0,
+   "largest_numeric_changes": []
+  },
+  "q5-recess-causes\\support_causality.json": {
+   "booleans": 312,
+   "flipped": [],
+   "numeric_changed": 0,
+   "largest_numeric_changes": []
+  },
+  "q5-recess-causes\\symmetry_rounding.json": {
+   "booleans": 13,
+   "flipped": [],
+   "numeric_changed": 0,
+   "largest_numeric_changes": []
+  },
+  "q5-recess-causes\\tail_causality.json": {
+   "booleans": 312,
+   "flipped": [],
+   "numeric_changed": 0,
+   "largest_numeric_changes": []
+  },
+  "q5-recess-flat-plain\\results.json": {
+   "booleans": 0,
+   "flipped": [],
+   "numeric_changed": 0,
+   "largest_numeric_changes": []
+  },
+  "q5-recess-large\\results.json": {
+   "booleans": 1540,
+   "flipped": [],
+   "numeric_changed": 0,
+   "largest_numeric_changes": []
+  },
+  "q5-recess-patch\\results.json": {
+   "booleans": 2064,
+   "flipped": [],
+   "numeric_changed": 0,
+   "largest_numeric_changes": []
+  },
+  "q5-step4\\bond_loading_damping.json": {
+   "booleans": 30,
+   "flipped": [],
+   "numeric_changed": 0,
+   "largest_numeric_changes": []
+  },
+  "q5-step4\\ring_check.json": {
+   "booleans": 105,
+   "flipped": [],
+   "numeric_changed": 0,
+   "largest_numeric_changes": []
+  },
+  "q5-step5\\coverage_patch_voids.json": {
+   "booleans": 8,
+   "flipped": [],
+   "numeric_changed": 0,
+   "largest_numeric_changes": []
+  },
+  "q5-step5\\layout.json": {
+   "booleans": 882,
+   "flipped": [],
+   "numeric_changed": 0,
+   "largest_numeric_changes": []
+  },
+  "q5-step5\\sm412_vs_nce51.json": {
+   "booleans": 0,
+   "flipped": [],
+   "numeric_changed": 0,
+   "largest_numeric_changes": []
+  }
+ },
+ "relabel": {
+  "q5-recess-causes\\burst10.json": {
+   "booleans": 0,
+   "flipped": [],
+   "numeric_changed": 144,
+   "largest_numeric_changes": [
+    {
+     "path": "[54]/measured_10",
+     "a": 2.946737777894185e-07,
+     "b": 2.8099763999130013e-07,
+     "rel": 0.046411112317878755
+    },
+    {
+     "path": "[54]/measured_5",
+     "a": 9.047824307721478e-07,
+     "b": 8.627917891495752e-07,
+     "rel": 0.046409656282491586
+    },
+    {
+     "path": "[6]/measured_10",
+     "a": 2.956264960728114e-07,
+     "b": 2.8191901560930616e-07,
+     "rel": 0.046367563955191385
+    },
+    {
+     "path": "[6]/measured_5",
+     "a": 9.064545675577464e-07,
+     "b": 8.644258025497975e-07,
+     "rel": 0.046366102077445195
+    },
+    {
+     "path": "[30]/measured_10",
+     "a": 2.956821256243225e-07,
+     "b": 2.8197408516901793e-07,
+     "rel": 0.04636073427286323
+    },
+    {
+     "path": "[30]/measured_5",
+     "a": 9.064582290527957e-07,
+     "b": 8.644354849654126e-07,
+     "rel": 0.04635927254066059
+    },
+    {
+     "path": "[55]/measured_10",
+     "a": 8.247469799584202e-06,
+     "b": 7.878478617600662e-06,
+     "rel": 0.04473992520738204
+    },
+    {
+     "path": "[55]/measured_5",
+     "a": 2.1877908911526146e-05,
+     "b": 2.0899223834673277e-05,
+     "rel": 0.04473394056125987
+    }
+   ]
+  },
+  "q5-recess-causes\\halfdt_precursor.json": {
+   "booleans": 0,
+   "flipped": [],
+   "numeric_changed": 455,
+   "largest_numeric_changes": [
+    {
+     "path": "[72]/fine_dt",
+     "a": 3.560951541707419e-08,
+     "b": 2.6755222957695e-08,
+     "rel": 0.24864961950966905
+    },
+    {
+     "path": "[59]/fine_dt",
+     "a": 1.6479694512843567e-08,
+     "b": 1.2386605261563788e-08,
+     "rel": 0.24837167024484594
+    },
+    {
+     "path": "[46]/fine_dt",
+     "a": 6.556327487018765e-09,
+     "b": 4.929541388867695e-09,
+     "rel": 0.24812459435133968
+    },
+    {
+     "path": "[33]/fine_dt",
+     "a": 2.0329141293549763e-09,
+     "b": 1.5289136637358016e-09,
+     "rel": 0.24792019413977368
+    },
+    {
+     "path": "[20]/fine_dt",
+     "a": 3.962282805798422e-10,
+     "b": 2.9805588616617094e-10,
+     "rel": 0.2477672574759312
+    },
+    {
+     "path": "[7]/fine_dt",
+     "a": 2.471852099264885e-11,
+     "b": 1.8596427510640433e-11,
+     "rel": 0.2476723216501948
+    },
+    {
+     "path": "[79]/fine_dt",
+     "a": 8.56175377777284e-14,
+     "b": 7.08030158009542e-14,
+     "rel": 0.17303139475038593
+    },
+    {
+     "path": "[92]/fine_dt",
+     "a": 1.4056127200269581e-12,
+     "b": 1.1626366597118065e-12,
+     "rel": 0.17286131297281632
+    }
+   ]
+  },
+  "q5-recess-causes\\support_causality.json": {
+   "booleans": 312,
+   "flipped": [],
+   "numeric_changed": 612,
+   "largest_numeric_changes": [
+    {
+     "path": "/rows[72]/Q5-2.0/nominal",
+     "a": 3.560951541707419e-08,
+     "b": 2.6755222957695e-08,
+     "rel": 0.24864961950966905
+    },
+    {
+     "path": "/rows[59]/Q5-2.0/nominal",
+     "a": 1.6479694512843567e-08,
+     "b": 1.2386605261563788e-08,
+     "rel": 0.24837167024484594
+    },
+    {
+     "path": "/rows[46]/Q5-2.0/nominal",
+     "a": 6.556327487018765e-09,
+     "b": 4.929541388867695e-09,
+     "rel": 0.24812459435133968
+    },
+    {
+     "path": "/rows[33]/Q5-2.0/nominal",
+     "a": 2.0329141293549763e-09,
+     "b": 1.5289136637358016e-09,
+     "rel": 0.24792019413977368
+    },
+    {
+     "path": "/rows[20]/Q5-2.0/nominal",
+     "a": 3.962282805798422e-10,
+     "b": 2.9805588616617094e-10,
+     "rel": 0.2477672574759312
+    },
+    {
+     "path": "/rows[7]/Q5-2.0/nominal",
+     "a": 2.471852099264885e-11,
+     "b": 1.8596427510640433e-11,
+     "rel": 0.2476723216501948
+    },
+    {
+     "path": "/rows[65]/Q5-2.5/discrete",
+     "a": 4.469652142519075e-10,
+     "b": 3.591766889724331e-10,
+     "rel": 0.19641019587264166
+    },
+    {
+     "path": "/rows[52]/Q5-2.5/discrete",
+     "a": 2.0517083540916075e-10,
+     "b": 1.6514089491842253e-10,
+     "rel": 0.195105412574398
+    }
+   ]
+  },
+  "q5-recess-causes\\symmetry_rounding.json": {
+   "booleans": 13,
+   "flipped": [],
+   "numeric_changed": 3,
+   "largest_numeric_changes": [
+    {
+     "path": "/full_det_A/loglog_slope_after_1000",
+     "a": 1.33013200015634,
+     "b": 1.3302262580603001,
+     "rel": 7.086357139678444e-05
+    },
+    {
+     "path": "/full_atomic_B/loglog_slope_after_1000",
+     "a": 1.3301963526872764,
+     "b": 1.330290221198899,
+     "rel": 7.056741016684112e-05
+    },
+    {
+     "path": "/full_atomic_A/loglog_slope_after_1000",
+     "a": 1.3286201248623817,
+     "b": 1.3287138332970378,
+     "rel": 7.053064521800494e-05
+    }
+   ]
+  },
+  "q5-recess-causes\\tail_causality.json": {
+   "booleans": 312,
+   "flipped": [
+    {
+     "path": "[0]/finer_smaller",
+     "a": true,
+     "b": false
+    },
+    {
+     "path": "[2]/finer_smaller",
+     "a": true,
+     "b": false
+    },
+    {
+     "path": "[11]/finer_smaller",
+     "a": false,
+     "b": true
+    },
+    {
+     "path": "[24]/finer_smaller",
+     "a": false,
+     "b": true
+    },
+    {
+     "path": "[78]/finer_smaller",
+     "a": false,
+     "b": true
+    },
+    {
+     "path": "[80]/finer_smaller",
+     "a": true,
+     "b": false
+    }
+   ],
+   "numeric_changed": 305,
+   "largest_numeric_changes": [
+    {
+     "path": "[78]/Q5-2.5",
+     "a": 2.083738606466241e-16,
+     "b": 3.1256079096993623e-16,
+     "rel": 0.5000000000000004
+    },
+    {
+     "path": "[41]/Q5-2.0",
+     "a": 3.4901165651589044e-13,
+     "b": 2.1582257017900982e-13,
+     "rel": 0.38161787393143
+    },
+    {
+     "path": "[28]/Q5-2.0",
+     "a": 6.125834301156827e-14,
+     "b": 3.803325857445714e-14,
+     "rel": 0.3791334093500572
+    },
+    {
+     "path": "[54]/Q5-2.0",
+     "a": 1.3572914859439483e-12,
+     "b": 8.556941113098203e-13,
+     "rel": 0.3695575930657848
+    },
+    {
+     "path": "[15]/Q5-2.0",
+     "a": 5.474963216881689e-15,
+     "b": 3.493353395846152e-15,
+     "rel": 0.3619402985074628
+    },
+    {
+     "path": "[67]/Q5-2.0",
+     "a": 4.196095981700491e-12,
+     "b": 2.7545098463092595e-12,
+     "rel": 0.34355413738820645
+    },
+    {
+     "path": "[0]/Q5-2.5",
+     "a": 5.062360198024664e-16,
+     "b": 3.424537781016685e-16,
+     "rel": 0.32352941176470584
+    },
+    {
+     "path": "[91]/Q5-2.0",
+     "a": 2.902193716328719e-16,
+     "b": 2.0557205490661754e-16,
+     "rel": 0.29166666666666685
+    }
+   ]
+  },
+  "q5-recess-flat-plain\\results.json": {
+   "booleans": 0,
+   "flipped": [],
+   "numeric_changed": 1784,
+   "largest_numeric_changes": [
+    {
+     "path": "/rows[222]/plain-flat/over_ring_max_defect_signal",
+     "a": 4.027368929385068e-09,
+     "b": 3.341437955387106e-08,
+     "rel": 7.296826076714319
+    },
+    {
+     "path": "/rows[222]/plain-flat/over_defect_signal_here",
+     "a": 4.027368929385068e-09,
+     "b": 3.341437955387106e-08,
+     "rel": 7.296826076714319
+    },
+    {
+     "path": "/rows[12]/plain-mid/over_ring_max_defect_signal",
+     "a": 1.3398192966322869e-08,
+     "b": 8.010793114716865e-08,
+     "rel": 4.97901010595418
+    },
+    {
+     "path": "/rows[12]/plain-mid/over_defect_signal_here",
+     "a": 1.3398192966322869e-08,
+     "b": 8.010793114716865e-08,
+     "rel": 4.97901010595418
+    },
+    {
+     "path": "/rows[222]/plain-mid/over_ring_max_defect_signal",
+     "a": 4.013058685311312e-09,
+     "b": 2.3370164783163546e-08,
+     "rel": 4.823529286701825
+    },
+    {
+     "path": "/rows[222]/plain-mid/over_defect_signal_here",
+     "a": 4.013058685311312e-09,
+     "b": 2.3370164783163546e-08,
+     "rel": 4.823529286701825
+    },
+    {
+     "path": "/rows[233]/plain-flat/over_defect_signal_here",
+     "a": 4.237536838851673e-09,
+     "b": 2.0215109120997354e-08,
+     "rel": 3.7704857538124505
+    },
+    {
+     "path": "/rows[233]/plain-flat/over_ring_max_defect_signal",
+     "a": 1.3654201638443539e-09,
+     "b": 6.5137141024263915e-09,
+     "rel": 3.770483309757903
+    }
+   ]
+  },
+  "q5-recess-large\\results.json": {
+   "booleans": 1540,
+   "flipped": [],
+   "numeric_changed": 2288,
+   "largest_numeric_changes": [
+    {
+     "path": "/scattered_windowed[36]/arrival_difference_periods",
+     "a": 5.204322012946662e-08,
+     "b": 0.0007781480998478947,
+     "rel": 14950.9591199798
+    },
+    {
+     "path": "/scattered_windowed[11]/arrival_difference_periods",
+     "a": 1.1129891360752917e-07,
+     "b": 0.0007740940691991835,
+     "rel": 6954.090971766839
+    },
+    {
+     "path": "/scattered_windowed[226]/arrival_difference_periods",
+     "a": 6.142046554246782e-07,
+     "b": 0.0007758784533051116,
+     "rel": 1262.2246376717019
+    },
+    {
+     "path": "/scattered_windowed[22]/arrival_difference_periods",
+     "a": 8.822930972244517e-07,
+     "b": 0.0007800091030282026,
+     "rel": 883.0702771924459
+    },
+    {
+     "path": "/scattered_windowed[255]/arrival_difference_periods",
+     "a": -9.64907874331485e-07,
+     "b": -0.0007800651506257282,
+     "rel": 807.4348479031524
+    },
+    {
+     "path": "/scattered_windowed[242]/arrival_difference_periods",
+     "a": -1.702076556818954e-06,
+     "b": -0.0007786774216227014,
+     "rel": 456.4867202671469
+    },
+    {
+     "path": "/scattered_windowed[238]/arrival_difference_periods",
+     "a": 8.303505010854619e-06,
+     "b": 0.0007628906670544499,
+     "rel": 90.87573995043945
+    },
+    {
+     "path": "/scattered_windowed[40]/arrival_difference_periods",
+     "a": 1.874412603619256e-05,
+     "b": 0.0015309014937945383,
+     "rel": 80.67366623754873
+    }
+   ]
+  },
+  "q5-recess-patch\\results.json": {
+   "booleans": 2064,
+   "flipped": [],
+   "numeric_changed": 6350,
+   "largest_numeric_changes": [
+    {
+     "path": "/scattered_mesh_comparison[229]/arrival_difference_periods",
+     "a": -2.0155530598752e-06,
+     "b": -0.0007613753342346956,
+     "rel": 376.7500822934618
+    },
+    {
+     "path": "/scattered_mesh_comparison[480]/arrival_difference_periods",
+     "a": 2.9477819850061513e-06,
+     "b": 0.0007749721306028127,
+     "rel": 261.9000837052051
+    },
+    {
+     "path": "/scattered_mesh_comparison[18]/arrival_difference_periods",
+     "a": -6.56421858939737e-06,
+     "b": -0.0007584930978702428,
+     "rel": 114.54964045459622
+    },
+    {
+     "path": "/scattered_mesh_comparison[446]/arrival_difference_periods",
+     "a": 1.4215944584971153e-05,
+     "b": 0.0007777282031675348,
+     "rel": 53.70816226940948
+    },
+    {
+     "path": "/scattered_mesh_comparison[579]/arrival_difference_periods",
+     "a": -3.638863859485499e-05,
+     "b": -0.00184265978836446,
+     "rel": 49.63832722296444
+    },
+    {
+     "path": "/scattered_mesh_comparison[492]/arrival_difference_periods",
+     "a": 2.8275347394821375e-05,
+     "b": 0.0013997588506421865,
+     "rel": 48.5045677457725
+    },
+    {
+     "path": "/scattered_mesh_comparison[249]/arrival_difference_periods",
+     "a": -1.7990026367198635e-05,
+     "b": -0.0007677775451663698,
+     "rel": 41.67795552352636
+    },
+    {
+     "path": "/scattered_mesh_comparison[29]/arrival_difference_periods",
+     "a": -1.2748717392093573e-05,
+     "b": -0.0005228393270608758,
+     "rel": 40.0111316284356
+    }
+   ]
+  },
+  "q5-step4\\bond_loading_damping.json": {
+   "booleans": 32,
+   "flipped": [],
+   "numeric_changed": 1662,
+   "largest_numeric_changes": [
+    {
+     "path": "/electrical/verification_vs_E1/per_freq/300kHz/voltage/env_pre",
+     "a": 7.593628895270508e-06,
+     "b": 0.0006111389840083497,
+     "rel": 79.48049126932995
+    },
+    {
+     "path": "/electrical/verification_vs_E1/per_freq/300kHz/voltage/peakrel_pre",
+     "a": 3.7359415173570958e-06,
+     "b": 0.00022377789795106413,
+     "rel": 58.89866193338341
+    },
+    {
+     "path": "/electrical/verification_vs_E1/summary/voltage/env_full",
+     "a": 1.2276920625036822e-05,
+     "b": 0.0006013798204635959,
+     "rel": 47.98458162523082
+    },
+    {
+     "path": "/electrical/verification_vs_E1/per_freq/285kHz/voltage/peakrel_pre",
+     "a": 4.009508336279147e-06,
+     "b": 0.0001629951504526214,
+     "rel": 39.652154025419
+    },
+    {
+     "path": "/electrical/verification_vs_E1/per_freq/285kHz/voltage/env_pre",
+     "a": 1.192600653299391e-05,
+     "b": 0.0004845421682210343,
+     "rel": 39.62903763137505
+    },
+    {
+     "path": "/electrical/verification_vs_E1/per_freq/200kHz/voltage/env_pre",
+     "a": 5.9487704976337066e-06,
+     "b": 0.0001983622379679294,
+     "rel": 32.34508165121409
+    },
+    {
+     "path": "/electrical/verification_vs_E1/per_freq/270kHz/S0/env_pre",
+     "a": 1.240335515884378e-05,
+     "b": 0.0004079919471597195,
+     "rel": 31.893676100922992
+    },
+    {
+     "path": "/electrical/verification_vs_E1/per_freq/270kHz/voltage/peakrel_pre",
+     "a": 4.34161180641378e-06,
+     "b": 0.00012813568280760243,
+     "rel": 28.513390077461562
+    }
+   ]
+  },
+  "q5-step4\\ring_check.json": {
+   "booleans": 105,
+   "flipped": [],
+   "numeric_changed": 536,
+   "largest_numeric_changes": [
+    {
+     "path": "/rows[16]/phase_pre",
+     "a": 1.9304376078699585e-05,
+     "b": 1.9328535768715605e-05,
+     "rel": 0.0012515136421672982
+    },
+    {
+     "path": "/rows[23]/env_full",
+     "a": 7.274326645583142e-05,
+     "b": 7.283339119673303e-05,
+     "rel": 0.0012389427268342244
+    },
+    {
+     "path": "/rows[23]/env_pre",
+     "a": 0.00022535775107879996,
+     "b": 0.00022562680831119986,
+     "rel": 0.0011939115966142968
+    },
+    {
+     "path": "/rows[23]/phase_pre",
+     "a": 9.564638669493281e-05,
+     "b": 9.57602081158487e-05,
+     "rel": 0.0011900232183252172
+    },
+    {
+     "path": "/rows[22]/phase_pre",
+     "a": 9.24078117443785e-05,
+     "b": 9.251482576529104e-05,
+     "rel": 0.0011580624937701902
+    },
+    {
+     "path": "/rows[18]/phase_pre",
+     "a": 5.84513014555308e-05,
+     "b": 5.851876195939079e-05,
+     "rel": 0.0011541317674733788
+    },
+    {
+     "path": "/rows[97]/peakrel_pre",
+     "a": 0.00010357340025961102,
+     "b": 0.00010345437913221216,
+     "rel": 0.001149147629608896
+    },
+    {
+     "path": "/rows[20]/phase_pre",
+     "a": 8.293808617729304e-05,
+     "b": 8.30332370005351e-05,
+     "rel": 0.0011472512524421813
+    }
+   ]
+  },
+  "q5-step5\\coverage_patch_voids.json": {
+   "booleans": 8,
+   "flipped": [],
+   "numeric_changed": 102,
+   "largest_numeric_changes": [
+    {
+     "path": "/cases/F-COV90-PATCH/receiver_per_freq/150kHz/peakrel_pre",
+     "a": 0.0037879515431928973,
+     "b": 0.0037760882958299876,
+     "rel": 0.003131837149350124
+    },
+    {
+     "path": "/cases/F-COV80-PATCH/receiver_per_freq/50kHz/peakrel_pre",
+     "a": 0.0005308104121199924,
+     "b": 0.0005322809625775118,
+     "rel": 0.002770387362309382
+    },
+    {
+     "path": "/cases/F-COV80-PATCH/receiver/phase_pre",
+     "a": 0.04148178731135594,
+     "b": 0.04137888469346485,
+     "rel": 0.002480669820678559
+    },
+    {
+     "path": "/cases/F-COV80-PATCH/receiver_per_freq/150kHz/peakrel_pre",
+     "a": 0.004079864322471744,
+     "b": 0.004070061767349051,
+     "rel": 0.002402666938873486
+    },
+    {
+     "path": "/cases/F-COV90-PATCH/receiver_per_freq/150kHz/env_pre",
+     "a": 0.02073839982863896,
+     "b": 0.02078203566349014,
+     "rel": 0.002104108089907617
+    },
+    {
+     "path": "/cases/F-COV80-PATCH/receiver_per_freq/200kHz/env_pre",
+     "a": 0.08330022857966685,
+     "b": 0.08345443701708362,
+     "rel": 0.0018512366658068673
+    },
+    {
+     "path": "/cases/F-COV90-PATCH/S0/phase_pre",
+     "a": 0.0028120823554113974,
+     "b": 0.0028069167816023592,
+     "rel": 0.0018369212406236439
+    },
+    {
+     "path": "/cases/F-COV80-EDGE/receiver_per_freq/100kHz/peakrel_pre",
+     "a": 0.0396215042395941,
+     "b": 0.039550668414234054,
+     "rel": 0.00178781262144163
+    }
+   ]
+  },
+  "q5-step5\\layout.json": {
+   "booleans": 882,
+   "flipped": [],
+   "numeric_changed": 1017,
+   "largest_numeric_changes": [
+    {
+     "path": "/coarse_vs_fine_defect_minus_healthy/rows[24]/arrival_difference_periods",
+     "a": -8.011432116935158e-06,
+     "b": -0.00041814493493018195,
+     "rel": 51.19353154678503
+    },
+    {
+     "path": "/coarse_vs_fine_defect_minus_healthy/rows[2]/arrival_difference_periods",
+     "a": 0.00013809323819436424,
+     "b": 0.0009220910827431432,
+     "rel": 5.677307989876472
+    },
+    {
+     "path": "/coarse_vs_fine_defect_minus_healthy/rows[34]/arrival_difference_periods",
+     "a": -0.00021708932753144365,
+     "b": -0.0006740149409182271,
+     "rel": 2.104781559658208
+    },
+    {
+     "path": "/coarse_vs_fine_defect_minus_healthy/rows[17]/arrival_difference_periods",
+     "a": -0.0007856202996212925,
+     "b": -1.5032763891391441e-05,
+     "rel": 0.9808651025200876
+    },
+    {
+     "path": "/coarse_vs_fine_defect/rows[24]/arrival_difference_periods",
+     "a": -0.0004236825315348633,
+     "b": -1.1905789308803202e-05,
+     "rel": 0.9718992679125278
+    },
+    {
+     "path": "/coarse_vs_fine_defect_minus_healthy/rows[0]/arrival_difference_periods",
+     "a": 0.0004028088540149221,
+     "b": 5.632744637200631e-05,
+     "rel": 0.8601633360077044
+    },
+    {
+     "path": "/coarse_vs_fine_defect/rows[17]/arrival_difference_periods",
+     "a": 0.000642265727695434,
+     "b": 0.00011432638826589414,
+     "rel": 0.8219951908750947
+    },
+    {
+     "path": "/coarse_vs_fine_defect_minus_healthy/rows[32]/arrival_difference_periods",
+     "a": -0.0004818057548021111,
+     "b": -0.0007987430123203591,
+     "rel": 0.6578112742725989
+    }
+   ]
+  },
+  "q5-step5\\sm412_vs_nce51.json": {
+   "booleans": 0,
+   "flipped": [],
+   "numeric_changed": 200,
+   "largest_numeric_changes": [
+    {
+     "path": "/sm412_fitA_rejected/vs_nce51/voltage/phase_pre",
+     "a": 0.011856393223910041,
+     "b": 0.011844723576221064,
+     "rel": 0.0009842493807850662
+    },
+    {
+     "path": "/sm412_fitA_rejected/vs_nce51/all/phase_pre",
+     "a": 0.011856393223910041,
+     "b": 0.011844723576221064,
+     "rel": 0.0009842493807850662
+    },
+    {
+     "path": "/sm412_fitA_rejected/per_freq/300kHz/voltage/phase_pre",
+     "a": 0.011856393223910041,
+     "b": 0.011844723576221064,
+     "rel": 0.0009842493807850662
+    },
+    {
+     "path": "/sm412_fitA_rejected/per_freq/285kHz/voltage/phase_pre",
+     "a": 0.009931654594207738,
+     "b": 0.009923954064744096,
+     "rel": 0.0007753521219045901
+    },
+    {
+     "path": "/sm412_fitted/per_freq/300kHz/voltage/peakrel_pre",
+     "a": 0.0966351520430384,
+     "b": 0.096564172333012,
+     "rel": 0.0007345123231635766
+    },
+    {
+     "path": "/sm412_fitA_rejected/per_freq/285kHz/voltage/peakrel_pre",
+     "a": 0.10669393769266267,
+     "b": 0.10661734405349901,
+     "rel": 0.0007178818292777257
+    },
+    {
+     "path": "/sm412_fitted/per_freq/50kHz/voltage/peakrel_pre",
+     "a": 0.007153183057884853,
+     "b": 0.0071485263292963876,
+     "rel": 0.0006510008971924938
+    },
+    {
+     "path": "/sm412_fitA_rejected/per_freq/50kHz/voltage/peakrel_pre",
+     "a": 0.00706722064049231,
+     "b": 0.007062673154854463,
+     "rel": 0.000643461675979395
+    }
+   ]
+  }
+ }
+}
