@@ -247,7 +247,7 @@ source, probes, damping, time and config for all 4 runs are in `docs/research-re
 
 ## Commit
 
-See the commit in which this file was added (hash recorded in the following commit).
+fe835d8 (this step). Hash recorded in the following commit.
 
 ## Recommendation
 
