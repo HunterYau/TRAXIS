@@ -204,7 +204,7 @@ The two tallest packets differ in height by 0.005% (coarse) and 0.064% (fine), i
 
 ## Commit
 
-See the commit that adds this file (hash recorded in the following commit).
+c68fd0a (this step). Hash recorded in the following commit.
 
 ## Recommendation
 
