@@ -377,7 +377,7 @@ max |C_B·v_B(A drives) − C_A·v_A(B drives)| / max = **4.0e-14** (< 1e-6).
 - Recess tolerances provisional, as supplied.
 
 ## 9. Commit
-{{COMMIT}}
+Step 5 commit: `e6fe6af` (this hash is recorded in a follow-up commit). Not pushed or merged.
 
 ## 10. Recommendation
 - **Accept prerequisites 1, 2 and 4.**
