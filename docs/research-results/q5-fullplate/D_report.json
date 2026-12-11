@@ -288,10 +288,22 @@
     "status": "same"
    },
    {
-    "item": "source_hash",
-    "coarse": "d1d9b2afaf5d7289",
-    "fine": "73c4592137ff0c5f",
-    "status": "DIFFERENT"
+    "item": "source_physical_hash",
+    "coarse": "8c925c4113e88721fff70847a2e7afef55639918fb674a39b367d4fe72e0ec19",
+    "fine": "8c925c4113e88721fff70847a2e7afef55639918fb674a39b367d4fe72e0ec19",
+    "status": "same"
+   },
+   {
+    "item": "pzt_electrode_area_m2",
+    "coarse": [
+     1.924225500323732e-05,
+     1.924225500323732e-05
+    ],
+    "fine": [
+     1.924225500323751e-05,
+     1.924225500323751e-05
+    ],
+    "status": "same"
    },
    {
     "item": "receivers",
@@ -474,10 +486,8 @@
     "status": "allowed (mesh parameter)"
    }
   ],
-  "differences": [
-   "source_hash"
-  ],
-  "pass_": false
+  "differences": [],
+  "pass_": true
  },
  "hashes": {
   "C-D": {
@@ -489,7 +499,8 @@
    "pzt_bodies": "f16a06388ec99def47f68cddb9148a46fd12e7e55b35824c75e1dedc4ad144d1",
    "bond": "07e08e9c722ebaa1cf5b874b2ea963f5ff8933c9a565b857f1e1e89b73d7b8dc",
    "material": "5171dbc8e46137872e7348870b8c411aaa597ee046cc832a0688f0c75c517a30",
-   "source": "d1d9b2afaf5d7289b890278ac6ccda9cb5aab182243d993ffc73fe151cd9bc0e",
+   "source_physical": "8c925c4113e88721fff70847a2e7afef55639918fb674a39b367d4fe72e0ec19",
+   "source_discrete": "f06bb2022ec14656fc1e3b3684ccc65fef4235523b633c902ea0f7f6dbf1cf23",
    "probes": "cf19878a4fd1ac257028ae461e42c22b7377eb7b08140aba68162abea756698a",
    "damping": "d07b757d47da1a31bdc5d31f56192c7cebbe7212e986b22f6ff687a37ca3c2d1",
    "time": "baf07d2c31b29961e9281f6891c43218d5a87206921d48befee444c744d31029",
@@ -504,7 +515,8 @@
    "pzt_bodies": "f16a06388ec99def47f68cddb9148a46fd12e7e55b35824c75e1dedc4ad144d1",
    "bond": "07e08e9c722ebaa1cf5b874b2ea963f5ff8933c9a565b857f1e1e89b73d7b8dc",
    "material": "5171dbc8e46137872e7348870b8c411aaa597ee046cc832a0688f0c75c517a30",
-   "source": "d1d9b2afaf5d7289b890278ac6ccda9cb5aab182243d993ffc73fe151cd9bc0e",
+   "source_physical": "8c925c4113e88721fff70847a2e7afef55639918fb674a39b367d4fe72e0ec19",
+   "source_discrete": "f06bb2022ec14656fc1e3b3684ccc65fef4235523b633c902ea0f7f6dbf1cf23",
    "probes": "cf19878a4fd1ac257028ae461e42c22b7377eb7b08140aba68162abea756698a",
    "damping": "d07b757d47da1a31bdc5d31f56192c7cebbe7212e986b22f6ff687a37ca3c2d1",
    "time": "baf07d2c31b29961e9281f6891c43218d5a87206921d48befee444c744d31029",
@@ -519,7 +531,8 @@
    "pzt_bodies": "bd0a3d2569a5861b9778e1823235e28daae79b992f1c575150c5d6c804fe26c0",
    "bond": "07e08e9c722ebaa1cf5b874b2ea963f5ff8933c9a565b857f1e1e89b73d7b8dc",
    "material": "5171dbc8e46137872e7348870b8c411aaa597ee046cc832a0688f0c75c517a30",
-   "source": "73c4592137ff0c5fdda6acc08cdb0d36e141fe214a01bf4711e2b574b0ab5b89",
+   "source_physical": "8c925c4113e88721fff70847a2e7afef55639918fb674a39b367d4fe72e0ec19",
+   "source_discrete": "a2fc498a62b4caa28ca9618554ebae76fea693999f30ac1f0179d8afab004bd7",
    "probes": "7b2eed7c487d1067f06b823aa9c0e8ed971e5d56f78605d269f741e60cc7cf00",
    "damping": "9b592cfd3bd76d9e90803639ce3c8da4c8165441bd6f2d525b6a4bd4cf17e744",
    "time": "baf07d2c31b29961e9281f6891c43218d5a87206921d48befee444c744d31029",
@@ -534,7 +547,8 @@
    "pzt_bodies": "bd0a3d2569a5861b9778e1823235e28daae79b992f1c575150c5d6c804fe26c0",
    "bond": "07e08e9c722ebaa1cf5b874b2ea963f5ff8933c9a565b857f1e1e89b73d7b8dc",
    "material": "5171dbc8e46137872e7348870b8c411aaa597ee046cc832a0688f0c75c517a30",
-   "source": "73c4592137ff0c5fdda6acc08cdb0d36e141fe214a01bf4711e2b574b0ab5b89",
+   "source_physical": "8c925c4113e88721fff70847a2e7afef55639918fb674a39b367d4fe72e0ec19",
+   "source_discrete": "a2fc498a62b4caa28ca9618554ebae76fea693999f30ac1f0179d8afab004bd7",
    "probes": "7b2eed7c487d1067f06b823aa9c0e8ed971e5d56f78605d269f741e60cc7cf00",
    "damping": "9b592cfd3bd76d9e90803639ce3c8da4c8165441bd6f2d525b6a4bd4cf17e744",
    "time": "baf07d2c31b29961e9281f6891c43218d5a87206921d48befee444c744d31029",
@@ -547,10 +561,8 @@
    "pzt_patch",
    "recess_patch"
   ],
-  "note": "h (mesh size) and patch parameters: ring counts n_in/n_out, and the patch half-size P (5 vs 6 mm, 17.5 vs 18 mm), which must be an even number of grid cells of each mesh; the PZT capacitance of the discretized body may differ at the 1e-3 level"
+  "note": "h (mesh size) and patch parameters: ring counts n_in/n_out, and the patch half-size P (5 vs 6 mm, 17.5 vs 18 mm), which must be an even number of grid cells of each mesh; the PZT capacitance and electrode (bonded face) area of the discretized body may differ at the rel. 1e-3 level. Source hash split (approved): source_physical compared across all 4 runs; source_discrete (PZT A electrode vector g, mesh-dependent) compared defect vs healthy only"
  },
- "pass_": false,
- "failures": [
-  "coarse vs fine: source_hash"
- ]
+ "pass_": true,
+ "failures": []
 }

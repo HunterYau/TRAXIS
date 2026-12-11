@@ -16,11 +16,14 @@
   "radial_resonance_hz": 300000,
   "radial_resonance_tolerance_hz": 10000,
   "resonant_impedance_max_ohm": 10,
-  "capacitance_f": 3000e-12,
+  "capacitance_f": 3e-09,
   "capacitance_relative_tolerance": 0.15,
   "radial_coupling_kp_min": 0.55,
   "electrodes": "silver",
-  "test_temperature_c": [20, 26],
+  "test_temperature_c": [
+    20,
+    26
+  ],
   "wires_attached": true,
   "notes": [
     "kp is a MINIMUM (>= 0.55) for this part, not a nominal 0.63 (the earlier SMD07T02S412 profile quoted the material value 0.63).",
@@ -28,5 +31,58 @@
     "'WL' = wire leads attached (solder joints add mass and may locally stiffen the top face; not modelled).",
     "Resonant impedance <= 10 ohm needs a loss model (Qm, tan delta) to check; not checked by the lossless free-disk model.",
     "This file is a device specification (acceptance targets), not a 3-D material tensor; it cannot be loaded as a PZT body material."
-  ]
+  ],
+  "training_randomization": {
+    "status": "PROVISIONAL until the real discs' radial resonance and capacitance are measured (user decision 2026-12-10)",
+    "base_profile": "sm412-fitted (configs/pzt/sm412-fitted.json, SM412-fitted-from-NCE51-v2-inplane)",
+    "base_model_values": {
+      "radial_resonance_khz": 296.9479498396972,
+      "free_capacitance_pf": 3151.9289851983767,
+      "kp": 0.6750944870515124
+    },
+    "distribution": "independent uniform per sample",
+    "inplane_compliance_scale": {
+      "applies_to": [
+        "s11",
+        "s12",
+        "s66"
+      ],
+      "range": [
+        0.8886680263441603,
+        1.0856027690243066
+      ],
+      "target_radial_resonance_khz": [
+        285,
+        315
+      ],
+      "note": "f_r proportional to s^-1/2; s11, s12, s66 scaled together (Poisson ratio kept); widened by the user from 290-310 kHz"
+    },
+    "eps33T_scale": {
+      "range": [
+        0.8090283797556777,
+        1.0945678079047403
+      ],
+      "target_free_capacitance_pf": [
+        2550,
+        3450
+      ],
+      "note": "C_free = eps33T A / t"
+    },
+    "kp": {
+      "range": [
+        0.55,
+        0.7
+      ],
+      "note": "spec minimum 0.55"
+    },
+    "d31": "derived per sample: d31 = -kp sqrt((s11+s12) eps33T / 2) from the sampled s and eps",
+    "d33_d15": "scaled by the same factor as d31 (ratios not constrained by the spec)",
+    "time_step": "per-sample coupled_step check (policy raise); the stiffest draw lowers the stable step by about 6%",
+    "unmodelled": [
+      "possible wrap-around electrode (R)",
+      "wire leads (WL)",
+      "mechanical losses / resonant impedance <= 10 ohm"
+    ],
+    "implementation": "ranges recorded only; traxis/randomizer.py does not use them yet"
+  }
 }

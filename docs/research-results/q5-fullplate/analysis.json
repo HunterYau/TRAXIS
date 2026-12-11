@@ -1,0 +1,262 @@
+{
+ "runs": {
+  "C-D": {
+   "wall_s": 2330.9936681999825,
+   "s_per_step": 0.03071461640489093,
+   "dofs": 16781564,
+   "max_cg_residual": 6.555529518257243e-16,
+   "peak_rss_bytes": 3643662336,
+   "peak_device_used_bytes_sampled": 3822583808
+  },
+  "C-H": {
+   "wall_s": 2329.4367223000154,
+   "s_per_step": 0.030694101121330513,
+   "dofs": 16781564,
+   "max_cg_residual": 6.842267414664756e-16,
+   "peak_rss_bytes": 4024422400,
+   "peak_device_used_bytes_sampled": 3826778112
+  }
+ },
+ "c_longitudinal": 6148.934278633423,
+ "D4": {
+  "t_echo_s": 1.8946372610424396e-05,
+  "limit": 1e-06,
+  "coarse": {
+   "max_rel": 7.542155204273298e-10,
+   "worst": {
+    "face": "top",
+    "component": "z",
+    "f_khz": 300.0,
+    "rel": 7.542155204273298e-10,
+    "rel_to_pre_echo_peak": 2.7551905804431744e-09
+   },
+   "rows": [
+    {
+     "face": "top",
+     "component": "x",
+     "f_khz": 50.0,
+     "rel": 2.27279624726526e-12,
+     "rel_to_pre_echo_peak": 1.6956246979215652e-10
+    },
+    {
+     "face": "top",
+     "component": "x",
+     "f_khz": 100.0,
+     "rel": 1.4345271181867748e-11,
+     "rel_to_pre_echo_peak": 1.8968053462105669e-10
+    },
+    {
+     "face": "top",
+     "component": "x",
+     "f_khz": 150.0,
+     "rel": 5.200793914432134e-11,
+     "rel_to_pre_echo_peak": 2.0653489199045885e-10
+    },
+    {
+     "face": "top",
+     "component": "x",
+     "f_khz": 200.0,
+     "rel": 9.486513483852546e-11,
+     "rel_to_pre_echo_peak": 2.433999505268233e-10
+    },
+    {
+     "face": "top",
+     "component": "x",
+     "f_khz": 250.0,
+     "rel": 2.9994748213397634e-10,
+     "rel_to_pre_echo_peak": 3.65869159793412e-10
+    },
+    {
+     "face": "top",
+     "component": "x",
+     "f_khz": 270.0,
+     "rel": 3.706841247651527e-10,
+     "rel_to_pre_echo_peak": 4.308561848487275e-10
+    },
+    {
+     "face": "top",
+     "component": "x",
+     "f_khz": 285.0,
+     "rel": 4.220160230163712e-10,
+     "rel_to_pre_echo_peak": 4.774642513857487e-10
+    },
+    {
+     "face": "top",
+     "component": "x",
+     "f_khz": 300.0,
+     "rel": 4.643928027963004e-10,
+     "rel_to_pre_echo_peak": 4.944308081432396e-10
+    },
+    {
+     "face": "top",
+     "component": "z",
+     "f_khz": 50.0,
+     "rel": 1.6982627789340971e-12,
+     "rel_to_pre_echo_peak": 3.48943419410816e-09
+    },
+    {
+     "face": "top",
+     "component": "z",
+     "f_khz": 100.0,
+     "rel": 1.6253789268861095e-11,
+     "rel_to_pre_echo_peak": 1.3098991829048603e-09
+    },
+    {
+     "face": "top",
+     "component": "z",
+     "f_khz": 150.0,
+     "rel": 6.357913402067224e-11,
+     "rel_to_pre_echo_peak": 1.6705821942350306e-09
+    },
+    {
+     "face": "top",
+     "component": "z",
+     "f_khz": 200.0,
+     "rel": 1.7227773879784736e-10,
+     "rel_to_pre_echo_peak": 3.841120472229009e-09
+    },
+    {
+     "face": "top",
+     "component": "z",
+     "f_khz": 250.0,
+     "rel": 3.565905851036048e-10,
+     "rel_to_pre_echo_peak": 1.4764518357594633e-09
+    },
+    {
+     "face": "top",
+     "component": "z",
+     "f_khz": 270.0,
+     "rel": 4.812674593579314e-10,
+     "rel_to_pre_echo_peak": 1.7596674817530426e-09
+    },
+    {
+     "face": "top",
+     "component": "z",
+     "f_khz": 285.0,
+     "rel": 6.057843639120238e-10,
+     "rel_to_pre_echo_peak": 2.170649519982801e-09
+    },
+    {
+     "face": "top",
+     "component": "z",
+     "f_khz": 300.0,
+     "rel": 7.542155204273298e-10,
+     "rel_to_pre_echo_peak": 2.7551905804431744e-09
+    },
+    {
+     "face": "bottom",
+     "component": "x",
+     "f_khz": 50.0,
+     "rel": 1.6937939699562532e-12,
+     "rel_to_pre_echo_peak": 1.6490039014567493e-10
+    },
+    {
+     "face": "bottom",
+     "component": "x",
+     "f_khz": 100.0,
+     "rel": 1.3683435891898155e-11,
+     "rel_to_pre_echo_peak": 1.7679994420534996e-10
+    },
+    {
+     "face": "bottom",
+     "component": "x",
+     "f_khz": 150.0,
+     "rel": 4.318083550391177e-11,
+     "rel_to_pre_echo_peak": 2.0724684561404183e-10
+    },
+    {
+     "face": "bottom",
+     "component": "x",
+     "f_khz": 200.0,
+     "rel": 1.4061226737619082e-10,
+     "rel_to_pre_echo_peak": 2.6142779752050416e-10
+    },
+    {
+     "face": "bottom",
+     "component": "x",
+     "f_khz": 250.0,
+     "rel": 1.870898116244833e-10,
+     "rel_to_pre_echo_peak": 3.03031923259472e-10
+    },
+    {
+     "face": "bottom",
+     "component": "x",
+     "f_khz": 270.0,
+     "rel": 2.414588223940535e-10,
+     "rel_to_pre_echo_peak": 3.328174260879738e-10
+    },
+    {
+     "face": "bottom",
+     "component": "x",
+     "f_khz": 285.0,
+     "rel": 3.2118124247446093e-10,
+     "rel_to_pre_echo_peak": 3.558411359752881e-10
+    },
+    {
+     "face": "bottom",
+     "component": "x",
+     "f_khz": 300.0,
+     "rel": 4.375979504093752e-10,
+     "rel_to_pre_echo_peak": 4.375979504093752e-10
+    },
+    {
+     "face": "bottom",
+     "component": "z",
+     "f_khz": 50.0,
+     "rel": 1.3778868232955765e-12,
+     "rel_to_pre_echo_peak": 7.750781391216597e-10
+    },
+    {
+     "face": "bottom",
+     "component": "z",
+     "f_khz": 100.0,
+     "rel": 1.3229781985077025e-11,
+     "rel_to_pre_echo_peak": 5.180556457167055e-09
+    },
+    {
+     "face": "bottom",
+     "component": "z",
+     "f_khz": 150.0,
+     "rel": 5.1667994845704534e-11,
+     "rel_to_pre_echo_peak": 1.6360824889401814e-09
+    },
+    {
+     "face": "bottom",
+     "component": "z",
+     "f_khz": 200.0,
+     "rel": 1.331889677987125e-10,
+     "rel_to_pre_echo_peak": 9.402812026835378e-10
+    },
+    {
+     "face": "bottom",
+     "component": "z",
+     "f_khz": 250.0,
+     "rel": 3.107306038972393e-10,
+     "rel_to_pre_echo_peak": 3.061033343413366e-09
+    },
+    {
+     "face": "bottom",
+     "component": "z",
+     "f_khz": 270.0,
+     "rel": 4.0293871198967874e-10,
+     "rel_to_pre_echo_peak": 3.205509119388871e-09
+    },
+    {
+     "face": "bottom",
+     "component": "z",
+     "f_khz": 285.0,
+     "rel": 4.798774466180461e-10,
+     "rel_to_pre_echo_peak": 3.219795102729196e-09
+    },
+    {
+     "face": "bottom",
+     "component": "z",
+     "f_khz": 300.0,
+     "rel": 5.703517041246698e-10,
+     "rel_to_pre_echo_peak": 2.3916674056341574e-09
+    }
+   ],
+   "pass_": true
+  }
+ }
+}

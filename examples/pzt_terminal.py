@@ -71,6 +71,7 @@ def progress_state(log):
             continue
         state['phase'] = event.get('phase', state['phase'])
         state['elapsed'] = event.get('elapsed_seconds',state['elapsed'])
+        if 'detail' in event: state['detail'] = event['detail']   # optional extra text (e.g. full-plate runs)
         if 'requested_steps' in event and state['done']==0:
             state['total']=event['requested_steps']
         if event.get('phase') == 'propagating':
@@ -330,7 +331,10 @@ def watch(root, *, once=False, interval=2., stream=None, resources=False, debug=
         time.sleep(interval)
 
 
-def watch_log(log, result_path, label, total):
+SETUP_NOTE = 'Full frequency queue has NOT started. This was only the setup check.'
+
+
+def watch_log(log, result_path, label, total, note=SETUP_NOTE):
     """Watch a bounded setup check without presenting it as a full experiment."""
     print(label, flush=True)
     print(f'Debug log: {log}', flush=True)
@@ -343,13 +347,14 @@ def watch_log(log, result_path, label, total):
             status='PASSED' if result.get('completed') else 'FAILED'
             print(f'{label}: {status} | elapsed {clock(result.get("wall_seconds"))}',flush=True)
             if result.get('error'):print(result['error'],flush=True)
-            print('Full frequency queue has NOT started. This was only the setup check.',flush=True)
+            if note:print(note,flush=True)
             return 0 if result.get('completed') else 1
         state=progress_state(log)
         if state['done']==0:state['total']=total
         fraction=state['done']/state['total'];filled=int(20*fraction)
         line=(f'[{"#"*filled}{"-"*(20-filled)}] {fraction:.1%} | '
             f'{state["done"]}/{state["total"]} steps | elapsed {clock(state["elapsed"])} | {state["phase"]}')
+        if state.get('detail'):line+=f' | {state["detail"]}'
         if line!=previous:print(line,flush=True);previous=line
         time.sleep(2)
 
@@ -364,6 +369,7 @@ def main():
     parser.add_argument('--result', type=Path)
     parser.add_argument('--label', default='Setup check (not a full experiment)')
     parser.add_argument('--total', type=int, default=128)
+    parser.add_argument('--queue',type=Path,help='watch a JSON list of {label, log, result, total} runs in order (same --log display)')
     parser.add_argument('--transcript',type=Path,help='append displayed progress/results to a plain-text file')
     parser.add_argument('--export-results',action='store_true',
         help='write all-results.txt from saved results and exit without watching or running simulations')
@@ -372,6 +378,11 @@ def main():
     try:
         if args.export_results:
             print(f'Saved collective results: {export_queue_results(args.root)}')
+            return 0
+        if args.queue:
+            for item in read_json(args.queue):
+                if watch_log(Path(item['log']),Path(item['result']),item['label'],item['total'],note=None):return 1
+            print('All queued runs finished. Simulation processes are not controlled by this display.',flush=True)
             return 0
         if args.log:
             if args.result is None or args.total<=0:parser.error('--log requires --result and a positive --total')

@@ -124,7 +124,10 @@ def hashes(b, plan=None):
         pzt_bodies=_sha(*body),
         bond=_sha(vars(b.bond)), material=_sha(b.hlog['young_pa'], b.hlog['poisson'], b.hlog['density_kg_m3'], pm.compliance_E_m2_n,
                                                  pm.d_c_n, pm.permittivity_T_f_m, pm.density_kg_m3),
-        source=_sha(ACTUATOR, list(ELECTRICAL), b.bodies[ACTUATOR].g, sig), probes=_sha(b.probes, b.probe_coords, list(RECEIVERS)),
+        # physical source (compared across all 4 runs): actuator, electrical conditions, signal, PZT A geometry
+        source_physical=_sha(ACTUATOR, list(ELECTRICAL), sig, [XA, 0.], RPZT, TPZT, 'top', b.cfg['source']),
+        # discrete source (compared defect vs healthy only, like the mesh hashes): PZT A electrode vector g
+        source_discrete=_sha(b.bodies[ACTUATOR].g), probes=_sha(b.probes, b.probe_coords, list(RECEIVERS)),
         damping=_sha(b.eta), time=_sha(None if plan is None else b.cfg['time']), config=_sha(b.cfg))
 
 
@@ -217,7 +220,7 @@ def stage_verify():
         _cmp_bodies(D.bodies, H.bodies, diffs, 'PZT')
         if vars(D.bond) != vars(H.bond): diffs.append(f'bond {vars(D.bond)} vs {vars(H.bond)}')
         hd, hh = hashes(D, plan), hashes(H, plan)
-        for k in ('material', 'source', 'probes', 'damping', 'time', 'pzt_bodies', 'mesh_nodes', 'all_elements', 'recess_elements', 'bond'):
+        for k in ('material', 'source_physical', 'source_discrete', 'probes', 'damping', 'time', 'pzt_bodies', 'mesh_nodes', 'all_elements', 'recess_elements', 'bond'):
             if hd[k] != hh[k]: diffs.append(f'{k} hash differs')
         if D.probe_coords != H.probe_coords: diffs.append('probe coordinates differ')
         cd = {k: v for k, v in D.cfg.items() if k not in ('run', 'defect')}; ch = {k: v for k, v in H.cfg.items() if k not in ('run', 'defect')}
@@ -238,7 +241,8 @@ def stage_verify():
                            recess_max_node_z_m=float(D.mesh.X[D.mesh.recess_elements][:, :, 2].max()),
                            pzt_centers_m=[list(p['c']) for p in D.mesh.patches], pzt_radius_m=RPZT, pzt_thickness_m=TPZT,
                            pzt_capacitance_f=[float(x.cap) for x in D.bodies], bond=vars(D.bond), plate_material=dict(D.hlog, source=None),
-                           pzt_material=D.plog['id'], material_hash=hd['material'], source=D.cfg['source'], source_hash=hd['source'][:16],
+                           pzt_material=D.plog['id'], material_hash=hd['material'], source=D.cfg['source'], source_physical_hash=hd['source_physical'],
+                           pzt_electrode_area_m2=[float(x.report['bond']['bonded_face_area_m2']) for x in D.bodies],
                            receivers=list(RECEIVERS), dt_s=D.cfg['time']['dt_s'], steps=D.cfg['time']['steps'], record_s=D.cfg['time']['record_s'],
                            sampling=D.cfg['record']['sampling'], probe_coordinates_m=D.probe_coords,
                            h_m=MESHES[mname]['h'], pzt_patch=MESHES[mname]['pzt'], recess_patch=MESHES[mname]['recess'])
@@ -247,16 +251,18 @@ def stage_verify():
     for k in phys['coarse']:
         a, b = phys['coarse'][k], phys['fine'][k]; same = json.dumps(a, sort_keys=True, default=str) == json.dumps(b, sort_keys=True, default=str)
         if k in ('plate_x_m', 'plate_y_half_m', 'thickness_m', 'probe_coordinates_m', 'recess_removed_volume_m3', 'recess_max_node_radius_m',
-                 'recess_max_node_z_m', 'pzt_capacitance_f'):
+                 'recess_max_node_z_m', 'pzt_capacitance_f', 'pzt_electrode_area_m2'):
             same = bool(np.allclose(np.asarray(a, float), np.asarray(b, float), rtol=0, atol=1e-12)) if k != 'recess_removed_volume_m3' else abs(a/b-1) < 1e-6
-            if k == 'pzt_capacitance_f': same = bool(np.allclose(a, b, rtol=1e-3, atol=0))          # discretization of the body
+            if k in ('pzt_capacitance_f', 'pzt_electrode_area_m2'): same = bool(np.allclose(a, b, rtol=1e-3, atol=0))          # discretization of the body
         status = 'same' if same else ('allowed (mesh parameter)' if k in allowed else 'DIFFERENT')
         rows.append(dict(item=k, coarse=a, fine=b, status=status))
         if status == 'DIFFERENT': cvf.append(k)
     rep['coarse_vs_fine'] = dict(rows=rows, differences=cvf, pass_=not cvf)
     rep['allowed_differences'] = dict(items=sorted(allowed), note='h (mesh size) and patch parameters: ring counts n_in/n_out, and the '
                                       'patch half-size P (5 vs 6 mm, 17.5 vs 18 mm), which must be an even number of grid cells of each mesh; '
-                                      'the PZT capacitance of the discretized body may differ at the 1e-3 level')
+                                      'the PZT capacitance and electrode (bonded face) area of the discretized body may differ at the '
+                                      'rel. 1e-3 level. Source hash split (approved): source_physical compared across all 4 runs; '
+                                      'source_discrete (PZT A electrode vector g, mesh-dependent) compared defect vs healthy only')
     fails += [f'coarse vs fine: {x}' for x in cvf]
     print('\nCOARSE vs FINE (physical setup)'); w = 30
     for r in rows:
@@ -283,8 +289,9 @@ class Progress:
         e = dict(run=self.name, phase=phase, steps_completed=done, requested_steps=self.steps, elapsed_seconds=el,
                  simulated_time_s=done*self.dt, peak_rss_bytes=peak_rss, peak_device_used_bytes=self.peak_dev, **(extra or {}))
         det = f"{self.name} | t {done*self.dt*1e6:.1f} us"
+        if phase == 'propagating' and not done: self.t_prop = time.perf_counter()
         if phase == 'propagating' and done:
-            rate = el/done; e['eta_seconds'] = rate*(self.steps-done); det += f" | ETA {e['eta_seconds']/60:.1f} min"
+            rate = (time.perf_counter()-getattr(self, 't_prop', self.t0))/done           # propagation only (build excluded) e['eta_seconds'] = rate*(self.steps-done); det += f" | ETA {e['eta_seconds']/60:.1f} min"
         if extra and 'cg_residuals' in extra: det += f" | CG pot {extra['cg_residuals']['potential']:.1e} mass {extra['cg_residuals']['mass']:.1e}"
         e['detail'] = det+f" | peak RAM {peak_rss/1e9:.2f} GB | peak GPU (incl. display) {self.peak_dev/1e9:.2f} GB"
         self.fh.write(json.dumps(e, default=float)+'\n'); self.fh.flush(); return e
@@ -302,7 +309,7 @@ def _execute(name, steps_override=None):
     rdir = OUT/tag; rdir.mkdir(parents=True, exist_ok=True); prog = Progress(rdir/'progress.log', tag, steps, dt)
     (rdir/'result.json').unlink(missing_ok=True); t_all = time.perf_counter()
     try:
-        with PeakMonitor(interval_s=1.) if steps_override else _Null() as mon:
+        with PeakMonitor(interval_s=.05) if steps_override else _Null() as mon:
             prog.event('building', extra=dict(free_ram_gb=psutil.virtual_memory().available/1e9))
             b = build_cpu(name, plan); hs = hashes(b, plan)
             bad = [k for k in hs if hs[k] != Drep['hashes'][name][k]]
@@ -315,12 +322,13 @@ def _execute(name, steps_override=None):
                 r = slab.residual_log[-1]; prog.event('propagating', r['step'], dict(cg_residuals=dict(potential=r['potential'], mass=r['mass'])))
             prog.event('propagating', 0); t0 = time.perf_counter()
             r = slab.run(dt, imp, steps, actuator=ACTUATOR, receivers=RECEIVERS, probes=probes, residual_check_every=RESIDUAL_EVERY, log=log)
-            wall = time.perf_counter()-t0; resid = max((max(x['potential'], x['mass']) for x in slab.residual_log), default=None)
+            wall = time.perf_counter()-t0; final_res = slab.group.residuals()            # last step's potential / mass solves
+            resid = max([max(x['potential'], x['mass']) for x in slab.residual_log]+[max(final_res.values())])
             cap = [float(c) for c in slab.group.cap]; n = int(slab.n); del slab; gc.collect(); cp.get_default_memory_pool().free_all_blocks()
         peaks = mon.peaks() if steps_override else {}
         last = prog.event('propagating', steps)
         meta = dict(run=name, tag=tag, config=config(name, plan), hashes=hs, dofs=n, host=info, dt_s=dt, steps=steps, time_step=tsrep,
-                    wall_s=wall, s_per_step=wall/steps, total_s=time.perf_counter()-t_all, max_cg_residual=resid, capacitance_f=cap,
+                    wall_s=wall, s_per_step=wall/steps, final_cg_residuals=final_res, total_s=time.perf_counter()-t_all, max_cg_residual=resid, capacitance_f=cap,
                     probe_labels=[f'{k} {f}' for f in ('top', 'bottom') for k in PROBES], probe_coordinates_m=pc, receivers=list(RECEIVERS),
                     record_convention='slot k = u^(k+1) at t = (k+1) dt; impulse response (intermediate): analyse bursts only',
                     peak_rss_bytes=last['peak_rss_bytes'], peak_device_used_bytes_sampled=last['peak_device_used_bytes'], monitor=peaks)
@@ -389,7 +397,10 @@ def stage_analyze():
                 if not np.any(H): continue
                 for fc in FREQS:
                     t, yh = burst_response(H, dt, fc); _, yd = burst_response(Dd, dt, fc)
-                    rel = float(abs((yd-yh)[t < t_echo]).max()/abs(yh).max()); worst.append(dict(face=face, component=comp, f_khz=fc/1e3, rel=rel))
+                    pre = t < t_echo; dmax = float(abs((yd-yh)[pre]).max()); rel = dmax/float(abs(yh).max())
+                    # informational: relative to the healthy burst peak before t_echo (not the pass criterion)
+                    rel_pre = dmax/float(abs(yh[pre]).max()) if np.any(yh[pre]) else None
+                    worst.append(dict(face=face, component=comp, f_khz=fc/1e3, rel=rel, rel_to_pre_echo_peak=rel_pre))
         mx = max(worst, key=lambda r: r['rel'])
         res['D4'][m] = dict(max_rel=mx['rel'], worst=mx, rows=worst, pass_=bool(mx['rel'] < 1e-6)); print('D4', m, mx, flush=True)
     # G: coarse vs fine
@@ -408,6 +419,8 @@ def stage_analyze():
                         t, yc = burst_response(ya, dt, fc); _, yf = burst_response(yb, dt, fc)
                         wend = _first_edge_reflection(pt, cL) if wname == 'early' else float(t[-1])
                         row = compare(t, yc, yf, fc, wend); row.update(quantity=q, judged=bool(fc >= 100e3 and fc not in DIP), window=wname)
+                        if row['direct_packet_inside_window'] and row.get('envelope_relative') is None:   # fine burst exactly 0 in window
+                            row.update(direct_packet_inside_window=False, no_signal_in_window=True)
                         rows.append(row)
                 v = verdict(rows); res[f'G_{tag}_{wname}'] = dict(verdict=v, rows=rows)
                 print(tag, wname, {k: v[k] for k in ('rows_judged', 'rows_inside', 'worst_envelope', 'worst_phase_periods', 'worst_arrival_periods', 'pass_')},
