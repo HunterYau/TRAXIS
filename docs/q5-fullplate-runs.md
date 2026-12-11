@@ -114,7 +114,7 @@ As in the setup doc. GB = 1e9 bytes.
 
 ## Commit
 
-See the commit that adds this file (hash recorded in the following commit).
+d50f6b5 (this step). Hash recorded in the following commit.
 
 ## Recommendation
 
