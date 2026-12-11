@@ -226,3 +226,5 @@ c68fd0a (this step). Hash recorded in the following commit.
 
 The tallest-peak E1 difference is reported alongside for continuity (`arrival_row` returns both). The results in
 this document were judged before this definition and are not re-evaluated with it.
+
+Decision and metric committed in 5f8b841 (hash recorded in the following commit).
