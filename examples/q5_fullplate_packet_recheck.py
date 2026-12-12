@@ -31,7 +31,7 @@ def main():
             for fc in F.FREQS:
                 ya = C[a][q][:n]-(C[ah][q][:n] if ah else 0.); yb = C[b][q][:n]-(C[bh][q][:n] if bh else 0.)
                 t, yc = burst_response(ya, dt, fc); _, yf = burst_response(yb, dt, fc)
-                r = arrival_row(t, yc, yf, fc); o = offi[(q, fc)]
+                r = arrival_row(t, yc, yf, fc, ambiguous_split=False); o = offi[(q, fc)]
                 rows.append(dict(quantity=q, frequency_hz=fc, judged=bool(fc >= 100e3 and fc not in F.DIP),
                                  packet_arrival_pass=r['packet_arrival_pass'], packet_arrival_max_periods=r['packet_arrival_max_periods'],
                                  pairs=len(r['packet_pairs']), unmatched=r['packet_unmatched'], packet_pairs=r['packet_pairs'],

@@ -43,5 +43,46 @@ class PacketArrival(unittest.TestCase):
         self.assertTrue(r['packet_arrival_pass']); self.assertEqual(len(r['packet_pairs']), 2)
 
 
+S, SEP = 1.5/FC, 21.16e-6
+
+
+def bumps(a2, shift=0.):
+    """Known envelope: two Gaussian bumps on a carrier (used with prefiltered=True); a2 sets the dip ratio."""
+    E = np.exp(-.5*((T-100e-6-shift)/S)**2) + a2*np.exp(-.5*((T-100e-6-SEP-shift)/S)**2)
+    return E*np.sin(2*np.pi*FC*(T-shift))
+
+
+class AmbiguousSplit(unittest.TestCase):
+    """Rule 2 (2026-12-11): splits with dip ratio 0.475-0.525 on either signal are matched by individual peaks."""
+
+    def test_knife_edge_split(self):
+        c, f = bumps(.73), bumps(.67)                       # dip ratio ~0.49 (split) vs ~0.51 (merged)
+        old = packet_matched_arrival(T, c, f, FC, prefiltered=True, ambiguous_split=False)
+        self.assertFalse(old['packet_arrival_pass']); self.assertEqual(len(old['packet_unmatched']), 1)
+        new = packet_matched_arrival(T, c, f, FC, prefiltered=True)
+        ratios = sorted(x['dip_ratio'] for x in new['ambiguous_splits'])
+        self.assertTrue(any(.475 <= r < .5 for r in ratios) and any(.5 < r <= .525 for r in ratios))
+        self.assertTrue(new['packet_arrival_pass']); self.assertEqual(new['packet_unmatched'], [])
+        self.assertEqual(len(new['packet_pairs']), 2); self.assertTrue(all(p['individual_peaks'] for p in new['packet_pairs']))
+
+    def test_ambiguous_but_shifted_fails(self):
+        s = .1/FC; new = packet_matched_arrival(T, bumps(.73, s), bumps(.67), FC, prefiltered=True)
+        self.assertFalse(new['packet_arrival_pass']); self.assertAlmostEqual(new['packet_arrival_max_periods'], .1, delta=.01)
+
+    def test_clear_split_unchanged(self):
+        """No ratio in the band: rule 2 changes nothing."""
+        c, f = bumps(.30), bumps(.31)
+        old = packet_matched_arrival(T, c, f, FC, prefiltered=True, ambiguous_split=False)
+        new = packet_matched_arrival(T, c, f, FC, prefiltered=True)
+        self.assertEqual(new['ambiguous_splits'], []); self.assertEqual(old['packet_pairs'], new['packet_pairs'])
+        self.assertEqual(old['packet_arrival_pass'], new['packet_arrival_pass'])
+
+    def test_limit_parameter(self):
+        """Tighter limit (speedup budget 0.005 periods) is applied to the same matched pairs."""
+        s = .01/FC; c, f = bumps(.3, s), bumps(.3)
+        self.assertTrue(packet_matched_arrival(T, c, f, FC, prefiltered=True)['packet_arrival_pass'])
+        self.assertFalse(packet_matched_arrival(T, c, f, FC, prefiltered=True, limit_periods=.005)['packet_arrival_pass'])
+
+
 if __name__ == '__main__':
     unittest.main()
