@@ -280,4 +280,4 @@ judged):
 | F-D/records.npz | 20,054,820 | B1441140CF1DAA02 |
 | F-H/records.npz | 20,054,804 | EA3EC33256386C0D |
 
-Re-check and backup committed in the commit that adds this section (hash recorded in the following commit).
+Re-check and backup committed in 1926446 (hash recorded in the following commit).
