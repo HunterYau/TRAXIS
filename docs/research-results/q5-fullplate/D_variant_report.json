@@ -1,0 +1,84 @@
+{
+ "reports": {
+  "C-D-lumped": {
+   "reference": "C-D",
+   "pass_": true,
+   "differences": [],
+   "hashes": {
+    "mesh_nodes": "bc30ebf147cc1ea2d111d40978e7ea5adaca8d067fca3423433f2d19c77c9e38",
+    "all_elements": "6e85a2c5910833e3523b07eee57c634f95d42a1036842b8fcc0261a8c5675d1e",
+    "elements_kept": "5d276c054f7b8db1afde4bbf8916a35f56063c4e0fb9688a4cc8a9f51f46b01c",
+    "recess_elements": "1bb6733df95087214c2a238ed355b6b9394fd340106636279fcbdd3e376dc243",
+    "constraints": "4b32eadd76c790cdaa929c1f57ea2b8db04bd15ec0eba2b277e11f2aabc9cc29",
+    "pzt_bodies": "ba1022d425674942fe70f62ecb7b697d6341e026e9c67341f000cd2d6c03a64d",
+    "bond": "07e08e9c722ebaa1cf5b874b2ea963f5ff8933c9a565b857f1e1e89b73d7b8dc",
+    "material": "5171dbc8e46137872e7348870b8c411aaa597ee046cc832a0688f0c75c517a30",
+    "source_physical": "8c925c4113e88721fff70847a2e7afef55639918fb674a39b367d4fe72e0ec19",
+    "source_discrete": "f06bb2022ec14656fc1e3b3684ccc65fef4235523b633c902ea0f7f6dbf1cf23",
+    "probes": "cf19878a4fd1ac257028ae461e42c22b7377eb7b08140aba68162abea756698a",
+    "damping": "d07b757d47da1a31bdc5d31f56192c7cebbe7212e986b22f6ff687a37ca3c2d1",
+    "time": "baf07d2c31b29961e9281f6891c43218d5a87206921d48befee444c744d31029",
+    "config": "ef456af555eef5c0ab8ca02db8f27922d89050e30186a48203cd3e9134458e10"
+   },
+   "config_keys_differing": [
+    "pzt_body_mass",
+    "reference_run",
+    "run"
+   ],
+   "body_mass": [
+    {
+     "reference_total_kg": 9.237346448968455e-05,
+     "variant_total_kg": 9.240535108571342e-05,
+     "reference_nnz": 1377114,
+     "variant_nnz": 9410
+    },
+    {
+     "reference_total_kg": 9.237346448968455e-05,
+     "variant_total_kg": 9.240535108571342e-05,
+     "reference_nnz": 1377114,
+     "variant_nnz": 9410
+    }
+   ]
+  },
+  "C-H-lumped": {
+   "reference": "C-H",
+   "pass_": true,
+   "differences": [],
+   "hashes": {
+    "mesh_nodes": "bc30ebf147cc1ea2d111d40978e7ea5adaca8d067fca3423433f2d19c77c9e38",
+    "all_elements": "6e85a2c5910833e3523b07eee57c634f95d42a1036842b8fcc0261a8c5675d1e",
+    "elements_kept": "b66473e959eaca9718b8b205b59853a738e9c1716f4e32fe11141f6877119c3e",
+    "recess_elements": "1bb6733df95087214c2a238ed355b6b9394fd340106636279fcbdd3e376dc243",
+    "constraints": "e839db08434d611f4b516fea5b45543ee515d61467516b7d36e5c21309e852ca",
+    "pzt_bodies": "ba1022d425674942fe70f62ecb7b697d6341e026e9c67341f000cd2d6c03a64d",
+    "bond": "07e08e9c722ebaa1cf5b874b2ea963f5ff8933c9a565b857f1e1e89b73d7b8dc",
+    "material": "5171dbc8e46137872e7348870b8c411aaa597ee046cc832a0688f0c75c517a30",
+    "source_physical": "8c925c4113e88721fff70847a2e7afef55639918fb674a39b367d4fe72e0ec19",
+    "source_discrete": "f06bb2022ec14656fc1e3b3684ccc65fef4235523b633c902ea0f7f6dbf1cf23",
+    "probes": "cf19878a4fd1ac257028ae461e42c22b7377eb7b08140aba68162abea756698a",
+    "damping": "d07b757d47da1a31bdc5d31f56192c7cebbe7212e986b22f6ff687a37ca3c2d1",
+    "time": "baf07d2c31b29961e9281f6891c43218d5a87206921d48befee444c744d31029",
+    "config": "2b2c855e435f974c78dfd3c70e0a8893d9819341edd7e547624b520a51fb6c7f"
+   },
+   "config_keys_differing": [
+    "pzt_body_mass",
+    "reference_run",
+    "run"
+   ],
+   "body_mass": [
+    {
+     "reference_total_kg": 9.237346448968455e-05,
+     "variant_total_kg": 9.240535108571342e-05,
+     "reference_nnz": 1377114,
+     "variant_nnz": 9410
+    },
+    {
+     "reference_total_kg": 9.237346448968455e-05,
+     "variant_total_kg": 9.240535108571342e-05,
+     "reference_nnz": 1377114,
+     "variant_nnz": 9410
+    }
+   ]
+  }
+ }
+}

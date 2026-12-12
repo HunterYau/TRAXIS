@@ -59,13 +59,16 @@ extern "C" __global__ void cg_b(double* p, const double* z, const double* sc, in
 '''
 
 
-def build_body(mesh, patch, geometry, quadrant, material, *, z_order, electrical, fixed, first_dof, bond=None, body_damping=None):
+def build_body(mesh, patch, geometry, quadrant, material, *, z_order, electrical, fixed, first_dof, bond=None, body_damping=None,
+               body_mass='consistent'):
     """CPU (scipy) description of one conforming sparse body.
     bond: None (default) = perfect bond (bonded-face body DOFs ARE host DOFs); or a conforming_bond.load_bond(...)
     namespace = zero-thickness spring bond (body face DOFs separate, springs + lumped adhesive mass to the host).
     body_damping: None (default, undamped) or dict(quality_factor=Q, reference_frequency_hz=f): PZT internal loss as a
     stiffness-proportional dashpot C = K_uu/(Q 2 pi f) on the body's mechanical stiffness (loss factor 1/Q at f;
-    the electromechanical coupling term is not damped). Integrated with the centred dashpot form in run()."""
+    the electromechanical coupling term is not damped). Integrated with the centred dashpot form in run().
+    body_mass: 'consistent' (default, the reference: Gauss-integrated) or 'lumped' (GLL-lumped diagonal mass,
+    traxis.pzt_lumped; speedup option (a), off by default)."""
     from traxis.pzt_aniso import assemble
     from traxis.rim_patch import ORDER, conforming_disk
     bm = conforming_disk(mesh, patch, geometry, quadrant, z_order); n = len(bm.points_m); T = geometry.thickness_m
@@ -89,13 +92,19 @@ def build_body(mesh, patch, geometry, quadrant, material, *, z_order, electrical
         else: gmap[k] = first_dof+nfree; nfree += 1
     a = assemble(bm, material, ORDER, z_order)
     inside = np.setdiff1d(np.arange(n), np.r_[lower, upper])
-    K = a.stiffness[keep][:, keep].tocsr(); M = a.mass[keep][:, keep].tocsr(); B = a.coupling.tocsr()[keep]
+    if body_mass not in ('consistent', 'lumped'): raise ValueError(f'unknown body_mass {body_mass!r}')
+    Mfull = a.mass
+    if body_mass == 'lumped':
+        from traxis.pzt_lumped import lumped_mass
+        Mfull = lumped_mass(bm, material, ORDER, z_order)
+    K = a.stiffness[keep][:, keep].tocsr(); M = Mfull[keep][:, keep].tocsr(); B = a.coupling.tocsr()[keep]
     D = a.dielectric.tocsc(); Dii = D[inside][:, inside].tocsc(); Bui = B[:, inside].tocsr()
     psi = np.zeros(n); psi[upper] = 1.; psi[inside] = -splu(Dii).solve(D[inside][:, upper]@np.ones(len(upper)))
     cap = float(psi@(D@psi)); g = np.asarray(B@psi).ravel()*geometry.poling_sign
     report = dict(quadrant=quadrant, z_order=z_order, nodes=n, mech_dofs=len(keep), free_dofs=nfree,
                   interior_potential=len(inside), capacitance_f=cap, electrical=electrical,
                   nnz=dict(K=K.nnz, M=M.nnz, B=Bui.nnz, D=Dii.nnz), bond='perfect')
+    if body_mass != 'consistent': report['body_mass'] = body_mass
     C = None; Kmech = K
     if bond is not None:
         K, M, Bui, g, C, gmap, tied, nfree, report['bond'] = _spring_bond(bm, keep, n, ns, hostnode, gmap, first_dof, K, M, Bui, g,

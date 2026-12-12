@@ -45,6 +45,16 @@ T_REC = 350e-6
 MESHES = {'coarse': dict(h=.0025, pzt=dict(P=.005, n_in=2, n_out=2, grade=1.5), recess=dict(P=.0175, n_in=3, n_out=4)),
           'fine': dict(h=.002, pzt=dict(P=.006, n_in=2, n_out=3, grade=1.5), recess=dict(P=.018, n_in=4, n_out=5))}
 RUNS = {'C-D': ('coarse', True), 'C-H': ('coarse', False), 'F-D': ('fine', True), 'F-H': ('fine', False)}
+# Speedup variants (off by default; the four RUNS above are the reference and are unchanged). name: (reference run, body mass)
+VARIANTS = {'C-D-lumped': ('C-D', 'lumped'), 'C-H-lumped': ('C-H', 'lumped')}
+
+
+def _spec(name):
+    return RUNS[VARIANTS[name][0]] if name in VARIANTS else RUNS[name]
+
+
+def _body_mass(name):
+    return VARIANTS[name][1] if name in VARIANTS else 'consistent'
 PROBES = {'pre x=200': (.200, 0.), 'post x=300': (.300, 0.), 'side x=250 y=20': (.250, .020), 'far x=250 y=120': (.250, .120),
           'beyond x=420': (.420, 0.)}
 ACTUATOR, RECEIVERS, ELECTRICAL = 0, (1, 0), ('voltage', 'open')
@@ -64,7 +74,7 @@ def _sha(*arrays):
 
 def config(name, plan=None):
     """The complete run configuration (everything the run depends on, besides code)."""
-    mname, defect = RUNS[name]; m = MESHES[mname]
+    mname, defect = _spec(name); m = MESHES[mname]
     c = dict(run=name, mesh=mname, defect=defect, plate=dict(Lx_m=LX, Ly_half_m=LY, thickness_m=TH, edges='free', symmetry='u_y = 0 on y = 0'),
              recess=dict(center_m=[XR, 0.], radius_m=RR, depth_m=DEPTH, face='bottom'), interface_z_m=DEPTH,
              pzts=[dict(name='A', center_m=[XA, 0.], radius_m=RPZT, thickness_m=TPZT, face='top', electrical=ELECTRICAL[0]),
@@ -76,6 +86,7 @@ def config(name, plan=None):
              solver=dict(host_kernel='deterministic', cg_iterations=list(CG_ITERATIONS), residual_check_every=RESIDUAL_EVERY,
                          body_backend='gpu', precision='float64'),
              record=dict(duration_s=T_REC, sampling='every step', slot_time='(k+1) dt', outputs='probe displacements + electrode voltages'))
+    if name in VARIANTS: c.update(reference_run=VARIANTS[name][0], pzt_body_mass=_body_mass(name))
     if plan is not None:
         dt = plan['common']['dt_s']; c['time'] = dict(dt_s=dt, steps=math.ceil(T_REC/dt), record_s=math.ceil(T_REC/dt)*dt)
     return c
@@ -88,7 +99,7 @@ def build_cpu(name, plan=None):
     from traxis.material_config import plate_material, pzt_material
     from traxis.pzt_receiver import DiskGeometry
     from traxis.sparse_pzt import build_body
-    cfg = config(name, plan); mname, defect = RUNS[name]; m = MESHES[mname]
+    cfg = config(name, plan); mname, defect = _spec(name); m = MESHES[mname]
     pz = [dict(c=(x, 0.), R=RPZT, **m['pzt']) for x in (XA, XB)]
     mesh = build_mesh(LX, LY, m['h'], TH, pzt_patches=pz, recess=dict(c=(XR, 0.), R=RR, depth=DEPTH, **m['recess']))
     keep = ~mesh.recess_elements if defect else np.ones(len(mesh.elements), bool); ns = len(mesh.points)
@@ -98,7 +109,7 @@ def build_cpu(name, plan=None):
     first = 3*ns; bodies = []
     for p, e in zip(mesh.patches, ELECTRICAL):
         b = build_body(mesh, p, DiskGeometry(p['c'], RPZT, TPZT, 'top', 1), 'half', pm, z_order=3, electrical=e, fixed=fixed,
-                       first_dof=first, bond=bond); bodies.append(b); first = b.next_dof
+                       first_dof=first, bond=bond, body_mass=_body_mass(name)); bodies.append(b); first = b.next_dof
     probes, coords = [], []
     for z in (TH, 0.):
         for x, y in PROBES.values():
@@ -274,6 +285,41 @@ def stage_verify():
     print('\nD CHECKS', 'PASS' if not fails else 'FAIL', fails, flush=True)
 
 
+def stage_verify_variant(names):
+    """Speedup variant vs its reference run: every component hash identical to the reference's recorded (D report) hash
+    except the PZT bodies and the config; in the bodies only M may differ (K, B, D, C, g, gmap, tied, capacitance and
+    electrical condition bitwise identical) and the variant M must be diagonal; the config may differ only in the keys
+    run, reference_run and pzt_body_mass."""
+    from scipy import sparse
+    plan = json.loads((OUT/'plan.json').read_text()); Drep = json.loads((OUT/'D_report.json').read_text())
+    path = OUT/'D_variant_report.json'; rep = json.loads(path.read_text()) if path.exists() else dict(reports={})
+    for nm in names:
+        refname = VARIANTS[nm][0]; diffs = []
+        R = build_cpu(refname, plan); hr = hashes(R, plan)
+        if hr != Drep['hashes'][refname]: diffs.append('reference rebuild does not match its recorded D-report hashes')
+        V = build_cpu(nm, plan); hv = hashes(V, plan)
+        for k in hv:
+            if k not in ('pzt_bodies', 'config') and hv[k] != hr[k]: diffs.append(f'{k} hash differs from the reference')
+        for i, (x, y) in enumerate(zip(R.bodies, V.bodies)):
+            for f in ('K', 'B', 'D', 'C'):
+                p, q = getattr(x, f), getattr(y, f)
+                if (p is None) != (q is None) or (p is not None and (p.shape != q.shape or (p != q).nnz)): diffs.append(f'body {i} {f} differs')
+            for f in ('g', 'gmap', 'tied'):
+                if not np.array_equal(getattr(x, f), getattr(y, f)): diffs.append(f'body {i} {f} differs')
+            if x.cap != y.cap or x.electrical != y.electrical: diffs.append(f'body {i} capacitance/electrical differs')
+            off = y.M-sparse.diags(y.M.diagonal())
+            if off.nnz and abs(off).max() != 0: diffs.append(f'body {i} variant M is not diagonal')
+            if not (x.M != y.M).nnz: diffs.append(f'body {i} M identical to the reference (variant not applied)')
+        ck = {k for k in set(R.cfg) | set(V.cfg) if R.cfg.get(k) != V.cfg.get(k)}
+        if ck - {'run', 'reference_run', 'pzt_body_mass'}: diffs.append(f'config differs in {sorted(ck)}')
+        mass = [dict(reference_total_kg=float(x.M.sum()), variant_total_kg=float(y.M.sum()), reference_nnz=int(x.M.nnz), variant_nnz=int(y.M.nnz))
+                for x, y in zip(R.bodies, V.bodies)]
+        rep['reports'][nm] = dict(reference=refname, pass_=not diffs, differences=diffs, hashes=hv, config_keys_differing=sorted(ck), body_mass=mass)
+        print(nm, 'vs', refname, 'PASS' if not diffs else 'FAIL', diffs, mass, flush=True)
+        R = V = None; gc.collect()
+    DOCS.mkdir(parents=True, exist_ok=True); txt = json.dumps(rep, indent=1, default=str); path.write_text(txt); (DOCS/'D_variant_report.json').write_text(txt)
+
+
 # ---------------------------------------------------------------------------------------------------------- runs
 class Progress:
     """JSON-lines progress log (examples/pzt_terminal.py --log format + extra fields), every RESIDUAL_EVERY steps."""
@@ -313,7 +359,12 @@ def _execute(name, steps_override=None):
         with PeakMonitor(interval_s=.05) if steps_override else _Null() as mon:
             prog.event('building', extra=dict(free_ram_gb=psutil.virtual_memory().available/1e9))
             b = build_cpu(name, plan); hs = hashes(b, plan)
-            bad = [k for k in hs if hs[k] != Drep['hashes'][name][k]]
+            ref = Drep['hashes'].get(name)
+            if ref is None and name in VARIANTS:
+                V = json.loads((OUT/'D_variant_report.json').read_text())
+                if not V['reports'][name]['pass_']: raise RuntimeError(f'{name}: variant check did not pass: not running')
+                ref = V['reports'][name]['hashes']
+            bad = [k for k in hs if hs[k] != ref[k]]
             if bad: raise RuntimeError(f'{name}: components differ from the verified D report: {bad}')
             slab, info = build_gpu(b); prog.event('time-step check')
             _, tsrep = coupled_step(slab, dt, policy='raise', log=None); gc.collect(); cp.get_default_memory_pool().free_all_blocks()
@@ -435,4 +486,5 @@ if __name__ == '__main__':
     elif a == 'verify': stage_verify()
     elif a == 'test': _execute(sys.argv[2], steps_override=int(sys.argv[3]) if len(sys.argv) > 3 else 1000)
     elif a == 'run': stage_queue(sys.argv[2].split(','))
+    elif a == 'verify-variant': stage_verify_variant(sys.argv[2].split(','))
     else: stage_analyze()
