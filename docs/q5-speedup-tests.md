@@ -386,7 +386,7 @@ How to read it:
 - **H100:** SXM roofline as stated. Body latency as on the 3060 Ti; CPU enqueue floor 1.07 / 0.95 ms.
 
 ## Commit
-See the commit that adds this file (hash recorded in the following commit). Not pushed. Nothing adopted.
+ab43f2c (this round). Hash recorded in the following commit. Not pushed. Nothing adopted.
 
 ## Recommendation (for your decision; nothing adopted)
 - **a + b + c + d** is the best measured combination inside the budget: ×3.6 on the layout, about ×4.2 projected on the
