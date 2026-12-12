@@ -1,0 +1,2175 @@
+{
+ "grid_s": 5.5349359817945975e-08,
+ "cases": {
+  "cd 1x vs_exact (ME4 at dt0/2) 110us": {
+   "rows": 64,
+   "pass_": false,
+   "failures": [
+    [
+     "A0 x=50",
+     100.0
+    ],
+    [
+     "A0 x=80",
+     50.0
+    ],
+    [
+     "S0 x=110",
+     50.0
+    ],
+    [
+     "A0 x=110",
+     50.0
+    ],
+    [
+     "S0 x=140",
+     50.0
+    ],
+    [
+     "S0 x=140",
+     100.0
+    ],
+    [
+     "A0 x=140",
+     50.0
+    ]
+   ],
+   "worst_envelope": {
+    "value": 0.00011956952234547808,
+    "quantity": "A0 x=140",
+    "f_khz": 285.0
+   },
+   "worst_phase": {
+    "value": 7.441022989765933e-05,
+    "quantity": "A0 x=140",
+    "f_khz": 300.0
+   },
+   "worst_packet_arrival": {
+    "value": 0.00032710604087443076,
+    "quantity": "A0 x=140",
+    "f_khz": 300.0
+   },
+   "worst_tallest_peak": {
+    "value": 0.0002543670555804167,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "unmatched_packets": 0,
+   "ambiguous_splits": 48
+  },
+  "cd 1x vs_exact (ME4 at dt0/2) 350us": {
+   "rows": 64,
+   "pass_": true,
+   "failures": [],
+   "worst_envelope": {
+    "value": 0.0003225094594413254,
+    "quantity": "S0 x=50",
+    "f_khz": 300.0
+   },
+   "worst_phase": {
+    "value": 0.00022227382743113974,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "worst_packet_arrival": {
+    "value": 0.001218506767231356,
+    "quantity": "S0 x=80",
+    "f_khz": 300.0
+   },
+   "worst_tallest_peak": {
+    "value": 0.0007400875550258885,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "unmatched_packets": 0,
+   "ambiguous_splits": 226
+  },
+  "cd 2x vs_exact (ME4 at dt0/2) 110us": {
+   "rows": 64,
+   "pass_": false,
+   "failures": [
+    [
+     "A0 x=50",
+     100.0
+    ],
+    [
+     "A0 x=80",
+     50.0
+    ],
+    [
+     "S0 x=110",
+     50.0
+    ],
+    [
+     "A0 x=110",
+     50.0
+    ],
+    [
+     "S0 x=140",
+     50.0
+    ],
+    [
+     "S0 x=140",
+     100.0
+    ],
+    [
+     "A0 x=140",
+     50.0
+    ]
+   ],
+   "worst_envelope": {
+    "value": 0.0004781178067963135,
+    "quantity": "A0 x=140",
+    "f_khz": 285.0
+   },
+   "worst_phase": {
+    "value": 0.0002976356646105706,
+    "quantity": "A0 x=140",
+    "f_khz": 300.0
+   },
+   "worst_packet_arrival": {
+    "value": 0.0013095191046642667,
+    "quantity": "A0 x=140",
+    "f_khz": 300.0
+   },
+   "worst_tallest_peak": {
+    "value": 0.00101742353165855,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "unmatched_packets": 0,
+   "ambiguous_splits": 48
+  },
+  "cd 2x vs_exact (ME4 at dt0/2) 350us": {
+   "rows": 64,
+   "pass_": false,
+   "failures": [
+    [
+     "S0 x=50",
+     285.0
+    ],
+    [
+     "S0 x=50",
+     300.0
+    ],
+    [
+     "A0 x=50",
+     300.0
+    ],
+    [
+     "S0 x=80",
+     285.0
+    ],
+    [
+     "S0 x=80",
+     300.0
+    ],
+    [
+     "A0 x=80",
+     300.0
+    ],
+    [
+     "S0 x=110",
+     270.0
+    ],
+    [
+     "S0 x=110",
+     285.0
+    ],
+    [
+     "S0 x=110",
+     300.0
+    ],
+    [
+     "A0 x=110",
+     300.0
+    ],
+    [
+     "S0 x=140",
+     270.0
+    ],
+    [
+     "S0 x=140",
+     285.0
+    ],
+    [
+     "S0 x=140",
+     300.0
+    ],
+    [
+     "A0 x=140",
+     285.0
+    ],
+    [
+     "A0 x=140",
+     300.0
+    ]
+   ],
+   "worst_envelope": {
+    "value": 0.0012889745741514387,
+    "quantity": "S0 x=50",
+    "f_khz": 300.0
+   },
+   "worst_phase": {
+    "value": 0.000889288509935695,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "worst_packet_arrival": {
+    "value": 0.0048520848372512245,
+    "quantity": "S0 x=80",
+    "f_khz": 300.0
+   },
+   "worst_tallest_peak": {
+    "value": 0.002962010600221455,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "unmatched_packets": 0,
+   "ambiguous_splits": 226
+  },
+  "cd 3x vs_exact (ME4 at dt0/2) 110us": {
+   "rows": 64,
+   "pass_": false,
+   "failures": [
+    [
+     "A0 x=50",
+     100.0
+    ],
+    [
+     "A0 x=80",
+     50.0
+    ],
+    [
+     "S0 x=110",
+     50.0
+    ],
+    [
+     "S0 x=110",
+     300.0
+    ],
+    [
+     "A0 x=110",
+     50.0
+    ],
+    [
+     "S0 x=140",
+     50.0
+    ],
+    [
+     "S0 x=140",
+     100.0
+    ],
+    [
+     "S0 x=140",
+     300.0
+    ],
+    [
+     "A0 x=140",
+     50.0
+    ],
+    [
+     "A0 x=140",
+     285.0
+    ],
+    [
+     "A0 x=140",
+     300.0
+    ]
+   ],
+   "worst_envelope": {
+    "value": 0.0010757476775175275,
+    "quantity": "A0 x=140",
+    "f_khz": 285.0
+   },
+   "worst_phase": {
+    "value": 0.0006696920296517327,
+    "quantity": "A0 x=140",
+    "f_khz": 300.0
+   },
+   "worst_packet_arrival": {
+    "value": 0.002949041104781283,
+    "quantity": "A0 x=140",
+    "f_khz": 300.0
+   },
+   "worst_tallest_peak": {
+    "value": 0.0022887865213120848,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "unmatched_packets": 0,
+   "ambiguous_splits": 48
+  },
+  "cd 3x vs_exact (ME4 at dt0/2) 350us": {
+   "rows": 64,
+   "pass_": false,
+   "failures": [
+    [
+     "S0 x=50",
+     250.0
+    ],
+    [
+     "S0 x=50",
+     270.0
+    ],
+    [
+     "S0 x=50",
+     285.0
+    ],
+    [
+     "S0 x=50",
+     300.0
+    ],
+    [
+     "A0 x=50",
+     250.0
+    ],
+    [
+     "A0 x=50",
+     270.0
+    ],
+    [
+     "A0 x=50",
+     285.0
+    ],
+    [
+     "A0 x=50",
+     300.0
+    ],
+    [
+     "S0 x=80",
+     250.0
+    ],
+    [
+     "S0 x=80",
+     270.0
+    ],
+    [
+     "S0 x=80",
+     285.0
+    ],
+    [
+     "S0 x=80",
+     300.0
+    ],
+    [
+     "A0 x=80",
+     250.0
+    ],
+    [
+     "A0 x=80",
+     270.0
+    ],
+    [
+     "A0 x=80",
+     285.0
+    ],
+    [
+     "A0 x=80",
+     300.0
+    ],
+    [
+     "S0 x=110",
+     250.0
+    ],
+    [
+     "S0 x=110",
+     270.0
+    ],
+    [
+     "S0 x=110",
+     285.0
+    ],
+    [
+     "S0 x=110",
+     300.0
+    ],
+    [
+     "A0 x=110",
+     250.0
+    ],
+    [
+     "A0 x=110",
+     270.0
+    ],
+    [
+     "A0 x=110",
+     285.0
+    ],
+    [
+     "A0 x=110",
+     300.0
+    ],
+    [
+     "S0 x=140",
+     250.0
+    ],
+    [
+     "S0 x=140",
+     270.0
+    ],
+    [
+     "S0 x=140",
+     285.0
+    ],
+    [
+     "S0 x=140",
+     300.0
+    ],
+    [
+     "A0 x=140",
+     250.0
+    ],
+    [
+     "A0 x=140",
+     270.0
+    ],
+    [
+     "A0 x=140",
+     285.0
+    ],
+    [
+     "A0 x=140",
+     300.0
+    ]
+   ],
+   "worst_envelope": {
+    "value": 0.002897477649373191,
+    "quantity": "S0 x=50",
+    "f_khz": 300.0
+   },
+   "worst_phase": {
+    "value": 0.00200098696071242,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "worst_packet_arrival": {
+    "value": 0.010937405100895246,
+    "quantity": "S0 x=80",
+    "f_khz": 300.0
+   },
+   "worst_tallest_peak": {
+    "value": 0.0066703941230727894,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "unmatched_packets": 2,
+   "ambiguous_splits": 226
+  },
+  "cd 4x vs_exact (ME4 at dt0/2) 110us": {
+   "rows": 64,
+   "pass_": false,
+   "failures": [
+    [
+     "S0 x=50",
+     285.0
+    ],
+    [
+     "S0 x=50",
+     300.0
+    ],
+    [
+     "A0 x=50",
+     100.0
+    ],
+    [
+     "A0 x=50",
+     270.0
+    ],
+    [
+     "A0 x=50",
+     285.0
+    ],
+    [
+     "A0 x=50",
+     300.0
+    ],
+    [
+     "S0 x=80",
+     250.0
+    ],
+    [
+     "S0 x=80",
+     270.0
+    ],
+    [
+     "S0 x=80",
+     285.0
+    ],
+    [
+     "S0 x=80",
+     300.0
+    ],
+    [
+     "A0 x=80",
+     50.0
+    ],
+    [
+     "A0 x=80",
+     285.0
+    ],
+    [
+     "A0 x=80",
+     300.0
+    ],
+    [
+     "S0 x=110",
+     50.0
+    ],
+    [
+     "S0 x=110",
+     270.0
+    ],
+    [
+     "S0 x=110",
+     285.0
+    ],
+    [
+     "S0 x=110",
+     300.0
+    ],
+    [
+     "A0 x=110",
+     50.0
+    ],
+    [
+     "A0 x=110",
+     270.0
+    ],
+    [
+     "A0 x=110",
+     285.0
+    ],
+    [
+     "A0 x=110",
+     300.0
+    ],
+    [
+     "S0 x=140",
+     50.0
+    ],
+    [
+     "S0 x=140",
+     100.0
+    ],
+    [
+     "S0 x=140",
+     270.0
+    ],
+    [
+     "S0 x=140",
+     285.0
+    ],
+    [
+     "S0 x=140",
+     300.0
+    ],
+    [
+     "A0 x=140",
+     50.0
+    ],
+    [
+     "A0 x=140",
+     270.0
+    ],
+    [
+     "A0 x=140",
+     285.0
+    ],
+    [
+     "A0 x=140",
+     300.0
+    ]
+   ],
+   "worst_envelope": {
+    "value": 0.001912439164438861,
+    "quantity": "A0 x=140",
+    "f_khz": 285.0
+   },
+   "worst_phase": {
+    "value": 0.0011905961296595439,
+    "quantity": "A0 x=140",
+    "f_khz": 300.0
+   },
+   "worst_packet_arrival": {
+    "value": 0.005245413081704986,
+    "quantity": "A0 x=140",
+    "f_khz": 300.0
+   },
+   "worst_tallest_peak": {
+    "value": 0.004066328519089751,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "unmatched_packets": 0,
+   "ambiguous_splits": 48
+  },
+  "cd 4x vs_exact (ME4 at dt0/2) 350us": {
+   "rows": 64,
+   "pass_": false,
+   "failures": [
+    [
+     "S0 x=50",
+     200.0
+    ],
+    [
+     "S0 x=50",
+     250.0
+    ],
+    [
+     "S0 x=50",
+     270.0
+    ],
+    [
+     "S0 x=50",
+     285.0
+    ],
+    [
+     "S0 x=50",
+     300.0
+    ],
+    [
+     "A0 x=50",
+     200.0
+    ],
+    [
+     "A0 x=50",
+     250.0
+    ],
+    [
+     "A0 x=50",
+     270.0
+    ],
+    [
+     "A0 x=50",
+     285.0
+    ],
+    [
+     "A0 x=50",
+     300.0
+    ],
+    [
+     "S0 x=80",
+     200.0
+    ],
+    [
+     "S0 x=80",
+     250.0
+    ],
+    [
+     "S0 x=80",
+     270.0
+    ],
+    [
+     "S0 x=80",
+     285.0
+    ],
+    [
+     "S0 x=80",
+     300.0
+    ],
+    [
+     "A0 x=80",
+     200.0
+    ],
+    [
+     "A0 x=80",
+     250.0
+    ],
+    [
+     "A0 x=80",
+     270.0
+    ],
+    [
+     "A0 x=80",
+     285.0
+    ],
+    [
+     "A0 x=80",
+     300.0
+    ],
+    [
+     "S0 x=110",
+     200.0
+    ],
+    [
+     "S0 x=110",
+     250.0
+    ],
+    [
+     "S0 x=110",
+     270.0
+    ],
+    [
+     "S0 x=110",
+     285.0
+    ],
+    [
+     "S0 x=110",
+     300.0
+    ],
+    [
+     "A0 x=110",
+     200.0
+    ],
+    [
+     "A0 x=110",
+     250.0
+    ],
+    [
+     "A0 x=110",
+     270.0
+    ],
+    [
+     "A0 x=110",
+     285.0
+    ],
+    [
+     "A0 x=110",
+     300.0
+    ],
+    [
+     "S0 x=140",
+     200.0
+    ],
+    [
+     "S0 x=140",
+     250.0
+    ],
+    [
+     "S0 x=140",
+     270.0
+    ],
+    [
+     "S0 x=140",
+     285.0
+    ],
+    [
+     "S0 x=140",
+     300.0
+    ],
+    [
+     "A0 x=140",
+     200.0
+    ],
+    [
+     "A0 x=140",
+     250.0
+    ],
+    [
+     "A0 x=140",
+     270.0
+    ],
+    [
+     "A0 x=140",
+     285.0
+    ],
+    [
+     "A0 x=140",
+     300.0
+    ]
+   ],
+   "worst_envelope": {
+    "value": 0.005144767680401922,
+    "quantity": "S0 x=50",
+    "f_khz": 300.0
+   },
+   "worst_phase": {
+    "value": 0.003557733965603105,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "worst_packet_arrival": {
+    "value": 0.020367822283332872,
+    "quantity": "S0 x=80",
+    "f_khz": 270.0
+   },
+   "worst_tallest_peak": {
+    "value": 0.01187261141222945,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "unmatched_packets": 2,
+   "ambiguous_splits": 226
+  },
+  "me4 1x vs_exact (ME4 at dt0/2) 110us": {
+   "rows": 64,
+   "pass_": false,
+   "failures": [
+    [
+     "A0 x=50",
+     100.0
+    ],
+    [
+     "A0 x=80",
+     50.0
+    ],
+    [
+     "S0 x=110",
+     50.0
+    ],
+    [
+     "A0 x=110",
+     50.0
+    ],
+    [
+     "S0 x=140",
+     50.0
+    ],
+    [
+     "S0 x=140",
+     100.0
+    ],
+    [
+     "A0 x=140",
+     50.0
+    ]
+   ],
+   "worst_envelope": {
+    "value": 3.9954233833266365e-08,
+    "quantity": "A0 x=50",
+    "f_khz": 300.0
+   },
+   "worst_phase": {
+    "value": 6.359256696330313e-09,
+    "quantity": "A0 x=50",
+    "f_khz": 300.0
+   },
+   "worst_packet_arrival": {
+    "value": 1.554823164749003e-09,
+    "quantity": "S0 x=80",
+    "f_khz": 50.0
+   },
+   "worst_tallest_peak": {
+    "value": 1.554823164749003e-09,
+    "quantity": "S0 x=80",
+    "f_khz": 50.0
+   },
+   "unmatched_packets": 0,
+   "ambiguous_splits": 48
+  },
+  "me4 1x vs_exact (ME4 at dt0/2) 350us": {
+   "rows": 64,
+   "pass_": true,
+   "failures": [],
+   "worst_envelope": {
+    "value": 2.7407874737158307e-07,
+    "quantity": "A0 x=140",
+    "f_khz": 300.0
+   },
+   "worst_phase": {
+    "value": 4.429998046175057e-08,
+    "quantity": "A0 x=140",
+    "f_khz": 300.0
+   },
+   "worst_packet_arrival": {
+    "value": 5.760838095621168e-07,
+    "quantity": "A0 x=110",
+    "f_khz": 300.0
+   },
+   "worst_tallest_peak": {
+    "value": 4.224258475567927e-08,
+    "quantity": "A0 x=50",
+    "f_khz": 150.0
+   },
+   "unmatched_packets": 0,
+   "ambiguous_splits": 226
+  },
+  "me4 2x vs_exact (ME4 at dt0/2) 110us": {
+   "rows": 64,
+   "pass_": false,
+   "failures": [
+    [
+     "A0 x=50",
+     100.0
+    ],
+    [
+     "A0 x=80",
+     50.0
+    ],
+    [
+     "S0 x=110",
+     50.0
+    ],
+    [
+     "A0 x=110",
+     50.0
+    ],
+    [
+     "S0 x=140",
+     50.0
+    ],
+    [
+     "S0 x=140",
+     100.0
+    ],
+    [
+     "A0 x=140",
+     50.0
+    ]
+   ],
+   "worst_envelope": {
+    "value": 4.2951211011251034e-07,
+    "quantity": "A0 x=50",
+    "f_khz": 300.0
+   },
+   "worst_phase": {
+    "value": 6.83680453478596e-08,
+    "quantity": "A0 x=50",
+    "f_khz": 300.0
+   },
+   "worst_packet_arrival": {
+    "value": 2.5176101437970888e-08,
+    "quantity": "A0 x=140",
+    "f_khz": 300.0
+   },
+   "worst_tallest_peak": {
+    "value": 1.8937435441405276e-08,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "unmatched_packets": 0,
+   "ambiguous_splits": 48
+  },
+  "me4 2x vs_exact (ME4 at dt0/2) 350us": {
+   "rows": 64,
+   "pass_": true,
+   "failures": [],
+   "worst_envelope": {
+    "value": 1.0259372572552127e-06,
+    "quantity": "S0 x=80",
+    "f_khz": 300.0
+   },
+   "worst_phase": {
+    "value": 1.656154794894616e-07,
+    "quantity": "S0 x=80",
+    "f_khz": 300.0
+   },
+   "worst_packet_arrival": {
+    "value": 3.0980285746712646e-06,
+    "quantity": "S0 x=80",
+    "f_khz": 250.0
+   },
+   "worst_tallest_peak": {
+    "value": 5.844965543467737e-07,
+    "quantity": "S0 x=110",
+    "f_khz": 50.0
+   },
+   "unmatched_packets": 0,
+   "ambiguous_splits": 226
+  },
+  "me4 3x vs_exact (ME4 at dt0/2) 110us": {
+   "rows": 64,
+   "pass_": false,
+   "failures": [
+    [
+     "A0 x=50",
+     100.0
+    ],
+    [
+     "A0 x=80",
+     50.0
+    ],
+    [
+     "S0 x=110",
+     50.0
+    ],
+    [
+     "A0 x=110",
+     50.0
+    ],
+    [
+     "S0 x=140",
+     50.0
+    ],
+    [
+     "S0 x=140",
+     100.0
+    ],
+    [
+     "A0 x=140",
+     50.0
+    ]
+   ],
+   "worst_envelope": {
+    "value": 1.3470947420461055e-06,
+    "quantity": "S0 x=50",
+    "f_khz": 300.0
+   },
+   "worst_phase": {
+    "value": 2.146401018282247e-07,
+    "quantity": "S0 x=50",
+    "f_khz": 300.0
+   },
+   "worst_packet_arrival": {
+    "value": 5.903624720430146e-06,
+    "quantity": "A0 x=50",
+    "f_khz": 50.0
+   },
+   "worst_tallest_peak": {
+    "value": 2.2329738088417393e-07,
+    "quantity": "S0 x=80",
+    "f_khz": 50.0
+   },
+   "unmatched_packets": 0,
+   "ambiguous_splits": 48
+  },
+  "me4 3x vs_exact (ME4 at dt0/2) 350us": {
+   "rows": 64,
+   "pass_": true,
+   "failures": [],
+   "worst_envelope": {
+    "value": 3.856193916858667e-05,
+    "quantity": "A0 x=50",
+    "f_khz": 300.0
+   },
+   "worst_phase": {
+    "value": 3.896145625144417e-06,
+    "quantity": "A0 x=50",
+    "f_khz": 270.0
+   },
+   "worst_packet_arrival": {
+    "value": 0.0004485672246108208,
+    "quantity": "A0 x=50",
+    "f_khz": 250.0
+   },
+   "worst_tallest_peak": {
+    "value": 6.671556282682872e-05,
+    "quantity": "A0 x=50",
+    "f_khz": 150.0
+   },
+   "unmatched_packets": 0,
+   "ambiguous_splits": 226
+  },
+  "me4 4x vs_exact (ME4 at dt0/2) 110us": {
+   "rows": 64,
+   "pass_": false,
+   "failures": [
+    [
+     "A0 x=50",
+     100.0
+    ],
+    [
+     "A0 x=80",
+     50.0
+    ],
+    [
+     "S0 x=110",
+     50.0
+    ],
+    [
+     "A0 x=110",
+     50.0
+    ],
+    [
+     "S0 x=140",
+     50.0
+    ],
+    [
+     "S0 x=140",
+     100.0
+    ],
+    [
+     "A0 x=140",
+     50.0
+    ]
+   ],
+   "worst_envelope": {
+    "value": 3.1971543117064683e-06,
+    "quantity": "S0 x=50",
+    "f_khz": 300.0
+   },
+   "worst_phase": {
+    "value": 5.098569375151088e-07,
+    "quantity": "S0 x=50",
+    "f_khz": 300.0
+   },
+   "worst_packet_arrival": {
+    "value": 2.3986639122842253e-05,
+    "quantity": "A0 x=50",
+    "f_khz": 50.0
+   },
+   "worst_tallest_peak": {
+    "value": 1.0520579232006083e-06,
+    "quantity": "A0 x=50",
+    "f_khz": 270.0
+   },
+   "unmatched_packets": 0,
+   "ambiguous_splits": 48
+  },
+  "me4 4x vs_exact (ME4 at dt0/2) 350us": {
+   "rows": 64,
+   "pass_": true,
+   "failures": [],
+   "worst_envelope": {
+    "value": 8.358623947026012e-05,
+    "quantity": "A0 x=50",
+    "f_khz": 300.0
+   },
+   "worst_phase": {
+    "value": 8.45622886611582e-06,
+    "quantity": "A0 x=50",
+    "f_khz": 270.0
+   },
+   "worst_packet_arrival": {
+    "value": 0.0012392152389282358,
+    "quantity": "A0 x=50",
+    "f_khz": 250.0
+   },
+   "worst_tallest_peak": {
+    "value": 0.0003743814433595713,
+    "quantity": "A0 x=50",
+    "f_khz": 150.0
+   },
+   "unmatched_packets": 0,
+   "ambiguous_splits": 226
+  },
+  "cd 2x vs_reference_scheme (CD at dt0) 110us": {
+   "rows": 64,
+   "pass_": false,
+   "failures": [
+    [
+     "A0 x=50",
+     100.0
+    ],
+    [
+     "A0 x=80",
+     50.0
+    ],
+    [
+     "S0 x=110",
+     50.0
+    ],
+    [
+     "A0 x=110",
+     50.0
+    ],
+    [
+     "S0 x=140",
+     50.0
+    ],
+    [
+     "S0 x=140",
+     100.0
+    ],
+    [
+     "A0 x=140",
+     50.0
+    ]
+   ],
+   "worst_envelope": {
+    "value": 0.00035859809651616026,
+    "quantity": "A0 x=140",
+    "f_khz": 285.0
+   },
+   "worst_phase": {
+    "value": 0.00022322632856940978,
+    "quantity": "A0 x=140",
+    "f_khz": 300.0
+   },
+   "worst_packet_arrival": {
+    "value": 0.000982413063789836,
+    "quantity": "A0 x=140",
+    "f_khz": 300.0
+   },
+   "worst_tallest_peak": {
+    "value": 0.0007630564760781333,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "unmatched_packets": 0,
+   "ambiguous_splits": 48
+  },
+  "cd 2x vs_reference_scheme (CD at dt0) 350us": {
+   "rows": 64,
+   "pass_": true,
+   "failures": [],
+   "worst_envelope": {
+    "value": 0.0009674429178467119,
+    "quantity": "S0 x=50",
+    "f_khz": 300.0
+   },
+   "worst_phase": {
+    "value": 0.0006670487797598858,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "worst_packet_arrival": {
+    "value": 0.0036335780700198685,
+    "quantity": "S0 x=80",
+    "f_khz": 300.0
+   },
+   "worst_tallest_peak": {
+    "value": 0.0022219230451955667,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "unmatched_packets": 0,
+   "ambiguous_splits": 226
+  },
+  "cd 3x vs_reference_scheme (CD at dt0) 110us": {
+   "rows": 64,
+   "pass_": false,
+   "failures": [
+    [
+     "A0 x=50",
+     100.0
+    ],
+    [
+     "A0 x=80",
+     50.0
+    ],
+    [
+     "S0 x=110",
+     50.0
+    ],
+    [
+     "A0 x=110",
+     50.0
+    ],
+    [
+     "S0 x=140",
+     50.0
+    ],
+    [
+     "S0 x=140",
+     100.0
+    ],
+    [
+     "A0 x=140",
+     50.0
+    ]
+   ],
+   "worst_envelope": {
+    "value": 0.0009562323244523356,
+    "quantity": "A0 x=140",
+    "f_khz": 285.0
+   },
+   "worst_phase": {
+    "value": 0.0005952797354939767,
+    "quantity": "A0 x=140",
+    "f_khz": 300.0
+   },
+   "worst_packet_arrival": {
+    "value": 0.002621935063906852,
+    "quantity": "A0 x=140",
+    "f_khz": 300.0
+   },
+   "worst_tallest_peak": {
+    "value": 0.002034419465731668,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "unmatched_packets": 0,
+   "ambiguous_splits": 48
+  },
+  "cd 3x vs_reference_scheme (CD at dt0) 350us": {
+   "rows": 64,
+   "pass_": false,
+   "failures": [
+    [
+     "S0 x=50",
+     250.0
+    ],
+    [
+     "S0 x=50",
+     270.0
+    ],
+    [
+     "S0 x=50",
+     285.0
+    ],
+    [
+     "S0 x=50",
+     300.0
+    ],
+    [
+     "A0 x=50",
+     250.0
+    ],
+    [
+     "A0 x=50",
+     270.0
+    ],
+    [
+     "A0 x=50",
+     285.0
+    ],
+    [
+     "A0 x=50",
+     300.0
+    ],
+    [
+     "S0 x=80",
+     250.0
+    ],
+    [
+     "S0 x=80",
+     270.0
+    ],
+    [
+     "S0 x=80",
+     285.0
+    ],
+    [
+     "S0 x=80",
+     300.0
+    ],
+    [
+     "A0 x=80",
+     250.0
+    ],
+    [
+     "A0 x=80",
+     270.0
+    ],
+    [
+     "A0 x=80",
+     285.0
+    ],
+    [
+     "A0 x=80",
+     300.0
+    ],
+    [
+     "S0 x=110",
+     250.0
+    ],
+    [
+     "S0 x=110",
+     270.0
+    ],
+    [
+     "S0 x=110",
+     285.0
+    ],
+    [
+     "S0 x=110",
+     300.0
+    ],
+    [
+     "A0 x=110",
+     250.0
+    ],
+    [
+     "A0 x=110",
+     270.0
+    ],
+    [
+     "A0 x=110",
+     285.0
+    ],
+    [
+     "A0 x=110",
+     300.0
+    ],
+    [
+     "S0 x=140",
+     250.0
+    ],
+    [
+     "S0 x=140",
+     270.0
+    ],
+    [
+     "S0 x=140",
+     285.0
+    ],
+    [
+     "S0 x=140",
+     300.0
+    ],
+    [
+     "A0 x=140",
+     250.0
+    ],
+    [
+     "A0 x=140",
+     270.0
+    ],
+    [
+     "A0 x=140",
+     285.0
+    ],
+    [
+     "A0 x=140",
+     300.0
+    ]
+   ],
+   "worst_envelope": {
+    "value": 0.002576568750012676,
+    "quantity": "S0 x=50",
+    "f_khz": 300.0
+   },
+   "worst_phase": {
+    "value": 0.0017787663096479741,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "worst_packet_arrival": {
+    "value": 0.00971889833366389,
+    "quantity": "S0 x=80",
+    "f_khz": 300.0
+   },
+   "worst_tallest_peak": {
+    "value": 0.005930306568046901,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "unmatched_packets": 2,
+   "ambiguous_splits": 226
+  },
+  "cd 4x vs_reference_scheme (CD at dt0) 110us": {
+   "rows": 64,
+   "pass_": false,
+   "failures": [
+    [
+     "S0 x=50",
+     285.0
+    ],
+    [
+     "S0 x=50",
+     300.0
+    ],
+    [
+     "A0 x=50",
+     100.0
+    ],
+    [
+     "A0 x=50",
+     270.0
+    ],
+    [
+     "A0 x=50",
+     285.0
+    ],
+    [
+     "A0 x=50",
+     300.0
+    ],
+    [
+     "S0 x=80",
+     270.0
+    ],
+    [
+     "S0 x=80",
+     285.0
+    ],
+    [
+     "S0 x=80",
+     300.0
+    ],
+    [
+     "A0 x=80",
+     50.0
+    ],
+    [
+     "A0 x=80",
+     285.0
+    ],
+    [
+     "A0 x=80",
+     300.0
+    ],
+    [
+     "S0 x=110",
+     50.0
+    ],
+    [
+     "S0 x=110",
+     270.0
+    ],
+    [
+     "S0 x=110",
+     285.0
+    ],
+    [
+     "S0 x=110",
+     300.0
+    ],
+    [
+     "A0 x=110",
+     50.0
+    ],
+    [
+     "A0 x=110",
+     270.0
+    ],
+    [
+     "A0 x=110",
+     285.0
+    ],
+    [
+     "A0 x=110",
+     300.0
+    ],
+    [
+     "S0 x=140",
+     50.0
+    ],
+    [
+     "S0 x=140",
+     100.0
+    ],
+    [
+     "S0 x=140",
+     285.0
+    ],
+    [
+     "S0 x=140",
+     300.0
+    ],
+    [
+     "A0 x=140",
+     50.0
+    ],
+    [
+     "A0 x=140",
+     270.0
+    ],
+    [
+     "A0 x=140",
+     285.0
+    ],
+    [
+     "A0 x=140",
+     300.0
+    ]
+   ],
+   "worst_envelope": {
+    "value": 0.0017929331737132055,
+    "quantity": "A0 x=140",
+    "f_khz": 285.0
+   },
+   "worst_phase": {
+    "value": 0.0011161798675667059,
+    "quantity": "A0 x=140",
+    "f_khz": 300.0
+   },
+   "worst_packet_arrival": {
+    "value": 0.0049183070408305544,
+    "quantity": "A0 x=140",
+    "f_khz": 300.0
+   },
+   "worst_tallest_peak": {
+    "value": 0.003811961463509334,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "unmatched_packets": 0,
+   "ambiguous_splits": 48
+  },
+  "cd 4x vs_reference_scheme (CD at dt0) 350us": {
+   "rows": 64,
+   "pass_": false,
+   "failures": [
+    [
+     "S0 x=50",
+     200.0
+    ],
+    [
+     "S0 x=50",
+     250.0
+    ],
+    [
+     "S0 x=50",
+     270.0
+    ],
+    [
+     "S0 x=50",
+     285.0
+    ],
+    [
+     "S0 x=50",
+     300.0
+    ],
+    [
+     "A0 x=50",
+     200.0
+    ],
+    [
+     "A0 x=50",
+     250.0
+    ],
+    [
+     "A0 x=50",
+     270.0
+    ],
+    [
+     "A0 x=50",
+     285.0
+    ],
+    [
+     "A0 x=50",
+     300.0
+    ],
+    [
+     "S0 x=80",
+     200.0
+    ],
+    [
+     "S0 x=80",
+     250.0
+    ],
+    [
+     "S0 x=80",
+     270.0
+    ],
+    [
+     "S0 x=80",
+     285.0
+    ],
+    [
+     "S0 x=80",
+     300.0
+    ],
+    [
+     "A0 x=80",
+     200.0
+    ],
+    [
+     "A0 x=80",
+     250.0
+    ],
+    [
+     "A0 x=80",
+     270.0
+    ],
+    [
+     "A0 x=80",
+     285.0
+    ],
+    [
+     "A0 x=80",
+     300.0
+    ],
+    [
+     "S0 x=110",
+     200.0
+    ],
+    [
+     "S0 x=110",
+     250.0
+    ],
+    [
+     "S0 x=110",
+     270.0
+    ],
+    [
+     "S0 x=110",
+     285.0
+    ],
+    [
+     "S0 x=110",
+     300.0
+    ],
+    [
+     "A0 x=110",
+     200.0
+    ],
+    [
+     "A0 x=110",
+     250.0
+    ],
+    [
+     "A0 x=110",
+     270.0
+    ],
+    [
+     "A0 x=110",
+     285.0
+    ],
+    [
+     "A0 x=110",
+     300.0
+    ],
+    [
+     "S0 x=140",
+     200.0
+    ],
+    [
+     "S0 x=140",
+     250.0
+    ],
+    [
+     "S0 x=140",
+     270.0
+    ],
+    [
+     "S0 x=140",
+     285.0
+    ],
+    [
+     "S0 x=140",
+     300.0
+    ],
+    [
+     "A0 x=140",
+     200.0
+    ],
+    [
+     "A0 x=140",
+     250.0
+    ],
+    [
+     "A0 x=140",
+     270.0
+    ],
+    [
+     "A0 x=140",
+     285.0
+    ],
+    [
+     "A0 x=140",
+     300.0
+    ]
+   ],
+   "worst_envelope": {
+    "value": 0.004824603931483123,
+    "quantity": "S0 x=50",
+    "f_khz": 300.0
+   },
+   "worst_phase": {
+    "value": 0.0033355330806537405,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "worst_packet_arrival": {
+    "value": 0.019268256057088748,
+    "quantity": "S0 x=80",
+    "f_khz": 270.0
+   },
+   "worst_tallest_peak": {
+    "value": 0.011132523857203562,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "unmatched_packets": 2,
+   "ambiguous_splits": 226
+  },
+  "me4 1x vs_reference_scheme (CD at dt0) 110us": {
+   "rows": 64,
+   "pass_": false,
+   "failures": [
+    [
+     "A0 x=50",
+     100.0
+    ],
+    [
+     "A0 x=80",
+     50.0
+    ],
+    [
+     "S0 x=110",
+     50.0
+    ],
+    [
+     "A0 x=110",
+     50.0
+    ],
+    [
+     "S0 x=140",
+     50.0
+    ],
+    [
+     "S0 x=140",
+     100.0
+    ],
+    [
+     "A0 x=140",
+     50.0
+    ]
+   ],
+   "worst_envelope": {
+    "value": 0.0001195708006811475,
+    "quantity": "A0 x=140",
+    "f_khz": 285.0
+   },
+   "worst_phase": {
+    "value": 7.440984454853327e-05,
+    "quantity": "A0 x=140",
+    "f_khz": 300.0
+   },
+   "worst_packet_arrival": {
+    "value": 0.00032710741368580055,
+    "quantity": "A0 x=140",
+    "f_khz": 300.0
+   },
+   "worst_tallest_peak": {
+    "value": 0.00025436816153575053,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "unmatched_packets": 0,
+   "ambiguous_splits": 48
+  },
+  "me4 1x vs_reference_scheme (CD at dt0) 350us": {
+   "rows": 64,
+   "pass_": true,
+   "failures": [],
+   "worst_envelope": {
+    "value": 0.00032251534335660893,
+    "quantity": "S0 x=50",
+    "f_khz": 300.0
+   },
+   "worst_phase": {
+    "value": 0.00022227334827102778,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "worst_packet_arrival": {
+    "value": 0.0012185283210512828,
+    "quantity": "S0 x=80",
+    "f_khz": 300.0
+   },
+   "worst_tallest_peak": {
+    "value": 0.000740090895485308,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "unmatched_packets": 0,
+   "ambiguous_splits": 226
+  },
+  "me4 2x vs_reference_scheme (CD at dt0) 110us": {
+   "rows": 64,
+   "pass_": false,
+   "failures": [
+    [
+     "A0 x=50",
+     100.0
+    ],
+    [
+     "A0 x=80",
+     50.0
+    ],
+    [
+     "S0 x=110",
+     50.0
+    ],
+    [
+     "A0 x=110",
+     50.0
+    ],
+    [
+     "S0 x=140",
+     50.0
+    ],
+    [
+     "S0 x=140",
+     100.0
+    ],
+    [
+     "A0 x=140",
+     50.0
+    ]
+   ],
+   "worst_envelope": {
+    "value": 0.00011957792366235763,
+    "quantity": "A0 x=140",
+    "f_khz": 285.0
+   },
+   "worst_phase": {
+    "value": 7.441307569261908e-05,
+    "quantity": "A0 x=140",
+    "f_khz": 300.0
+   },
+   "worst_packet_arrival": {
+    "value": 0.00032713121697586873,
+    "quantity": "A0 x=140",
+    "f_khz": 300.0
+   },
+   "worst_tallest_peak": {
+    "value": 0.0002543859930158581,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "unmatched_packets": 0,
+   "ambiguous_splits": 48
+  },
+  "me4 2x vs_reference_scheme (CD at dt0) 350us": {
+   "rows": 64,
+   "pass_": true,
+   "failures": [],
+   "worst_envelope": {
+    "value": 0.00032249517586653353,
+    "quantity": "S0 x=50",
+    "f_khz": 300.0
+   },
+   "worst_phase": {
+    "value": 0.0002222860112392699,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "worst_packet_arrival": {
+    "value": 0.0012185584611181573,
+    "quantity": "S0 x=80",
+    "f_khz": 300.0
+   },
+   "worst_tallest_peak": {
+    "value": 0.0007401436684243215,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "unmatched_packets": 0,
+   "ambiguous_splits": 226
+  },
+  "me4 3x vs_reference_scheme (CD at dt0) 110us": {
+   "rows": 64,
+   "pass_": false,
+   "failures": [
+    [
+     "A0 x=50",
+     100.0
+    ],
+    [
+     "A0 x=80",
+     50.0
+    ],
+    [
+     "S0 x=110",
+     50.0
+    ],
+    [
+     "A0 x=110",
+     50.0
+    ],
+    [
+     "S0 x=140",
+     50.0
+    ],
+    [
+     "S0 x=140",
+     100.0
+    ],
+    [
+     "A0 x=140",
+     50.0
+    ]
+   ],
+   "worst_envelope": {
+    "value": 0.00011960884321509025,
+    "quantity": "A0 x=140",
+    "f_khz": 285.0
+   },
+   "worst_phase": {
+    "value": 7.442708104270228e-05,
+    "quantity": "A0 x=140",
+    "f_khz": 300.0
+   },
+   "worst_packet_arrival": {
+    "value": 0.00032744312553962445,
+    "quantity": "A0 x=140",
+    "f_khz": 300.0
+   },
+   "worst_tallest_peak": {
+    "value": 0.0002544614601508407,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "unmatched_packets": 0,
+   "ambiguous_splits": 48
+  },
+  "me4 3x vs_reference_scheme (CD at dt0) 350us": {
+   "rows": 64,
+   "pass_": true,
+   "failures": [],
+   "worst_envelope": {
+    "value": 0.0003227306515252795,
+    "quantity": "S0 x=50",
+    "f_khz": 300.0
+   },
+   "worst_phase": {
+    "value": 0.00022235648195508665,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "worst_packet_arrival": {
+    "value": 0.0012248571944629538,
+    "quantity": "S0 x=80",
+    "f_khz": 300.0
+   },
+   "worst_tallest_peak": {
+    "value": 0.0007403482075443377,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "unmatched_packets": 0,
+   "ambiguous_splits": 226
+  },
+  "me4 4x vs_reference_scheme (CD at dt0) 110us": {
+   "rows": 64,
+   "pass_": false,
+   "failures": [
+    [
+     "A0 x=50",
+     100.0
+    ],
+    [
+     "A0 x=80",
+     50.0
+    ],
+    [
+     "S0 x=110",
+     50.0
+    ],
+    [
+     "A0 x=110",
+     50.0
+    ],
+    [
+     "S0 x=140",
+     50.0
+    ],
+    [
+     "S0 x=140",
+     100.0
+    ],
+    [
+     "A0 x=140",
+     50.0
+    ]
+   ],
+   "worst_envelope": {
+    "value": 0.00011969057921701028,
+    "quantity": "A0 x=140",
+    "f_khz": 285.0
+   },
+   "worst_phase": {
+    "value": 7.44647285531837e-05,
+    "quantity": "A0 x=140",
+    "f_khz": 300.0
+   },
+   "worst_packet_arrival": {
+    "value": 0.00032821460183880954,
+    "quantity": "A0 x=140",
+    "f_khz": 300.0
+   },
+   "worst_tallest_peak": {
+    "value": 0.0002546758293592603,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "unmatched_packets": 0,
+   "ambiguous_splits": 48
+  },
+  "me4 4x vs_reference_scheme (CD at dt0) 350us": {
+   "rows": 64,
+   "pass_": true,
+   "failures": [],
+   "worst_envelope": {
+    "value": 0.0003232127687298269,
+    "quantity": "S0 x=50",
+    "f_khz": 300.0
+   },
+   "worst_phase": {
+    "value": 0.00022248290369950239,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "worst_packet_arrival": {
+    "value": 0.0012443738629526035,
+    "quantity": "S0 x=80",
+    "f_khz": 300.0
+   },
+   "worst_tallest_peak": {
+    "value": 0.0007408898986341079,
+    "quantity": "S0 x=110",
+    "f_khz": 300.0
+   },
+   "unmatched_packets": 0,
+   "ambiguous_splits": 226
+  }
+ },
+ "timing": {
+  "me4-0.5": {
+   "scheme": "me4",
+   "mult": 0.5,
+   "dt_s": 2.306223325747749e-09,
+   "steps": 151764,
+   "wall_s": 285.10828139982186,
+   "s_per_step": 0.0018786291966462524,
+   "dofs": 804573,
+   "host_dt_s": 2.1471125974074602e-08
+  },
+  "cd-1": {
+   "scheme": "cd",
+   "mult": 1,
+   "dt_s": 4.612446651495498e-09,
+   "steps": 75882,
+   "wall_s": 74.60975529998541,
+   "s_per_step": 0.0009832339065916212,
+   "dofs": 804573,
+   "host_dt_s": 2.1471125974074602e-08
+  },
+  "cd-2": {
+   "scheme": "cd",
+   "mult": 2,
+   "dt_s": 9.224893302990996e-09,
+   "steps": 37941,
+   "wall_s": 37.316375200171024,
+   "s_per_step": 0.000983536944207349,
+   "dofs": 804573,
+   "host_dt_s": 2.1471125974074602e-08
+  },
+  "cd-3": {
+   "scheme": "cd",
+   "mult": 3,
+   "dt_s": 1.3837339954486494e-08,
+   "steps": 25294,
+   "wall_s": 24.882089900085703,
+   "s_per_step": 0.00098371510635272,
+   "dofs": 804573,
+   "host_dt_s": 2.1471125974074602e-08
+  },
+  "cd-4": {
+   "scheme": "cd",
+   "mult": 4,
+   "dt_s": 1.8449786605981993e-08,
+   "steps": 18971,
+   "wall_s": 18.659487599972636,
+   "s_per_step": 0.0009835795477293045,
+   "dofs": 804573,
+   "host_dt_s": 2.1471125974074602e-08
+  },
+  "me4-1": {
+   "scheme": "me4",
+   "mult": 1,
+   "dt_s": 4.612446651495498e-09,
+   "steps": 75882,
+   "wall_s": 142.5223890999332,
+   "s_per_step": 0.0018782107627623573,
+   "dofs": 804573,
+   "host_dt_s": 2.1471125974074602e-08
+  },
+  "me4-2": {
+   "scheme": "me4",
+   "mult": 2,
+   "dt_s": 9.224893302990996e-09,
+   "steps": 37941,
+   "wall_s": 71.27580030006357,
+   "s_per_step": 0.0018785957223073605,
+   "dofs": 804573,
+   "host_dt_s": 2.1471125974074602e-08
+  },
+  "me4-3": {
+   "scheme": "me4",
+   "mult": 3,
+   "dt_s": 1.3837339954486494e-08,
+   "steps": 25294,
+   "wall_s": 47.512314199935645,
+   "s_per_step": 0.001878402553962823,
+   "dofs": 804573,
+   "host_dt_s": 2.1471125974074602e-08
+  },
+  "me4-4": {
+   "scheme": "me4",
+   "mult": 4,
+   "dt_s": 1.8449786605981993e-08,
+   "steps": 18971,
+   "wall_s": 35.6495129999239,
+   "s_per_step": 0.0018791583469465974,
+   "dofs": 804573,
+   "host_dt_s": 2.1471125974074602e-08
+  }
+ }
+}

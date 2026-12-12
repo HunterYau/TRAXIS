@@ -1,0 +1,38 @@
+{
+ "plain": {
+  "dofs": 16549533,
+  "elements": 40000,
+  "uniform": 40000
+ },
+ "two_half_pzts": {
+  "dofs": 16603653,
+  "elements": 40128,
+  "uniform": 40000
+ },
+ "recess_only": {
+  "dofs": 16712388,
+  "elements": 40392,
+  "uniform": 40000
+ },
+ "reference": {
+  "dofs": 16766508,
+  "elements": 40520,
+  "uniform": 40000
+ },
+ "half_pzt_increment": {
+  "dofs": 27060.0,
+  "elements": 64.0,
+  "uniform": 0.0
+ },
+ "half_recess_increment": {
+  "dofs": 162855,
+  "elements": 392,
+  "uniform": 0
+ },
+ "full_model_8pzt_estimate": {
+  "dofs": 33857736.0,
+  "elements": 81808.0,
+  "uniform": 80000.0
+ },
+ "note": "full model = 2 x half plate + 16 half-PZT + 2 half-recess increments (estimate; no symmetry plane, patches not overlapping)"
+}
