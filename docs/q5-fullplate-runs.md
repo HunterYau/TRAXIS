@@ -228,3 +228,56 @@ The tallest-peak E1 difference is reported alongside for continuity (`arrival_ro
 this document were judged before this definition and are not re-evaluated with it.
 
 Decision and metric committed in 5f8b841 (hash recorded in the following commit).
+
+## Informational re-check: packet-matched arrival on all G rows (2026-12-11)
+
+**Recorded verdicts are unchanged.**
+
+- **Script:** `examples/q5_fullplate_packet_recheck.py`.
+- **Output:** `docs/research-results/q5-fullplate/packet_recheck.json`, a separate file; `analysis.json` is
+  untouched.
+- **Cut-offs (confirmed by the user):** significance 10%, partner floor 5%, mutual nearest within half a period.
+  Limit 0.05 periods.
+- **Bursts and channels:** the same as G.
+- **Interval:** the whole burst record, as for the official G arrival. The result is therefore the same for the early
+  and whole windows.
+- **Continuity check:** the recomputed tallest-peak differences equal the official ones exactly in all 264 rows.
+
+| Comparison | Judged rows: packet pass | Worst matched pair (judged) | Pairs / unpaired (judged) | Official tallest-peak FAILs (judged) | Reported-only rows: packet pass |
+|---|---|---|---|---|---|
+| Defect | **55 / 55** | 0.0043 periods (A0 side, 250 kHz) | 494 / 0 | 0 | 33 / 33 (worst 0.0093) |
+| Healthy | **55 / 55** | 0.0025 periods (A0 post, 300 kHz) | 475 / 0 | 0 | 33 / 33 (worst 0.00011) |
+| Defect − healthy | **55 / 55** | 0.0113 periods (A0 far, 250 kHz) | 489 / 0 | 1 (FAIL informational) | **32 / 33** |
+
+**The officially failed row** (defect − healthy, A0 far (250, 120) mm, 250 kHz) passes the packet-matched metric:
+- 12 matched packets, none unpaired;
+- worst pair 0.0113 periods, a 10.7% packet at 141.1 µs (height difference 0.075%);
+- the 0.0022 in the diagnostic above covered only the 4 largest packets.
+
+**The one reported-only failure** (defect − healthy, S0 post x = 300 mm, 285 kHz, a receiver-dip frequency, not
+judged):
+- One unpaired coarse packet at 324.40 µs, 45% of the maximum.
+- The envelopes on the two meshes are practically identical there (0.4491 vs 0.4489 of the maximum, at 324.40 vs
+  324.39 µs).
+- The dip after it, at 340.9 µs, sits exactly at the detector's separation rule ("below half the smaller peak"):
+  ratio 0.4997 on coarse (separate packet) and 0.501 on fine (merged into the 350.55 µs packet).
+- The other 25 packets on this row pair within 0.00093 periods.
+- This is a packet-separation knife-edge, the same class as the tallest-peak switch. It is reported as found; no
+  cut-off was changed.
+
+## Backup (2026-12-11)
+
+- `outputs/q5-fullplate/` was copied in full to `E:\TRAXIS Project Outputs\q5-fullplate\` (robocopy /E).
+- Verification: 33 / 33 files, 80,986,337 bytes on both sides, SHA-256 identical for all 33 files, no missing or
+  extra files.
+- Manifest: `E:\TRAXIS Project Outputs\q5-fullplate-SHA256-manifest.csv`, beside the copy so the copy stays an exact
+  mirror.
+
+| File | Bytes | SHA-256 (first 16) |
+|---|---|---|
+| C-D/records.npz | 20,054,712 | FB955311A870DA00 |
+| C-H/records.npz | 20,054,704 | E791D45CC6736CC1 |
+| F-D/records.npz | 20,054,820 | B1441140CF1DAA02 |
+| F-H/records.npz | 20,054,804 | EA3EC33256386C0D |
+
+Re-check and backup committed in the commit that adds this section (hash recorded in the following commit).
