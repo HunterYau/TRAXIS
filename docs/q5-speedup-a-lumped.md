@@ -168,7 +168,7 @@ The `test_pzt_lumped` tests check:
 
 ## Commit
 
-See the commit that adds this file (hash recorded in the following commit). Not pushed.
+6d66fb2 (this step). Hash recorded in the following commit. Not pushed.
 
 ## Recommendation
 
