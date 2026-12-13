@@ -339,4 +339,4 @@ the plate and bodies.
 - whether ME4 2× stays stable on the full plate (projected limit √3 × 6.816 = 11.8 ns > 9.225 ns).
 
 ## Commits
-Recorded in the final report. Local only, not pushed. Nothing adopted.
+057d850 (engine and tests), 765a5a9 (drivers, results, this document). Local only, not pushed. Nothing adopted.
