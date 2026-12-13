@@ -1,0 +1,296 @@
+{
+ "criteria": "1. default C-D, C-H bitwise identical to the round-2 best stack (outputs/q5-speedup-tests-2/C-?-ig-me4x2.npz)\n  2. legacy C-D bitwise identical to the original reference outputs/q5-speedup-a/C-D-consistent.npz. That path is not run-to-run\n     bitwise reproducible (atomic reductions in the body CG; round (a): repeats differ by 2.5e-13), so it is reported with\n     the reference's own repeat spread (C-D-consistent vs C-D-consistent-rep); PASS = bitwise, or no larger than 10 x that spread\n  3. plate_precision fp64 with the new stack: reciprocity <= 1e-5 (bursts, 8 frequencies); vs the reference within the round-2\n     limits (envelope <= 0.3%, phase <= 0.002 periods, packet arrival <= 0.005 periods); ms/step reported\n  4. h and j off in the default run's metadata; default ms/step within 5% of the round-2 C-D-ig-me4x2 (4.398 ms/step)",
+ "1_default_vs_round2_best": {
+  "cases": {
+   "C-D": {
+    "bitwise": true,
+    "max_rel_to_peak": 0.0
+   },
+   "C-H": {
+    "bitwise": true,
+    "max_rel_to_peak": 0.0
+   }
+  },
+  "pass_": true
+ },
+ "2_legacy_vs_reference": {
+  "legacy_vs_reference": {
+   "bitwise": false,
+   "max_rel_to_peak": 1.4606775968225544e-13
+  },
+  "reference_repeat_spread": {
+   "bitwise": false,
+   "max_rel_to_peak": 2.4596916013445326e-13
+  },
+  "pass_": true
+ },
+ "3_fp64": {
+  "precision_used": {
+   "C-D": "fp64",
+   "C-H": "fp64",
+   "RECIP-AB": "fp64",
+   "RECIP-BA": "fp64"
+  },
+  "reciprocity": {
+   "worst": 1.1665279333948846e-13,
+   "rows": [
+    {
+     "f_khz": 50.0,
+     "max_rel": 1.1665279333948846e-13
+    },
+    {
+     "f_khz": 100.0,
+     "max_rel": 7.293580402081013e-14
+    },
+    {
+     "f_khz": 150.0,
+     "max_rel": 2.5719990580082384e-14
+    },
+    {
+     "f_khz": 200.0,
+     "max_rel": 1.435736393213181e-14
+    },
+    {
+     "f_khz": 250.0,
+     "max_rel": 1.614844351312744e-14
+    },
+    {
+     "f_khz": 270.0,
+     "max_rel": 1.6006412899499015e-14
+    },
+    {
+     "f_khz": 285.0,
+     "max_rel": 1.4784644596464443e-14
+    },
+    {
+     "f_khz": 300.0,
+     "max_rel": 1.2970676770086442e-14
+    }
+   ],
+   "pass_": true
+  },
+  "reciprocity_reference_step5": {
+   "worst": 1.8817711874464626e-13,
+   "rows": [
+    {
+     "f_khz": 50.0,
+     "max_rel": 1.5933328839072601e-13
+    },
+    {
+     "f_khz": 100.0,
+     "max_rel": 1.8817711874464626e-13
+    },
+    {
+     "f_khz": 150.0,
+     "max_rel": 1.8573276954136228e-13
+    },
+    {
+     "f_khz": 200.0,
+     "max_rel": 7.41973424675462e-14
+    },
+    {
+     "f_khz": 250.0,
+     "max_rel": 5.64945473828626e-14
+    },
+    {
+     "f_khz": 270.0,
+     "max_rel": 4.654578722201616e-14
+    },
+    {
+     "f_khz": 285.0,
+     "max_rel": 3.975868580795031e-14
+    },
+    {
+     "f_khz": 300.0,
+     "max_rel": 3.703447199574625e-14
+    }
+   ],
+   "pass_": true
+  },
+  "reciprocity_default_fp32": {
+   "worst": 1.1090053277297888e-06,
+   "rows": [
+    {
+     "f_khz": 50.0,
+     "max_rel": 9.459383811272771e-07
+    },
+    {
+     "f_khz": 100.0,
+     "max_rel": 1.1090053277297888e-06
+    },
+    {
+     "f_khz": 150.0,
+     "max_rel": 4.5506965201443987e-07
+    },
+    {
+     "f_khz": 200.0,
+     "max_rel": 2.4352840931679753e-07
+    },
+    {
+     "f_khz": 250.0,
+     "max_rel": 1.5031874583332532e-07
+    },
+    {
+     "f_khz": 270.0,
+     "max_rel": 1.3152004721145808e-07
+    },
+    {
+     "f_khz": 285.0,
+     "max_rel": 1.3201281200215756e-07
+    },
+    {
+     "f_khz": 300.0,
+     "max_rel": 1.3485567492461408e-07
+    }
+   ],
+   "pass_": true
+  },
+  "vs_reference": {
+   "defect": {
+    "pass_": true,
+    "worst_envelope": {
+     "value": 0.0001067783136594784,
+     "quantity": "receiver voltage",
+     "f_khz": 300.0
+    },
+    "worst_phase": {
+     "value": 7.086193170532202e-05,
+     "quantity": "receiver voltage",
+     "f_khz": 300.0
+    },
+    "worst_packet_arrival": {
+     "value": 0.0001636993008188219,
+     "quantity": "receiver voltage",
+     "f_khz": 300.0
+    },
+    "failures": [],
+    "unmatched_packets": 0
+   },
+   "healthy": {
+    "pass_": true,
+    "worst_envelope": {
+     "value": 0.00012517454551564324,
+     "quantity": "receiver voltage",
+     "f_khz": 300.0
+    },
+    "worst_phase": {
+     "value": 6.756522231805864e-05,
+     "quantity": "receiver voltage",
+     "f_khz": 300.0
+    },
+    "worst_packet_arrival": {
+     "value": 0.00016187943572605222,
+     "quantity": "receiver voltage",
+     "f_khz": 285.0
+    },
+    "failures": [],
+    "unmatched_packets": 0
+   },
+   "defect_minus_healthy": {
+    "pass_": true,
+    "worst_envelope": {
+     "value": 0.00011892624529795958,
+     "quantity": "receiver voltage",
+     "f_khz": 300.0
+    },
+    "worst_phase": {
+     "value": 7.835200102751227e-05,
+     "quantity": "receiver voltage",
+     "f_khz": 300.0
+    },
+    "worst_packet_arrival": {
+     "value": 0.0001793974371358813,
+     "quantity": "receiver voltage",
+     "f_khz": 300.0
+    },
+    "failures": [],
+    "unmatched_packets": 0
+   },
+   "pass_": true
+  },
+  "ms_per_step": {
+   "C-D": 7.08373253669129,
+   "C-H": 7.182358549263492
+  },
+  "ms_per_dt0": {
+   "C-D": 3.5418662683456454,
+   "C-H": 3.5911792746317457
+  },
+  "pass_": true
+ },
+ "4_h_j_off_and_timing": {
+  "cases": {
+   "C-D": {
+    "batched_transmitters": false,
+    "running_dft": false,
+    "config": {
+     "body_mass": "lumped",
+     "deterministic_cg": true,
+     "constant_geometry": true,
+     "plate_precision": "auto",
+     "condensed_potential": true,
+     "cuda_graph_steps": 48,
+     "time_scheme": "me4",
+     "me4_multiple": 2,
+     "batched_transmitters": false,
+     "running_dft": false,
+     "legacy_reference": false,
+     "cg_iterations": [
+      50,
+      64
+     ]
+    },
+    "plate_precision_used": "fp32",
+    "plate_precision_reason": "auto: NVIDIA GeForce RTX 3060 Ti (compute capability 8.6) has reduced-rate FP64",
+    "git": {
+     "commit": "7bcd9f711f366f72df83eed85165c2da2124f831",
+     "dirty": true,
+     "dirty_files": [
+      "M examples/q5_fullplate_runs.py",
+      " M examples/q5_speedup_fullplate2.py",
+      " M examples/q5_step5_layout.py"
+     ]
+    },
+    "ms_per_step": 4.38174844444173,
+    "round2_ms_per_step": 4.398469895171294,
+    "ratio": 0.9961983482601707
+   },
+   "C-H": {
+    "batched_transmitters": false,
+    "running_dft": false,
+    "config": {
+     "body_mass": "lumped",
+     "deterministic_cg": true,
+     "constant_geometry": true,
+     "plate_precision": "auto",
+     "condensed_potential": true,
+     "cuda_graph_steps": 48,
+     "time_scheme": "me4",
+     "me4_multiple": 2,
+     "batched_transmitters": false,
+     "running_dft": false,
+     "legacy_reference": false,
+     "cg_iterations": [
+      50,
+      64
+     ]
+    },
+    "plate_precision_used": "fp32",
+    "plate_precision_reason": "auto: NVIDIA GeForce RTX 3060 Ti (compute capability 8.6) has reduced-rate FP64",
+    "git": {
+     "commit": "7bcd9f711f366f72df83eed85165c2da2124f831",
+     "dirty": true,
+     "dirty_files": [
+      "M examples/q5_fullplate_runs.py",
+      " M examples/q5_speedup_fullplate2.py",
+      " M examples/q5_step5_layout.py"
+     ]
+    },
+    "ms_per_step": 4.4489493920415075,
+    "round2_ms_per_step": 4.437152041938445,
+    "ratio": 1.0026587662517665
+   }
+  },
+  "pass_": true
+ }
+}

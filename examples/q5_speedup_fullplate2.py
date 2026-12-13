@@ -31,37 +31,61 @@ for _n, _r in NAMES.items(): F.VARIANTS[_n] = (_r, 'lumped')          # the exis
 ENERGY_EVERY = 960
 
 
+def _variant_check(name, plan, Drep):
+    """q5_fullplate_runs.stage_verify_variant's checks, written to this round's own report (the round-1
+    D_variant_report.json is not touched): every hash equal to the recorded reference (D report) hash except the PZT
+    bodies and the config; in the bodies only M may differ (K, B, D, C, g, gmap, tied, capacitance, electrical bitwise
+    identical) and the variant M must be diagonal; the config may differ only in run, reference_run, pzt_body_mass."""
+    from scipy import sparse
+    refname = NAMES[name]; diffs = []
+    R = F.build_cpu(refname, plan); hr = F.hashes(R, plan)
+    if hr != Drep['hashes'][refname]: diffs.append('reference rebuild does not match its recorded D-report hashes')
+    V = F.build_cpu(name, plan); hv = F.hashes(V, plan)
+    for k in hv:
+        if k not in ('pzt_bodies', 'config') and hv[k] != hr[k]: diffs.append(f'{k} hash differs from the reference')
+    for i, (x, y) in enumerate(zip(R.bodies, V.bodies)):
+        for f in ('K', 'B', 'D', 'C'):
+            a, c = getattr(x, f), getattr(y, f)
+            if (a is None) != (c is None) or (a is not None and (a.shape != c.shape or (a != c).nnz)): diffs.append(f'body {i} {f} differs')
+        for f in ('g', 'gmap', 'tied'):
+            if not np.array_equal(getattr(x, f), getattr(y, f)): diffs.append(f'body {i} {f} differs')
+        if x.cap != y.cap or x.electrical != y.electrical: diffs.append(f'body {i} capacitance/electrical differs')
+        off = y.M-sparse.diags(y.M.diagonal())
+        if off.nnz and abs(off).max() != 0: diffs.append(f'body {i} variant M is not diagonal')
+        if not (x.M != y.M).nnz: diffs.append(f'body {i} M identical to the reference (variant not applied)')
+    ck = {k for k in set(R.cfg) | set(V.cfg) if R.cfg.get(k) != V.cfg.get(k)}
+    if ck - {'run', 'reference_run', 'pzt_body_mass'}: diffs.append(f'config differs in {sorted(ck)}')
+    counts = dict(nodes=int(len(V.mesh.points)), elements=int(len(V.mesh.elements)), elements_kept=int(V.keep.sum()),
+                  host_dofs=int(3*len(V.mesh.points)), body_free_dofs=[int(x.nfree) for x in V.bodies],
+                  reference_nodes=int(len(R.mesh.points)), reference_elements=int(len(R.mesh.elements)), reference_elements_kept=int(R.keep.sum()))
+    if (counts['nodes'], counts['elements'], counts['elements_kept']) != (counts['reference_nodes'], counts['reference_elements'], counts['reference_elements_kept']):
+        diffs.append('node / element counts differ')
+    rec_meta = json.loads(str(np.load(F.OUT/refname/'records.npz')['meta']))
+    meta_eq = {k: hv[k] == rec_meta['hashes'][k] for k in hv}
+    bad = [k for k, ok in meta_eq.items() if not ok and k not in ('pzt_bodies', 'config')]
+    if bad: diffs.append(f'differs from the reference records metadata hashes: {bad}')
+    mass = [dict(reference_total_kg=float(x.M.sum()), variant_total_kg=float(y.M.sum()), reference_nnz=int(x.M.nnz), variant_nnz=int(y.M.nnz))
+            for x, y in zip(R.bodies, V.bodies)]
+    return dict(reference=refname, pass_=not diffs, differences=diffs, hashes=hv, config_keys_differing=sorted(ck), counts=counts,
+                equal_to_reference_records_meta=meta_eq, body_mass=mass)
+
+
 def verify():
-    """Run the existing variant check (q5_fullplate_runs.stage_verify_variant: every hash equal to the recorded C-D / C-H
-    D-report hashes except the PZT bodies, where only M may differ and must be diagonal), plus explicit counts and the
-    defect/healthy same-mesh check, plus the hashes stored in the reference records' metadata."""
+    """Mesh / component match of C-D-best, C-H-best against C-D, C-H before any run; writes OUT/variant_report.json and
+    DOCS/fullplate_verify.json. Stops (SystemExit) if anything differs."""
     plan = json.loads((F.OUT/'plan.json').read_text()); Drep = json.loads((F.OUT/'D_report.json').read_text())
-    F.stage_verify_variant(list(NAMES)); V = json.loads((F.OUT/'D_variant_report.json').read_text())['reports']
-    out = dict(variant_check={n: dict(pass_=V[n]['pass_'], differences=V[n]['differences'], config_keys_differing=V[n]['config_keys_differing'])
-                              for n in NAMES})
-    counts = {}
+    print(f'ESTIMATE verify: 4 CPU builds of the coarse half plate (no GPU), ~5 min, < 5 GB RAM', flush=True)
+    rep = {}
     for n in NAMES:
-        b = F.build_cpu(n, plan); h = F.hashes(b, plan)
-        rec_meta = json.loads(str(np.load(F.OUT/NAMES[n]/'records.npz')['meta']))
-        counts[n] = dict(nodes=int(len(b.mesh.points)), elements=int(len(b.mesh.elements)), elements_kept=int(b.keep.sum()),
-                         host_dofs=int(3*len(b.mesh.points)), body_dofs=[int(x.nfree) for x in b.bodies],
-                         mesh_nodes_hash=h['mesh_nodes'], all_elements_hash=h['all_elements'], elements_kept_hash=h['elements_kept'],
-                         equal_to_reference_D_report={k: h[k] == Drep['hashes'][NAMES[n]][k] for k in h},
-                         equal_to_reference_records_meta={k: h[k] == rec_meta['hashes'][k] for k in h},
-                         reference_records_dofs=rec_meta['dofs'])
-        b = None; gc.collect()
-    d, hh = counts['C-D-best'], counts['C-H-best']
-    out['counts'] = counts
-    out['defect_and_healthy_share_mesh'] = bool(d['mesh_nodes_hash'] == hh['mesh_nodes_hash'] and d['all_elements_hash'] == hh['all_elements_hash']
-                                                and d['nodes'] == hh['nodes'] and d['elements'] == hh['elements'])
-    allowed = {'pzt_bodies', 'config'}
-    out['pass_'] = bool(all(v['pass_'] for v in out['variant_check'].values()) and out['defect_and_healthy_share_mesh']
-                        and all(all(ok for k, ok in c['equal_to_reference_D_report'].items() if k not in allowed) for c in counts.values())
-                        and all(all(ok for k, ok in c['equal_to_reference_records_meta'].items() if k not in allowed) for c in counts.values()))
-    print(json.dumps({k: v for k, v in out.items() if k != 'counts'}, indent=1), flush=True)
-    for n, c in counts.items(): print(n, {k: c[k] for k in ('nodes', 'elements', 'elements_kept', 'host_dofs', 'body_dofs')}, flush=True)
+        rep[n] = _variant_check(n, plan, Drep); gc.collect()
+        print(n, 'vs', NAMES[n], 'PASS' if rep[n]['pass_'] else 'FAIL', rep[n]['differences'], rep[n]['counts'], flush=True)
+    d, h = rep['C-D-best'], rep['C-H-best']
+    share = bool(d['hashes']['mesh_nodes'] == h['hashes']['mesh_nodes'] and d['hashes']['all_elements'] == h['hashes']['all_elements']
+                 and d['counts']['nodes'] == h['counts']['nodes'] and d['counts']['elements'] == h['counts']['elements'])
+    out = dict(reports=rep, defect_and_healthy_share_mesh=share, pass_=bool(share and all(r['pass_'] for r in rep.values())))
+    print('defect and healthy share one mesh:', share, '| overall', 'PASS' if out['pass_'] else 'FAIL', flush=True)
     OUT.mkdir(parents=True, exist_ok=True); DOCS.mkdir(parents=True, exist_ok=True)
-    (DOCS/'fullplate_verify.json').write_text(json.dumps(out, indent=1, default=str))
+    txt = json.dumps(out, indent=1, default=str); (OUT/'variant_report.json').write_text(txt); (DOCS/'fullplate_verify.json').write_text(txt)
     if not out['pass_']: raise SystemExit('mesh / component check FAILED: no run')
 
 
@@ -85,7 +109,7 @@ def run(name):
     try:
         prog.event('building', extra=dict(free_ram_gb=psutil.virtual_memory().available/1e9))
         b = F.build_cpu(name, plan); hs = F.hashes(b, plan)
-        ref = json.loads((F.OUT/'D_variant_report.json').read_text())['reports'][name]['hashes']
+        ref = json.loads((OUT/'variant_report.json').read_text())['reports'][name]['hashes']
         bad = [k for k in hs if hs[k] != ref[k]]
         if bad: raise RuntimeError(f'{name}: components differ from the verified variant report: {bad}')
         base, fixed, info = host_system(b.mesh, b.hm, defect=b.cfg['defect'], deterministic=True)
@@ -192,10 +216,18 @@ def analyze():
         en[n] = dict(samples=len(e), first=float(e[0]), last=float(e[-1]), decay_fraction=float(1-e[-1]/e[0]), max_rel_increase=float(inc.max()),
                      non_increasing=bool(inc.max() <= 1e-12), every_steps=int(s[1]-s[0]) if len(s) > 1 else None)
     res['energy'] = en
+    # ME4 2x stability over the full record: finite everywhere, late amplitude not growing, energy non-increasing
+    st = {}
+    for n in NAMES:
+        d = R[n]['disp']; amp = abs(d).max(axis=(1, 2)); k = len(amp)
+        st[n] = dict(finite=bool(np.isfinite(d).all() and np.isfinite(R[n]['volt']).all()), max_first_half=float(amp[:k//2].max()),
+                     max_last_quarter=float(amp[3*k//4:].max()), energy_non_increasing=en[n]['non_increasing'],
+                     stable=bool(np.isfinite(d).all() and amp[3*k//4:].max() <= amp[:k//2].max() and en[n]['non_increasing']))
+    res['stability'] = st
     res['timing'] = {n: dict(s_per_step=R[n]['meta'].get('s_per_step'), wall_s=R[n]['meta'].get('wall_s'), total_s=R[n]['meta'].get('total_s'),
                              peak_rss_bytes=R[n]['meta'].get('peak_rss_bytes'), peak_device=R[n]['meta'].get('peak_device_used_bytes_sampled'))
                      for n in R}
-    print(json.dumps({k: res[k] for k in ('pass_', 'D4', 'd_minus_h_floor', 'causality', 'energy', 'timing')}, indent=1, default=float), flush=True)
+    print(json.dumps({k: res[k] for k in ('pass_', 'D4', 'd_minus_h_floor', 'causality', 'energy', 'stability', 'timing')}, indent=1, default=float), flush=True)
     DOCS.mkdir(parents=True, exist_ok=True); (DOCS/'fullplate_compare.json').write_text(json.dumps(res, indent=1, default=float))
 
 

@@ -3,7 +3,12 @@
 Branch `research/q5-spectral-qualification`. Every new method is an **off-by-default option** in a new module
 (`traxis/q5_engine.py`). No default, protected solver file or existing result changed. RunPod was not used.
 
-**Outcome: STOPPED after Step 3.**
+> **Update (adoption request, Option A):** reciprocity under FP32 is informational for round 2. From now on the
+> reciprocity limit is ≤ 1e-5 relative, for every stack (every round-2 value passes it). The full-plate check (Step 3B
+> below) has now been run with a+b+c+d+i+g+e2 and **passes every limit**. The stack is adopted as the solver default; see
+> `docs/q5-solver-defaults.md`.
+
+**Outcome (original round 2): STOPPED after Step 3.**
 - Steps 1 and 2 pass every fixed limit.
 - Step 3 passes 10 of 11 checks. **Check 5 (reciprocity) fails its fixed limit for the best stack:** 1.11e-6 vs 1e-6.
 - Per your rule, Step 3B (full-plate runs) was **not started**. Step 4 is therefore projection only, with no Step 3B
@@ -216,81 +221,62 @@ before any Step 3 result.
   consistent mass). This comes from the eigensolver tolerance, not from code changes. The lumped mass is truly applied:
   diagonal, 14,892 nonzeros vs 2.8M, same total mass.
 
-## Step 3B: NOT RUN (stopped by check 5)
+## Step 3B: full-plate check (run after the Option A decision)
 
-- `examples/q5_speedup_fullplate2.py` is ready.
-  - `verify` reruns the existing variant check (every C-D/C-H hash identical except the PZT body mass). It also checks
-    node and element counts and the geometry hashes against both the D report and the reference records'
-    metadata, and that defect and healthy share one mesh.
-  - `run` uses the best stack (h off): ME4 at 9.225 ns, 37,946 steps = 350 µs.
-  - `analyze` gives the Step 2 metrics on the common grid, D4, the D−H floor, causality, energy and timing.
-- None of it was executed.
-- C: has 14 GB free. Each pair would write about 0.2 GB.
-- **Optional 8-PZT run:** no 8-PZT model builder exists in the code. Round 1 composed that model only for projection.
-  It could not have been run without building a new model.
+**Stack:** a+b+c+d+i+g+e2 (ME4 at 2 × dt0 = 9.2237 ns, 37,946 steps = 350 µs), h off. The defect/healthy pair only; the
+optional 8-PZT run was skipped as instructed. Driver: `examples/q5_speedup_fullplate2.py` (verify, run, analyze).
+Results: `docs/research-results/q5-speedup-tests-2/fullplate_verify.json` and `fullplate_compare.json`; records in
+`outputs/q5-speedup-tests-2/fullplate/`.
 
-## Step 4: ETA projections
+**Mesh match (checked first): PASS.**
+- C-D-best vs C-D and C-H-best vs C-H: every component hash identical except the PZT body mass (lumped, diagonal):
+  mesh nodes, elements, kept elements, recess, constraints, bond, material, source, probes, damping and time.
+- Both pairs: 5,588,836 nodes, 40,520 elements, 16,766,508 host DOFs, body free DOFs [7528, 7528]. Kept elements:
+  40,338 (defect) and 40,520 (healthy).
+- Defect and healthy share one mesh.
 
-- **Model:** round 1's T_step = B_cfg (bodies, fixed) + p × plate DOFs, calibrated on the MEASURED 30.71 ms/step
-  full-plate reference. Round 1 projected it within 2%: 30.1 vs 30.71 ms, and 24.0 vs 24.5 ms for (a).
-- **Round 2 changes to the model:**
-  - i and g reduce B by the MEASURED layout saving; p is unchanged.
-  - **8-PZT bodies:** the round-1 a+b+c+d 16-half body cost × the MEASURED 16-half condensed/CG ratio (0.795), plus the
-    extra bytes of 8 full-size dense blocks (+1.70 ms, MEASURED dense kernel), minus the layout graph saving.
-  - **ME4:** the MEASURED layout ratio per unit simulated time (×0.861).
-  - **H100:** round-1 roofline for the plate. Body bandwidth part scaled by streaming bandwidth (×0.50 for 2 half
-    bodies, ×0.21 for 16); body latency unchanged. No CPU enqueue floor with graphs (round 1 had 0.95 ms).
-- **No Step 3B calibration exists.** Every full-plate number except the reference is PROJECTED.
+**Stability:**
+- Stable CD step of the coupled operator (and of the condensed engine): 6.9255 ns.
+- ME4 limit: √3 × 6.9255 = 11.995 ns, above the 9.2237 ns used.
+- Over the full record: every sample is finite; the late-record amplitude is below the early one; energy is
+  non-increasing (39 samples, every 960 steps).
 
-**Full plate (half model, coarse 2.5 mm, 350 µs = 75,892 dt0):**
+**Against C-D / C-H (88 rows each = 11 channels × 8 frequencies, common grid 2 dt0):**
 
-| Stack | 3060 Ti ms/step | 3060 Ti min | H100 ms/step | H100 min |
+| | Worst envelope (limit 0.3%) | Worst phase (limit 0.002 periods) | Worst packet arrival (limit 0.005 periods) | Unmatched packets | Verdict |
+|---|---|---|---|---|---|
+| Defect | 4.05e-4 (0.041%; A0 beyond, 300 kHz) | 2.47e-4 (receiver, 300 kHz) | 1.86e-3 (A0 beyond, 150 kHz) | 0 | PASS |
+| Healthy | 3.99e-4 (A0 beyond, 300 kHz) | 2.57e-4 (receiver, 300 kHz) | 1.46e-3 (S0 beyond, 300 kHz) | 0 | PASS |
+| D − H | 4.33e-4 (A0 pre, 300 kHz) | 2.60e-4 (S0 pre, 300 kHz) | 2.09e-3 (A0 far, 200 kHz) | 0 | PASS |
+
+- Tallest-peak difference (reported alongside, not judged): at most 8.0e-4 periods.
+- The full-plate errors are about 3× the layout's (1.3e-4 envelope). The ME4 phase error grows with the propagation
+  distance, and the full-plate record is 3.2× longer. All are still ≥ 2.4× inside the limits (packet arrival is the
+  closest).
+
+**Other checks:**
+
+| Check | Reference | Best stack | Limit | Verdict |
 |---|---|---|---|---|
-| reference | 30.71 (MEASURED) | 38.8 (MEASURED) | 4.12 | 5.2 |
-| a+b+c+d | 7.23 | 9.1 | 2.00 | 2.5 |
-| best (a+b+c+d+i+g+e2) | 5.60 per dt0 (11.2 per ME4 step) | **7.1** | 1.41 per dt0 | **1.8** |
-| best without e2 (+i+g) | 6.51 | 8.2 | 1.64 | 2.1 |
+| D4 (defect vs healthy before the echo can arrive, t < 18.9 µs) | 7.5e-10 | 4.6e-8 | 1e-6 | PASS |
+| Causality (healthy, before the bulk-P time) | 2.2e-8 | 1.7e-8 | 1e-6 | PASS |
+| D − H noise floor (before the first defect arrival) | 3.3e-10 | 3.2e-8 | 1e-6 | PASS |
+| Energy | – | non-increasing (decays 31.6% over the record; largest sample-to-sample change −3.2e-4) | non-increasing | PASS |
+| CG residuals | – | ≤ 5.5e-16 | 1e-12 | PASS |
 
-**8-PZT model, single transmitter (33.9M plate DOFs, round-1 composition):**
+**Time (3060 Ti, MEASURED):**
 
-| Stack | 3060 Ti min | 3060 Ti VRAM | H100 min |
-|---|---|---|---|
-| reference | 129 | 7.30 GB (does not fit with the display) | 16.2 |
-| a+b+c+d | 28.3 | 5.15 GB | 5.3 |
-| best | **23.2** | **5.57 GB** (+ ~0.9 GB display; above the 6 GB small-test limit) | **4.3** |
+| Run | ms/step | ms per dt0 | Time stepping | Total incl. setup | Peak RAM / device |
+|---|---|---|---|---|---|
+| C-D reference | 30.71 | 30.71 | 38.85 min | 39.5 min | 3.64 / 3.82 GB |
+| C-H reference | 30.69 | 30.69 | 38.82 min | 39.4 min | 4.02 / 3.83 GB |
+| C-D-best | 13.36 (ME4 step) | 6.68 | **8.45 min** | **9.14 min** | 4.08 / 3.77 GB |
+| C-H-best | 13.36 (ME4 step) | 6.68 | **8.45 min** | **9.13 min** | 4.09 / 3.78 GB |
 
-**H100, B = 8, one set of healthy wave maps (8 transmitters, 8-PZT model, DFT of the whole top surface at 8
-frequencies, PROJECTED):**
-- **DFT:** 3.1M top-surface DOFs (estimated). Overhead 1.03 ms/step per member on the H100; 0.39 GB of accumulators per
-  member. u_z-only maps would cost one third.
-- **Bodies under batching:** marginal body cost per extra member β = 0.83, MEASURED on 16 half bodies (3060 Ti). On
-  this hardware, batching barely shares the body work.
-
-| Stack | One B = 8 run (= 1 plate variant) | Per transmitter | 8 sequential B = 1 runs |
-|---|---|---|---|
-| +i+g (CD) | 46.6 min | 5.8 min | 50.4 min |
-| best (+e2) | **36.4 min** | **4.6 min** | – |
-
-**H100 hours (one set of healthy wave maps per plate variant):**
-
-| Plate variants | best, B = 8 | +i+g, B = 8 | +i+g, sequential |
-|---|---|---|---|
-| 1 | **0.61 h** | 0.78 h | 0.84 h |
-| 3 | **1.82 h** | 2.33 h | 2.52 h |
-| 5 | **3.03 h** | 3.89 h | 4.20 h |
-
-H100 device memory for B = 8 on the 8-PZT model: about 20 GB (PROJECTED). That is 8 state sets + 8 DFT accumulators +
-the plate and bodies.
-
-**Assumptions and main uncertainty:**
-- The full-plate effect of i/g/e2 is unverified (no Step 3B).
-- The 8-PZT model is a composition estimate; no such mesh exists.
-- **H100 numbers are roofline projections, not measurements.** The biggest uncertainties are:
-  - the body latency floor on the H100, assumed equal to the 3060 Ti (it dominates the 8-PZT model);
-  - the batched body scaling (β from the 3060 Ti);
-  - the DFT cost at full-surface size.
-- The 3060 Ti full-plate projections were within 2% for round 1's two measured points. The 8-PZT and H100 numbers could
-  plausibly be off by ±30%.
+- Speedup: ×4.60 on time stepping and ×4.32 end to end. The layout measured ×5.36.
+- The round-2 projection was 7.1 min (5.60 ms per dt0). The measured time is 19% slower, so the projection model is
+  optimistic for the full plate.
+- Free RAM at job start: 7.13 and 7.8 GB. The debug console was open for both runs.
 
 ## What went wrong or was done differently (v1 kept)
 
@@ -315,7 +301,7 @@ the plate and bodies.
 7. **Check 9** was redone on the Step 5 layout (ref vs best), not on the C2 quarter slab; the earlier values are quoted
    for context.
 
-## Recommendation (for your decision; nothing adopted)
+## Recommendation (round 2, before the Option A decision; kept as written)
 
 - **Decide on FP32 reciprocity first.** This is the round-1 open question, now with a number:
   - FP32 alone gives 2.8e-7, which passes;
@@ -332,11 +318,14 @@ the plate and bodies.
   8-PZT body cost). The next speedup would be condensing it the same way, or a row-per-thread SpMV.
 - Batching (h) gives only ×1.2 on the 3060 Ti; its value is on the H100, which is untested.
 
-**Still unverified at full scale:**
-- everything in Step 3B: the mesh match, full-plate errors vs C-D/C-H, D4 (1e-6), energy, causality, D−H floor, timing;
+**Still unverified at full scale (updated after Step 3B):**
 - the 8-PZT model (does not exist);
-- all H100 numbers;
-- whether ME4 2× stays stable on the full plate (projected limit √3 × 6.816 = 11.8 ns > 9.225 ns).
+- all H100 numbers.
+- Step 3B (above) has since verified the mesh match, the full-plate errors, D4, energy, causality, the D−H floor, the
+  timing and ME4 2× stability (measured limit 12.0 ns).
 
 ## Commits
 057d850 (engine and tests), 765a5a9 (drivers, results, this document). Local only, not pushed. Nothing adopted.
+
+After the Option A decision: a2e055a (solver defaults, wiring, tests); the Step 3B results and this update are in the
+following commit. Local only, not pushed.
