@@ -56,7 +56,9 @@ def bond(thickness=30e-6, damper=True):
     return load_bond(thickness_m=thickness, loss_factor=.02, damper=damper, reference_frequency_hz=175e3, log=None)
 
 
-def build(name, mesh_cache={}):
+def build(name, mesh_cache={}, config=None, deterministic_host=False):
+    """config=None: the original path (sparse_pzt.SparseCoupledSlab; returns slab, probes, info; used by stage_plan).
+    config = traxis.q5_solver.SolverConfig (default stack, or .legacy() = the original path): returns a CoupledSolver."""
     from traxis.layout_slab import build_mesh, frame_eta, host_system
     from traxis.material_config import plate_material, pzt_material
     from traxis.pzt_receiver import DiskGeometry
@@ -67,14 +69,15 @@ def build(name, mesh_cache={}):
         pz = [dict(c=(x, 0.), R=.0035, **m['pzt']) for x in (XA, XB)]
         mesh_cache[mname] = build_mesh(LX, LY, m['h'], TH, pzt_patches=pz, recess=dict(c=(XR, 0.), R=RR, depth=DEPTH, **m['recess']))
     mesh = mesh_cache[mname]; hm, _ = plate_material(); pm, _ = pzt_material()
-    base, fixed, info = host_system(mesh, hm, defect=defect)
+    deterministic_host = deterministic_host or (config is not None and not config.legacy_reference)   # the adopted stack: deterministic host
+    base, fixed, info = host_system(mesh, hm, defect=defect, deterministic=deterministic_host)
     elec = {'main': ('voltage', 'open'), 'recip-a': ('voltage', 'voltage'), 'recip-b': ('voltage', 'voltage'),
             'energy-undamped': ('voltage', 'open'), 'energy-damped': ('voltage', 'open')}[kind]
     bonds = (bond(damper=kind != 'energy-undamped'), bond(60e-6 if kind.startswith('recip') else 30e-6, damper=kind != 'energy-undamped'))
     first = 3*len(mesh.points); bodies = []
     for p, e, bd in zip(mesh.patches, elec, bonds):
         b = build_body(mesh, p, DiskGeometry(p['c'], .0035, .0002, 'top', 1), 'half', pm, z_order=3, electrical=e, fixed=fixed,
-                       first_dof=first, bond=bd); bodies.append(b); first = b.next_dof
+                       first_dof=first, bond=bd, **({} if config is None else dict(body_mass=config.body_mass))); bodies.append(b); first = b.next_dof
     eta = np.zeros(3*len(mesh.points)) if kind == 'energy-undamped' else frame_eta(mesh.points, LX, LY, W)
     probes = []
     for z in (TH, 0.):
@@ -82,6 +85,12 @@ def build(name, mesh_cache={}):
             q = np.array([x, y, z]); k = int(np.argmin(np.linalg.norm(mesh.points-q, axis=1)))
             if np.linalg.norm(mesh.points[k]-q) > 1e-9: raise ValueError(f'probe {q} is not a node')
             probes.append(k)
+    if config is not None:
+        from traxis.q5_solver import CoupledSolver
+        solver = CoupledSolver(config, base, fixed, bodies, eta, mesh=mesh, material=hm, defect=defect)
+        info.update(mesh=mname, h=m['h'], body_dofs=[int(b.nfree) for b in bodies], bonds=[b.report.get('bond') for b in bodies],
+                    recess_elements=int(mesh.recess_elements.sum()), interface_z=mesh.interface_z, deterministic_host=deterministic_host)
+        return solver, np.array(probes), info
     slab = SparseCoupledSlab(base, fixed, bodies, eta, iterations=(50, 64))
     info.update(mesh=mname, h=m['h'], body_dofs=[int(b.nfree) for b in bodies], bonds=[b.report.get('bond') for b in bodies],
                 recess_elements=int(mesh.recess_elements.sum()), interface_z=mesh.interface_z)
@@ -119,36 +128,41 @@ def steps_for(nm, plan):
     return math.ceil(T_RECIP/c['dt_aux_s']) if kind.startswith('recip') else E_STEPS
 
 
-def run_case(nm):
+def run_case(nm, config=None):
+    """Default: the adopted solver stack (traxis.q5_solver.SolverConfig()), records in OUT/adopted/. config =
+    SolverConfig.legacy() (CLI --legacy-reference): the original reference path, records in OUT/ as before."""
     import cupy as cp
     import psutil
     from traxis.peak_monitor import PeakMonitor
-    from traxis.time_step import coupled_step
-    plan = json.loads((OUT/'layout_plan.json').read_text()); path = OUT/f'{nm}.npz'
-    if path.exists(): print('SKIP', nm); return
+    from traxis.q5_solver import SolverConfig, json_meta
+    config = config or SolverConfig(); legacy = config.legacy_reference
+    plan = json.loads((OUT/'layout_plan.json').read_text())
+    odir = OUT if legacy else OUT/('adopted' if config.plate_precision == 'auto' else f'adopted-{config.plate_precision}'); odir.mkdir(parents=True, exist_ok=True)
+    path = odir/f'{nm}.npz'
+    if path.exists(): print('SKIP', nm, path); return
     kind = CASES[nm][2]; dt = plan['_common']['dt_main_s'] if kind == 'main' else plan['_common']['dt_aux_s']; steps = steps_for(nm, plan)
     with PeakMonitor() as mon:
-        slab, probes, info = build(nm); est = plan[nm]['estimate']['seconds']
-        print(f"ESTIMATE {nm}: {slab.n:,} DOFs, {steps} steps at {dt*1e9:.4f} ns, ~{est:.0f} s, free RAM {psutil.virtual_memory().available/1e9:.1f} GB", flush=True)
+        solver, probes, info = build(nm, config=config); est = plan[nm]['estimate']['seconds']*(1. if legacy else .5)
+        print(f"ESTIMATE {nm}: {solver.n:,} DOFs, {steps} x dt0 {dt*1e9:.4f} ns ({config.time_scheme}), ~{est:.0f} s, "
+              f"free RAM {psutil.virtual_memory().available/1e9:.1f} GB", flush=True)
         if est > 600: raise RuntimeError(f'{nm}: over the 10 min limit')
-        _, rep = coupled_step(slab, dt, policy='raise', log=print)                     # own coupled step, every run
-        imp = np.zeros(steps); imp[0] = 1.; kw = dict(probes=probes, residual_check_every=1000, log=lambda s: None)
-        if kind == 'recip-a': kw.update(actuator=0, receivers=(1,))
-        elif kind == 'recip-b': kw.update(actuator=1, receivers=(0,))
+        imp = np.zeros(steps); imp[0] = 1.; kw = dict(probes=probes, residual_check_every=1000)
+        if kind == 'recip-a': kw.update(actuator=0, receivers=(1,) if legacy else (1, 0))
+        elif kind == 'recip-b': kw.update(actuator=1, receivers=(0,) if legacy else (0, 1))
         else: kw.update(actuator=0, receivers=(1, 0))
         if kind.startswith('energy'): kw['energy_every'] = 10
-        t0 = time.perf_counter(); r = slab.run(dt, imp, steps, **kw); wall = time.perf_counter()-t0
-        resid = max(max(x['potential'], x['mass']) for x in slab.residual_log) if slab.residual_log else None
-        cap = [float(c) for c in slab.group.cap]
-        del slab; gc.collect(); cp.get_default_memory_pool().free_all_blocks()
-    meta = dict(case=nm, spec=CASES[nm], dt_s=dt, steps=steps, time_step=rep, wall_s=wall, max_cg_residual=resid, dofs=info['vector_dofs'],
-                info=info, capacitance_f=cap, **mon.peaks())
-    np.savez(path, disp=r.disp, volt=r.volt, energy=r.energy, dt=dt, meta=json.dumps(meta, default=str))
-    print('DONE', nm, f"{wall:.0f} s, RSS {meta['peak_rss_bytes']/1e9:.2f} GB, device {meta['peak_device_used_bytes']/1e9:.2f} GB, "
-          f"residual {resid if resid is None else f'{resid:.1e}'}", flush=True)
+        r = solver.run(dt, imp, steps, **kw)
+        cap = [float(c) for c in solver.slab.group.cap]
+        del solver; gc.collect(); cp.get_default_memory_pool().free_all_blocks()
+    if not legacy and kind.startswith('recip'): r.volt = r.volt[:, :1]                       # the receiving electrode, as the legacy record
+    meta = dict(case=nm, spec=CASES[nm], dt_s=r.dt, steps=r.steps, max_cg_residual=r.max_residual, dofs=info['vector_dofs'],
+                info=info, capacitance_f=cap, **r.metadata, **mon.peaks())                       # r.metadata carries wall_s, s_per_step
+    np.savez(path, disp=r.disp, volt=r.volt, energy=r.energy if r.energy is not None else np.zeros(0), dt=r.dt, meta=json_meta(meta))
+    print('DONE', nm, f"{r.wall_s:.0f} s ({r.metadata['s_per_step']*1e3:.3f} ms/step), precision {r.metadata['solver']['plate_precision_used']}, "
+          f"RSS {meta['peak_rss_bytes']/1e9:.2f} GB, device {meta['peak_device_used_bytes']/1e9:.2f} GB, residual "
+          f"{r.max_residual if r.max_residual is None else f'{r.max_residual:.1e}'}", flush=True)
 
 
-# ---------------------------------------------------------------- analysis
 def channels(rec):
     d = rec['disp']; k = len(PROBES); out = {}
     for i, (name, (x, y)) in enumerate(PROBES.items()):
@@ -224,5 +238,9 @@ if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     if sys.argv[1] == 'plan': stage_plan()
     elif sys.argv[1] == 'run':
-        for nm in (sys.argv[2].split(',') if len(sys.argv) > 2 else CASES): run_case(nm)
+        import argparse
+        from traxis.q5_solver import add_solver_arguments, config_from_args
+        ap = add_solver_arguments(argparse.ArgumentParser()); ap.add_argument('stage'); ap.add_argument('cases', nargs='?')
+        args = ap.parse_args(); cfg = config_from_args(args)
+        for nm in (args.cases.split(',') if args.cases else CASES): run_case(nm, cfg)
     else: stage_analyze()

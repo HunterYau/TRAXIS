@@ -92,7 +92,7 @@ def config(name, plan=None):
     return c
 
 
-def build_cpu(name, plan=None):
+def build_cpu(name, plan=None, body_mass=None):
     """Mesh, element subset, constraints, PZT bodies, probes (no GPU). The runs use exactly this function."""
     from traxis.conforming_bond import load_bond
     from traxis.layout_slab import build_mesh
@@ -109,7 +109,7 @@ def build_cpu(name, plan=None):
     first = 3*ns; bodies = []
     for p, e in zip(mesh.patches, ELECTRICAL):
         b = build_body(mesh, p, DiskGeometry(p['c'], RPZT, TPZT, 'top', 1), 'half', pm, z_order=3, electrical=e, fixed=fixed,
-                       first_dof=first, bond=bond, body_mass=_body_mass(name)); bodies.append(b); first = b.next_dof
+                       first_dof=first, bond=bond, body_mass=body_mass or _body_mass(name)); bodies.append(b); first = b.next_dof
     probes, coords = [], []
     for z in (TH, 0.):
         for x, y in PROBES.values():
@@ -344,7 +344,69 @@ class Progress:
         self.fh.write(json.dumps(e, default=float)+'\n'); self.fh.flush(); return e
 
 
-def _execute(name, steps_override=None):
+def _execute(name, steps_override=None, config=None):
+    """Default: the adopted solver stack (traxis.q5_solver.SolverConfig()); records in OUT/<name>-adopted/ (the reference
+    records are never overwritten). config = SolverConfig.legacy() (CLI --legacy-reference): the original reference path."""
+    from traxis.q5_solver import SolverConfig
+    config = config or SolverConfig()
+    if not config.legacy_reference: return _execute_adopted(name, config, steps_override)
+    return _execute_legacy(name, steps_override)
+
+
+def _execute_adopted(name, config, steps_override=None):
+    """Adopted stack on a verified run: every component hash except the PZT bodies (built with config.body_mass) and the
+    config must equal the recorded D-report hash of the reference run."""
+    import cupy as cp
+    import psutil
+    from traxis.layout_slab import host_system
+    from traxis.q5_solver import CoupledSolver, json_meta
+    from traxis.record_time import record_times
+    plan = json.loads((OUT/'plan.json').read_text()); Drep = json.loads((OUT/'D_report.json').read_text())
+    if not Drep['pass_']: raise RuntimeError('D checks did not pass: not running')
+    ref = _spec_name(name); dt0 = plan['common']['dt_s']; steps0 = steps_override or plan['common']['steps']
+    tag = f'{name}-adopted' if steps_override is None else f'{name}-adopted-test{steps0}'
+    rdir = OUT/tag; rdir.mkdir(parents=True, exist_ok=True); prog = Progress(rdir/'progress.log', tag, steps0, dt0)
+    (rdir/'result.json').unlink(missing_ok=True); t_all = time.perf_counter()
+    try:
+        prog.event('building', extra=dict(free_ram_gb=psutil.virtual_memory().available/1e9))
+        b = build_cpu(name, plan, body_mass=config.body_mass); hs = hashes(b, plan); want = Drep['hashes'][ref]
+        bad = [k for k in hs if k not in ('pzt_bodies', 'config') and hs[k] != want[k]]
+        if bad: raise RuntimeError(f'{name}: components differ from the verified D report: {bad}')
+        base, fixed, info = host_system(b.mesh, b.hm, defect=b.cfg['defect'], deterministic=True)
+        if not np.array_equal(fixed, b.fixed): raise RuntimeError(f'{name}: host_system constraints differ from the verified ones')
+        solver = CoupledSolver(config, base, fixed, b.bodies, b.eta, mesh=b.mesh, material=b.hm, defect=b.cfg['defect'])
+        probes, pc, cfg = b.probes, b.probe_coords, b.cfg; b = None; gc.collect()
+        imp = np.zeros(steps0); imp[0] = 1.; prog.event('propagating', 0)
+
+        def progress(done, total, el):
+            r = solver.engine.residual_log[-1] if solver.engine.residual_log else None
+            prog.steps = total; prog.dt = dt0*steps0/total
+            prog.event('propagating', done, dict(cg_residuals=dict(potential=r['potential'], mass=r['mass'])) if r else None)
+        r = solver.run(dt0, imp, steps0, actuator=ACTUATOR, receivers=RECEIVERS, probes=probes, residual_check_every=RESIDUAL_EVERY,
+                       progress=progress, energy_every=960)
+        n = solver.n; cap = [float(c) for c in solver.slab.group.cap]; del solver; gc.collect(); cp.get_default_memory_pool().free_all_blocks()
+        last = prog.event('propagating', r.steps)
+        meta = dict(run=name, tag=tag, config=cfg, hashes=hs, dofs=n, host=info, capacitance_f=cap, **r.metadata,
+                    probe_labels=[f'{k} {f}' for f in ('top', 'bottom') for k in PROBES], probe_coordinates_m=pc, receivers=list(RECEIVERS),
+                    record_convention='slot k = u^(k+1) at t = (k+1) dt; impulse response (intermediate): analyse bursts only',
+                    peak_rss_bytes=last['peak_rss_bytes'], peak_device_used_bytes_sampled=last['peak_device_used_bytes'])
+        np.savez(rdir/'records.npz', disp=r.disp, volt=r.volt, dt=r.dt, t=record_times(r.steps, r.dt), energy=r.energy,
+                 energy_steps=np.array(r.energy_steps), meta=json_meta(meta))
+        res = dict(completed=True, wall_seconds=time.perf_counter()-t_all, error=None, s_per_step=r.metadata['s_per_step'],
+                   s_per_dt0=r.metadata['s_per_dt0'], dofs=n, max_residual=r.max_residual, plate_precision=r.metadata['solver']['plate_precision_used'],
+                   peak_rss_bytes=last['peak_rss_bytes'], peak_device_used_bytes=last['peak_device_used_bytes'])
+        (rdir/'result.json').write_text(json.dumps(res, indent=1)); print('DONE', tag, json.dumps(res), flush=True); return res
+    except Exception as e:
+        prog.event('failed', extra=dict(error=repr(e)))
+        (rdir/'result.json').write_text(json.dumps(dict(completed=False, wall_seconds=time.perf_counter()-t_all, error=traceback.format_exc()), indent=1))
+        raise
+
+
+def _spec_name(name):
+    return VARIANTS[name][0] if name in VARIANTS else name
+
+
+def _execute_legacy(name, steps_override=None):
     import cupy as cp
     import psutil
     from traxis.peak_monitor import PeakMonitor
@@ -400,14 +462,18 @@ class _Null:
     def __exit__(self, *a): return False
 
 
-def stage_queue(names):
+def stage_queue(names, config=None):
     """Sequential queue + queue file for examples/pzt_terminal.py --queue."""
-    plan = json.loads((OUT/'plan.json').read_text())
-    (OUT/'queue.json').write_text(json.dumps([dict(label=f'Full-plate run {n}', log=str((OUT/n/'progress.log').resolve()),
-                                                   result=str((OUT/n/'result.json').resolve()), total=plan['common']['steps']) for n in names], indent=1))
+    from traxis.q5_solver import SolverConfig
+    config = config or SolverConfig(); plan = json.loads((OUT/'plan.json').read_text())
+    legacy = config.legacy_reference; d = (lambda n: n) if legacy else (lambda n: f'{n}-adopted')
+    mult = 1 if legacy or config.time_scheme == 'cd' else config.me4_multiple
+    (OUT/('queue.json' if legacy else 'queue_adopted.json')).write_text(json.dumps(
+        [dict(label=f'Full-plate run {d(n)}', log=str((OUT/d(n)/'progress.log').resolve()), result=str((OUT/d(n)/'result.json').resolve()),
+              total=math.ceil(plan['common']['steps']/mult)) for n in names], indent=1))
     for n in names:
-        for f in ('progress.log', 'result.json'): (OUT/n/f).unlink(missing_ok=True)
-    for n in names: _execute(n)
+        for f in ('progress.log', 'result.json'): (OUT/d(n)/f).unlink(missing_ok=True)
+    for n in names: _execute(n, config=config)
 
 
 # ---------------------------------------------------------------------------------------------------------- analysis (G, D4)
@@ -481,10 +547,14 @@ def stage_analyze():
 
 
 if __name__ == '__main__':
-    OUT.mkdir(parents=True, exist_ok=True); a = sys.argv[1]
+    import argparse
+    from traxis.q5_solver import add_solver_arguments, config_from_args
+    ap = add_solver_arguments(argparse.ArgumentParser()); ap.add_argument('stage'); ap.add_argument('names', nargs='?'); ap.add_argument('steps', nargs='?', type=int)
+    args = ap.parse_args(); cfg = config_from_args(args)
+    OUT.mkdir(parents=True, exist_ok=True); a = args.stage
     if a == 'plan': stage_plan()
     elif a == 'verify': stage_verify()
-    elif a == 'test': _execute(sys.argv[2], steps_override=int(sys.argv[3]) if len(sys.argv) > 3 else 1000)
-    elif a == 'run': stage_queue(sys.argv[2].split(','))
+    elif a == 'test': _execute(args.names, steps_override=args.steps or 1000, config=cfg)
+    elif a == 'run': stage_queue(args.names.split(','), config=cfg)
     elif a == 'verify-variant': stage_verify_variant(sys.argv[2].split(','))
     else: stage_analyze()
