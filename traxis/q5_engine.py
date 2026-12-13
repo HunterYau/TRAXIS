@@ -217,7 +217,7 @@ def dense_inverse_blocks(bodies):
 
 
 class Engine:
-    def __init__(self, slab, bodies, *, actuators=(0,), condensed=False, scheme='cd', maxb=8):
+    def __init__(self, slab, bodies, *, actuators=(0,), condensed=False, scheme='cd', maxb=8, receivers_open=True):
         """slab: q5_fast_ops.FastSlab built with det_cg=True and a FastPlateStorage plate. bodies: the build_body list."""
         import cupy as cp
         from traxis.q5_fast_ops import DeterministicBodyGroup
@@ -227,7 +227,8 @@ class Engine:
         if B > maxb: raise ValueError(f'B <= {maxb}')
         self.n, self.nh, self.N, self.nd, self.nbody = slab.n, slab.nh, g.N, g.nd, len(g.cap)
         self.act = cp.asarray(np.asarray(actuators, np.int32)); self.actuators = tuple(int(a) for a in actuators)
-        op = np.array([[0. if b == a else 1/g.cap[b] for b in range(self.nbody)] for a in actuators])   # electrode condition per member
+        # electrode condition per member: actuator = voltage set (0); others open (1/C) or, receivers_open=False, shorted (0)
+        op = np.array([[0. if (b == a or not receivers_open) else 1/g.cap[b] for b in range(self.nbody)] for a in actuators])
         self.open = cp.asarray(op.ravel())
         self.plate = _Plate(cp, slab.st, B)
         mod = cp.RawModule(code=_BODY, options=(f'-DMAXB={maxb}',))
@@ -334,7 +335,7 @@ class Engine:
 
     # ------------------------------------------------------------------------------------------ run
     def run(self, dt, signal_v, steps, *, probes=None, graph=0, residual_check_every=0, residual_limit=1e-12, dft=None, log=print,
-            damping=True):
+            damping=True, progress=None, energy_every=0):
         """Records slot k = u^(k+1) (as run_fused). Returns disp (B, steps, 3, P), volt (B, steps, nbody) [all bodies' G u / C],
         the per-member receiver order (non-actuators then the actuator), and the DFT (if requested).
         graph: 0 = eager launches; K > 0 (multiple of 3) = replay K-step CUDA graphs (the first 3 + (steps-3) % K steps eager)."""
@@ -354,7 +355,8 @@ class Engine:
             R['dft'] = dict(idx=cp.asarray(idx), nd=len(idx), jf=cp.asarray(jf), F=len(jf), N=int(dft.get('N', steps)),
                             Xr=cp.zeros(B*len(jf)*len(idx)), Xi=cp.zeros(B*len(jf)*len(idx)))
         self.R = R; self.ctr.fill(0)
-        bufs = [cp.zeros((B, n)) for _ in range(3)]; r = cp.zeros((B, n)); self.residual_log = []
+        bufs = [cp.zeros((B, n)) for _ in range(3)]; r = cp.zeros((B, n)); self.residual_log = []; self.energies = []; self.energy_steps = []
+        # with graph > 0, energies are evaluated at graph-block boundaries whenever a multiple of energy_every was crossed
         roles = [0, 1, 2]                    # u, uo, un
 
         def one():
@@ -364,6 +366,8 @@ class Engine:
         for _ in range(eager):
             one(); done += 1
             if next_check and done >= next_check: self._check(done, residual_limit, log); next_check += residual_check_every
+            if progress and done % 500 == 0: progress(done, steps, time.perf_counter()-t0)
+            if energy_every and done % energy_every == 0: self.energies.append(self.energy(bufs[roles[1]], bufs[roles[0]])); self.energy_steps.append(done)
         graph_obj = None; cap_s = 0.
         if graph and done < steps:
             c0 = time.perf_counter(); stream = cp.cuda.Stream(non_blocking=True)
@@ -376,6 +380,8 @@ class Engine:
                 graph_obj.launch(); done += graph
                 if next_check and done >= next_check:
                     self._check(done, residual_limit, log); next_check += residual_check_every
+                if progress and done % 480 < graph: progress(done, steps, time.perf_counter()-t0)
+                if energy_every and done % energy_every < graph: self.energies.append(self.energy(bufs[roles[1]], bufs[roles[0]])); self.energy_steps.append(done)
         cp.cuda.Device().synchronize(); wall = time.perf_counter()-t0
         if residual_check_every: self._check(done, residual_limit, log)
         self.final = bufs[roles[0]]
@@ -423,6 +429,24 @@ class Engine:
         out[...] = r*self.slab.Dinv
         out[:, self.map] = a.reshape(self.B, N); out *= self.slab.keep
         return out
+
+    def energy(self, u, un):
+        """Discrete energy of member 0 after a step (u = u^k, un = u^(k+1)): 1/2 v'Mv + 1/2 u'K_s un, v = (un - u)/dt, with
+        K_s = K (CD; as SparseCoupledSlab.run) or K (I - dt^2/12 M^-1 K) (ME4, the scheme's conserved form)."""
+        cp = self.cp; n, N, B = self.n, self.N, self.B; dt = self.R['dt']; g = self.g; grid = ((N+255)//256, B)
+        x = un
+        if self.scheme == 'me4':
+            r = cp.zeros((B, n)); self.plate.apply(un, r, 1., n); r[:, self.nh:].fill(0.); self._gather(un, self.ub); self._body_stiffness(self.ub, self.f)
+            self.k['scatter_add_b'](grid, (256,), (self.map, r, np.int64(n), self.f, np.int64(N), np.int32(N))); self._gather(r, self.rin)
+            if not hasattr(self, '_Sst'):
+                from traxis.sparse_pzt import _iterations
+                self._it_st = _iterations(g.A_m, g.dinv_m); self._Sst = cp.zeros((B, 2*self._it_st+4))
+            w = self._cg('A_m', self.rin, self.wm, self._Sst, self._it_st, g.d_dinv_m); x = cp.zeros((B, n)); self.zk(un, r, self.slab.Dinv, self.slab.keep, self.R['c12'], x)
+            self.k['z_body_b'](grid, (256,), (self.map, un, np.int64(n), w, np.int64(N), self.slab.keep, np.float64(self.R['c12']), x, np.int32(N)))
+        Ku = cp.zeros((B, n)); self.plate.apply(x, Ku, 1., n); Ku[:, self.nh:].fill(0.); self._gather(x, self.ub); self._body_stiffness(self.ub, self.f)
+        self.k['scatter_add_b'](grid, (256,), (self.map, Ku, np.int64(n), self.f, np.int64(N), np.int32(N)))
+        v = (un[0]-u[0])/dt; Mv = v*self.slab.Dvec; vb = v[self.map]; Mv[self.map] += self._spmv(g.g['M'], vb)
+        return float(.5*(v*Mv).sum()+.5*(u[0]*Ku[0]).sum())
 
     def stable_dt(self, iterations=200):
         """Central-difference stable step of the engine's operator (power iteration, 1.02 margin, as SparseCoupledSlab.stable_dt)."""

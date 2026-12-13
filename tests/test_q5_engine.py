@@ -68,6 +68,20 @@ class EngineTests(unittest.TestCase):
         d = abs(o_cd.disp-o_me.disp).max()/abs(o_cd.disp).max()
         self.assertTrue(np.isfinite(o_me.disp).all()); self.assertLess(d, 5e-2); self.assertGreater(d, 0)
 
+    def test_energy_conserved_undamped_and_graph_boundaries(self):
+        for scheme in ('cd', 'me4'):
+            e = self.engine(scheme=scheme); e.run(self.dt, self.imp, STEPS, probes=self.probes, damping=False, energy_every=12, log=None)
+            E = np.array(e.energies); self.assertGreater(len(E), 5); self.assertLess(abs(E-E[0]).max()/E[0], 1e-10, scheme)
+            eager = dict(zip(e.energy_steps, e.energies))
+            e.run(self.dt, self.imp, STEPS, probes=self.probes, damping=False, energy_every=12, graph=6, log=None)
+            for k, v in zip(e.energy_steps, e.energies):
+                self.assertEqual(v, eager[k])
+
+    def test_shorted_receivers_reciprocity(self):
+        e = self.engine(actuators=(0, 1), receivers_open=False); out = e.run(self.dt, self.imp, STEPS, probes=self.probes, log=None)
+        cap = e.g.cap; ab, ba = out.volt[0][:, 1]*cap[1], out.volt[1][:, 0]*cap[0]
+        self.assertLess(abs(ab-ba).max()/abs(ab).max(), 1e-9)
+
 
 if __name__ == '__main__':
     unittest.main()

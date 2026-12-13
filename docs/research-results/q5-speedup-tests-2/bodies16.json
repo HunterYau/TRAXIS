@@ -1,0 +1,47 @@
+{
+ "2_half_B1": {
+  "cg_potential": 0.0027066574096679687,
+  "condensed": 0.0015841894531250001,
+  "dense_inverse_bytes": 26296384,
+  "N": 18820,
+  "nd": 2564
+ },
+ "2_half_B8": {
+  "cg_potential": 0.013154591064453125,
+  "condensed": 0.009497743530273437,
+  "dense_inverse_bytes": 26296384,
+  "N": 18820,
+  "nd": 2564
+ },
+ "16_half_B1": {
+  "cg_potential": 0.014769561767578125,
+  "condensed": 0.011737456054687501,
+  "dense_inverse_bytes": 210371072,
+  "N": 150560,
+  "nd": 20512
+ },
+ "16_half_B8": {
+  "cg_potential": 0.11043610351562501,
+  "condensed": 0.07999698730468749,
+  "dense_inverse_bytes": 210371072,
+  "N": 150560,
+  "nd": 20512
+ },
+ "dense_8_full_B1": {
+  "s": 0.003391447143554688,
+  "bytes": 420742144,
+  "block": 2564
+ },
+ "dense_8_full_B8": {
+  "s": 0.003242864685058594,
+  "bytes": 420742144,
+  "block": 2564
+ },
+ "peaks": {
+  "peak_rss_bytes": 3080429568,
+  "process_lifetime_peak_bytes": 3139731456,
+  "peak_cupy_pool_bytes": 1420602880,
+  "peak_device_used_bytes": 2568486912,
+  "samples": 347
+ }
+}

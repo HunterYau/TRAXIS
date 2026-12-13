@@ -1,0 +1,62 @@
+{
+ "abcd": {
+  "device_s": {
+   "plate kernel (general + affine, FP32)": 0.00028551679611206053,
+   "plate gather (FP64 accumulation)": 0.000263449592590332,
+   "PZT potential solve (CG, 50 it)": 0.0010322176361083984,
+   "PZT body stiffness excl. potential (K, B, B', G, G' products)": 0.00036615165710449224,
+   "damper (velocity, C v, scatter)": 3.21945595741272e-05,
+   "PZT body mass solve (damped, CG 15 it)": 0.000776975326538086,
+   "CD update (fused) + body update": 0.0003635148620605469,
+   "voltages + records": 7.057919979095459e-05,
+   "gathers / zeroing / scatter (u[map], r[map], r[nh:]=0)": 4.9330558776855465e-05
+  },
+  "device_sum_s": 0.0032399301886558533,
+  "wall_s_per_step": 0.003367968800012022,
+  "launch_and_idle_s": 0.00012803861135616884
+ },
+ "eng (eager)": {
+  "wall_s_per_step": 0.004106782149989158
+ },
+ "i (eager)": {
+  "wall_s_per_step": 0.002744708150043152,
+  "condensed_potential_s": 0.00022719488143920898,
+  "dense_inverse_bytes": 26296384
+ },
+ "g (graph)": {
+  "wall_s_per_step": 0.003456328750005923
+ },
+ "ig (graph)": {
+  "wall_s_per_step": 0.0026175739999162034,
+  "condensed_potential_s": 0.00022734336853027343,
+  "dense_inverse_bytes": 26296384
+ },
+ "body_sizes": {
+  "N": 18820,
+  "nd": 2564,
+  "bodies": [
+   {
+    "mech": 9410,
+    "potential": 1282
+   },
+   {
+    "mech": 9410,
+    "potential": 1282
+   }
+  ]
+ },
+ "host_enqueue": {
+  "abcd run_fused": 0.0025337508336330454,
+  "eng (eager)": 0.0031997706663484376,
+  "i (eager)": 0.0018941216667493184,
+  "ig (graph 48)": 0.0018031021665471296,
+  "dofs": 327269
+ },
+ "peaks": {
+  "peak_rss_bytes": 1333366784,
+  "process_lifetime_peak_bytes": 1334841344,
+  "peak_cupy_pool_bytes": 566174208,
+  "peak_device_used_bytes": 1847066624,
+  "samples": 807
+ }
+}

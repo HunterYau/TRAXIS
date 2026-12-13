@@ -1,0 +1,3467 @@
+{
+ "limits": {
+  "arrival_periods": 0.05,
+  "phase_delay_periods": 0.05,
+  "energy_ratio": 0.01,
+  "windowed": 0.02,
+  "drift": 1e-06,
+  "reciprocity": 1e-06,
+  "causal": 1e-06,
+  "d4": 1e-06,
+  "bond_ratio_change": 0.003
+ },
+ "best": {
+  "mass": "lumped",
+  "affine": true,
+  "fp32": true,
+  "condensed": true,
+  "graph": 48,
+  "scheme": "me4",
+  "mult": 2
+ },
+ "strip": {
+  "dispersion": {
+   "ref": [
+    {
+     "mode": "S0",
+     "frequency_hz": 50000.0,
+     "arrival_error_periods": 0.005888475610429576,
+     "group_velocity_m_s": 5351.113635774609,
+     "group_velocity_rel_error": 0.0010132445414827718,
+     "phase_velocity_m_s": 5297.099455517019,
+     "phase_velocity_rel_error": -0.009791436404179343,
+     "phase_delay_error_periods": 0.013863326869274807,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "frequency_hz": 100000.0,
+     "arrival_error_periods": 0.0030747018354222895,
+     "group_velocity_m_s": 5324.890052068823,
+     "group_velocity_rel_error": -0.0006473398924947693,
+     "phase_velocity_m_s": 5406.407251267185,
+     "phase_velocity_rel_error": 0.011726458461740252,
+     "phase_delay_error_periods": -0.0325346703339576,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "frequency_hz": 150000.0,
+     "arrival_error_periods": 0.002752225194184525,
+     "group_velocity_m_s": 5297.863559966824,
+     "group_velocity_rel_error": -5.848994174872946e-05,
+     "phase_velocity_m_s": 5306.731326436129,
+     "phase_velocity_rel_error": -0.005097221315992884,
+     "phase_delay_error_periods": 0.021611640338224557,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "frequency_hz": 200000.0,
+     "arrival_error_periods": 0.0019324039069070062,
+     "group_velocity_m_s": 5255.337636299802,
+     "group_velocity_rel_error": 0.0004123935588724592,
+     "phase_velocity_m_s": 5326.524694325149,
+     "phase_velocity_rel_error": 0.0013069546372308505,
+     "phase_delay_error_periods": -0.007360958507771322,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "frequency_hz": 250000.0,
+     "arrival_error_periods": 0.0013176802645276115,
+     "group_velocity_m_s": 5191.513244482309,
+     "group_velocity_rel_error": 0.00027065545261106827,
+     "phase_velocity_m_s": 5297.986062702912,
+     "phase_velocity_rel_error": -0.0003848431054859214,
+     "phase_delay_error_periods": 0.002723959267820855,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "frequency_hz": 300000.0,
+     "arrival_error_periods": 0.000982703286668931,
+     "group_velocity_m_s": 5105.542672042529,
+     "group_velocity_rel_error": 0.00028493553565422935,
+     "phase_velocity_m_s": 5274.327488701389,
+     "phase_velocity_rel_error": 1.1039054178985097e-05,
+     "phase_delay_error_periods": -9.418348186132543e-05,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "frequency_hz": 50000.0,
+     "arrival_error_periods": 0.001707630778995811,
+     "group_velocity_m_s": 2098.954203173694,
+     "group_velocity_rel_error": -0.008151567728742037,
+     "phase_velocity_m_s": 1173.423159728716,
+     "phase_velocity_rel_error": 0.00032742259959017694,
+     "phase_delay_error_periods": -0.002092729900376171,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "frequency_hz": 100000.0,
+     "arrival_error_periods": 0.0006538932334577215,
+     "group_velocity_m_s": 2603.144256606646,
+     "group_velocity_rel_error": -0.006661937967076259,
+     "phase_velocity_m_s": 1574.529646189637,
+     "phase_velocity_rel_error": 8.221107549655216e-05,
+     "phase_delay_error_periods": -0.000783191175445819,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "frequency_hz": 150000.0,
+     "arrival_error_periods": 0.0008816378929868255,
+     "group_velocity_m_s": 2848.938057393737,
+     "group_velocity_rel_error": -0.005566957684898344,
+     "phase_velocity_m_s": 1836.3567949886412,
+     "phase_velocity_rel_error": -0.00015521229957982108,
+     "phase_delay_error_periods": 0.0019017367897982854,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "frequency_hz": 200000.0,
+     "arrival_error_periods": 0.0006473145407252757,
+     "group_velocity_m_s": 2982.4969963858994,
+     "group_velocity_rel_error": -0.004428534609650425,
+     "phase_velocity_m_s": 2026.6654547423125,
+     "phase_velocity_rel_error": 0.00014606420873453096,
+     "phase_delay_error_periods": -0.0021621187648519034,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "frequency_hz": 250000.0,
+     "arrival_error_periods": 0.0005316675179979473,
+     "group_velocity_m_s": 3056.643489642441,
+     "group_velocity_rel_error": -0.003596104739321926,
+     "phase_velocity_m_s": 2170.7596722209405,
+     "phase_velocity_rel_error": 4.492121301469254e-05,
+     "phase_delay_error_periods": -0.0007760102190586977,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "frequency_hz": 300000.0,
+     "arrival_error_periods": 9.994591942393905e-05,
+     "group_velocity_m_s": 3097.469905227069,
+     "group_velocity_rel_error": -0.0028007678103809663,
+     "phase_velocity_m_s": 2283.7842989378382,
+     "phase_velocity_rel_error": -1.6229563485237186e-05,
+     "phase_delay_error_periods": 0.00031978767780315245,
+     "pass_": true
+    }
+   ],
+   "best": [
+    {
+     "mode": "S0",
+     "frequency_hz": 50000.0,
+     "arrival_error_periods": 0.005880357779983365,
+     "group_velocity_m_s": 5351.092239797777,
+     "group_velocity_rel_error": 0.0010092420743992303,
+     "phase_velocity_m_s": 5296.839363791875,
+     "phase_velocity_rel_error": -0.00984005641891006,
+     "phase_delay_error_periods": 0.0139326666253268,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "frequency_hz": 100000.0,
+     "arrival_error_periods": 0.003053695458890386,
+     "group_velocity_m_s": 5324.894547056252,
+     "group_velocity_rel_error": -0.0006464962924203066,
+     "phase_velocity_m_s": 5406.282263415932,
+     "phase_velocity_rel_error": 0.011703068896318669,
+     "phase_delay_error_periods": -0.03247006661206694,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "frequency_hz": 150000.0,
+     "arrival_error_periods": 0.0027477984050307746,
+     "group_velocity_m_s": 5297.855186765518,
+     "group_velocity_rel_error": -6.0070335706319256e-05,
+     "phase_velocity_m_s": 5306.619349737793,
+     "phase_velocity_rel_error": -0.005118214639654783,
+     "phase_delay_error_periods": 0.02170079147764776,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "frequency_hz": 200000.0,
+     "arrival_error_periods": 0.001984725107148004,
+     "group_velocity_m_s": 5255.236856373034,
+     "group_velocity_rel_error": 0.0003932089707949782,
+     "phase_velocity_m_s": 5326.4068000681855,
+     "phase_velocity_rel_error": 0.0012847922806882295,
+     "phase_delay_error_periods": -0.007236190253984544,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "frequency_hz": 250000.0,
+     "arrival_error_periods": 0.0013883572124304736,
+     "group_velocity_m_s": 5191.430723275187,
+     "group_velocity_rel_error": 0.00025475574513644794,
+     "phase_velocity_m_s": 5297.977299296166,
+     "phase_velocity_rel_error": -0.0003864965704262202,
+     "phase_delay_error_periods": 0.0027356264859278753,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "frequency_hz": 300000.0,
+     "arrival_error_periods": 0.0010754411100526585,
+     "group_velocity_m_s": 5105.343311824131,
+     "group_velocity_rel_error": 0.00024587660773622844,
+     "phase_velocity_m_s": 5274.309816423912,
+     "phase_velocity_rel_error": 7.6883952371265e-06,
+     "phase_delay_error_periods": -6.559591354268263e-05,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "frequency_hz": 50000.0,
+     "arrival_error_periods": 0.0016850444911807269,
+     "group_velocity_m_s": 2098.855105068293,
+     "group_velocity_rel_error": -0.00819839595411942,
+     "phase_velocity_m_s": 1173.416106148949,
+     "phase_velocity_rel_error": 0.0003214095179409071,
+     "phase_delay_error_periods": -0.0020542824121980276,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "frequency_hz": 100000.0,
+     "arrival_error_periods": 0.0006592345618775929,
+     "group_velocity_m_s": 2602.881690299206,
+     "group_velocity_rel_error": -0.006762131072520106,
+     "phase_velocity_m_s": 1574.5204492468692,
+     "phase_velocity_rel_error": 7.636952219169935e-05,
+     "phase_delay_error_periods": -0.0007275350190156076,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "frequency_hz": 150000.0,
+     "arrival_error_periods": 0.0009064683893250821,
+     "group_velocity_m_s": 2848.8758654495928,
+     "group_velocity_rel_error": -0.005588666027788514,
+     "phase_velocity_m_s": 1836.3449876218092,
+     "phase_velocity_rel_error": -0.00016164107976879283,
+     "phase_delay_error_periods": 0.0019804892272321005,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "frequency_hz": 200000.0,
+     "arrival_error_periods": 0.0006905372959504835,
+     "group_velocity_m_s": 2982.4630622108543,
+     "group_velocity_rel_error": -0.004439861996205052,
+     "phase_velocity_m_s": 2026.6533904908338,
+     "phase_velocity_rel_error": 0.0001401105800260538,
+     "phase_delay_error_periods": -0.0020739717755802836,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "frequency_hz": 250000.0,
+     "arrival_error_periods": 0.0006119987225057088,
+     "group_velocity_m_s": 3056.6260245518893,
+     "group_velocity_rel_error": -0.003601798005257617,
+     "phase_velocity_m_s": 2170.745603090196,
+     "phase_velocity_rel_error": 3.8439720416727496e-05,
+     "phase_delay_error_periods": -0.0006640373972356047,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "frequency_hz": 300000.0,
+     "arrival_error_periods": 0.00023391279048803372,
+     "group_velocity_m_s": 3097.4609290665826,
+     "group_velocity_rel_error": -0.0028036575948240383,
+     "phase_velocity_m_s": 2283.7731641874907,
+     "phase_velocity_rel_error": -2.1105054415104796e-05,
+     "phase_delay_error_periods": 0.0004158533760206309,
+     "pass_": true
+    }
+   ]
+  },
+  "free_edge": {
+   "ref": [
+    {
+     "mode": "S0",
+     "x_mm": 200.0,
+     "frequency_hz": 50000.0,
+     "energy_ratio": 1.0017125489360066,
+     "energy_ratio_v1_end_taper": 0.973375266347591,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 300.0,
+     "frequency_hz": 50000.0,
+     "energy_ratio": 1.0016545308113916,
+     "energy_ratio_v1_end_taper": 0.9731298744544798,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 350.0,
+     "frequency_hz": 50000.0,
+     "energy_ratio": 1.0016995656748915,
+     "energy_ratio_v1_end_taper": 0.9757060729083049,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 450.0,
+     "frequency_hz": 50000.0,
+     "energy_ratio": 1.0018765745004639,
+     "energy_ratio_v1_end_taper": 0.98633684863074,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 200.0,
+     "frequency_hz": 100000.0,
+     "energy_ratio": 1.0012258092983395,
+     "energy_ratio_v1_end_taper": 0.9803688106823291,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 300.0,
+     "frequency_hz": 100000.0,
+     "energy_ratio": 1.000988334497727,
+     "energy_ratio_v1_end_taper": 0.9799323242106427,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 350.0,
+     "frequency_hz": 100000.0,
+     "energy_ratio": 1.0010208654526067,
+     "energy_ratio_v1_end_taper": 0.9817433589890563,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 450.0,
+     "frequency_hz": 100000.0,
+     "energy_ratio": 1.0013438046292178,
+     "energy_ratio_v1_end_taper": 0.9895703212975963,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 200.0,
+     "frequency_hz": 150000.0,
+     "energy_ratio": 1.0009126510973834,
+     "energy_ratio_v1_end_taper": 0.9889217790338054,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 300.0,
+     "frequency_hz": 150000.0,
+     "energy_ratio": 1.000714755443722,
+     "energy_ratio_v1_end_taper": 0.9885973867356866,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 350.0,
+     "frequency_hz": 150000.0,
+     "energy_ratio": 1.0007430318488992,
+     "energy_ratio_v1_end_taper": 0.9896415394146512,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 450.0,
+     "frequency_hz": 150000.0,
+     "energy_ratio": 1.001021333466186,
+     "energy_ratio_v1_end_taper": 0.9942319112487754,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 200.0,
+     "frequency_hz": 200000.0,
+     "energy_ratio": 1.0007351778581464,
+     "energy_ratio_v1_end_taper": 0.9955535617182323,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 300.0,
+     "frequency_hz": 200000.0,
+     "energy_ratio": 1.0005722597573676,
+     "energy_ratio_v1_end_taper": 0.9953395239310676,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 350.0,
+     "frequency_hz": 200000.0,
+     "energy_ratio": 1.0005973605558356,
+     "energy_ratio_v1_end_taper": 0.995806874029553,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 450.0,
+     "frequency_hz": 200000.0,
+     "energy_ratio": 1.0008338120549896,
+     "energy_ratio_v1_end_taper": 0.997904524029645,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 200.0,
+     "frequency_hz": 250000.0,
+     "energy_ratio": 1.0006309780206635,
+     "energy_ratio_v1_end_taper": 0.9990296826117829,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 300.0,
+     "frequency_hz": 250000.0,
+     "energy_ratio": 1.0004907836595898,
+     "energy_ratio_v1_end_taper": 0.9988773911403901,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 350.0,
+     "frequency_hz": 250000.0,
+     "energy_ratio": 1.0005137070974977,
+     "energy_ratio_v1_end_taper": 0.9990389379449716,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 450.0,
+     "frequency_hz": 250000.0,
+     "energy_ratio": 1.0007221157122914,
+     "energy_ratio_v1_end_taper": 0.9998116396856606,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 200.0,
+     "frequency_hz": 300000.0,
+     "energy_ratio": 1.0005707367652543,
+     "energy_ratio_v1_end_taper": 1.0001450554435527,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 300.0,
+     "frequency_hz": 300000.0,
+     "energy_ratio": 1.0004447066625184,
+     "energy_ratio_v1_end_taper": 1.0000136147227436,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 350.0,
+     "frequency_hz": 300000.0,
+     "energy_ratio": 1.0004664755292283,
+     "energy_ratio_v1_end_taper": 1.0000677620169984,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 450.0,
+     "frequency_hz": 300000.0,
+     "energy_ratio": 1.0006583709545736,
+     "energy_ratio_v1_end_taper": 1.000396590193728,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 200.0,
+     "frequency_hz": 50000.0,
+     "energy_ratio": 0.9998484729258267,
+     "energy_ratio_v1_end_taper": 0.9982361517877855,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 300.0,
+     "frequency_hz": 50000.0,
+     "energy_ratio": 0.9998577912776124,
+     "energy_ratio_v1_end_taper": 1.0010321340807575,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 350.0,
+     "frequency_hz": 50000.0,
+     "energy_ratio": 0.9998762215150836,
+     "energy_ratio_v1_end_taper": 0.9995292125722562,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 450.0,
+     "frequency_hz": 50000.0,
+     "energy_ratio": 0.9999618153105502,
+     "energy_ratio_v1_end_taper": 1.0029738643072355,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 200.0,
+     "frequency_hz": 100000.0,
+     "energy_ratio": 0.999877544268527,
+     "energy_ratio_v1_end_taper": 0.9990989077872993,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 300.0,
+     "frequency_hz": 100000.0,
+     "energy_ratio": 0.9999265311739178,
+     "energy_ratio_v1_end_taper": 1.000378990280361,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 350.0,
+     "frequency_hz": 100000.0,
+     "energy_ratio": 0.9999448520602205,
+     "energy_ratio_v1_end_taper": 0.9997797643293872,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 450.0,
+     "frequency_hz": 100000.0,
+     "energy_ratio": 0.9999861642188752,
+     "energy_ratio_v1_end_taper": 1.00124116662147,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 200.0,
+     "frequency_hz": 150000.0,
+     "energy_ratio": 0.9999204351101245,
+     "energy_ratio_v1_end_taper": 0.9995945021356497,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 300.0,
+     "frequency_hz": 150000.0,
+     "energy_ratio": 0.9999613830357349,
+     "energy_ratio_v1_end_taper": 1.0001759286344334,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 350.0,
+     "frequency_hz": 150000.0,
+     "energy_ratio": 0.999969450024806,
+     "energy_ratio_v1_end_taper": 0.9999050289976438,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 450.0,
+     "frequency_hz": 150000.0,
+     "energy_ratio": 0.9999927862659239,
+     "energy_ratio_v1_end_taper": 1.0005361358225313,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 200.0,
+     "frequency_hz": 200000.0,
+     "energy_ratio": 0.9999320769607106,
+     "energy_ratio_v1_end_taper": 0.999817403722517,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 300.0,
+     "frequency_hz": 200000.0,
+     "energy_ratio": 0.9999655408880732,
+     "energy_ratio_v1_end_taper": 1.0000014374473807,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 350.0,
+     "frequency_hz": 200000.0,
+     "energy_ratio": 0.9999717550920835,
+     "energy_ratio_v1_end_taper": 0.9999440187837457,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 450.0,
+     "frequency_hz": 200000.0,
+     "energy_ratio": 0.999988695688632,
+     "energy_ratio_v1_end_taper": 1.0001580616634893,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 200.0,
+     "frequency_hz": 250000.0,
+     "energy_ratio": 0.9997820344742567,
+     "energy_ratio_v1_end_taper": 0.9996955695015111,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 300.0,
+     "frequency_hz": 250000.0,
+     "energy_ratio": 0.9998892874095997,
+     "energy_ratio_v1_end_taper": 0.9997877182938328,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 350.0,
+     "frequency_hz": 250000.0,
+     "energy_ratio": 0.9999153648086119,
+     "energy_ratio_v1_end_taper": 0.9998623938948519,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 450.0,
+     "frequency_hz": 250000.0,
+     "energy_ratio": 0.9999572697647857,
+     "energy_ratio_v1_end_taper": 0.9999308590412608,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 200.0,
+     "frequency_hz": 300000.0,
+     "energy_ratio": 0.9978986968382203,
+     "energy_ratio_v1_end_taper": 0.9973666057297819,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 300.0,
+     "frequency_hz": 300000.0,
+     "energy_ratio": 0.9984593671659633,
+     "energy_ratio_v1_end_taper": 0.9980383920203876,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 350.0,
+     "frequency_hz": 300000.0,
+     "energy_ratio": 0.9986236559917385,
+     "energy_ratio_v1_end_taper": 0.9983064116740002,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 450.0,
+     "frequency_hz": 300000.0,
+     "energy_ratio": 0.9988902340641063,
+     "energy_ratio_v1_end_taper": 0.9985551733449652,
+     "pass_": true
+    }
+   ],
+   "best": [
+    {
+     "mode": "S0",
+     "x_mm": 200.0,
+     "frequency_hz": 50000.0,
+     "energy_ratio": 1.00171362951449,
+     "energy_ratio_v1_end_taper": 0.9733801022162679,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 300.0,
+     "frequency_hz": 50000.0,
+     "energy_ratio": 1.0016539616452484,
+     "energy_ratio_v1_end_taper": 0.9731351672996148,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 350.0,
+     "frequency_hz": 50000.0,
+     "energy_ratio": 1.0016993964129672,
+     "energy_ratio_v1_end_taper": 0.9757127115809558,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 450.0,
+     "frequency_hz": 50000.0,
+     "energy_ratio": 1.0018766379560125,
+     "energy_ratio_v1_end_taper": 0.9863460029001556,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 200.0,
+     "frequency_hz": 100000.0,
+     "energy_ratio": 1.0012242688653499,
+     "energy_ratio_v1_end_taper": 0.98036986456062,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 300.0,
+     "frequency_hz": 100000.0,
+     "energy_ratio": 1.000990252971655,
+     "energy_ratio_v1_end_taper": 0.9799388817596882,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 350.0,
+     "frequency_hz": 100000.0,
+     "energy_ratio": 1.001020438145659,
+     "energy_ratio_v1_end_taper": 0.981749415276781,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 450.0,
+     "frequency_hz": 100000.0,
+     "energy_ratio": 1.0013442634707226,
+     "energy_ratio_v1_end_taper": 0.9895778400898473,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 200.0,
+     "frequency_hz": 150000.0,
+     "energy_ratio": 1.0009140699652492,
+     "energy_ratio_v1_end_taper": 0.9889245018143075,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 300.0,
+     "frequency_hz": 150000.0,
+     "energy_ratio": 1.0007145333435326,
+     "energy_ratio_v1_end_taper": 0.9886002505855312,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 350.0,
+     "frequency_hz": 150000.0,
+     "energy_ratio": 1.0007430070936036,
+     "energy_ratio_v1_end_taper": 0.9896460209468345,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 450.0,
+     "frequency_hz": 150000.0,
+     "energy_ratio": 1.0010214339365653,
+     "energy_ratio_v1_end_taper": 0.9942363403131038,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 200.0,
+     "frequency_hz": 200000.0,
+     "energy_ratio": 1.0007359538167018,
+     "energy_ratio_v1_end_taper": 0.9955548415160328,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 300.0,
+     "frequency_hz": 200000.0,
+     "energy_ratio": 1.0005722624877837,
+     "energy_ratio_v1_end_taper": 0.9953413492495847,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 350.0,
+     "frequency_hz": 200000.0,
+     "energy_ratio": 1.0005967378119356,
+     "energy_ratio_v1_end_taper": 0.9958077528726839,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 450.0,
+     "frequency_hz": 200000.0,
+     "energy_ratio": 1.000833983693154,
+     "energy_ratio_v1_end_taper": 0.9979067098360026,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 200.0,
+     "frequency_hz": 250000.0,
+     "energy_ratio": 1.0006306661733921,
+     "energy_ratio_v1_end_taper": 0.9990295130202209,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 300.0,
+     "frequency_hz": 250000.0,
+     "energy_ratio": 1.0004915337551663,
+     "energy_ratio_v1_end_taper": 0.9988787375491369,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 350.0,
+     "frequency_hz": 250000.0,
+     "energy_ratio": 1.0005132090005195,
+     "energy_ratio_v1_end_taper": 0.9990383632966764,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 450.0,
+     "frequency_hz": 250000.0,
+     "energy_ratio": 1.0007225828114972,
+     "energy_ratio_v1_end_taper": 0.9998127843637216,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 200.0,
+     "frequency_hz": 300000.0,
+     "energy_ratio": 1.0005703347963386,
+     "energy_ratio_v1_end_taper": 1.0001447395415017,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 300.0,
+     "frequency_hz": 300000.0,
+     "energy_ratio": 1.0004466207990304,
+     "energy_ratio_v1_end_taper": 1.0000157222679393,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 350.0,
+     "frequency_hz": 300000.0,
+     "energy_ratio": 1.0004662550657497,
+     "energy_ratio_v1_end_taper": 1.0000675882406727,
+     "pass_": true
+    },
+    {
+     "mode": "S0",
+     "x_mm": 450.0,
+     "frequency_hz": 300000.0,
+     "energy_ratio": 1.000658478710296,
+     "energy_ratio_v1_end_taper": 1.000396944460321,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 200.0,
+     "frequency_hz": 50000.0,
+     "energy_ratio": 0.9998433079989029,
+     "energy_ratio_v1_end_taper": 0.9982302592142029,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 300.0,
+     "frequency_hz": 50000.0,
+     "energy_ratio": 0.9998494916626277,
+     "energy_ratio_v1_end_taper": 1.0010249607034958,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 350.0,
+     "frequency_hz": 50000.0,
+     "energy_ratio": 0.9998726628263992,
+     "energy_ratio_v1_end_taper": 0.9995253870521815,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 450.0,
+     "frequency_hz": 50000.0,
+     "energy_ratio": 0.9999602810016236,
+     "energy_ratio_v1_end_taper": 1.0029725084718206,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 200.0,
+     "frequency_hz": 100000.0,
+     "energy_ratio": 0.9998805298416769,
+     "energy_ratio_v1_end_taper": 0.9991010124563781,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 300.0,
+     "frequency_hz": 100000.0,
+     "energy_ratio": 0.9999271111271791,
+     "energy_ratio_v1_end_taper": 1.0003804587894236,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 350.0,
+     "frequency_hz": 100000.0,
+     "energy_ratio": 0.9999431609992633,
+     "energy_ratio_v1_end_taper": 0.9997786131982133,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 450.0,
+     "frequency_hz": 100000.0,
+     "energy_ratio": 0.9999885721073372,
+     "energy_ratio_v1_end_taper": 1.0012436136477063,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 200.0,
+     "frequency_hz": 150000.0,
+     "energy_ratio": 0.9999200440517423,
+     "energy_ratio_v1_end_taper": 0.9995936396996857,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 300.0,
+     "frequency_hz": 150000.0,
+     "energy_ratio": 0.9999600122442854,
+     "energy_ratio_v1_end_taper": 1.0001749646814049,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 350.0,
+     "frequency_hz": 150000.0,
+     "energy_ratio": 0.9999700990053452,
+     "energy_ratio_v1_end_taper": 0.9999060889260508,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 450.0,
+     "frequency_hz": 150000.0,
+     "energy_ratio": 0.9999949706804483,
+     "energy_ratio_v1_end_taper": 1.000538264775219,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 200.0,
+     "frequency_hz": 200000.0,
+     "energy_ratio": 0.9999319978095845,
+     "energy_ratio_v1_end_taper": 0.9998172976959226,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 300.0,
+     "frequency_hz": 200000.0,
+     "energy_ratio": 0.99996589147375,
+     "energy_ratio_v1_end_taper": 1.0000016598617985,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 350.0,
+     "frequency_hz": 200000.0,
+     "energy_ratio": 0.9999717865821959,
+     "energy_ratio_v1_end_taper": 0.9999439776488644,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 450.0,
+     "frequency_hz": 200000.0,
+     "energy_ratio": 0.9999881877649192,
+     "energy_ratio_v1_end_taper": 1.0001575615391527,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 200.0,
+     "frequency_hz": 250000.0,
+     "energy_ratio": 0.9997816609576299,
+     "energy_ratio_v1_end_taper": 0.9996954031990586,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 300.0,
+     "frequency_hz": 250000.0,
+     "energy_ratio": 0.9998883327911867,
+     "energy_ratio_v1_end_taper": 0.9997863791989932,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 350.0,
+     "frequency_hz": 250000.0,
+     "energy_ratio": 0.9999141337807602,
+     "energy_ratio_v1_end_taper": 0.9998607797399601,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 450.0,
+     "frequency_hz": 250000.0,
+     "energy_ratio": 0.9999560951997093,
+     "energy_ratio_v1_end_taper": 0.9999299518914534,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 200.0,
+     "frequency_hz": 300000.0,
+     "energy_ratio": 0.997898543892942,
+     "energy_ratio_v1_end_taper": 0.9973671386580013,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 300.0,
+     "frequency_hz": 300000.0,
+     "energy_ratio": 0.9984580987428981,
+     "energy_ratio_v1_end_taper": 0.9980367193044325,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 350.0,
+     "frequency_hz": 300000.0,
+     "energy_ratio": 0.9986223652448395,
+     "energy_ratio_v1_end_taper": 0.998304272300207,
+     "pass_": true
+    },
+    {
+     "mode": "A0",
+     "x_mm": 450.0,
+     "frequency_hz": 300000.0,
+     "energy_ratio": 0.9988891193138352,
+     "energy_ratio_v1_end_taper": 0.9985545309366696,
+     "pass_": true
+    }
+   ]
+  }
+ },
+ "recess": {
+  "reference_stored": {
+   "rows": 296,
+   "applicable": 270,
+   "passed": 270,
+   "max_envelope": 0.003340411159914714,
+   "max_phase_periods": 0.0008257407249373334,
+   "arrival_pass": 296,
+   "max_arrival_periods": 0.0036743228391561845
+  },
+  "best": {
+   "rows": 296,
+   "applicable": 269,
+   "passed": 269,
+   "max_envelope": 0.0033336338684293336,
+   "max_phase_periods": 0.0008269076527854015,
+   "arrival_pass": 296,
+   "max_arrival_periods": 0.004006686157093304
+  }
+ },
+ "energy": {
+  "energy-ref": {
+   "record_us": 110.00224019151614,
+   "samples": 2384,
+   "max_rel_drift": 2.5551378079843755e-14,
+   "max_rel_drift_first_110us": 2.5551378079843755e-14,
+   "pass_": true
+  },
+  "energy-best": {
+   "record_us": 350.0016768087814,
+   "samples": 3793,
+   "max_rel_drift": 9.062606970216805e-09,
+   "max_rel_drift_first_110us": 6.262430315906343e-09,
+   "pass_": true
+  }
+ },
+ "reciprocity": {
+  "recip-ref": {
+   "worst": 1.0886877559805438e-13,
+   "rows": [
+    {
+     "frequency_hz": 50000.0,
+     "max_rel": 1.0886877559805438e-13
+    },
+    {
+     "frequency_hz": 100000.0,
+     "max_rel": 7.937854861500862e-14
+    },
+    {
+     "frequency_hz": 150000.0,
+     "max_rel": 9.248578483309982e-14
+    },
+    {
+     "frequency_hz": 200000.0,
+     "max_rel": 4.48413363074673e-14
+    },
+    {
+     "frequency_hz": 250000.0,
+     "max_rel": 4.237091053714687e-14
+    },
+    {
+     "frequency_hz": 270000.0,
+     "max_rel": 4.487825901935802e-14
+    },
+    {
+     "frequency_hz": 285000.0,
+     "max_rel": 4.581330801220623e-14
+    },
+    {
+     "frequency_hz": 300000.0,
+     "max_rel": 4.6117192243407044e-14
+    }
+   ],
+   "pass_": true
+  },
+  "recip-best": {
+   "worst": 1.1090053277297888e-06,
+   "rows": [
+    {
+     "frequency_hz": 50000.0,
+     "max_rel": 9.459383811272771e-07
+    },
+    {
+     "frequency_hz": 100000.0,
+     "max_rel": 1.1090053277297888e-06
+    },
+    {
+     "frequency_hz": 150000.0,
+     "max_rel": 4.5506965201443987e-07
+    },
+    {
+     "frequency_hz": 200000.0,
+     "max_rel": 2.4352840931679753e-07
+    },
+    {
+     "frequency_hz": 250000.0,
+     "max_rel": 1.5031874583332532e-07
+    },
+    {
+     "frequency_hz": 270000.0,
+     "max_rel": 1.3152004721145808e-07
+    },
+    {
+     "frequency_hz": 285000.0,
+     "max_rel": 1.3201281200215756e-07
+    },
+    {
+     "frequency_hz": 300000.0,
+     "max_rel": 1.3485567492461408e-07
+    }
+   ],
+   "pass_": false
+  },
+  "recip-best-fp64": {
+   "worst": 1.1665279333948846e-13,
+   "rows": [
+    {
+     "frequency_hz": 50000.0,
+     "max_rel": 1.1665279333948846e-13
+    },
+    {
+     "frequency_hz": 100000.0,
+     "max_rel": 7.293580402081013e-14
+    },
+    {
+     "frequency_hz": 150000.0,
+     "max_rel": 2.5719990580082384e-14
+    },
+    {
+     "frequency_hz": 200000.0,
+     "max_rel": 1.435736393213181e-14
+    },
+    {
+     "frequency_hz": 250000.0,
+     "max_rel": 1.614844351312744e-14
+    },
+    {
+     "frequency_hz": 270000.0,
+     "max_rel": 1.6006412899499015e-14
+    },
+    {
+     "frequency_hz": 285000.0,
+     "max_rel": 1.4784644596464443e-14
+    },
+    {
+     "frequency_hz": 300000.0,
+     "max_rel": 1.2970676770086442e-14
+    }
+   ],
+   "pass_": true
+  },
+  "recip-best-cd": {
+   "worst": 2.833291298807324e-07,
+   "rows": [
+    {
+     "frequency_hz": 50000.0,
+     "max_rel": 6.566245183665086e-08
+    },
+    {
+     "frequency_hz": 100000.0,
+     "max_rel": 2.833291298807324e-07
+    },
+    {
+     "frequency_hz": 150000.0,
+     "max_rel": 2.784633045389588e-07
+    },
+    {
+     "frequency_hz": 200000.0,
+     "max_rel": 1.982023235503755e-07
+    },
+    {
+     "frequency_hz": 250000.0,
+     "max_rel": 1.1308756129090866e-07
+    },
+    {
+     "frequency_hz": 270000.0,
+     "max_rel": 9.692426359866942e-08
+    },
+    {
+     "frequency_hz": 285000.0,
+     "max_rel": 8.933498942929636e-08
+    },
+    {
+     "frequency_hz": 300000.0,
+     "max_rel": 9.227293453410267e-08
+    }
+   ],
+   "pass_": true
+  }
+ },
+ "causality_d4": {
+  "ref": {
+   "causality": {
+    "worst": {
+     "quantity": "A0 pre x=100",
+     "frequency_hz": 300000.0,
+     "t_bulkP_s": 7.56228606338828e-06,
+     "value": 2.187671129285869e-08
+    },
+    "pass_": true,
+    "rows": [
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 50000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 4.700218175346584e-10
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 100000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 1.152935930526408e-09
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 150000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 3.742058803214125e-09
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 200000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 7.0832064757084005e-09
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 250000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 1.199825319901236e-08
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 270000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 1.4377648018777796e-08
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 285000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 1.6301696236903864e-08
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 300000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 1.8402357014346865e-08
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 50000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 5.377169279494539e-11
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 100000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 4.893375636649383e-10
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 150000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 1.914977970937079e-09
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 200000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 5.058515257946852e-09
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 250000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 1.1104420104581607e-08
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 270000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 1.4710090143753854e-08
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 285000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 1.8007922405636465e-08
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 300000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 2.187671129285869e-08
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 50000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 1.939798586744933e-12
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 100000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 6.4350208036395695e-12
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 150000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 1.8154271178381292e-11
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 200000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 4.5167015423872704e-11
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 250000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 8.649147648869475e-11
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 270000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 1.0011076182292402e-10
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 285000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 1.1045744411016812e-10
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 300000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 1.2143835040231905e-10
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 50000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 9.31529622494729e-13
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 100000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 5.7820849936146116e-12
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 150000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 2.3649995177020953e-11
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 200000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 7.133951099323784e-11
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 250000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 1.500613406420594e-10
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 270000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 1.9696101577721015e-10
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 285000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 2.399510736583444e-10
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 300000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 2.909777959606136e-10
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 50000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 6.5425225204399865e-12
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 100000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 3.1715106411755084e-11
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 150000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 6.834709612004835e-11
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 200000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 1.2437267508874359e-10
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 250000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 2.301092565354343e-10
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 270000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 2.8256465268090616e-10
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 285000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 3.2602953380175967e-10
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 300000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 3.723656945424884e-10
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 50000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 4.0144298841913884e-12
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 100000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 5.360595525364309e-11
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 150000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 1.8931940769086502e-10
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 200000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 4.873109835387531e-10
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 250000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 1.09535676219949e-09
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 270000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 1.4431472228126775e-09
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 285000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 1.7599439016165258e-09
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 300000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 2.137626771971747e-09
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 50000.0,
+      "t_bulkP_s": 3.138755290825673e-05,
+      "value": 1.7524641860101294e-13
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 100000.0,
+      "t_bulkP_s": 3.138755290825673e-05,
+      "value": 1.9042720304233312e-12
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 150000.0,
+      "t_bulkP_s": 3.138755290825673e-05,
+      "value": 3.025384829973568e-12
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 200000.0,
+      "t_bulkP_s": 3.138755290825673e-05,
+      "value": 6.590137837049021e-12
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 250000.0,
+      "t_bulkP_s": 3.138755290825673e-05,
+      "value": 1.5437017764059052e-11
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 270000.0,
+      "t_bulkP_s": 3.138755290825673e-05,
+      "value": 2.1262908170069288e-11
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 285000.0,
+      "t_bulkP_s": 3.138755290825673e-05,
+      "value": 2.620813843915674e-11
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 300000.0,
+      "t_bulkP_s": 3.138755290825673e-05,
+      "value": 3.218127575969757e-11
+     }
+    ]
+   },
+   "d_minus_h_floor": {
+    "worst": {
+     "quantity": "A0 pre x=100",
+     "frequency_hz": 300000.0,
+     "t_first_defect_s": 1.8946372610424396e-05,
+     "value": 3.2690382693476734e-10
+    },
+    "pass_": true,
+    "rows": [
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 50000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 7.18082505984471e-12
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 100000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 1.754871576058528e-11
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 150000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 5.6952595118752595e-11
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 200000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 1.0765406914850204e-10
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 250000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 1.820929687482083e-10
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 270000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 2.1805325088745294e-10
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 285000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 2.4708560209992094e-10
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 300000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 2.7874568513465043e-10
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 50000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 8.065147347019072e-13
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 100000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 7.336262063302675e-12
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 150000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 2.8695029790197815e-11
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 200000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 7.574723010329263e-11
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 250000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 1.661245997136016e-10
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 270000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 2.1996982371191832e-10
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 285000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 2.691906251722278e-10
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 300000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 3.2690382693476734e-10
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 50000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 2.230318358095427e-14
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 100000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 7.402532448606386e-14
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 150000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 2.0923533331640042e-13
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 200000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 5.20097529401863e-13
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 250000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 9.955285237095995e-13
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 270000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 1.1519810472727186e-12
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 285000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 1.2708527074106529e-12
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 300000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 1.396956315100677e-12
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 50000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 1.2017964830003137e-15
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 100000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 4.6748732032993e-15
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 150000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 1.800339941223156e-14
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 200000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 5.412502309363293e-14
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 250000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 1.1357083240893378e-13
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 270000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 1.4875435000589597e-13
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 285000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 1.8093811320487252e-13
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 300000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 2.1943063011855643e-13
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 50000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 2.7206841217707353e-13
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 100000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 1.3174873149050853e-12
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 150000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 2.838608682514559e-12
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 200000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 5.1626279401737606e-12
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 250000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 9.545528676059019e-12
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 270000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 1.171807316738358e-11
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 285000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 1.3517277313892367e-11
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 300000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 1.5434487222520284e-11
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 50000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 5.267890777533947e-14
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 100000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 7.025886615157119e-13
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 150000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 2.4811541195260828e-12
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 200000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 6.385343602714694e-12
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 250000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 1.434970440790474e-11
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 270000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 1.8904144598684236e-11
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 285000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 2.3052294587012567e-11
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 300000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 2.7997223347422455e-11
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 50000.0,
+      "t_first_defect_s": 2.6508658673812678e-05,
+      "value": 1.6301270334077214e-15
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 100000.0,
+      "t_first_defect_s": 2.6508658673812678e-05,
+      "value": 1.7650247218970428e-14
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 150000.0,
+      "t_first_defect_s": 2.6508658673812678e-05,
+      "value": 2.8100149675650274e-14
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 200000.0,
+      "t_first_defect_s": 2.6508658673812678e-05,
+      "value": 6.119458502570026e-14
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 250000.0,
+      "t_first_defect_s": 2.6508658673812678e-05,
+      "value": 1.4318007475273825e-13
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 270000.0,
+      "t_first_defect_s": 2.6508658673812678e-05,
+      "value": 1.9708363888415742e-13
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 285000.0,
+      "t_first_defect_s": 2.6508658673812678e-05,
+      "value": 2.427333576403551e-13
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 300000.0,
+      "t_first_defect_s": 2.6508658673812678e-05,
+      "value": 2.9800605605495406e-13
+     }
+    ]
+   }
+  },
+  "best": {
+   "causality": {
+    "worst": {
+     "quantity": "S0 pre x=100",
+     "frequency_hz": 300000.0,
+     "t_bulkP_s": 7.56228606338828e-06,
+     "value": 1.737018375454591e-08
+    },
+    "pass_": true,
+    "rows": [
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 50000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 4.443358078755518e-10
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 100000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 1.0896532648958476e-09
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 150000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 3.5353918571733648e-09
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 200000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 6.6893018814764605e-09
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 250000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 1.1327532409536913e-08
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 270000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 1.3572484677303127e-08
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 285000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 1.5388229309068163e-08
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 300000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 1.737018375454591e-08
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 50000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 4.0022803717547726e-11
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 100000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 3.640864245699324e-10
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 150000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 1.4241392078815754e-09
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 200000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 3.760279549459819e-09
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 250000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 8.252267517355354e-09
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 270000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 1.093128209761523e-08
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 285000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 1.3381898396972838e-08
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 300000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 1.625718504963832e-08
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 50000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 1.4297050528653e-12
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 100000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 4.9444894078845036e-12
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 150000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 1.4565160567672663e-11
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 200000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 3.556031392371333e-11
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 250000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 6.575853158795639e-11
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 270000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 7.547848285515866e-11
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 285000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 8.300441631765438e-11
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 300000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 9.115904076024326e-11
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 50000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 7.104672355005123e-13
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 100000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 4.265727782602945e-12
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 150000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 1.7149336916199207e-11
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 200000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 5.359697408186735e-11
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 250000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 1.1610600861444616e-10
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 270000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 1.5382671426586296e-10
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 285000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 1.8846652731546643e-10
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 300000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 2.2951572647976858e-10
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 50000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 7.376667152792573e-12
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 100000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 3.590464374947843e-11
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 150000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 7.771385080645623e-11
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 200000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 1.4197386142889977e-10
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 250000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 2.63756255233267e-10
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 270000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 3.2444816439530465e-10
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 285000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 3.748519173800606e-10
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 300000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 4.2864306523070495e-10
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 50000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 4.191944926722172e-12
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 100000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 5.594563330477641e-11
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 150000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 1.9750854578177024e-10
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 200000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 5.08415647533017e-10
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 250000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 1.1432854020561804e-09
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 270000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 1.506584371523884e-09
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 285000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 1.837541261786648e-09
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 300000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 2.232138788573599e-09
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 50000.0,
+      "t_bulkP_s": 3.138755290825673e-05,
+      "value": 2.376564680577958e-13
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 100000.0,
+      "t_bulkP_s": 3.138755290825673e-05,
+      "value": 2.552124633055568e-12
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 150000.0,
+      "t_bulkP_s": 3.138755290825673e-05,
+      "value": 3.4030752133040944e-12
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 200000.0,
+      "t_bulkP_s": 3.138755290825673e-05,
+      "value": 5.750360695186911e-12
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 250000.0,
+      "t_bulkP_s": 3.138755290825673e-05,
+      "value": 1.3140194817105036e-11
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 270000.0,
+      "t_bulkP_s": 3.138755290825673e-05,
+      "value": 1.7875165567866788e-11
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 285000.0,
+      "t_bulkP_s": 3.138755290825673e-05,
+      "value": 2.1676187110192564e-11
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 300000.0,
+      "t_bulkP_s": 3.138755290825673e-05,
+      "value": 2.757054801102486e-11
+     }
+    ]
+   },
+   "d_minus_h_floor": {
+    "worst": {
+     "quantity": "S0 pre x=100",
+     "frequency_hz": 300000.0,
+     "t_first_defect_s": 1.8946372610424396e-05,
+     "value": 5.824416311743274e-08
+    },
+    "pass_": true,
+    "rows": [
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 50000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 6.960270082138308e-09
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 100000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 2.3373247280330262e-08
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 150000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 1.8651385062916376e-08
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 200000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 2.028672028608825e-08
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 250000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 3.2735356395035596e-08
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 270000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 3.451881609714934e-08
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 285000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 5.138893215900398e-08
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 300000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 5.824416311743274e-08
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 50000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 3.13588067047363e-09
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 100000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 7.126611491124513e-09
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 150000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 1.2354889828159213e-08
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 200000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 1.3919217021321697e-08
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 250000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 2.6341723632979744e-08
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 270000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 3.0375904731686935e-08
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 285000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 4.753973095983584e-08
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 300000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 5.191511267530673e-08
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 50000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 2.3992500843499363e-14
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 100000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 7.870818560374267e-14
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 150000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 2.2208680884450196e-13
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 200000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 5.521032474941627e-13
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 250000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 1.0565613446692847e-12
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 270000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 1.2225800676826057e-12
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 285000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 1.3485253518871979e-12
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 300000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 1.4821963126501456e-12
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 50000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 1.0472790431958642e-15
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 100000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 4.406807696608452e-15
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 150000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 1.819795088631378e-14
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 200000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 5.459979477660709e-14
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 250000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 1.1458261592098313e-13
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 270000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 1.502634412083225e-13
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 285000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 1.829064939060847e-13
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 300000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 2.2158792342577933e-13
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 50000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 2.6722893212423903e-13
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 100000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 1.296086451181268e-12
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 150000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 2.7923168297238497e-12
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 200000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 5.0742500764625476e-12
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 250000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 9.362864537816403e-12
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 270000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 1.148102663740453e-11
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 285000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 1.3232217979674082e-11
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 300000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 1.5094102966006738e-11
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 50000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 5.620918428261892e-14
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 100000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 7.493291613560554e-13
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 150000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 2.6378009049210514e-12
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 200000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 6.773035197031025e-12
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 250000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 1.520300739895994e-11
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 270000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 2.0023374365576008e-11
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 285000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 2.4413692516935678e-11
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 300000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 2.964777053624202e-11
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 50000.0,
+      "t_first_defect_s": 2.6508658673812678e-05,
+      "value": 2.1370867729461257e-15
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 100000.0,
+      "t_first_defect_s": 2.6508658673812678e-05,
+      "value": 2.311689299792452e-14
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 150000.0,
+      "t_first_defect_s": 2.6508658673812678e-05,
+      "value": 3.672740147316155e-14
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 200000.0,
+      "t_first_defect_s": 2.6508658673812678e-05,
+      "value": 7.856609311646683e-14
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 250000.0,
+      "t_first_defect_s": 2.6508658673812678e-05,
+      "value": 1.8718732877868294e-13
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 270000.0,
+      "t_first_defect_s": 2.6508658673812678e-05,
+      "value": 2.5904918060158973e-13
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 285000.0,
+      "t_first_defect_s": 2.6508658673812678e-05,
+      "value": 3.2034543830510123e-13
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 300000.0,
+      "t_first_defect_s": 2.6508658673812678e-05,
+      "value": 3.9438056380767794e-13
+     }
+    ]
+   }
+  },
+  "best_without_e2": {
+   "causality": {
+    "worst": {
+     "quantity": "S0 pre x=100",
+     "frequency_hz": 300000.0,
+     "t_bulkP_s": 7.56228606338828e-06,
+     "value": 1.7689449351540618e-08
+    },
+    "pass_": true,
+    "rows": [
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 50000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 4.5200019537612283e-10
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 100000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 1.1086046303829154e-09
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 150000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 3.5976533807647426e-09
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 200000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 6.8090338471491245e-09
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 250000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 1.1533161439827453e-08
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 270000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 1.3820320445412654e-08
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 285000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 1.5669919158116264e-08
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 300000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 1.7689449351540618e-08
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 50000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 3.7188384409265975e-11
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 100000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 3.384323548356952e-10
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 150000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 1.3245194500510192e-09
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 200000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 3.499347150278518e-09
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 250000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 7.683874128343374e-09
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 270000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 1.0180378162582497e-08
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 285000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 1.2464266534572775e-08
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 300000.0,
+      "t_bulkP_s": 7.56228606338828e-06,
+      "value": 1.514415880221118e-08
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 50000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 1.5073283978083857e-12
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 100000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 5.160177652079973e-12
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 150000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 1.475483047399612e-11
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 200000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 3.60137303432476e-11
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 250000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 6.633302828188596e-11
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 270000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 7.562397352340972e-11
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 285000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 8.284543515434443e-11
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 300000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 9.175450316140748e-11
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 50000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 7.122188037356348e-13
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 100000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 4.519294814985593e-12
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 150000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 1.8972335025528798e-11
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 200000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 5.799305686311354e-11
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 250000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 1.2112581551198568e-10
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 270000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 1.579346045696384e-10
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 285000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 1.91391120724521e-10
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 300000.0,
+      "t_bulkP_s": 2.3825266844868454e-05,
+      "value": 2.3093223328966026e-10
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 50000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 6.894277444000322e-12
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 100000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 3.329010122986788e-11
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 150000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 7.162447417741072e-11
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 200000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 1.3141341566906235e-10
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 250000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 2.4513427690467945e-10
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 270000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 3.018834331971282e-10
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 285000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 3.4898541628963594e-10
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 300000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 3.992419598301786e-10
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 50000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 4.099506110035599e-12
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 100000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 5.482895681275013e-11
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 150000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 1.9398762119107165e-10
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 200000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 4.999401625187317e-10
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 250000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 1.1241589848108438e-09
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 270000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 1.481011516319253e-09
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 285000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 1.805949730145405e-09
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 300000.0,
+      "t_bulkP_s": 1.6015846943438557e-05,
+      "value": 2.1932304639383945e-09
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 50000.0,
+      "t_bulkP_s": 3.138755290825673e-05,
+      "value": 4.518813917211356e-13
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 100000.0,
+      "t_bulkP_s": 3.138755290825673e-05,
+      "value": 3.5598279337726872e-12
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 150000.0,
+      "t_bulkP_s": 3.138755290825673e-05,
+      "value": 3.4197865252465502e-12
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 200000.0,
+      "t_bulkP_s": 3.138755290825673e-05,
+      "value": 6.43996636810689e-12
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 250000.0,
+      "t_bulkP_s": 3.138755290825673e-05,
+      "value": 1.470589977961085e-11
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 270000.0,
+      "t_bulkP_s": 3.138755290825673e-05,
+      "value": 1.8934179520093893e-11
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 285000.0,
+      "t_bulkP_s": 3.138755290825673e-05,
+      "value": 2.214150347981837e-11
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 300000.0,
+      "t_bulkP_s": 3.138755290825673e-05,
+      "value": 2.781632469774824e-11
+     }
+    ]
+   },
+   "d_minus_h_floor": {
+    "worst": {
+     "quantity": "S0 pre x=100",
+     "frequency_hz": 150000.0,
+     "t_first_defect_s": 1.8946372610424396e-05,
+     "value": 4.70254767929991e-08
+    },
+    "pass_": true,
+    "rows": [
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 50000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 8.423178667495805e-09
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 100000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 1.580711024868377e-08
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 150000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 4.70254767929991e-08
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 200000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 3.1997359364009726e-08
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 250000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 1.6002201007414967e-08
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 270000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 1.496632874311365e-08
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 285000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 1.6822444809782072e-08
+     },
+     {
+      "quantity": "S0 pre x=100",
+      "frequency_hz": 300000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 2.5955123687677147e-08
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 50000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 1.4969071571304713e-09
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 100000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 1.490318568073289e-09
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 150000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 1.135399118878259e-09
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 200000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 6.2835015711055135e-09
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 250000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 1.682223439748669e-08
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 270000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 1.582707125768855e-08
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 285000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 1.356997310906976e-08
+     },
+     {
+      "quantity": "A0 pre x=100",
+      "frequency_hz": 300000.0,
+      "t_first_defect_s": 1.8946372610424396e-05,
+      "value": 1.584863314779065e-08
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 50000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 2.58317359753386e-14
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 100000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 8.587789597095448e-14
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 150000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 2.4219562362341396e-13
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 200000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 6.023454398020715e-13
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 250000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 1.1529086368163958e-12
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 270000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 1.3340191711389317e-12
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 285000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 1.4715115307005674e-12
+     },
+     {
+      "quantity": "S0 post x=200",
+      "frequency_hz": 300000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 1.6175062404377343e-12
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 50000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 1.0301110843732061e-15
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 100000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 5.569643684486793e-15
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 150000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 2.1825739469331206e-14
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 200000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 6.571191907732381e-14
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 250000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 1.379399947269425e-13
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 270000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 1.809336551141808e-13
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 285000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 2.2019431010698124e-13
+     },
+     {
+      "quantity": "A0 post x=200",
+      "frequency_hz": 300000.0,
+      "t_first_defect_s": 1.8946372610424402e-05,
+      "value": 2.6684348302464804e-13
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 50000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 2.819869604319385e-13
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 100000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 1.3625814937556583e-12
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 150000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 2.9157225270073855e-12
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 200000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 5.25162411726714e-12
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 250000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 9.597940008027133e-12
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 270000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 1.1725908240656587e-11
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 285000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 1.3478377163636522e-11
+     },
+     {
+      "quantity": "S0 side x=150 y=20",
+      "frequency_hz": 300000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 1.5336813094792773e-11
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 50000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 5.3922421187408926e-14
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 100000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 7.184374161402479e-13
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 150000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 2.5288216765085778e-12
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 200000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 6.479124188519282e-12
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 250000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 1.4581213216647028e-11
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 270000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 1.9236914345670973e-11
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 285000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 2.348331512018859e-11
+     },
+     {
+      "quantity": "A0 side x=150 y=20",
+      "frequency_hz": 300000.0,
+      "t_first_defect_s": 1.4067478375980348e-05,
+      "value": 2.8550572283225748e-11
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 50000.0,
+      "t_first_defect_s": 2.6508658673812678e-05,
+      "value": 2.4943521622719577e-15
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 100000.0,
+      "t_first_defect_s": 2.6508658673812678e-05,
+      "value": 2.6546078907041287e-14
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 150000.0,
+      "t_first_defect_s": 2.6508658673812678e-05,
+      "value": 4.198285536544806e-14
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 200000.0,
+      "t_first_defect_s": 2.6508658673812678e-05,
+      "value": 9.082763674141727e-14
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 250000.0,
+      "t_first_defect_s": 2.6508658673812678e-05,
+      "value": 2.1266496700412436e-13
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 270000.0,
+      "t_first_defect_s": 2.6508658673812678e-05,
+      "value": 2.9346162322719904e-13
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 285000.0,
+      "t_first_defect_s": 2.6508658673812678e-05,
+      "value": 3.622773233883252e-13
+     },
+     {
+      "quantity": "receiver voltage",
+      "frequency_hz": 300000.0,
+      "t_first_defect_s": 2.6508658673812678e-05,
+      "value": 4.4546141871253303e-13
+     }
+    ]
+   }
+  }
+ },
+ "bond": {
+  "ref": [
+   {
+    "frequency_hz": 50000.0,
+    "envelope_ratio": 0.6921270544488818
+   },
+   {
+    "frequency_hz": 100000.0,
+    "envelope_ratio": 0.7147655868904421
+   },
+   {
+    "frequency_hz": 150000.0,
+    "envelope_ratio": 0.7548694440593104
+   },
+   {
+    "frequency_hz": 200000.0,
+    "envelope_ratio": 0.8415390118554871
+   },
+   {
+    "frequency_hz": 250000.0,
+    "envelope_ratio": 0.9880571213241127
+   },
+   {
+    "frequency_hz": 270000.0,
+    "envelope_ratio": 1.0751331830571975
+   },
+   {
+    "frequency_hz": 285000.0,
+    "envelope_ratio": 1.126351589332682
+   },
+   {
+    "frequency_hz": 300000.0,
+    "envelope_ratio": 1.2038287935082632
+   }
+  ],
+  "best": [
+   {
+    "frequency_hz": 50000.0,
+    "envelope_ratio": 0.6921355973994812
+   },
+   {
+    "frequency_hz": 100000.0,
+    "envelope_ratio": 0.7147651258195281
+   },
+   {
+    "frequency_hz": 150000.0,
+    "envelope_ratio": 0.7548692432093369
+   },
+   {
+    "frequency_hz": 200000.0,
+    "envelope_ratio": 0.8415371398855821
+   },
+   {
+    "frequency_hz": 250000.0,
+    "envelope_ratio": 0.988054012361227
+   },
+   {
+    "frequency_hz": 270000.0,
+    "envelope_ratio": 1.0751205290278611
+   },
+   {
+    "frequency_hz": 285000.0,
+    "envelope_ratio": 1.126340875186831
+   },
+   {
+    "frequency_hz": 300000.0,
+    "envelope_ratio": 1.2038477948485093
+   }
+  ],
+  "max_relative_change": 1.5784088525316875e-05,
+  "pass_": true
+ },
+ "datasheet": {
+  "material": {
+   "selection": "sm412-fitted",
+   "file": "configs\\pzt\\sm412-fitted.json",
+   "id": "SM412-fitted-from-NCE51-v2-inplane",
+   "density_kg_m3": 7800.0
+  },
+  "consistent": {
+   "free_capacitance_nf": 3.151928985198377,
+   "radial_resonance_khz": 296.94782279888244,
+   "radial_antiresonance_khz": 369.55919870427675,
+   "k_eff": 0.5952791629149383
+  },
+  "lumped": {
+   "free_capacitance_nf": 3.151928985198377,
+   "radial_resonance_khz": 296.94782560694546,
+   "radial_antiresonance_khz": 369.5591976495784,
+   "k_eff": 0.595279149563066
+  },
+  "kp_note": "kp = sqrt(2 d31^2 / ((s11 + s12) eps33T)) is a material constant (no mass, no FE): unchanged by every option"
+ },
+ "repeatability": {
+  "best": {
+   "disp": {
+    "identical": true,
+    "max_rel_to_peak": 0.0
+   },
+   "volt": {
+    "identical": true,
+    "max_rel_to_peak": 0.0
+   },
+   "max_rel": 0.0,
+   "flag_above_1e-9": false
+  },
+  "best_without_e2": {
+   "disp": {
+    "identical": true,
+    "max_rel_to_peak": 0.0
+   },
+   "volt": {
+    "identical": true,
+    "max_rel_to_peak": 0.0
+   },
+   "max_rel": 0.0,
+   "flag_above_1e-9": false
+  }
+ }
+}

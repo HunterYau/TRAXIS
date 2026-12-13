@@ -1,0 +1,169 @@
+{
+ "model": "Step 4 ETA projections. Model (round 1, docs/q5-speedup-tests.md): T_step = B_cfg (bodies, fixed) + p_cfg x plate DOFs,\n    calibrated on the 30.71 ms/step full-plate reference. Round 2: the plate part p is unchanged by i, g, h (body-side methods);\n    the body part B is reduced by the measured layout saving (a+b+c+d -> stack); 8-PZT bodies scale by the measured engine\n    16-half / 2-half ratio (+ the full-size condensation blocks); H100 = round-1 roofline for the plate, body bandwidth part\n    scaled, body latency unchanged, no CPU enqueue floor with CUDA graphs. Labels: MEASURED / PROJECTED.",
+ "labels": "layout ms/step MEASURED; full plate (unless Step 3B), 8-PZT and H100 PROJECTED",
+ "reference": {
+  "layout_ms": 11.83742802003628,
+  "full_ms_3060": 30.71,
+  "full_min_3060": 38.84405533333334,
+  "full_label": "MEASURED (C-D/C-H)",
+  "pzt8_min_3060": 129.30945251431865,
+  "full_min_h100": 5.20508017531803,
+  "pzt8_min_h100": 16.237995648609733
+ },
+ "rows": {
+  "a+b+c+d": {
+   "layout_ms_per_step": 3.292538236404402,
+   "layout_label": "round 1, measured",
+   "layout_speedup_vs_ref": 3.595228717210974,
+   "body_ms_2half": 2.5637019299385497,
+   "body_ms_8pzt": 12.971615820763517,
+   "full_ms_3060": 7.233599973269165,
+   "full_min_3060": 9.149539486189058,
+   "pzt8_ms_3060": 22.401854669425653,
+   "pzt8_min_3060": 28.335359242867526,
+   "full_ms_h100": 2.003922936217406,
+   "full_min_h100": 2.5346953245901895,
+   "pzt8_ms_h100": 4.172426115598624,
+   "pzt8_min_h100": 5.277562712750179,
+   "label": "PROJECTED"
+  },
+  "+i": {
+   "layout_ms_per_step": 2.6799450291392457,
+   "layout_label": "measured",
+   "layout_speedup_vs_ref": 4.417041353955781,
+   "body_ms_2half": 1.9511087226733934,
+   "body_ms_8pzt": 12.004341596499353,
+   "full_ms_3060": 6.621006766004008,
+   "full_min_3060": 8.374690758092935,
+   "pzt8_ms_3060": 21.434580445161494,
+   "pzt8_min_3060": 27.11188631906993,
+   "full_ms_h100": 1.6978246856309935,
+   "full_min_h100": 2.147521850698456,
+   "pzt8_ms_h100": 3.970332948986263,
+   "pzt8_min_h100": 5.021941802741091,
+   "label": "PROJECTED"
+  },
+  "+i+g": {
+   "layout_ms_per_step": 2.5647723720067237,
+   "layout_label": "measured",
+   "layout_speedup_vs_ref": 4.615391271847827,
+   "body_ms_2half": 1.8359360655408716,
+   "body_ms_8pzt": 11.889168939366831,
+   "full_ms_3060": 6.505834108871487,
+   "full_min_3060": 8.22901270317458,
+   "pzt8_ms_3060": 21.31940778802897,
+   "pzt8_min_3060": 26.966208264151575,
+   "full_ms_h100": 1.640275649099816,
+   "full_min_h100": 2.0747299926913874,
+   "pzt8_ms_h100": 3.9462698587030736,
+   "pzt8_min_h100": 4.991505201944894,
+   "label": "PROJECTED"
+  },
+  "+i+g+h2": {
+   "layout_ms_per_step": 2.3138244161196435,
+   "layout_label": "measured, per transmitter",
+   "layout_speedup_vs_ref": 5.115957778632149,
+   "label": "per-transmitter throughput, layout MEASURED"
+  },
+  "+i+g+h4": {
+   "layout_ms_per_step": 2.190985197491499,
+   "layout_label": "measured, per transmitter",
+   "layout_speedup_vs_ref": 5.402787765791014,
+   "label": "per-transmitter throughput, layout MEASURED"
+  },
+  "+i+g+h8": {
+   "layout_ms_per_step": 2.105618531175343,
+   "layout_label": "measured, per transmitter",
+   "layout_speedup_vs_ref": 5.6218293317492325,
+   "label": "per-transmitter throughput, layout MEASURED"
+  },
+  "+i+g+e2(ME4 2x)": {
+   "layout_ms_per_step": 2.2089054842774347,
+   "layout_label": "measured, per dt0 of simulated time",
+   "layout_speedup_vs_ref": 5.358956326693387,
+   "full_min_3060": 7.087222043026341,
+   "full_min_h100": 1.7868573871392563,
+   "pzt8_min_3060": 23.22459722936213,
+   "pzt8_min_h100": 4.298924667045077,
+   "note": "measured layout cost ratio vs +i+g per unit simulated time: x0.861 (applied to every projection)",
+   "label": "PROJECTED"
+  }
+ },
+ "batching_layout_3060": {
+  "B": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "ms_per_step": [
+   2.5602588242700812,
+   4.627648832239287,
+   8.763940789965996,
+   16.844948249402744
+  ],
+  "ms_per_transmitter": [
+   2.5602588242700812,
+   2.3138244161196435,
+   2.190985197491499,
+   2.105618531175343
+  ],
+  "fit_fixed_ms": 0.5501229086271284,
+  "fit_per_member_ms": 2.039753670757973,
+  "label": "MEASURED (fit)"
+ },
+ "dft": {
+  "layout_overhead_ms": 0.5802498679175271,
+  "layout_overhead_fraction": 0.22663719090313214,
+  "layout_surface_dofs": 237888,
+  "bins": 8,
+  "accumulator_bytes_layout": 30449664,
+  "s_per_dofbin": 3.0489656262481033e-10,
+  "label": "MEASURED (layout)",
+  "pzt8_top_dofs_est": 3077976.0,
+  "pzt8_overhead_ms_3060": 7.507714417933306,
+  "pzt8_overhead_ms_h100": 1.0309100394774091,
+  "pzt8_accumulator_gb_per_member": 0.393980928,
+  "note": "8-PZT top-surface DOFs = plate DOFs / 3 / 11 node layers x 3 components (PROJECTED); u_z-only maps would cost 1/3"
+ },
+ "h100_batched": {
+  "beta_marginal_body": 0.8307900418718522,
+  "B8_ms_per_step": 36.87520342117338,
+  "B8_min_per_run": 46.64221563399484,
+  "B8_min_per_transmitter": 5.830276954249355,
+  "B1_with_dft_min": 6.295468947211887,
+  "eight_sequential_B1_min": 50.3637515776951,
+  "hours_per_variant": 0.7773702605665807,
+  "hours": {
+   "1": 0.7773702605665807,
+   "3": 2.3321107816997424,
+   "5": 3.8868513028329037
+  },
+  "hours_sequential": {
+   "1": 0.8393958596282516,
+   "3": 2.518187578884755,
+   "5": 4.196979298141258
+  },
+  "label": "PROJECTED",
+  "note": "one plate variant = one set of healthy wave maps = 8 transmitters (B = 8, one run), 350 us, DFT of the top surface at 8 frequencies; plate work scales x B (no reuse assumed), body latency shared, body bandwidth x (1 + 7 beta)"
+ },
+ "h100_batched_me4": {
+  "B8_ms_per_dt0": 28.779386235450282,
+  "B8_min_per_run": 36.40208633634654,
+  "B8_min_per_transmitter": 4.550260792043318,
+  "hours": {
+   "1": 0.606701438939109,
+   "3": 1.8201043168173272,
+   "5": 3.0335071946955456
+  },
+  "layout_ratio": 0.8612481592466421,
+  "label": "PROJECTED"
+ },
+ "memory_8pzt": {
+  "abcd_gb": 5.15,
+  "dense_inverse_gb": 0.420742144,
+  "best_gb": 5.5707421440000005,
+  "label": "PROJECTED",
+  "note": "+ ~0.9 GB display on the 3060 Ti"
+ }
+}
