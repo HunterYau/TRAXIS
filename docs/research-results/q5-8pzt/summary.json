@@ -1,0 +1,141 @@
+{
+ "stage_b_record_us": 450,
+ "cuts_us": [
+  350,
+  400,
+  450
+ ],
+ "recommended_L_us": 400,
+ "projection_model": {
+  "ms_per_dt0_measured": 6.6783998005,
+  "dofs_measured": 16780000.0,
+  "e2_full_ms": 5.603,
+  "e2_8pzt_ms": 18.36,
+  "n_8pzt_proj": 33860000.0,
+  "plate_fraction": 0.442,
+  "body_fraction": 0.558
+ },
+ "projections": {
+  "gpu": {
+   "check_3a_passed": true,
+   "dofs": 33607569,
+   "body_factor": 1.0,
+   "note": null,
+   "ms_per_dt0": 21.81177610506772,
+   "ms_per_dt0_lower_bound": 13.375731949039928,
+   "dt0_s": 4.6118600513066685e-09,
+   "rows": [
+    {
+     "L_us": 350,
+     "dt0_steps": 75892,
+     "me4_steps": 37946,
+     "minutes": 27.58898853609666,
+     "minutes_lower_bound": 16.91851748460897
+    },
+    {
+     "L_us": 400,
+     "dt0_steps": 86733,
+     "me4_steps": 43367,
+     "minutes": 31.530012948680646,
+     "minutes_lower_bound": 19.33528931893467
+    },
+    {
+     "L_us": 450,
+     "dt0_steps": 97575,
+     "me4_steps": 48788,
+     "minutes": 35.47140089086638,
+     "minutes_lower_bound": 21.752284082126184
+    },
+    {
+     "L_us": 500,
+     "dt0_steps": 108417,
+     "me4_steps": 54209,
+     "minutes": 39.41278883305212,
+     "minutes_lower_bound": 24.169278845317695
+    },
+    {
+     "L_us": 600,
+     "dt0_steps": 130100,
+     "me4_steps": 65050,
+     "minutes": 47.295201187821846,
+     "minutes_lower_bound": 29.003045442834907
+    }
+   ]
+  },
+  "gpu-half": {
+   "check_3a_passed": true,
+   "dofs": 16821785,
+   "body_factor": 0.5,
+   "note": null,
+   "ms_per_dt0": 10.911030197938679,
+   "ms_per_dt0_lower_bound": 6.695030130396537,
+   "dt0_s": 4.6118600513066685e-09,
+   "rows": [
+    {
+     "L_us": 350,
+     "dt0_steps": 75892,
+     "me4_steps": 37946,
+     "minutes": 13.800998396366037,
+     "minutes_lower_bound": 8.468320444267567
+    },
+    {
+     "L_us": 400,
+     "dt0_steps": 86733,
+     "me4_steps": 43367,
+     "minutes": 15.772439702630258,
+     "minutes_lower_bound": 9.678000804994715
+    },
+    {
+     "L_us": 450,
+     "dt0_steps": 97575,
+     "me4_steps": 48788,
+     "minutes": 17.744062859397776,
+     "minutes_lower_bound": 10.887792749557368
+    },
+    {
+     "L_us": 500,
+     "dt0_steps": 108417,
+     "me4_steps": 54209,
+     "minutes": 19.715686016165293,
+     "minutes_lower_bound": 12.097584694120021
+    },
+    {
+     "L_us": 600,
+     "dt0_steps": 130100,
+     "me4_steps": 65050,
+     "minutes": 23.658750479197035,
+     "minutes_lower_bound": 14.517056999409826
+    }
+   ]
+  }
+ },
+ "passes": {
+  "symmetry": true,
+  "match": true,
+  "half": true,
+  "sm412_body": true
+ },
+ "check_3a": {
+  "gpu": {
+   "me4_stability_limit_s": 1.1995178883918823e-08,
+   "fraction": 0.9,
+   "allowed_dt_s": 1.079566099552694e-08,
+   "dt_s": 9.223720102613337e-09,
+   "dt_over_limit": 0.7689522758996945,
+   "passed": true,
+   "solver_guard_s": 1.1395419939722881e-08,
+   "solver_guard_passed": true
+  },
+  "gpu-half": {
+   "me4_stability_limit_s": 1.1995836524634171e-08,
+   "fraction": 0.9,
+   "allowed_dt_s": 1.0796252872170755e-08,
+   "dt_s": 9.223720102613337e-09,
+   "dt_over_limit": 0.7689101200797355,
+   "passed": true,
+   "solver_guard_s": 1.1396044698402462e-08,
+   "solver_guard_passed": true
+  }
+ },
+ "process_peak_wset_bytes": 64778240
+}

@@ -1,0 +1,361 @@
+{
+ "frame": "full",
+ "transmitter": "P1",
+ "dofs": {
+  "solver_n": 33607569,
+  "nodes": 11162811,
+  "elements": 81024,
+  "elements_kept": 81024,
+  "plate_dofs": 33488433,
+  "body_dofs": 119136,
+  "total_dofs": 33607569,
+  "fixed_dofs": 0,
+  "free_dofs": 33607569,
+  "inert_nodes": 0
+ },
+ "host": {
+  "scalar_nodes": 11162811,
+  "vector_dofs": 33488433,
+  "elements": 81024,
+  "dropped_elements": 0,
+  "inert_nodes": 0,
+  "min_gll_det": 6.643599052804601e-11,
+  "min_edge_m": 0.0005999999999999894,
+  "max_det_ratio": 2.6123698371390764,
+  "host_dt_s": 6.929945401515826e-09,
+  "mass_kg": 2.143124999999926,
+  "defect": false,
+  "deterministic": true
+ },
+ "hashes": {
+  "mesh_nodes": "cfaf64390fbe442807baff53ec89bd1617e884c3f480605632132f0579231411",
+  "all_elements": "3b40e5b165960acd8723da87df086e49ff6fb5bcf8ad47b665b12810eb4e7f1c",
+  "elements_kept": "4ba7c06a85d651fafeba5705a14d979b970f1ee62d42b3477b942a8910418eca",
+  "recess_elements": "08f450c8d76332adca2fa2afc6b3d9831ed0310b7841dce0255a0471dc081584",
+  "constraints": "1b5769633af5fdfa11278e5423514fd0177d1e4c97229b09cbc3ecb80bf38e6b",
+  "pzt_bodies": "0c56cc4f0cc8418cdaefe00ff4d4b11cceb66d0c7eefcad8031c6eb50680b171",
+  "bond": "07e08e9c722ebaa1cf5b874b2ea963f5ff8933c9a565b857f1e1e89b73d7b8dc",
+  "material": "f48746bb98804a1f2f891de1a1e97bdc6a010c776e0560fe26c765f0d60aa9a5",
+  "source_physical": "ce26d9a1c6997cd077d5ccbd62170ff5dc45da0f280343635bac17973aa477cf",
+  "source_discrete": "4eedad93ee97f90afb86f085a1c8858a6269dec59549a2d00ac1604a35ca6ceb",
+  "damping": "34a1555aa2b8dad0e91583d42929e8ff05d3c1bf808c71240fb53a5a1efec62a",
+  "config": "15cdd0dacc7eb87170e633af4fd3e4b699bfb674e217eac54fb3806c0967fc93"
+ },
+ "config": {
+  "model": "q5-8pzt",
+  "variant": "healthy",
+  "defect": false,
+  "frame": "full",
+  "plate": {
+   "Lx_m": 0.5,
+   "Ly_m": 0.5,
+   "thickness_m": 0.003175,
+   "edges": "free",
+   "material_file": "configs/materials/aluminum-plate.json"
+  },
+  "frame_note": "model = plate coordinates",
+  "pzts": [
+   {
+    "id": "P1",
+    "plate_center_m": [
+     0.04,
+     0.04
+    ],
+    "model_center_m": [
+     0.04,
+     0.04
+    ],
+    "quadrant": "full",
+    "radius_m": 0.0035,
+    "thickness_m": 0.0002,
+    "face": "top",
+    "poling_sign": 1,
+    "electrical": "voltage"
+   },
+   {
+    "id": "P2",
+    "plate_center_m": [
+     0.25,
+     0.04
+    ],
+    "model_center_m": [
+     0.25,
+     0.04
+    ],
+    "quadrant": "full",
+    "radius_m": 0.0035,
+    "thickness_m": 0.0002,
+    "face": "top",
+    "poling_sign": 1,
+    "electrical": "open"
+   },
+   {
+    "id": "P3",
+    "plate_center_m": [
+     0.46,
+     0.04
+    ],
+    "model_center_m": [
+     0.46,
+     0.04
+    ],
+    "quadrant": "full",
+    "radius_m": 0.0035,
+    "thickness_m": 0.0002,
+    "face": "top",
+    "poling_sign": 1,
+    "electrical": "open"
+   },
+   {
+    "id": "P4",
+    "plate_center_m": [
+     0.46,
+     0.25
+    ],
+    "model_center_m": [
+     0.46,
+     0.25
+    ],
+    "quadrant": "full",
+    "radius_m": 0.0035,
+    "thickness_m": 0.0002,
+    "face": "top",
+    "poling_sign": 1,
+    "electrical": "open"
+   },
+   {
+    "id": "P5",
+    "plate_center_m": [
+     0.46,
+     0.46
+    ],
+    "model_center_m": [
+     0.46,
+     0.46
+    ],
+    "quadrant": "full",
+    "radius_m": 0.0035,
+    "thickness_m": 0.0002,
+    "face": "top",
+    "poling_sign": 1,
+    "electrical": "open"
+   },
+   {
+    "id": "P6",
+    "plate_center_m": [
+     0.25,
+     0.46
+    ],
+    "model_center_m": [
+     0.25,
+     0.46
+    ],
+    "quadrant": "full",
+    "radius_m": 0.0035,
+    "thickness_m": 0.0002,
+    "face": "top",
+    "poling_sign": 1,
+    "electrical": "open"
+   },
+   {
+    "id": "P7",
+    "plate_center_m": [
+     0.04,
+     0.46
+    ],
+    "model_center_m": [
+     0.04,
+     0.46
+    ],
+    "quadrant": "full",
+    "radius_m": 0.0035,
+    "thickness_m": 0.0002,
+    "face": "top",
+    "poling_sign": 1,
+    "electrical": "open"
+   },
+   {
+    "id": "P8",
+    "plate_center_m": [
+     0.04,
+     0.25
+    ],
+    "model_center_m": [
+     0.04,
+     0.25
+    ],
+    "quadrant": "full",
+    "radius_m": 0.0035,
+    "thickness_m": 0.0002,
+    "face": "top",
+    "poling_sign": 1,
+    "electrical": "open"
+   }
+  ],
+  "pzt_id_to_position_m": {
+   "P1": [
+    0.04,
+    0.04
+   ],
+   "P2": [
+    0.25,
+    0.04
+   ],
+   "P3": [
+    0.46,
+    0.04
+   ],
+   "P4": [
+    0.46,
+    0.25
+   ],
+   "P5": [
+    0.46,
+    0.46
+   ],
+   "P6": [
+    0.25,
+    0.46
+   ],
+   "P7": [
+    0.04,
+    0.46
+   ],
+   "P8": [
+    0.04,
+    0.25
+   ]
+  },
+  "channel_order": [
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "P5",
+   "P6",
+   "P7",
+   "P8"
+  ],
+  "transmitter": "P1",
+  "pzt_material": "sm412-fitted",
+  "pzt_body_mass": "lumped",
+  "pzt_body": {
+   "order_xy": 5,
+   "z_order": 3
+  },
+  "bond": {
+   "thickness_m": 3e-05,
+   "loss_factor": 0.02,
+   "damper": true,
+   "reference_frequency_hz": 175000.0
+  },
+  "pzt_damper": null,
+  "frame_absorber": null,
+  "recess": null,
+  "interface_z_m": 0.0015,
+  "mesh_parameters": {
+   "h_m": 0.0025,
+   "pzt_patch": {
+    "P": 0.005,
+    "n_in": 2,
+    "n_out": 2,
+    "grade": 1.5
+   },
+   "recess_patch": null,
+   "order": 5
+  },
+  "source": {
+   "actuator": "P1",
+   "waveform": "unit impulse (1 V) at step 0, t = 0",
+   "amplitude_v": 1.0
+  }
+ },
+ "solver": {
+  "body_mass": "lumped",
+  "deterministic_cg": true,
+  "constant_geometry": true,
+  "plate_precision": "auto",
+  "condensed_potential": true,
+  "cuda_graph_steps": 48,
+  "time_scheme": "me4",
+  "me4_multiple": 2,
+  "batched_transmitters": false,
+  "running_dft": false,
+  "legacy_reference": false,
+  "cg_iterations": [
+   50,
+   64
+  ]
+ },
+ "gpu": {
+  "name": "NVIDIA GeForce RTX 3060 Ti",
+  "compute_capability": [
+   8,
+   6
+  ],
+  "total_memory_bytes": 8589410304
+ },
+ "plate_precision": {
+  "used": "fp32",
+  "reason": "auto: NVIDIA GeForce RTX 3060 Ti (compute capability 8.6) has reduced-rate FP64"
+ },
+ "stable_steps_s": {
+  "coupled_cd_s": 6.925419757608247e-09,
+  "engine_cd_s": 6.925419757608247e-09,
+  "me4_limit_s": 1.1395419939722881e-08
+ },
+ "engine_device_bytes": {
+  "plate": 1148865224,
+  "engine_body_work": 15558144,
+  "dense_inverse": 394260736,
+  "state": 1613163312,
+  "body_group": 1143519112
+ },
+ "run_buffer_steps_600us": 65050,
+ "memory": {
+  "device_in_use_before_bytes": 1102577664,
+  "device_used_after_build_and_buffers_bytes": 6129451008,
+  "model_device_bytes": 5026873344,
+  "peak_device_used_bytes": 6129451008,
+  "peak_model_device_bytes": 5026873344,
+  "peak_cupy_pool_bytes": 4990271488,
+  "peak_rss_bytes": 9195696128,
+  "process_lifetime_peak_bytes": 9241870336,
+  "total_device_bytes": 8589410304
+ },
+ "timing": {
+  "cpu_build_s": 28.10238000000004,
+  "gpu_build_s": 28.872067199999947,
+  "stable_steps_s": 53.27185110000005,
+  "total_s": 110.73066140000003
+ },
+ "receivers_engine_order": [
+  "P2",
+  "P3",
+  "P4",
+  "P5",
+  "P6",
+  "P7",
+  "P8",
+  "P1"
+ ],
+ "channel_order": "P1..P8 (reorder the engine volt columns by receivers_engine_order)",
+ "dt0": {
+  "dt0_cdch_s": 4.6118600513066685e-09,
+  "me4_dt_at_cdch_dt0_s": 9.223720102613337e-09,
+  "me4_limit_s": 1.1395419939722881e-08,
+  "cdch_dt0_allowed": true,
+  "max_dt0_for_me4x2_s": 5.6977099698614405e-09,
+  "check_3a": {
+   "me4_stability_limit_s": 1.1995178883918823e-08,
+   "fraction": 0.9,
+   "allowed_dt_s": 1.079566099552694e-08,
+   "dt_s": 9.223720102613337e-09,
+   "dt_over_limit": 0.7689522758996945,
+   "passed": true,
+   "solver_guard_s": 1.1395419939722881e-08,
+   "solver_guard_passed": true
+  }
+ },
+ "process_peak_wset_bytes": 9241870336
+}

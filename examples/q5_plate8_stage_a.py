@@ -339,8 +339,10 @@ def stage_gpu(frame='full', transmitter='P1'):
         t_stab = time.perf_counter()-t0
         # allocate the run's buffers exactly as Engine.run does (no probes, no DFT), at the longest record considered (600 us), no step taken
         steps = math.ceil(600e-6/(2*DT0_CDCH)); n = eng.n
+        g_ = eng.g; damped = g_.C is not None
+        if damped: g_.set_damping_dt(2*DT0_CDCH)     # as Engine.run (sets it_c and the damping operators for the ME4 dt)
         bufs = dict(c=cp.asarray(solver.slab.eta*0.), sig=cp.zeros(steps+1), disp=cp.zeros(steps*3), volt=cp.zeros(steps*eng.nbody),
-                    state=[cp.zeros((1, n)) for _ in range(4)], S=cp.zeros((1, 2*eng.g.it_c+4)) if eng.g.C is not None else None)
+                    state=[cp.zeros((1, n)) for _ in range(4)], S=cp.zeros((1, 2*(g_.it_c if damped else g_.it_m)+4)))
         cp.cuda.Device().synchronize(); dev = eng.device_bytes(); time.sleep(.3)
         free1, _ = cp.cuda.runtime.memGetInfo(); used_after = total-free1
     pk = mon.peaks()
@@ -493,7 +495,8 @@ def stage_summary():
                        **projection(g['dofs']['total_dofs'], bf, DT0_CDCH))
     summ = dict(stage_b_record_us=STAGE_B_L_US, cuts_us=CUTS_US, recommended_L_us=out['record']['rule']['chosen_L_us'] if out['record'] else None,
                 projection_model=PROJ, projections=proj,
-                passes={n: (out[n] or {}).get('pass_', (out[n] or {}).get('passed')) for n in ('symmetry', 'match', 'half', 'sm412_body')},
+                passes=dict(symmetry=(out['symmetry'] or {}).get('pass_'), match=(out['match'] or {}).get('pass_'),
+                            half=((out['half'] or {}).get('half_model') or {}).get('pass_'), sm412_body=(out['sm412_body'] or {}).get('passed')),
                 check_3a={n: out[n]['dt0']['check_3a'] for n in ('gpu', 'gpu-half') if out[n]})
     _save('summary', summ); print(json.dumps(summ, indent=1, default=str)[:6000], flush=True)
 

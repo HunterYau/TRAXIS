@@ -1,0 +1,307 @@
+{
+ "frame": "half-x250",
+ "transmitter": "P2",
+ "dofs": {
+  "solver_n": 16821785,
+  "nodes": 5587351,
+  "elements": 40512,
+  "elements_kept": 40512,
+  "plate_dofs": 16762053,
+  "body_dofs": 59732,
+  "total_dofs": 16821785,
+  "fixed_dofs": 11891,
+  "free_dofs": 16809894,
+  "inert_nodes": 0
+ },
+ "host": {
+  "scalar_nodes": 5587351,
+  "vector_dofs": 16762053,
+  "elements": 40512,
+  "dropped_elements": 0,
+  "inert_nodes": 0,
+  "min_gll_det": 6.64359905281959e-11,
+  "min_edge_m": 0.0005999999999999894,
+  "max_det_ratio": 2.6123698371331456,
+  "host_dt_s": 6.929871649618361e-09,
+  "mass_kg": 1.0715624999999727,
+  "defect": false,
+  "deterministic": true
+ },
+ "hashes": {
+  "mesh_nodes": "eb2224980f68a1e1979da1db8468811f8c1834cde1d74b283bef771517f01a80",
+  "all_elements": "99234b23f18fe80e3019bcc0635cd77ad89bc904e2817d6e53a54b6f7ceff252",
+  "elements_kept": "c7b0dcef3376ce130bf0b80236c978a7a207ed3a8279c55e4d183cf90e8c1111",
+  "recess_elements": "f9b8d22d5f972221245d1ef9fbe7cb5890f46382c9bbf1f0298fdadfd87e85f5",
+  "constraints": "73103646afc99d58c57e37346cd3012f1be4ee7731511e6a9e3f060d04781431",
+  "pzt_bodies": "9fa4f42276f4bc80004e21309ee2b105b3fbaa27e74bbb7d6c99af0f1ceadde9",
+  "bond": "07e08e9c722ebaa1cf5b874b2ea963f5ff8933c9a565b857f1e1e89b73d7b8dc",
+  "material": "f48746bb98804a1f2f891de1a1e97bdc6a010c776e0560fe26c765f0d60aa9a5",
+  "source_physical": "42ad6a07806db28f9b916665a8b4a17c9f0b24ab3c2a462f0e8dd00d6a8c8af9",
+  "source_discrete": "63437651f4ce6ad6bf19084c7cb344b62143353f527d8f9680ed8a4bdd4b6a6c",
+  "damping": "c8f72646dd007968dc87e26ad5f372e2b4955618c677edb3d88900640c6336e5",
+  "config": "24d8be10298ca7562f85d94f81d3c62edaef3e1123c3c0d5894fe504e7b2a332"
+ },
+ "config": {
+  "model": "q5-8pzt",
+  "variant": "healthy",
+  "defect": false,
+  "frame": "half-x250",
+  "plate": {
+   "Lx_m": 0.5,
+   "Ly_m": 0.5,
+   "thickness_m": 0.003175,
+   "edges": "free",
+   "material_file": "configs/materials/aluminum-plate.json"
+  },
+  "frame_note": "half model about plate x = 250 mm: model (x', y') = (y, 0.25 m - x), kept y' > 0 (plate x < 250 mm), u_y' = 0 on y' = 0 (u_x = 0 on the mirror)",
+  "pzts": [
+   {
+    "id": "P1",
+    "plate_center_m": [
+     0.04,
+     0.04
+    ],
+    "model_center_m": [
+     0.04,
+     0.21
+    ],
+    "quadrant": "full",
+    "radius_m": 0.0035,
+    "thickness_m": 0.0002,
+    "face": "top",
+    "poling_sign": 1,
+    "electrical": "open"
+   },
+   {
+    "id": "P2",
+    "plate_center_m": [
+     0.25,
+     0.04
+    ],
+    "model_center_m": [
+     0.04,
+     0.0
+    ],
+    "quadrant": "half",
+    "radius_m": 0.0035,
+    "thickness_m": 0.0002,
+    "face": "top",
+    "poling_sign": 1,
+    "electrical": "voltage"
+   },
+   {
+    "id": "P6",
+    "plate_center_m": [
+     0.25,
+     0.46
+    ],
+    "model_center_m": [
+     0.46,
+     0.0
+    ],
+    "quadrant": "half",
+    "radius_m": 0.0035,
+    "thickness_m": 0.0002,
+    "face": "top",
+    "poling_sign": 1,
+    "electrical": "open"
+   },
+   {
+    "id": "P7",
+    "plate_center_m": [
+     0.04,
+     0.46
+    ],
+    "model_center_m": [
+     0.46,
+     0.21
+    ],
+    "quadrant": "full",
+    "radius_m": 0.0035,
+    "thickness_m": 0.0002,
+    "face": "top",
+    "poling_sign": 1,
+    "electrical": "open"
+   },
+   {
+    "id": "P8",
+    "plate_center_m": [
+     0.04,
+     0.25
+    ],
+    "model_center_m": [
+     0.25,
+     0.21
+    ],
+    "quadrant": "full",
+    "radius_m": 0.0035,
+    "thickness_m": 0.0002,
+    "face": "top",
+    "poling_sign": 1,
+    "electrical": "open"
+   }
+  ],
+  "pzt_id_to_position_m": {
+   "P1": [
+    0.04,
+    0.04
+   ],
+   "P2": [
+    0.25,
+    0.04
+   ],
+   "P3": [
+    0.46,
+    0.04
+   ],
+   "P4": [
+    0.46,
+    0.25
+   ],
+   "P5": [
+    0.46,
+    0.46
+   ],
+   "P6": [
+    0.25,
+    0.46
+   ],
+   "P7": [
+    0.04,
+    0.46
+   ],
+   "P8": [
+    0.04,
+    0.25
+   ]
+  },
+  "channel_order": [
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "P5",
+   "P6",
+   "P7",
+   "P8"
+  ],
+  "transmitter": "P2",
+  "pzt_material": "sm412-fitted",
+  "pzt_body_mass": "lumped",
+  "pzt_body": {
+   "order_xy": 5,
+   "z_order": 3
+  },
+  "bond": {
+   "thickness_m": 3e-05,
+   "loss_factor": 0.02,
+   "damper": true,
+   "reference_frequency_hz": 175000.0
+  },
+  "pzt_damper": null,
+  "frame_absorber": null,
+  "recess": null,
+  "interface_z_m": 0.0015,
+  "mesh_parameters": {
+   "h_m": 0.0025,
+   "pzt_patch": {
+    "P": 0.005,
+    "n_in": 2,
+    "n_out": 2,
+    "grade": 1.5
+   },
+   "recess_patch": null,
+   "order": 5
+  },
+  "source": {
+   "actuator": "P2",
+   "waveform": "unit impulse (1 V) at step 0, t = 0",
+   "amplitude_v": 1.0
+  }
+ },
+ "solver": {
+  "body_mass": "lumped",
+  "deterministic_cg": true,
+  "constant_geometry": true,
+  "plate_precision": "auto",
+  "condensed_potential": true,
+  "cuda_graph_steps": 48,
+  "time_scheme": "me4",
+  "me4_multiple": 2,
+  "batched_transmitters": false,
+  "running_dft": false,
+  "legacy_reference": false,
+  "cg_iterations": [
+   50,
+   64
+  ]
+ },
+ "gpu": {
+  "name": "NVIDIA GeForce RTX 3060 Ti",
+  "compute_capability": [
+   8,
+   6
+  ],
+  "total_memory_bytes": 8589410304
+ },
+ "plate_precision": {
+  "used": "fp32",
+  "reason": "auto: NVIDIA GeForce RTX 3060 Ti (compute capability 8.6) has reduced-rate FP64"
+ },
+ "stable_steps_s": {
+  "coupled_cd_s": 6.9257994466522835e-09,
+  "engine_cd_s": 6.9257994466522835e-09,
+  "me4_limit_s": 1.1396044698402462e-08
+ },
+ "engine_device_bytes": {
+  "plate": 574480296,
+  "engine_body_work": 7803992,
+  "dense_inverse": 174144160,
+  "state": 807445680,
+  "body_group": 568045528
+ },
+ "run_buffer_steps_600us": 65050,
+ "memory": {
+  "device_in_use_before_bytes": 1102577664,
+  "device_used_after_build_and_buffers_bytes": 3602382848,
+  "model_device_bytes": 2499805184,
+  "peak_device_used_bytes": 3602382848,
+  "peak_model_device_bytes": 2499805184,
+  "peak_cupy_pool_bytes": 2466281984,
+  "peak_rss_bytes": 4730359808,
+  "process_lifetime_peak_bytes": 4763164672,
+  "total_device_bytes": 8589410304
+ },
+ "timing": {
+  "cpu_build_s": 13.79170600000009,
+  "gpu_build_s": 14.361026899999956,
+  "stable_steps_s": 26.6384855,
+  "total_s": 55.166194200000064
+ },
+ "receivers_engine_order": [
+  "P1",
+  "P6",
+  "P7",
+  "P8",
+  "P2"
+ ],
+ "channel_order": "P1..P8 (reorder the engine volt columns by receivers_engine_order)",
+ "dt0": {
+  "dt0_cdch_s": 4.6118600513066685e-09,
+  "me4_dt_at_cdch_dt0_s": 9.223720102613337e-09,
+  "me4_limit_s": 1.1396044698402462e-08,
+  "cdch_dt0_allowed": true,
+  "max_dt0_for_me4x2_s": 5.698022349201231e-09,
+  "check_3a": {
+   "me4_stability_limit_s": 1.1995836524634171e-08,
+   "fraction": 0.9,
+   "allowed_dt_s": 1.0796252872170755e-08,
+   "dt_s": 9.223720102613337e-09,
+   "dt_over_limit": 0.7689101200797355,
+   "passed": true,
+   "solver_guard_s": 1.1396044698402462e-08,
+   "solver_guard_passed": true
+  }
+ },
+ "process_peak_wset_bytes": 4763164672
+}

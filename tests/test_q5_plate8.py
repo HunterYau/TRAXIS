@@ -72,5 +72,14 @@ class Plate8Small(unittest.TestCase):
         self.assertLess(r.dt, r.metadata['solver']['stable_steps_s']['limit_s'])
 
 
+    def test_stage_gpu(self):
+        """The Stage A GPU build stage itself (both frames): stable steps, check 3a fields, run buffers allocated."""
+        for frame, tx, name in (('half-x250', 'P2', 'gpu-half'), ('full', 'P1', 'gpu')):
+            self.S.stage_gpu(frame, tx); r = self._load(name)
+            c = r['dt0']['check_3a']; self.assertEqual(c['fraction'], .9)
+            self.assertAlmostEqual(c['allowed_dt_s'], .9*c['me4_stability_limit_s'], delta=1e-21)
+            self.assertEqual(r['receivers_engine_order'][-1], tx); self.assertGreater(r['memory']['peak_rss_bytes'], 0)
+
+
 if __name__ == '__main__':
     unittest.main()
