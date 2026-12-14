@@ -81,5 +81,26 @@ class Plate8Small(unittest.TestCase):
             self.assertEqual(r['receivers_engine_order'][-1], tx); self.assertGreater(r['memory']['peak_rss_bytes'], 0)
 
 
+
+class StageBHelpers(unittest.TestCase):
+    """examples.q5_plate8_stage_b: cut slot counts and the reciprocity pair map (no GPU)."""
+
+    def test_cut_slots(self):
+        from examples import q5_plate8_stage_b as B
+        self.assertEqual([B.n_me4(L) for L in B.CUTS_US], [37946, 43367, 48788])
+        self.assertEqual(B.steps0(450), 97575)
+
+    def test_reciprocity_pairs(self):
+        import math
+        from examples import q5_plate8_stage_b as B
+        from traxis.q5_plate8 import PZT_CENTERS as C
+        pairs = B.reciprocity_pairs(); self.assertEqual(len(pairs), 16)
+        for q in pairs:      # the mapped channels have the same transmitter-receiver distance as the physical pair
+            d = math.dist(C[q['corner']], C[q['mid']])
+            self.assertAlmostEqual(math.dist(C['P1'], C[q['p1_run_channel']]), d, places=12)
+            self.assertAlmostEqual(math.dist(C['P2'], C[q['p2_run_channel']]), d, places=12)
+        q = next(q for q in pairs if (q['corner'], q['mid']) == ('P3', 'P2')); self.assertEqual(q['p1_run_channel'], 'P8')
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -1,0 +1,1727 @@
+{
+ "dt_s": 9.224893302990996e-09,
+ "cuts": {
+  "350": {
+   "slots": 37941,
+   "impulse_bitwise": true,
+   "impulse_channels": {
+    "volt 0": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "volt 1": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p0 x": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p0 y": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p0 z": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p1 x": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p1 y": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p1 z": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p2 x": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p2 y": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p2 z": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p3 x": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p3 y": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p3 z": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p4 x": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p4 y": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p4 z": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p5 x": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p5 y": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p5 z": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    }
+   },
+   "burst_bitwise": true,
+   "burst_rows": [
+    {
+     "channel": "volt 0",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0033049082681219093
+    },
+    {
+     "channel": "volt 0",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.002465484405342472
+    },
+    {
+     "channel": "volt 0",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.00048779744886155214
+    },
+    {
+     "channel": "volt 0",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0003754853138551688
+    },
+    {
+     "channel": "volt 0",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0013621125508455774
+    },
+    {
+     "channel": "volt 0",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0022621842890088663
+    },
+    {
+     "channel": "volt 0",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.003382119711257666
+    },
+    {
+     "channel": "volt 0",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.00440894838655262
+    },
+    {
+     "channel": "volt 1",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 4.2932431891454297e-05
+    },
+    {
+     "channel": "volt 1",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 1.6344608868682643e-05
+    },
+    {
+     "channel": "volt 1",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 7.93663744479275e-06
+    },
+    {
+     "channel": "volt 1",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 3.685640678728829e-06
+    },
+    {
+     "channel": "volt 1",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 1.977922971412624e-06
+    },
+    {
+     "channel": "volt 1",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 2.4523922438517915e-06
+    },
+    {
+     "channel": "volt 1",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 2.3285539408653973e-06
+    },
+    {
+     "channel": "volt 1",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 3.416956833425063e-06
+    },
+    {
+     "channel": "disp p0 x",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.010182916757996447
+    },
+    {
+     "channel": "disp p0 x",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0028158372449465126
+    },
+    {
+     "channel": "disp p0 x",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0015688389673223012
+    },
+    {
+     "channel": "disp p0 x",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0006077746784887503
+    },
+    {
+     "channel": "disp p0 x",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0010879156551079827
+    },
+    {
+     "channel": "disp p0 x",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0013010983840678868
+    },
+    {
+     "channel": "disp p0 x",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0017414923737621934
+    },
+    {
+     "channel": "disp p0 x",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0020098330235770318
+    },
+    {
+     "channel": "disp p0 z",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.042977768169796204
+    },
+    {
+     "channel": "disp p0 z",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.020833998509869524
+    },
+    {
+     "channel": "disp p0 z",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.011700550402944342
+    },
+    {
+     "channel": "disp p0 z",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.006094552772690362
+    },
+    {
+     "channel": "disp p0 z",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.00263412620445064
+    },
+    {
+     "channel": "disp p0 z",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0019111712799797414
+    },
+    {
+     "channel": "disp p0 z",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0015321676478335993
+    },
+    {
+     "channel": "disp p0 z",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.001242963364577378
+    },
+    {
+     "channel": "disp p1 x",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.03365286131487932
+    },
+    {
+     "channel": "disp p1 x",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.008470462037237253
+    },
+    {
+     "channel": "disp p1 x",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.003972963439274672
+    },
+    {
+     "channel": "disp p1 x",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0021448829321219325
+    },
+    {
+     "channel": "disp p1 x",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0012145689889785166
+    },
+    {
+     "channel": "disp p1 x",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0010696459506310577
+    },
+    {
+     "channel": "disp p1 x",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0011574679979199027
+    },
+    {
+     "channel": "disp p1 x",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0011235022884563321
+    },
+    {
+     "channel": "disp p1 z",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.058744098266463624
+    },
+    {
+     "channel": "disp p1 z",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.017275793140768696
+    },
+    {
+     "channel": "disp p1 z",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.01029027147545986
+    },
+    {
+     "channel": "disp p1 z",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.006335633983575414
+    },
+    {
+     "channel": "disp p1 z",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.003024904801852915
+    },
+    {
+     "channel": "disp p1 z",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.002238616792307061
+    },
+    {
+     "channel": "disp p1 z",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.00187624748490147
+    },
+    {
+     "channel": "disp p1 z",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0016637898208392875
+    },
+    {
+     "channel": "disp p2 x",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.016102852932030714
+    },
+    {
+     "channel": "disp p2 x",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0076633236858142
+    },
+    {
+     "channel": "disp p2 x",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0037680869255172188
+    },
+    {
+     "channel": "disp p2 x",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0017752718581965836
+    },
+    {
+     "channel": "disp p2 x",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0017546628034008074
+    },
+    {
+     "channel": "disp p2 x",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0022224260068692374
+    },
+    {
+     "channel": "disp p2 x",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0032270426182754606
+    },
+    {
+     "channel": "disp p2 x",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.00402364335861593
+    },
+    {
+     "channel": "disp p2 y",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.008869468876254477
+    },
+    {
+     "channel": "disp p2 y",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0006431750694469159
+    },
+    {
+     "channel": "disp p2 y",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.00033156783692414414
+    },
+    {
+     "channel": "disp p2 y",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0013067450937212987
+    },
+    {
+     "channel": "disp p2 y",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.006795975367225454
+    },
+    {
+     "channel": "disp p2 y",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.010221662471869163
+    },
+    {
+     "channel": "disp p2 y",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.013147025089746717
+    },
+    {
+     "channel": "disp p2 y",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.015796036419769684
+    },
+    {
+     "channel": "disp p2 z",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.004387457062222924
+    },
+    {
+     "channel": "disp p2 z",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.003339407973533132
+    },
+    {
+     "channel": "disp p2 z",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0016326842178960843
+    },
+    {
+     "channel": "disp p2 z",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0008419453485856173
+    },
+    {
+     "channel": "disp p2 z",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.00044625923063283364
+    },
+    {
+     "channel": "disp p2 z",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.00033615516533603835
+    },
+    {
+     "channel": "disp p2 z",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.00028312585111977244
+    },
+    {
+     "channel": "disp p2 z",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0002582087473717397
+    },
+    {
+     "channel": "disp p3 x",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.013016015661992989
+    },
+    {
+     "channel": "disp p3 x",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.004794639100382897
+    },
+    {
+     "channel": "disp p3 x",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0018668679416963489
+    },
+    {
+     "channel": "disp p3 x",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0010503487217141357
+    },
+    {
+     "channel": "disp p3 x",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0007204073823619217
+    },
+    {
+     "channel": "disp p3 x",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0009280743841576997
+    },
+    {
+     "channel": "disp p3 x",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0014008780124071943
+    },
+    {
+     "channel": "disp p3 x",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.002032084708034331
+    },
+    {
+     "channel": "disp p3 z",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.042690540470699485
+    },
+    {
+     "channel": "disp p3 z",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.02078340656849142
+    },
+    {
+     "channel": "disp p3 z",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.011692390383224747
+    },
+    {
+     "channel": "disp p3 z",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0057818144951344306
+    },
+    {
+     "channel": "disp p3 z",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0027715797621048976
+    },
+    {
+     "channel": "disp p3 z",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0019204157969315181
+    },
+    {
+     "channel": "disp p3 z",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0014433066751628123
+    },
+    {
+     "channel": "disp p3 z",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0011401137439999824
+    },
+    {
+     "channel": "disp p4 x",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0382629877218005
+    },
+    {
+     "channel": "disp p4 x",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.008058502002800621
+    },
+    {
+     "channel": "disp p4 x",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.004158666180496437
+    },
+    {
+     "channel": "disp p4 x",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0020858482961413636
+    },
+    {
+     "channel": "disp p4 x",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0010633948307111549
+    },
+    {
+     "channel": "disp p4 x",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0007978982637463824
+    },
+    {
+     "channel": "disp p4 x",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0007499446368146894
+    },
+    {
+     "channel": "disp p4 x",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0009725874106368942
+    },
+    {
+     "channel": "disp p4 z",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.059172413171646836
+    },
+    {
+     "channel": "disp p4 z",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.01748341928793199
+    },
+    {
+     "channel": "disp p4 z",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.010333932845774229
+    },
+    {
+     "channel": "disp p4 z",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.006340012868382846
+    },
+    {
+     "channel": "disp p4 z",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0029991894475580186
+    },
+    {
+     "channel": "disp p4 z",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.002227026559484141
+    },
+    {
+     "channel": "disp p4 z",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0018785349024741083
+    },
+    {
+     "channel": "disp p4 z",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0017123951592967596
+    },
+    {
+     "channel": "disp p5 x",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.018216519464262126
+    },
+    {
+     "channel": "disp p5 x",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.01014499499059713
+    },
+    {
+     "channel": "disp p5 x",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0042664353422322936
+    },
+    {
+     "channel": "disp p5 x",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.002003449501272002
+    },
+    {
+     "channel": "disp p5 x",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0017912333867249393
+    },
+    {
+     "channel": "disp p5 x",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0022258778076949936
+    },
+    {
+     "channel": "disp p5 x",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.003175701601563856
+    },
+    {
+     "channel": "disp p5 x",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0040452133207115005
+    },
+    {
+     "channel": "disp p5 y",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.004702534536706123
+    },
+    {
+     "channel": "disp p5 y",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0009689496214176181
+    },
+    {
+     "channel": "disp p5 y",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0003612201125656156
+    },
+    {
+     "channel": "disp p5 y",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.00120563822140924
+    },
+    {
+     "channel": "disp p5 y",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.005607465864869535
+    },
+    {
+     "channel": "disp p5 y",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.009209163211405838
+    },
+    {
+     "channel": "disp p5 y",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.012849714779740406
+    },
+    {
+     "channel": "disp p5 y",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.015405375735849523
+    },
+    {
+     "channel": "disp p5 z",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.004388901263966599
+    },
+    {
+     "channel": "disp p5 z",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.003369039813872633
+    },
+    {
+     "channel": "disp p5 z",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.001656411013402891
+    },
+    {
+     "channel": "disp p5 z",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0008460774228166362
+    },
+    {
+     "channel": "disp p5 z",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0004198665958426418
+    },
+    {
+     "channel": "disp p5 z",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0003040222975414716
+    },
+    {
+     "channel": "disp p5 z",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.00024242256250697126
+    },
+    {
+     "channel": "disp p5 z",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0002152637859099923
+    }
+   ],
+   "pass_": true
+  },
+  "400": {
+   "slots": 43361,
+   "impulse_bitwise": true,
+   "impulse_channels": {
+    "volt 0": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "volt 1": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p0 x": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p0 y": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p0 z": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p1 x": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p1 y": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p1 z": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p2 x": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p2 y": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p2 z": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p3 x": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p3 y": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p3 z": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p4 x": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p4 y": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p4 z": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p5 x": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p5 y": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    },
+    "disp p5 z": {
+     "identical": true,
+     "max_abs_diff": 0.0
+    }
+   },
+   "burst_bitwise": true,
+   "burst_rows": [
+    {
+     "channel": "volt 0",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.008590882277052233
+    },
+    {
+     "channel": "volt 0",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.006957792117875712
+    },
+    {
+     "channel": "volt 0",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0016376442222687997
+    },
+    {
+     "channel": "volt 0",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0007115456882915015
+    },
+    {
+     "channel": "volt 0",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0012963102658654897
+    },
+    {
+     "channel": "volt 0",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.002034106042906813
+    },
+    {
+     "channel": "volt 0",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0030217952234399908
+    },
+    {
+     "channel": "volt 0",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.003925439246922054
+    },
+    {
+     "channel": "volt 1",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 3.6178706434857794e-05
+    },
+    {
+     "channel": "volt 1",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 1.4210245373043643e-05
+    },
+    {
+     "channel": "volt 1",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 6.8956682826493895e-06
+    },
+    {
+     "channel": "volt 1",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 3.0521796331582184e-06
+    },
+    {
+     "channel": "volt 1",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 1.5087336911866083e-06
+    },
+    {
+     "channel": "volt 1",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 1.5893986389726337e-06
+    },
+    {
+     "channel": "volt 1",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 1.5069222421191607e-06
+    },
+    {
+     "channel": "volt 1",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 2.331296099058156e-06
+    },
+    {
+     "channel": "disp p0 x",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.006192608061608083
+    },
+    {
+     "channel": "disp p0 x",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.002041293135066912
+    },
+    {
+     "channel": "disp p0 x",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0012388280894831717
+    },
+    {
+     "channel": "disp p0 x",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0004084171624135844
+    },
+    {
+     "channel": "disp p0 x",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.00045387029089795724
+    },
+    {
+     "channel": "disp p0 x",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0006647254350720715
+    },
+    {
+     "channel": "disp p0 x",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.000893274251315642
+    },
+    {
+     "channel": "disp p0 x",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0011524113750494265
+    },
+    {
+     "channel": "disp p0 z",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.03604643910545119
+    },
+    {
+     "channel": "disp p0 z",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0163942310492088
+    },
+    {
+     "channel": "disp p0 z",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.00905189538618642
+    },
+    {
+     "channel": "disp p0 z",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.004713440738071172
+    },
+    {
+     "channel": "disp p0 z",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0020462086871578895
+    },
+    {
+     "channel": "disp p0 z",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0014535607238599915
+    },
+    {
+     "channel": "disp p0 z",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0011417726607842941
+    },
+    {
+     "channel": "disp p0 z",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0009149415140894087
+    },
+    {
+     "channel": "disp p1 x",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.015725294558905117
+    },
+    {
+     "channel": "disp p1 x",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.004629190306894886
+    },
+    {
+     "channel": "disp p1 x",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0023428906151302478
+    },
+    {
+     "channel": "disp p1 x",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0011176639830286067
+    },
+    {
+     "channel": "disp p1 x",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0015472605872241046
+    },
+    {
+     "channel": "disp p1 x",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.002716853457450759
+    },
+    {
+     "channel": "disp p1 x",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.003860844606877219
+    },
+    {
+     "channel": "disp p1 x",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.005073656059365598
+    },
+    {
+     "channel": "disp p1 z",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.15486138186600992
+    },
+    {
+     "channel": "disp p1 z",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.04981626340527667
+    },
+    {
+     "channel": "disp p1 z",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.029168168985550847
+    },
+    {
+     "channel": "disp p1 z",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.01722528051897415
+    },
+    {
+     "channel": "disp p1 z",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.007772854940731929
+    },
+    {
+     "channel": "disp p1 z",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.005452001254927276
+    },
+    {
+     "channel": "disp p1 z",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.004177061804028988
+    },
+    {
+     "channel": "disp p1 z",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0033145568551259945
+    },
+    {
+     "channel": "disp p2 x",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.00123830662627197
+    },
+    {
+     "channel": "disp p2 x",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0002967496592043314
+    },
+    {
+     "channel": "disp p2 x",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.00019631289618523364
+    },
+    {
+     "channel": "disp p2 x",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.00021548911239763132
+    },
+    {
+     "channel": "disp p2 x",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0010081883590373128
+    },
+    {
+     "channel": "disp p2 x",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0016889711244570762
+    },
+    {
+     "channel": "disp p2 x",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0023120498825764868
+    },
+    {
+     "channel": "disp p2 x",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.002905690377319963
+    },
+    {
+     "channel": "disp p2 y",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.06920405960720724
+    },
+    {
+     "channel": "disp p2 y",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.007958551091622159
+    },
+    {
+     "channel": "disp p2 y",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.005474259883045904
+    },
+    {
+     "channel": "disp p2 y",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.003279775736156243
+    },
+    {
+     "channel": "disp p2 y",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0037980729399913673
+    },
+    {
+     "channel": "disp p2 y",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.004277344583697733
+    },
+    {
+     "channel": "disp p2 y",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.005803849251354415
+    },
+    {
+     "channel": "disp p2 y",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.007088790729042082
+    },
+    {
+     "channel": "disp p2 z",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.04026911150488375
+    },
+    {
+     "channel": "disp p2 z",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.014640149702729597
+    },
+    {
+     "channel": "disp p2 z",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.007526416782096755
+    },
+    {
+     "channel": "disp p2 z",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0039184177088065
+    },
+    {
+     "channel": "disp p2 z",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0019258253726653323
+    },
+    {
+     "channel": "disp p2 z",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0013701268489947883
+    },
+    {
+     "channel": "disp p2 z",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0010582820717899494
+    },
+    {
+     "channel": "disp p2 z",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0008419141978162658
+    },
+    {
+     "channel": "disp p3 x",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.006566506535635545
+    },
+    {
+     "channel": "disp p3 x",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0028090430704194144
+    },
+    {
+     "channel": "disp p3 x",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0011410636045199839
+    },
+    {
+     "channel": "disp p3 x",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0006604810475402032
+    },
+    {
+     "channel": "disp p3 x",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.00033838271276895283
+    },
+    {
+     "channel": "disp p3 x",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.00040222460439231594
+    },
+    {
+     "channel": "disp p3 x",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0006943389862837253
+    },
+    {
+     "channel": "disp p3 x",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0010408605406974974
+    },
+    {
+     "channel": "disp p3 z",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.03577761584469528
+    },
+    {
+     "channel": "disp p3 z",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.016317469234294193
+    },
+    {
+     "channel": "disp p3 z",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.009019686036406722
+    },
+    {
+     "channel": "disp p3 z",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.004474971137451817
+    },
+    {
+     "channel": "disp p3 z",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.002225454491104878
+    },
+    {
+     "channel": "disp p3 z",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.001542944121340318
+    },
+    {
+     "channel": "disp p3 z",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.001145193816266924
+    },
+    {
+     "channel": "disp p3 z",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.000886078561648597
+    },
+    {
+     "channel": "disp p4 x",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.020449511190795865
+    },
+    {
+     "channel": "disp p4 x",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.004983688717462685
+    },
+    {
+     "channel": "disp p4 x",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0026906248668369585
+    },
+    {
+     "channel": "disp p4 x",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0012967445860451016
+    },
+    {
+     "channel": "disp p4 x",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.001627095630427178
+    },
+    {
+     "channel": "disp p4 x",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.002528433101388353
+    },
+    {
+     "channel": "disp p4 x",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0037614189270682107
+    },
+    {
+     "channel": "disp p4 x",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.004781324723590836
+    },
+    {
+     "channel": "disp p4 z",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.15592294344419735
+    },
+    {
+     "channel": "disp p4 z",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.050345663746301374
+    },
+    {
+     "channel": "disp p4 z",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.029249822741581933
+    },
+    {
+     "channel": "disp p4 z",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.017226949722884004
+    },
+    {
+     "channel": "disp p4 z",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.007681305266549536
+    },
+    {
+     "channel": "disp p4 z",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.005330607614125462
+    },
+    {
+     "channel": "disp p4 z",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.004034239563272202
+    },
+    {
+     "channel": "disp p4 z",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0032092201933913433
+    },
+    {
+     "channel": "disp p5 x",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.001292240709388583
+    },
+    {
+     "channel": "disp p5 x",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.00015343789643965198
+    },
+    {
+     "channel": "disp p5 x",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 6.066721549217237e-05
+    },
+    {
+     "channel": "disp p5 x",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0002056643088531129
+    },
+    {
+     "channel": "disp p5 x",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0009982351068003612
+    },
+    {
+     "channel": "disp p5 x",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0016152715664722033
+    },
+    {
+     "channel": "disp p5 x",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.002231260482738681
+    },
+    {
+     "channel": "disp p5 x",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.002866147387369539
+    },
+    {
+     "channel": "disp p5 y",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.026757403612876162
+    },
+    {
+     "channel": "disp p5 y",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.007764017658160522
+    },
+    {
+     "channel": "disp p5 y",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.005429100688531662
+    },
+    {
+     "channel": "disp p5 y",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0030144798235004168
+    },
+    {
+     "channel": "disp p5 y",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0033454065835574523
+    },
+    {
+     "channel": "disp p5 y",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.004197175634949619
+    },
+    {
+     "channel": "disp p5 y",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.006033666346238856
+    },
+    {
+     "channel": "disp p5 y",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.007369868907260979
+    },
+    {
+     "channel": "disp p5 z",
+     "f_khz": 50.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.040208299195010566
+    },
+    {
+     "channel": "disp p5 z",
+     "f_khz": 100.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.014659299325329197
+    },
+    {
+     "channel": "disp p5 z",
+     "f_khz": 150.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.007546283929107616
+    },
+    {
+     "channel": "disp p5 z",
+     "f_khz": 200.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.003941469343301509
+    },
+    {
+     "channel": "disp p5 z",
+     "f_khz": 250.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0019577893778945474
+    },
+    {
+     "channel": "disp p5 z",
+     "f_khz": 270.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0014090945388927898
+    },
+    {
+     "channel": "disp p5 z",
+     "f_khz": 285.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0010976932849163321
+    },
+    {
+     "channel": "disp p5 z",
+     "f_khz": 300.0,
+     "cut_record_burst_bitwise": true,
+     "burst450_cut_vs_true_max_rel": 0.0008736158274109044
+    }
+   ],
+   "pass_": true
+  }
+ },
+ "pass_": true,
+ "wall_s": {
+  "350": 167.36067040000034,
+  "400": 191.57063909999988,
+  "450": 213.45089340000004
+ }
+}
