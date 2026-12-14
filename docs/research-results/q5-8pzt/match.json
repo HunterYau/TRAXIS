@@ -1,0 +1,139 @@
+{
+ "defect_vs_healthy_shared": {
+  "pass_": true,
+  "differences": [],
+  "recess_elements": {
+   "count": 364,
+   "equals_geometric_centroid_test": true,
+   "all_nodes_inside": true,
+   "removed_volume_m3": 1.0602875205865319e-06,
+   "cylinder_volume_m3": 1.0602875205865552e-06,
+   "volume_rel_error": -2.19824158875781e-14,
+   "max_node_radius_m": 0.015000000000000029,
+   "max_node_z_m": 0.0015
+  },
+  "config_keys_differing": [
+   "defect",
+   "variant"
+  ],
+  "constraint_dofs_differing": 134415,
+  "constraint_differences_only_on_inert_nodes": true,
+  "hashes": {
+   "defect": {
+    "mesh_nodes": "a943de13a031a7f0413912221cb958973d96df855294f5b258c35e8bd8e3d427",
+    "all_elements": "f2d3c3560004b3257fa72558e6b2cb9fbc8150fff339e27c6d097b823bc9e2bb",
+    "elements_kept": "23643f9050540c5fef107673e4bb6c4ea3c072bcba3f898c4e58d949676c8be9",
+    "recess_elements": "aac4118ae15e0d2614bb274413dd4671855a1d6649daaff376534a105797b78f",
+    "constraints": "53f4988cc74327e652d5346fc282fc993f7a5f43057b358f9758c6603041e2f7",
+    "pzt_bodies": "e530c44d5db3fb111b7235670703437071456b1312bd5d918f20f73a75408460",
+    "bond": "07e08e9c722ebaa1cf5b874b2ea963f5ff8933c9a565b857f1e1e89b73d7b8dc",
+    "material": "f48746bb98804a1f2f891de1a1e97bdc6a010c776e0560fe26c765f0d60aa9a5",
+    "source_physical": "ce26d9a1c6997cd077d5ccbd62170ff5dc45da0f280343635bac17973aa477cf",
+    "source_discrete": "4eedad93ee97f90afb86f085a1c8858a6269dec59549a2d00ac1604a35ca6ceb",
+    "damping": "fecd10f32e2358cbb6804ca8b6b219fd1e973a8edfd141d9a8adb160fb43cd18",
+    "config": "27706210003f0e001e40089c3a3a765807ce8de92162741ba23de9afc23909a4"
+   },
+   "healthy_shared": {
+    "mesh_nodes": "a943de13a031a7f0413912221cb958973d96df855294f5b258c35e8bd8e3d427",
+    "all_elements": "f2d3c3560004b3257fa72558e6b2cb9fbc8150fff339e27c6d097b823bc9e2bb",
+    "elements_kept": "b79c994db4a39c39abf469d800e7d858f014e5a615e0ce8d7d7db6488795a5fd",
+    "recess_elements": "aac4118ae15e0d2614bb274413dd4671855a1d6649daaff376534a105797b78f",
+    "constraints": "c3e739b71a6e00cd1ed8d6f9279d2be885a93d757f774f6f85bbd36f2dd53d92",
+    "pzt_bodies": "e530c44d5db3fb111b7235670703437071456b1312bd5d918f20f73a75408460",
+    "bond": "07e08e9c722ebaa1cf5b874b2ea963f5ff8933c9a565b857f1e1e89b73d7b8dc",
+    "material": "f48746bb98804a1f2f891de1a1e97bdc6a010c776e0560fe26c765f0d60aa9a5",
+    "source_physical": "ce26d9a1c6997cd077d5ccbd62170ff5dc45da0f280343635bac17973aa477cf",
+    "source_discrete": "4eedad93ee97f90afb86f085a1c8858a6269dec59549a2d00ac1604a35ca6ceb",
+    "damping": "fecd10f32e2358cbb6804ca8b6b219fd1e973a8edfd141d9a8adb160fb43cd18",
+    "config": "b351fd849f7ebaa0533003b95d9b09e82a2c492ec65d44635c81aefe1889a6c1"
+   }
+  },
+  "hashes_compared": [
+   "material",
+   "source_physical",
+   "source_discrete",
+   "damping",
+   "pzt_bodies",
+   "mesh_nodes",
+   "all_elements",
+   "recess_elements",
+   "bond"
+  ],
+  "counts": {
+   "defect": {
+    "nodes": 11270611,
+    "elements": 81808,
+    "elements_kept": 81444,
+    "plate_dofs": 33811833,
+    "body_dofs": 119136,
+    "total_dofs": 33930969,
+    "fixed_dofs": 134415,
+    "free_dofs": 33796554,
+    "inert_nodes": 44805
+   },
+   "healthy_shared": {
+    "nodes": 11270611,
+    "elements": 81808,
+    "elements_kept": 81808,
+    "plate_dofs": 33811833,
+    "body_dofs": 119136,
+    "total_dofs": 33930969,
+    "fixed_dofs": 0,
+    "free_dofs": 33930969,
+    "inert_nodes": 0
+   }
+  }
+ },
+ "shared_vs_symmetric_healthy": {
+  "pass_": true,
+  "patch_square_m": [
+   [
+    0.16249999999999998,
+    0.2825
+   ],
+   [
+    0.1975,
+    0.3175
+   ]
+  ],
+  "nodes_outside_or_on_square": {
+   "symmetric": 11110440,
+   "shared": 11110440
+  },
+  "node_max_distance_m": 6.206335383118183e-17,
+  "nodes_bitwise": false,
+  "nodes_strictly_outside": {
+   "nodes": 11107360,
+   "bitwise": true,
+   "max_deviation_m": 0.0
+  },
+  "nodes_on_square": {
+   "nodes": 3080,
+   "bitwise": false,
+   "max_deviation_m": 6.206335383118183e-17,
+   "note": "nodes on the patch square: recess-patch arithmetic in the shared mesh, grid arithmetic in the symmetric mesh"
+  },
+  "elements_outside_square": {
+   "symmetric": 80632,
+   "shared": 80632
+  },
+  "elements_identical": true,
+  "element_coordinate_max_deviation_m": 0.0,
+  "inside_square": {
+   "symmetric_elements": 392,
+   "shared_elements": 1176,
+   "symmetric_nodes": 52371,
+   "shared_nodes": 160171
+  },
+  "counts": {
+   "symmetric": {
+    "nodes": 11162811,
+    "elements": 81024,
+    "plate_dofs": 33488433
+   }
+  }
+ },
+ "pass_": true,
+ "wall_s": 88.31501150000008,
+ "process_peak_wset_bytes": 5026541568
+}

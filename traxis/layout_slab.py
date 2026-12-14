@@ -85,12 +85,13 @@ def build_mesh(Lx, Ly, h, thickness, *, pzt_patches=(), recess=None, interface_z
                            interface_z=zi, recess=recess, recess_elements=rec, patches=list(pzt_patches), full_width=False)
 
 
-def host_system(mesh, material, *, defect=False, power_iterations=150, device_id=0, deterministic=False):
+def host_system(mesh, material, *, defect=False, power_iterations=150, device_id=0, deterministic=False, symmetry_y0=True):
     """Host operator on the shared mesh: all elements (healthy) or without the recess elements (defect).
     deterministic=True (default False): fixed-order summation kernel (traxis.deterministic_mapped), bitwise
     reproducible, so defect - healthy carries no run-to-run atomic-ordering roundoff.
     Returns (base, fixed, info) in the form traxis.sparse_pzt.SparseCoupledSlab expects (as rim_patch.host_system).
-    Fixed: u_y on y = 0 and every DOF of inert nodes (nodes of dropped elements only)."""
+    Fixed: u_y on y = 0 and every DOF of inert nodes (nodes of dropped elements only).
+    symmetry_y0=False (default True): no symmetry plane, for full-plate meshes (traxis.q5_plate8): only the inert nodes."""
     import cupy as cp
     from traxis.gpu_mapped_tensor import MappedTensorStorage
     from traxis.recess_slab import geometry
@@ -105,7 +106,7 @@ def host_system(mesh, material, *, defect=False, power_iterations=150, device_id
     else: st = MappedTensorStorage(cp, sysns, screen, device_id, None)
     del inv
     fixed = np.zeros(3*ns, bool); fixed[np.tile(inert, 3)] = True
-    fixed[ns+np.flatnonzero(abs(mesh.points[:, 1]) < 1e-12)] = True                       # u_y = 0 on y = 0
+    if symmetry_y0: fixed[ns+np.flatnonzero(abs(mesh.points[:, 1]) < 1e-12)] = True      # u_y = 0 on y = 0
     free = cp.asarray(~fixed); s = cp.asarray(1/np.sqrt(mass3)); v = cp.asarray(np.random.default_rng(0).random(3*ns)-.5)*free
     w = cp.empty(3*ns); lam = 0.
     for _ in range(power_iterations):

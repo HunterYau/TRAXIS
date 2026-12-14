@@ -1,0 +1,136 @@
+{
+ "mirror_x250": {
+  "elements_crossing": 0,
+  "element_face_plane": true
+ },
+ "diagonal_y_eq_x": {
+  "elements_crossing": 400,
+  "elements_crossing_inside_P1_patch": 8,
+  "element_face_plane": false
+ },
+ "half_model": {
+  "pass_": true,
+  "frame": "half model about plate x = 250 mm: model (x', y') = (y, 0.25 m - x), kept y' > 0 (plate x < 250 mm), u_y' = 0 on y' = 0 (u_x = 0 on the mirror)",
+  "nodes": 5587351,
+  "full_nodes_with_x_le_250": 5587351,
+  "node_max_distance_m": 5.721958498152797e-17,
+  "nodes_bijective": true,
+  "elements": 40512,
+  "full_elements_with_x_le_250": 40512,
+  "elements_identical": true,
+  "nodes_on_mirror": 11891,
+  "pzts": [
+   {
+    "id": "P1",
+    "plate_center_m": [
+     0.04,
+     0.04
+    ],
+    "model_center_m": [
+     0.04,
+     0.21
+    ],
+    "quadrant": "full",
+    "radius_m": 0.0035,
+    "thickness_m": 0.0002,
+    "face": "top",
+    "poling_sign": 1,
+    "electrical": "open"
+   },
+   {
+    "id": "P2",
+    "plate_center_m": [
+     0.25,
+     0.04
+    ],
+    "model_center_m": [
+     0.04,
+     0.0
+    ],
+    "quadrant": "half",
+    "radius_m": 0.0035,
+    "thickness_m": 0.0002,
+    "face": "top",
+    "poling_sign": 1,
+    "electrical": "voltage"
+   },
+   {
+    "id": "P6",
+    "plate_center_m": [
+     0.25,
+     0.46
+    ],
+    "model_center_m": [
+     0.46,
+     0.0
+    ],
+    "quadrant": "half",
+    "radius_m": 0.0035,
+    "thickness_m": 0.0002,
+    "face": "top",
+    "poling_sign": 1,
+    "electrical": "open"
+   },
+   {
+    "id": "P7",
+    "plate_center_m": [
+     0.04,
+     0.46
+    ],
+    "model_center_m": [
+     0.46,
+     0.21
+    ],
+    "quadrant": "full",
+    "radius_m": 0.0035,
+    "thickness_m": 0.0002,
+    "face": "top",
+    "poling_sign": 1,
+    "electrical": "open"
+   },
+   {
+    "id": "P8",
+    "plate_center_m": [
+     0.04,
+     0.25
+    ],
+    "model_center_m": [
+     0.25,
+     0.21
+    ],
+    "quadrant": "full",
+    "radius_m": 0.0035,
+    "thickness_m": 0.0002,
+    "face": "top",
+    "poling_sign": 1,
+    "electrical": "open"
+   }
+  ],
+  "counts": {
+   "nodes": 5587351,
+   "elements": 40512,
+   "elements_kept": 40512,
+   "plate_dofs": 16762053,
+   "body_dofs": 59732,
+   "total_dofs": 16821785,
+   "fixed_dofs": 11891,
+   "free_dofs": 16809894,
+   "inert_nodes": 0
+  },
+  "body_dofs": {
+   "P1": 14892,
+   "P2": 7528,
+   "P6": 7528,
+   "P7": 14892,
+   "P8": 14892
+  }
+ },
+ "full_model_counts_P1": {
+  "nodes": 11162811,
+  "elements": 81024,
+  "plate_dofs": 33488433
+ },
+ "diagonal_note": "the healthy mesh maps onto itself under the diagonal mirror (symmetry stage), but the diagonal is not an element-face plane: the Cartesian background cells and the PZT core cells are cut by it, so a half model about y = x would need a different mesh (and a diagonally cut half body). P1 (and P3, P5, P7) need the full plate with this mesh.",
+ "wall_s": 32.74380139999994,
+ "process_peak_wset_bytes": 2835558400
+}
