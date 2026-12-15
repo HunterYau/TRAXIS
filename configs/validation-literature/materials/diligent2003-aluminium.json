@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "diligent2003-aluminium",
+  "material": "aluminium (Diligent 2003 thesis, Table 2.1, p. 16)",
+  "young_pa": 70.75e9,
+  "poisson": 0.33,
+  "density_kg_m3": 2700.0,
+  "source": "O. Diligent, PhD thesis, Imperial College London (2003), Table 2.1 (values used for both his FE and his dispersion curves)",
+  "notes": "Literature-validation case file only (configs/validation-literature/); not a default. Used for the 3 mm experiment plates and the 5 mm FE plate."
+}
