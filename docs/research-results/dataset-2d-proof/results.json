@@ -1,0 +1,539 @@
+{
+ "bins": 3206,
+ "f_max_hz": 800000.0,
+ "sigma": 10000.0,
+ "dt_s": 1.7102102715278844e-08,
+ "npad": 234256,
+ "diag": {
+  "table_cond": {
+   "max": 1341.971069838823,
+   "median": 1.8537424448780768
+  },
+  "table_resid": {
+   "max": 0.005461815455363455,
+   "median": 1.6889124317587568e-06
+  },
+  "n_modes": {
+   "max": 3.0,
+   "median": 2.0
+  }
+ },
+ "modes_per_direction": {
+  "2": 1926,
+  "3": 1280
+ },
+ "table_at_burst_centres_abs": {
+  "50": {
+   "A0 reflected/left": {
+    "A0 from left": 0.19846847399335496,
+    "S0 from left": 0.19288785073432424,
+    "A0 from right": 1.8660865427223843,
+    "S0 from right": 0.39619941925559915
+   },
+   "S0 reflected/left": {
+    "A0 from left": 0.075872424714396,
+    "S0 from left": 0.5204409925252759,
+    "A0 from right": 0.1558442172821065,
+    "S0 from right": 0.18587817916097632
+   },
+   "A0 to right": {
+    "A0 from left": 1.8660882736208517,
+    "S0 from left": 0.3961994079962099,
+    "A0 from right": 0.19846763373579518,
+    "S0 from right": 0.19288786329068344
+   },
+   "S0 to right": {
+    "A0 from left": 0.15584438814989873,
+    "S0 from left": 0.18587817780207827,
+    "A0 from right": 0.07587229355874076,
+    "S0 from right": 0.5204409910244918
+   }
+  },
+  "100": {
+   "A0 reflected/left": {
+    "A0 from left": 0.4322919419734654,
+    "S0 from left": 0.39697590433305524,
+    "A0 from right": 1.672964454632225,
+    "S0 from right": 0.32044686245317067
+   },
+   "S0 reflected/left": {
+    "A0 from left": 0.19330406420665988,
+    "S0 from left": 0.40985042927909043,
+    "A0 from right": 0.15604012007155824,
+    "S0 from right": 0.2535908170455324
+   },
+   "A0 to right": {
+    "A0 from left": 1.6729669812451222,
+    "S0 from left": 0.3204468761404348,
+    "A0 from right": 0.4322912613137729,
+    "S0 from right": 0.3969758958372187
+   },
+   "S0 to right": {
+    "A0 from left": 0.15604052066992444,
+    "S0 from left": 0.25359081852427495,
+    "A0 from right": 0.1933036561452876,
+    "S0 from right": 0.4098504291958334
+   }
+  },
+  "150": {
+   "A0 reflected/left": {
+    "A0 from left": 0.22431821963192083,
+    "S0 from left": 0.34032591371273196,
+    "A0 from right": 1.241637027737369,
+    "S0 from right": 0.505179501564145
+   },
+   "S0 reflected/left": {
+    "A0 from left": 0.1815498837600531,
+    "S0 from left": 0.358410907656178,
+    "A0 from right": 0.26949245150216655,
+    "S0 from right": 0.19967463373515265
+   },
+   "A0 to right": {
+    "A0 from left": 1.2416395603889223,
+    "S0 from left": 0.5051795023326949,
+    "A0 from right": 0.2243165300389164,
+    "S0 from right": 0.3403259098547991
+   },
+   "S0 to right": {
+    "A0 from left": 0.2694928357608405,
+    "S0 from left": 0.19967463242321387,
+    "A0 from right": 0.1815497222494984,
+    "S0 from right": 0.35841090598209213
+   }
+  },
+  "200": {
+   "A0 reflected/left": {
+    "A0 from left": 0.21324606041029123,
+    "S0 from left": 0.17660766705969289,
+    "A0 from right": 0.7894759305519222,
+    "S0 from right": 0.15267060550584202
+   },
+   "S0 reflected/left": {
+    "A0 from left": 0.09905464792282254,
+    "S0 from left": 0.5502335836926875,
+    "A0 from right": 0.08562785162698222,
+    "S0 from right": 0.27839021265894043
+   },
+   "A0 to right": {
+    "A0 from left": 0.7894757221226829,
+    "S0 from left": 0.15267057615101096,
+    "A0 from right": 0.21324604419198512,
+    "S0 from right": 0.17660768045039235
+   },
+   "S0 to right": {
+    "A0 from left": 0.08562792605420508,
+    "S0 from left": 0.2783902097643464,
+    "A0 from right": 0.09905476190810392,
+    "S0 from right": 0.5502335890537081
+   }
+  },
+  "250": {
+   "A0 reflected/left": {
+    "A0 from left": 0.4825654602528664,
+    "S0 from left": 0.250755050523393,
+    "A0 from right": 0.5057024801990645,
+    "S0 from right": 0.38354673328784844
+   },
+   "S0 reflected/left": {
+    "A0 from left": 0.1453400460149566,
+    "S0 from left": 0.11108795627899214,
+    "A0 from right": 0.22230299402988998,
+    "S0 from right": 0.2583495161083926
+   },
+   "A0 to right": {
+    "A0 from left": 0.5057040131154374,
+    "S0 from left": 0.3835467332739215,
+    "A0 from right": 0.48256407824791425,
+    "S0 from right": 0.25075503477468514
+   },
+   "S0 to right": {
+    "A0 from left": 0.22230421294499134,
+    "S0 from left": 0.25834951754258645,
+    "A0 from right": 0.14533903799590248,
+    "S0 from right": 0.11108795738558289
+   }
+  },
+  "300": {
+   "A0 reflected/left": {
+    "A0 from left": 0.6452409880980835,
+    "S0 from left": 0.1516008593371734,
+    "A0 from right": 0.3993303293891446,
+    "S0 from right": 0.5546127093613036
+   },
+   "S0 reflected/left": {
+    "A0 from left": 0.09016371160768327,
+    "S0 from left": 0.5225289610845034,
+    "A0 from right": 0.32984485743616876,
+    "S0 from right": 0.2839997068933538
+   },
+   "A0 to right": {
+    "A0 from left": 0.39933327272720454,
+    "S0 from left": 0.5546126620208739,
+    "A0 from right": 0.6452379061160779,
+    "S0 from right": 0.1516009043863256
+   },
+   "S0 to right": {
+    "A0 from left": 0.32984651394599374,
+    "S0 from left": 0.28399970515175144,
+    "A0 from right": 0.09016258759392183,
+    "S0 from right": 0.522528962908518
+   }
+  }
+ },
+ "cases": {
+  "A-between-uz": {
+   "rows": [
+    {
+     "f_khz": 50.0,
+     "envelope": 0.0012553014539621952,
+     "phase_periods": 0.0002548499057407113
+    },
+    {
+     "f_khz": 100.0,
+     "envelope": 0.0014402016453602656,
+     "phase_periods": 0.00021762061029588793
+    },
+    {
+     "f_khz": 150.0,
+     "envelope": 0.001654467347153058,
+     "phase_periods": 0.0002565999254624021
+    },
+    {
+     "f_khz": 200.0,
+     "envelope": 0.001765044484400015,
+     "phase_periods": 0.00031746085998753636
+    },
+    {
+     "f_khz": 250.0,
+     "envelope": 0.001767076216158695,
+     "phase_periods": 0.000384810549652191
+    },
+    {
+     "f_khz": 300.0,
+     "envelope": 0.0018695733520159674,
+     "phase_periods": 0.00043699222630947917
+    }
+   ],
+   "receiver_map_xa_vs_xb_max_rel": 0.0008129299764787711,
+   "raw_rel_l2_first": 0.7607548815555137,
+   "worst_envelope": 0.0018695733520159674,
+   "worst_phase": 0.00043699222630947917
+  },
+  "A-between-ux": {
+   "rows": [
+    {
+     "f_khz": 50.0,
+     "envelope": 0.06566388914130238,
+     "phase_periods": 0.0010060830905940304
+    },
+    {
+     "f_khz": 100.0,
+     "envelope": 0.061289088394964934,
+     "phase_periods": 0.0010363038039514665
+    },
+    {
+     "f_khz": 150.0,
+     "envelope": 0.05752838461008183,
+     "phase_periods": 0.0011252698030017807
+    },
+    {
+     "f_khz": 200.0,
+     "envelope": 0.05323683680083093,
+     "phase_periods": 0.001414986673489263
+    },
+    {
+     "f_khz": 250.0,
+     "envelope": 0.03780429173195866,
+     "phase_periods": 0.001645150725145174
+    },
+    {
+     "f_khz": 300.0,
+     "envelope": 0.021079112807715836,
+     "phase_periods": 0.0016594999218952214
+    }
+   ],
+   "receiver_map_xa_vs_xb_max_rel": 0.0545809506046063,
+   "raw_rel_l2_first": 0.6857475415069116,
+   "worst_envelope": 0.06566388914130238,
+   "worst_phase": 0.0016594999218952214
+  },
+  "A-beside-uz": {
+   "rows": [
+    {
+     "f_khz": 50.0,
+     "envelope": 0.003258784621405094,
+     "phase_periods": 0.00013744691287043593
+    },
+    {
+     "f_khz": 100.0,
+     "envelope": 0.003441298598280992,
+     "phase_periods": 9.84445295234007e-05
+    },
+    {
+     "f_khz": 150.0,
+     "envelope": 0.002835495512844304,
+     "phase_periods": 8.551283855963192e-05
+    },
+    {
+     "f_khz": 200.0,
+     "envelope": 0.0024983125972452168,
+     "phase_periods": 9.810141986693042e-05
+    },
+    {
+     "f_khz": 250.0,
+     "envelope": 0.0014808659899250539,
+     "phase_periods": 8.953744468580545e-05
+    },
+    {
+     "f_khz": 300.0,
+     "envelope": 0.0006792654875500815,
+     "phase_periods": 7.806640851815905e-05
+    }
+   ],
+   "receiver_map_xa_vs_xb_max_rel": 0.001706690732096878,
+   "raw_rel_l2_first": 0.8811824957147127,
+   "worst_envelope": 0.003441298598280992,
+   "worst_phase": 0.00013744691287043593
+  },
+  "A-beside-ux": {
+   "rows": [
+    {
+     "f_khz": 50.0,
+     "envelope": 0.1503330901080989,
+     "phase_periods": 0.00685452950184402
+    },
+    {
+     "f_khz": 100.0,
+     "envelope": 0.1493079403999485,
+     "phase_periods": 0.00468904555098169
+    },
+    {
+     "f_khz": 150.0,
+     "envelope": 0.07653224422106229,
+     "phase_periods": 0.0024761059439675193
+    },
+    {
+     "f_khz": 200.0,
+     "envelope": 0.04508141784463679,
+     "phase_periods": 0.0018116301080149712
+    },
+    {
+     "f_khz": 250.0,
+     "envelope": 0.025496886095565753,
+     "phase_periods": 0.001491086561276391
+    },
+    {
+     "f_khz": 300.0,
+     "envelope": 0.010758614943766454,
+     "phase_periods": 0.001013099911734507
+    }
+   ],
+   "receiver_map_xa_vs_xb_max_rel": 0.17722396382845068,
+   "raw_rel_l2_first": 0.6374665842113323,
+   "worst_envelope": 0.1503330901080989,
+   "worst_phase": 0.00685452950184402
+  },
+  "B-between-uz": {
+   "rows": [
+    {
+     "f_khz": 50.0,
+     "envelope": 0.3075214610676189,
+     "phase_periods": 0.10430593889271661,
+     "envelope_wall": 0.005572662643111941,
+     "phase_periods_wall": 0.0007129921272123659
+    },
+    {
+     "f_khz": 100.0,
+     "envelope": 0.8966279549195002,
+     "phase_periods": 0.10120972057247934,
+     "envelope_wall": 0.006973753112515682,
+     "phase_periods_wall": 0.0006625427501702065
+    },
+    {
+     "f_khz": 150.0,
+     "envelope": 1.440179863647077,
+     "phase_periods": 0.12133571964406467,
+     "envelope_wall": 0.0029926706176752727,
+     "phase_periods_wall": 0.0010450249748762963
+    },
+    {
+     "f_khz": 200.0,
+     "envelope": 0.8918804286382405,
+     "phase_periods": 0.13084623644201787,
+     "envelope_wall": 0.002080822867432691,
+     "phase_periods_wall": 0.0008115549148017685
+    },
+    {
+     "f_khz": 250.0,
+     "envelope": 0.463511352043307,
+     "phase_periods": 0.12296116690461428,
+     "envelope_wall": 0.002193902787937299,
+     "phase_periods_wall": 0.000385186879900594
+    },
+    {
+     "f_khz": 300.0,
+     "envelope": 0.3672505283544548,
+     "phase_periods": 0.10365504673379718,
+     "envelope_wall": 0.0014223319492190612,
+     "phase_periods_wall": 0.00016470783172255118
+    }
+   ],
+   "receiver_map_xa_vs_xb_max_rel": 0.0007919776416251996,
+   "raw_rel_l2_first": 0.8734043450805858
+  },
+  "B-between-ux": {
+   "rows": [
+    {
+     "f_khz": 50.0,
+     "envelope": 0.3288409772619002,
+     "phase_periods": 0.12918569321254997,
+     "envelope_wall": 0.09008546397948153,
+     "phase_periods_wall": 0.0037338717284123575
+    },
+    {
+     "f_khz": 100.0,
+     "envelope": 1.6331624189461311,
+     "phase_periods": 0.10767122163805826,
+     "envelope_wall": 0.046420835094245216,
+     "phase_periods_wall": 0.01035531650474186
+    },
+    {
+     "f_khz": 150.0,
+     "envelope": 0.7918938406627042,
+     "phase_periods": 0.13894948865149465,
+     "envelope_wall": 0.054628971787231265,
+     "phase_periods_wall": 0.0027857894236261453
+    },
+    {
+     "f_khz": 200.0,
+     "envelope": 0.5724726965579726,
+     "phase_periods": 0.16511803229049293,
+     "envelope_wall": 0.038018245781492696,
+     "phase_periods_wall": 0.003475619961641229
+    },
+    {
+     "f_khz": 250.0,
+     "envelope": 0.5270701044187659,
+     "phase_periods": 0.15622921708700327,
+     "envelope_wall": 0.019813501934615257,
+     "phase_periods_wall": 0.002185410662178848
+    },
+    {
+     "f_khz": 300.0,
+     "envelope": 0.4221676023895746,
+     "phase_periods": 0.1103352686807939,
+     "envelope_wall": 0.007678856448981166,
+     "phase_periods_wall": 0.0013333886904727543
+    }
+   ],
+   "receiver_map_xa_vs_xb_max_rel": 0.04959009544661935,
+   "raw_rel_l2_first": 0.8461249039681892
+  },
+  "B-beside-uz": {
+   "rows": [
+    {
+     "f_khz": 50.0,
+     "envelope": 3.2239309278570536,
+     "phase_periods": 0.152514191614338,
+     "envelope_wall": 0.0029550584657513194,
+     "phase_periods_wall": 9.122084688250475e-05
+    },
+    {
+     "f_khz": 100.0,
+     "envelope": 1.330179076368764,
+     "phase_periods": 0.12854399223208346,
+     "envelope_wall": 0.001551949044198165,
+     "phase_periods_wall": 2.5035251718195424e-05
+    },
+    {
+     "f_khz": 150.0,
+     "envelope": 0.5732212465001645,
+     "phase_periods": 0.1403687396295299,
+     "envelope_wall": 0.0011429753705910226,
+     "phase_periods_wall": 1.7758531331513362e-05
+    },
+    {
+     "f_khz": 200.0,
+     "envelope": 0.3124126404554645,
+     "phase_periods": 0.1147993074865527,
+     "envelope_wall": 0.000820374313924984,
+     "phase_periods_wall": 7.676719138178944e-05
+    },
+    {
+     "f_khz": 250.0,
+     "envelope": 0.3897533482026296,
+     "phase_periods": 0.08841212569928397,
+     "envelope_wall": 0.0005173994898900021,
+     "phase_periods_wall": 4.241228168552341e-05
+    },
+    {
+     "f_khz": 300.0,
+     "envelope": 0.6383662723332294,
+     "phase_periods": 0.09901817769255715,
+     "envelope_wall": 0.0003292372681180333,
+     "phase_periods_wall": 5.082337485275438e-05
+    }
+   ],
+   "receiver_map_xa_vs_xb_max_rel": 0.0007861906355029406,
+   "raw_rel_l2_first": 1.0792976524322488
+  },
+  "B-beside-ux": {
+   "rows": [
+    {
+     "f_khz": 50.0,
+     "envelope": 2.9770500441961683,
+     "phase_periods": 0.298051083919342,
+     "envelope_wall": 0.02974447123431395,
+     "phase_periods_wall": 0.0032820024242766503
+    },
+    {
+     "f_khz": 100.0,
+     "envelope": 1.1761246759848527,
+     "phase_periods": 0.19896297420801548,
+     "envelope_wall": 0.0118275500067673,
+     "phase_periods_wall": 0.000630368913859777
+    },
+    {
+     "f_khz": 150.0,
+     "envelope": 0.7650025724468236,
+     "phase_periods": 0.1474304577537228,
+     "envelope_wall": 0.006039307942549344,
+     "phase_periods_wall": 0.0009851121168367302
+    },
+    {
+     "f_khz": 200.0,
+     "envelope": 0.608107242303844,
+     "phase_periods": 0.10758115024335939,
+     "envelope_wall": 0.005568402846553746,
+     "phase_periods_wall": 0.0006766970250146047
+    },
+    {
+     "f_khz": 250.0,
+     "envelope": 0.6432701449322884,
+     "phase_periods": 0.09806680080142198,
+     "envelope_wall": 0.002552560064382767,
+     "phase_periods_wall": 0.0004903095741409788
+    },
+    {
+     "f_khz": 300.0,
+     "envelope": 0.7852830271949595,
+     "phase_periods": 0.14058829409190085,
+     "envelope_wall": 0.0015374253481291347,
+     "phase_periods_wall": 0.00022940202195954526
+    }
+   ],
+   "receiver_map_xa_vs_xb_max_rel": 0.15140413789057228,
+   "raw_rel_l2_first": 1.2561733674290478
+  }
+ },
+ "case_A_verdict": {
+  "worst_envelope": 0.1503330901080989,
+  "worst_phase_periods": 0.00685452950184402,
+  "limits": {
+   "envelope": 0.005,
+   "phase_periods": 0.005
+  },
+  "passed": false
+ },
+ "analysis_s": 37.197253300008015
+}

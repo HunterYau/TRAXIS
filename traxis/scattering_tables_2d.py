@@ -45,12 +45,16 @@ class Waves:
         lam, V = linalg.eig(np.block([[Z, E], [-self.DRL, -(self.DLL+self.DRR)]]), np.block([[E, Z], [Z, self.DLR]]))
         if not np.all(np.isfinite(lam)): raise ArithmeticError('infinite Bloch eigenvalue')
         phi = V[:N]; phi = phi/np.linalg.norm(phi, axis=0); self.lam, self.phi = lam, phi
-        g = np.log(abs(lam)); right = g < 0; tab = abs(g) < tau
-        for k in np.flatnonzero(tab): self._refine(k)
-        self.R = np.flatnonzero(right & tab); L = np.flatnonzero(~right & tab)
-        # partner of each right-going table wave: the left-going table wave with lam_L = 1/lam_R
-        self.L = np.array([L[np.argmin(abs(lam[k]*lam[L]-1))] for k in self.R], int)
-        if len(set(self.L)) != len(self.L) or len(self.L) != len(L): raise ArithmeticError('table waves do not pair')
+        # refine every candidate before classifying: at low frequency the sigma-induced decay of S0 (~3e-6 per element)
+        # is below the unrefined eigenvalue error, so |lam| < 1 is only reliable after refinement
+        for k in np.flatnonzero(abs(np.log(abs(lam))) < tau+.1): self._refine(k)
+        lam = self.lam; g = np.log(abs(lam)); right = g < 0
+        # table waves: right-going with decay < tau per element, each paired with its left-going partner lam_L = 1/lam_R
+        # (chosen among all left-going waves, so a pair straddling tau by roundoff cannot unbalance the set)
+        self.R = np.flatnonzero(right & (abs(g) < tau)); Lall = np.flatnonzero(~right)
+        self.L = np.array([Lall[np.argmin(abs(lam[k]*lam[Lall]-1))] for k in self.R], int)
+        if len(set(self.L)) != len(self.L): raise ArithmeticError('table waves do not pair')
+        tab = np.zeros(len(lam), bool); tab[np.r_[self.R, self.L]] = True
         self.pair_err = float(max(abs(lam[self.R]*lam[self.L]-1))) if len(self.R) else 0.
         self.W = np.array([self.wronskian(j, k) for j, k in zip(self.L, self.R)])       # W(phi_L,i, phi_R,i)
         self.excluded_min_decay = float(abs(g[~tab]).min()) if (~tab).any() else np.inf
@@ -96,7 +100,8 @@ def to_ref(amps, lam, n_from_ref):
 def assemble(wv, beta, b):
     """Reciprocity assembly at one frequency: u = sum_i W_i (beta_R,i b_L,i + beta_L,i b_R,i).
     beta: dict(R=, L=) receiver-map amplitudes of the paired table waves at x_d; b = [b_L; b_R] outgoing at x_d."""
-    n = len(wv.R); return np.sum(wv.W[:, None]*(beta['R']*b[:n]+beta['L']*b[n:]), axis=0)
+    n = len(wv.R); bR, bL = np.reshape(beta['R'], (n, -1)), np.reshape(beta['L'], (n, -1)); b = np.reshape(b, (2*n, -1))
+    return np.sum(wv.W[:, None]*(bR*b[:n]+bL*b[n:]), axis=0)
 
 
 def wall_round_trips(wv, RL, RR, n_d, n_W):

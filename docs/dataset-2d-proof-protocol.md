@@ -101,3 +101,27 @@ Bursts are 5-cycle Hann at 50, 100, 150, 200, 250 and 300 kHz. They are compared
 - RAM guard: estimated peak ≤ available − 1.5 GB.
 - Each run is under 2 min; a debug console is not needed.
 - New files only. Back up to `E:\TRAXIS Project Outputs\dataset-scattering-tables\` with a SHA256 manifest. Commit locally; no push.
+
+## Amendment (after the first analysis, same day; limits unchanged)
+
+The first time-domain analysis failed Case A (worst envelope 15%), while the frequency-domain check of the same formulas (direct sparse solves) agreed to ≤ 4e-5. Two corrections to *how the records are used* were made. Neither changes a limit, a frequency, a geometry or the direct reference.
+
+1. **Receiver-map waves are taken at the section where they are paired.**
+   - Right-going waves are taken at x_a, where they pair with the reflected b_L. Left-going waves are taken at x_b, where they pair with b_R.
+   - This replaces "mean of the x_a and x_b decompositions". Using a wave measured at one section as if at the other propagates measured data *backward* in time. That is exact per frequency only for untruncated records.
+2. **The source and receiver maps are recorded for 1500 µs** (new runs `*-src-HL`, `*-rcv-zL`, `*-rcv-xL`); the evaluation window stays the 500 µs record.
+   - A record that ends while the field is still large leaves an artifact of about u(T)·e^(−σ(T−t)) after the inverse transform. The field at 500 µs is still 57–92% of its peak, from the S0 step and rigid translation of an impulse on a free strip.
+   - The Bloch split amplifies the artifact where forward and backward S0 become nearly parallel (near DC).
+   - With 1500 µs maps the artifact inside the 500 µs window is ≤ e^(−10).
+
+The first analysis is kept in the report as "what did not work".
+
+## Diagnostics added after the verdict (do not enter it)
+
+- 1500 µs defect runs (`*-src-DL`). They give a direct reference without a truncation step, so the time-domain error can be attributed to frequency bands (`diagnose`).
+- Frequency-domain diagnostics (`fd-low`):
+  - absorbing-layer reflection;
+  - the table checked on runs it was not built from;
+  - the far-side Wronskian split.
+- `fdcheck` extended to 2, 10 and 30 kHz.
+- Finding: the protocol's statement that dropped waves arrive attenuated by ≤ e^(−6) does not hold below about 20 kHz. The evanescent near-field decays only 0.08–0.17 per element there, and the 0.36 m layers reflect S0 by 0.4–25 %. See the report, `docs/dataset-2d-proof.md`.
