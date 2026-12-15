@@ -1,0 +1,58 @@
+{
+ "schema": 1,
+ "id": "diligent2003-fig5_11",
+ "status": "Stage 0 extraction; not used by any run yet",
+ "source": {
+  "citation": "O. Diligent, Interaction between fundamental Lamb modes and defects in plates, PhD thesis, Imperial College London (2003)",
+  "copy": "https://imperial.ac.uk/media/imperial-college/research-centres-and-groups/non-destructive-evaluation/50535697.PDF",
+  "page_note": "references give the printed thesis page; PDF page = printed page + 19 (e.g. Fig. 5.11: p. 99 = PDF p. 118)",
+  "chapter_4_note": "Chapter 4 (part-depth circular hole) is FE + analytical only: 'no experimental results are attempted in this chapter' (p. 68); the flat-bottom-hole experiments are in chapter 5. The JASA paper (Diligent & Lowe 2005) was not used."
+ },
+ "case": "Fig. 5.11: S0 reflection ratio from 50 % deep flat-bottom circular holes vs hole diameter / wavelength; single-EMAT experiment and chapter-5 FE",
+ "plate": {
+  "material": {"value": "aluminium", "ref": "p. 94, Sec. 5.3.1"},
+  "young_pa": {"value": 70.75e9, "ref": "Table 2.1, p. 16"},
+  "poisson": {"value": 0.33, "ref": "Table 2.1, p. 16"},
+  "density_kg_m3": {"value": 2700.0, "ref": "Table 2.1, p. 16"},
+  "thickness_m": {"value": 3e-3, "ref": "p. 94 ('3 mm thick aluminium plates were used')"},
+  "size_m": {"value": [1.0, 1.0], "ref": "p. 94; Fig. 5.6(b), p. 93"}
+ },
+ "defect": {
+  "type": {"value": "flat-bottom circular hole, machined", "ref": "p. 94; Fig. 5.6(b)"},
+  "diameter_m": {"value": [0.030, 0.040, 0.050], "ref": "p. 94 ('a 30, 40 or 50 mm diameter flat bottom circular defect was machined in each of them')"},
+  "depth_fraction": {"value": 0.5, "ref": "p. 94 ('50 mm diameter and 50 % of the plate-thickness defect'); Fig. 5.11 caption"},
+  "position": {"value": null, "ref": "position on the 1 m plate not stated (Fig. 5.6(b) sketch only)"}
+ },
+ "transducers": {
+  "type": {"value": "single EMATs (pancake coil + permanent magnet, radial in-plane Lorentz force); separate emitter and receiver", "ref": "p. 92-93, Fig. 5.5"},
+  "size_m": {"value": null, "ref": "coil / magnet diameter not stated"},
+  "coupling": {"value": "held down by weights over a plastic layer (constant gap)", "ref": "p. 93"},
+  "positions": {"value": {"D50": "emitter 125 mm from the hole's leading edge, receiver 300 mm further", "D40": "emitter 130 mm, receiver 300 mm further", "D30": "emitter 140 mm, receiver 250 mm from the emitter"}, "ref": "p. 94"},
+  "receiver_to_hole_m": {"value": 0.425, "ref": "p. 99 ('the receiver is placed at 425 mm away from the hole in both cases'); for D30 the listed distances give 390 mm"}
+ },
+ "excitation": {
+  "signal": {"value": "5-cycle tone burst (Hanning window: stated for the array test, p. 94, and for the FE)", "ref": "p. 96-97 ('5 cycle tone burst')"},
+  "frequency_thickness_khz_mm": {"value": [450, 570, 660, 810, 1020], "ref": "p. 94"},
+  "frequencies_hz_derived": {"value": [150e3, 190e3, 220e3, 270e3, 340e3], "ref": "derived: f d / 3 mm"}
+ },
+ "measurement": {
+  "method": {"value": "receiving EMAT (in-plane surface motion)", "ref": "p. 92-93"},
+  "quantity": {"value": "reflection ratio = |spectrum of the full signal reflected from the hole| / |spectrum of the input|, frequency domain, at the receiver", "ref": "p. 98"},
+  "normalisation": {"value": "beam spreading compensated: decay in amplitude 'taken from Figure 5.10 and normalized to that of the FE' (the experimental incident wave travelled 125 mm to the hole vs 900 mm in the FE)", "ref": "p. 98-99"},
+  "axis": {"value": "hole diameter / S0 wavelength at each frequency", "ref": "p. 98-99"}
+ },
+ "paper_prediction": {
+  "model": {"value": "3-D FE (FINEL), 8-node bricks 1.5 mm in-plane, 2 elements through the 5 mm thickness, half model with symmetry; S0 from a circular source (radial in-plane displacement on the edge of a 120 mm hole, 960 mm from the defect); staircase holes", "ref": "p. 88-90, 101-103"},
+  "receiver": {"value": "mid-thickness in-plane displacement (S0 only), 425 mm from the hole; ratio as above; 10 f d points in 500-1000 kHz-mm", "ref": "p. 90, 98"},
+  "diameters_m": {"value": [0.030, 0.036, 0.050, 0.057, 0.060, 0.066, 0.072], "ref": "Fig. 5.11 caption"},
+  "stated_fe_vs_experiment_discrepancy": {"value": null, "ref": "qualitative only ('good agreement', p. 99); scatter attributed to staircase holes"}
+ },
+ "figures_chosen": {
+  "experiment_and_fe": "Fig. 5.11, PDF page 118 (vector graphics)",
+  "digitised": "docs/research-results/validation-literature/digitised/diligent2003_fig5_11.json (examples/validation_literature_digitise.py)",
+  "issues": ["18 experimental circles are drawn; the text states 3 holes x 5 frequencies = 15 measurements",
+             "the points are not labelled by hole or frequency, and their D/lambda values do not fall on the 15 nominal values computed from Table 2.1 (closest-value matching is ambiguous)",
+             "the FE series is a different model (5 mm plate, 120 mm ring source at 960 mm) from the experiment"],
+  "not_chosen": "Fig. 4.9 / 4.16 (plane-wave FE and Grahn analytical, no experiment; need a plane-wave line source); Fig. 5.17 (phased-array plate tester, array-processing normalisation); Fig. 5.10 (incident decay, frequency not stated)"
+ }
+}

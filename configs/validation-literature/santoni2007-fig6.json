@@ -1,0 +1,54 @@
+{
+ "schema": 1,
+ "id": "santoni2007-fig6",
+ "status": "Stage 0 extraction; not used by any run yet",
+ "source": {
+  "citation": "G. B. Santoni, L. Yu, B. Xu, V. Giurgiutiu, Lamb wave-mode tuning of piezoelectric wafer active sensors for structural health monitoring, J. Vib. Acoust. 129(6), 752-762 (2007), doi 10.1115/1.2748469",
+  "copy": "LAMSS author copy, https://research.cec.sc.edu/files/lamss/files/j57_asme_jva_2007_v129_n6_752-762_dec2007_giola.pdf (linked from the LAMSS publication page)",
+  "page_note": "references give the journal page; PDF page = journal page - 751"
+ },
+ "case": "Fig. 6: 7 mm square PWAS pitch-catch on 1.07 mm 2024-T3, S0 and A0 amplitude vs frequency",
+ "plate": {
+  "material": {"value": "aluminium alloy 2024-T3", "ref": "p. 754, Sec. 2.2 (i); p. 755, Sec. 2.2.1.1"},
+  "young_pa": {"value": null, "ref": "not given for the test plates; Fig. 2 caption (p. 753) uses E = 70 GPa, t = 1 mm for an illustration only"},
+  "poisson": {"value": null, "ref": "not given"},
+  "density_kg_m3": {"value": null, "ref": "not given"},
+  "thickness_m": {"value": 1.07e-3, "ref": "p. 754, Sec. 2.2 (i); Fig. 6 caption p. 755"},
+  "size_m": {"value": [1.222, 1.063], "ref": "p. 754, Sec. 2.2 (i) ('1222 x 1063 mm')"}
+ },
+ "transducers": {
+  "type": {"value": "PWAS (piezoelectric wafer), square", "ref": "p. 755, Sec. 2.2.1"},
+  "size_m": {"value": [7e-3, 7e-3, 0.2e-3], "ref": "p. 755, Sec. 2.2.1 ('7 mm long, 0.2 mm thick')"},
+  "material": {"value": "American Piezo Ceramics APC-850", "ref": "p. 755, Sec. 2.2.1"},
+  "material_constants": {"value": {"E_a_pa": 63e9, "d31_m_per_V": -175e-12}, "ref": "Fig. 2 caption p. 753 (used for the shear-lag illustration); no full tensor"},
+  "bonding": {"value": null, "ref": "adhesive and thickness not stated; Fig. 2 caption (p. 753) illustrates G_b = 2 GPa and several t_b; text p. 753 calls a ~1 um layer 'ideal'"},
+  "positions": {"value": "both at the plate centre region, 250 mm apart (one transmitter, one receiver)", "ref": "p. 754-755 ('two PWASs at a distance 250 mm'; 'located at the center of the plate')"},
+  "orientation": {"value": null, "ref": "not stated; Fig. 5 photo shows edges aligned with the line between the PWAS (assumed)"}
+ },
+ "defect": {"value": "none (healthy plate)", "ref": "Sec. 2.2"},
+ "excitation": {
+  "signal": {"value": "Hanning-windowed tone burst, 3 counts", "ref": "p. 754, Sec. 2.2"},
+  "frequencies_hz": {"value": "10-700 kHz in 20 kHz steps", "ref": "p. 754-755 ('swept from 10 kHz to 700 kHz in steps of 20 kHz')"},
+  "chain": {"value": "HP 33120A generator -> Krohn-Hite amplifier -> transmitter PWAS", "ref": "p. 754"},
+  "amplitude_v": {"value": null, "ref": "drive voltage and amplifier gain not stated"}
+ },
+ "measurement": {
+  "method": {"value": "receiver PWAS voltage on a Tektronix TDS5034B digital oscilloscope", "ref": "p. 754"},
+  "electrical_load": {"value": null, "ref": "input impedance / cable not stated"},
+  "quantity": {"value": "'wave amplitude' of S0 and A0 at each frequency (mV); time of flight also read for group velocity", "ref": "p. 755, Fig. 6(a)"},
+  "amplitude_definition": {"value": null, "ref": "peak vs peak-to-peak and the time windows are not stated"}
+ },
+ "paper_prediction": {
+  "model": {"value": "Eq. (3): 1-D straight-crested Lamb waves under ideal bonding (shear transferred at the PWAS ends), surface strain", "ref": "p. 753-754, Eqs. (3)-(7)"},
+  "effective_length_m": {"value": 6.4e-3, "ref": "p. 755 and Table 1 (p. 756): fitted to the experiment ('best agreement')"},
+  "quantity": {"value": "normalised strain (arbitrary units), transmitter only", "ref": "Fig. 6(b)"},
+  "stated_extrema": {"value": {"A0_first_max_khz": "around 60 ('60 Hz' typo)", "A0_first_min_khz": "around 210 (both)", "S0_max_khz": "425 (= second A0 max), 'verified by the experiments'"}, "ref": "p. 755, Sec. 2.2.1.1"},
+  "stated_fe_vs_experiment_discrepancy": {"value": null, "ref": "qualitative only ('good agreement' with the effective length)"}
+ },
+ "figures_chosen": {
+  "experiment": "Fig. 6(a), PDF page 4 (raster image, 1800 x 687 px, left panel)",
+  "prediction": "Fig. 6(b), same image, right panel",
+  "digitised": "docs/research-results/validation-literature/digitised/santoni2007_fig6.json (examples/validation_literature_digitise.py)",
+  "not_chosen": "Fig. 7 (3.15 mm, A1 present above ~450 kHz) and Fig. 8 (25 x 5 mm rectangular PWAS): optional later cases"
+ }
+}

@@ -1,0 +1,303 @@
+{
+ "standard_elements_per_A0_lambda": 3.044,
+ "group_velocities_m_s": {
+  "santoni 1.07": {
+   "50": {
+    "S0_cg": 5432,
+    "A0_cg": 1372
+   },
+   "100": {
+    "S0_cg": 5430,
+    "A0_cg": 1840
+   },
+   "200": {
+    "S0_cg": 5422,
+    "A0_cg": 2364
+   },
+   "450": {
+    "S0_cg": 5379,
+    "A0_cg": 2906
+   },
+   "700": {
+    "S0_cg": 5293,
+    "A0_cg": 3093
+   }
+  },
+  "diligent 3": {
+   "150": {
+    "S0_cg": 5376,
+    "A0_cg": 2865
+   },
+   "190": {
+    "S0_cg": 5346,
+    "A0_cg": 2985
+   },
+   "220": {
+    "S0_cg": 5318,
+    "A0_cg": 3045
+   },
+   "270": {
+    "S0_cg": 5257,
+    "A0_cg": 3110
+   },
+   "340": {
+    "S0_cg": 5136,
+    "A0_cg": 3156
+   }
+  },
+  "wandowski 1": {
+   "50": {
+    "S0_cg": 5432,
+    "A0_cg": 1331
+   },
+   "100": {
+    "S0_cg": 5430,
+    "A0_cg": 1791
+   },
+   "150": {
+    "S0_cg": 5427,
+    "A0_cg": 2094
+   },
+   "250": {
+    "S0_cg": 5418,
+    "A0_cg": 2480
+   }
+  }
+ },
+ "runs": [
+  {
+   "name": "santoni-LF 50-250 kHz",
+   "plate_mm": 1.07,
+   "f_max_khz": 250.0,
+   "h_mm": 1.5,
+   "A0_lambda_mm": 5.926,
+   "elements_per_A0_lambda": 3.95,
+   "meets_standard": true,
+   "domain_mm": [
+    360.0,
+    48.0
+   ],
+   "dofs_M": 6.38,
+   "pzt_bodies": 2,
+   "dt_ns": 2.297,
+   "record_us": 272.2157434402332,
+   "steps": 118507,
+   "ms_per_step": 3.95,
+   "minutes": 7.8,
+   "device_GB": 2.0
+  },
+  {
+   "name": "santoni-HF 200-700 kHz",
+   "plate_mm": 1.07,
+   "f_max_khz": 700.0,
+   "h_mm": 1.0,
+   "A0_lambda_mm": 3.08,
+   "elements_per_A0_lambda": 3.08,
+   "meets_standard": true,
+   "domain_mm": [
+    350.0,
+    50.0
+   ],
+   "dofs_M": 14.5,
+   "pzt_bodies": 2,
+   "dt_ns": 2.297,
+   "record_us": 150.7529610829103,
+   "steps": 65630,
+   "ms_per_step": 6.87,
+   "minutes": 7.5,
+   "device_GB": 3.9
+  },
+  {
+   "name": "diligent D30 defect",
+   "plate_mm": 3.0,
+   "f_max_khz": 340.0,
+   "h_mm": 2.0,
+   "A0_lambda_mm": 6.905,
+   "elements_per_A0_lambda": 3.45,
+   "meets_standard": true,
+   "domain_mm": [
+    600.0,
+    100.0
+   ],
+   "dofs_M": 12.43,
+   "pzt_bodies": 1,
+   "dt_ns": 4.61,
+   "record_us": 185.73208722741435,
+   "steps": 40289,
+   "ms_per_step": 5.58,
+   "minutes": 3.7,
+   "device_GB": 3.1
+  },
+  {
+   "name": "diligent D30 healthy",
+   "plate_mm": 3.0,
+   "f_max_khz": 340.0,
+   "h_mm": 2.0,
+   "A0_lambda_mm": 6.905,
+   "elements_per_A0_lambda": 3.45,
+   "meets_standard": true,
+   "domain_mm": [
+    600.0,
+    100.0
+   ],
+   "dofs_M": 12.43,
+   "pzt_bodies": 1,
+   "dt_ns": 4.61,
+   "record_us": 185.73208722741435,
+   "steps": 40289,
+   "ms_per_step": 5.58,
+   "minutes": 3.7,
+   "device_GB": 3.1
+  },
+  {
+   "name": "diligent D40 defect",
+   "plate_mm": 3.0,
+   "f_max_khz": 340.0,
+   "h_mm": 2.0,
+   "A0_lambda_mm": 6.905,
+   "elements_per_A0_lambda": 3.45,
+   "meets_standard": true,
+   "domain_mm": [
+    600.0,
+    100.0
+   ],
+   "dofs_M": 12.43,
+   "pzt_bodies": 1,
+   "dt_ns": 4.61,
+   "record_us": 185.73208722741435,
+   "steps": 40289,
+   "ms_per_step": 5.58,
+   "minutes": 3.7,
+   "device_GB": 3.1
+  },
+  {
+   "name": "diligent D40 healthy",
+   "plate_mm": 3.0,
+   "f_max_khz": 340.0,
+   "h_mm": 2.0,
+   "A0_lambda_mm": 6.905,
+   "elements_per_A0_lambda": 3.45,
+   "meets_standard": true,
+   "domain_mm": [
+    600.0,
+    100.0
+   ],
+   "dofs_M": 12.43,
+   "pzt_bodies": 1,
+   "dt_ns": 4.61,
+   "record_us": 185.73208722741435,
+   "steps": 40289,
+   "ms_per_step": 5.58,
+   "minutes": 3.7,
+   "device_GB": 3.1
+  },
+  {
+   "name": "diligent D50 defect",
+   "plate_mm": 3.0,
+   "f_max_khz": 340.0,
+   "h_mm": 2.0,
+   "A0_lambda_mm": 6.905,
+   "elements_per_A0_lambda": 3.45,
+   "meets_standard": true,
+   "domain_mm": [
+    600.0,
+    100.0
+   ],
+   "dofs_M": 12.43,
+   "pzt_bodies": 1,
+   "dt_ns": 4.61,
+   "record_us": 185.73208722741435,
+   "steps": 40289,
+   "ms_per_step": 5.58,
+   "minutes": 3.7,
+   "device_GB": 3.1
+  },
+  {
+   "name": "diligent D50 healthy",
+   "plate_mm": 3.0,
+   "f_max_khz": 340.0,
+   "h_mm": 2.0,
+   "A0_lambda_mm": 6.905,
+   "elements_per_A0_lambda": 3.45,
+   "meets_standard": true,
+   "domain_mm": [
+    600.0,
+    100.0
+   ],
+   "dofs_M": 12.43,
+   "pzt_bodies": 1,
+   "dt_ns": 4.61,
+   "record_us": 185.73208722741435,
+   "steps": 40289,
+   "ms_per_step": 5.58,
+   "minutes": 3.7,
+   "device_GB": 3.1
+  },
+  {
+   "name": "wandowski-LF 50-100 kHz",
+   "plate_mm": 1.0,
+   "f_max_khz": 100.0,
+   "h_mm": 3.0,
+   "A0_lambda_mm": 9.579,
+   "elements_per_A0_lambda": 3.19,
+   "meets_standard": true,
+   "domain_mm": [
+    630.0,
+    60.0
+   ],
+   "dofs_M": 3.5,
+   "pzt_bodies": 2,
+   "dt_ns": 2.147,
+   "record_us": 317.82870022539447,
+   "steps": 148050,
+   "ms_per_step": 2.91,
+   "minutes": 7.2,
+   "device_GB": 1.4
+  },
+  {
+   "name": "wandowski-HF 150-250 kHz",
+   "plate_mm": 1.0,
+   "f_max_khz": 250.0,
+   "h_mm": 1.875,
+   "A0_lambda_mm": 5.761,
+   "elements_per_A0_lambda": 3.07,
+   "meets_standard": true,
+   "domain_mm": [
+    630.0,
+    60.0
+   ],
+   "dofs_M": 8.93,
+   "pzt_bodies": 2,
+   "dt_ns": 2.147,
+   "record_us": 182.72206303724928,
+   "steps": 85115,
+   "ms_per_step": 4.87,
+   "minutes": 6.9,
+   "device_GB": 2.6
+  }
+ ],
+ "not_run": [
+  {
+   "name": "wandowski full plate (half model, NOT RUN)",
+   "plate_mm": 1.0,
+   "f_max_khz": 250.0,
+   "h_mm": 1.25,
+   "A0_lambda_mm": 5.761,
+   "elements_per_A0_lambda": 4.61,
+   "meets_standard": true,
+   "domain_mm": [
+    1000.0,
+    500.0
+   ],
+   "dofs_M": 264.2,
+   "pzt_bodies": 2,
+   "dt_ns": 2.147,
+   "record_us": 350.0,
+   "steps": 163036,
+   "ms_per_step": 96.76,
+   "minutes": 262.9,
+   "device_GB": 60.4
+  }
+ ],
+ "total_minutes": 51.6
+}

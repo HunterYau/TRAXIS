@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "id": "wandowski2025-plate1",
+ "status": "Stage 0 summary of the earlier comparison; setup values live in configs/pzt/wandowski-2025-plate1.json (unchanged)",
+ "source": {
+  "citation": "Wandowski, Fiborek, Ahamad, Soman and Malinowski, Elastic wave mode identification and separation based on piezoelectric and fibre Bragg grating sensors, Smart Mater. Struct. 34 (2025) 105015, doi 10.1088/1361-665X/ae0d1d",
+  "manuscript": "zenodo.org/records/18937842",
+  "data": "zenodo.org/records/18955122 (CC0): Alu_1_2FBG_2PZT.mat, SHA256 128bf3c84c140147fa8332d94488b67c1e123828e9b1135b761cb8f547d158e6",
+  "data_location": "main checkout outputs/experimental-references/experimental-validation-20261116/sources/ (hash verified); missing in this worktree",
+  "earlier_docs": ["docs/experimental-five-20261116.md", "docs/experimental-five-results-20261116.md", "docs/wandowski-pzt-prepared-queue.md", "docs/pzt-measured-comparison-20261117.md", "docs/restored-ideal-experiment.md", "docs/pzt-phase-investigation.md"]
+ },
+ "setup_from_existing_config": {
+  "plate": "aluminium (alloy not stated), 1000 x 1000 x 1 mm; E 71 GPa, nu 0.33, rho 2700 (paper nominal)",
+  "actuator": "NCE51 disc 10 mm x 0.5 mm at the plate centre, cyanoacrylate",
+  "pzt_receivers": "top/bottom pair at +250 mm",
+  "fbg": "top/bottom pair at -250 mm, 10 mm gauge",
+  "excitation": "5-cycle Hann at 50, 100, 150, 200, 250 kHz (no 300 kHz record for plate 1)",
+  "recording": "5 MHz, 50 averages, 12,000 samples",
+  "not_given": ["supports", "bond thickness", "amplifier gain", "scope load", "poling signs"]
+ },
+ "earlier_comparison": {
+  "solver": "full-plate 3-D GLL order 5, 250 x 250 x 1 cells (4 mm cells, one element through 1 mm), FP64, 28.17 M DOFs, 65,536 steps over 350 us, ~43-54 min per frequency on the 3060 Ti",
+  "quantities": "first-arrival (envelope-peak) times: FBG A0; PZT S0 = (top + bottom)/2, A0 = (top - bottom)/2",
+  "results": "see docs/validation-literature.md, section Wandowski",
+  "resolution_note": "4 mm Q5 cells give 1.44 elements per A0 wavelength at 250 kHz, below the current standard (3.04)"
+ },
+ "paper_prediction": {
+  "value": "the authors' own simulation at 200 kHz: outputs/result-analyses/run-010-phase-diagnostic/PZT_200kHz_numerical.mat (main checkout)",
+  "ref": "docs/pzt-phase-investigation.md"
+ }
+}
