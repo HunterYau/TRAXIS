@@ -75,3 +75,27 @@ def burst_mismatch(lhs, rhs, dt, n, freqs=FREQS):
         _, a = burst_response(lhs[:n], dt, fc); _, b = burst_response(rhs[:n], dt, fc)
         out[fc/1e3] = float(abs(a-b).max()/abs(b).max())
     return out
+
+
+# ---------------------------------------------------------------------------------------------------- dataset run profile
+# User decision 2026-12-14: every run that feeds the dataset method (scattering / recess tables) uses the a+b+c+d+i+g
+# stack with central-difference time stepping (no ME4). ME4 at 2x stays the general default: SolverConfig() is unchanged.
+#   (a) GLL-lumped body mass          body_mass='lumped'
+#   (b) bit-identical fused summation  deterministic_cg=True
+#   (c) constant-geometry fast path    constant_geometry=True
+#   (d) FP32 plate where it pays       plate_precision='auto' (FP32 on consumer GPUs, FP64 on full-rate FP64 GPUs)
+#   (i) condensed PZT potential        condensed_potential=True
+#   (g) CUDA graphs, 48 steps          cuda_graph_steps=48
+#   time stepping: central difference  time_scheme='cd' (me4_multiple is unused with CD and left at its default)
+#   (h) batched transmitters and (j) running DFT stay off; not the legacy reference path.
+DATASET_PROFILE = dict(body_mass='lumped', deterministic_cg=True, constant_geometry=True, plate_precision='auto',
+                       condensed_potential=True, cuda_graph_steps=48, time_scheme='cd', batched_transmitters=False,
+                       running_dft=False, legacy_reference=False)
+
+
+def dataset_config():
+    """SolverConfig for every run that feeds the dataset method (the a+b+c+d+i+g stack with CD; no overrides)."""
+    from traxis.q5_solver import SolverConfig
+    cfg = SolverConfig(**DATASET_PROFILE)
+    if cfg.time_scheme != 'cd': raise AssertionError('dataset profile must use central-difference time stepping')
+    return cfg
