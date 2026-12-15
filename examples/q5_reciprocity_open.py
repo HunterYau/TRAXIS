@@ -1,6 +1,6 @@
 """Open-receiver reciprocity on the Step 5 layout (user decision 3, 2026-12-14). Report only.
 
-python -m examples.q5_reciprocity_open <run TAG DRIVE | analyze>
+python -m examples.q5_reciprocity_open <run TAG DRIVE | analyze | channels>
 
 Everything below is fixed BEFORE any result of these runs.
 
@@ -118,7 +118,36 @@ def analyze():
     return res
 
 
+def channels():
+    """Added after the runs (report only, no pass/fail): each recorded channel and both relation sides, on bursts,
+    vs cd-fp64; and receiver voltages vs me4x1-fp64. Writes channels.json next to analysis.json."""
+    from examples import q5_plate8_protocol as P
+    from traxis.record_time import burst_response
+
+    def q(tag):
+        a, b = _load(tag, 'A'), _load(tag, 'B'); n = min(len(a['volt']), len(b['volt'])); cA, cB = a['meta']['capacitance_f']
+        lhs, rhs = P.port_reciprocity_sides(a['volt'][:, 0], a['volt'][:, 1], cA, b['volt'][:, 0], b['volt'][:, 1], cB, n)
+        return float(a['dt']), dict(V_B_of_A=a['volt'][:n, 0], V_A_of_B=b['volt'][:n, 0], w_A=a['volt'][:n, 1], w_B=b['volt'][:n, 1], lhs=lhs, rhs=rhs)
+
+    def diff(x, dx, r, dr):
+        s = int(round(dx/dr)); out = {}
+        for f in P.FREQS:
+            _, yr = burst_response(r, dr, f); _, y = burst_response(x, dx, f); yr = yr[s-1::s][:len(y)]; y = y[:len(yr)]
+            out[f'{f/1e3:g}'] = float(np.max(np.abs(y-yr))/np.max(np.abs(yr)))
+        return out
+    data = {t: q(t) for t in TAGS}; res = dict(vs_cd_fp64={}, receiver_vs_me4x1_fp64={})
+    dr, R = data['cd-fp64']; d1, R1 = data['me4x1-fp64']
+    for t, (dt, Q) in data.items():
+        if t != 'cd-fp64': res['vs_cd_fp64'][t] = {k: diff(Q[k], dt, R[k], dr) for k in Q}
+        if t != 'me4x1-fp64': res['receiver_vs_me4x1_fp64'][t] = {k: diff(Q[k], dt, R1[k], d1) for k in ('V_B_of_A', 'V_A_of_B')}
+    (DOCS/'channels.json').write_text(json.dumps(res, indent=1))
+    for t, v in res['vs_cd_fp64'].items(): print(t, {k: f"{max(e.values()):.2e}" for k, e in v.items()})
+    for t, v in res['receiver_vs_me4x1_fp64'].items(): print('rx vs me4x1', t, {k: f"{max(e.values()):.2e}" for k, e in v.items()})
+    return res
+
+
 if __name__ == '__main__':
     if sys.argv[1] == 'run': run(sys.argv[2], sys.argv[3])
     elif sys.argv[1] == 'analyze': analyze()
+    elif sys.argv[1] == 'channels': channels()
     else: raise SystemExit(__doc__)

@@ -23,7 +23,7 @@ Branch `research/q5-spectral-qualification`. Before Stage B, commits 057d850..24
 | Half vs full, P2: envelope ≤ 0.3%, phase ≤ 0.002 periods, packet arrival ≤ 0.005 periods | **PASS**: 3.3e-6 / 6.1e-7 / 1.0e-5 | **PASS**: 3.5e-6 / 5.6e-7 / 2.0e-5 | **PASS**: 3.0e-6 / 5.3e-7 / 9.3e-6 |
 | Symmetry inside P1-full (P2/P8, P3/P7, P4/P6) | **PASS**: env 2.7e-6 | **PASS**: 4.5e-6 | **PASS**: 5.0e-6 |
 | Symmetry inside P2-full (P1/P3, P8/P4, P7/P5) | **PASS**: env 2.3e-6 | **PASS**: 2.5e-6 | **PASS**: 2.0e-6 |
-| Reciprocity V(c→m) vs V(m→c), ≤ 1e-5 | **FAIL**: 5.5e-3 | **FAIL**: 5.5e-3 | **FAIL**: 5.5e-3 |
+| Reciprocity V(c→m) vs V(m→c), ≤ 1e-5 (v1, check misdefined: see §4 and docs/q5-reciprocity-open.md) | **FAIL**: 5.5e-3 | **FAIL**: 5.5e-3 | **FAIL**: 5.5e-3 |
 | Causality, ≤ 1e-6 of peak | **PASS**: ≤ 1.6e-9 | **PASS** | **PASS** |
 | Noise floor (mirror pairs, reported only) | ≤ 3.6e-6 | ≤ 6.4e-6 | ≤ 6.4e-6 |
 | Energy never increases (full 450 µs) | **PASS** for all 3 runs | | |
@@ -76,7 +76,7 @@ RAM and paging, from the watchdog every ~7 s:
 - **Half vs full (P2):** every half-model channel (P1, P2, P6, P7, P8) agrees with the full plate to ≤ 3.5e-6 envelope, ≤ 7.7e-7 periods phase and ≤ 2.0e-5 periods packet arrival. These are FP32 / CG noise-level differences, 100–1000× inside the limits.
 - **Symmetry inside each run:** the mirror-image receivers agree to the same level (≤ 5.0e-6 envelope). The half model and the symmetry reduction are exact to solver precision, so **P2 can be run as a half model in production** (17.9 vs 36.2 min).
 
-## 4. Reciprocity: FAIL (5.5e-3 vs the 1e-5 limit)
+## 4. Reciprocity: FAIL (5.5e-3 vs the 1e-5 limit; v1, check misdefined)
 
 The check as fixed compares the bursts of V(c→m) from P1-full with V(m→c) from P2-full:
 - coverage: all 16 corner/mid-edge pairs, mapped with the Stage A permutation tables;
@@ -164,3 +164,11 @@ Neither was run.
    - Its CSV wrote page-in rates ≥ 1000 with a thousands separator, which split the columns. The paging table above was re-parsed with the exact field formats, and the format is fixed for future runs. The stop logic was not affected.
 5. **Launcher:** stops the queue on any non-zero exit (cut test FAIL, memory error, watchdog stop).
 6. **GPU memory:** full-plate run peak 7.95 GB including the display (§2), above the Stage A build estimate.
+
+## Decisions after Stage B (user, 2026-12-14)
+
+Recorded results above are unchanged.
+1. 99f988e pushed to origin research/q5-spectral-qualification (not merged).
+2. Record length for 8-PZT runs: record 450 µs, analyse at 400 µs by default; the 350 / 400 / 450 µs cuts stay available. Run parameters only (`examples/q5_plate8_protocol.py`); no library default changed.
+3. Reciprocity: the 5.5e-3 stays as **v1, check misdefined**. The plain V–V swap compared electrically non-reciprocal experiments (the prompt did not fix the electrode conditions). The exact relation for our electrode conditions, its Step 5 verification against ≤ 1e-5 and the explanation of the remaining 1e-4: `docs/q5-reciprocity-open.md`.
+4. Stability: the v1 FAIL stays. For future runs: total energy must not increase at any sample, and the energy at the end must be below its value at the halfway point (`stability_v2` in `examples/q5_plate8_protocol.py`). For information only (not a re-judgement of Stage B): on the stored Stage B energy samples it gives PASS for all three runs (largest step-to-step change −1.3e-15 J, a decrease; end / halfway 0.946–0.951).
