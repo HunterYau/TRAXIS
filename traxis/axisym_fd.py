@@ -29,19 +29,52 @@ def operator(system, omega, dt):
     return (system.K+sparse.diags(d)).tocsc()
 
 
-def solve(system, omegas, dt, load_full, gather, *, check_residual=True):
-    """Full-DOF values at `gather` (full DOF indices) for every omega: (n_omega, len(gather)[, k])."""
+SOLVER = os.environ.get('TRAXIS_SOLVER', 'pardiso')     # amendment 4: PARDISO accepted (pardiso_acceptance.json: 5.4e-11 / 3.4e-12 vs SuperLU)
+STATS = dict(pardiso_mtype13=0, superlu_fallback=0, perturbed_factorisations=0)
+
+
+def shift(system, omega, dt):
+    th = complex(omega)*dt
+    return -(2-2*np.cos(th))/dt**2*system.mass+1j*np.sin(th)/dt*system.eta*system.mass
+
+
+def _residual(system, d, x, f, nf):
+    dx = d[:, None]*x if x.ndim == 2 else d*x
+    return float(np.linalg.norm(system.K@x+dx-f)/nf)
+
+
+def _superlu(system, w, dt, f, nf):
+    # Diagonal (no) pivoting first: partial pivoting can explode the fill when the operator is strongly indefinite
+    # (measured: order 17 at 1.2 MHz, 7.7 M -> 597 M entries, 0.3 s -> 545 s). Above RES_TOL: partial pivoting.
+    A = operator(system, w, dt); lu = splu(A, permc_spec='MMD_AT_PLUS_A', diag_pivot_thresh=0.); x = lu.solve(f)
+    r = float(np.linalg.norm(A@x-f)/nf)
+    if r > RES_TOL:
+        lu = splu(A, permc_spec='MMD_AT_PLUS_A'); x = lu.solve(f); r = float(np.linalg.norm(A@x-f)/nf)
+    return x, r
+
+
+def solve(system, omegas, dt, load_full, gather, *, check_residual=True, solver=None):
+    """Full-DOF values at `gather` (full DOF indices) for every omega: (n_omega, len(gather)[, k]).
+    The relative residual is checked at every frequency against RES_TOL; PARDISO (complex symmetric, analysis reused)
+    falls back to unsymmetric PARDISO with matching, then SuperLU."""
+    solver = solver or SOLVER
     f = system.reduce_load(load_full).astype(complex); g = np.asarray(gather); red = system.red[g]; coef = system.coef[g]
     use = red >= 0; out = np.zeros((len(omegas), len(g))+f.shape[1:], complex); res = 0.; nf = max(np.linalg.norm(f), 1e-300)
+    if solver == 'pardiso':
+        from traxis import pardiso_mkl as pm
+        P = getattr(system, '_pardiso', None)
+        if P is None: P = pm.Pardiso(system.K); system._pardiso = P
     for i, w in enumerate(omegas):
-        # Diagonal (no) pivoting first: partial pivoting can explode the fill when the operator is strongly indefinite
-        # (measured: order 17 at 1.2 MHz, 7.7 M -> 597 M entries, 0.3 s -> 545 s). The residual is checked at EVERY
-        # frequency; above RES_TOL the factorisation is redone with partial pivoting.
-        A = operator(system, w, dt); lu = splu(A, permc_spec='MMD_AT_PLUS_A', diag_pivot_thresh=0.); x = lu.solve(f)
-        r = float(np.linalg.norm(A@x-f)/nf)
-        if r > RES_TOL:
-            lu = splu(A, permc_spec='MMD_AT_PLUS_A'); x = lu.solve(f); r = float(np.linalg.norm(A@x-f)/nf)
-            if r > RES_TOL: raise ArithmeticError(f'residual {r:.1e} at omega {w}')
+        if solver == 'pardiso':
+            d = shift(system, w, dt); P.factor(d); x = P.solve(f); r = _residual(system, d, x, f, nf)
+            STATS['perturbed_factorisations'] += int(P.perturbed > 0)
+            if r > RES_TOL:
+                Q = pm.Pardiso(system.K, mtype=13); Q.factor(d); x = Q.solve(f); Q.release(); r = _residual(system, d, x, f, nf); STATS['pardiso_mtype13'] += 1
+            if r > RES_TOL:
+                x, r = _superlu(system, w, dt, f, nf); STATS['superlu_fallback'] += 1
+        else:
+            x, r = _superlu(system, w, dt, f, nf)
+        if r > RES_TOL: raise ArithmeticError(f'residual {r:.1e} at omega {w}')
         res = max(res, r); out[i][use] = (coef[use]*x[red[use]].T).T
     return out, res
 
@@ -63,11 +96,13 @@ def mesh_from(spec):
 
 def _task(spec, n, defect, clamp_r, dt, omegas, load_full, gather):
     import psutil
-    t0 = time.perf_counter(); mesh = mesh_from(spec); key = (spec, n, defect, clamp_r)
+    t0 = time.perf_counter(); c0 = time.process_time(); s0 = dict(STATS); mesh = mesh_from(spec); key = (spec, n, defect, clamp_r)
     if key not in _SYS:
+        for v in _SYS.values():
+            if getattr(v, '_pardiso', None) is not None: v._pardiso.release()
         _SYS.clear(); _SYS[key] = mesh.system(n, defect=defect, clamp_r=clamp_r)
         mesh._cache.clear(); import gc; gc.collect()        # keep only the current reduced system (worker RAM)
-    retries = 0
+    build_s = time.perf_counter()-t0; retries = 0
     while True:
         try:
             out, res = solve(_SYS[key], omegas, dt, load_full, gather); break
@@ -75,12 +110,17 @@ def _task(spec, n, defect, clamp_r, dt, omegas, load_full, gather):
             if retries >= 5 or not (isinstance(e, (MemoryError, SystemError)) or 'MALLOC' in str(e).upper() or 'memory' in str(e).lower()): raise
             retries += 1; import gc; gc.collect(); time.sleep(5*retries)
     mi = psutil.Process().memory_info()
-    return out, dict(residual=res, wall_s=time.perf_counter()-t0, rss=mi.rss, peak_commit=getattr(mi, 'peak_pagefile', 0), pid=os.getpid(), retries=retries,
-                     n_omega=len(omegas))
+    return out, dict(residual=res, wall_s=time.perf_counter()-t0, cpu_s=time.process_time()-c0, rss=mi.rss, peak_commit=getattr(mi, 'peak_pagefile', 0),
+                     pid=os.getpid(), retries=retries, n_omega=len(omegas), solver=SOLVER, build_s=build_s, **{k: v-s0[k] for k, v in STATS.items()})
 
 
-def _init():
+def _init(solver='superlu', threads=1):
+    global SOLVER
     for k in ('OMP_NUM_THREADS', 'MKL_NUM_THREADS', 'OPENBLAS_NUM_THREADS'): os.environ[k] = '1'
+    SOLVER = solver; os.environ['TRAXIS_SOLVER'] = solver
+    if solver == 'pardiso':
+        from traxis import pardiso_mkl as pm
+        pm.set_threads(threads)
 
 
 # ---------------------------------------------------------------------------------------------- queue plumbing
@@ -140,25 +180,49 @@ def available_commit():
     m = MS(); m.dwLength = ctypes.sizeof(MS); ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m)); return m.apf
 
 
-def workers_for(nnz, requested):
-    """Worker count such that simultaneous SuperLU reservations fit the commit headroom (SuperLU reserves ~20 x nnz(A)
-    up front: 4.3 GB at 3.4 M nonzeros; over-subscription makes factorisations fail and retry)."""
-    return int(max(1, min(requested, (available_commit()-COMMIT_MARGIN)//(COMMIT_PER_NNZ*nnz))))
+PARDISO_COMMIT_BASE, PARDISO_COMMIT_PER_NNZ = 0.6e9, 200.   # per worker (measured: ~1.05 GB at 3.4 M nonzeros incl. mesh/system build)
+CORES = 12                                                    # physical cores (8 P + 4 E)
+LAYOUT = None                                                 # (workers, threads) chosen from the pilot; None = workers x 1
+
+
+def workers_for(nnz, requested, solver=None):
+    """Worker count such that simultaneous solver reservations fit the commit headroom. SuperLU reserves ~1.3 kB per
+    nonzero of A up front (4.3 GB at 3.4 M nonzeros; over-subscription makes factorisations fail and retry); PARDISO
+    allocates what it uses (~0.2 GB per worker at these sizes plus the mesh/system build)."""
+    per = (PARDISO_COMMIT_BASE+PARDISO_COMMIT_PER_NNZ*nnz) if (solver or SOLVER) == 'pardiso' else COMMIT_PER_NNZ*nnz
+    return int(max(1, min(requested, (available_commit()-COMMIT_MARGIN)//per)))
+
+
+def layout_for(nnz, requested):
+    """(workers, threads per worker) for PARDISO: the pilot's best layout, reduced to fit the commit headroom;
+    threads fill the physical cores. SuperLU: (workers_for, 1)."""
+    if SOLVER != 'pardiso': return workers_for(nnz, requested), 1
+    w0, t0 = LAYOUT or (requested, 1); W = workers_for(nnz, min(w0, requested)); T = t0 if W >= w0 else max(t0, CORES//W); return W, T
 
 
 class Pool:
     peak_swap = 0
 
-    def __init__(self, workers):
+    def __init__(self, workers, solver=None, threads=1):
         from concurrent.futures import ProcessPoolExecutor
         for k in ('OMP_NUM_THREADS', 'MKL_NUM_THREADS', 'OPENBLAS_NUM_THREADS'): os.environ[k] = '1'
-        self.ex = ProcessPoolExecutor(max_workers=workers, initializer=_init, max_tasks_per_child=8); self.workers = workers  # recycling frees memory SuperLU leaks after failed allocations
+        self.solver = solver or SOLVER; self.threads = threads
+        recycle = 8 if self.solver == 'superlu' else None     # recycling frees memory SuperLU leaks after failed allocations
+        self.ex = ProcessPoolExecutor(max_workers=workers, initializer=_init, initargs=(self.solver, threads), max_tasks_per_child=recycle)
+        self.workers = workers
 
     def map_omegas(self, spec, n, defect, clamp_r, dt, omegas, load_full, gather, chunk=None):
         """Split the omega list into chunks over the workers; returns the stacked result and per-task metadata."""
-        omegas = list(omegas); chunk = chunk or max(1, math.ceil(len(omegas)/(2*self.workers)))
-        args = [(spec, n, defect, clamp_r, dt, omegas[i:i+chunk], load_full, gather) for i in range(0, len(omegas), chunk)]
+        return self.map_jobs([(spec, n, defect, clamp_r, dt, omegas, load_full, gather)], chunk)[0]
+
+    def map_jobs(self, jobs, chunk=None):
+        """Several (spec, n, defect, clamp_r, dt, omegas, load_full, gather) jobs submitted together. Each job is split into
+        max(1, workers // len(jobs)) chunks, so that a worker normally handles one job (one system build and analysis)."""
         from concurrent.futures import TimeoutError as FTimeout
+        args, owner = [], []
+        for j, (spec, n, defect, clamp_r, dt, omegas, load_full, gather) in enumerate(jobs):
+            omegas = list(omegas); c = chunk or max(1, math.ceil(len(omegas)/max(1, self.workers//len(jobs))))
+            for i in range(0, len(omegas), c): args.append((spec, n, defect, clamp_r, dt, omegas[i:i+c], load_full, gather)); owner.append(j)
         stop_check()
         Pool.peak_swap = max(Pool.peak_swap, swap_check('before submission'))
         futs = [self.ex.submit(_task, *a) for a in args]; parts = []
@@ -180,7 +244,11 @@ class Pool:
                 except (MemoryError, RuntimeError, SystemError) as e:
                     if attempt == 3: raise
                     print(f'  resubmitting a chunk after {type(e).__name__}: {str(e)[:80]}', flush=True); time.sleep(10); f = self.ex.submit(_task, *a)
-        return np.concatenate([p[0] for p in parts]), [p[1] for p in parts]
+        out = []
+        for j in range(len(jobs)):
+            pj = [p for p, o in zip(parts, owner) if o == j]
+            out.append((np.concatenate([p[0] for p in pj]), [p[1] for p in pj]))
+        return out
 
     def submit(self, *args):
         return self.ex.submit(_task, *args)

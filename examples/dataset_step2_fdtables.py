@@ -1,10 +1,10 @@
 """Dataset step 2c by direct CD-consistent frequency-domain solves (protocol amendment 1, section 1).
 
-python -m examples.dataset_step2_fdtables pilot [workers]                  # throughput + RAM per worker
+python -m examples.dataset_step2_fdtables pilot-layouts | pilot-orders     # PARDISO pilot (amendment 4), each part <= 15 min
 python -m examples.dataset_step2_fdtables c3 [workers]                     # C3': FD == CD time stepping
 python -m examples.dataset_step2_fdtables shape D d [--refine] [--orders 0,1] [--clamp-half] [--workers W]
 python -m examples.dataset_step2_fdtables checks                           # C1/C2/C4/C5/C7/C8 summary
-Bins f_k = k / 450 us, k = 10..224 (W > 0); C1 additionally at exactly 500 kHz. Geometry, sources, fit annuli, the
+Bins f_k = k / 450 us, k = 10..211 (22.2-468.9 kHz; W4 > 0; amendment 4); the order rule at the top bin 468.9 kHz. Geometry, sources, fit annuli, the
 CD-exact Bloch basis and the split are those of examples.dataset_step2_tables (protocol), with the same dt per shape.
 """
 import argparse
@@ -18,7 +18,8 @@ from examples.dataset_step2_axisym import DOCS, OUT, T_PLATE, jdump as _jdump
 from examples.dataset_step2_tables import C1_EXTRA, C1_TOL, LAB, LAYER, SHAPES, Shape, geometry, tag
 from traxis import axisym_fd as fd, axisym_harmonic as ax, axisym_waves as aw
 
-BINS = np.arange(10, 225)/450e-6
+BINS = np.arange(10, 212)/450e-6          # amendment 4 (band v4): k = 10..211 (amendment 1: 10..224 + 500 kHz)
+F_RULE = float(BINS[-1])                  # amendment 4: the order rule / C1 at the top bin, 468.89 kHz
 
 
 def jdump(path, obj):
@@ -36,7 +37,7 @@ def table_mesh(D, d, refine, material, T):
 
 
 class FDShape(Shape):
-    def __init__(self, D, d, refine=False, clamp_half=False, material=None, T=T_PLATE, freqs=BINS, extra=(F500,), pool=None, label=''):
+    def __init__(self, D, d, refine=False, clamp_half=False, material=None, T=T_PLATE, freqs=BINS, extra=(), pool=None, label=''):
         super().__init__(D, d, refine, 500, clamp_half, material, T)
         self.tag = self.tag+label; self.fdir = FDIR/self.tag; self.fdir.mkdir(parents=True, exist_ok=True); self.pool = pool
         self.freqs = np.r_[np.asarray(freqs, float), np.asarray(extra, float)]; self.nb = len(freqs)
@@ -63,15 +64,17 @@ class FDShape(Shape):
         if self.clamp_half and rc > 0:
             rc = rc/2; dt = .9*min(ax.stable_dt(self.mesh.system(n, defect=df, clamp_r=rc))[0] for df in (False, True))
         om = 2*np.pi*self.freqs; X = {}; meta = {}
-        for which in ('healthy', 'defect'):
-            X[which], meta[which] = self.pool.map_omegas(self.spec, n, which == 'defect', rc, dt, om, self.F, self.gather)
-        res = self.split_fd(n, X, dt)
-        fd.atomic_savez(path, **res, clamp_r=rc, dt=dt)
+        res2 = self.pool.map_jobs([(self.spec, n, which == 'defect', rc, dt, om, self.F, self.gather) for which in ('healthy', 'defect')])
+        for which, (x_, m_) in zip(('healthy', 'defect'), res2): X[which], meta[which] = x_, m_
+        t_split = time.perf_counter(); res = self.split_fd(n, X, dt); t_split = time.perf_counter()-t_split
+        fd.atomic_savez(path, **res, clamp_r=rc, dt=dt, Xh=X['healthy'].astype(np.complex64), Xs=(X['defect']-X['healthy']).astype(np.complex64))   # amendment 4: fit-node fields (C9)
         allm = meta['healthy']+meta['defect']
         self.fstate['orders'][str(n)] = dict(clamp_r_m=rc, dt_s=dt, wall_s=time.perf_counter()-tick, cpu_s=sum(m['wall_s'] for m in allm),
                                              peak_worker_commit=max(m.get('peak_commit', 0) for m in allm), n_freq=len(self.freqs),
                                              max_residual=max(m['residual'] for m in allm), peak_worker_rss=max(m['rss'] for m in allm),
-                                             retries=sum(m.get('retries', 0) for m in allm))
+                                             retries=sum(m.get('retries', 0) for m in allm), split_s=t_split, solver=self.pool.solver,
+                                             workers=self.pool.workers, threads=self.pool.threads, solve_cpu_s=sum(m.get('cpu_s', 0) for m in allm),
+                                             fallbacks=sum(m.get('pardiso_mtype13', 0)+m.get('superlu_fallback', 0) for m in allm))
         self.save(); return np.load(path)
 
     def split_fd(self, n, X, dt):
@@ -90,8 +93,8 @@ class FDShape(Shape):
         return dict(**out, **diag, nprop=nprop, freqs=self.freqs)
 
 
-def run_shape(D, d, *, refine=False, orders=None, clamp_half=False, material=None, T=T_PLATE, pool=None, rule_f=F500, rule='block',
-              freqs=BINS, extra=(F500,), label=''):
+def run_shape(D, d, *, refine=False, orders=None, clamp_half=False, material=None, T=T_PLATE, pool=None, rule_f=F_RULE, rule='block',
+              freqs=BINS, extra=(), label=''):
     sh = FDShape(D, d, refine, clamp_half, material, T, freqs, extra, pool, label); tick = time.perf_counter()
     print(f'{sh.tag} (FD): {sh.mesh.info["dofs_full"]:,} DOFs, dt {sh.dt*1e9:.3f} ns, {len(sh.freqs)} frequencies', flush=True)
     i5 = int(np.argmin(abs(sh.freqs-rule_f))); mx = {}; small = 0; n = 0; seq = list(orders) if orders is not None else None
@@ -114,29 +117,61 @@ def run_shape(D, d, *, refine=False, orders=None, clamp_half=False, material=Non
 
 
 # -------------------------------------------------------------------------------------------------- pilot, C3'
-def pilot(workers):
-    """Pilot (<= 15 min): 30 x 1.5 at 13 frequencies (12 bins + 500 kHz), orders 0, 8, 16, 24, 32, written under the label
-    '_pilot' (never mixed with the real cache); one refined (C2) order; a re-run to confirm resumability (no solves)."""
+def pilot(part='layouts'):
+    """Pilot (amendment 4; each part <= 15 min), PARDISO. Labels '_pilot4*' are never mixed with the real cache.
+    part 'layouts': 30 x 1.5, order 8, all 202 bins, per (workers, threads) layout: wall, solve/split split, commit;
+    part 'orders' : the order decay at 468.9 kHz (orders 0..40 step 8, 12 bins + top bin), one refined (C2) order,
+                    one check (b) A3 order on the real-frequency grid, the incident-rule contributions of A0 (estimate of N_x),
+                    and a re-run (resumability: no solves)."""
     from examples.dataset_step2_queue import _shape_nnz
-    out = dict(cores=dict(physical=12, performance=8, efficiency=4, threads=20), shapes={})
-    fsel = BINS[::18]; orders = [0, 8, 16, 24, 32]
-    for D, d, ref, ords in ((30, 1.5, False, orders), (30, 1.5, True, [8])):
-        nnz = _shape_nnz(D, d, ref); W = fd.workers_for(nnz, workers); pool = fd.Pool(W); t0 = time.perf_counter()
-        sh = run_shape(D, d, refine=ref, orders=list(ords), pool=pool, freqs=fsel, extra=(F500,), label='_pilot'); wall = time.perf_counter()-t0
-        o = sh.fstate['orders']; nsol = 2*len(sh.freqs)*len(ords)
-        t1 = time.perf_counter(); run_shape(D, d, refine=ref, orders=list(ords), pool=pool, freqs=fsel, extra=(F500,), label='_pilot'); rerun = time.perf_counter()-t1
+    path = DOCS/'fd_pilot_v4.json'; out = json.loads(path.read_text()) if path.exists() else dict(cores=dict(physical=12, performance=8, efficiency=4, threads=20))
+    if part == 'layouts':
+        nnz = _shape_nnz(30, 1.5); out['layouts'] = {}
+        for W, T in ((10, 1), (6, 2), (4, 3), (3, 4)):
+            if fd.workers_for(nnz, W, 'pardiso') < W: print(f'layout {W}x{T}: does not fit the commit headroom, skipped', flush=True); continue
+            fd.swap_check('pilot'); pool = fd.Pool(W, 'pardiso', T); t0 = time.perf_counter()
+            sh = run_shape(30, 1.5, orders=[8], pool=pool, label=f'_pilot4b_{W}x{T}'); pool.close(); o = sh.fstate['orders']['8']
+            r = dict(workers=W, threads=T, order_wall_s=o['wall_s'], split_s=o['split_s'], solve_wall_s=o['wall_s']-o['split_s'], solve_cpu_s=o['solve_cpu_s'],
+                     n_solves=2*len(sh.freqs), peak_worker_commit=o['peak_worker_commit'], peak_worker_rss=o['peak_worker_rss'], max_residual=o['max_residual'],
+                     fallbacks=o['fallbacks'], total_s=time.perf_counter()-t0)
+            out['layouts'][f'{W}x{T}'] = r; print(f'layout {W}x{T}: {r}', flush=True); jdump(path, out)
+        best = min(out['layouts'].values(), key=lambda r: r['solve_wall_s']); out['best_layout'] = [best['workers'], best['threads']]
+        out['split_s_per_freq'] = float(np.mean([r['split_s'] for r in out['layouts'].values()]))/202
+    else:
+        fd.LAYOUT = tuple(out['best_layout']); nnz = _shape_nnz(30, 1.5); W, T = fd.layout_for(nnz, 12); pool = fd.Pool(W, 'pardiso', T)
+        fsel = BINS[::18]; ords = [0, 8, 16, 24, 32, 40]; t0 = time.perf_counter()
+        sh = run_shape(30, 1.5, orders=list(ords), pool=pool, freqs=fsel, extra=(F_RULE,), label='_pilot4_decay')
+        i5 = len(sh.freqs)-1; out['max_T_top_bin'] = {n: float(np.nanmax(abs(np.load(sh.fdir/f'n{n}.npz')['T1'][i5, :3, :3]))) for n in ords}
+        out['decay_run_s'] = time.perf_counter()-t0
+        t1 = time.perf_counter(); run_shape(30, 1.5, orders=list(ords), pool=pool, freqs=fsel, extra=(F_RULE,), label='_pilot4_decay'); out['rerun_s'] = time.perf_counter()-t1
         pool.close()
-        files = sorted(p_.name for p_ in sh.fdir.iterdir()); z = np.load(sh.fdir/f'n{ords[0]}.npz')
-        prop = z['T1'][:, :3, :3]; ok = bool(np.isfinite(prop[:-1]).any() and all(k in z.files for k in ('T1', 'T2', 'res_h', 'res_s', 'nprop', 'freqs', 'clamp_r', 'dt')))
-        i5 = int(np.argmin(abs(sh.freqs-F500))); m500 = {n: float(np.nanmax(abs(np.load(sh.fdir/f'n{n}.npz')['T1'][i5, :3, :3]))) for n in ords}
-        out['shapes'][sh.tag] = dict(dofs_full=sh.mesh.info['dofs_full'], nnz=nnz, workers=W, solves=nsol, wall_s=wall, wall_per_solve_s=wall/nsol,
-                                     cpu_per_order_s={k: v['cpu_s'] for k, v in o.items()}, wall_per_order_s={k: v['wall_s'] for k, v in o.items()},
-                                     peak_worker_rss=max(v['peak_worker_rss'] for v in o.values()), max_residual=max(v['max_residual'] for v in o.values()),
-                                     retries=sum(v['retries'] for v in o.values()), clamp_r={k: v['clamp_r_m'] for k, v in o.items()},
-                                     rerun_s=rerun, files=files, outputs_ok=ok, max_T_500kHz=m500)
-        print(sh.tag, {k: v for k, v in out['shapes'][sh.tag].items() if k != 'files'}, flush=True)
-    out['swap_peak'] = fd.Pool.peak_swap; out['commit_headroom'] = fd.available_commit()
-    jdump(DOCS/'fd_pilot.json', out); return out
+        nnz_r = _shape_nnz(30, 1.5, True); W, T = fd.layout_for(nnz_r, 12); pool = fd.Pool(W, 'pardiso', T); t0 = time.perf_counter()
+        sh = run_shape(30, 1.5, refine=True, orders=[8], pool=pool, label='_pilot4_ref'); pool.close(); o = sh.fstate['orders']['8']
+        out['refined_order'] = dict(workers=W, threads=T, nnz=nnz_r, order_wall_s=o['wall_s'], split_s=o['split_s'], peak_worker_commit=o['peak_worker_commit'],
+                                    max_residual=o['max_residual'])
+        print('refined', out['refined_order'], flush=True); jdump(path, out)
+        from examples.dataset_step2b_accuracy import ACC, axi_mesh_variant, VARIANTS
+        from examples.dataset_step2b_rf import ModelRF, accepted_period
+        Pb = accepted_period(); out['checkb_period_s'] = Pb
+        for v, ns_ in (('A3', [3]), ('A0', [0, 10, 20, 30, 40, 50])):
+            nnz_v = axi_mesh_variant(*VARIANTS[v]).system(0, defect=False).K.nnz; W, T = fd.layout_for(nnz_v, 12); pool = fd.Pool(W, 'pardiso', T)
+            m = ModelRF(v, pool, Pb); m.dir = ACC/f'{v}_rf{round(Pb*1e6)}_pilot'; m.dir.mkdir(exist_ok=True); rr = {}
+            for n in ns_:
+                t0 = time.perf_counter(); m.order(n, 'healthy'); rr[n] = time.perf_counter()-t0
+            pool.close(); out[f'checkb_{v}_order_s'] = dict(workers=W, threads=T, nnz=nnz_v, n_freq=len(m.syn.omegas), per_order_s=rr)
+            if v == 'A0':        # incident-rule contribution estimate (total ~ sum of the computed orders)
+                from examples.dataset_step2_crosscheck import FREQS, WIN_END
+                t = np.arange(m.nt)*m.dt+m.dt; keep = t <= WIN_END; G = {n: m.order(n, 'healthy') for n in ns_}; tot = sum(G.values()); contr = {}
+                for n in ns_[1:]:
+                    rmax = 0.
+                    for fc in FREQS:
+                        bt, bs = m.processed(tot, fc)[keep], m.processed(G[n], fc)[keep]
+                        a, b = np.linalg.norm(bt, axis=0).reshape(-1, 3), np.linalg.norm(bs, axis=0).reshape(-1, 3); j = (a >= .01*a.max(axis=1, keepdims=True)) & (a > 0)
+                        rmax = max(rmax, float((b[j]/a[j]).max()))
+                    contr[n] = rmax
+                out['checkb_A0_contribution_estimate'] = contr
+            print(v, out[f'checkb_{v}_order_s'], out.get('checkb_A0_contribution_estimate'), flush=True); jdump(path, out)
+    out['swap_peak'] = fd.Pool.peak_swap; out['commit_headroom'] = fd.available_commit(); jdump(path, out); return out
 
 
 def c3(workers):
@@ -161,11 +196,52 @@ def c3(workers):
     return out
 
 
+# -------------------------------------------------------------------------------------------------- C9 (amendment 4)
+C9_SHAPES = [(20, 1.5), (40, 2.)]; C9_ORDERS = [0, 1, 2, 5]; C9_LIMIT = 1e-4; C9_WIN = 400e-6
+ODD900 = np.arange(19, 422, 2)/900e-6          # the odd bins of the 900 us grid inside W4 > 0 (even ones = BINS)
+
+
+def _c9_record(f, S, P, ts=.25e-6):
+    """Band-limited (W4) impulse response over period P from samples S (nf, ...) at f = k/P: y(t) = (1/P) sum W S e^{i 2 pi f t}."""
+    from scipy.fft import irfft
+    from examples.dataset_step2_axisym import band_weight_v4
+    n = int(round(P/ts)); k = np.rint(f*P).astype(int)
+    if not np.allclose(k/P, f, rtol=0, atol=1e-3): raise ValueError('frequencies are not on the k/P grid')
+    full = np.zeros((n//2+1,)+S.shape[1:], complex); full[k] = band_weight_v4(f).reshape((-1,)+(1,)*(S.ndim-1))*S
+    return irfft(full, n=n, axis=0)*n/P, np.arange(n)*ts
+
+
+def c9(pool):
+    """C9: scattered fit-node fields (6 ring sources) assembled over 450 us vs 900 us; max over [0, 400 us] and channels of
+    |y450 - y900| / max |y900|, per order and source type; limit 1e-4."""
+    from examples.dataset_step2_tables import tag
+    rows = []
+    for D, d in C9_SHAPES:
+        base = FDIR/tag(D, d); st = json.loads((base/'state.json').read_text())
+        missing = [n for n in C9_ORDERS if str(n) not in st['orders']]
+        if missing: raise RuntimeError(f'{tag(D, d)}: orders {missing} not cached')
+        sh = run_shape(D, d, orders=list(C9_ORDERS), pool=pool, freqs=ODD900, extra=(), label='_c9odd')
+        for n in C9_ORDERS:
+            ze, zo = np.load(base/f'n{n}.npz'), np.load(sh.fdir/f'n{n}.npz')
+            if 'Xs' not in ze.files: raise RuntimeError(f'{tag(D, d)} n={n}: cache has no fit-node fields (made before amendment 4)')
+            if float(ze['dt']) != float(zo['dt']) or float(ze['clamp_r']) != float(zo['clamp_r']): raise RuntimeError('dt / clamp differ between the bin sets')
+            fe, fo = ze['freqs'], zo['freqs']; Se, So = ze['Xs'].astype(complex), zo['Xs'].astype(complex)
+            y450, t450 = _c9_record(fe, Se, 450e-6); f9 = np.r_[fe, fo]; o = np.argsort(f9)
+            y900, t900 = _c9_record(f9[o], np.concatenate([Se, So])[o], 900e-6)
+            w = t450 <= C9_WIN; a, b = y450[w], y900[:len(t450)][w]
+            for s_ in range(a.shape[-1]):
+                r = float(abs(a[..., s_]-b[..., s_]).max()/abs(b[..., s_]).max())
+                rows.append(dict(shape=f'{D} x {d}', order=n, source=s_, ratio=r))
+            print(f"  C9 {D} x {d} n={n}: worst over sources {max(r['ratio'] for r in rows if r['order'] == n and r['shape'] == f'{D} x {d}'):.2e}", flush=True)
+    out = dict(limit=C9_LIMIT, window_s=C9_WIN, rows=rows, worst=max(r['ratio'] for r in rows)); out['passed'] = out['worst'] <= C9_LIMIT
+    jdump(DOCS/'C9_wrap.json', out); print(f"C9 {'PASS' if out['passed'] else 'FAIL'}: worst {out['worst']:.2e} (limit {C9_LIMIT:.0e})"); return out
+
+
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('cmd'); p.add_argument('D', nargs='?', type=float); p.add_argument('d', nargs='?', type=float)
     p.add_argument('--refine', action='store_true'); p.add_argument('--orders'); p.add_argument('--clamp-half', action='store_true')
     p.add_argument('--workers', type=int, default=10); a = p.parse_args()
-    if a.cmd == 'pilot': pilot(a.workers)
+    if a.cmd in ('pilot-layouts', 'pilot-orders'): pilot(a.cmd.split('-')[1])
     elif a.cmd == 'c3': c3(a.workers)
     elif a.cmd == 'shape':
         pool = fd.Pool(a.workers)

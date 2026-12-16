@@ -1,4 +1,4 @@
-"""Long-run queue for dataset step 2 (protocol amendments 1 and 2). Resumable; NOT launched automatically.
+"""Long-run queue for dataset step 2 (protocol amendments 1, 2 and 4). Resumable; NOT launched automatically.
 
 python -m examples.dataset_step2_queue run [--workers 10] [--start-at TASK]   # run from the first unfinished task (resumes after a stop/restart)
 python -m examples.dataset_step2_queue console              # debug console: status + log tail every 30 s (Ctrl+C leaves it, queue keeps running)
@@ -10,7 +10,8 @@ Files: outputs/dataset-step2/queue/{queue.log, tasks.json (state), STOP, HALT.js
 Resumability: every order of every shape / round model is an atomically written cache file; a task is marked done
 only after its result is written; a re-run skips done tasks and cached orders. A failed fixed check writes HALT.json
 and stops the queue (remove HALT.json only after deciding how to proceed). Swap use > 4 GB stops the queue (amendment 2).
-Workers: requested count, reduced per task so that SuperLU's up-front commit reservations fit (axisym_fd.workers_for).
+Solver: MKL PARDISO (amendment 4). Workers x threads per task: the pilot's best layout (fd_pilot_v4.json), reduced to the
+commit headroom (axisym_fd.layout_for).
 """
 import argparse
 import datetime
@@ -55,8 +56,9 @@ class Halt(Exception):
 # ---------------------------------------------------------------------------------------------- table helpers
 def _pool(workers, nnz):
     from traxis import axisym_fd as fd
-    W = fd.workers_for(nnz, workers); log(f'  workers {W} (requested {workers}, nnz {nnz/1e6:.2f} M, commit headroom {fd.available_commit()/1e9:.1f} GB)')
-    return fd.Pool(W)
+    W, T = fd.layout_for(nnz, workers)
+    log(f'  {fd.SOLVER}: {W} workers x {T} threads (requested <= {workers}, nnz {nnz/1e6:.2f} M, commit headroom {fd.available_commit()/1e9:.1f} GB)')
+    return fd.Pool(W, fd.SOLVER, T)
 
 
 def _shape_nnz(D, d, refine=False, material=None, T=None):
@@ -67,11 +69,11 @@ def _shape_nnz(D, d, refine=False, material=None, T=None):
 
 
 def shape_task(D, d, workers, *, refine=False, orders=None, clamp_half=False, label='', freqs=None, extra=None):
-    from examples.dataset_step2_fdtables import BINS, F500, run_shape
+    from examples.dataset_step2_fdtables import BINS, run_shape
     pool = _pool(workers, _shape_nnz(D, d, refine))
     try:
         sh = run_shape(D, d, refine=refine, orders=orders, clamp_half=clamp_half, pool=pool, label=label,
-                       freqs=BINS if freqs is None else freqs, extra=(F500,) if extra is None else extra)
+                       freqs=BINS if freqs is None else freqs, extra=() if extra is None else extra)
     finally:
         pool.close()
     return dict(tag=sh.tag, N=sh.fstate.get('N'), orders=sorted(int(k) for k in sh.fstate['orders']), wall_s=sh.fstate.get('shape_wall_s'))
@@ -102,33 +104,54 @@ def nominal_N(D, d):
 
 
 # ---------------------------------------------------------------------------------------------- tasks
+def _rf_period():
+    from examples.dataset_step2b_rf import accepted_period
+    P = accepted_period()
+    if P is None: raise Halt('check (b): validation V1 of the real-frequency synthesis has not passed (amendment 4, section 5): '
+                             'the complex-frequency route (1200 kHz, W4) applies and is not prepared in this queue')
+    return P
+
+
 def t_checkb_round(variant, workers):
-    from examples.dataset_step2b_accuracy import Model, axi_mesh_variant, VARIANTS
-    from traxis import axisym_fd as fd
-    mesh = axi_mesh_variant(*VARIANTS[variant]); pool = _pool(workers, mesh.system(0, defect=False).K.nnz)
+    """Round model, healthy, orders to the incident rule, real-frequency synthesis, W4 (amendment 4)."""
+    from examples.dataset_step2b_accuracy import axi_mesh_variant, VARIANTS
+    from examples.dataset_step2b_rf import ModelRF
+    P = _rf_period(); pool = _pool(workers, axi_mesh_variant(*VARIANTS[variant]).system(0, defect=False).K.nnz)
     try:
-        res = Model(variant, pool).run_rule('healthy', 'healthy')
+        res = ModelRF(variant, pool, P).run_rule('healthy', 'healthy')
     finally:
         pool.close()
     return res
 
 
 def t_checkb_decide(workers):
-    from examples.dataset_step2b_accuracy import decide
-    res = decide(); dec = res['decision']
-    if dec['less_accurate'] == '3D': raise Halt('check (b): the 3D slab (qualified element order/thickness discretisation) is the less accurate model: STOP (affects the main solver)')
+    from examples.dataset_step2b_rf import decide
+    _rf_period(); res = decide(); dec = res['decision']
+    if dec['less_accurate'] == '3D': raise Halt('check (b): the 3D slab is the less accurate model (source-matched refinement, W4): STOP (affects the main solver)')
     return dec
 
 
 def t_checkb_rerun(workers):
-    from examples.dataset_step2b_accuracy import axi_mesh_variant, VARIANTS, rerun
-    dec = jload(DOCS/'check_b_accuracy.json')['decision']
-    if dec['less_accurate'] != 'round': raise Halt('decision is not "round": no re-run')
+    from examples.dataset_step2b_accuracy import axi_mesh_variant, VARIANTS
+    from examples.dataset_step2b_rf import rerun
     from traxis import axisym_fd as fd
-    nnz = axi_mesh_variant(*VARIANTS['A3']).system(0, defect=False).K.nnz; W = fd.workers_for(nnz, workers)
-    out = rerun([str(W)], 'A3')
+    _rf_period(); dec = jload(DOCS/'check_b_decision_v4.json')['decision']
+    if dec['less_accurate'] != 'round': raise Halt('decision is not "round": no re-run')
+    W, T = fd.layout_for(axi_mesh_variant(*VARIANTS['A3']).system(0, defect=False).K.nnz, workers)
+    out = rerun([str(W), str(T)], 'A3')
     if not out['all_pass']: raise Halt(f"check (b) re-run FAIL: worst envelope {out['worst_envelope']:.4%}, phase {out['worst_phase_periods']:.5f}")
     return dict(worst_envelope=out['worst_envelope'], worst_phase=out['worst_phase_periods'], judged=out['judged_channels'])
+
+
+def t_C9(workers):
+    from examples.dataset_step2_fdtables import c9
+    pool = _pool(workers, _shape_nnz(40, 2.))
+    try:
+        out = c9(pool)
+    finally:
+        pool.close()
+    if not out['passed']: raise Halt(f"C9 (period wrap) FAIL: {out['worst']:.2e} > 1e-4")
+    return dict(worst=out['worst'])
 
 
 def t_C2(D, d, workers):
@@ -239,6 +262,7 @@ def tasks(workers):
     for D, d in NOMINAL:
         if (D, d) not in [(40, 2.), (40, .75), (40, 1.5), (20, .75)]: T.append((f'table_{D}x{d}', lambda D=D, d=d: shape_task(D, d, workers)))
     T.append(('tables_C4_C7_C8', lambda: t_table_checks(workers)))
+    T.append(('C9_wrap', lambda: t_C9(workers)))
     T.append(('diligent_exp', lambda: t_diligent('exp', workers))); T.append(('diligent_fe', lambda: t_diligent('fe', workers)))
     T.append(('diligent_analyse', lambda: t_diligent_analyse(workers)))
     for D0, d0, D, d in tol_shapes(): T.append((f'tol_{D}x{d}', lambda a=(D0, d0, D, d): t_tolerance(*a, workers)))
@@ -250,6 +274,8 @@ def tasks(workers):
 def run(workers, start_at=None, task_list=None):
     from traxis import axisym_fd as fd
     QDIR.mkdir(parents=True, exist_ok=True)
+    pv = jload(DOCS/'fd_pilot_v4.json', {})
+    if pv.get('best_layout'): fd.LAYOUT = tuple(pv['best_layout'])
     tl = task_list if task_list is not None else tasks(workers); names = [n for n, _ in tl]
     if start_at is not None and start_at not in names: log(f'unknown task {start_at}'); return 1
     skip = set(names[:names.index(start_at)]) if start_at else set()
@@ -312,8 +338,8 @@ def selftest():
     from examples.dataset_step2_fdtables import BINS
     QDIR = OUT/'queue_selftest'; shutil.rmtree(QDIR, ignore_errors=True); LOG, STATE, STOP, HALT, RUNNER = (QDIR/x for x in ('queue.log', 'tasks.json', 'STOP', 'HALT.json', 'runner.json'))
     from examples.dataset_step2_fdtables import FDIR
-    for t in ('D30_d1.5_selftest',): shutil.rmtree(FDIR/t, ignore_errors=True)
-    mini = lambda n: (f'mini_n{n}', lambda: shape_task(30, 1.5, 3, orders=[n], freqs=BINS[::30], extra=(), label='_selftest'))
+    for t in ('D30_d1.5_selftest4',): shutil.rmtree(FDIR/t, ignore_errors=True)
+    mini = lambda n: (f'mini_n{n}', lambda: shape_task(30, 1.5, 3, orders=[n], freqs=BINS[::30], extra=(), label='_selftest4'))
     tl = [mini(0), ('user_stop', lambda: STOP.write_text('stop') and {}), mini(1)]      # 'user_stop' = the stop command issued mid-run
     out = {}; QDIR.mkdir(parents=True)
     t0 = time.time(); r = run(3, task_list=tl); st = jload(STATE)
@@ -325,9 +351,9 @@ def selftest():
 
 
 def plan():
-    proj = jload(DOCS/'fd_pilot.json', {}).get('projection')
+    proj = jload(DOCS/'fd_pilot_v4.json', {}).get('projection')
     for i, (n, _) in enumerate(tasks(1)): print(f'{i:2d} {n}' + (f"   ~{proj[n]/3600:.2f} h" if proj and n in proj else ''))
-    if proj: print(f"total ~{sum(proj.values())/3600:.1f} h (estimate; see docs/research-results/dataset-step2/fd_pilot.json)")
+    if proj: print(f"total ~{sum(proj.values())/3600:.1f} h (estimate; see docs/research-results/dataset-step2/fd_pilot_v4.json)")
 
 
 if __name__ == '__main__':

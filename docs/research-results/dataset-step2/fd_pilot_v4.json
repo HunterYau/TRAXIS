@@ -1,0 +1,173 @@
+{
+ "cores": {
+  "physical": 12,
+  "performance": 8,
+  "efficiency": 4,
+  "threads": 20
+ },
+ "layouts": {
+  "10x1": {
+   "workers": 10,
+   "threads": 1,
+   "order_wall_s": 24.698918500000218,
+   "split_s": 1.1354589000002306,
+   "solve_wall_s": 23.563459599999987,
+   "solve_cpu_s": 207.546875,
+   "n_solves": 404,
+   "peak_worker_commit": 996605952,
+   "peak_worker_rss": 400285696,
+   "max_residual": 2.073072194722522e-11,
+   "fallbacks": 0,
+   "total_s": 28.26466199999959
+  },
+  "6x2": {
+   "workers": 6,
+   "threads": 2,
+   "order_wall_s": 27.52463959999932,
+   "split_s": 1.0982802999997148,
+   "solve_wall_s": 26.426359299999604,
+   "solve_cpu_s": 270.03125,
+   "n_solves": 404,
+   "peak_worker_commit": 997027840,
+   "peak_worker_rss": 403623936,
+   "max_residual": 2.0634376013978726e-11,
+   "fallbacks": 0,
+   "total_s": 31.073969099999886
+  },
+  "4x3": {
+   "workers": 4,
+   "threads": 3,
+   "order_wall_s": 29.689022400000795,
+   "split_s": 1.09499599999981,
+   "solve_wall_s": 28.594026400000985,
+   "solve_cpu_s": 297.734375,
+   "n_solves": 404,
+   "peak_worker_commit": 996438016,
+   "peak_worker_rss": 406904832,
+   "max_residual": 2.0634445654777624e-11,
+   "fallbacks": 0,
+   "total_s": 33.146026899999924
+  },
+  "3x4": {
+   "workers": 3,
+   "threads": 4,
+   "order_wall_s": 34.12270170000011,
+   "split_s": 1.0927805000001172,
+   "solve_wall_s": 33.02992119999999,
+   "solve_cpu_s": 236.875,
+   "n_solves": 404,
+   "peak_worker_commit": 995057664,
+   "peak_worker_rss": 413941760,
+   "max_residual": 2.057010224227666e-11,
+   "fallbacks": 0,
+   "total_s": 37.52080509999996
+  }
+ },
+ "best_layout": [
+  10,
+  1
+ ],
+ "split_s_per_freq": 0.005472172896039447,
+ "swap_peak": 1311612928,
+ "commit_headroom": 12572270592,
+ "max_T_top_bin": {
+  "0": 0.30742014499391634,
+  "8": 0.5005952806284248,
+  "16": 0.9822140982083791,
+  "24": 0.00016700539085258832,
+  "32": 1.310627605084422e-11,
+  "40": 5.645435790707541e-14
+ },
+ "decay_run_s": 43.312556299999414,
+ "rerun_s": 3.363177600000199,
+ "refined_order": {
+  "workers": 6,
+  "threads": 2,
+  "nnz": 6753985,
+  "order_wall_s": 68.41391500000009,
+  "split_s": 6.546154799999385,
+  "peak_worker_commit": 1830072320,
+  "max_residual": 6.220609211981662e-11
+ },
+ "checkb_period_s": 0.0009,
+ "checkb_A3_order_s": {
+  "workers": 5,
+  "threads": 2,
+  "nnz": 6115802,
+  "n_freq": 405,
+  "per_order_s": {
+   "3": 48.194692199999736
+  }
+ },
+ "checkb_A0_order_s": {
+  "workers": 8,
+  "threads": 1,
+  "nnz": 2815820,
+  "n_freq": 405,
+  "per_order_s": {
+   "0": 12.740891899999951,
+   "10": 17.85974410000017,
+   "20": 17.1053351999999,
+   "30": 17.356295900000077,
+   "40": 17.53257029999986,
+   "50": 17.51266349999969
+  }
+ },
+ "checkb_A0_contribution_estimate": {
+  "10": 1.3848299536621083,
+  "20": 0.0962850610388787,
+  "30": 0.00016541476904196394,
+  "40": 2.29264440188682e-06,
+  "50": 5.709364411607859e-08
+ },
+ "projection": {
+  "checkb_incident_A0": 629.0395847999979,
+  "checkb_incident_A1": 836.4888095744654,
+  "checkb_incident_A2": 1577.4945593268205,
+  "checkb_decide": 180,
+  "checkb_rerun_A3": 3470.017838399981,
+  "table_40x2.0": 1033.088744820175,
+  "table_40x0.75": 1033.0890376481996,
+  "table_40x1.5": 1033.086402195978,
+  "table_20x0.75": 578.1764582370978,
+  "C2_20x0.75": 1271.7173356434632,
+  "C2_40x2.0": 2458.307385458981,
+  "C5_40x2": 55.84263485514459,
+  "table_20x1.5": 578.1781202339944,
+  "table_20x2.0": 578.1771230358563,
+  "table_30x0.75": 803.2759809434349,
+  "table_30x1.5": 803.2686365000063,
+  "table_30x2.0": 803.2748333741491,
+  "tables_C4_C7_C8": 600,
+  "C9_wrap": 221.81443546914522,
+  "diligent_exp": 5697.64610735258,
+  "diligent_fe": 2343.457202161913,
+  "diligent_analyse": 60,
+  "tol_20.2x0.75": 165.48887386716956,
+  "tol_20x0.85": 165.48811856362946,
+  "tol_20.2x1.5": 165.48786679578276,
+  "tol_20x1.6": 165.4878308289475,
+  "tol_20.2x2.0": 165.4884062983114,
+  "tol_20x2.1": 165.487758895277,
+  "tol_30.2x0.75": 240.49788369552329,
+  "tol_30x0.85": 240.1331280340565,
+  "tol_30.2x1.5": 240.49720831828367,
+  "tol_30x1.6": 240.13349169872401,
+  "tol_30.2x2.0": 240.4977278392372,
+  "tol_30x2.1": 240.13421902805894,
+  "tol_40.2x0.75": 315.9286046671097,
+  "tol_40x0.85": 315.928944353887,
+  "tol_40.2x1.5": 315.92982753950804,
+  "tol_40x1.6": 315.93003135157437,
+  "tol_40.2x2.0": 315.93030310099624,
+  "tol_40x2.1": 315.9277214814887,
+  "tol_29.8x1.5": 240.1328682735798,
+  "tolerance_report": 120
+ },
+ "projection_basis": {
+  "note": "ESTIMATES from the PARDISO pilot. Tables: 10 workers x 1 thread, measured 24.7 s per 202-bin order at 30 x 1.5 (both fields), scaled by nnz(A) per shape, + split + ~3 s worker build. N per shape = N30 x D/30 with N30 = 25 (pilot decay at 468.9 kHz); orders run = N + 4. Refined (C2): measured 68 s per order at 6 x 2 (commit-limited). Check (b): real-frequency synthesis, 900 us period (405 bins); A0 17.5 s / A3 48.2 s per order-field measured; N_x = 32 from the pilot contributions (orders run N_x + 4); A1 scaled by nnz from A0, A2 from A3; the A3 re-run solves defect + healthy. Diligent: N = N30 x D/30 x f_rule/468.9 kHz.",
+  "N30": 25,
+  "Nx": 32,
+  "s_per_freq_both_fields": 0.11665079009900983
+ }
+}
