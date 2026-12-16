@@ -1,0 +1,54 @@
+{
+ "LF": {
+  "source_dofs": 360,
+  "sum_Fx": 2.6020852139652106e-18,
+  "sum_Fx_expected": 0.0,
+  "moment_xx": 3.926990816987237e-05,
+  "moment_xx_expected": 3.9269908169872414e-05,
+  "sum_Fy_free": 0.009999959728910096,
+  "sum_Fy_expected_before_drop": 0.01,
+  "pzt_divergence_test": [
+   7.853981633974495e-05,
+   7.853981633974495e-05
+  ],
+  "pzt_expected": 7.853981633974483e-05,
+  "fbg_strain_test": [
+   0.9999999999999484,
+   0.9999999999999484
+  ],
+  "fbg_expected": 1.0,
+  "sensor_entries": [
+   322,
+   322,
+   11,
+   11
+  ],
+  "passed": true
+ },
+ "HF": {
+  "source_dofs": 650,
+  "sum_Fx": 8.673617379884035e-19,
+  "sum_Fx_expected": 0.0,
+  "moment_xx": 3.926990816987241e-05,
+  "moment_xx_expected": 3.9269908169872414e-05,
+  "sum_Fy_free": 0.00999999880891717,
+  "sum_Fy_expected_before_drop": 0.01,
+  "pzt_divergence_test": [
+   7.853981633974485e-05,
+   7.853981633974485e-05
+  ],
+  "pzt_expected": 7.853981633974483e-05,
+  "fbg_strain_test": [
+   1.0000000000000049,
+   1.0000000000000049
+  ],
+  "fbg_expected": 1.0,
+  "sensor_entries": [
+   612,
+   612,
+   12,
+   12
+  ],
+  "passed": true
+ }
+}

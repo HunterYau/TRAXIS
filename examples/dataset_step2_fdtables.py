@@ -4,7 +4,7 @@ python -m examples.dataset_step2_fdtables pilot-layouts | pilot-orders     # PAR
 python -m examples.dataset_step2_fdtables c3 [workers]                     # C3': FD == CD time stepping
 python -m examples.dataset_step2_fdtables shape D d [--refine] [--orders 0,1] [--clamp-half] [--workers W]
 python -m examples.dataset_step2_fdtables checks                           # C1/C2/C4/C5/C7/C8 summary
-Bins f_k = k / 450 us, k = 10..211 (22.2-468.9 kHz; W4 > 0; amendment 4); the order rule at the top bin 468.9 kHz. Geometry, sources, fit annuli, the
+Bins f_k = k / 900 us, k = 19..422 (21.1-468.9 kHz; W4 > 0; amendment 5); the order rule at the top bin 468.9 kHz. Geometry, sources, fit annuli, the
 CD-exact Bloch basis and the split are those of examples.dataset_step2_tables (protocol), with the same dt per shape.
 """
 import argparse
@@ -18,7 +18,7 @@ from examples.dataset_step2_axisym import DOCS, OUT, T_PLATE, jdump as _jdump
 from examples.dataset_step2_tables import C1_EXTRA, C1_TOL, LAB, LAYER, SHAPES, Shape, geometry, tag
 from traxis import axisym_fd as fd, axisym_harmonic as ax, axisym_waves as aw
 
-BINS = np.arange(10, 212)/450e-6          # amendment 4 (band v4): k = 10..211 (amendment 1: 10..224 + 500 kHz)
+BINS = np.arange(19, 423)/900e-6          # amendment 5: 900 us spacing, k = 19..422 (amendment 4: k/450 us, 10..211; amendment 1: 10..224 + 500 kHz)
 F_RULE = float(BINS[-1])                  # amendment 4: the order rule / C1 at the top bin, 468.89 kHz
 
 
@@ -37,7 +37,7 @@ def table_mesh(D, d, refine, material, T):
 
 
 class FDShape(Shape):
-    def __init__(self, D, d, refine=False, clamp_half=False, material=None, T=T_PLATE, freqs=BINS, extra=(), pool=None, label=''):
+    def __init__(self, D, d, refine=False, clamp_half=False, material=None, T=T_PLATE, freqs=BINS, extra=(), pool=None, label='', fields_orders=()):
         super().__init__(D, d, refine, 500, clamp_half, material, T)
         self.tag = self.tag+label; self.fdir = FDIR/self.tag; self.fdir.mkdir(parents=True, exist_ok=True); self.pool = pool
         self.freqs = np.r_[np.asarray(freqs, float), np.asarray(extra, float)]; self.nb = len(freqs)
@@ -47,7 +47,7 @@ class FDShape(Shape):
         self.dt = self.fstate['dt_s']        # a resumed shape keeps the dt its cached orders were solved with
         if not np.allclose(self.fstate['freqs_hz'], self.freqs, rtol=0, atol=1e-6): raise RuntimeError(f'{self.tag}: cached frequency set differs')
         self.spec = ('examples.dataset_step2_fdtables:table_mesh', (D, d, refine, tuple(self.mat), T))
-        self.gather = np.array([3*j+c for j in self.nodes for c in range(3)]); self._mf = {}
+        self.gather = np.array([3*j+c for j in self.nodes for c in range(3)]); self._mf = {}; self.fields_orders = set(fields_orders)
 
     def save(self):
         jdump(self.fdir/'state.json', self.fstate)
@@ -67,7 +67,8 @@ class FDShape(Shape):
         res2 = self.pool.map_jobs([(self.spec, n, which == 'defect', rc, dt, om, self.F, self.gather) for which in ('healthy', 'defect')])
         for which, (x_, m_) in zip(('healthy', 'defect'), res2): X[which], meta[which] = x_, m_
         t_split = time.perf_counter(); res = self.split_fd(n, X, dt); t_split = time.perf_counter()-t_split
-        fd.atomic_savez(path, **res, clamp_r=rc, dt=dt, Xh=X['healthy'].astype(np.complex64), Xs=(X['defect']-X['healthy']).astype(np.complex64))   # amendment 4: fit-node fields (C9)
+        fields = dict(Xh=X['healthy'].astype(np.complex64), Xs=(X['defect']-X['healthy']).astype(np.complex64)) if n in self.fields_orders else {}
+        fd.atomic_savez(path, **res, clamp_r=rc, dt=dt, **fields)   # amendment 5: fit-node fields only for the C9 orders
         allm = meta['healthy']+meta['defect']
         self.fstate['orders'][str(n)] = dict(clamp_r_m=rc, dt_s=dt, wall_s=time.perf_counter()-tick, cpu_s=sum(m['wall_s'] for m in allm),
                                              peak_worker_commit=max(m.get('peak_commit', 0) for m in allm), n_freq=len(self.freqs),
@@ -94,8 +95,8 @@ class FDShape(Shape):
 
 
 def run_shape(D, d, *, refine=False, orders=None, clamp_half=False, material=None, T=T_PLATE, pool=None, rule_f=F_RULE, rule='block',
-              freqs=BINS, extra=(), label=''):
-    sh = FDShape(D, d, refine, clamp_half, material, T, freqs, extra, pool, label); tick = time.perf_counter()
+              freqs=BINS, extra=(), label='', fields_orders=()):
+    sh = FDShape(D, d, refine, clamp_half, material, T, freqs, extra, pool, label, fields_orders); tick = time.perf_counter()
     print(f'{sh.tag} (FD): {sh.mesh.info["dofs_full"]:,} DOFs, dt {sh.dt*1e9:.3f} ns, {len(sh.freqs)} frequencies', flush=True)
     i5 = int(np.argmin(abs(sh.freqs-rule_f))); mx = {}; small = 0; n = 0; seq = list(orders) if orders is not None else None
     while True:
@@ -197,8 +198,8 @@ def c3(workers):
 
 
 # -------------------------------------------------------------------------------------------------- C9 (amendment 4)
-C9_SHAPES = [(20, 1.5), (40, 2.)]; C9_ORDERS = [0, 1, 2, 5]; C9_LIMIT = 1e-4; C9_WIN = 400e-6
-ODD900 = np.arange(19, 422, 2)/900e-6          # the odd bins of the 900 us grid inside W4 > 0 (even ones = BINS)
+C9_SHAPES = [(20, 1.5), (40, 2.)]; C9_ORDERS = [0, 1, 2, 5]; C9_LIMIT = 1e-4; C9_WIN = 850e-6; C9_P = (900e-6, 1800e-6)   # amendment 5
+ODD1800 = np.arange(37, 846, 2)/1800e-6         # the odd bins of the 1800 us grid inside W4 > 0 (even ones = BINS)
 
 
 def _c9_record(f, S, P, ts=.25e-6):
@@ -212,28 +213,28 @@ def _c9_record(f, S, P, ts=.25e-6):
 
 
 def c9(pool):
-    """C9: scattered fit-node fields (6 ring sources) assembled over 450 us vs 900 us; max over [0, 400 us] and channels of
-    |y450 - y900| / max |y900|, per order and source type; limit 1e-4."""
+    """C9 (amendment 5): scattered fit-node fields (6 ring sources) assembled over 900 us vs 1800 us; max over [0, 850 us] and
+    channels of |y900 - y1800| / max |y1800|, per order and source type; limit 1e-4."""
     from examples.dataset_step2_tables import tag
     rows = []
     for D, d in C9_SHAPES:
         base = FDIR/tag(D, d); st = json.loads((base/'state.json').read_text())
         missing = [n for n in C9_ORDERS if str(n) not in st['orders']]
         if missing: raise RuntimeError(f'{tag(D, d)}: orders {missing} not cached')
-        sh = run_shape(D, d, orders=list(C9_ORDERS), pool=pool, freqs=ODD900, extra=(), label='_c9odd')
+        sh = run_shape(D, d, orders=list(C9_ORDERS), pool=pool, freqs=ODD1800, extra=(), label='_c9odd1800', fields_orders=C9_ORDERS)
         for n in C9_ORDERS:
             ze, zo = np.load(base/f'n{n}.npz'), np.load(sh.fdir/f'n{n}.npz')
-            if 'Xs' not in ze.files: raise RuntimeError(f'{tag(D, d)} n={n}: cache has no fit-node fields (made before amendment 4)')
+            if 'Xs' not in ze.files: raise RuntimeError(f'{tag(D, d)} n={n}: cache has no fit-node fields (C9 orders must be run with fields_orders)')
             if float(ze['dt']) != float(zo['dt']) or float(ze['clamp_r']) != float(zo['clamp_r']): raise RuntimeError('dt / clamp differ between the bin sets')
             fe, fo = ze['freqs'], zo['freqs']; Se, So = ze['Xs'].astype(complex), zo['Xs'].astype(complex)
-            y450, t450 = _c9_record(fe, Se, 450e-6); f9 = np.r_[fe, fo]; o = np.argsort(f9)
-            y900, t900 = _c9_record(f9[o], np.concatenate([Se, So])[o], 900e-6)
-            w = t450 <= C9_WIN; a, b = y450[w], y900[:len(t450)][w]
+            ya, ta = _c9_record(fe, Se, C9_P[0]); f9 = np.r_[fe, fo]; o = np.argsort(f9)
+            yb, tb = _c9_record(f9[o], np.concatenate([Se, So])[o], C9_P[1])
+            w = ta <= C9_WIN; a, b = ya[w], yb[:len(ta)][w]
             for s_ in range(a.shape[-1]):
                 r = float(abs(a[..., s_]-b[..., s_]).max()/abs(b[..., s_]).max())
                 rows.append(dict(shape=f'{D} x {d}', order=n, source=s_, ratio=r))
             print(f"  C9 {D} x {d} n={n}: worst over sources {max(r['ratio'] for r in rows if r['order'] == n and r['shape'] == f'{D} x {d}'):.2e}", flush=True)
-    out = dict(limit=C9_LIMIT, window_s=C9_WIN, rows=rows, worst=max(r['ratio'] for r in rows)); out['passed'] = out['worst'] <= C9_LIMIT
+    out = dict(limit=C9_LIMIT, window_s=C9_WIN, periods_s=list(C9_P), rows=rows, worst=max(r['ratio'] for r in rows)); out['passed'] = out['worst'] <= C9_LIMIT
     jdump(DOCS/'C9_wrap.json', out); print(f"C9 {'PASS' if out['passed'] else 'FAIL'}: worst {out['worst']:.2e} (limit {C9_LIMIT:.0e})"); return out
 
 

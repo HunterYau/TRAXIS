@@ -22,11 +22,11 @@ from examples.dataset_step2_diligent import (DIG, DIG_ERR, DIG_EXP, EXP_BAND, EX
 from examples.dataset_step2_fdtables import FDIR, run_shape
 from traxis import axisym_fd as fd
 
-BIN = 1/450e-6
+BIN = 1/900e-6          # amendment 5 (amendment 1: 1/450 us)
 
 
 def bins(fmax):
-    return np.arange(math.ceil(20e3/BIN-1e-9), math.floor(fmax/BIN+1e-9)+1)/450e-6
+    return np.arange(math.ceil(20e3/BIN-1e-9), math.floor(fmax/BIN+1e-9)+1)/900e-6
 
 
 def lam(f, T):

@@ -1,4 +1,4 @@
-"""Long-run queue for dataset step 2 (protocol amendments 1, 2 and 4). Resumable; NOT launched automatically.
+"""Long-run queue for dataset step 2 (protocol amendments 1, 2, 4 and 5). Resumable; NOT launched automatically.
 
 python -m examples.dataset_step2_queue run [--workers 10] [--start-at TASK]   # run from the first unfinished task (resumes after a stop/restart)
 python -m examples.dataset_step2_queue console              # debug console: status + log tail every 30 s (Ctrl+C leaves it, queue keeps running)
@@ -11,7 +11,8 @@ Resumability: every order of every shape / round model is an atomically written 
 only after its result is written; a re-run skips done tasks and cached orders. A failed fixed check writes HALT.json
 and stops the queue (remove HALT.json only after deciding how to proceed). Swap use > 4 GB stops the queue (amendment 2).
 Solver: MKL PARDISO (amendment 4). Workers x threads per task: the pilot's best layout (fd_pilot_v4.json), reduced to the
-commit headroom (axisym_fd.layout_for).
+commit headroom (axisym_fd.layout_for). Amendment 5: 900 us bins; the last three tasks (wandowski_LF / _HF GPU runs,
+wandowski_analyse) are not interruptible mid-run: a stop request takes effect before the next one starts (<= ~5 min).
 """
 import argparse
 import datetime
@@ -69,11 +70,13 @@ def _shape_nnz(D, d, refine=False, material=None, T=None):
 
 
 def shape_task(D, d, workers, *, refine=False, orders=None, clamp_half=False, label='', freqs=None, extra=None):
+    from examples.dataset_step2_fdtables import C9_ORDERS, C9_SHAPES
     from examples.dataset_step2_fdtables import BINS, run_shape
     pool = _pool(workers, _shape_nnz(D, d, refine))
     try:
         sh = run_shape(D, d, refine=refine, orders=orders, clamp_half=clamp_half, pool=pool, label=label,
-                       freqs=BINS if freqs is None else freqs, extra=() if extra is None else extra)
+                       freqs=BINS if freqs is None else freqs, extra=() if extra is None else extra,
+                       fields_orders=C9_ORDERS if ((D, d) in C9_SHAPES and not refine and not clamp_half and not label) else ())
     finally:
         pool.close()
     return dict(tag=sh.tag, N=sh.fstate.get('N'), orders=sorted(int(k) for k in sh.fstate['orders']), wall_s=sh.fstate.get('shape_wall_s'))
@@ -223,6 +226,21 @@ def t_diligent_analyse(workers):
     r = analyse(); return dict(exp=[e['counts'] for e in r['exp']], fe=r['fe_counts'])
 
 
+def t_wandowski_run(which):
+    """Amendment 5: GPU run of the truncated Wandowski half model (LF ~5 min, HF ~4 min); not interruptible mid-run, the
+    stop file is honoured before it starts."""
+    from traxis import axisym_fd as fd
+    from examples.dataset_step2_wandowski import WDIR, run
+    fd.stop_check(); run(which); m = json.loads((WDIR/f'{which}.json').read_text())
+    return dict(dofs=m['solver']['dofs'], steps=m['steps'], dt_s=m['dt_s'], wall_s=m['wall_s'])
+
+
+def t_wandowski_analyse():
+    """Amendment 5: comparison against the raw measured signals (3 % arrival limit). Last task: a FAIL is recorded, not halted on."""
+    from examples.dataset_step2_wandowski import analyse
+    return analyse()['summary']
+
+
 def tol_shapes():
     out = []
     for D, d in NOMINAL: out += [(D, d, round(D+.2, 4), d), (D, d, D, round(d+.1, 4))]
@@ -231,13 +249,13 @@ def tol_shapes():
 
 def t_tolerance(D0, d0, D, d, workers):
     from examples.dataset_step2_fdtables import BINS
-    N = nominal_N(D0, d0); return shape_task(D, d, workers, orders=list(range(N+1)), freqs=BINS[::4], extra=())
+    N = nominal_N(D0, d0); return shape_task(D, d, workers, orders=list(range(N+1)), freqs=BINS, extra=())     # amendment 5: all 404 bins
 
 
 def t_tolerance_report(workers):
     from examples.dataset_step2_tables import tag
     from examples.dataset_step2_fdtables import BINS
-    sel = np.arange(len(BINS))[::4]; rows = []
+    sel = np.arange(len(BINS)); rows = []
     for D, d in NOMINAL:
         st, T0 = load_T(tag(D, d)); N = st['N']; orders = list(range(N+1)); T0s = {n: T0[n][sel] for n in orders}
         r = dict(shape=f'{D} x {d}')
@@ -267,6 +285,8 @@ def tasks(workers):
     T.append(('diligent_analyse', lambda: t_diligent_analyse(workers)))
     for D0, d0, D, d in tol_shapes(): T.append((f'tol_{D}x{d}', lambda a=(D0, d0, D, d): t_tolerance(*a, workers)))
     T.append(('tolerance_report', lambda: t_tolerance_report(workers)))
+    for w in ('LF', 'HF'): T.append((f'wandowski_{w}', lambda w=w: t_wandowski_run(w)))      # amendment 5: after the tolerance grid
+    T.append(('wandowski_analyse', t_wandowski_analyse))
     return T
 
 
@@ -351,9 +371,9 @@ def selftest():
 
 
 def plan():
-    proj = jload(DOCS/'fd_pilot_v4.json', {}).get('projection')
+    proj = jload(DOCS/'fd_pilot_v5.json', {}).get('projection')
     for i, (n, _) in enumerate(tasks(1)): print(f'{i:2d} {n}' + (f"   ~{proj[n]/3600:.2f} h" if proj and n in proj else ''))
-    if proj: print(f"total ~{sum(proj.values())/3600:.1f} h (estimate; see docs/research-results/dataset-step2/fd_pilot_v4.json)")
+    if proj: print(f"total ~{sum(proj.values())/3600:.1f} h (estimate; see docs/research-results/dataset-step2/fd_pilot_v5.json)")
 
 
 if __name__ == '__main__':
