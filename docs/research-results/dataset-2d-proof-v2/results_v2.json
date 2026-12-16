@@ -1,0 +1,383 @@
+{
+ "protocol": "docs/dataset-2d-proof-protocol-v2.md",
+ "cases": {
+  "A-between-uz": {
+   "rows": [
+    {
+     "f_khz": 50.0,
+     "envelope": 0.0012371430423336798,
+     "phase_periods": 0.0002451976022253207
+    },
+    {
+     "f_khz": 100.0,
+     "envelope": 0.0013723033187756578,
+     "phase_periods": 0.0001862122205894812
+    },
+    {
+     "f_khz": 150.0,
+     "envelope": 0.0015427361075130426,
+     "phase_periods": 0.00020151121690081212
+    },
+    {
+     "f_khz": 200.0,
+     "envelope": 0.0015640362694143253,
+     "phase_periods": 0.0002262531841331505
+    },
+    {
+     "f_khz": 250.0,
+     "envelope": 0.0013610387894339548,
+     "phase_periods": 0.00023012475712838118
+    },
+    {
+     "f_khz": 300.0,
+     "envelope": 0.0011045639593608766,
+     "phase_periods": 0.0001743195901518695
+    }
+   ],
+   "worst_envelope": 0.0015640362694143253,
+   "worst_phase": 0.0002451976022253207
+  },
+  "A-between-ux": {
+   "rows": [
+    {
+     "f_khz": 50.0,
+     "envelope": 0.06538878071308171,
+     "phase_periods": 0.0006633135829559978
+    },
+    {
+     "f_khz": 100.0,
+     "envelope": 0.061040884618719114,
+     "phase_periods": 0.00040724085648766547
+    },
+    {
+     "f_khz": 150.0,
+     "envelope": 0.057212674178392126,
+     "phase_periods": 0.00036959910113016915
+    },
+    {
+     "f_khz": 200.0,
+     "envelope": 0.05264187509604653,
+     "phase_periods": 0.00037874113586608123
+    },
+    {
+     "f_khz": 250.0,
+     "envelope": 0.03643976522323439,
+     "phase_periods": 0.0003014434976803733
+    },
+    {
+     "f_khz": 300.0,
+     "envelope": 0.018121178505000904,
+     "phase_periods": 0.00021172381720097015
+    }
+   ],
+   "worst_envelope": 0.06538878071308171,
+   "worst_phase": 0.0006633135829559978
+  },
+  "A-beside-uz": {
+   "rows": [
+    {
+     "f_khz": 50.0,
+     "envelope": 0.0032595315211634405,
+     "phase_periods": 0.00013638697428465112
+    },
+    {
+     "f_khz": 100.0,
+     "envelope": 0.003448362006408595,
+     "phase_periods": 9.452113244192819e-05
+    },
+    {
+     "f_khz": 150.0,
+     "envelope": 0.0028429254545517813,
+     "phase_periods": 7.850331366922868e-05
+    },
+    {
+     "f_khz": 200.0,
+     "envelope": 0.002507156788883906,
+     "phase_periods": 8.619037602633606e-05
+    },
+    {
+     "f_khz": 250.0,
+     "envelope": 0.001469670386378812,
+     "phase_periods": 7.123776997624155e-05
+    },
+    {
+     "f_khz": 300.0,
+     "envelope": 0.0005595219375122594,
+     "phase_periods": 3.7927677524382305e-05
+    }
+   ],
+   "worst_envelope": 0.003448362006408595,
+   "worst_phase": 0.00013638697428465112
+  },
+  "A-beside-ux": {
+   "rows": [
+    {
+     "f_khz": 50.0,
+     "envelope": 0.15059258760264907,
+     "phase_periods": 0.006517423239092779
+    },
+    {
+     "f_khz": 100.0,
+     "envelope": 0.14947743573088948,
+     "phase_periods": 0.0042200479031883585
+    },
+    {
+     "f_khz": 150.0,
+     "envelope": 0.07646748768214724,
+     "phase_periods": 0.0021112292812949765
+    },
+    {
+     "f_khz": 200.0,
+     "envelope": 0.044904444959015966,
+     "phase_periods": 0.001450745371701248
+    },
+    {
+     "f_khz": 250.0,
+     "envelope": 0.025112498314695753,
+     "phase_periods": 0.001055738147438969
+    },
+    {
+     "f_khz": 300.0,
+     "envelope": 0.010047826347872522,
+     "phase_periods": 0.0005240046617579656
+    }
+   ],
+   "worst_envelope": 0.15059258760264907,
+   "worst_phase": 0.006517423239092779
+  },
+  "B-between-uz": {
+   "rows": [
+    {
+     "f_khz": 50.0,
+     "envelope": 0.3067068681548979,
+     "phase_periods": 0.10358650845098583,
+     "envelope_wall": 0.005761521415212103,
+     "phase_periods_wall": 0.0006670858360990414,
+     "wall_reduction_factor": 53.23365931524649
+    },
+    {
+     "f_khz": 100.0,
+     "envelope": 0.8962772802136642,
+     "phase_periods": 0.10046632033434312,
+     "envelope_wall": 0.006969450196079894,
+     "phase_periods_wall": 0.0006582340205549262,
+     "wall_reduction_factor": 128.60085874747955
+    },
+    {
+     "f_khz": 150.0,
+     "envelope": 1.4436214938801888,
+     "phase_periods": 0.12157101930037059,
+     "envelope_wall": 0.0030447217961374817,
+     "phase_periods_wall": 0.001037490520192491,
+     "wall_reduction_factor": 474.1390480114011
+    },
+    {
+     "f_khz": 200.0,
+     "envelope": 0.8935117714332862,
+     "phase_periods": 0.13157869016498752,
+     "envelope_wall": 0.002005690116454327,
+     "phase_periods_wall": 0.0008074157491612279,
+     "wall_reduction_factor": 445.4884451506609
+    },
+    {
+     "f_khz": 250.0,
+     "envelope": 0.4630141163714029,
+     "phase_periods": 0.12358891957469452,
+     "envelope_wall": 0.002109032448195385,
+     "phase_periods_wall": 0.00037157102923388247,
+     "wall_reduction_factor": 219.53864046406
+    },
+    {
+     "f_khz": 300.0,
+     "envelope": 0.3668129025790675,
+     "phase_periods": 0.10458826092875412,
+     "envelope_wall": 0.0012656242289118445,
+     "phase_periods_wall": 0.00012067744001556886,
+     "wall_reduction_factor": 289.82765515989297
+    }
+   ],
+   "worst_envelope": 1.4436214938801888,
+   "worst_phase": 0.13157869016498752,
+   "worst_envelope_wall": 0.006969450196079894,
+   "worst_phase_wall": 0.001037490520192491
+  },
+  "B-between-ux": {
+   "rows": [
+    {
+     "f_khz": 50.0,
+     "envelope": 0.3291185108489094,
+     "phase_periods": 0.13062728208002256,
+     "envelope_wall": 0.08990194242761754,
+     "phase_periods_wall": 0.003633394794538766,
+     "wall_reduction_factor": 3.660860955411409
+    },
+    {
+     "f_khz": 100.0,
+     "envelope": 1.6338231269223227,
+     "phase_periods": 0.10980412179952359,
+     "envelope_wall": 0.04596877133036829,
+     "phase_periods_wall": 0.01032426075088722,
+     "wall_reduction_factor": 35.542022978607925
+    },
+    {
+     "f_khz": 150.0,
+     "envelope": 0.7919496036269885,
+     "phase_periods": 0.139149208875743,
+     "envelope_wall": 0.054334684524793175,
+     "phase_periods_wall": 0.0026936873611395134,
+     "wall_reduction_factor": 14.575397106899887
+    },
+    {
+     "f_khz": 200.0,
+     "envelope": 0.5725282191526434,
+     "phase_periods": 0.16524888851736863,
+     "envelope_wall": 0.03753639551392752,
+     "phase_periods_wall": 0.0032200440126008466,
+     "wall_reduction_factor": 15.25261579631993
+    },
+    {
+     "f_khz": 250.0,
+     "envelope": 0.5269225407412225,
+     "phase_periods": 0.15654113166416958,
+     "envelope_wall": 0.018965937110008987,
+     "phase_periods_wall": 0.002037084271154654,
+     "wall_reduction_factor": 27.782573446536794
+    },
+    {
+     "f_khz": 300.0,
+     "envelope": 0.42141743299830525,
+     "phase_periods": 0.11031854257787363,
+     "envelope_wall": 0.005773830648203931,
+     "phase_periods_wall": 0.0011665259713157317,
+     "wall_reduction_factor": 72.98749455517816
+    }
+   ],
+   "worst_envelope": 1.6338231269223227,
+   "worst_phase": 0.16524888851736863,
+   "worst_envelope_wall": 0.08990194242761754,
+   "worst_phase_wall": 0.01032426075088722
+  },
+  "B-beside-uz": {
+   "rows": [
+    {
+     "f_khz": 50.0,
+     "envelope": 3.2269477291305715,
+     "phase_periods": 0.15333074496302698,
+     "envelope_wall": 0.002955565842779046,
+     "phase_periods_wall": 9.076071906890012e-05,
+     "wall_reduction_factor": 1091.8206193966403
+    },
+    {
+     "f_khz": 100.0,
+     "envelope": 1.3303499624343051,
+     "phase_periods": 0.12856837026165288,
+     "envelope_wall": 0.0015510603537351576,
+     "phase_periods_wall": 2.404863555462031e-05,
+     "wall_reduction_factor": 857.7035440501378
+    },
+    {
+     "f_khz": 150.0,
+     "envelope": 0.5732174075253128,
+     "phase_periods": 0.14012996472396916,
+     "envelope_wall": 0.0011414260884065148,
+     "phase_periods_wall": 1.571906949473108e-05,
+     "wall_reduction_factor": 502.194065255291
+    },
+    {
+     "f_khz": 200.0,
+     "envelope": 0.30963891398796645,
+     "phase_periods": 0.1142338836080356,
+     "envelope_wall": 0.0008150302653082574,
+     "phase_periods_wall": 7.604487174460644e-05,
+     "wall_reduction_factor": 379.9109397132094
+    },
+    {
+     "f_khz": 250.0,
+     "envelope": 0.3850483139843451,
+     "phase_periods": 0.08862919510997248,
+     "envelope_wall": 0.0005018640482942459,
+     "phase_periods_wall": 3.8468696722594994e-05,
+     "wall_reduction_factor": 767.2362969474733
+    },
+    {
+     "f_khz": 300.0,
+     "envelope": 0.6372533123768743,
+     "phase_periods": 0.09847896795514821,
+     "envelope_wall": 0.00020502754717255134,
+     "phase_periods_wall": 3.2117775605860994e-05,
+     "wall_reduction_factor": 3108.1350831386644
+    }
+   ],
+   "worst_envelope": 3.2269477291305715,
+   "worst_phase": 0.15333074496302698,
+   "worst_envelope_wall": 0.002955565842779046,
+   "worst_phase_wall": 9.076071906890012e-05
+  },
+  "B-beside-ux": {
+   "rows": [
+    {
+     "f_khz": 50.0,
+     "envelope": 2.979734209063657,
+     "phase_periods": 0.29794805101687494,
+     "envelope_wall": 0.029779552715008945,
+     "phase_periods_wall": 0.003264558846634192,
+     "wall_reduction_factor": 100.05973687985804
+    },
+    {
+     "f_khz": 100.0,
+     "envelope": 1.1760749747382213,
+     "phase_periods": 0.1989953913878301,
+     "envelope_wall": 0.01179986471272617,
+     "phase_periods_wall": 0.0006220501364880667,
+     "wall_reduction_factor": 99.66851344234675
+    },
+    {
+     "f_khz": 150.0,
+     "envelope": 0.7652271411405518,
+     "phase_periods": 0.14767822230860875,
+     "envelope_wall": 0.005998495835831441,
+     "phase_periods_wall": 0.0009800047776872911,
+     "wall_reduction_factor": 127.56983785327326
+    },
+    {
+     "f_khz": 200.0,
+     "envelope": 0.6081130996524114,
+     "phase_periods": 0.10750799008813049,
+     "envelope_wall": 0.005484288312321663,
+     "phase_periods_wall": 0.0006706343304160341,
+     "wall_reduction_factor": 110.88277366566439
+    },
+    {
+     "f_khz": 250.0,
+     "envelope": 0.6425498354010198,
+     "phase_periods": 0.09828713684381095,
+     "envelope_wall": 0.0024311953231115338,
+     "phase_periods_wall": 0.0004715973362537366,
+     "wall_reduction_factor": 264.29379379467576
+    },
+    {
+     "f_khz": 300.0,
+     "envelope": 0.7851513637238132,
+     "phase_periods": 0.14056898013433128,
+     "envelope_wall": 0.0012498633240930978,
+     "phase_periods_wall": 0.00019473670346750957,
+     "wall_reduction_factor": 628.1897777051103
+    }
+   ],
+   "worst_envelope": 2.979734209063657,
+   "worst_phase": 0.29794805101687494,
+   "worst_envelope_wall": 0.029779552715008945,
+   "worst_phase_wall": 0.003264558846634192
+  }
+ },
+ "case_A_verdict": {
+  "worst_envelope": 0.15059258760264907,
+  "worst_phase_periods": 0.006517423239092779,
+  "limits": {
+   "envelope": 0.005,
+   "phase_periods": 0.005
+  },
+  "passed": false
+ },
+ "analysis_s": 1.6283307999838144
+}
