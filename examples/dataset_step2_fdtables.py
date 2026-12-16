@@ -14,12 +14,19 @@ import time
 
 import numpy as np
 
-from examples.dataset_step2_axisym import DOCS, OUT, T_PLATE, jdump
+from examples.dataset_step2_axisym import DOCS, OUT, T_PLATE, jdump as _jdump
 from examples.dataset_step2_tables import C1_EXTRA, C1_TOL, LAB, LAYER, SHAPES, Shape, geometry, tag
 from traxis import axisym_fd as fd, axisym_harmonic as ax, axisym_waves as aw
 
 BINS = np.arange(10, 225)/450e-6
+
+
+def jdump(path, obj):
+    """Atomic JSON write (same format as dataset_step2_axisym.jdump)."""
+    import os
+    tmp = path.with_name(path.name+'.tmpw'); _jdump(tmp, obj); os.replace(tmp, path)
 F500 = 500e3
+CLAMP_SAFETY = 1.0        # amendment 3: dt <= stable(n, clamped); the shape's dt already carries the 0.9 margin
 FDIR = OUT/'fdtables'
 
 
@@ -29,13 +36,15 @@ def table_mesh(D, d, refine, material, T):
 
 
 class FDShape(Shape):
-    def __init__(self, D, d, refine=False, clamp_half=False, material=None, T=T_PLATE, freqs=BINS, extra=(F500,), pool=None):
+    def __init__(self, D, d, refine=False, clamp_half=False, material=None, T=T_PLATE, freqs=BINS, extra=(F500,), pool=None, label=''):
         super().__init__(D, d, refine, 500, clamp_half, material, T)
-        self.fdir = FDIR/self.tag; self.fdir.mkdir(parents=True, exist_ok=True); self.pool = pool
+        self.tag = self.tag+label; self.fdir = FDIR/self.tag; self.fdir.mkdir(parents=True, exist_ok=True); self.pool = pool
         self.freqs = np.r_[np.asarray(freqs, float), np.asarray(extra, float)]; self.nb = len(freqs)
         st = self.fdir/'state.json'
         self.fstate = json.loads(st.read_text()) if st.exists() else dict(tag=self.tag, dt_s=self.dt, dofs_full=self.mesh.info['dofs_full'],
                                                                           freqs_hz=self.freqs.tolist(), orders={})
+        self.dt = self.fstate['dt_s']        # a resumed shape keeps the dt its cached orders were solved with
+        if not np.allclose(self.fstate['freqs_hz'], self.freqs, rtol=0, atol=1e-6): raise RuntimeError(f'{self.tag}: cached frequency set differs')
         self.spec = ('examples.dataset_step2_fdtables:table_mesh', (D, d, refine, tuple(self.mat), T))
         self.gather = np.array([3*j+c for j in self.nodes for c in range(3)]); self._mf = {}
 
@@ -50,16 +59,17 @@ class FDShape(Shape):
     def run_order(self, n):
         path = self.fdir/f'n{n}.npz'
         if path.exists(): return np.load(path)
-        tick = time.perf_counter(); dt = self.dt; rc = ax.clamp_radius(self.mesh, n, dt) if n >= 2 else 0.
+        tick = time.perf_counter(); dt = self.dt; rc = ax.clamp_radius(self.mesh, n, dt, safety=CLAMP_SAFETY) if n >= 2 else 0.
         if self.clamp_half and rc > 0:
             rc = rc/2; dt = .9*min(ax.stable_dt(self.mesh.system(n, defect=df, clamp_r=rc))[0] for df in (False, True))
         om = 2*np.pi*self.freqs; X = {}; meta = {}
         for which in ('healthy', 'defect'):
             X[which], meta[which] = self.pool.map_omegas(self.spec, n, which == 'defect', rc, dt, om, self.F, self.gather)
         res = self.split_fd(n, X, dt)
-        np.savez(path, **res, clamp_r=rc, dt=dt)
+        fd.atomic_savez(path, **res, clamp_r=rc, dt=dt)
         allm = meta['healthy']+meta['defect']
         self.fstate['orders'][str(n)] = dict(clamp_r_m=rc, dt_s=dt, wall_s=time.perf_counter()-tick, cpu_s=sum(m['wall_s'] for m in allm),
+                                             peak_worker_commit=max(m.get('peak_commit', 0) for m in allm), n_freq=len(self.freqs),
                                              max_residual=max(m['residual'] for m in allm), peak_worker_rss=max(m['rss'] for m in allm),
                                              retries=sum(m.get('retries', 0) for m in allm))
         self.save(); return np.load(path)
@@ -81,8 +91,8 @@ class FDShape(Shape):
 
 
 def run_shape(D, d, *, refine=False, orders=None, clamp_half=False, material=None, T=T_PLATE, pool=None, rule_f=F500, rule='block',
-              freqs=BINS, extra=(F500,)):
-    sh = FDShape(D, d, refine, clamp_half, material, T, freqs, extra, pool); tick = time.perf_counter()
+              freqs=BINS, extra=(F500,), label=''):
+    sh = FDShape(D, d, refine, clamp_half, material, T, freqs, extra, pool, label); tick = time.perf_counter()
     print(f'{sh.tag} (FD): {sh.mesh.info["dofs_full"]:,} DOFs, dt {sh.dt*1e9:.3f} ns, {len(sh.freqs)} frequencies', flush=True)
     i5 = int(np.argmin(abs(sh.freqs-rule_f))); mx = {}; small = 0; n = 0; seq = list(orders) if orders is not None else None
     while True:
@@ -105,25 +115,37 @@ def run_shape(D, d, *, refine=False, orders=None, clamp_half=False, material=Non
 
 # -------------------------------------------------------------------------------------------------- pilot, C3'
 def pilot(workers):
-    """Throughput of the coarse 40 x 2 and refined 20 x 0.75 / 40 x 2 meshes: one order (n = 3), all frequencies."""
-    out = dict(workers=workers, cores=dict(physical=12, performance=8, efficiency=4, threads=20))
-    pool = fd.Pool(workers)
-    for D, d, ref in ((40, 2., False), (40, 2., True), (20, .75, True)):
-        sh = FDShape(D, d, ref, pool=pool); om = 2*np.pi*sh.freqs[:40]; t0 = time.perf_counter()
-        _, meta = pool.map_omegas(sh.spec, 3, False, 0., sh.dt, om, sh.F, sh.gather)
-        wall = time.perf_counter()-t0; per = wall/len(om)
-        out[sh.tag] = dict(dofs_full=sh.mesh.info['dofs_full'], wall_per_solve_s=per, cpu_per_solve_s=sum(m['wall_s'] for m in meta)/len(om),
-                           peak_worker_rss=max(m['rss'] for m in meta), retries=sum(m.get('retries', 0) for m in meta))
-        print(sh.tag, out[sh.tag], flush=True)
-    pool.close(); jdump(DOCS/'fd_pilot.json', out); return out
+    """Pilot (<= 15 min): 30 x 1.5 at 13 frequencies (12 bins + 500 kHz), orders 0, 8, 16, 24, 32, written under the label
+    '_pilot' (never mixed with the real cache); one refined (C2) order; a re-run to confirm resumability (no solves)."""
+    from examples.dataset_step2_queue import _shape_nnz
+    out = dict(cores=dict(physical=12, performance=8, efficiency=4, threads=20), shapes={})
+    fsel = BINS[::18]; orders = [0, 8, 16, 24, 32]
+    for D, d, ref, ords in ((30, 1.5, False, orders), (30, 1.5, True, [8])):
+        nnz = _shape_nnz(D, d, ref); W = fd.workers_for(nnz, workers); pool = fd.Pool(W); t0 = time.perf_counter()
+        sh = run_shape(D, d, refine=ref, orders=list(ords), pool=pool, freqs=fsel, extra=(F500,), label='_pilot'); wall = time.perf_counter()-t0
+        o = sh.fstate['orders']; nsol = 2*len(sh.freqs)*len(ords)
+        t1 = time.perf_counter(); run_shape(D, d, refine=ref, orders=list(ords), pool=pool, freqs=fsel, extra=(F500,), label='_pilot'); rerun = time.perf_counter()-t1
+        pool.close()
+        files = sorted(p_.name for p_ in sh.fdir.iterdir()); z = np.load(sh.fdir/f'n{ords[0]}.npz')
+        prop = z['T1'][:, :3, :3]; ok = bool(np.isfinite(prop[:-1]).any() and all(k in z.files for k in ('T1', 'T2', 'res_h', 'res_s', 'nprop', 'freqs', 'clamp_r', 'dt')))
+        i5 = int(np.argmin(abs(sh.freqs-F500))); m500 = {n: float(np.nanmax(abs(np.load(sh.fdir/f'n{n}.npz')['T1'][i5, :3, :3]))) for n in ords}
+        out['shapes'][sh.tag] = dict(dofs_full=sh.mesh.info['dofs_full'], nnz=nnz, workers=W, solves=nsol, wall_s=wall, wall_per_solve_s=wall/nsol,
+                                     cpu_per_order_s={k: v['cpu_s'] for k, v in o.items()}, wall_per_order_s={k: v['wall_s'] for k, v in o.items()},
+                                     peak_worker_rss=max(v['peak_worker_rss'] for v in o.values()), max_residual=max(v['max_residual'] for v in o.values()),
+                                     retries=sum(v['retries'] for v in o.values()), clamp_r={k: v['clamp_r_m'] for k, v in o.items()},
+                                     rerun_s=rerun, files=files, outputs_ok=ok, max_T_500kHz=m500)
+        print(sh.tag, {k: v for k, v in out['shapes'][sh.tag].items() if k != 'files'}, flush=True)
+    out['swap_peak'] = fd.Pool.peak_swap; out['commit_headroom'] = fd.available_commit()
+    jdump(DOCS/'fd_pilot.json', out); return out
 
 
 def c3(workers):
     """C3': exponentially weighted DFT of a 500 us CD run vs the direct solve at omega - i sigma (40 x 2, orders 0,1,5,15)."""
-    pool = fd.Pool(workers); sh = FDShape(40, 2., pool=pool); dt = sh.dt; steps = math.ceil(500e-6/dt); sigma = math.log(1e8)/500e-6
+    sh = FDShape(40, 2.); nnz = sh.mesh.system(15, defect=False, clamp_r=ax.clamp_radius(sh.mesh, 15, sh.dt, safety=CLAMP_SAFETY)).K.nnz
+    W = fd.workers_for(nnz, workers); print(f"C3': W = {W} (commit-limited, nnz {nnz/1e6:.2f} M)", flush=True); pool = sh.pool = fd.Pool(W); dt = sh.dt; steps = math.ceil(500e-6/dt); sigma = math.log(1e8)/500e-6
     om = 2*np.pi*BINS-1j*sigma; rows = []; t = np.arange(steps+1)*dt
     for n in (0, 1, 5, 15):
-        rc = ax.clamp_radius(sh.mesh, n, dt) if n >= 2 else 0.
+        rc = ax.clamp_radius(sh.mesh, n, dt, safety=CLAMP_SAFETY) if n >= 2 else 0.
         for which in ('healthy', 'defect'):
             s = sh.mesh.system(n, defect=(which == 'defect'), clamp_r=rc); f = s.reduce_load(sh.F)
             dofs = np.array([s.red[g] for g in sh.gather]); coef = s.coef[sh.gather]

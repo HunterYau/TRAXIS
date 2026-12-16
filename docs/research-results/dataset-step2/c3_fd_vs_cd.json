@@ -1,0 +1,57 @@
+{
+ "limit": 1e-06,
+ "sigma_per_s": 36841.36148790473,
+ "record_s": 0.0005,
+ "rows": [
+  {
+   "order": 0,
+   "which": "healthy",
+   "max_rel": 3.1184735543394834e-07,
+   "td_wall_s": 20.670832100000098
+  },
+  {
+   "order": 0,
+   "which": "defect",
+   "max_rel": 3.4549893771566806e-07,
+   "td_wall_s": 20.25350010000011
+  },
+  {
+   "order": 1,
+   "which": "healthy",
+   "max_rel": 1.589902146194437e-07,
+   "td_wall_s": 15.793928699999924
+  },
+  {
+   "order": 1,
+   "which": "defect",
+   "max_rel": 1.5427870834081617e-07,
+   "td_wall_s": 15.500882700000147
+  },
+  {
+   "order": 5,
+   "which": "healthy",
+   "max_rel": 9.562825145421315e-11,
+   "td_wall_s": 15.496696400000019
+  },
+  {
+   "order": 5,
+   "which": "defect",
+   "max_rel": 9.983023596767647e-11,
+   "td_wall_s": 15.353284899999835
+  },
+  {
+   "order": 15,
+   "which": "healthy",
+   "max_rel": 3.3903108022404056e-11,
+   "td_wall_s": 15.4717270000001
+  },
+  {
+   "order": 15,
+   "which": "defect",
+   "max_rel": 3.373085137162719e-11,
+   "td_wall_s": 15.430966400000216
+  }
+ ],
+ "worst": 3.4549893771566806e-07,
+ "passed": true
+}

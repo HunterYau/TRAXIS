@@ -74,14 +74,81 @@ def _task(spec, n, defect, clamp_r, dt, omegas, load_full, gather):
         except (MemoryError, RuntimeError, SystemError) as e:   # SuperLU allocation failure (transient): retry
             if retries >= 5 or not (isinstance(e, (MemoryError, SystemError)) or 'MALLOC' in str(e).upper() or 'memory' in str(e).lower()): raise
             retries += 1; import gc; gc.collect(); time.sleep(5*retries)
-    return out, dict(residual=res, wall_s=time.perf_counter()-t0, rss=psutil.Process().memory_info().rss, pid=os.getpid(), retries=retries)
+    mi = psutil.Process().memory_info()
+    return out, dict(residual=res, wall_s=time.perf_counter()-t0, rss=mi.rss, peak_commit=getattr(mi, 'peak_pagefile', 0), pid=os.getpid(), retries=retries,
+                     n_omega=len(omegas))
 
 
 def _init():
     for k in ('OMP_NUM_THREADS', 'MKL_NUM_THREADS', 'OPENBLAS_NUM_THREADS'): os.environ[k] = '1'
 
 
+# ---------------------------------------------------------------------------------------------- queue plumbing
+STOP_FILE = None          # set by the queue runner; a solve batch is not started while this file exists
+
+
+class StopRequested(Exception):
+    pass
+
+
+def stop_check():
+    if STOP_FILE is not None and os.path.exists(STOP_FILE): raise StopRequested(f'stop file {STOP_FILE}')
+
+
+def atomic_savez(path, **arrays):
+    """np.savez to a temporary name, then rename: an interrupted write never leaves a truncated cache file."""
+    path = str(path); tmp = path+'.tmp.npz'; np.savez(tmp, **arrays); os.replace(tmp, path)
+
+
+def atomic_text(path, text):
+    path = str(path); tmp = path+'.tmp'
+    with open(tmp, 'w') as fh: fh.write(text)
+    os.replace(tmp, path)
+
+
+SWAP_LIMIT = 4e9          # amendment 2: stop if swap use exceeds 4 GB
+
+
+class SwapLimit(Exception):
+    pass
+
+
+def swap_used():
+    import psutil
+    return psutil.swap_memory().used
+
+
+def swap_check(where=''):
+    u = swap_used()
+    if u > SWAP_LIMIT: raise SwapLimit(f'swap use {u/1e9:.2f} GB > {SWAP_LIMIT/1e9:.0f} GB {where}')
+    return u
+
+
+COMMIT_PER_NNZ = 1.30e3   # bytes of Windows commit SuperLU reserves per nonzero of A (measured 1.22-1.26e3, complex, MMD)
+COMMIT_MARGIN = 2.5e9
+
+
+def available_commit():
+    """Windows: commit limit headroom (RAM + pagefile - committed). Elsewhere: available RAM."""
+    import ctypes
+    import sys
+    if sys.platform != 'win32':
+        import psutil
+        return psutil.virtual_memory().available
+    class MS(ctypes.Structure):
+        _fields_ = [('dwLength', ctypes.c_ulong), ('dwMemoryLoad', ctypes.c_ulong)]+[(k, ctypes.c_ulonglong) for k in ('tp', 'ap', 'tpf', 'apf', 'tv', 'av', 'ae')]
+    m = MS(); m.dwLength = ctypes.sizeof(MS); ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m)); return m.apf
+
+
+def workers_for(nnz, requested):
+    """Worker count such that simultaneous SuperLU reservations fit the commit headroom (SuperLU reserves ~20 x nnz(A)
+    up front: 4.3 GB at 3.4 M nonzeros; over-subscription makes factorisations fail and retry)."""
+    return int(max(1, min(requested, (available_commit()-COMMIT_MARGIN)//(COMMIT_PER_NNZ*nnz))))
+
+
 class Pool:
+    peak_swap = 0
+
     def __init__(self, workers):
         from concurrent.futures import ProcessPoolExecutor
         for k in ('OMP_NUM_THREADS', 'MKL_NUM_THREADS', 'OPENBLAS_NUM_THREADS'): os.environ[k] = '1'
@@ -91,11 +158,25 @@ class Pool:
         """Split the omega list into chunks over the workers; returns the stacked result and per-task metadata."""
         omegas = list(omegas); chunk = chunk or max(1, math.ceil(len(omegas)/(2*self.workers)))
         args = [(spec, n, defect, clamp_r, dt, omegas[i:i+chunk], load_full, gather) for i in range(0, len(omegas), chunk)]
+        from concurrent.futures import TimeoutError as FTimeout
+        stop_check()
+        Pool.peak_swap = max(Pool.peak_swap, swap_check('before submission'))
         futs = [self.ex.submit(_task, *a) for a in args]; parts = []
         for a, f in zip(args, futs):
             for attempt in range(4):                       # resubmit a chunk that failed in its worker (transient SuperLU errors)
                 try:
-                    parts.append(f.result()); break
+                    while True:
+                        try:
+                            parts.append(f.result(timeout=2.)); break
+                        except FTimeout:
+                            pass
+                        finally:
+                            try:
+                                Pool.peak_swap = max(Pool.peak_swap, swap_check('during solves'))
+                            except SwapLimit:
+                                for g in futs: g.cancel()
+                                self.ex.shutdown(wait=False, cancel_futures=True); raise
+                    break
                 except (MemoryError, RuntimeError, SystemError) as e:
                     if attempt == 3: raise
                     print(f'  resubmitting a chunk after {type(e).__name__}: {str(e)[:80]}', flush=True); time.sleep(10); f = self.ex.submit(_task, *a)
@@ -116,7 +197,7 @@ class Synthesis:
     m = 0 .. M with m / T_p <= fmax. For a record u^k (u^0 = 0) with transform U(z), the burst-convolved shifted record
     y_j = sum_i u^(i+1) b_(j-i) has Y(z) = z U(z) B(z); y_j = exp(sigma j dt) * irfft(Y)_j (aliasing exp(-sigma T_p))."""
 
-    def __init__(self, dt, nsteps, fmax=800e3, alias=1e-6):
+    def __init__(self, dt, nsteps, fmax=1200e3, alias=1e-6):      # amendment 2: 1200 kHz (amendment 1: 800 kHz)
         self.dt, self.nsteps = dt, nsteps; self.Np = next_fast_len(2*nsteps); self.Tp = self.Np*dt
         self.sigma = math.log(1/alias)/self.Tp; self.M = int(math.floor(fmax*self.Tp+1e-9))
         self.omegas = 2*np.pi*np.arange(self.M+1)/self.Tp-1j*self.sigma; self.fmax = fmax; self.alias = alias
