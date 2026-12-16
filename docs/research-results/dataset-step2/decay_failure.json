@@ -1,0 +1,214 @@
+{
+ "shape": "D20_d1.5",
+ "order": 0,
+ "tail_1500us_run": [
+  {
+   "channel": "U_r mid-plane, inner fit radius",
+   "source": 0,
+   "tail_peak_frequency_hz": 488328.0514587996,
+   "band_tail_400_450us_rel": 4.535848637956421e-05,
+   "band_tail_600_700us_rel": 2.098121012099893e-05,
+   "band_tail_900_1000us_rel": 9.596401648047725e-06,
+   "band_tail_1300_1400us_rel": 7.058285158987587e-06
+  },
+  {
+   "channel": "U_r mid-plane, inner fit radius",
+   "source": 1,
+   "tail_peak_frequency_hz": 488328.0514587996,
+   "band_tail_400_450us_rel": 0.015349024092640409,
+   "band_tail_600_700us_rel": 0.006984144963192857,
+   "band_tail_900_1000us_rel": 0.003226551731626439,
+   "band_tail_1300_1400us_rel": 0.0022387424245137316
+  },
+  {
+   "channel": "U_r mid-plane, inner fit radius",
+   "source": 4,
+   "tail_peak_frequency_hz": 488328.0514587996,
+   "band_tail_400_450us_rel": 0.0013242846082851887,
+   "band_tail_600_700us_rel": 0.0005847374861578861,
+   "band_tail_900_1000us_rel": 0.0002692000254859388,
+   "band_tail_1300_1400us_rel": 0.00017613966292934205
+  },
+  {
+   "channel": "U_r mid-plane, inner fit radius",
+   "source": 5,
+   "tail_peak_frequency_hz": 488328.0514587996,
+   "band_tail_400_450us_rel": 4.717086564704724e-06,
+   "band_tail_600_700us_rel": 2.1321019403895303e-06,
+   "band_tail_900_1000us_rel": 8.99015464486416e-07,
+   "band_tail_1300_1400us_rel": 1.3523452865053044e-06
+  },
+  {
+   "channel": "U_z top, inner fit radius",
+   "source": 0,
+   "tail_peak_frequency_hz": 488328.0514587996,
+   "band_tail_400_450us_rel": 0.0001340511780515253,
+   "band_tail_600_700us_rel": 6.143086868191645e-05,
+   "band_tail_900_1000us_rel": 2.8799237981837477e-05,
+   "band_tail_1300_1400us_rel": 2.0090168393387717e-05
+  },
+  {
+   "channel": "U_z top, inner fit radius",
+   "source": 1,
+   "tail_peak_frequency_hz": 488328.0514587996,
+   "band_tail_400_450us_rel": 0.0016545216493872646,
+   "band_tail_600_700us_rel": 0.0007636545718958787,
+   "band_tail_900_1000us_rel": 0.0003565286938771956,
+   "band_tail_1300_1400us_rel": 0.0002452311105002829
+  },
+  {
+   "channel": "U_z top, inner fit radius",
+   "source": 4,
+   "tail_peak_frequency_hz": 488328.0514587996,
+   "band_tail_400_450us_rel": 3.0155508738906926e-05,
+   "band_tail_600_700us_rel": 1.3243370008252455e-05,
+   "band_tail_900_1000us_rel": 6.2592847793344614e-06,
+   "band_tail_1300_1400us_rel": 4.388107550812693e-06
+  },
+  {
+   "channel": "U_z top, inner fit radius",
+   "source": 5,
+   "tail_peak_frequency_hz": 488328.0514587996,
+   "band_tail_400_450us_rel": 1.0302292219719543e-05,
+   "band_tail_600_700us_rel": 4.832692437088095e-06,
+   "band_tail_900_1000us_rel": 2.0385541993383543e-06,
+   "band_tail_1300_1400us_rel": 6.580054954508243e-06
+  }
+ ],
+ "pipeline_500us_decay": {
+  "healthy": 0.015353681433898071,
+  "healthy_raw_last": 0.029358439026490664,
+  "defect": 0.005118921792665796,
+  "defect_raw_last": 0.01861405712857196
+ },
+ "frequency_domain_comparison": [
+  {
+   "f_hz": 50000.0,
+   "time_domain_dft_vs_exact_steady_state_rel_per_source": [
+    0.0077740202789814425,
+    0.06605429761951796,
+    0.03756876772836122,
+    0.9965422441453968,
+    0.0006035055111571972,
+    0.10568982249843321
+   ],
+   "split_residual_exact_healthy": 5.511310711323026e-08,
+   "split_residual_exact_scattered": 8.50237496752468e-08,
+   "split_residual_time_domain_healthy": 0.21053766232988466,
+   "split_residual_time_domain_scattered": 0.0819419571326826
+  },
+  {
+   "f_hz": 200000.0,
+   "time_domain_dft_vs_exact_steady_state_rel_per_source": [
+    0.0011022463695310094,
+    0.012215822037512092,
+    0.003978190630155014,
+    0.7921605362502349,
+    0.00018627426691998216,
+    0.0067792258725389454
+   ],
+   "split_residual_exact_healthy": 7.378043127127521e-08,
+   "split_residual_exact_scattered": 5.535138983571877e-08,
+   "split_residual_time_domain_healthy": 0.037060012643792654,
+   "split_residual_time_domain_scattered": 0.0134112740336018
+  },
+  {
+   "f_hz": 400000.0,
+   "time_domain_dft_vs_exact_steady_state_rel_per_source": [
+    0.0018145495111967181,
+    0.04918005239666466,
+    0.009548031794562418,
+    0.9531872151610913,
+    0.0010002245967332668,
+    0.002565499415009921
+   ],
+   "split_residual_exact_healthy": 2.9959911163163666e-07,
+   "split_residual_exact_scattered": 3.041777155746451e-07,
+   "split_residual_time_domain_healthy": 0.0856349702146872,
+   "split_residual_time_domain_scattered": 0.06601012162838527
+  }
+ ],
+ "note": "sources 0..5 = F_r(+,-), F_theta(+,-), F_z(+,-) (top+bottom, top-bottom); source 3 at n = 0 is the antisymmetric torsion, which drives only SH1 (cut-off 488 kHz), so below 488 kHz its fit-annulus field is evanescent and tiny",
+ "record_length_convergence": [
+  {
+   "f_hz": 200000.0,
+   "record_s": 0.00025,
+   "rel_err_per_source": {
+    "0": 0.0013772992677858443,
+    "1": 0.02554946796392801,
+    "4": 0.0015536760669569286,
+    "5": 0.0045534836080998635
+   }
+  },
+  {
+   "f_hz": 200000.0,
+   "record_s": 0.0005,
+   "rel_err_per_source": {
+    "0": 0.0006586983163653531,
+    "1": 0.008622330133936316,
+    "4": 0.0014634498819185327,
+    "5": 0.003439532593971164
+   }
+  },
+  {
+   "f_hz": 200000.0,
+   "record_s": 0.001,
+   "rel_err_per_source": {
+    "0": 0.00044923682898168315,
+    "1": 0.001577905990324127,
+    "4": 0.0008509687526981237,
+    "5": 0.0019282508439264186
+   }
+  },
+  {
+   "f_hz": 200000.0,
+   "record_s": 0.0015,
+   "rel_err_per_source": {
+    "0": 0.00028976375698006214,
+    "1": 0.001772774520037919,
+    "4": 0.0006382332530559518,
+    "5": 0.0013397076533141602
+   }
+  },
+  {
+   "f_hz": 400000.0,
+   "record_s": 0.00025,
+   "rel_err_per_source": {
+    "0": 0.0012605311528182308,
+    "1": 0.07863241588066888,
+    "4": 0.004944159036161344,
+    "5": 0.0014395340931515333
+   }
+  },
+  {
+   "f_hz": 400000.0,
+   "record_s": 0.0005,
+   "rel_err_per_source": {
+    "0": 0.0006577402939365492,
+    "1": 0.021477191689977693,
+    "4": 0.0017148220266323612,
+    "5": 0.001130868249031356
+   }
+  },
+  {
+   "f_hz": 400000.0,
+   "record_s": 0.001,
+   "rel_err_per_source": {
+    "0": 0.00037336695467232565,
+    "1": 0.005336366180877565,
+    "4": 0.0008494267240109033,
+    "5": 0.0006763160406202152
+   }
+  },
+  {
+   "f_hz": 400000.0,
+   "record_s": 0.0015,
+   "rel_err_per_source": {
+    "0": 0.0002335065532153511,
+    "1": 0.0048113629825993565,
+    "4": 0.0006774961238970923,
+    "5": 0.0004997928369509023
+   }
+  }
+ ]
+}

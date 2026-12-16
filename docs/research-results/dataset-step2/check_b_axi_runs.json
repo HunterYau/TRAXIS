@@ -1,0 +1,150 @@
+{
+ "dt_s": 4.793342380662675e-09,
+ "steps": 52156,
+ "mesh": {
+  "order": 5,
+  "nodes": 22066,
+  "dofs_full": 66198,
+  "elements": 802,
+  "recess": [
+   0.015,
+   0.0015
+  ],
+  "layer_start_m": 0.06,
+  "layer_m": 0.54,
+  "eta_max": 360000.0,
+  "material": {
+   "E": 68900000000.0,
+   "nu": 0.33,
+   "rho": 2700.0
+  },
+  "max_dr_m": 0.0015000000000001124,
+  "min_dr_m": 0.0013333333333333322,
+  "z_edges_m": [
+   0.0,
+   0.0015,
+   0.003175
+  ],
+  "build_s": 0.010442200000397861
+ },
+ "orders": {
+  "0": {
+   "healthy": {
+    "n": 0,
+    "defect": false,
+    "dofs": 66176,
+    "nnz": 2815820,
+    "nr": 1,
+    "steps": 52156,
+    "dt_s": 4.793342380662675e-09,
+    "wall_s": 6.477420800016262,
+    "s_per_step": 0.00012419320500069525,
+    "device_estimate_bytes": 172951344,
+    "clamp_r_m": 0.0,
+    "damping": true
+   },
+   "defect": {
+    "n": 0,
+    "defect": true,
+    "dofs": 65436,
+    "nnz": 2782171,
+    "nr": 1,
+    "steps": 52156,
+    "dt_s": 4.793342380662675e-09,
+    "wall_s": 6.405649299995275,
+    "s_per_step": 0.00012281711212507238,
+    "device_estimate_bytes": 172503156,
+    "clamp_r_m": 0.0,
+    "damping": true
+   },
+   "contribution_max_rel": 1.0
+  },
+  "1": {
+   "contribution_max_rel": 1.1178649635516913
+  },
+  "2": {
+   "contribution_max_rel": 2.282205504976375
+  },
+  "3": {
+   "contribution_max_rel": 1.312762257443194
+  },
+  "4": {
+   "contribution_max_rel": 1.3754202207490878
+  },
+  "5": {
+   "contribution_max_rel": 1.002312769321293
+  },
+  "6": {
+   "contribution_max_rel": 1.0249552973882696
+  },
+  "7": {
+   "contribution_max_rel": 0.43196064816335894
+  },
+  "8": {
+   "contribution_max_rel": 0.35008660341324077
+  },
+  "9": {
+   "contribution_max_rel": 0.29003143333472003
+  },
+  "10": {
+   "contribution_max_rel": 0.12428146630408936
+  },
+  "11": {
+   "contribution_max_rel": 0.09458285156252717
+  },
+  "12": {
+   "contribution_max_rel": 0.05999529784326335
+  },
+  "13": {
+   "contribution_max_rel": 0.03762738032983391
+  },
+  "14": {
+   "contribution_max_rel": 0.018199523839208004
+  },
+  "15": {
+   "contribution_max_rel": 0.006911349984458598
+  },
+  "16": {
+   "contribution_max_rel": 0.0024910417738453704
+  },
+  "17": {
+   "contribution_max_rel": 0.0003790952099020544
+  },
+  "18": {
+   "contribution_max_rel": 9.67703938504725e-05
+  },
+  "19": {
+   "contribution_max_rel": 1.5039138679760593e-05
+  },
+  "20": {
+   "contribution_max_rel": 4.809497770020245e-06
+  }
+ },
+ "receivers_rz": [
+  [
+   0.02496392363736047,
+   0.003175
+  ],
+  [
+   0.024963923637360483,
+   0.003175
+  ],
+  [
+   0.028115781640986937,
+   0.003175
+  ],
+  [
+   0.0,
+   0.003175
+  ]
+ ],
+ "receivers_theta": [
+  0.0,
+  1.5707963267948966,
+  2.356194490192345,
+  0.0
+ ],
+ "N_x": 17,
+ "orders_run": 21,
+ "total_s": 52.216413200017996
+}

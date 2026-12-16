@@ -76,7 +76,7 @@ def gll_rule(order=ORDER):
 
 def segment_edges(breakpoints, h):
     """Element edges with every breakpoint an edge and every element <= h."""
-    b = sorted(set(float(v) for v in breakpoints)); edges = [b[0]]
+    b = sorted(set(round(float(v), 10) for v in breakpoints)); edges = [b[0]]          # merge breakpoints within 1e-10 m
     for lo, hi in zip(b[:-1], b[1:]):
         n = max(1, int(np.ceil((hi-lo)/h-1e-9))); edges.extend(lo+(hi-lo)*np.arange(1, n+1)/n)
     return np.asarray(edges)
@@ -362,3 +362,57 @@ def cartesian(Ur, Ut, Uz, theta, n):
     c, s = (1., 0.) if n == 0 else (math.cos(n*theta), math.sin(n*theta)); st = 1. if n == 0 else s
     ur, ut, uz = Ur*c, Ut*st, Uz*c
     return ur*math.cos(theta)-ut*math.sin(theta), ur*math.sin(theta)+ut*math.cos(theta), uz
+
+
+_DFT = r"""
+#define FB 8
+extern "C" __global__ void dft_acc(const int nf, const int m, const int cnt, const double* B, const double* Cc, const double* Cs,
+                                   double* Xr, double* Xi){
+  int j = blockDim.x*blockIdx.x+threadIdx.x; int f0 = blockIdx.y*FB; if(j>=m) return;
+  double ar[FB], ai[FB];
+  for(int q=0;q<FB;++q){ ar[q]=0.; ai[q]=0.; }
+  for(int k=0;k<cnt;++k){ double b = B[(long long)k*m+j];
+    for(int q=0;q<FB;++q){ int f = f0+q; if(f<nf){ ar[q] += Cc[(long long)f*cnt+k]*b; ai[q] -= Cs[(long long)f*cnt+k]*b; } } }
+  for(int q=0;q<FB;++q){ int f = f0+q; if(f<nf){ Xr[(long long)f*m+j] += ar[q]; Xi[(long long)f*m+j] += ai[q]; } }
+}
+"""
+_DFT_MOD = []
+
+
+def run_dft(system, loads, signal, dt, record, freqs, *, keep=(), chunk=2000, damping=True, vram_limit=6e9):
+    """As run(), but returns the record DFTs X[f, j, r] = sum_k u_k[record j, rhs r] exp(-i 2 pi f k dt) (slot k = u^k,
+    the full record, accumulated on the device in chunks), plus the full time records of the `keep` positions in `record`
+    (for the decay check). Returns (X, kept (steps+1, len(keep), NR), metadata)."""
+    import cupy as cp
+    F = np.asarray(loads, float); F = F[:, None] if F.ndim == 1 else F; nr = F.shape[1]; n = system.dofs; steps = len(signal)
+    idx = np.asarray(record, np.int32); nf = len(freqs); m = len(idx)*nr
+    need = int(system.K.nnz*12+system.dofs*4+system.dofs*8*(3+4*nr)+chunk*m*8+2*nf*chunk*8+2*nf*m*8)
+    if need > vram_limit: raise MemoryError(f'device estimate {need/1e9:.2f} GB above the {vram_limit/1e9:.1f} GB limit')
+    eta = system.eta if damping else np.zeros(n); a = cp.asarray(1-eta*dt/2); b = cp.asarray(1+eta*dt/2); c = cp.asarray(dt*dt/system.mass)
+    K = system.K; rp, ci, kv = cp.asarray(K.indptr.astype(np.int32)), cp.asarray(K.indices.astype(np.int32)), cp.asarray(K.data)
+    mod = _module(nr); step, gat = mod.get_function('cd_multi'), mod.get_function('gather')
+    f = cp.asarray(np.ascontiguousarray(F)); u, old, new = (cp.zeros((n, nr)) for _ in range(3)); di = cp.asarray(idx)
+    buf = cp.zeros((chunk, len(idx), nr)); Xr = cp.zeros((nf, m)); Xi = cp.zeros((nf, m)); w = cp.asarray(2*np.pi*np.asarray(freqs, float))
+    kept = np.zeros((steps+1, len(keep), nr)); keep = np.asarray(keep, int)
+    g1 = ((n*SUB+255)//256,); g2 = ((len(idx)*nr+255)//256,); bl = (256,); sig = np.asarray(signal, float)
+
+    if not _DFT_MOD: _DFT_MOD.append(cp.RawModule(code=_DFT).get_function('dft_acc'))
+    acc = _DFT_MOD[0]; gd = ((m+127)//128, (nf+7)//8); bd = (128,)
+
+    def flush(k0, cnt):                      # slots k0 .. k0+cnt-1 are in buf[:cnt]  (raw kernel: no cuBLAS here)
+        t = cp.arange(k0, k0+cnt)*dt; ph = w[:, None]*t[None, :]; Cc = cp.ascontiguousarray(cp.cos(ph)); Cs = cp.ascontiguousarray(cp.sin(ph))
+        acc(gd, bd, (np.int32(nf), np.int32(m), np.int32(cnt), buf, Cc, Cs, Xr, Xi))
+        if len(keep): kept[k0:k0+cnt] = buf[:cnt][:, keep].get()
+    cp.cuda.Device().synchronize(); t0 = time.perf_counter(); pos = 1; k0 = 1          # slot 0 (u^0 = 0) contributes nothing
+    for k in range(steps):
+        step(g1, bl, (np.int32(n), rp, ci, kv, u, old, a, b, c, f, np.float64(sig[k]), new)); old, u, new = u, new, old
+        gat(g2, bl, (np.int32(len(idx)), di, u, buf[pos-k0]))
+        pos += 1
+        if pos-k0 == chunk: flush(k0, chunk); k0 = pos
+    if pos > k0: flush(k0, pos-k0)
+    cp.cuda.Device().synchronize(); wall = time.perf_counter()-t0
+    X = (Xr+1j*Xi).get().reshape(nf, len(idx), nr)
+    meta = dict(n=system.n, defect=system.defect, dofs=n, nnz=int(K.nnz), nr=nr, steps=steps, dt_s=dt, wall_s=wall, s_per_step=wall/max(steps, 1),
+                device_estimate_bytes=need, clamp_r_m=system.clamp_r, damping=damping)
+    del rp, ci, kv, f, u, old, new, buf, Xr, Xi, a, b, c; cp.get_default_memory_pool().free_all_blocks()
+    return X, kept, meta
