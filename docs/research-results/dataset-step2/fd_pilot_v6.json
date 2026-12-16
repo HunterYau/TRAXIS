@@ -1,0 +1,22 @@
+{
+ "projection": {
+  "checkb_incident_A0": 629.0395847999979,
+  "checkb_incident_A1": 836.4888095744654,
+  "checkb_incident_A2": 1577.4945593268205,
+  "checkb_decide_v6": 30.0,
+  "checkb_compare_v6": 725.4,
+  "diligent_exp_50pct": 3798.4307382350535,
+  "diligent_fe_D72": 1152.3340892584638,
+  "diligent_analyse_trimmed": 60.0,
+  "wandowski_LF": 301.1954716226442,
+  "wandowski_HF": 214.2825490832013,
+  "wandowski_analyse": 60.0,
+  "STOP_before_tables": 0.0
+ },
+ "basis": "Amendment 6: projection of the trimmed queue (writes docs/research-results/dataset-step2/fd_pilot_v6.json).\n\npython -m examples.dataset_step2_projection_v6\n\nBasis: fd_pilot_v5.json per task, and the measured check (b) incident A0 task (9.3 min, healthy orders of the unrefined round\nmodel). checkb_compare_v6 (A0): the defect orders plus a few extra healthy ones ~ 1.3 x the A0 incident task.\nTrimmed Diligent: experiment = 3 of the 9 shapes (the nominal depths) of the v5 diligent_exp estimate; FE 72 mm = its\nD^2 share of the v5 diligent_fe estimate (nnz and N both grow with D). Wandowski: as v5 (measured pilots).",
+ "measured_done": {
+  "checkb_incident_A0_min": 9.3,
+  "checkb_incident_A1_min": 11.1,
+  "checkb_incident_A2_min": 23.9
+ }
+}

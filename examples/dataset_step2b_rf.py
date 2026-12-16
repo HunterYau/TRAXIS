@@ -150,7 +150,12 @@ def refine3d():
     jdump(DOCS/'check_b_3d_refinement_v4.json', res); return res
 
 
-def decide():
+FLOOR_V6 = dict(envelope=3e-4, phase=2e-4)      # amendment 6: 10 % of the check (b) limits (0.3 %, 0.002 periods)
+
+
+def decide(out='check_b_decision_v4.json', floor=None):
+    """Fixed rule (amendments 1, 2, 4). floor (amendment 6): if BOTH refinement changes are below it (envelope and phase),
+    the step passes whichever model changes more."""
     Pp = accepted_period()
     if Pp is None: raise RuntimeError('V1 has not passed')
     dt, nt, _ = base_meta(); r3 = refine3d(); P = {}
@@ -168,12 +173,16 @@ def decide():
     if abs(e3-er) <= .1*max(e3, er): less = '3D' if p3 > pr else 'round'; basis = 'phase (envelopes tie within 10 %)'
     else: less = '3D' if e3 > er else 'round'; basis = 'envelope'
     res['decision'] = dict(change_3d=dict(envelope=e3, phase=p3), change_round=dict(envelope=er, phase=pr), less_accurate=less, basis=basis)
-    jdump(DOCS/'check_b_decision_v4.json', res)
+    if floor is not None:
+        below = bool(max(e3, er) < floor['envelope'] and max(p3, pr) < floor['phase'])
+        res['decision'].update(floor=floor, below_floor=below, rule='amendment 6: pass if both changes are below the floor; else the fixed rule',
+                               outcome='PASS (both refinement changes below the floor)' if below else ('STOP' if less == '3D' else 'round: re-run on A3'))
+    jdump(DOCS/out, res)
     print(f"DECISION: less accurate = {less} ({basis}); 3D change {100*e3:.4f} % / {p3:.5f}, round change {100*er:.4f} % / {pr:.5f}")
     return res
 
 
-def rerun(argv, variant='A3'):
+def rerun(argv, variant='A3', out_name='check_b_rerun_v4.json'):
     from traxis.mesh_pass_metrics import compare
     Pp = accepted_period()
     if Pp is None: raise RuntimeError('V1 has not passed')
@@ -199,7 +208,7 @@ def rerun(argv, variant='A3'):
     out = dict(variant=variant, band='v4', limits=dict(envelope=ENV_LIMIT, phase_periods=PHASE_LIMIT), N_x=rule['N'], orders_run=N, rows=rows,
                all_pass=all(r['pass_'] for r in sc), worst_envelope=max(r['envelope_relative'] for r in sc),
                worst_phase_periods=max(r['phase_periods'] for r in sc), judged_channels=len(sc), synthesis=m.syn.meta())
-    jdump(DOCS/'check_b_rerun_v4.json', out)
+    jdump(DOCS/out_name, out)
     print(f"check (b) re-run ({variant}, real-frequency, W4): all pass {out['all_pass']} over {len(sc)} judged scattered channels; worst envelope "
           f"{100*out['worst_envelope']:.3f} %, worst phase {out['worst_phase_periods']:.5f} periods; N_x {rule['N']}")
     return out

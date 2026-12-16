@@ -84,12 +84,14 @@ def r_raw_at(orders, Ts, fr, f, T, r_s, r_r):
     return abs(np.sum(eps*Ts[:, i]*hankel2(m, k*r_s)*h2vp(m, k*r_r)))/abs(hankel2(1, k*abs(r_r-r_s)))
 
 
-def analyse():
-    pts = json.loads(DIG.read_text())['markers']; res = dict(protocol='amendment 1 (direct solves, exact judged frequencies)', exp=[], fe=[], N={})
+def analyse(depths=(.5, .45, .55), fe_holes=None, out='diligent_fd.json'):
+    """Verdicts (protocol 2d). Amendment 6 (trimmed run): depths=(.5,), fe_holes=(72,), out='diligent_fd_trimmed_v6.json'."""
+    pts = json.loads(DIG.read_text())['markers']; res = dict(protocol='amendment 1 (direct solves, exact judged frequencies)', exp=[], fe=[], N={},
+                                                         depths=list(depths), fe_holes=None if fe_holes is None else list(fe_holes))
     tabs = {}
-    for D, d in exp_shapes():
+    for D, d in [s for s in exp_shapes() if any(abs(s[1]-round(fr*EXP_T*1e3, 4)) < 1e-9 for fr in depths)]:
         tabs[(D, d)] = load(D, d, EXP_T); res['N'][f'EXP-D{D}-d{d:g}'] = tabs[(D, d)][3].get('N')
-    for frac in (.5, .45, .55):
+    for frac in depths:
         dsel = round(frac*EXP_T*1e3, 4); rows = []
         for x, y in pts['exp_open_circle']:
             per = {}
@@ -107,7 +109,7 @@ def analyse():
         cnt = {k: sum(r['verdict'] == k for r in rows) for k in ('PASS', 'FAIL', 'inconclusive (digitising)', 'not covered')}
         res['exp'].append(dict(depth_fraction=frac, rows=rows, counts=cnt)); print(f'experiment, depth {frac:.0%}: {cnt}')
     scat = {(r['D_mm'], round(r['D_over_lambda'], 6)): r for r in json.loads((DOCS/'diligent_fe_scatter.json').read_text())['rows']}
-    for D, d in fe_shapes():
+    for D, d in [s for s in fe_shapes() if fe_holes is None or s[0] in fe_holes]:
         o, Ts, fr, st = load(D, d, FE_T); res['N'][f'FE-D{D}'] = st.get('N'); R = D/2e3
         for key, v in pts.items():
             if not key.startswith('FE') or int(key.split('_')[1][:-2]) != D: continue
@@ -119,7 +121,7 @@ def analyse():
                     verdict = 'inconclusive (digitising)' if y < floor else 'PASS' if abs(dev) <= tol else 'FAIL'
                 res['fe'].append(dict(D_mm=D, D_over_lam=x, R_FE=y, R_sim=Rs, dev=dev, f_hz=f, tolerance=tol, verdict=verdict))
     res['fe_counts'] = {k: sum(r['verdict'] == k for r in res['fe']) for k in ('PASS', 'FAIL', 'inconclusive (digitising)', 'not judged (band)')}
-    print(f"FE: {res['fe_counts']}"); jdump(DOCS/'diligent_fd.json', res); return res
+    print(f"FE: {res['fe_counts']}"); jdump(DOCS/out, res); return res
 
 
 if __name__ == '__main__':

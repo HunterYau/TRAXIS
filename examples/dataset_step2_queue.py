@@ -1,4 +1,4 @@
-"""Long-run queue for dataset step 2 (protocol amendments 1, 2, 4 and 5). Resumable; NOT launched automatically.
+"""Long-run queue for dataset step 2 (protocol amendments 1, 2, 4, 5 and 6). Resumable; NOT launched automatically.
 
 python -m examples.dataset_step2_queue run [--workers 10] [--start-at TASK]   # run from the first unfinished task (resumes after a stop/restart)
 python -m examples.dataset_step2_queue console              # debug console: status + log tail every 30 s (Ctrl+C leaves it, queue keeps running)
@@ -125,6 +125,80 @@ def t_checkb_round(variant, workers):
     finally:
         pool.close()
     return res
+
+
+def t_checkb_decide_v6(workers):
+    """Amendment 6: the fixed rule with a minimum size: if BOTH refinement changes are below 10 % of the check (b) limits
+    (envelope < 3e-4, phase < 2e-4 periods) the step passes. Writes check_b_decision_v6.json (the v1 halt stays on record)."""
+    from examples.dataset_step2b_rf import FLOOR_V6, decide
+    _rf_period(); dec = decide(out='check_b_decision_v6.json', floor=FLOOR_V6)['decision']
+    if not dec['below_floor'] and dec['less_accurate'] == '3D':
+        raise Halt('check (b): the 3D slab is the less accurate model and a change is above the amendment 6 floor: STOP')
+    return dec
+
+
+def t_checkb_compare_v6(workers):
+    """Amendment 6: the check (b) comparison (round model vs the same 3D records; envelope <= 0.3 %, phase <= 0.002 periods,
+    every judged scattered channel). Below the floor: the unrefined round model A0; otherwise (round less accurate): A3.
+    A FAIL is recorded here and stops the work at the table gate (gate_tables), before any table."""
+    from examples.dataset_step2b_accuracy import axi_mesh_variant, VARIANTS
+    from examples.dataset_step2b_rf import rerun
+    from traxis import axisym_fd as fd
+    _rf_period(); dec = jload(DOCS/'check_b_decision_v6.json')['decision']
+    if dec.get('below_floor'): v = 'A0'
+    elif dec['less_accurate'] == 'round': v = 'A3'
+    else: raise Halt('decision v6 is STOP: no comparison')
+    W, T = fd.layout_for(axi_mesh_variant(*VARIANTS[v]).system(0, defect=False).K.nnz, workers)
+    out = rerun([str(W), str(T)], v, 'check_b_compare_v6.json')
+    log(f"  check (b) comparison ({v}): {'PASS' if out['all_pass'] else 'FAIL'}, worst envelope {out['worst_envelope']:.4%}, phase {out['worst_phase_periods']:.5f}")
+    return dict(variant=v, all_pass=out['all_pass'], worst_envelope=out['worst_envelope'], worst_phase=out['worst_phase_periods'], judged=out['judged_channels'])
+
+
+def diligent_trimmed_args(which):
+    """Amendment 6: experiment holes 30/40/50 mm at the nominal 50 % depth (1.5 mm); FE: the 72 mm hole only (Stage 1 fixed rule)."""
+    from examples.dataset_step2_fd_diligent import shape_args
+    if which == 'exp': return [a for a in shape_args('exp') if abs(a[1]-1.5) < 1e-9]
+    return [a for a in shape_args('fe') if a[0] == 72]
+
+
+def t_diligent_trimmed(which, workers):
+    from examples.dataset_step2_fd_diligent import MAT
+    from examples.dataset_step2_fdtables import run_shape
+    args = diligent_trimmed_args(which)
+    for D, d, T, fb, fx, frule in args:
+        pool = _pool(workers, _shape_nnz(D, d, material=MAT, T=T))
+        try:
+            run_shape(D, d, material=MAT, T=T, pool=pool, rule_f=frule, rule='s0s0', freqs=fb, extra=fx)
+        finally:
+            pool.close()
+    return dict(shapes=[f'{a[0]} x {a[1]}' for a in args])
+
+
+def t_diligent_analyse_trimmed(workers):
+    """Amendment 6: verdicts per protocol 2d (unchanged limits). FE gate value: every judged 72 mm point PASS (>= 1 judged).
+    The experiment comparison is reported only (no gate)."""
+    from examples.dataset_step2_fd_diligent import analyse
+    r = analyse(depths=(.5,), fe_holes=(72,), out='diligent_fd_trimmed_v6.json')
+    judged = [x for x in r['fe'] if x['verdict'] in ('PASS', 'FAIL')]
+    fe_pass = bool(judged) and all(x['verdict'] == 'PASS' for x in judged)
+    gate = dict(fe_judged=len(judged), fe_pass=fe_pass, exp_counts_50pct=r['exp'][0]['counts'], fe_counts=r['fe_counts'])
+    jsave(DOCS/'diligent_trimmed_gate_v6.json', gate); log(f"  Diligent FE 72 mm: {'PASS' if fe_pass else 'FAIL'} ({r['fe_counts']}); experiment 50 %: {gate['exp_counts_50pct']}")
+    return gate
+
+
+def t_gate_tables(workers):
+    """Amendment 6 gate (kept for the table run; NOT in this run's queue): tables start only if the check (b) comparison
+    and the Diligent FE (72 mm) comparison both pass."""
+    cb = jload(DOCS/'check_b_compare_v6.json'); dg = jload(DOCS/'diligent_trimmed_gate_v6.json'); bad = []
+    if not cb or not cb.get('all_pass'): bad.append('check (b) comparison')
+    if not dg or not dg.get('fe_pass'): bad.append('Diligent FE 72 mm')
+    if bad: raise Halt(f'table gate: {", ".join(bad)} did not pass: no table work')
+    return dict(passed=True)
+
+
+def t_stop_v6(workers):
+    log('  STOP (amendment 6): tables, C2, C5, C4/C7/C8, C9, the other Diligent shapes and the tolerance grid stay pending; '
+        'wait for the user before any table work'); return dict(stop=True)
 
 
 def t_checkb_decide(workers):
@@ -270,23 +344,29 @@ def t_tolerance_report(workers):
 
 
 def tasks(workers):
+    """Amendment 6 run (the user's order): check (b) -> trimmed Diligent -> Wandowski -> STOP."""
     T = []
     for v in ('A0', 'A1', 'A2'): T.append((f'checkb_incident_{v}', lambda v=v: t_checkb_round(v, workers)))
-    T.append(('checkb_decide', lambda: t_checkb_decide(workers)))
-    T.append(('checkb_rerun_A3', lambda: t_checkb_rerun(workers)))
-    for D, d in [(40, 2.), (40, .75), (40, 1.5), (20, .75)]: T.append((f'table_{D}x{d}', lambda D=D, d=d: shape_task(D, d, workers)))
+    T.append(('checkb_decide_v6', lambda: t_checkb_decide_v6(workers)))
+    T.append(('checkb_compare_v6', lambda: t_checkb_compare_v6(workers)))
+    T.append(('diligent_exp_50pct', lambda: t_diligent_trimmed('exp', workers))); T.append(('diligent_fe_D72', lambda: t_diligent_trimmed('fe', workers)))
+    T.append(('diligent_analyse_trimmed', lambda: t_diligent_analyse_trimmed(workers)))
+    for w in ('LF', 'HF'): T.append((f'wandowski_{w}', lambda w=w: t_wandowski_run(w)))
+    T.append(('wandowski_analyse', t_wandowski_analyse))
+    T.append(('STOP_before_tables', lambda: t_stop_v6(workers)))
+    return T
+
+
+def pending_tasks(workers):
+    """Amendment 6: kept for later, NOT run by this queue (the user decides before any table work). gate_tables first."""
+    T = [('gate_tables', lambda: t_gate_tables(workers))]
+    for D, d in NOMINAL: T.append((f'table_{D}x{d}', lambda D=D, d=d: shape_task(D, d, workers)))
     for D, d in C2_SHAPES: T.append((f'C2_{D}x{d}', lambda D=D, d=d: t_C2(D, d, workers)))
-    T.append(('C5_40x2', lambda: t_C5(workers)))
-    for D, d in NOMINAL:
-        if (D, d) not in [(40, 2.), (40, .75), (40, 1.5), (20, .75)]: T.append((f'table_{D}x{d}', lambda D=D, d=d: shape_task(D, d, workers)))
-    T.append(('tables_C4_C7_C8', lambda: t_table_checks(workers)))
-    T.append(('C9_wrap', lambda: t_C9(workers)))
+    T.append(('C5_40x2', lambda: t_C5(workers))); T.append(('tables_C4_C7_C8', lambda: t_table_checks(workers))); T.append(('C9_wrap', lambda: t_C9(workers)))
     T.append(('diligent_exp', lambda: t_diligent('exp', workers))); T.append(('diligent_fe', lambda: t_diligent('fe', workers)))
     T.append(('diligent_analyse', lambda: t_diligent_analyse(workers)))
     for D0, d0, D, d in tol_shapes(): T.append((f'tol_{D}x{d}', lambda a=(D0, d0, D, d): t_tolerance(*a, workers)))
     T.append(('tolerance_report', lambda: t_tolerance_report(workers)))
-    for w in ('LF', 'HF'): T.append((f'wandowski_{w}', lambda w=w: t_wandowski_run(w)))      # amendment 5: after the tolerance grid
-    T.append(('wandowski_analyse', t_wandowski_analyse))
     return T
 
 
@@ -371,9 +451,12 @@ def selftest():
 
 
 def plan():
-    proj = jload(DOCS/'fd_pilot_v5.json', {}).get('projection')
-    for i, (n, _) in enumerate(tasks(1)): print(f'{i:2d} {n}' + (f"   ~{proj[n]/3600:.2f} h" if proj and n in proj else ''))
-    if proj: print(f"total ~{sum(proj.values())/3600:.1f} h (estimate; see docs/research-results/dataset-step2/fd_pilot_v5.json)")
+    proj = jload(DOCS/'fd_pilot_v6.json', {}).get('projection', {}); state = jload(STATE, {})
+    for i, (n, _) in enumerate(tasks(1)):
+        st = state.get(n, {}).get('status', 'pending'); print(f'{i:2d} {n:28s} {st:8s}' + (f"   ~{proj[n]/3600:.2f} h" if n in proj else ''))
+    todo = [n for n, _ in tasks(1) if state.get(n, {}).get('status') != 'done' and n in proj]
+    print(f"remaining ~{sum(proj[n] for n in todo)/3600:.2f} h (estimate; docs/research-results/dataset-step2/fd_pilot_v6.json)")
+    print('pending, NOT run by this queue (amendment 6): ' + ', '.join(n for n, _ in pending_tasks(1)))
 
 
 if __name__ == '__main__':
