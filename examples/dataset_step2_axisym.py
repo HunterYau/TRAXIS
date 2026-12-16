@@ -34,6 +34,25 @@ def band(y, dt):
     return irfft(Wf*rfft(y, n=N, axis=0), n=N, axis=0)[:n]
 
 
+V4 = (20e3, 30e3, 440e3, 470e3)     # amendment 4: dataset band v4
+
+
+def band_weight_v4(f):
+    """Dataset band v4 (amendment 4): 0 below 20 kHz, cosine 20-30 kHz, 1 on 30-440 kHz, cosine to 0 at 470 kHz."""
+    lo0, lo1, hi0, hi1 = V4; f = np.abs(np.asarray(f, float)); w = np.zeros_like(f)
+    w[(f >= lo1) & (f <= hi0)] = 1.
+    m = (f > lo0) & (f < lo1); w[m] = .5*(1-np.cos(np.pi*(f[m]-lo0)/(lo1-lo0)))
+    m = (f > hi0) & (f < hi1); w[m] = .5*(1+np.cos(np.pi*(f[m]-hi0)/(hi1-hi0)))
+    return w
+
+
+def band_v4(y, dt):
+    """v3 rule with the v4 band: W4 on the FULL record (zero-phase, zero-padded to next_fast_len(4 n)), along axis 0."""
+    y = np.asarray(y, float); n = y.shape[0]; N = next_fast_len(4*n)
+    Wf = band_weight_v4(np.arange(N//2+1)/(N*dt)).reshape((-1,)+(1,)*(y.ndim-1))
+    return irfft(Wf*rfft(y, n=N, axis=0), n=N, axis=0)[:n]
+
+
 def bursts(h, dt, freqs):
     t = np.arange(len(h))*dt; return {fc: fftconvolve(h, burst(t, fc))[:len(h)] for fc in freqs}
 
