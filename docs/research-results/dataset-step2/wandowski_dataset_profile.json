@@ -1,0 +1,933 @@
+{
+ "spec": "docs/dataset-step2-protocol-amendment-5.md section 2",
+ "limit": 0.03,
+ "data_file": "Alu_1_2FBG_2PZT.mat",
+ "data_sha256": "128bf3c84c140147fa8332d94488b67c1e123828e9b1135b761cb8f547d158e6",
+ "runs": {
+  "LF": {
+   "run": "LF",
+   "spec": {
+    "h": 0.003,
+    "Lx": 0.72,
+    "Ly": 0.21,
+    "frame": 0.06,
+    "rec": 0.00039,
+    "freqs": [
+     50000.0,
+     100000.0
+    ]
+   },
+   "dt_s": 7.1730761526803566e-09,
+   "steps": 54370,
+   "source_dofs": 360,
+   "sensors": [
+    "pzt_top",
+    "pzt_bottom",
+    "fbg_top",
+    "fbg_bottom"
+   ],
+   "host_stable_dt_s": 7.970084614089285e-09,
+   "solver": {
+    "path": "traxis.q5_force_source.PlateForceSolver (new, off by default)",
+    "config": {
+     "body_mass": "lumped",
+     "deterministic_cg": true,
+     "constant_geometry": true,
+     "plate_precision": "auto",
+     "condensed_potential": true,
+     "cuda_graph_steps": 48,
+     "time_scheme": "cd",
+     "me4_multiple": 2,
+     "batched_transmitters": false,
+     "running_dft": false,
+     "legacy_reference": false,
+     "cg_iterations": [
+      50,
+      64
+     ]
+    },
+    "time_scheme": "cd",
+    "plate_precision_used": "fp32",
+    "plate_precision_reason": "auto: NVIDIA GeForce RTX 3060 Ti (compute capability 8.6) has reduced-rate FP64",
+    "plate": {
+     "elements": 33600,
+     "uniform_cells": 33600,
+     "uniform_fraction": 1.0,
+     "classes": 1,
+     "arithmetic": "fp32",
+     "geometry_bytes": 16
+    },
+    "dt_s": 7.1730761526803566e-09,
+    "steps": 54370,
+    "record_s": 0.00039000015042123097,
+    "host_stable_dt_s": 7.970084614089285e-09,
+    "dofs": 13911183,
+    "gpu": {
+     "name": "NVIDIA GeForce RTX 3060 Ti",
+     "compute_capability": [
+      8,
+      6
+     ],
+     "total_memory_bytes": 8589410304
+    },
+    "graph_block": 48,
+    "eager_steps": 34,
+    "capture_s": 0.004597499995725229,
+    "force_dofs": 360,
+    "not_applicable": [
+     "body_mass (a)",
+     "deterministic_cg (b)",
+     "condensed_potential (i)"
+    ],
+    "device_bytes": 298639080
+   },
+   "wall_s": 253.55205009999918,
+   "s_per_step": 0.0046634550321868525,
+   "peak_rss_bytes": 3063836672,
+   "process_lifetime_peak_bytes": 3063836672,
+   "peak_cupy_pool_bytes": 1455460352,
+   "peak_device_used_bytes": 2581069824,
+   "samples": 4302,
+   "total_s": 269.628744200003,
+   "pilot": false
+  },
+  "HF": {
+   "run": "HF",
+   "spec": {
+    "h": 0.001875,
+    "Lx": 0.643125,
+    "Ly": 0.1125,
+    "frame": 0.04,
+    "rec": 0.00022,
+    "freqs": [
+     150000.0,
+     200000.0,
+     250000.0
+    ]
+   },
+   "dt_s": 7.070387979230106e-09,
+   "steps": 31116,
+   "source_dofs": 650,
+   "sensors": [
+    "pzt_top",
+    "pzt_bottom",
+    "fbg_top",
+    "fbg_bottom"
+   ],
+   "host_stable_dt_s": 7.855986643589007e-09,
+   "solver": {
+    "path": "traxis.q5_force_source.PlateForceSolver (new, off by default)",
+    "config": {
+     "body_mass": "lumped",
+     "deterministic_cg": true,
+     "constant_geometry": true,
+     "plate_precision": "auto",
+     "condensed_potential": true,
+     "cuda_graph_steps": 48,
+     "time_scheme": "cd",
+     "me4_multiple": 2,
+     "batched_transmitters": false,
+     "running_dft": false,
+     "legacy_reference": false,
+     "cg_iterations": [
+      50,
+      64
+     ]
+    },
+    "time_scheme": "cd",
+    "plate_precision_used": "fp32",
+    "plate_precision_reason": "auto: NVIDIA GeForce RTX 3060 Ti (compute capability 8.6) has reduced-rate FP64",
+    "plate": {
+     "elements": 41160,
+     "uniform_cells": 41160,
+     "uniform_fraction": 1.0,
+     "classes": 1,
+     "arithmetic": "fp32",
+     "geometry_bytes": 16
+    },
+    "dt_s": 7.070387979230106e-09,
+    "steps": 31116,
+    "record_s": 0.000220002192361724,
+    "host_stable_dt_s": 7.855986643589007e-09,
+    "dofs": 17045028,
+    "gpu": {
+     "name": "NVIDIA GeForce RTX 3060 Ti",
+     "compute_capability": [
+      8,
+      6
+     ],
+     "total_memory_bytes": 8589410304
+    },
+    "graph_block": 48,
+    "eager_steps": 12,
+    "capture_s": 0.0018324999982723966,
+    "force_dofs": 650,
+    "not_applicable": [
+     "body_mass (a)",
+     "deterministic_cg (b)",
+     "condensed_potential (i)"
+    ],
+    "device_bytes": 365843040
+   },
+   "wall_s": 178.1405722000054,
+   "s_per_step": 0.005725047313279516,
+   "peak_rss_bytes": 4861808640,
+   "process_lifetime_peak_bytes": 4861808640,
+   "peak_cupy_pool_bytes": 1639266816,
+   "peak_device_used_bytes": 2759327744,
+   "samples": 3143,
+   "total_s": 198.16869049999514,
+   "pilot": false
+  }
+ },
+ "rows": [
+  {
+   "interval_s": [
+    0.0,
+    0.00013807697466136463
+   ],
+   "meas_packet_s": 9.61622757853536e-05,
+   "meas_flight_s": 4.6162275785353595e-05,
+   "meas_group_m_s": 5415.677536403441,
+   "meas_rel_amp": 1.0,
+   "sim_packet_s": 9.626181302769635e-05,
+   "sim_flight_s": 4.6261813027696345e-05,
+   "error": 0.002156246429564689,
+   "status": "PASS",
+   "sensor": "PZT",
+   "mode": "S0",
+   "f_khz": 50.0,
+   "cg_theory_m_s": 5431.752845392099,
+   "Tb_s": 0.0001,
+   "tallest_peak": {
+    "sim": 9.626181302769635e-05,
+    "sim_status": "interior_peak",
+    "meas": 9.61622757853536e-05,
+    "meas_status": "interior_peak",
+    "error": 0.002156246429564689,
+    "window_s": [
+     4.6025658220454874e-05,
+     0.00013807697466136463
+    ]
+   },
+   "shape": {
+    "phase_diff_periods": -0.33950256437998794,
+    "corr_zero_lag": -0.5228847622023046,
+    "xcorr_max": 0.8449591430019057,
+    "xcorr_lag_periods": 0.33
+   }
+  },
+  {
+   "interval_s": [
+    0.00013779863045658338,
+    0.00033779863045658336
+   ],
+   "meas_packet_s": 0.00023255106007936323,
+   "meas_flight_s": 0.00018255106007936323,
+   "meas_group_m_s": 1369.479858902565,
+   "meas_rel_amp": 1.0,
+   "sim_packet_s": 0.00024021939070005294,
+   "sim_flight_s": 0.00019021939070005295,
+   "error": 0.04200649734576148,
+   "status": "FAIL",
+   "sensor": "PZT",
+   "mode": "A0",
+   "f_khz": 50.0,
+   "cg_theory_m_s": 1331.213115836842,
+   "Tb_s": 0.0001,
+   "tallest_peak": {
+    "sim": 0.00024021939070005294,
+    "sim_status": "interior_peak",
+    "meas": 0.00023255106007936323,
+    "meas_status": "interior_peak",
+    "error": 0.04200649734576148,
+    "window_s": [
+     0.00018779863045658338,
+     0.0002877986304565834
+    ]
+   },
+   "shape": {
+    "phase_diff_periods": 0.3795921058979637,
+    "corr_zero_lag": -0.695631584951427,
+    "xcorr_max": 0.9220393795217364,
+    "xcorr_lag_periods": 0.61
+   }
+  },
+  {
+   "interval_s": [
+    0.0,
+    0.00013807697466136463
+   ],
+   "meas_packet_s": 3.996403286477021e-05,
+   "meas_flight_s": -1.0035967135229792e-05,
+   "meas_group_m_s": -24910.404411589952,
+   "meas_rel_amp": 0.2411965001512729,
+   "status": "UNRESOLVED",
+   "reason": "no mutual-nearest simulated packet within 0.15 flight",
+   "nearest_sim_s": 9.452962458911708e-05,
+   "sensor": "FBG",
+   "mode": "S0",
+   "f_khz": 50.0,
+   "cg_theory_m_s": 5431.752845392099,
+   "Tb_s": 0.0001,
+   "tallest_peak": {
+    "sim": 9.452962458911708e-05,
+    "sim_status": "interior_peak",
+    "meas": 0.00010132700282859048,
+    "meas_status": "interior_peak",
+    "error": -0.13243279102373545,
+    "window_s": [
+     4.6025658220454874e-05,
+     0.00013807697466136463
+    ]
+   },
+   "shape": {
+    "phase_diff_periods": 0.31226798774231324,
+    "corr_zero_lag": -0.41411877822378523,
+    "xcorr_max": 0.9124910772280778,
+    "xcorr_lag_periods": -0.3
+   }
+  },
+  {
+   "interval_s": [
+    0.00013779863045658338,
+    0.00033779863045658336
+   ],
+   "meas_packet_s": 0.00024047720851972442,
+   "meas_flight_s": 0.00019047720851972442,
+   "meas_group_m_s": 1312.4929850812669,
+   "meas_rel_amp": 1.0,
+   "sim_packet_s": 0.00024103370619626968,
+   "sim_flight_s": 0.0001910337061962697,
+   "error": 0.0029215971867187357,
+   "status": "PASS",
+   "sensor": "FBG",
+   "mode": "A0",
+   "f_khz": 50.0,
+   "cg_theory_m_s": 1331.213115836842,
+   "Tb_s": 0.0001,
+   "tallest_peak": {
+    "sim": 0.00024103370619626968,
+    "sim_status": "interior_peak",
+    "meas": 0.00024047720851972442,
+    "meas_status": "interior_peak",
+    "error": 0.0029215971867187357,
+    "window_s": [
+     0.00018779863045658338,
+     0.0002877986304565834
+    ]
+   },
+   "shape": {
+    "phase_diff_periods": -0.24652257132374683,
+    "corr_zero_lag": 0.01902768613736071,
+    "xcorr_max": 0.9416002270248319,
+    "xcorr_lag_periods": 0.25
+   }
+  },
+  {
+   "interval_s": [
+    2.1039702426626975e-05,
+    0.00012103970242662699
+   ],
+   "meas_packet_s": 7.129270780331746e-05,
+   "meas_flight_s": 4.629270780331746e-05,
+   "meas_group_m_s": 5400.418594266899,
+   "meas_rel_amp": 1.0,
+   "sim_packet_s": 7.105917778124089e-05,
+   "sim_flight_s": 4.605917778124089e-05,
+   "error": -0.005044639494167498,
+   "status": "PASS",
+   "sensor": "PZT",
+   "mode": "S0",
+   "f_khz": 100.0,
+   "cg_theory_m_s": 5430.095913378731,
+   "Tb_s": 5e-05,
+   "tallest_peak": {
+    "sim": 7.105917778124089e-05,
+    "sim_status": "interior_peak",
+    "meas": 7.129270780331746e-05,
+    "meas_status": "interior_peak",
+    "error": -0.005044639494167498,
+    "window_s": [
+     4.603970242662698e-05,
+     9.603970242662698e-05
+    ]
+   },
+   "shape": {
+    "phase_diff_periods": -0.3430370080602329,
+    "corr_zero_lag": -0.6250688963200051,
+    "xcorr_max": 0.8938277927577405,
+    "xcorr_lag_periods": 0.34
+   }
+  },
+  {
+   "interval_s": [
+    0.00011456648825694017,
+    0.00021456648825694016
+   ],
+   "meas_packet_s": 0.00016668936658901457,
+   "meas_flight_s": 0.00014168936658901456,
+   "meas_group_m_s": 1764.4231604560152,
+   "meas_rel_amp": 1.0,
+   "sim_packet_s": 0.0001712763442469673,
+   "sim_flight_s": 0.00014627634424696728,
+   "error": 0.032373478464744296,
+   "status": "FAIL",
+   "sensor": "PZT",
+   "mode": "A0",
+   "f_khz": 100.0,
+   "cg_theory_m_s": 1791.2609475403087,
+   "Tb_s": 5e-05,
+   "tallest_peak": {
+    "sim": 0.0001712763442469673,
+    "sim_status": "interior_peak",
+    "meas": 0.00016668936658901457,
+    "meas_status": "interior_peak",
+    "error": 0.032373478464744296,
+    "window_s": [
+     0.00013956648825694015,
+     0.00018956648825694015
+    ]
+   },
+   "shape": {
+    "phase_diff_periods": 0.3013567816481716,
+    "corr_zero_lag": -0.28738584188359156,
+    "xcorr_max": 0.877870839385642,
+    "xcorr_lag_periods": -0.32
+   }
+  },
+  {
+   "interval_s": [
+    2.1039702426626975e-05,
+    0.00012103970242662699
+   ],
+   "meas_packet_s": 7.254554225019026e-05,
+   "meas_flight_s": 4.754554225019026e-05,
+   "meas_group_m_s": 5258.116495642651,
+   "meas_rel_amp": 1.0,
+   "sim_packet_s": 7.098737819185525e-05,
+   "sim_flight_s": 4.598737819185525e-05,
+   "error": -0.03277203255219518,
+   "status": "FAIL",
+   "sensor": "FBG",
+   "mode": "S0",
+   "f_khz": 100.0,
+   "cg_theory_m_s": 5430.095913378731,
+   "Tb_s": 5e-05,
+   "tallest_peak": {
+    "sim": 7.098737819185525e-05,
+    "sim_status": "interior_peak",
+    "meas": 7.254554225019026e-05,
+    "meas_status": "interior_peak",
+    "error": -0.03277203255219518,
+    "window_s": [
+     4.603970242662698e-05,
+     9.603970242662698e-05
+    ]
+   },
+   "shape": {
+    "phase_diff_periods": 0.331971419397623,
+    "corr_zero_lag": -0.5161987997046277,
+    "xcorr_max": 0.9793168275866142,
+    "xcorr_lag_periods": -0.32
+   }
+  },
+  {
+   "interval_s": [
+    0.00011456648825694017,
+    0.00021456648825694016
+   ],
+   "meas_packet_s": 0.00016825465191280144,
+   "meas_flight_s": 0.00014325465191280143,
+   "meas_group_m_s": 1745.1440261233126,
+   "meas_rel_amp": 1.0,
+   "sim_packet_s": 0.00015563316124106376,
+   "sim_flight_s": 0.00013063316124106375,
+   "error": -0.08810527618621654,
+   "status": "FAIL",
+   "sensor": "FBG",
+   "mode": "A0",
+   "f_khz": 100.0,
+   "cg_theory_m_s": 1791.2609475403087,
+   "Tb_s": 5e-05,
+   "tallest_peak": {
+    "sim": 0.00015563316124106376,
+    "sim_status": "interior_peak",
+    "meas": 0.00016825465191280144,
+    "meas_status": "interior_peak",
+    "error": -0.08810527618621654,
+    "window_s": [
+     0.00013956648825694015,
+     0.00018956648825694015
+    ]
+   },
+   "shape": {
+    "phase_diff_periods": 0.3074800199116012,
+    "corr_zero_lag": -0.08804126557049932,
+    "xcorr_max": 0.6166104881480126,
+    "xcorr_lag_periods": -1.1800000000000002
+   }
+  },
+  {
+   "interval_s": [
+    2.9396555285691873e-05,
+    9.606322195235854e-05
+   ],
+   "meas_packet_s": 6.237695147259075e-05,
+   "meas_flight_s": 4.5710284805924085e-05,
+   "meas_group_m_s": 5469.228666184111,
+   "meas_rel_amp": 1.0,
+   "sim_packet_s": 6.357898871411806e-05,
+   "sim_flight_s": 4.691232204745139e-05,
+   "error": 0.026296866156728053,
+   "status": "PASS",
+   "sensor": "PZT",
+   "mode": "S0",
+   "f_khz": 150.0,
+   "cg_theory_m_s": 5427.323348300854,
+   "Tb_s": 3.3333333333333335e-05,
+   "tallest_peak": {
+    "sim": 6.357898871411806e-05,
+    "sim_status": "interior_peak",
+    "meas": 6.237695147259075e-05,
+    "meas_status": "interior_peak",
+    "error": 0.026296866156728053,
+    "window_s": [
+     4.606322195235855e-05,
+     7.939655528569188e-05
+    ]
+   },
+   "shape": {
+    "phase_diff_periods": -0.39652760886488586,
+    "corr_zero_lag": -0.7877697383873351,
+    "xcorr_max": 0.9249761872752789,
+    "xcorr_lag_periods": 0.39
+   }
+  },
+  {
+   "interval_s": [
+    0.00010274875506571334,
+    0.00016941542173238
+   ],
+   "meas_packet_s": 0.00014017641337946322,
+   "meas_flight_s": 0.00012350974671279655,
+   "meas_group_m_s": 2024.131751976932,
+   "meas_rel_amp": 1.0,
+   "sim_packet_s": 0.00012671323653721603,
+   "sim_flight_s": 0.00011004656987054936,
+   "error": -0.10900497491549224,
+   "status": "FAIL",
+   "sensor": "PZT",
+   "mode": "A0",
+   "f_khz": 150.0,
+   "cg_theory_m_s": 2093.5319439751343,
+   "Tb_s": 3.3333333333333335e-05,
+   "tallest_peak": {
+    "sim": 0.00012671323653721603,
+    "sim_status": "interior_peak",
+    "meas": 0.00014017641337946322,
+    "meas_status": "interior_peak",
+    "error": -0.10900497491549224,
+    "window_s": [
+     0.00011941542173238,
+     0.00015274875506571332
+    ]
+   },
+   "shape": {
+    "phase_diff_periods": 0.24701369902635215,
+    "corr_zero_lag": -0.02133677196019473,
+    "xcorr_max": 0.20662401465250638,
+    "xcorr_lag_periods": -0.26999999999999996
+   }
+  },
+  {
+   "interval_s": [
+    2.9396555285691873e-05,
+    9.606322195235854e-05
+   ],
+   "meas_packet_s": 6.33050536569482e-05,
+   "meas_flight_s": 4.663838699028154e-05,
+   "meas_group_m_s": 5360.391217048196,
+   "meas_rel_amp": 1.0,
+   "sim_packet_s": 6.333451222218811e-05,
+   "sim_flight_s": 4.6667845555521446e-05,
+   "error": 0.0006316377375153659,
+   "status": "PASS",
+   "sensor": "FBG",
+   "mode": "S0",
+   "f_khz": 150.0,
+   "cg_theory_m_s": 5427.323348300854,
+   "Tb_s": 3.3333333333333335e-05,
+   "tallest_peak": {
+    "sim": 6.333451222218811e-05,
+    "sim_status": "interior_peak",
+    "meas": 6.33050536569482e-05,
+    "meas_status": "interior_peak",
+    "error": 0.0006316377375153659,
+    "window_s": [
+     4.606322195235855e-05,
+     7.939655528569188e-05
+    ]
+   },
+   "shape": {
+    "phase_diff_periods": 0.4417356013506665,
+    "corr_zero_lag": -0.8300859680118744,
+    "xcorr_max": 0.916344641692828,
+    "xcorr_lag_periods": -0.39
+   }
+  },
+  {
+   "interval_s": [
+    0.00010274875506571334,
+    0.00016941542173238
+   ],
+   "meas_packet_s": 0.00010834905431685035,
+   "meas_flight_s": 9.168238765018368e-05,
+   "meas_group_m_s": 2726.8050757347305,
+   "meas_rel_amp": 0.11687452043557015,
+   "status": "UNRESOLVED",
+   "reason": "no mutual-nearest simulated packet within 0.15 flight",
+   "nearest_sim_s": 0.00013021963440160405,
+   "sensor": "FBG",
+   "mode": "A0",
+   "f_khz": 150.0,
+   "cg_theory_m_s": 2093.5319439751343,
+   "Tb_s": 3.3333333333333335e-05,
+   "tallest_peak": {
+    "sim": 0.00013021963440160405,
+    "sim_status": "interior_peak",
+    "meas": 0.00014178768089124848,
+    "meas_status": "interior_peak",
+    "error": -0.09245486508669719,
+    "window_s": [
+     0.00011941542173238,
+     0.00015274875506571332
+    ]
+   },
+   "shape": {
+    "phase_diff_periods": -0.22600632891445457,
+    "corr_zero_lag": 0.048614635823461434,
+    "xcorr_max": 0.3699107342655015,
+    "xcorr_lag_periods": -1.7400000000000002
+   }
+  },
+  {
+   "interval_s": [
+    3.359638745359049e-05,
+    8.35963874535905e-05
+   ],
+   "meas_packet_s": 6.109816861411562e-05,
+   "meas_flight_s": 4.859816861411562e-05,
+   "meas_group_m_s": 5144.226770870251,
+   "meas_rel_amp": 1.0,
+   "sim_packet_s": 5.839187110158714e-05,
+   "sim_flight_s": 4.589187110158714e-05,
+   "error": -0.05568723245555429,
+   "status": "FAIL",
+   "sensor": "PZT",
+   "mode": "S0",
+   "f_khz": 200.0,
+   "cg_theory_m_s": 5423.418489175495,
+   "Tb_s": 2.5e-05,
+   "tallest_peak": {
+    "sim": 5.839187110158714e-05,
+    "sim_status": "interior_peak",
+    "meas": 6.109816861411562e-05,
+    "meas_status": "interior_peak",
+    "error": -0.05568723245555429,
+    "window_s": [
+     4.609638745359049e-05,
+     7.109638745359049e-05
+    ]
+   },
+   "shape": {
+    "phase_diff_periods": -0.3927670537431453,
+    "corr_zero_lag": -0.5262436022655425,
+    "xcorr_max": 0.9138898470239472,
+    "xcorr_lag_periods": -0.6
+   }
+  },
+  {
+   "interval_s": [
+    9.5588573200304e-05,
+    0.000145588573200304
+   ],
+   "meas_packet_s": 0.00011774088494883303,
+   "meas_flight_s": 0.00010524088494883302,
+   "meas_group_m_s": 2375.5026396969893,
+   "meas_rel_amp": 1.0,
+   "sim_packet_s": 0.00011892914299645716,
+   "sim_flight_s": 0.00010642914299645716,
+   "error": 0.011290840515089324,
+   "status": "PASS",
+   "sensor": "PZT",
+   "mode": "A0",
+   "f_khz": 200.0,
+   "cg_theory_m_s": 2312.9179394080197,
+   "Tb_s": 2.5e-05,
+   "tallest_peak": {
+    "sim": 0.00011892914299645716,
+    "sim_status": "interior_peak",
+    "meas": 0.00011774088494883303,
+    "meas_status": "interior_peak",
+    "error": 0.011290840515089324,
+    "window_s": [
+     0.00010808857320030399,
+     0.000133088573200304
+    ]
+   },
+   "shape": {
+    "phase_diff_periods": 0.14645131193036778,
+    "corr_zero_lag": 0.5416439555150976,
+    "xcorr_max": 0.6052902649567019,
+    "xcorr_lag_periods": -0.08
+   }
+  },
+  {
+   "interval_s": [
+    3.359638745359049e-05,
+    8.35963874535905e-05
+   ],
+   "meas_packet_s": 6.0115284563278705e-05,
+   "meas_flight_s": 4.7615284563278707e-05,
+   "meas_group_m_s": 5250.414909686417,
+   "meas_rel_amp": 1.0,
+   "sim_packet_s": 5.842246939907417e-05,
+   "sim_flight_s": 4.5922469399074174e-05,
+   "error": -0.035551927909930954,
+   "status": "FAIL",
+   "sensor": "FBG",
+   "mode": "S0",
+   "f_khz": 200.0,
+   "cg_theory_m_s": 5423.418489175495,
+   "Tb_s": 2.5e-05,
+   "tallest_peak": {
+    "sim": 5.842246939907417e-05,
+    "sim_status": "interior_peak",
+    "meas": 6.0115284563278705e-05,
+    "meas_status": "interior_peak",
+    "error": -0.035551927909930954,
+    "window_s": [
+     4.609638745359049e-05,
+     7.109638745359049e-05
+    ]
+   },
+   "shape": {
+    "phase_diff_periods": 0.44515348446197006,
+    "corr_zero_lag": -0.9046211132015445,
+    "xcorr_max": 0.9624737991479894,
+    "xcorr_lag_periods": -0.44
+   }
+  },
+  {
+   "interval_s": [
+    9.5588573200304e-05,
+    0.000145588573200304
+   ],
+   "meas_packet_s": 0.00011837581740418434,
+   "meas_flight_s": 0.00010587581740418434,
+   "meas_group_m_s": 2361.2568585479435,
+   "meas_rel_amp": 1.0,
+   "sim_packet_s": 0.00011987883038176416,
+   "sim_flight_s": 0.00010737883038176415,
+   "error": 0.01419599880718762,
+   "status": "PASS",
+   "sensor": "FBG",
+   "mode": "A0",
+   "f_khz": 200.0,
+   "cg_theory_m_s": 2312.9179394080197,
+   "Tb_s": 2.5e-05,
+   "tallest_peak": {
+    "sim": 0.00011987883038176416,
+    "sim_status": "interior_peak",
+    "meas": 0.00011837581740418434,
+    "meas_status": "interior_peak",
+    "error": 0.01419599880718762,
+    "window_s": [
+     0.00010808857320030399,
+     0.000133088573200304
+    ]
+   },
+   "shape": {
+    "phase_diff_periods": 0.3057760369530371,
+    "corr_zero_lag": -0.36165413246218975,
+    "xcorr_max": 0.8626957441047941,
+    "xcorr_lag_periods": -0.27999999999999997
+   }
+  },
+  {
+   "interval_s": [
+    3.613944166727628e-05,
+    7.613944166727629e-05
+   ],
+   "meas_packet_s": 5.926046996683424e-05,
+   "meas_flight_s": 4.926046996683424e-05,
+   "meas_group_m_s": 5075.063233629689,
+   "meas_rel_amp": 1.0,
+   "sim_packet_s": 5.618830757011318e-05,
+   "sim_flight_s": 4.618830757011318e-05,
+   "error": -0.062365673709354835,
+   "status": "FAIL",
+   "sensor": "PZT",
+   "mode": "S0",
+   "f_khz": 250.0,
+   "cg_theory_m_s": 5418.357720988825,
+   "Tb_s": 2e-05,
+   "tallest_peak": {
+    "sim": 5.618830757011318e-05,
+    "sim_status": "interior_peak",
+    "meas": 5.926046996683424e-05,
+    "meas_status": "interior_peak",
+    "error": -0.062365673709354835,
+    "window_s": [
+     4.6139441667276286e-05,
+     6.613944166727629e-05
+    ]
+   },
+   "shape": {
+    "phase_diff_periods": -0.24866441435296802,
+    "corr_zero_lag": 0.0244619813836347,
+    "xcorr_max": 0.9728306323288021,
+    "xcorr_lag_periods": -0.75
+   }
+  },
+  {
+   "interval_s": [
+    9.080851524829512e-05,
+    0.00013080851524829512
+   ],
+   "meas_packet_s": 0.00011114383187369526,
+   "meas_flight_s": 0.00010114383187369526,
+   "meas_group_m_s": 2471.727591972103,
+   "meas_rel_amp": 1.0,
+   "sim_packet_s": 0.00011140302267151154,
+   "sim_flight_s": 0.00010140302267151154,
+   "error": 0.0025625961861910403,
+   "status": "PASS",
+   "sensor": "PZT",
+   "mode": "A0",
+   "f_khz": 250.0,
+   "cg_theory_m_s": 2479.9492323068216,
+   "Tb_s": 2e-05,
+   "tallest_peak": {
+    "sim": 0.00011140302267151154,
+    "sim_status": "interior_peak",
+    "meas": 0.00011114383187369526,
+    "meas_status": "interior_peak",
+    "error": 0.0025625961861910403,
+    "window_s": [
+     0.00010080851524829512,
+     0.00012080851524829512
+    ]
+   },
+   "shape": {
+    "phase_diff_periods": 0.0524997662633262,
+    "corr_zero_lag": 0.6654018760194089,
+    "xcorr_max": 0.7815318384914628,
+    "xcorr_lag_periods": -0.09999999999999999
+   }
+  },
+  {
+   "interval_s": [
+    3.613944166727628e-05,
+    7.613944166727629e-05
+   ],
+   "meas_packet_s": 5.8240275314166164e-05,
+   "meas_flight_s": 4.8240275314166165e-05,
+   "meas_group_m_s": 5182.391650376535,
+   "meas_rel_amp": 1.0,
+   "sim_packet_s": 5.615605391255864e-05,
+   "sim_flight_s": 4.615605391255864e-05,
+   "error": -0.04320500635690769,
+   "status": "FAIL",
+   "sensor": "FBG",
+   "mode": "S0",
+   "f_khz": 250.0,
+   "cg_theory_m_s": 5418.357720988825,
+   "Tb_s": 2e-05,
+   "tallest_peak": {
+    "sim": 5.615605391255864e-05,
+    "sim_status": "interior_peak",
+    "meas": 5.8240275314166164e-05,
+    "meas_status": "interior_peak",
+    "error": -0.04320500635690769,
+    "window_s": [
+     4.6139441667276286e-05,
+     6.613944166727629e-05
+    ]
+   },
+   "shape": {
+    "phase_diff_periods": -0.4755393329903394,
+    "corr_zero_lag": -0.9057777349750419,
+    "xcorr_max": 0.9824465263291741,
+    "xcorr_lag_periods": -0.55
+   }
+  },
+  {
+   "interval_s": [
+    9.080851524829512e-05,
+    0.00013080851524829512
+   ],
+   "meas_packet_s": 0.00011253974067714413,
+   "meas_flight_s": 0.00010253974067714413,
+   "meas_group_m_s": 2438.0791130255357,
+   "meas_rel_amp": 1.0,
+   "sim_packet_s": 0.00011289077278680004,
+   "sim_flight_s": 0.00010289077278680005,
+   "error": 0.0034233762182134973,
+   "status": "PASS",
+   "sensor": "FBG",
+   "mode": "A0",
+   "f_khz": 250.0,
+   "cg_theory_m_s": 2479.9492323068216,
+   "Tb_s": 2e-05,
+   "tallest_peak": {
+    "sim": 0.00011289077278680004,
+    "sim_status": "interior_peak",
+    "meas": 0.00011253974067714413,
+    "meas_status": "interior_peak",
+    "error": 0.0034233762182134973,
+    "window_s": [
+     0.00010080851524829512,
+     0.00012080851524829512
+    ]
+   },
+   "shape": {
+    "phase_diff_periods": 0.3559768546443241,
+    "corr_zero_lag": -0.5482113708179756,
+    "xcorr_max": 0.8835410027090385,
+    "xcorr_lag_periods": -0.35
+   }
+  }
+ ],
+ "old_errors": {
+  "fbg_A0_flight_commit_1514732": {
+   "50": 0.0063,
+   "100": -0.095,
+   "150": -0.0879,
+   "200": 0.0113,
+   "250": 0.0019
+  },
+  "pzt_run010_S0": {
+   "50": 0.0128,
+   "100": 0.0543,
+   "150": 0.0128,
+   "200": 0.037,
+   "250": 0.0122
+  },
+  "pzt_run010_A0": {
+   "50": 0.0196,
+   "100": 0.0241,
+   "150": "candidate only",
+   "200": "candidate only",
+   "250": "candidate only"
+  },
+  "note": "magnitudes as reported (docs/validation-literature.md 5.3, docs/experimental-five-results-20261116.md); run-010 signs as stored there"
+ },
+ "summary": {
+  "rows": 20,
+  "PASS": 9,
+  "FAIL": 9,
+  "UNRESOLVED": 2
+ }
+}
