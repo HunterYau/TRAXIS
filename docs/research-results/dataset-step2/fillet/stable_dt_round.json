@@ -1,0 +1,23 @@
+{
+ "sharp_L1_nominal": {
+  "n1_healthy": 1.90021e-08,
+  "n1_defect": 1.9005e-08,
+  "defect_ratio_to_sharp_nominal": 1.0
+ },
+ "fillet_L1": {
+  "n1_healthy": 3.6175e-09,
+  "n1_defect": 2.5687e-09,
+  "defect_ratio_to_sharp_nominal": 0.13515916863983163
+ },
+ "fillet_L2": {
+  "n1_healthy": 1.798741356467062e-09,
+  "n1_defect": 1.2186931621419011e-09,
+  "defect_ratio_to_sharp_nominal": 0.06412487040999217
+ },
+ "fillet_L3": {
+  "n1_healthy": 8.929710848349704e-10,
+  "n1_defect": 5.597030994116609e-10,
+  "defect_ratio_to_sharp_nominal": 0.029450307782776155
+ },
+ "note": "round-model CD stable dt (power iteration, 2% margin), 30 x 1.5, order n = 1 (n = 0 identical); proxy for the dt penalty of fillet elements in 3D"
+}

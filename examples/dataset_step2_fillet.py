@@ -209,12 +209,14 @@ def sharp_mesh(D, d, level=1, T=T_PLATE, material=None):
 
 
 def study_mesh(kind, D, d, level, rho=RHO_F, T=T_PLATE):
+    if kind == 'graded':            # diagnostic: the fillet's graded grid with a SHARP recess (map off)
+        m = fillet_mesh(D, d, rho, level, T); m.points_def = m.points.copy(); m.moved_el[:] = False; m.info.update(kind='graded', moved_nodes=0, max_shift_m=0.); return m
     return fillet_mesh(D, d, rho, level, T) if kind == 'fillet' else sharp_mesh(D, d, level, T)
 
 
 # -------------------------------------------------------------------------------------------------- study shape
 def tag(kind, D, d, level, rho=RHO_F):
-    return f'{kind}_D{D:g}_d{d:g}_L{level}'+(f'_rho{rho*1e3:g}' if kind == 'fillet' and rho != RHO_F else '')
+    return f'{kind}_D{D:g}_d{d:g}_L{level}'+(f'_rho{rho*1e3:g}' if kind in ('fillet', 'graded') and rho != RHO_F else '')
 
 
 def clamp_radii(D, d, orders, T=T_PLATE):
@@ -237,7 +239,7 @@ class StudyShape(FDShape):
         from examples.dataset_step2b_accuracy import base_meta, point_loads, receivers
         self.kind, self.D, self.d, self.level, self.rho, self.T = kind, D, d, level, rho, T
         self.mesh = study_mesh(kind, D, d, level, rho, T)
-        if kind == 'fillet': self.R, self.dd, _, _, self.fit1, self.fit2, self.rs, _ = fillet_edges(D, d, rho, level, T); self.hp = H
+        if kind in ('fillet', 'graded'): self.R, self.dd, _, _, self.fit1, self.fit2, self.rs, _ = fillet_edges(D, d, rho, level, T); self.hp = H
         else: self.R, self.dd, _, _, self.fit1, self.fit2, self.rs, _, self.hp = sharp_edges(D, d, level, T)
         self.ze = self.mesh.z_edges; n1, n2 = fit_nodes(self.mesh, self.fit1), fit_nodes(self.mesh, self.fit2); self.nz = len(n1[0])
         self.nodes = np.concatenate(n1+n2); self.n1 = len(self.fit1)*self.nz; self.F = sources(self.mesh, self.rs, T)
@@ -272,9 +274,9 @@ class StudyShape(FDShape):
         return np.load(path)
 
 
-def run(kind, D, d, level, argv, orders=None):
+def run(kind, D, d, level, argv, orders=None, rho=RHO_F):
     W, T_ = (int(argv[0]), int(argv[1])) if len(argv) > 1 else (4, 3)
-    pool = fd.Pool(W, 'pardiso', T_); sh = StudyShape(kind, D, d, level, pool); ords = list(range(n_max(D)+1)) if orders is None else orders
+    pool = fd.Pool(W, 'pardiso', T_); sh = StudyShape(kind, D, d, level, pool, rho=rho); ords = list(range(n_max(D)+1)) if orders is None else orders
     print(f'{sh.tag}: {sh.mesh.info["dofs_full"]:,} DOFs, {sh.mesh.info["z_layers"]} z layers, orders {ords[0]}..{ords[-1]}, {len(sh.freqs)} frequencies', flush=True)
     cl = clamp_radii(D, d, ords); t0 = time.perf_counter()
     try:
@@ -293,7 +295,7 @@ def mode_conv(kind, D, d, level, rho=RHO_F, T=T_PLATE):
     T in the top-surface convention: T'_ij = c_i T_ij / c_j. Cached in FDIR."""
     path = FDIR/f'conv_{tag(kind, D, d, level, rho)}.npy'
     if path.exists(): return np.load(path)
-    m = study_mesh(kind, D, d, level, rho, T); hp = H if kind == 'fillet' else sharp_edges(D, d, level, T)[8]
+    m = study_mesh(kind, D, d, level, rho, T); hp = H if kind in ('fillet', 'graded') else sharp_edges(D, d, level, T)[8]
     cells = {k: aw.cell(5, hp, m.z_edges, m.lam, m.mu, m.rho, k) for k in ('lamb', 'sh')}; c = np.full((len(FREQS_C), 5), np.nan+0j)
     for i, f in enumerate(FREQS_C):
         ms = aw.ModeSet(cells, hp, float(f), DT_FIX)
@@ -383,6 +385,46 @@ def check2(D, d):
     return out
 
 
+
+def check2_detail(D=30, d=1.5):
+    """Information beyond check2 (diagnostic runs: graded = fillet grid with a sharp recess, levels 1-2; fillet rho = 0.125 mm
+    level 1): error distributions by entry size, per-frequency errors, positions of every model along the sharp
+    convergence direction (S3 - S2), a 5-level sharp fit, and the scaling of the rounding effect with rho."""
+    from scipy.optimize import curve_fit
+    out = dict(shape=f'{D:g} x {d:g}', note='information only (no pass/fail); graded/rho0.125 runs are diagnostics added after check 2')
+    for part, key, ax_ in ((0, 'a_far_field', 1), (1, 'b_receivers', 0)):
+        S = [collect('sharp', D, d, l)[part] for l in LEVELS]; F = [collect('fillet', D, d, l)[part] for l in LEVELS]
+        G = [collect('graded', D, d, l)[part] for l in (1, 2)]; F125 = collect('fillet', D, d, 1, rho=.125e-3)[part]
+        m = judged(S[2], ax_) & judged(F[2], ax_)
+        rich = lambda a, b, c: (lambda be: (c+(c-b)/(2**be-1), float(be)))(np.nanmedian(np.log2(np.abs(a-b)[m]/np.abs(b-c)[m])))
+        Sinf, bs = rich(*S); Finf, bf = rich(*F)
+        A = np.abs(Sinf); fmax = np.moveaxis(np.where(m, A, 0), ax_, 0).reshape(len(FREQS_C), -1).max(1)
+        fm = np.expand_dims(fmax, [i for i in range(A.ndim) if i != ax_]); strong = m & (A >= .1*fm)
+        o = dict(beta_sharp=bs, beta_fillet=bf, judged=int(m.sum()), strong=int(strong.sum()))
+        for lab, x, ref in (('sharp_S1_nominal', S[0], Sinf), ('sharp_S2_C2', S[1], Sinf), ('sharp_S3', S[2], Sinf), ('graded_sharp_G1', G[0], Sinf),
+                            ('graded_sharp_G2', G[1], Sinf), ('fillet_L1', F[0], Finf), ('rounded_vs_sharp_converged', Finf, Sinf),
+                            ('rounded_rho0.125_L1_vs_sharp_converged', F125, Sinf)):
+            e = np.abs(x-ref)/np.abs(ref); en = np.abs(x-ref)/fm
+            o[lab] = dict(rel_entry_median=float(np.median(e[m])), rel_entry_p90=float(np.percentile(e[m], 90)), rel_entry_max=float(e[m].max()),
+                          strong_rel_entry_max=float(e[strong].max()), rel_freqmax_max=float(en[m].max()), rel_freqmax_median=float(np.median(en[m])),
+                          rel_freqmax_per_freq=[float(np.nanmax(np.moveaxis(np.where(m, en, np.nan), ax_, 0)[i])) for i in range(len(FREQS_C))])
+        Dv = np.where(np.isfinite(S[2]-S[1]), S[2]-S[1], 0).ravel()
+        co = lambda x: float((np.vdot(Dv, np.where(np.isfinite(x), x, 0).ravel())/np.vdot(Dv, Dv)).real)
+        pos = dict(S1=co(S[0]-S[2]), S2=co(S[1]-S[2]), S3=0., G1=co(G[0]-S[2]), G2=co(G[1]-S[2]), S_inf_richardson=co(Sinf-S[2]),
+                   fillet_rho0p25_L1=co(F[0]-S[2]), fillet_rho0p25_Linf=co(Finf-S[2]), fillet_rho0p125_L1=co(F125-S[2]))
+        hs = np.array([1.5, .75, .375, .25, .125]); y = np.array([pos['S1'], pos['S2'], 0., pos['G1'], pos['G2']])
+        pf, _ = curve_fit(lambda h, ci, A_, be: ci+A_*h**be, hs, y, p0=(.86, -1, 1.1))
+        ok = np.isfinite(Sinf) & np.isfinite(F[0]) & np.isfinite(F125); d25, d125 = (F[0]-Sinf)[ok], (F125-Sinf)[ok]
+        o['positions_along_S3_minus_S2'] = pos; o['corner_size_mm'] = dict(S1=1.5, S2=.75, S3=.375, G1=.25, G2=.125)
+        o['sharp_5level_fit'] = dict(limit=float(pf[0]), beta=float(pf[2]), residuals=(y-(pf[0]+pf[1]*hs**pf[2])).tolist())
+        o['rho_scaling'] = dict(ratio_0p125_over_0p25=float(np.linalg.norm(d125)/np.linalg.norm(d25)), theory_rho_2lambda=.5**1.09,
+                                direction_cosine=float(abs(np.vdot(d25, d125))/np.linalg.norm(d25)/np.linalg.norm(d125)))
+        out[key] = o
+    T = [collect('fillet', D, d, l, conv=False)[0] for l in LEVELS]; m = judged(T[2], 1)     # stored convention (addendum 1)
+    be = np.nanmedian(np.log2(np.abs(T[0]-T[1])[m]/np.abs(T[1]-T[2])[m])); Li = T[2]+(T[2]-T[1])/(2**be-1)
+    out['fillet_check1_stored_convention'] = dict(beta=float(be), **{f'L{l}': float((np.abs(T[l-1]-Li)/np.abs(Li))[m].max()) for l in LEVELS})
+    jdump(RES/f'check2_detail_D{D:g}_d{d:g}.json', out); return out
+
 # -------------------------------------------------------------------------------------------------- cost and projection
 def cost(level, argv, D=30, d=1.5, n=8):
     """One table order (n = 8, as the PARDISO pilot) with all 404 bins on the fillet level-`level` mesh, both fields."""
@@ -395,10 +437,11 @@ def cost(level, argv, D=30, d=1.5, n=8):
     RES.mkdir(parents=True, exist_ok=True); jdump(RES/f'cost_L{level}.json', out); print(out, flush=True); return out
 
 
-def project(level):
+def project(level, cost_level=None):
     """Projected wall time: 9 nominal tables (orders N_D + 4, as the v5 projection) and the table convergence check, scaled
-    from the measured 404-bin order by nnz(A) per shape; and the 10-frequency convergence study per shape (measured)."""
-    c = json.loads((RES/f'cost_L{level}.json').read_text()); rows = {}; tot = 0.
+    from the measured 404-bin order by nnz(A) per shape; and the 10-frequency convergence study per shape (measured).
+    cost_level: the level whose measured cost order is scaled (default: `level`)."""
+    c = json.loads((RES/f'cost_L{cost_level or level}.json').read_text()); rows = {}; tot = 0.
     for D in (20, 30, 40):
         for d in (.75, 1.5, 2.):
             m = fillet_mesh(D, d, RHO_F, level); nnz = m.system(8, defect=True).K.nnz; N = int(math.ceil(25*D/30))
@@ -411,7 +454,7 @@ def project(level):
         j = json.loads(p.read_text()); study[j['tag']] = j.get('run_s_total')
     out = dict(level=level, measured_order=c, tables=rows, tables_total_s=tot, nominal_sharp_tables_total_s_v5=nominal_tables,
                convergence_study_measured_s=study, note='tables: 404 bins, both fields, orders N_D + 4; scaled by nnz(A)')
-    jdump(RES/f'projection_L{level}.json', out); print(json.dumps({k: v for k, v in out.items() if k != 'measured_order'}, indent=1)); return out
+    out['cost_level'] = cost_level or level; jdump(RES/f'projection_L{level}.json', out); print(json.dumps({k: v for k, v in out.items() if k != 'measured_order'}, indent=1)); return out
 
 
 # -------------------------------------------------------------------------------------------------- step 0: verification
@@ -437,6 +480,49 @@ def unit():
     RES.mkdir(parents=True, exist_ok=True); jdump(RES/'unit_checks.json', out); return out
 
 
+def patch_test():
+    """Step 0 addition (after check 2): distorted-interior patch test of curved_element_matrices. A 2 x 2 element block on a
+    rectangle whose interior nodes are moved by a bump that vanishes on the block boundary (min Jacobian ratio ~0.08);
+    the strain energy of linear fields (exactly representable) must equal the undistorted block's for orders n = 0, 1, 3.
+    Catches Jacobian-inverse errors that the rectangle and rigid-mode checks cannot see."""
+    lam, mu = 5.1e10, 2.6e10; q = ax.ORDER+1; xg = (ax.gll_rule(ax.ORDER)[0]+1)/2; r0, r1, z0, z1 = .010, .012, .001, .0025
+    def nodes(i, k, dist):
+        R_, Z_ = np.meshgrid(r0+(r1-r0)*(i+xg)/2, z0+(z1-z0)*(k+xg)/2, indexing='ij'); R_, Z_ = R_.ravel(), Z_.ravel()
+        s_, t = (R_-r0)/(r1-r0), (Z_-z0)/(z1-z0); b = np.sin(np.pi*s_)*np.sin(np.pi*t)
+        return np.c_[R_+dist*.3*(r1-r0)*b*np.cos(3*t), Z_+dist*.3*(z1-z0)*b*np.sin(2*s_+1)]
+    def energy(dist, f, n):
+        E = 0.
+        for i in range(2):
+            for k in range(2):
+                X = nodes(i, k, dist); K00, K01, K11, W, _ = curved_element_matrices(X, lam=lam, mu=mu); u = np.zeros(3*q*q)
+                u[0::3], u[1::3], u[2::3] = f(X[:, 0], X[:, 1]); E += u@(K00+n*K01+n*n*K11)@u
+        return E
+    fields = {'u_r=z': lambda r, z: (z, 0*r, 0*r), 'u_z=r': lambda r, z: (0*r, 0*r, r), 'u_r=r': lambda r, z: (r, 0*r, 0*r),
+              'u_t=z': lambda r, z: (0*r, z, 0*r), 'mixed': lambda r, z: (2*r-z, r+.5*z, 3*z-r)}
+    rel = {f'{nm} n={n}': abs(energy(1, f, n)-energy(0, f, n))/abs(energy(0, f, n)) for nm, f in fields.items() for n in (0, 1, 3)}
+    out = dict(max_rel=max(rel.values()), rel=rel, min_jacobian_ratio=min(curved_element_matrices(nodes(i, k, 1), lam=lam, mu=mu)[4] for i in range(2) for k in range(2)),
+               note='GLL quadrature is inexact on distorted elements: differences at quadrature level (<< 1e-3) pass; a Jacobian error gives O(1)')
+    jdump(RES/'unit_patch_test.json', out); print(f'patch test: max rel {out["max_rel"]:.1e} (min J ratio {out["min_jacobian_ratio"]:.2f})', flush=True); return out
+
+
+def sliver_test():
+    """Step 0 addition: the fillet sliver alone. int r dA over the moved (curved) elements minus the same elements undeformed
+    must equal the analytic sliver int r (rho - sqrt(rho^2 - (r - c_r)^2)) dr over [R - rho, R] (a sharper test than the whole
+    section, where the sliver is ~1e-3 of the total)."""
+    from scipy.integrate import quad
+    out = {}
+    for D, d in ((30, 1.5), (20, .75), (40, 2.)):
+        R, dd = D/2e3, d/1e3; cr = R-RHO_F
+        sl = quad(lambda r: r*(RHO_F-math.sqrt(max(RHO_F**2-(r-cr)**2, 0.))), R-RHO_F, R, epsabs=0, epsrel=1e-13, limit=200)[0]
+        for lv in LEVELS:
+            m = fillet_mesh(D, d, RHO_F, lv); und = dfm = 0.
+            for e in np.flatnonzero(m.moved_el):
+                i, k = m.el_ij[e]; und += ax.element_matrices(m.r_edges[i], m.r_edges[i+1], m.z_edges[k], m.z_edges[k+1], axis=(i == 0), lam=m.lam, mu=m.mu)[3].sum()
+                dfm += curved_element_matrices(m.points_def[m.elements[e]], lam=m.lam, mu=m.mu)[3].sum()
+            out[f'{D:g}x{d:g}_L{lv}'] = dict(mesh=dfm-und, analytic=sl, rel=abs(dfm-und-sl)/sl)
+    jdump(RES/'unit_sliver.json', out); print('sliver test: max rel %.1e' % max(v['rel'] for v in out.values()), flush=True); return out
+
+
 def section_integral(R, dd, rho, rmax, T):
     """Analytic int r dA over the filleted defect section 0 <= r <= rmax, 0 <= z <= T (the fillet sliver by 1-D quadrature)."""
     from scipy.integrate import quad
@@ -448,8 +534,13 @@ def section_integral(R, dd, rho, rmax, T):
 if __name__ == '__main__':
     cmd = sys.argv[1]; a = sys.argv[2:]
     if cmd == 'unit': unit()
-    elif cmd == 'run': run(a[0], float(a[1]), float(a[2]), int(a[3]), a[4:6], list(range(int(a[6]), int(a[7])+1)) if len(a) > 7 else None)
+    elif cmd == 'run':          # optional trailing rho=<mm> (diagnostic fillet radius; default RHO_F)
+        rr = [x for x in a if x.startswith('rho=')]; a = [x for x in a if not x.startswith('rho=')]; rho = float(rr[0][4:])*1e-3 if rr else RHO_F
+        run(a[0], float(a[1]), float(a[2]), int(a[3]), a[4:6], list(range(int(a[6]), int(a[7])+1)) if len(a) > 7 else None, rho)
     elif cmd == 'check1': check1(float(a[0]), float(a[1]))
     elif cmd == 'check2': check2(float(a[0]), float(a[1]))
+    elif cmd == 'patch': patch_test()
+    elif cmd == 'sliver': sliver_test()
+    elif cmd == 'check2_detail': check2_detail(float(a[0]), float(a[1]))
     elif cmd == 'cost': cost(int(a[0]), a[1:])
-    elif cmd == 'project': project(int(a[0]))
+    elif cmd == 'project': project(int(a[0]), int(a[1]) if len(a) > 1 else None)

@@ -1,0 +1,111 @@
+{
+ "rect_vs_curved_max_rel": 3.933143349878391e-14,
+ "30x1.5_L1": {
+  "dofs": 199113,
+  "z_layers": 6,
+  "curved": 14,
+  "min_jacobian_ratio": 0.6214898571192042,
+  "rigid_n0": 8.244442805879628e-16,
+  "rigid_n1": 2.0187527049500213e-16,
+  "int_r_dA_rel_err": 3.3883904823582275e-16,
+  "max_shift_m": 0.00010355339059327435,
+  "min_dz_m": 0.00025,
+  "arc_elements": 2
+ },
+ "30x1.5_L2": {
+  "dofs": 297528,
+  "z_layers": 9,
+  "curved": 21,
+  "min_jacobian_ratio": 0.6985964160381096,
+  "rigid_n0": 8.001507954526912e-16,
+  "rigid_n1": 2.0835177877421058e-16,
+  "int_r_dA_rel_err": 1.6941952411791138e-16,
+  "max_shift_m": 0.00010355339059327435,
+  "min_dz_m": 0.0001249999999999999,
+  "arc_elements": 4
+ },
+ "30x1.5_L3": {
+  "dofs": 430848,
+  "z_layers": 13,
+  "curved": 48,
+  "min_jacobian_ratio": 0.779163364671424,
+  "rigid_n0": 8.294340836440532e-16,
+  "rigid_n1": 1.9290746755112366e-16,
+  "int_r_dA_rel_err": 1.6941952411791138e-15,
+  "max_shift_m": 0.00010355339059327435,
+  "min_dz_m": 6.249999999999984e-05,
+  "arc_elements": 8
+ },
+ "20x0.75_L1": {
+  "dofs": 197718,
+  "z_layers": 6,
+  "curved": 14,
+  "min_jacobian_ratio": 0.621489857119331,
+  "rigid_n0": 7.123105517490141e-16,
+  "rigid_n1": 1.8478484285161035e-16,
+  "int_r_dA_rel_err": 5.162528372377421e-16,
+  "max_shift_m": 0.00010355339059327435,
+  "min_dz_m": 0.00025,
+  "arc_elements": 2
+ },
+ "20x0.75_L2": {
+  "dofs": 295458,
+  "z_layers": 9,
+  "curved": 21,
+  "min_jacobian_ratio": 0.6985964160380589,
+  "rigid_n0": 9.730509793124617e-16,
+  "rigid_n1": 2.301483779360305e-16,
+  "int_r_dA_rel_err": 0.0,
+  "max_shift_m": 0.00010355339059327435,
+  "min_dz_m": 0.000125,
+  "arc_elements": 4
+ },
+ "20x0.75_L3": {
+  "dofs": 395463,
+  "z_layers": 12,
+  "curved": 48,
+  "min_jacobian_ratio": 0.7791633646711035,
+  "rigid_n0": 8.110409256124074e-16,
+  "rigid_n1": 2.385320677040609e-16,
+  "int_r_dA_rel_err": 2.0650113489509686e-15,
+  "max_shift_m": 0.00010355339059327435,
+  "min_dz_m": 6.249999999999995e-05,
+  "arc_elements": 8
+ },
+ "40x2_L1": {
+  "dofs": 200973,
+  "z_layers": 6,
+  "curved": 14,
+  "min_jacobian_ratio": 0.6214898571190846,
+  "rigid_n0": 7.448156010717112e-16,
+  "rigid_n1": 1.9755246119940387e-16,
+  "int_r_dA_rel_err": 6.673653368087008e-16,
+  "max_shift_m": 0.00010355339059327435,
+  "min_dz_m": 0.0002499999999999998,
+  "arc_elements": 2
+ },
+ "40x2_L2": {
+  "dofs": 300288,
+  "z_layers": 9,
+  "curved": 21,
+  "min_jacobian_ratio": 0.6985964160375194,
+  "rigid_n0": 9.471008998135038e-16,
+  "rigid_n1": 1.8456427284294597e-16,
+  "int_r_dA_rel_err": 1.668413342021752e-16,
+  "max_shift_m": 0.00010355339059327435,
+  "min_dz_m": 0.0001249999999999999,
+  "arc_elements": 4
+ },
+ "40x2_L3": {
+  "dofs": 401868,
+  "z_layers": 12,
+  "curved": 48,
+  "min_jacobian_ratio": 0.7791633646689679,
+  "rigid_n0": 7.872956101541241e-16,
+  "rigid_n1": 2.6205505932003026e-16,
+  "int_r_dA_rel_err": 3.336826684043504e-16,
+  "max_shift_m": 0.00010355339059327435,
+  "min_dz_m": 6.249999999999984e-05,
+  "arc_elements": 8
+ }
+}

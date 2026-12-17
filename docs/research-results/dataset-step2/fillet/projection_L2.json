@@ -1,0 +1,89 @@
+{
+ "level": 2,
+ "measured_order": {
+  "level": 1,
+  "shape": "30 x 1.5",
+  "order": 8,
+  "bins": 404,
+  "workers": 6,
+  "threads": 2,
+  "order_wall_s": 281.6241624999966,
+  "solve_cpu_s": 1175.96952459999,
+  "peak_worker_rss": 1029611520,
+  "dofs": 199113,
+  "nnz": 10595912,
+  "z_layers": 6
+ },
+ "tables": {
+  "20x0.75": {
+   "nnz": 15879581,
+   "dofs": 295458,
+   "orders": 21,
+   "projected_s": 8863.186830873363
+  },
+  "20x1.5": {
+   "nnz": 15835565,
+   "dofs": 295458,
+   "orders": 21,
+   "projected_s": 8838.619304088636
+  },
+  "20x2": {
+   "nnz": 15835557,
+   "dofs": 295458,
+   "orders": 21,
+   "projected_s": 8838.614838889294
+  },
+  "30x0.75": {
+   "nnz": 15942199,
+   "dofs": 297528,
+   "orders": 29,
+   "projected_s": 12287.903562403615
+  },
+  "30x1.5": {
+   "nnz": 15885730,
+   "dofs": 297528,
+   "orders": 29,
+   "projected_s": 12244.37847365862
+  },
+  "30x2": {
+   "nnz": 15885727,
+   "dofs": 297528,
+   "orders": 29,
+   "projected_s": 12244.376161323247
+  },
+  "40x0.75": {
+   "nnz": 16025737,
+   "dofs": 300288,
+   "orders": 38,
+   "projected_s": 16185.763049057778
+  },
+  "40x1.5": {
+   "nnz": 15952803,
+   "dofs": 300288,
+   "orders": 38,
+   "projected_s": 16112.100761811958
+  },
+  "40x2": {
+   "nnz": 15952782,
+   "dofs": 300288,
+   "orders": 38,
+   "projected_s": 16112.07955211508
+  }
+ },
+ "tables_total_s": 111727.02253422159,
+ "nominal_sharp_tables_total_s_v5": 14487.230673977783,
+ "convergence_study_measured_s": {
+  "fillet_D20_d0.75_L1": 281.8569062000024,
+  "fillet_D20_d0.75_L2": 562.069438800012,
+  "fillet_D20_d0.75_L3": 942.2481177000154,
+  "fillet_D30_d1.5_L1": 355.4370645000017,
+  "fillet_D30_d1.5_L1_rho0.125": 623.5771924000001,
+  "fillet_D30_d1.5_L2": 309.4367704000033,
+  "fillet_D30_d1.5_L3": 188.11363049999636,
+  "fillet_D40_d2_L1": 529.8745097999927,
+  "fillet_D40_d2_L2": 1147.1256214000023,
+  "fillet_D40_d2_L3": 2096.044234000001
+ },
+ "note": "tables: 404 bins, both fields, orders N_D + 4; scaled by nnz(A)",
+ "cost_level": 1
+}
