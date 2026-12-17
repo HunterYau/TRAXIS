@@ -1,0 +1,3284 @@
+{
+ "incident, 21 orders": {
+  "label": "incident: round A0 21 orders vs 3D",
+  "rows": [
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.0012422645721097297,
+    "phase_periods": 0.00027363321191614513,
+    "maxdiff_rel": 0.0016525274083879207,
+    "amp_ratio": 1.0009891858878115
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.003286725328843791,
+    "phase_periods": 0.000769945604295226,
+    "maxdiff_rel": 0.0031442045098242096,
+    "amp_ratio": 1.0010138650210936
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.0019622825312837155,
+    "phase_periods": 0.00044558527724098714,
+    "maxdiff_rel": 0.002012992574734555,
+    "amp_ratio": 0.9995522478456401
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.0030270143576721135,
+    "phase_periods": 0.0007834277481085287,
+    "maxdiff_rel": 0.00310940846879652,
+    "amp_ratio": 0.9985634081000188
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.0010931588016738492,
+    "phase_periods": 0.0002870624888883187,
+    "maxdiff_rel": 0.001182915948418358,
+    "amp_ratio": 1.0001217215021188
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.0018705701633280729,
+    "phase_periods": 0.0003460442023210946,
+    "maxdiff_rel": 0.0017970362694674621,
+    "amp_ratio": 0.9994350010541688
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.0018750704191973248,
+    "phase_periods": 0.0005291887612824906,
+    "maxdiff_rel": 0.0019695260186694125,
+    "amp_ratio": 0.9996677788149535
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.0009912618491871947,
+    "phase_periods": 0.0001670776460902279,
+    "maxdiff_rel": 0.00101783688937459,
+    "amp_ratio": 1.0003157139670462
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.0019258256083553831,
+    "phase_periods": 0.0004375100109882927,
+    "maxdiff_rel": 0.0019157149183202252,
+    "amp_ratio": 0.9996925809919567
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.0019342527800707608,
+    "phase_periods": 0.0004972295641391085,
+    "maxdiff_rel": 0.0020864492229816615,
+    "amp_ratio": 0.9998706820367517
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.0003480470018069175,
+    "phase_periods": 5.9100346501331134e-05,
+    "maxdiff_rel": 0.0003943485389445514,
+    "amp_ratio": 0.9997147077239039
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.00032905450822506605,
+    "phase_periods": 5.8932534300533265e-05,
+    "maxdiff_rel": 0.0003999102931496717,
+    "amp_ratio": 0.9998122602094028
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.0002974585444492565,
+    "phase_periods": 5.564842859563159e-05,
+    "maxdiff_rel": 0.0002913847147239765,
+    "amp_ratio": 0.9999247250447147
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.0006385970673037914,
+    "phase_periods": 0.000134525405800731,
+    "maxdiff_rel": 0.0006608390741991562,
+    "amp_ratio": 1.0001262110288602
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.0001447844839504192,
+    "phase_periods": 3.14436394663521e-05,
+    "maxdiff_rel": 0.00013503432393189793,
+    "amp_ratio": 1.0000370127765768
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.00038901216032316343,
+    "phase_periods": 9.800347606374562e-05,
+    "maxdiff_rel": 0.0005612256584344566,
+    "amp_ratio": 0.9998764197528707
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.00028063837980019,
+    "phase_periods": 7.463641254793195e-05,
+    "maxdiff_rel": 0.0004938925943650961,
+    "amp_ratio": 0.9999650844420925
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.0002728769382466952,
+    "phase_periods": 7.109897231205473e-05,
+    "maxdiff_rel": 0.0002719931359290663,
+    "amp_ratio": 0.9999847427955211
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.0003690910723112663,
+    "phase_periods": 6.551445075234838e-05,
+    "maxdiff_rel": 0.0003169909331966004,
+    "amp_ratio": 0.9998774580816064
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.0003807948505080117,
+    "phase_periods": 0.00010398762319789562,
+    "maxdiff_rel": 0.00040088746989130517,
+    "amp_ratio": 0.9999055896789865
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.00015888578995780194,
+    "phase_periods": 3.709163084097965e-05,
+    "maxdiff_rel": 0.0002361785576508653,
+    "amp_ratio": 1.000019068391874
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 9.701420840015811e-05,
+    "phase_periods": 1.8890365140066448e-05,
+    "maxdiff_rel": 0.00013453359632914085,
+    "amp_ratio": 0.9999695341255721
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.00017519348595090734,
+    "phase_periods": 4.9366933708554905e-05,
+    "maxdiff_rel": 0.0002258705733603945,
+    "amp_ratio": 1.0000556186186533
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.00040175144320245027,
+    "phase_periods": 5.5790103179624444e-05,
+    "maxdiff_rel": 0.00031263296384009375,
+    "amp_ratio": 1.0000256591348218
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.00012028603871967977,
+    "phase_periods": 2.9200806453716478e-05,
+    "maxdiff_rel": 0.0001727034857583126,
+    "amp_ratio": 1.00001379293331
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.0005457010284637422,
+    "phase_periods": 5.1237333476464525e-05,
+    "maxdiff_rel": 0.0006062464174232155,
+    "amp_ratio": 1.000330515859321
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.0005418935602964302,
+    "phase_periods": 4.027601855012838e-05,
+    "maxdiff_rel": 0.0005426680276434115,
+    "amp_ratio": 1.0002636487424064
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 8.73098324020181e-05,
+    "phase_periods": 1.9408489707103012e-05,
+    "maxdiff_rel": 0.00013269920405714367,
+    "amp_ratio": 0.9999797189899688
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.0001987830721038695,
+    "phase_periods": 5.1256225194566925e-05,
+    "maxdiff_rel": 0.00023323553020252193,
+    "amp_ratio": 1.0000605036850567
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.000148491075264502,
+    "phase_periods": 3.912761908848591e-05,
+    "maxdiff_rel": 0.00022974743214768036,
+    "amp_ratio": 1.0000114377256564
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.0001499924544388715,
+    "phase_periods": 3.573189601801668e-05,
+    "maxdiff_rel": 0.00019048679366811,
+    "amp_ratio": 1.0000464384409338
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 8.431775720554768e-05,
+    "phase_periods": 1.3650278093008944e-05,
+    "maxdiff_rel": 9.72151320054274e-05,
+    "amp_ratio": 1.0000089556043856
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.00015027160503828127,
+    "phase_periods": 3.70920711270345e-05,
+    "maxdiff_rel": 0.00016207097855474234,
+    "amp_ratio": 1.000062058830423
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.0003591965665858023,
+    "phase_periods": 5.211351388576959e-05,
+    "maxdiff_rel": 0.00026799768734280026,
+    "amp_ratio": 1.0000111107902707
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 9.342258685533855e-05,
+    "phase_periods": 1.9405659653624033e-05,
+    "maxdiff_rel": 0.00010362432656476897,
+    "amp_ratio": 1.0000050313611397
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.00031036003302779505,
+    "phase_periods": 0.00013155525980496587,
+    "maxdiff_rel": 0.0008542272256033191,
+    "amp_ratio": 0.9999233390130603
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.00026178022965854287,
+    "phase_periods": 0.00011110303121825675,
+    "maxdiff_rel": 0.0007260409463342929,
+    "amp_ratio": 0.9998833045393178
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 9.626551345546008e-05,
+    "phase_periods": 1.7999569409286762e-05,
+    "maxdiff_rel": 9.361515560864567e-05,
+    "amp_ratio": 0.9999837846074661
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.00016012217315594472,
+    "phase_periods": 4.00903226690433e-05,
+    "maxdiff_rel": 0.00016840624577625703,
+    "amp_ratio": 1.0000536764527856
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.00012298591215630374,
+    "phase_periods": 2.7193160231672225e-05,
+    "maxdiff_rel": 0.00015667569215265152,
+    "amp_ratio": 1.0000084387406973
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.00015739461654390197,
+    "phase_periods": 2.54833310795866e-05,
+    "maxdiff_rel": 0.00013593812068493925,
+    "amp_ratio": 1.0000239913204976
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 8.651215028315868e-05,
+    "phase_periods": 1.401400031300779e-05,
+    "maxdiff_rel": 7.31402429070268e-05,
+    "amp_ratio": 1.000018848667234
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.0001874630752238729,
+    "phase_periods": 3.0350704241732776e-05,
+    "maxdiff_rel": 0.00015042697898235235,
+    "amp_ratio": 1.000082763457611
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.00031705720025247127,
+    "phase_periods": 5.2373420353840984e-05,
+    "maxdiff_rel": 0.00020294334057681864,
+    "amp_ratio": 1.000004652217331
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 6.392562561131917e-05,
+    "phase_periods": 1.0085859619015488e-05,
+    "maxdiff_rel": 6.927604757426201e-05,
+    "amp_ratio": 0.9999884106705811
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.0013831948698438301,
+    "phase_periods": 9.400678586607779e-05,
+    "maxdiff_rel": 0.0013866040636053931,
+    "amp_ratio": 0.9998389467863904
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.0011909827230886791,
+    "phase_periods": 8.225446991522887e-05,
+    "maxdiff_rel": 0.0011658819610634674,
+    "amp_ratio": 0.9998110270227965
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.00015216248816846625,
+    "phase_periods": 2.74464747679499e-05,
+    "maxdiff_rel": 0.00017210893550351176,
+    "amp_ratio": 1.0001127253918223
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.00017098225425846188,
+    "phase_periods": 2.9931248747982328e-05,
+    "maxdiff_rel": 0.00011267991837042643,
+    "amp_ratio": 1.0000376698467603
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 8.318360535938322e-05,
+    "phase_periods": 1.4242847512222504e-05,
+    "maxdiff_rel": 0.00011424779625701942,
+    "amp_ratio": 1.0000044730311919
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.0009001274543390814,
+    "phase_periods": 0.00013105167421267495,
+    "maxdiff_rel": 0.0008452589889662227,
+    "amp_ratio": 0.9995735544888237
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.000721841917623244,
+    "phase_periods": 8.699211435057489e-05,
+    "maxdiff_rel": 0.0006542308348545796,
+    "amp_ratio": 0.9997249715419511
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.00110258689140362,
+    "phase_periods": 0.0001597022042097736,
+    "maxdiff_rel": 0.0011009604417611014,
+    "amp_ratio": 1.0003918077692207
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.0010688562264589668,
+    "phase_periods": 0.0002024563719745572,
+    "maxdiff_rel": 0.001089734517022046,
+    "amp_ratio": 1.0002886940234967
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.0002973441417068704,
+    "phase_periods": 3.525375158833599e-05,
+    "maxdiff_rel": 0.0002713205063853303,
+    "amp_ratio": 1.0001318963230654
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.008501597658165546,
+    "phase_periods": 0.0009620652046116899,
+    "maxdiff_rel": 0.007833218814305681,
+    "amp_ratio": 1.0044168004817673
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.005431180737962494,
+    "phase_periods": 0.0005706454616030413,
+    "maxdiff_rel": 0.004998940762754227,
+    "amp_ratio": 1.0008194527771515
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.0015914678504388104,
+    "phase_periods": 0.00033626847939534176,
+    "maxdiff_rel": 0.0018786228915023402,
+    "amp_ratio": 0.9988281371683027
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.00016416119186685556,
+    "phase_periods": 2.6047383414941204e-05,
+    "maxdiff_rel": 0.00010616016920345709,
+    "amp_ratio": 1.000028098685667
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 5.621741360776011e-05,
+    "phase_periods": 6.895106876465902e-06,
+    "maxdiff_rel": 6.309751943800327e-05,
+    "amp_ratio": 0.9999989334165502
+   }
+  ],
+  "worst_envelope": 0.008501597658165546,
+  "worst_phase": 0.0009620652046116899
+ },
+ "scattered, 21 orders": {
+  "label": "scattered: round A0 21 orders vs 3D",
+  "rows": [
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.0022352271261201627,
+    "phase_periods": 0.0007095236405003476,
+    "maxdiff_rel": 0.0056669390168411354,
+    "amp_ratio": 0.99978835991103
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.002392514395903963,
+    "phase_periods": 0.0010473993466377238,
+    "maxdiff_rel": 0.007077349537211351,
+    "amp_ratio": 1.000889446517401
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.004417402961287863,
+    "phase_periods": 0.00076315988967819,
+    "maxdiff_rel": 0.0049918235563055175,
+    "amp_ratio": 0.9977506269833761
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.0027895145779697136,
+    "phase_periods": 0.0004637669370300548,
+    "maxdiff_rel": 0.0029512890942262446,
+    "amp_ratio": 0.999861415727433
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.0017231716948566918,
+    "phase_periods": 0.00028153413699566373,
+    "maxdiff_rel": 0.002420958124306085,
+    "amp_ratio": 1.0001856992893758
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.002878138058672468,
+    "phase_periods": 0.0006337354421531976,
+    "maxdiff_rel": 0.003613605034459559,
+    "amp_ratio": 1.0017558325830571
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.002287568854185023,
+    "phase_periods": 0.000488600858813093,
+    "maxdiff_rel": 0.004061761952387602,
+    "amp_ratio": 0.9998014420858343
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.002899228177171268,
+    "phase_periods": 0.0008803068395061057,
+    "maxdiff_rel": 0.0071587928889205316,
+    "amp_ratio": 0.9990783747759291
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.0015522380633027693,
+    "phase_periods": 0.0003641713408648998,
+    "maxdiff_rel": 0.002386487460736831,
+    "amp_ratio": 1.0002092495534483
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.0056029036362401615,
+    "phase_periods": 0.0010652507370027848,
+    "maxdiff_rel": 0.006253119147757086,
+    "amp_ratio": 1.0012288605720236
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.0008123849391327204,
+    "phase_periods": 0.00020034914075540064,
+    "maxdiff_rel": 0.0013730345378317895,
+    "amp_ratio": 0.9990637300716242
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.000816484481964822,
+    "phase_periods": 0.00025912150420827546,
+    "maxdiff_rel": 0.0018215609036596966,
+    "amp_ratio": 0.9991588220949508
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.000512135667367451,
+    "phase_periods": 7.789176284529076e-05,
+    "maxdiff_rel": 0.000638738527309911,
+    "amp_ratio": 1.0003273153690313
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.001488300618550598,
+    "phase_periods": 0.00036610747468697176,
+    "maxdiff_rel": 0.0031279420553826454,
+    "amp_ratio": 0.999870653509014
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.0009754108414194409,
+    "phase_periods": 0.00028998039847590083,
+    "maxdiff_rel": 0.0022122612887912115,
+    "amp_ratio": 0.9994520772973814
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.0006852070344416266,
+    "phase_periods": 0.0001989690513638079,
+    "maxdiff_rel": 0.0009349965340311994,
+    "amp_ratio": 1.000223263732524
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.0007594088503861513,
+    "phase_periods": 0.00011371211155612492,
+    "maxdiff_rel": 0.000989993318479314,
+    "amp_ratio": 0.9996674611008893
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.00106036115105553,
+    "phase_periods": 0.0003958067152380889,
+    "maxdiff_rel": 0.0030534343965059017,
+    "amp_ratio": 1.0000741832202225
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.0015725565386117031,
+    "phase_periods": 0.00024928678093767416,
+    "maxdiff_rel": 0.0016894578175267083,
+    "amp_ratio": 0.9986820707429847
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.0011343322254090227,
+    "phase_periods": 0.00045799783797739827,
+    "maxdiff_rel": 0.0029543339369414246,
+    "amp_ratio": 0.9997623866919272
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.001807734204118472,
+    "phase_periods": 0.00043520557628129604,
+    "maxdiff_rel": 0.002461034365080116,
+    "amp_ratio": 1.00043970889237
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.0013920684657103913,
+    "phase_periods": 0.00035811021004599733,
+    "maxdiff_rel": 0.0023081398843795794,
+    "amp_ratio": 1.0015663957374195
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.0008376661121396776,
+    "phase_periods": 0.00010867417999436762,
+    "maxdiff_rel": 0.0009212729865486599,
+    "amp_ratio": 0.9999759727674391
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.0019458729072168387,
+    "phase_periods": 0.0005089944316433716,
+    "maxdiff_rel": 0.0026504314630699166,
+    "amp_ratio": 0.9985096872520123
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.0010406395206542655,
+    "phase_periods": 0.000478266092388102,
+    "maxdiff_rel": 0.0028042629015565777,
+    "amp_ratio": 0.9999427830672436
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.0009885529357816108,
+    "phase_periods": 0.00020240300015421462,
+    "maxdiff_rel": 0.001498518892742693,
+    "amp_ratio": 1.000339553248908
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.0008738585429113291,
+    "phase_periods": 0.00018825703365539094,
+    "maxdiff_rel": 0.0012095239134593916,
+    "amp_ratio": 0.9996525463968462
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.0011592612264390483,
+    "phase_periods": 0.000550657748309192,
+    "maxdiff_rel": 0.004181235681728414,
+    "amp_ratio": 0.9997541894521202
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.0020294660229147774,
+    "phase_periods": 0.000303870088539319,
+    "maxdiff_rel": 0.002373372476183366,
+    "amp_ratio": 0.9986175685715233
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.001158328467522391,
+    "phase_periods": 0.0008382196595335424,
+    "maxdiff_rel": 0.003936971923534029,
+    "amp_ratio": 1.000311823777989
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.003309783296871205,
+    "phase_periods": 0.0006197724175038995,
+    "maxdiff_rel": 0.004208140013009993,
+    "amp_ratio": 0.997760674994917
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.0035515230710327092,
+    "phase_periods": 0.0008516741065039098,
+    "maxdiff_rel": 0.006558884385090532,
+    "amp_ratio": 1.0015435940760498
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.0008013352808166193,
+    "phase_periods": 0.00024062102935592158,
+    "maxdiff_rel": 0.0015013757295767487,
+    "amp_ratio": 0.9994842872359796
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.0009823181687936904,
+    "phase_periods": 0.00039610624981353663,
+    "maxdiff_rel": 0.0027524200246171805,
+    "amp_ratio": 1.0004487438868945
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.0009827035871543606,
+    "phase_periods": 0.0005513633814617166,
+    "maxdiff_rel": 0.00371312866281419,
+    "amp_ratio": 0.9999927688541174
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.0007295531469815696,
+    "phase_periods": 0.00021824013105347723,
+    "maxdiff_rel": 0.0010430978306015237,
+    "amp_ratio": 1.0000212945577671
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.0007400901791805767,
+    "phase_periods": 0.00013654742012032982,
+    "maxdiff_rel": 0.0008939825661344442,
+    "amp_ratio": 0.9996231846260708
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.0007232210557667861,
+    "phase_periods": 0.0007548659281084802,
+    "maxdiff_rel": 0.00565278511181613,
+    "amp_ratio": 0.9997670963229937
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.0006696182078547743,
+    "phase_periods": 0.0006511800955758459,
+    "maxdiff_rel": 0.0030176138800560664,
+    "amp_ratio": 1.0001284736215021
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.0012439180218809106,
+    "phase_periods": 0.0008648661644225458,
+    "maxdiff_rel": 0.004073056831020155,
+    "amp_ratio": 1.001422173259898
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.0013435642947815462,
+    "phase_periods": 0.0004398831250075417,
+    "maxdiff_rel": 0.003148602043084353,
+    "amp_ratio": 0.9985714879355587
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.0020195674221538057,
+    "phase_periods": 0.0007585752180499303,
+    "maxdiff_rel": 0.006375238647522255,
+    "amp_ratio": 1.000551488868128
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.0008242917338092701,
+    "phase_periods": 0.0002504358798806582,
+    "maxdiff_rel": 0.0015953805673344032,
+    "amp_ratio": 0.9995963398786922
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.0017475596776330084,
+    "phase_periods": 0.000579011709936916,
+    "maxdiff_rel": 0.0038989512113375376,
+    "amp_ratio": 1.0015611797581268
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.0007383255005114659,
+    "phase_periods": 0.0006202864801907428,
+    "maxdiff_rel": 0.004621723346075816,
+    "amp_ratio": 1.0001038350701097
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.0003956592495920395,
+    "phase_periods": 0.0001487414174448315,
+    "maxdiff_rel": 0.0008260826524867534,
+    "amp_ratio": 0.9998468008203666
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.0005957163303523996,
+    "phase_periods": 0.00014982036779959522,
+    "maxdiff_rel": 0.0008095374590146552,
+    "amp_ratio": 0.9996135309499735
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.0006926489881126792,
+    "phase_periods": 0.0007292643243222778,
+    "maxdiff_rel": 0.0052705422109727475,
+    "amp_ratio": 0.9994054550844114
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.0011404901835752892,
+    "phase_periods": 0.0006305284906117762,
+    "maxdiff_rel": 0.0033018840113107194,
+    "amp_ratio": 1.000928560618347
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.0019007639306944958,
+    "phase_periods": 0.000709228839275946,
+    "maxdiff_rel": 0.003637073656874931,
+    "amp_ratio": 1.0017043356749495
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.004366380583894629,
+    "phase_periods": 0.0009292476233518318,
+    "maxdiff_rel": 0.005736837564717402,
+    "amp_ratio": 1.0042123570439072
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.003500772756363657,
+    "phase_periods": 0.0008185625104387709,
+    "maxdiff_rel": 0.005588624924517726,
+    "amp_ratio": 1.0033090901814463
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.0014612079969068578,
+    "phase_periods": 0.000603018513876683,
+    "maxdiff_rel": 0.0023175044917914255,
+    "amp_ratio": 0.9994760381992027
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.0023944532390442566,
+    "phase_periods": 0.0005869482495714926,
+    "maxdiff_rel": 0.0037496786121300656,
+    "amp_ratio": 0.9997946139980722
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.0008587476292999144,
+    "phase_periods": 0.0006364254891827631,
+    "maxdiff_rel": 0.004498083798830764,
+    "amp_ratio": 1.00009052495315
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.0008268965930422443,
+    "phase_periods": 0.00017356285990449967,
+    "maxdiff_rel": 0.0008178899386857465,
+    "amp_ratio": 0.9994211751762228
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.001977130169599764,
+    "phase_periods": 0.0005029354036154178,
+    "maxdiff_rel": 0.0028809213407262457,
+    "amp_ratio": 0.9993885046279305
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.002256025234602769,
+    "phase_periods": 0.0012757456587389356,
+    "maxdiff_rel": 0.005680080714071323,
+    "amp_ratio": 0.998527707021659
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.0064697005875745004,
+    "phase_periods": 0.0024709927075183967,
+    "maxdiff_rel": 0.010872807170419847,
+    "amp_ratio": 1.0002986940917287
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.002740454091528237,
+    "phase_periods": 0.0017748984396033882,
+    "maxdiff_rel": 0.007451815037405551,
+    "amp_ratio": 0.9998731787242516
+   }
+  ],
+  "worst_envelope": 0.0064697005875745004,
+  "worst_phase": 0.0024709927075183967
+ },
+ "total, 21 orders": {
+  "label": "total: round A0 21 orders vs 3D",
+  "rows": [
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.0010401676562204112,
+    "phase_periods": 0.00020335173857376286,
+    "maxdiff_rel": 0.0011626152732173147,
+    "amp_ratio": 1.0006272851468396
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.002730491643354763,
+    "phase_periods": 0.0009823079386540622,
+    "maxdiff_rel": 0.005936120337136988,
+    "amp_ratio": 1.001753001021221
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.0016074006176652776,
+    "phase_periods": 0.00028587195282925537,
+    "maxdiff_rel": 0.0018376768294011499,
+    "amp_ratio": 0.9994159272519879
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.0031514965601132745,
+    "phase_periods": 0.0005351776652065916,
+    "maxdiff_rel": 0.0037228316423069353,
+    "amp_ratio": 0.9982960402419261
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.0011265430578091685,
+    "phase_periods": 0.00019826510760188876,
+    "maxdiff_rel": 0.0016214594511296287,
+    "amp_ratio": 1.0000112895480782
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.0017290846888790986,
+    "phase_periods": 0.00026010016683637553,
+    "maxdiff_rel": 0.0016182577201015957,
+    "amp_ratio": 1.000453176135364
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.001973870787132454,
+    "phase_periods": 0.00030519313411874675,
+    "maxdiff_rel": 0.002267808375193848,
+    "amp_ratio": 1.0000156386791117
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.002242588533867017,
+    "phase_periods": 0.0006163618645356935,
+    "maxdiff_rel": 0.00478184890851759,
+    "amp_ratio": 0.9985619155497497
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.0015490412451742454,
+    "phase_periods": 0.00033846955008291307,
+    "maxdiff_rel": 0.002002558795285394,
+    "amp_ratio": 0.9998841423772855
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.004997110221123394,
+    "phase_periods": 0.0009812849888619472,
+    "maxdiff_rel": 0.005374813135559822,
+    "amp_ratio": 1.0031796228397925
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.0002482487546866027,
+    "phase_periods": 0.0001102121704187275,
+    "maxdiff_rel": 0.0006298419814466902,
+    "amp_ratio": 0.999894824158101
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.0007814382456937942,
+    "phase_periods": 0.00020160712800703368,
+    "maxdiff_rel": 0.0015740623951402731,
+    "amp_ratio": 0.9991975407925553
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.00033655925948124053,
+    "phase_periods": 5.489863362560419e-05,
+    "maxdiff_rel": 0.0003599407667576083,
+    "amp_ratio": 0.9998590220493181
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.0007278730701617485,
+    "phase_periods": 0.00012447412045579856,
+    "maxdiff_rel": 0.0007933689562718035,
+    "amp_ratio": 1.0003493224614584
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.0005737221952535029,
+    "phase_periods": 0.00016915902787723342,
+    "maxdiff_rel": 0.0011464228676950064,
+    "amp_ratio": 0.999890252557003
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.0004462155768145041,
+    "phase_periods": 0.00010329728415964678,
+    "maxdiff_rel": 0.0005886541139638246,
+    "amp_ratio": 0.9998603839998079
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.0003015926114694297,
+    "phase_periods": 7.430791903288879e-05,
+    "maxdiff_rel": 0.0004858694039520261,
+    "amp_ratio": 0.9999170302231164
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.0008804782594037038,
+    "phase_periods": 0.0002971854101613756,
+    "maxdiff_rel": 0.002525364996073105,
+    "amp_ratio": 1.0002825501144552
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.0006528069496580425,
+    "phase_periods": 9.051691479626707e-05,
+    "maxdiff_rel": 0.0006378575004346988,
+    "amp_ratio": 0.999572628132968
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.0011034825562580282,
+    "phase_periods": 0.000376683194032712,
+    "maxdiff_rel": 0.0023564672576815893,
+    "amp_ratio": 1.000216944080608
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.0008879485849649735,
+    "phase_periods": 0.0003085922576171807,
+    "maxdiff_rel": 0.0013652378062126655,
+    "amp_ratio": 0.9997249789765627
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.001190463938659397,
+    "phase_periods": 0.00026817293756333074,
+    "maxdiff_rel": 0.0018655711723464768,
+    "amp_ratio": 1.0010538499802022
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.00023924453812544335,
+    "phase_periods": 3.9492019075715787e-05,
+    "maxdiff_rel": 0.00025704384579515753,
+    "amp_ratio": 0.9999940355491089
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.0006299650231054022,
+    "phase_periods": 0.0001478843052203247,
+    "maxdiff_rel": 0.0007557413050623854,
+    "amp_ratio": 1.0002738582447657
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.0005212734890694265,
+    "phase_periods": 0.00026418072803045665,
+    "maxdiff_rel": 0.0012099593499843321,
+    "amp_ratio": 0.9997731617796853
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.0005466282685536973,
+    "phase_periods": 5.695976560232065e-05,
+    "maxdiff_rel": 0.0005531466520607595,
+    "amp_ratio": 1.000347598180252
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.0004622627878547041,
+    "phase_periods": 4.749418591030766e-05,
+    "maxdiff_rel": 0.0004514619449382642,
+    "amp_ratio": 1.0001500429794956
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.0006116187102746995,
+    "phase_periods": 0.0002645887462989316,
+    "maxdiff_rel": 0.0016675009299923014,
+    "amp_ratio": 1.000328554839198
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.0006493132019756001,
+    "phase_periods": 0.00011499374881576755,
+    "maxdiff_rel": 0.0007624236583039781,
+    "amp_ratio": 0.9998328741592574
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.001344751933209469,
+    "phase_periods": 0.0008974493487292936,
+    "maxdiff_rel": 0.0041495552408693836,
+    "amp_ratio": 1.000145189397588
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.0007407106520793791,
+    "phase_periods": 0.00036566650004457536,
+    "maxdiff_rel": 0.002133156002680796,
+    "amp_ratio": 1.0007223516456027
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.001700675826635455,
+    "phase_periods": 0.0006496737731338536,
+    "maxdiff_rel": 0.003932061751622998,
+    "amp_ratio": 0.9989472947680532
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.0002318575477475025,
+    "phase_periods": 6.576455325760305e-05,
+    "maxdiff_rel": 0.000303928490100994,
+    "amp_ratio": 1.000080695962779
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.00046570033494337646,
+    "phase_periods": 0.00011879030273267091,
+    "maxdiff_rel": 0.0006756614605340305,
+    "amp_ratio": 1.0002084261039637
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.0006433774371798345,
+    "phase_periods": 0.00027964113351523133,
+    "maxdiff_rel": 0.0015576299463712325,
+    "amp_ratio": 0.999643959248051
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.00035382557989269554,
+    "phase_periods": 0.00011902923210214934,
+    "maxdiff_rel": 0.000778521335666944,
+    "amp_ratio": 0.9998587194503569
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.00029945830186152954,
+    "phase_periods": 0.00010349311174443703,
+    "maxdiff_rel": 0.000652150060988482,
+    "amp_ratio": 0.9997857440562693
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.00030912458024136107,
+    "phase_periods": 0.0003052565066319154,
+    "maxdiff_rel": 0.0018032273027035796,
+    "amp_ratio": 0.9998503828032556
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.0004015008208708222,
+    "phase_periods": 0.0003748177026690165,
+    "maxdiff_rel": 0.0016333456449723674,
+    "amp_ratio": 1.0001469242765393
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.000967099954079687,
+    "phase_periods": 0.0009625201669681842,
+    "maxdiff_rel": 0.004267335040760319,
+    "amp_ratio": 1.0007533764847953
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.001403953313846072,
+    "phase_periods": 0.0003397178534496373,
+    "maxdiff_rel": 0.0022621734662649647,
+    "amp_ratio": 1.0008468946002889
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.0010069028400383601,
+    "phase_periods": 0.0005086906713171681,
+    "maxdiff_rel": 0.0037144263110614265,
+    "amp_ratio": 0.9990575606344055
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.0002664376524955813,
+    "phase_periods": 6.661562643341623e-05,
+    "maxdiff_rel": 0.00034098501472946356,
+    "amp_ratio": 1.000202268657647
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.000525226045377383,
+    "phase_periods": 0.00012516948101584628,
+    "maxdiff_rel": 0.0006935283046306069,
+    "amp_ratio": 1.0001482744085295
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.000587409092094325,
+    "phase_periods": 0.0004045024326049798,
+    "maxdiff_rel": 0.0022421406442614308,
+    "amp_ratio": 0.999710474746266
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.0015013983572941462,
+    "phase_periods": 0.00011295565070263959,
+    "maxdiff_rel": 0.0015380061403170169,
+    "amp_ratio": 0.9998513545983742
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.0012374415364425338,
+    "phase_periods": 9.250350266094582e-05,
+    "maxdiff_rel": 0.0012223443350203162,
+    "amp_ratio": 0.9998712424310487
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.0005400862576594583,
+    "phase_periods": 0.00033084752431694576,
+    "maxdiff_rel": 0.0019106989320635498,
+    "amp_ratio": 0.9999442940771786
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.0010203354151506689,
+    "phase_periods": 0.0003407465355668684,
+    "maxdiff_rel": 0.0016676607534215548,
+    "amp_ratio": 1.0008272034351178
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.0012717519816976784,
+    "phase_periods": 0.0008034608334043481,
+    "maxdiff_rel": 0.003954159423775421,
+    "amp_ratio": 0.9994751582700431
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.00133631224302878,
+    "phase_periods": 0.0005039379785412308,
+    "maxdiff_rel": 0.0026950184255611956,
+    "amp_ratio": 1.000669903768433
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.0037745563531020993,
+    "phase_periods": 0.0008420110302087639,
+    "maxdiff_rel": 0.005786032917918071,
+    "amp_ratio": 0.9994888894486754
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.0012536847803201931,
+    "phase_periods": 0.00020989401060351995,
+    "maxdiff_rel": 0.0011792960771337948,
+    "amp_ratio": 1.000629008385059
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.001095527648492342,
+    "phase_periods": 0.00020307088468124075,
+    "maxdiff_rel": 0.0009232772254143218,
+    "amp_ratio": 1.000242248178172
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.000916820598253165,
+    "phase_periods": 0.00032339000700670186,
+    "maxdiff_rel": 0.002111268516808075,
+    "amp_ratio": 1.0002772694764102
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.008107762284197918,
+    "phase_periods": 0.000809279234221518,
+    "maxdiff_rel": 0.007782015843562902,
+    "amp_ratio": 1.0052912765426756
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.0057336474653196575,
+    "phase_periods": 0.0006302125292717352,
+    "maxdiff_rel": 0.005447797177592452,
+    "amp_ratio": 1.0011617223375129
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.0017341286928745038,
+    "phase_periods": 0.0006172641962633916,
+    "maxdiff_rel": 0.0021822578047083936,
+    "amp_ratio": 0.9993413614781156
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.002600459350662387,
+    "phase_periods": 0.0009284818560046739,
+    "maxdiff_rel": 0.0026962188803242083,
+    "amp_ratio": 1.0009203523780863
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.002106615409652324,
+    "phase_periods": 0.0014945918106259734,
+    "maxdiff_rel": 0.0063928548163143155,
+    "amp_ratio": 1.0007471179755025
+   }
+  ],
+  "worst_envelope": 0.008107762284197918,
+  "worst_phase": 0.0014945918106259734
+ },
+ "incident, 62 orders": {
+  "label": "incident: round A0 62 orders vs 3D",
+  "rows": [
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.0012496639952300132,
+    "phase_periods": 0.0002733445532195959,
+    "maxdiff_rel": 0.0016526398996648563,
+    "amp_ratio": 1.0009988987733152
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.003287192304757085,
+    "phase_periods": 0.0007699679705320591,
+    "maxdiff_rel": 0.0031443874177685877,
+    "amp_ratio": 1.0010158665232434
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.0019620199446189466,
+    "phase_periods": 0.00044555770222570875,
+    "maxdiff_rel": 0.0020129729243952062,
+    "amp_ratio": 0.9995552508914513
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.00302702237395672,
+    "phase_periods": 0.0007839878794884614,
+    "maxdiff_rel": 0.003109425150805207,
+    "amp_ratio": 0.9985663534881134
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.0010931006771683423,
+    "phase_periods": 0.00028703916956317156,
+    "maxdiff_rel": 0.0011829025336131233,
+    "amp_ratio": 1.0001199061607993
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.001887480692540352,
+    "phase_periods": 0.0003418172000949778,
+    "maxdiff_rel": 0.0017979334960573593,
+    "amp_ratio": 0.9997644358471689
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.001798625912623447,
+    "phase_periods": 0.0005279813847251397,
+    "maxdiff_rel": 0.0019693196523363297,
+    "amp_ratio": 0.9999899093134396
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.0009915678773447715,
+    "phase_periods": 0.0001671767926249865,
+    "maxdiff_rel": 0.0010175900779708774,
+    "amp_ratio": 1.0003171743112733
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.0019258256083553831,
+    "phase_periods": 0.0004375100109882927,
+    "maxdiff_rel": 0.0019157149183202252,
+    "amp_ratio": 0.9996925809919567
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.0019342527800707608,
+    "phase_periods": 0.0004972295641391085,
+    "maxdiff_rel": 0.0020864492229816615,
+    "amp_ratio": 0.9998706820367517
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.0003479270214817393,
+    "phase_periods": 5.912936429250684e-05,
+    "maxdiff_rel": 0.0003947643847769423,
+    "amp_ratio": 0.9997151530616731
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.0003290780283825431,
+    "phase_periods": 5.896051052249371e-05,
+    "maxdiff_rel": 0.00040045546277587266,
+    "amp_ratio": 0.9998104043383175
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.0002969009646002849,
+    "phase_periods": 5.577156160092047e-05,
+    "maxdiff_rel": 0.0002913697567300681,
+    "amp_ratio": 0.9999258240456665
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.0006385135503097365,
+    "phase_periods": 0.00013405478433429628,
+    "maxdiff_rel": 0.0006608611973759843,
+    "amp_ratio": 1.0001274993378282
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.00014538680690122773,
+    "phase_periods": 3.1437192246521854e-05,
+    "maxdiff_rel": 0.00013501896857495355,
+    "amp_ratio": 1.0000391800625539
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.00036198814338002166,
+    "phase_periods": 6.333354177312547e-05,
+    "maxdiff_rel": 0.0003138880449150827,
+    "amp_ratio": 0.9999886797824837
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.00022688968122697953,
+    "phase_periods": 4.203277666803273e-05,
+    "maxdiff_rel": 0.0002454769360499659,
+    "amp_ratio": 1.0000742742381008
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.00027260364922342524,
+    "phase_periods": 7.109864416709803e-05,
+    "maxdiff_rel": 0.00027162492000870516,
+    "amp_ratio": 0.9999775721720247
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.0003690910723112663,
+    "phase_periods": 6.551445075234838e-05,
+    "maxdiff_rel": 0.0003169909331966004,
+    "amp_ratio": 0.9998774580816064
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.0003807948505080117,
+    "phase_periods": 0.00010398762319789562,
+    "maxdiff_rel": 0.00040088746989130517,
+    "amp_ratio": 0.9999055896789865
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.0001560872201669755,
+    "phase_periods": 3.695693904273555e-05,
+    "maxdiff_rel": 0.00023617500718052197,
+    "amp_ratio": 1.0000207512430228
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 9.720501905482022e-05,
+    "phase_periods": 1.8764350174204336e-05,
+    "maxdiff_rel": 0.00013450136145990672,
+    "amp_ratio": 0.9999662670646395
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.00017434860102626246,
+    "phase_periods": 4.884767770506719e-05,
+    "maxdiff_rel": 0.00022590941940296572,
+    "amp_ratio": 1.0000565056380823
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.0004011544385073288,
+    "phase_periods": 5.5574612810705094e-05,
+    "maxdiff_rel": 0.00031268772519220487,
+    "amp_ratio": 1.0000262147167291
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.00011983004648538174,
+    "phase_periods": 2.920508262452531e-05,
+    "maxdiff_rel": 0.00017267327591495354,
+    "amp_ratio": 1.000012038970512
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.00018467936395323169,
+    "phase_periods": 4.54195593265249e-05,
+    "maxdiff_rel": 0.00015426263443336452,
+    "amp_ratio": 1.0000380755274925
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.00022221966345726805,
+    "phase_periods": 3.388372752331593e-05,
+    "maxdiff_rel": 0.00022505153432263148,
+    "amp_ratio": 0.9999908891224016
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 8.630567916152203e-05,
+    "phase_periods": 1.9165071548267118e-05,
+    "maxdiff_rel": 0.00013222776067697787,
+    "amp_ratio": 0.9999814153631686
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.0001987830721038695,
+    "phase_periods": 5.1256225194566925e-05,
+    "maxdiff_rel": 0.00023323553020252193,
+    "amp_ratio": 1.0000605036850567
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.000148491075264502,
+    "phase_periods": 3.912761908848591e-05,
+    "maxdiff_rel": 0.00022974743214768036,
+    "amp_ratio": 1.0000114377256564
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.00014351423604501111,
+    "phase_periods": 3.515772227075659e-05,
+    "maxdiff_rel": 0.00019048850427777895,
+    "amp_ratio": 1.0000456587668984
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 8.193309180858241e-05,
+    "phase_periods": 1.3322907319352287e-05,
+    "maxdiff_rel": 9.74134608495166e-05,
+    "amp_ratio": 1.0000051090229054
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.00014098015414980438,
+    "phase_periods": 3.613314297807979e-05,
+    "maxdiff_rel": 0.00016218337234914036,
+    "amp_ratio": 1.0000512472400722
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.0003570390494251193,
+    "phase_periods": 5.152023252817736e-05,
+    "maxdiff_rel": 0.0002680901471001565,
+    "amp_ratio": 1.0000042395399167
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 9.26176328027873e-05,
+    "phase_periods": 1.9367874046549323e-05,
+    "maxdiff_rel": 0.00010357146993873528,
+    "amp_ratio": 1.0000044828717767
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.00019150681257390663,
+    "phase_periods": 4.967050973008061e-05,
+    "maxdiff_rel": 0.00016132569846544586,
+    "amp_ratio": 1.0000597850191482
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.00018629980181589844,
+    "phase_periods": 2.710207039010696e-05,
+    "maxdiff_rel": 0.00015942249080757827,
+    "amp_ratio": 0.9999725786338763
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 8.499278822575398e-05,
+    "phase_periods": 1.7417058025868516e-05,
+    "maxdiff_rel": 9.293103943153811e-05,
+    "amp_ratio": 1.000002481710149
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.00016012217315594472,
+    "phase_periods": 4.00903226690433e-05,
+    "maxdiff_rel": 0.00016840624577625703,
+    "amp_ratio": 1.0000536764527856
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.00012298591215630374,
+    "phase_periods": 2.7193160231672225e-05,
+    "maxdiff_rel": 0.00015667569215265152,
+    "amp_ratio": 1.0000084387406973
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.0001259665365278632,
+    "phase_periods": 2.1289966898842752e-05,
+    "maxdiff_rel": 0.00013587962155035054,
+    "amp_ratio": 1.0000264281787397
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 6.118548271769686e-05,
+    "phase_periods": 9.77354394832592e-06,
+    "maxdiff_rel": 6.585696037931087e-05,
+    "amp_ratio": 1.0000014114942213
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.0001477159409767213,
+    "phase_periods": 2.56618367325047e-05,
+    "maxdiff_rel": 0.00010182290312772254,
+    "amp_ratio": 1.0000318793810337
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.0003002364089069896,
+    "phase_periods": 5.0244684882104976e-05,
+    "maxdiff_rel": 0.00020360594869203805,
+    "amp_ratio": 0.9999883702835182
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 5.536491591074091e-05,
+    "phase_periods": 9.259480840705562e-06,
+    "maxdiff_rel": 6.929043358068406e-05,
+    "amp_ratio": 1.0000004678617338
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.0001985686752780703,
+    "phase_periods": 3.904965175138198e-05,
+    "maxdiff_rel": 0.0001382335521146361,
+    "amp_ratio": 1.000049448430987
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.00015721823984545834,
+    "phase_periods": 2.5051905061468266e-05,
+    "maxdiff_rel": 0.00010560531922952651,
+    "amp_ratio": 0.9999747117831747
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 5.704441798500721e-05,
+    "phase_periods": 9.287716146993816e-06,
+    "maxdiff_rel": 7.026936776759428e-05,
+    "amp_ratio": 1.000003684549163
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.00017098225425846188,
+    "phase_periods": 2.9931248747982328e-05,
+    "maxdiff_rel": 0.00011267991837042643,
+    "amp_ratio": 1.0000376698467603
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 8.318360535938322e-05,
+    "phase_periods": 1.4242847512222504e-05,
+    "maxdiff_rel": 0.00011424779625701942,
+    "amp_ratio": 1.0000044730311919
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 9.747636798194067e-05,
+    "phase_periods": 1.5414643227638686e-05,
+    "maxdiff_rel": 5.9654205567199515e-05,
+    "amp_ratio": 1.0000176239338563
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 3.252083458680294e-05,
+    "phase_periods": 5.697756554986384e-06,
+    "maxdiff_rel": 3.6613694545808483e-05,
+    "amp_ratio": 0.9999989960395402
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.0001375904187324436,
+    "phase_periods": 2.194139783752151e-05,
+    "maxdiff_rel": 8.662459676476615e-05,
+    "amp_ratio": 1.0000256737793463
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.0002711539982284094,
+    "phase_periods": 4.30065272989274e-05,
+    "maxdiff_rel": 0.0001736553344415326,
+    "amp_ratio": 0.999977835988411
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 4.726400161857137e-05,
+    "phase_periods": 4.24635466799989e-06,
+    "maxdiff_rel": 4.661983713806293e-05,
+    "amp_ratio": 0.9999996647508927
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.0001839383949786611,
+    "phase_periods": 2.9394699719547173e-05,
+    "maxdiff_rel": 0.00010704264543579966,
+    "amp_ratio": 1.0000362410836217
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.0001317626515916035,
+    "phase_periods": 2.1081387236578984e-05,
+    "maxdiff_rel": 8.054150238928679e-05,
+    "amp_ratio": 0.9999817120657757
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 2.829354324766727e-05,
+    "phase_periods": 5.565174559738349e-06,
+    "maxdiff_rel": 3.510659281790879e-05,
+    "amp_ratio": 0.9999993933615959
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.00016416119186685556,
+    "phase_periods": 2.6047383414941204e-05,
+    "maxdiff_rel": 0.00010616016920345709,
+    "amp_ratio": 1.000028098685667
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 5.621741360776011e-05,
+    "phase_periods": 6.895106876465902e-06,
+    "maxdiff_rel": 6.309751943800327e-05,
+    "amp_ratio": 0.9999989334165502
+   }
+  ],
+  "worst_envelope": 0.003287192304757085,
+  "worst_phase": 0.0007839878794884614
+ },
+ "scattered, 62 orders": {
+  "label": "scattered: round A0 62 orders vs 3D",
+  "rows": [
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.002235227125897963,
+    "phase_periods": 0.0007095236405306894,
+    "maxdiff_rel": 0.00566693901553861,
+    "amp_ratio": 0.9997883598754806
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.0023925143959361707,
+    "phase_periods": 0.001047399346680898,
+    "maxdiff_rel": 0.0070773495716126705,
+    "amp_ratio": 1.0008894465238045
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.004417402961201159,
+    "phase_periods": 0.00076315988965686,
+    "maxdiff_rel": 0.0049918235610235465,
+    "amp_ratio": 0.997750626990788
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.0027895145779977906,
+    "phase_periods": 0.00046376693700408067,
+    "maxdiff_rel": 0.0029512890919676602,
+    "amp_ratio": 0.9998614157271863
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.001723171694800908,
+    "phase_periods": 0.00028153413698054746,
+    "maxdiff_rel": 0.0024209581215636337,
+    "amp_ratio": 1.0001856992851004
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.002878138058673041,
+    "phase_periods": 0.0006337354421547288,
+    "maxdiff_rel": 0.003613605033935087,
+    "amp_ratio": 1.0017558325889306
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.0022875688541201394,
+    "phase_periods": 0.0004886008588107867,
+    "maxdiff_rel": 0.004061761953308577,
+    "amp_ratio": 0.9998014420885021
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.002899228177092168,
+    "phase_periods": 0.0008803068395110094,
+    "maxdiff_rel": 0.0071587929132901846,
+    "amp_ratio": 0.9990783747767703
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.0015522380633027693,
+    "phase_periods": 0.0003641713408648998,
+    "maxdiff_rel": 0.002386487460736831,
+    "amp_ratio": 1.0002092495534483
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.0056029036362401615,
+    "phase_periods": 0.0010652507370027848,
+    "maxdiff_rel": 0.006253119147757086,
+    "amp_ratio": 1.0012288605720236
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.0008123849390141404,
+    "phase_periods": 0.00020034914070417363,
+    "maxdiff_rel": 0.0013730345427190155,
+    "amp_ratio": 0.9990637300966391
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.000816484481895848,
+    "phase_periods": 0.00025912150421010874,
+    "maxdiff_rel": 0.0018215609015509292,
+    "amp_ratio": 0.999158822070486
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.0005121356665167666,
+    "phase_periods": 7.789176295423629e-05,
+    "maxdiff_rel": 0.0006387385445395714,
+    "amp_ratio": 1.0003273153774777
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.0014883006187095438,
+    "phase_periods": 0.0003661074747051158,
+    "maxdiff_rel": 0.003127942015680472,
+    "amp_ratio": 0.9998706535127247
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.0009754108415587333,
+    "phase_periods": 0.00028998039845930707,
+    "maxdiff_rel": 0.0022122613303911212,
+    "amp_ratio": 0.9994520772836409
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.0006852070324245023,
+    "phase_periods": 0.0001989690515170567,
+    "maxdiff_rel": 0.0009349965464694695,
+    "amp_ratio": 1.0002232637815507
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.0007594088507342776,
+    "phase_periods": 0.00011371211152199075,
+    "maxdiff_rel": 0.0009899933213100088,
+    "amp_ratio": 0.999667461087652
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.0010603611532537204,
+    "phase_periods": 0.0003958067151683548,
+    "maxdiff_rel": 0.003053434484411524,
+    "amp_ratio": 1.00007418308078
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.0015725565386117031,
+    "phase_periods": 0.00024928678093767416,
+    "maxdiff_rel": 0.0016894578175267083,
+    "amp_ratio": 0.9986820707429847
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.0011343322254090227,
+    "phase_periods": 0.00045799783797739827,
+    "maxdiff_rel": 0.0029543339369414246,
+    "amp_ratio": 0.9997623866919272
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.001807734204048269,
+    "phase_periods": 0.00043520557625430163,
+    "maxdiff_rel": 0.002461034465704446,
+    "amp_ratio": 1.0004397088642827
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.0013920684657581345,
+    "phase_periods": 0.0003581102100825447,
+    "maxdiff_rel": 0.0023081400288985387,
+    "amp_ratio": 1.0015663957652532
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.0008376661156793252,
+    "phase_periods": 0.00010867417956891698,
+    "maxdiff_rel": 0.0009212730141939789,
+    "amp_ratio": 0.999975972889757
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.0019458729074740408,
+    "phase_periods": 0.0005089944315919764,
+    "maxdiff_rel": 0.0026504315345030538,
+    "amp_ratio": 0.9985096872703705
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.001040639521295835,
+    "phase_periods": 0.00047826609235481073,
+    "maxdiff_rel": 0.002804262852169293,
+    "amp_ratio": 0.9999427829689364
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.0009885529347762787,
+    "phase_periods": 0.0002024030002579895,
+    "maxdiff_rel": 0.0014985187997414,
+    "amp_ratio": 1.0003395532864021
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.0008738585408988944,
+    "phase_periods": 0.00018825703385295247,
+    "maxdiff_rel": 0.001209523901749274,
+    "amp_ratio": 0.9996525464796818
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.0011592612403838961,
+    "phase_periods": 0.000550657747644358,
+    "maxdiff_rel": 0.004181235313262836,
+    "amp_ratio": 0.9997541897476783
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.0020294660229147774,
+    "phase_periods": 0.000303870088539319,
+    "maxdiff_rel": 0.002373372476183366,
+    "amp_ratio": 0.9986175685715233
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.001158328467522391,
+    "phase_periods": 0.0008382196595335424,
+    "maxdiff_rel": 0.003936971923534029,
+    "amp_ratio": 1.000311823777989
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.0033097830890676822,
+    "phase_periods": 0.0006197724446010224,
+    "maxdiff_rel": 0.004208139389864841,
+    "amp_ratio": 0.9977606750997934
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.003551523082736186,
+    "phase_periods": 0.0008516741051546051,
+    "maxdiff_rel": 0.0065588839530816,
+    "amp_ratio": 1.0015435932679935
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.0008013353100170869,
+    "phase_periods": 0.00024062102953495038,
+    "maxdiff_rel": 0.0015013764749015393,
+    "amp_ratio": 0.9994842861820183
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.0009823181844632555,
+    "phase_periods": 0.000396106248819071,
+    "maxdiff_rel": 0.0027524203093820384,
+    "amp_ratio": 1.0004487441647123
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.0009827036152602949,
+    "phase_periods": 0.0005513633799432717,
+    "maxdiff_rel": 0.003713128495655706,
+    "amp_ratio": 0.999992768691409
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.0007295530983461124,
+    "phase_periods": 0.00021824013465263987,
+    "maxdiff_rel": 0.0010430975531042228,
+    "amp_ratio": 1.00002129505266
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.000740090182957746,
+    "phase_periods": 0.00013654742081501656,
+    "maxdiff_rel": 0.0008939827988559347,
+    "amp_ratio": 0.9996231847954035
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.0007232213101109577,
+    "phase_periods": 0.0007548659237337524,
+    "maxdiff_rel": 0.005652784259299234,
+    "amp_ratio": 0.9997670966230472
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.0006696182078547743,
+    "phase_periods": 0.0006511800955758459,
+    "maxdiff_rel": 0.0030176138800560664,
+    "amp_ratio": 1.0001284736215021
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.0012439180218809106,
+    "phase_periods": 0.0008648661644225458,
+    "maxdiff_rel": 0.004073056831020155,
+    "amp_ratio": 1.001422173259898
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.0013435650043667122,
+    "phase_periods": 0.0004398829909854351,
+    "maxdiff_rel": 0.0031485985916032935,
+    "amp_ratio": 0.9985714895694849
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.0020195684143827952,
+    "phase_periods": 0.0007585750670305923,
+    "maxdiff_rel": 0.006375236559907493,
+    "amp_ratio": 1.0005514841773957
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.000824292387906487,
+    "phase_periods": 0.0002504358834261643,
+    "maxdiff_rel": 0.0015953816083106617,
+    "amp_ratio": 0.9995963447280866
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.0017475596668462682,
+    "phase_periods": 0.0005790117234206099,
+    "maxdiff_rel": 0.0038989526060483983,
+    "amp_ratio": 1.0015611823334396
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.0007383248412090634,
+    "phase_periods": 0.0006202865206990405,
+    "maxdiff_rel": 0.00462172224089093,
+    "amp_ratio": 1.0001038370488375
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.00039565911005609686,
+    "phase_periods": 0.00014874135873586266,
+    "maxdiff_rel": 0.0008260820765329328,
+    "amp_ratio": 0.9998467995812286
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.0005957165600863,
+    "phase_periods": 0.0001498203439711093,
+    "maxdiff_rel": 0.0008095384344672051,
+    "amp_ratio": 0.9996135313325772
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.0006926491871717145,
+    "phase_periods": 0.0007292642878265233,
+    "maxdiff_rel": 0.005270541625956875,
+    "amp_ratio": 0.9994054603712337
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.0011404901835752892,
+    "phase_periods": 0.0006305284906117762,
+    "maxdiff_rel": 0.0033018840113107194,
+    "amp_ratio": 1.000928560618347
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.0019007639306944958,
+    "phase_periods": 0.000709228839275946,
+    "maxdiff_rel": 0.003637073656874931,
+    "amp_ratio": 1.0017043356749495
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.004366382545518046,
+    "phase_periods": 0.000929243839514537,
+    "maxdiff_rel": 0.005736851644965986,
+    "amp_ratio": 1.0042122547874073
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.0035008426617594364,
+    "phase_periods": 0.0008185609250580309,
+    "maxdiff_rel": 0.005588662241023696,
+    "amp_ratio": 1.0033090684355566
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.001461202623818011,
+    "phase_periods": 0.0006030149966902029,
+    "maxdiff_rel": 0.0023174748135332225,
+    "amp_ratio": 0.9994758731492069
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.0023944483310011193,
+    "phase_periods": 0.0005869475343493263,
+    "maxdiff_rel": 0.003749717333466032,
+    "amp_ratio": 0.9997946396757902
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.0008587492397674239,
+    "phase_periods": 0.0006364227353654944,
+    "maxdiff_rel": 0.0044980454241396834,
+    "amp_ratio": 1.0000905519510248
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.0008268396719789282,
+    "phase_periods": 0.00017356341814766307,
+    "maxdiff_rel": 0.000817859923530086,
+    "amp_ratio": 0.999421226465506
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.0019771367085716592,
+    "phase_periods": 0.0005029319005545893,
+    "maxdiff_rel": 0.0028809052540819304,
+    "amp_ratio": 0.9993885175194525
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.002256149544834146,
+    "phase_periods": 0.0012757582915844106,
+    "maxdiff_rel": 0.005680185759185809,
+    "amp_ratio": 0.9985275387772223
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.0064697005875745004,
+    "phase_periods": 0.0024709927075183967,
+    "maxdiff_rel": 0.010872807170419847,
+    "amp_ratio": 1.0002986940917287
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.002740454091528237,
+    "phase_periods": 0.0017748984396033882,
+    "maxdiff_rel": 0.007451815037405551,
+    "amp_ratio": 0.9998731787242516
+   }
+  ],
+  "worst_envelope": 0.0064697005875745004,
+  "worst_phase": 0.0024709927075183967
+ },
+ "total, 62 orders": {
+  "label": "total: round A0 62 orders vs 3D",
+  "rows": [
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.0010467764270299768,
+    "phase_periods": 0.00020347789286150958,
+    "maxdiff_rel": 0.001159469503112378,
+    "amp_ratio": 1.0006388334425138
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.00273064019706895,
+    "phase_periods": 0.0009823545854721275,
+    "maxdiff_rel": 0.005935975076510736,
+    "amp_ratio": 1.0017534178036867
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.0016070628644492915,
+    "phase_periods": 0.00028596044447285493,
+    "maxdiff_rel": 0.001837670511633452,
+    "amp_ratio": 0.9994183759732818
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.0031511808721141417,
+    "phase_periods": 0.0005361756353254816,
+    "maxdiff_rel": 0.003722841222652629,
+    "amp_ratio": 0.9983070964178489
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.0011262510396666033,
+    "phase_periods": 0.00019826020608190327,
+    "maxdiff_rel": 0.0016212453526104592,
+    "amp_ratio": 1.0000105886274766
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.0017040074844414186,
+    "phase_periods": 0.000255069519998302,
+    "maxdiff_rel": 0.0016828681603675629,
+    "amp_ratio": 1.0009438618886675
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.0019263953271063956,
+    "phase_periods": 0.00030057077028775676,
+    "maxdiff_rel": 0.0022668958842850524,
+    "amp_ratio": 1.0003639496791352
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.0022427996703877485,
+    "phase_periods": 0.000616342443841435,
+    "maxdiff_rel": 0.004782240120110625,
+    "amp_ratio": 0.9985610025877913
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.0015490412451742454,
+    "phase_periods": 0.00033846955008291307,
+    "maxdiff_rel": 0.002002558795285394,
+    "amp_ratio": 0.9998841423772855
+   },
+   {
+    "frequency_hz": 100000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.004997110221123394,
+    "phase_periods": 0.0009812849888619472,
+    "maxdiff_rel": 0.005374813135559822,
+    "amp_ratio": 1.0031796228397925
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.00024813882997688395,
+    "phase_periods": 0.00010902442479914626,
+    "maxdiff_rel": 0.0006299858234690002,
+    "amp_ratio": 0.99989646308314
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.0007815436995830487,
+    "phase_periods": 0.00020160465289897165,
+    "maxdiff_rel": 0.001574324210597824,
+    "amp_ratio": 0.9991972482188495
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.00033613578809562873,
+    "phase_periods": 5.5087926191689495e-05,
+    "maxdiff_rel": 0.00036032814245186376,
+    "amp_ratio": 0.9998584296668196
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.0007282259716058442,
+    "phase_periods": 0.00012462696959969073,
+    "maxdiff_rel": 0.0007933461852832469,
+    "amp_ratio": 1.000349488800234
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.0005737108450793783,
+    "phase_periods": 0.0001691485412336822,
+    "maxdiff_rel": 0.0011463294243584054,
+    "amp_ratio": 0.9998907476876966
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.00041878052252360056,
+    "phase_periods": 7.25426841024531e-05,
+    "maxdiff_rel": 0.00035303674320248,
+    "amp_ratio": 1.0000303567889612
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.00023840943788588112,
+    "phase_periods": 4.214094329700145e-05,
+    "maxdiff_rel": 0.00024234339526403085,
+    "amp_ratio": 1.0000655650454153
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.000878012248698373,
+    "phase_periods": 0.0002972549699897506,
+    "maxdiff_rel": 0.0025281493007308182,
+    "amp_ratio": 1.0002710965946149
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.0006528069496580425,
+    "phase_periods": 9.051691479626707e-05,
+    "maxdiff_rel": 0.0006378575004346988,
+    "amp_ratio": 0.999572628132968
+   },
+   {
+    "frequency_hz": 150000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.0011034825562580282,
+    "phase_periods": 0.000376683194032712,
+    "maxdiff_rel": 0.0023564672576815893,
+    "amp_ratio": 1.000216944080608
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.0008852996859276028,
+    "phase_periods": 0.000308782072295109,
+    "maxdiff_rel": 0.0013661526413444747,
+    "amp_ratio": 0.9997202727979058
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.0011904443671127412,
+    "phase_periods": 0.0002681562828152268,
+    "maxdiff_rel": 0.001865553833572421,
+    "amp_ratio": 1.0010541735224696
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.0002387729793818355,
+    "phase_periods": 3.8254651148901064e-05,
+    "maxdiff_rel": 0.0002570868328337561,
+    "amp_ratio": 0.999995793687189
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.000627372265651506,
+    "phase_periods": 0.00014772076217191236,
+    "maxdiff_rel": 0.0007559764881177424,
+    "amp_ratio": 1.0002738690127162
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.0005217525218409224,
+    "phase_periods": 0.0002641982579936884,
+    "maxdiff_rel": 0.001209855436399934,
+    "amp_ratio": 0.999772067678084
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.0002996439925986712,
+    "phase_periods": 5.2269415336977536e-05,
+    "maxdiff_rel": 0.00032970740799348556,
+    "amp_ratio": 1.0000878907838284
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.0002613298173561666,
+    "phase_periods": 4.305412613195451e-05,
+    "maxdiff_rel": 0.0002841224547289073,
+    "amp_ratio": 0.9999220358147741
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.0006120652434094108,
+    "phase_periods": 0.00026470029818109346,
+    "maxdiff_rel": 0.0016651398818400334,
+    "amp_ratio": 1.0003303272148787
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.0006493132019756001,
+    "phase_periods": 0.00011499374881576755,
+    "maxdiff_rel": 0.0007624236583039781,
+    "amp_ratio": 0.9998328741592574
+   },
+   {
+    "frequency_hz": 200000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.001344751933209469,
+    "phase_periods": 0.0008974493487292936,
+    "maxdiff_rel": 0.0041495552408693836,
+    "amp_ratio": 1.000145189397588
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.0007379385680248766,
+    "phase_periods": 0.00036548488505347323,
+    "maxdiff_rel": 0.0021335587540709227,
+    "amp_ratio": 1.000721006546463
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.0017006699409318903,
+    "phase_periods": 0.0006496653560560088,
+    "maxdiff_rel": 0.003931074164560692,
+    "amp_ratio": 0.9989471516026079
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.0002256880893583724,
+    "phase_periods": 6.542088422111287e-05,
+    "maxdiff_rel": 0.00030340011508183144,
+    "amp_ratio": 1.0000704511787037
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.0004637129106832008,
+    "phase_periods": 0.00011856002631910663,
+    "maxdiff_rel": 0.0006843500671729906,
+    "amp_ratio": 1.0002003080334094
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.0006428705571276691,
+    "phase_periods": 0.00027963202548823206,
+    "maxdiff_rel": 0.0015576082220983844,
+    "amp_ratio": 0.9996411327320213
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.00026249416508252485,
+    "phase_periods": 5.290676028646171e-05,
+    "maxdiff_rel": 0.0002480468710945765,
+    "amp_ratio": 1.000016827475474
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.00023439832017836172,
+    "phase_periods": 3.953170033996009e-05,
+    "maxdiff_rel": 0.00020839586769849232,
+    "amp_ratio": 0.9998981092509147
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.0003059812800932707,
+    "phase_periods": 0.000305101710441353,
+    "maxdiff_rel": 0.0017998521907530154,
+    "amp_ratio": 0.9998617228160047
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.0004015008208708222,
+    "phase_periods": 0.0003748177026690165,
+    "maxdiff_rel": 0.0016333456449723674,
+    "amp_ratio": 1.0001469242765393
+   },
+   {
+    "frequency_hz": 250000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.000967099954079687,
+    "phase_periods": 0.0009625201669681842,
+    "maxdiff_rel": 0.004267335040760319,
+    "amp_ratio": 1.0007533764847953
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.0013964910028810144,
+    "phase_periods": 0.00033474333353156557,
+    "maxdiff_rel": 0.002237045194797626,
+    "amp_ratio": 1.0008454095158414
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.0010040629529163188,
+    "phase_periods": 0.0005087211223264239,
+    "maxdiff_rel": 0.0037204018072081544,
+    "amp_ratio": 0.999053650419127
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.00021946631454963634,
+    "phase_periods": 6.214792160491846e-05,
+    "maxdiff_rel": 0.00033971157514915945,
+    "amp_ratio": 1.0001455626178808
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.000524762008084902,
+    "phase_periods": 0.00012560737164812655,
+    "maxdiff_rel": 0.0006995783659804205,
+    "amp_ratio": 1.000130138384624
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.0005879022531631112,
+    "phase_periods": 0.0004043825563085786,
+    "maxdiff_rel": 0.002245118417640712,
+    "amp_ratio": 0.9997264569208385
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.0003093699941328928,
+    "phase_periods": 6.121004168379917e-05,
+    "maxdiff_rel": 0.00027121295827360793,
+    "amp_ratio": 1.0000383702911555
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.00018890996188887827,
+    "phase_periods": 4.723463114394419e-05,
+    "maxdiff_rel": 0.00023312363856532528,
+    "amp_ratio": 0.9999568051218665
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.0005202466210818471,
+    "phase_periods": 0.0003299697315114231,
+    "maxdiff_rel": 0.00192707384632342,
+    "amp_ratio": 0.9998312677637724
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.0010203354151506689,
+    "phase_periods": 0.0003407465355668684,
+    "maxdiff_rel": 0.0016676607534215548,
+    "amp_ratio": 1.0008272034351178
+   },
+   {
+    "frequency_hz": 300000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.0012717519816976784,
+    "phase_periods": 0.0008034608334043481,
+    "maxdiff_rel": 0.003954159423775421,
+    "amp_ratio": 0.9994751582700431
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P1",
+    "component": "x",
+    "envelope_relative": 0.0015102430375780313,
+    "phase_periods": 0.0004895479413813442,
+    "maxdiff_rel": 0.0027762417224295737,
+    "amp_ratio": 1.0012659783180464
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P1",
+    "component": "z",
+    "envelope_relative": 0.003570947128036301,
+    "phase_periods": 0.0008356216559620355,
+    "maxdiff_rel": 0.005755667493382025,
+    "amp_ratio": 0.9995341263966121
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P2",
+    "component": "x",
+    "envelope_relative": 0.00032472850425116403,
+    "phase_periods": 0.0001418756753406735,
+    "maxdiff_rel": 0.0005206086446266579,
+    "amp_ratio": 1.0002127843332
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P2",
+    "component": "y",
+    "envelope_relative": 0.000669869137395896,
+    "phase_periods": 0.00012904811333748733,
+    "maxdiff_rel": 0.000717823211156538,
+    "amp_ratio": 1.0000576866830175
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P2",
+    "component": "z",
+    "envelope_relative": 0.0008537705449372297,
+    "phase_periods": 0.00031773347593932636,
+    "maxdiff_rel": 0.0020688772642306016,
+    "amp_ratio": 1.0000713039184566
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P3",
+    "component": "x",
+    "envelope_relative": 0.00031974041069423236,
+    "phase_periods": 8.040412679548538e-05,
+    "maxdiff_rel": 0.0003516373140059772,
+    "amp_ratio": 1.0000645469403646
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P3",
+    "component": "y",
+    "envelope_relative": 0.0005480956081661227,
+    "phase_periods": 8.750357714092756e-05,
+    "maxdiff_rel": 0.0005970415097369963,
+    "amp_ratio": 0.9999941085885088
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P3",
+    "component": "z",
+    "envelope_relative": 0.0009958721380196472,
+    "phase_periods": 0.0004771053928146237,
+    "maxdiff_rel": 0.0018631609511971764,
+    "amp_ratio": 1.0000625760534938
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P4",
+    "component": "x",
+    "envelope_relative": 0.002600459350662387,
+    "phase_periods": 0.0009284818560046739,
+    "maxdiff_rel": 0.0026962188803242083,
+    "amp_ratio": 1.0009203523780863
+   },
+   {
+    "frequency_hz": 400000.0,
+    "receiver": "P4",
+    "component": "z",
+    "envelope_relative": 0.002106615409652324,
+    "phase_periods": 0.0014945918106259734,
+    "maxdiff_rel": 0.0063928548163143155,
+    "amp_ratio": 1.0007471179755025
+   }
+  ],
+  "worst_envelope": 0.004997110221123394,
+  "worst_phase": 0.0014945918106259734
+ }
+}
