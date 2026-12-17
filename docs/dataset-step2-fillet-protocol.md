@@ -144,3 +144,40 @@ Run only if each run fits in 15 min; runs may be split into order ranges, each �
 5. Cost.
 6. Check 3, if the measured run times allow.
 7. Projection, then the report.
+
+## Addendum 1: mode sign convention and solver acceptance
+
+Written after the check 1 runs and the first analysis, before any re-analysis. No limit or criterion changes.
+
+### 1. Mode sign convention (analysis)
+
+**Finding.** The first check 1 analysis gave L1 an extrapolated error of 200% on 51 of 1066 judged far-field entries.
+- Every one is an exact sign flip: L1 = −L2 to 5 digits.
+- They occur almost only at 250 kHz, and only in the A0-cross entries (S0↔A0, A0↔SH0).
+
+**Cause.** `aw.ModeSet` phases each mode so that its largest |in-plane| node value is real positive (`traxis/axisym_waves.py:72`).
+- For A0 the top-surface and bottom-surface u_r values are a near-tie.
+- On a different thickness mesh the tie can break the other way, which flips the sign of the mode.
+- The fillet levels have different far-field thickness meshes (6/9/13 layers), so L1's A0 at 250 kHz has the opposite sign to L2/L3.
+- This is a coefficient convention, not physics.
+
+**Fix (analysis only).** Every level's coefficients are compared in ONE mesh-independent convention: each mode's in-plane displacement at the top surface z = T is real positive.
+- The factors c are computed from the same Bloch cells and `ModeSet` the split used.
+- The coefficients are re-referenced as T'_ij = c_i·T_ij/c_j (`mode_conv`, used by `collect`).
+- Measured |Im c| ≤ 1.1e-6, so c = ±1.
+- This is applied to fillet and sharp levels alike.
+- Quantity (b), physical receiver displacements, is unaffected.
+- The stored-convention result is reported alongside.
+
+**Consequence for other work (reported, not changed here).** Any comparison of table coefficients between meshes with different thickness nodes can show the same flips. This includes the table queue's C2 check, nominal vs refined. The production tables at one mesh are internally consistent.
+
+### 2. Solver acceptance (study only)
+
+Some L2/L3 solves at 50 kHz for orders n ≥ 13 stalled at relative residual 1–3e-10, above `RES_TOL` = 1e-10. The PARDISO fallbacks then ran out of memory or hit the swap stop.
+
+The study solver now proceeds in this order:
+1. up to 3 steps of iterative refinement with the same factorisation;
+2. if the residual is still above `RES_TOL`, it accepts the solve only if the normwise backward error ‖r‖/(‖A‖_∞‖x‖ + ‖f‖) ≤ 1e-13, and prints every such solve as a FLAG;
+3. otherwise it uses the existing fallbacks, or raises.
+
+All flagged solves had backward error ≤ 1.2e-17, i.e. machine-level. `traxis.axisym_fd` and `RES_TOL` are unchanged.

@@ -3,7 +3,7 @@ Protocol: docs/dataset-step2-fillet-protocol.md (committed before any run). Rese
 the 3D solver is not touched.
 
 python -m examples.dataset_step2_fillet unit                                   # step 0: element / mesh verification
-python -m examples.dataset_step2_fillet run fillet|sharp D d level [W T]       # orders 0..N_max at the 10 study frequencies
+python -m examples.dataset_step2_fillet run fillet|sharp D d level [W T [n0 n1]]   # orders 0..N_max (or n0..n1) at the 10 study frequencies
 python -m examples.dataset_step2_fillet check1 D d                             # convergence (fillet levels 1-3)
 python -m examples.dataset_step2_fillet check2 D d                             # rounded vs sharp (information)
 python -m examples.dataset_step2_fillet cost level [W T]                       # one table order (n = 8), all 404 bins
@@ -34,6 +34,50 @@ from examples.dataset_step2_tables import H, LAYER, fit_nodes, geometry, sources
 from traxis import axisym_fd as fd, axisym_harmonic as ax, axisym_waves as aw
 
 RHO_F = .25e-3                  # fillet radius (ASSUMPTION)
+REFINE_STEPS = 3                # iterative refinement steps with the same factorisation (fillet study solver)
+BACKWARD_TOL = 1e-13           # acceptance of a solve that stays above RES_TOL after refinement and fallbacks (flagged)
+REFINED = [0, 0]                # (total refinement steps, most steps for one solve) in this process (not added to fd.STATS: worker STATS snapshots)
+
+
+def solve_refined(system, omegas, dt, load_full, gather, *, check_residual=True, solver=None):
+    """traxis.axisym_fd.solve (PARDISO path) plus up to REFINE_STEPS steps of iterative refinement with the same
+    factorisation before the existing fallbacks; RES_TOL unchanged. Installed (fd.solve = solve_refined) only in processes
+    that import this module (the fillet study's main process and its pool workers)."""
+    from traxis import pardiso_mkl as pm
+    if (solver or fd.SOLVER) != 'pardiso': return _solve_orig(system, omegas, dt, load_full, gather, check_residual=check_residual, solver=solver)
+    f = system.reduce_load(load_full).astype(complex); g = np.asarray(gather); red = system.red[g]; coef = system.coef[g]
+    use = red >= 0; out = np.zeros((len(omegas), len(g))+f.shape[1:], complex); res = 0.; nf = max(np.linalg.norm(f), 1e-300)
+    P = getattr(system, '_pardiso', None)
+    if P is None: P = pm.Pardiso(system.K); system._pardiso = P
+    for i, w in enumerate(omegas):
+        d = fd.shift(system, w, dt); P.factor(d); x = P.solve(f); r = fd._residual(system, d, x, f, nf); steps = 0
+        while r > .1*fd.RES_TOL and steps < REFINE_STEPS:
+            dx = d[:, None]*x if x.ndim == 2 else d*x; x = x+P.solve(f-(system.K@x+dx)); r = fd._residual(system, d, x, f, nf); steps += 1
+        REFINED[0] += steps; REFINED[1] = max(REFINED[1], steps)
+        eta = None
+        if r > fd.RES_TOL:          # rounding floor? normwise backward error after refinement (study only; RES_TOL unchanged)
+            if not hasattr(system, '_anorm'): system._anorm = float(abs(system.K).sum(axis=1).max())
+            dx = d[:, None]*x if x.ndim == 2 else d*x
+            eta = float(np.linalg.norm(system.K@x+dx-f)/((system._anorm+float(abs(d).max()))*np.linalg.norm(x)+nf))
+            if eta <= BACKWARD_TOL:
+                print(f'FLAG n={system.n} defect={system.defect} f={w.real/2/np.pi:.1f} Hz residual {r:.2e} backward error {eta:.2e} (after refinement)', flush=True)
+                res = max(res, r); out[i][use] = (coef[use]*x[red[use]].T).T; continue
+        if r > fd.RES_TOL:
+            Q = pm.Pardiso(system.K, mtype=13); Q.factor(d); x = Q.solve(f); Q.release(); r = fd._residual(system, d, x, f, nf); fd.STATS['pardiso_mtype13'] += 1
+        if r > fd.RES_TOL:
+            x, r = fd._superlu(system, w, dt, f, nf); fd.STATS['superlu_fallback'] += 1
+        if r > fd.RES_TOL:          # rounding floor: accept on the normwise backward error, flagged (study only; RES_TOL unchanged)
+            if not hasattr(system, '_anorm'): system._anorm = float(abs(system.K).sum(axis=1).max())
+            dx = d[:, None]*x if x.ndim == 2 else d*x; an = system._anorm+float(abs(d).max())
+            eta = float(np.linalg.norm(system.K@x+dx-f)/(an*np.linalg.norm(x)+nf))
+            if eta > BACKWARD_TOL: raise ArithmeticError(f'residual {r:.1e}, backward error {eta:.1e} at omega {w}')
+            print(f'FLAG n={system.n} defect={system.defect} f={w.real/2/np.pi:.1f} Hz residual {r:.2e} backward error {eta:.2e}', flush=True)
+        res = max(res, r); out[i][use] = (coef[use]*x[red[use]].T).T
+    return out, res
+
+
+_solve_orig = fd.solve; fd.solve = solve_refined
+
 LB = .8e-3                      # blending length of the fillet map
 RATIO = 2.                      # geometric growth of the graded layers
 LEVELS = (1, 2, 3)              # k = 1, 2, 4 elements per half arc
@@ -242,13 +286,34 @@ def run(kind, D, d, level, argv, orders=None):
 
 
 # -------------------------------------------------------------------------------------------------- analysis
-def collect(kind, D, d, level, rho=RHO_F):
-    """T1 (orders, nf, 5, 5) and the check (b) scattered receiver field (nf, 4, 3) summed over orders 0..20."""
+def mode_conv(kind, D, d, level, rho=RHO_F, T=T_PLATE):
+    """Unit factors c (nf, 5) taking each level's modes to ONE mesh-independent convention: in-plane displacement at the
+    top surface (z = T) real positive. aw.ModeSet phases a mode by its largest |in-plane| node; for A0 the top and bottom
+    surface values are a near-tie, so different thickness meshes can pick opposite signs (a convention flip, not physics).
+    T in the top-surface convention: T'_ij = c_i T_ij / c_j. Cached in FDIR."""
+    path = FDIR/f'conv_{tag(kind, D, d, level, rho)}.npy'
+    if path.exists(): return np.load(path)
+    m = study_mesh(kind, D, d, level, rho, T); hp = H if kind == 'fillet' else sharp_edges(D, d, level, T)[8]
+    cells = {k: aw.cell(5, hp, m.z_edges, m.lam, m.mu, m.rho, k) for k in ('lamb', 'sh')}; c = np.full((len(FREQS_C), 5), np.nan+0j)
+    for i, f in enumerate(FREQS_C):
+        ms = aw.ModeSet(cells, hp, float(f), DT_FIX)
+        for j, lab in enumerate(ms.labels):
+            if lab in LAB:
+                u = ms.prof[j][-1, 0 if ms.kind[j] == 'lamb' else 1]; c[i, LAB.index(lab)] = u/abs(u)
+    np.save(path, c); return c
+
+
+def collect(kind, D, d, level, rho=RHO_F, conv=True):
+    """T1 (orders, nf, 5, 5) and the check (b) scattered receiver field (nf, 4, 3) summed over orders 0..20.
+    conv=True: T1 in the top-surface mode convention (mode_conv); conv=False: as stored (aw.ModeSet convention)."""
     fdir = FDIR/tag(kind, D, d, level, rho); N = n_max(D); T1 = []; S = 0.
     for n in range(N+1):
         z = np.load(fdir/f'n{n}.npz'); T1.append(z['T1'][:len(FREQS_C)])
         if n < B_ORDERS: S = S+(z['rec_d']-z['rec_h'])
-    return np.array(T1), S
+    T1 = np.array(T1)
+    if conv:
+        c = np.where(np.isfinite(c := mode_conv(kind, D, d, level, rho)), c, 1.); T1 = T1*c[None, :, :, None]/c[None, :, None, :]
+    return T1, S
 
 
 def judged(Eref, axis_f):
@@ -383,7 +448,7 @@ def section_integral(R, dd, rho, rmax, T):
 if __name__ == '__main__':
     cmd = sys.argv[1]; a = sys.argv[2:]
     if cmd == 'unit': unit()
-    elif cmd == 'run': run(a[0], float(a[1]), float(a[2]), int(a[3]), a[4:])
+    elif cmd == 'run': run(a[0], float(a[1]), float(a[2]), int(a[3]), a[4:6], list(range(int(a[6]), int(a[7])+1)) if len(a) > 7 else None)
     elif cmd == 'check1': check1(float(a[0]), float(a[1]))
     elif cmd == 'check2': check2(float(a[0]), float(a[1]))
     elif cmd == 'cost': cost(int(a[0]), a[1:])
