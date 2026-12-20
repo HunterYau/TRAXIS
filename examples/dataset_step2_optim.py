@@ -364,6 +364,22 @@ def o3r():
     fl.jdump(RES/'o3_radius.json', out); return out
 
 
+def cost_after(kind='fillet', level=1, W=6, Tn=2, D=30, d=1.5, n=8):
+    """404-bin order n with the O2b residual (new label; the fillet-study cost record is left untouched); T1/T2/receivers
+    compared bitwise with the fillet-study cost order (same layout)."""
+    pool = fd.Pool(W, 'pardiso', Tn); sh = fl.StudyShape(kind, D, d, level, pool, freqs=fl.BINS, label='_cost404_o2b'); cl = fl.clamp_radii(D, d, [n])
+    p = sh.fdir/f'n{n}.npz'; t0 = time.perf_counter()
+    try:
+        sh.run_order(n, cl[n])
+    finally:
+        pool.close()
+    wall = time.perf_counter()-t0; z = np.load(p); ref = np.load(fl.FDIR/(fl.tag(kind, D, d, level)+'_cost404')/f'n{n}.npz')
+    same = all(np.array_equal(np.nan_to_num(z[k]), np.nan_to_num(ref[k])) for k in ('T1', 'T2', 'rec_h', 'rec_d'))
+    out = dict(kind=kind, level=level, shape=f'{D:g} x {d:g}', order=n, workers=W, threads=Tn, order_wall_s=wall, bit_identical_to_fillet_cost_order=same,
+               before_s=json.loads((fl.DOCS/'fillet'/f'cost_L{level}.json').read_text())['order_wall_s'] if kind == 'fillet' else None)
+    fl.jdump(RES/f'cost_after_{kind}_L{level}.json', out); print(out, flush=True); return out
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[0] == 'v1': v1(*(float(x) for x in a[1:3]), int(a[3]), 4, 3, *a[4:5])
@@ -374,4 +390,5 @@ if __name__ == '__main__':
     elif a[0] == 'o3f_off': o3f_offgrid(tuple(int(x) for x in a[1:]) or (0,))
     elif a[0] == 'o3r_run': o3r_run()
     elif a[0] == 'o3r': o3r()
+    elif a[0] == 'cost_after': cost_after()
     elif a[0] == 'v2': v2(*(float(x) for x in a[1:3]), int(a[3]), *a[4:6])

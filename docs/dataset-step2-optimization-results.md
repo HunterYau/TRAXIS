@@ -126,7 +126,7 @@ The main process adds 1.2 s of shape set-up per shape, 0.5 s of load assembly pe
 - Against global fillet L1 (282 s) that is ×6.3.
 - The O2b part is bit-identical. The 12 × 1 part changes rounding as reported in O2.
 
-## O3. Interpolation (interim: analysis complete, write-up and final report pending)
+## O3. Interpolation
 
 All runs use the O1 local L2 mesh at 30 × 1.5, with T1 in the top-surface convention. The smallest |u_top| / max|u| is 0.72 for S0 and 1.0 for A0 and SH0, so the convention never flips. Judged entries follow the check-1 floor (addendum 4).
 
@@ -152,4 +152,63 @@ All runs use the O1 local L2 mesh at 30 × 1.5, with T1 in the top-surface conve
 
 The median errors are 1e-3 to 1e-2 %. The failures concentrate near 450 kHz, where the rounded-vs-sharp difference was largest in the fillet study and the entries change by up to 28× over 0.125–0.375 mm. **Radius interpolation is rejected.**
 
-**Still pending:** the O3 write-up details, O4 (GPU/distributed estimates), the final report, and the backup to E:.
+
+**Deviation in O3.** The judged-entry floor follows addendum 4 (the check-1 rule). The per-order floor of addendum 3 judged rounding-noise orders. Its output is kept as `o3_freq_heldout_bins_per_order_floor.json`.
+
+**Verdicts.**
+- **Frequency interpolation:** AAA from every 3rd, 4th or 5th bin PASSES on 30 × 1.5 local L2. Cubic splines are REJECTED.
+- **Fillet-radius interpolation:** REJECTED.
+- **AAA is not adopted for production yet:**
+  - it is validated on one shape and mesh;
+  - its m = 2 failure shows a sampling-dependent break-down;
+  - production would need a per-table guard: direct solves at a few held-out bins per order, with a fallback to direct solves on failure.
+
+## O4. GPU and distributed computing (estimates only; nothing implemented)
+
+**Measured basis** (MKL PARDISO, 12 threads, order 8, 30 × 1.5):
+
+| Mesh | Reduced DOFs | nnz(K) | nnz(L) | GFLOP per factorization | Factorization | Solve (6 RHS) | 404-bin order (both fields) |
+|---|---|---|---|---|---|---|---|
+| Local L2 | 75,165 | 4.0 M | 7.4 M | 2.7 | 0.039 s | 0.035 s | 44.6 s (12 × 1) |
+| Global fillet L1 | 196,365 | 10.6 M | 23.3 M (373 MB) | 13.2 | 0.130 s | 0.101 s | **242 s** (6 × 2, after O2b; was 282 s; bit-identical) |
+| Nominal sharp | 69,225 | 3.6 M | 6.9 M | 2.5 | 0.036 s | 0.033 s | |
+
+**Work and throughput.**
+- One global-L1 order is about 12.5 TFLOP: 808 factorizations plus the solves.
+- All 9 fillet tables at L1 (264 orders) are about 3.3 PFLOP.
+- The local CPU sustains about 52 GFLOP/s on this workload.
+
+| Option | Runtime (all-L1 fillet tables, now 16–18 h locally) | Memory | Cost | Complexity | Assessment |
+|---|---|---|---|---|---|
+| **RTX 3060 Ti, GPU sparse direct (cuDSS, complex symmetric)** | FP64 peak about 0.25 TFLOPS. Sparse fronts of a 2-D problem reach perhaps 20–40 % of it, i.e. 50–100 GFLOP/s, so **×1–2** (×2–3 with the CPU running in parallel) | factor 373 MB, fits 8 GB | none | new solver backend and its validation (rounding differs, as in O2), about 1–2 days | **not a clear win** (FP64-starved consumer GPU) |
+| **H200 (cuDSS, batched frequencies)** | FP64 about 30 TFLOPS (60 with tensor cores), but small 2-D fronts and launch overhead keep efficiency low. Estimate 8–30 ms per factor+solve, so 7–25 s per order (**×10–30**) and **0.5–2 h** for all 9 tables | fits easily | GPU hours × the pod's hourly rate (**must be rechecked**), plus 1–2 h of pod time for setup and validation | as above, plus Linux deployment, data transfer and a GPU-vs-CPU acceptance check; about 2–3 days | **large wall-time win, but uncertain** (efficiency unmeasured) |
+| **Distributed CPU** (cloud cores, one (shape, order) per job) | about 210 core-hours, so ~1–2 h wall on 100–200 cores | 1–2 GB per job | about 210 core-hours × the provider's per-core price (unverified) | packaging MKL PARDISO on Linux, a job splitter and a merge; results differ by rounding; about 1 day | moderate win in wall time, low risk |
+| Already-validated local optimizations | 16.2 h (below) | fits | none | done | baseline |
+
+**Verdict.** No option is a "big, clear win" that justifies implementation now.
+- The table set finishes locally in about 16–18 h, i.e. overnight.
+- The H200 route could shorten it to about 1–2 h, but its efficiency is unmeasured, and it needs a new solver backend, cloud approval and a pod price check.
+- The cheaper lever is validating AAA frequency interpolation per shape, which could cut the local time by about 3×.
+- **Nothing is implemented; asking first.**
+
+**3D slab (estimate only).** Local corner refinement would also apply to the 3-D fillet check (b).
+- The fine layers sit only in a ring around the recess wall, about 94 mm × 1.5 mm in plan. DOFs stay near the 28 M of the nominal thick-frame slab, against about 80 M for global layers.
+- The explicit stable dt is still set by the fillet elements, at about 1.8–2.6 ns (110–140 k steps).
+- Estimate: about 29–31 M DOFs and 6 GB of device memory, i.e. **about 20–25 min per field on the RTX 3060 Ti, if it fits**. This is unverified.
+- It needs 3-D conforming hexahedral transitions, which is substantial builder work. V1 shows such transitions reflect at the level of the coarse mesh's own dispersion error.
+- The global-layer route remains H200-only (fillet results: ≈ 80 M DOFs, 1.5–3 h).
+
+## Updated projections (local CPU, i7-12700F, 16 GB)
+
+The O2b residual (−14 % measured on global L1, bit-identical) is applied everywhere. The 30 × 1.5 table uses the validated local L2 mesh at 12 × 1 (44.6 s × 29 orders). Every other shape keeps the global fillet meshes at 6 × 2, because local refinement is not validated for them.
+
+| Scenario | Before (fillet study) | Now |
+|---|---|---|
+| Nine fillet tables, all L1 | 74,561 s = 20.7 h | 64,030 s → with local 30 × 1.5: **58,300 s = 16.2 h** |
+| Nine fillet tables, 20 × d at L2 (check-3 rule) | ≈ 83,400 s = 23.2 h | **≈ 65,900 s = 18.3 h** |
+| Nine fillet tables, all L2 | 31–39 h | ≈ 27–33 h (×0.86, not measured at L2) |
+| Nominal sharp tables (v5) | 14,487 s = 4.0 h | ≈ 3.0 h at 12 × 1 (×0.75 measured on the similar-size local mesh; not measured on the nominal mesh) |
+| *If* AAA m = 4 with a 1-in-16 guard were validated for all shapes | — | about ×0.32, so **≈ 5.2 h** (all-L1 scenario); not adopted |
+| Table convergence check (10-frequency, 3-level pair 20 × 0.75 + 40 × 2) | 1.5 h, **already run (check 3)** | ≈ 1.3 h if repeated (×0.86) |
+
+The per-shape global-L1 table times scale from the measured 242 s order by nnz (`projection_L1.json` × 0.859).
