@@ -125,3 +125,31 @@ The main process adds 1.2 s of shape set-up per shape, 0.5 s of load assembly pe
 **Combined O2 + O2b** on the local L2 mesh: 404-bin order **44.6 s** at 12 × 1, against 59.7 s (6 × 2, before), i.e. ×1.34.
 - Against global fillet L1 (282 s) that is ×6.3.
 - The O2b part is bit-identical. The 12 × 1 part changes rounding as reported in O2.
+
+## O3. Interpolation (interim: analysis complete, write-up and final report pending)
+
+All runs use the O1 local L2 mesh at 30 × 1.5, with T1 in the top-surface convention. The smallest |u_top| / max|u| is 0.72 for S0 and 1.0 for A0 and SH0, so the convention never flips. Judged entries follow the check-1 floor (addendum 4).
+
+**Frequency interpolation.** The dense direct data are 404 bins × orders 0–27 at 12 × 1.
+- Held-out points: all bins not used to build the interpolant, for coarse-grid offsets 0–2, plus 12 off-grid direct solves at the sharpest features.
+
+| Scheme | m = 2 | m = 3 | m = 4 | m = 5 | m = 6 |
+|---|---|---|---|---|---|
+| Cubic spline | **FAIL** (3.4 %) | **FAIL** (35 %) | **FAIL** (110 %) | **FAIL** | **FAIL** |
+| AAA | **FAIL** (0.67 % held-out; 0.61 % at offset 1) | PASS (≤ 0.077 %, off-grid ≤ 0.025 %) | PASS (≤ 0.089 %, off-grid ≤ 0.023 %) | PASS (≤ 0.118 %, off-grid ≤ 0.092 %) | **FAIL** (up to 8.5 %) |
+
+- AAA passes at m = 3–5 on every held-out point. The verdict for AAA at m = 4 is PASS on this shape.
+- The m = 2 failure, where more data gave a worse fit, shows the rational fit is not robust. Production use would need a per-table guard (direct spot checks) and validation on other shapes.
+
+**Fillet-radius interpolation.** Fixed grid, 5 radii, orders 0–27, 10 study frequencies.
+- The healthy solve is shared, and its reuse is bit-identical (checked at n = 5).
+
+| Interpolant | Held-out radius | Worst | Entries over 0.3 % / judged | Worst at | Verdict |
+|---|---|---|---|---|---|
+| R-cubic | 0.25 mm | 3.66 % | 7 / 1066 | n = 1, 450 kHz, S0/A0 | **REJECTED** |
+| R-quad | 0.1875 mm | 4.69 % | 71 / 1071 | n = 1, 450 kHz, S0/A0 | **REJECTED** |
+| R-quad | 0.3125 mm | 45.2 % | 64 / 1062 | n = 1, 450 kHz, S0/S0 | **REJECTED** |
+
+The median errors are 1e-3 to 1e-2 %. The failures concentrate near 450 kHz, where the rounded-vs-sharp difference was largest in the fillet study and the entries change by up to 28× over 0.125–0.375 mm. **Radius interpolation is rejected.**
+
+**Still pending:** the O3 write-up details, O4 (GPU/distributed estimates), the final report, and the backup to E:.

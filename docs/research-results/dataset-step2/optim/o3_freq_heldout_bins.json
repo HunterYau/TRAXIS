@@ -1,0 +1,161 @@
+{
+ "convention_min_utop_over_umax": {
+  "S0": 0.7217562858548792,
+  "A0": 0.9999998985650511,
+  "SH0": 0.9999999999999833,
+  "A1": NaN,
+  "SH1": NaN
+ },
+ "schemes": {
+  "cubic_m2": {
+   "coarse_bins": 203,
+   "held_out_bins": 201,
+   "judged": 20043,
+   "not_interpolable": 0,
+   "worst_all": 0.04525882955549479,
+   "worst_ge50kHz": 0.04525882955549479,
+   "n_over_limit_all": 12,
+   "n_over_limit_ge50kHz": 10,
+   "worst_at": {
+    "order": 1,
+    "f_hz": 448888.8888888889,
+    "entry": [
+     "S0",
+     "S0"
+    ],
+    "rel_to_bin_max": 0.02397595496805168
+   },
+   "worst_at_resonances": 0.00045022350513412136,
+   "worst_at_minima": 0.04525882955549479,
+   "worst_at_resonances_ge50kHz": 0.00045022350513412136,
+   "worst_at_minima_ge50kHz": 0.04525882955549479,
+   "median": 1.3293158033505395e-05,
+   "passed_all_bins": false
+  },
+  "aaa_m2": {
+   "coarse_bins": 203,
+   "held_out_bins": 201,
+   "judged": 20043,
+   "not_interpolable": 0,
+   "worst_all": 0.0067103714213894985,
+   "worst_ge50kHz": 0.003626766715317744,
+   "n_over_limit_all": 2,
+   "n_over_limit_ge50kHz": 1,
+   "worst_at": {
+    "order": 0,
+    "f_hz": 33333.333333333336,
+    "entry": [
+     "S0",
+     "A0"
+    ],
+    "rel_to_bin_max": 0.11868703493448246
+   },
+   "worst_at_resonances": 0.0022222259296132986,
+   "worst_at_minima": 0.0007037392322849491,
+   "worst_at_resonances_ge50kHz": 0.00035973563855968465,
+   "worst_at_minima_ge50kHz": 0.0007037392322849491,
+   "median": 1.0750632413407678e-05,
+   "passed_all_bins": false
+  },
+  "cubic_m3": {
+   "coarse_bins": 136,
+   "held_out_bins": 268,
+   "judged": 26725,
+   "not_interpolable": 0,
+   "worst_all": 0.28424893777211524,
+   "worst_ge50kHz": 0.28424893777211524,
+   "n_over_limit_all": 148,
+   "n_over_limit_ge50kHz": 128,
+   "worst_at": {
+    "order": 1,
+    "f_hz": 448888.8888888889,
+    "entry": [
+     "S0",
+     "S0"
+    ],
+    "rel_to_bin_max": 0.02397595496805168
+   },
+   "worst_at_resonances": 0.0031685148041165623,
+   "worst_at_minima": 0.28424893777211524,
+   "worst_at_resonances_ge50kHz": 0.0031685148041165623,
+   "worst_at_minima_ge50kHz": 0.28424893777211524,
+   "median": 2.6442118358573216e-05,
+   "passed_all_bins": false
+  },
+  "aaa_m3": {
+   "coarse_bins": 136,
+   "held_out_bins": 268,
+   "judged": 26725,
+   "not_interpolable": 0,
+   "worst_all": 0.0009210643141167195,
+   "worst_ge50kHz": 0.00035128508132613805,
+   "n_over_limit_all": 0,
+   "n_over_limit_ge50kHz": 0,
+   "worst_at": {
+    "order": 0,
+    "f_hz": 22222.222222222223,
+    "entry": [
+     "S0",
+     "A0"
+    ],
+    "rel_to_bin_max": 0.025916291395221343
+   },
+   "worst_at_resonances": 0.0005017381873991855,
+   "worst_at_minima": 0.0006433230315912276,
+   "worst_at_resonances_ge50kHz": 0.0002497259996231344,
+   "worst_at_minima_ge50kHz": 0.00031826001901681894,
+   "median": 1.1802395449399912e-05,
+   "passed_all_bins": true
+  },
+  "cubic_m4": {
+   "coarse_bins": 102,
+   "held_out_bins": 302,
+   "judged": 30133,
+   "not_interpolable": 0,
+   "worst_all": 0.8044863823085664,
+   "worst_ge50kHz": 0.8044863823085664,
+   "n_over_limit_all": 641,
+   "n_over_limit_ge50kHz": 560,
+   "worst_at": {
+    "order": 1,
+    "f_hz": 448888.8888888889,
+    "entry": [
+     "S0",
+     "S0"
+    ],
+    "rel_to_bin_max": 0.02397595496805168
+   },
+   "worst_at_resonances": 0.01429055374386992,
+   "worst_at_minima": 0.8044863823085664,
+   "worst_at_resonances_ge50kHz": 0.01429055374386992,
+   "worst_at_minima_ge50kHz": 0.8044863823085664,
+   "median": 4.287868510365559e-05,
+   "passed_all_bins": false
+  },
+  "aaa_m4": {
+   "coarse_bins": 102,
+   "held_out_bins": 302,
+   "judged": 30133,
+   "not_interpolable": 0,
+   "worst_all": 0.0009229617101404547,
+   "worst_ge50kHz": 0.0004767191161931122,
+   "n_over_limit_all": 0,
+   "n_over_limit_ge50kHz": 0,
+   "worst_at": {
+    "order": 1,
+    "f_hz": 23333.333333333336,
+    "entry": [
+     "S0",
+     "SH0"
+    ],
+    "rel_to_bin_max": 0.08529906398119048
+   },
+   "worst_at_resonances": 0.00036576468204263263,
+   "worst_at_minima": 0.0005281061759716278,
+   "worst_at_resonances_ge50kHz": 0.0003216476763069472,
+   "worst_at_minima_ge50kHz": 0.0003384617484117573,
+   "median": 1.0636717852882424e-05,
+   "passed_all_bins": true
+  }
+ }
+}

@@ -168,3 +168,13 @@ Each must pass V1 (full set) first. The variant chosen then gets an independent 
 - **Radii:** 0.125, 0.1875, 0.25, 0.3125 and 0.375 mm, at the 10 study frequencies and orders 0–27.
 - **R-cubic:** Lagrange cubic through 0.125, 0.1875, 0.3125 and 0.375 mm; held out **0.25 mm**.
 - **R-quad:** Lagrange quadratic through 0.125, 0.25 and 0.375 mm; held out **0.1875 and 0.3125 mm**.
+
+## Addendum 4 (O3 judged-entry floor: check-1 rule, not per order)
+
+**What addendum 3 said and why it fails.** Addendum 3 set the floor per order and frequency. Applied to the dense data, it judged entries of orders whose whole coefficient set is rounding noise:
+- e.g. n = 27 at 22 kHz, about 1e-20 of the table;
+- this gave "errors" of 1e18–1e37 % in every scheme.
+
+That result is kept as `o3_freq_heldout_bins_per_order_floor.json`.
+
+**Rule now used.** The **check-1 rule** that addendum 3 meant to cite: an entry is judged if it is ≥ 1e-3 of the largest |T1| at the same frequency over all orders and entries (`fl.judged`, frequency axis). Nothing else changes.

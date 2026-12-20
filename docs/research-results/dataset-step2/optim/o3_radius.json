@@ -1,0 +1,56 @@
+{
+ "R-cubic@0.25mm": {
+  "held_out_mm": 0.25,
+  "judged": 1066,
+  "worst": 0.0365950381755799,
+  "median": 1.1824839939220516e-05,
+  "n_over": 7,
+  "worst_at": {
+   "order": 1,
+   "f_hz": 450000.0,
+   "entry": [
+    "S0",
+    "A0"
+   ]
+  },
+  "median_change_0p125_to_0p375": 0.06917552260977788,
+  "max_change": 15.843913329330503,
+  "passed": false
+ },
+ "R-quad@0.1875mm": {
+  "held_out_mm": 0.1875,
+  "judged": 1071,
+  "worst": 0.04694482685871523,
+  "median": 0.00010608357321876874,
+  "n_over": 71,
+  "worst_at": {
+   "order": 1,
+   "f_hz": 450000.0,
+   "entry": [
+    "S0",
+    "A0"
+   ]
+  },
+  "median_change_0p125_to_0p375": 0.06892233280296547,
+  "max_change": 6.0093101766908905,
+  "passed": false
+ },
+ "R-quad@0.3125mm": {
+  "held_out_mm": 0.3125,
+  "judged": 1062,
+  "worst": 0.4517305318658577,
+  "median": 8.927333404512776e-05,
+  "n_over": 64,
+  "worst_at": {
+   "order": 1,
+   "f_hz": 450000.0,
+   "entry": [
+    "S0",
+    "S0"
+   ]
+  },
+  "median_change_0p125_to_0p375": 0.06932218853244226,
+  "max_change": 28.087879620495805,
+  "passed": false
+ }
+}
