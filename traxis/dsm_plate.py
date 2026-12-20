@@ -47,13 +47,14 @@ def build_mesh(L, pzts, recesses=(), *, h=H, interface_z, T=TH):
     element} and recess_elements (all False until select_defect)."""
     from traxis import recess_slab, rim_patch
     g = _gll(); U, V = (x.ravel() for x in np.meshgrid(g, g, indexing='ij'))
-    n = int(round(L/h))
-    if abs(n*h-L) > 1e-12: raise ValueError('plate side must be a multiple of h')
+    Lx, Ly = (float(L), float(L)) if np.isscalar(L) else (float(L[0]), float(L[1]))      # rectangle: Stage 5 test plates
+    n, ny = int(round(Lx/h)), int(round(Ly/h))
+    if abs(n*h-Lx) > 1e-12 or abs(ny*h-Ly) > 1e-12: raise ValueError('plate sides must be multiples of h')
     quads, boxes, patches, recs = [], [], [], []
 
     def add(qs, c, P):
         lo, hi = np.asarray(c, float)-P, np.asarray(c, float)+P; boxes.append((lo, hi))
-        if lo.min() < -1e-12 or hi.max() > L+1e-12: raise ValueError('patch outside the plate')
+        if lo.min() < -1e-12 or hi[0] > Lx+1e-12 or hi[1] > Ly+1e-12: raise ValueError('patch outside the plate')
         quads.extend(qs)
     for k, c in pzts.items():
         p = dict(c=(float(c[0]), float(c[1])), R=RPZT, **PZT_PATCH); s = _aligned(p['c'], p['P'], h, k)
@@ -68,7 +69,7 @@ def build_mesh(L, pzts, recesses=(), *, h=H, interface_z, T=TH):
             if np.all(boxes[a][0] < boxes[b][1]) and np.all(boxes[b][0] < boxes[a][1]): raise ValueError('patches overlap')
     blo = np.array([b[0] for b in boxes]).reshape(-1, 2); bhi = np.array([b[1] for b in boxes]).reshape(-1, 2)
     for i in range(n):
-        for j in range(n):
+        for j in range(ny):
             mm = np.array([(i+.5)*h, (j+.5)*h])
             if len(blo) and np.any(np.all(mm > blo, axis=1) & np.all(mm < bhi, axis=1)): continue
             quads.append(np.c_[i*h+h*U, j*h+h*V])
@@ -84,7 +85,7 @@ def build_mesh(L, pzts, recesses=(), *, h=H, interface_z, T=TH):
     if len(cKDTree(points).query_pairs(1e-9)): raise ArithmeticError('near-duplicate nodes: mesh not conforming')
     cen = X[:, :, :2].mean(axis=1); flags = {}
     for r in recs: flags[r['id']] = (layer == 0) & (np.linalg.norm(cen-np.asarray(r['c']), axis=1) < r['R'])
-    return SimpleNamespace(points=points, elements=elements, X=X, h=h, thickness=T, Lx=L, Ly=L, order=ORDER, layer=layer, interface_z=zi,
+    return SimpleNamespace(points=points, elements=elements, X=X, h=h, thickness=T, Lx=Lx, Ly=Ly, order=ORDER, layer=layer, interface_z=zi,
                            recesses=recs, recess_flags=flags, recess_elements=np.zeros(len(X), bool), patches=patches, full_width=True,
                            frame='full', variant='shared' if recs else 'healthy', origin=(0., 0.), pzt_centers=dict(pzts))
 
@@ -100,7 +101,7 @@ def config(mesh, transmitter, removed=(), material=PZT_MATERIAL, body_mass='lump
     ids = list(mesh.pzt_centers)
     if transmitter not in ids: raise ValueError(f'{transmitter} is not a PZT of this plate')
     return dict(model='dsm-plate', removed=list(removed), defect=bool(removed),
-                plate=dict(L_m=mesh.Lx, thickness_m=mesh.thickness, edges='free', material_file='configs/materials/aluminum-plate.json'),
+                plate=dict(L_m=mesh.Lx, **({} if mesh.Ly == mesh.Lx else dict(Ly_m=mesh.Ly)), thickness_m=mesh.thickness, edges='free', material_file='configs/materials/aluminum-plate.json'),
                 pzts=[dict(id=k, plate_center_m=list(mesh.pzt_centers[k]), model_center_m=list(mesh.pzt_centers[k]), quadrant='full',
                            radius_m=RPZT, thickness_m=TPZT, face='top', poling_sign=1, electrical='voltage' if k == transmitter else 'open')
                       for k in ids],
@@ -113,9 +114,11 @@ def config(mesh, transmitter, removed=(), material=PZT_MATERIAL, body_mass='lump
 
 
 def frame_eta4(points, L, width, cmax=5400.):
+    """L: side or (Lx, Ly)."""
     """Mass-proportional absorbing frame on all four edges (Stage 5 test plates only; the validation plate has free edges):
     eta = eta_max s^3, eta_max = 9 cmax 4 / width (the layout_slab.frame_eta profile)."""
-    p = points; d = np.maximum.reduce([width-p[:, 0], p[:, 0]-(L-width), width-p[:, 1], p[:, 1]-(L-width)])
+    Lx, Ly = (L, L) if np.isscalar(L) else L
+    p = points; d = np.maximum.reduce([width-p[:, 0], p[:, 0]-(Lx-width), width-p[:, 1], p[:, 1]-(Ly-width)])
     s = np.clip(d/width, 0, 1); return np.tile(9*cmax*4/width*s**3, 3)
 
 
@@ -132,7 +135,7 @@ def build_cpu(mesh, transmitter, removed=(), material=PZT_MATERIAL, body_mass='l
     hm, hlog = plate_material(); pm, plog = pzt_material(material); bond = load_bond(log=None, **BOND)
     out = SimpleNamespace(name=f'{"+".join(removed) or "healthy"}/{transmitter}', cfg=cfg, mesh=mesh, keep=keep, fixed=fixed, inert=inert, hm=hm,
                           hlog=hlog, pm=pm, plog=plog, bond=bond, bodies=[], ids=[p['id'] for p in cfg['pzts']],
-                          eta=np.zeros(3*ns) if frame is None else frame_eta4(mesh.points, mesh.Lx, frame))
+                          eta=np.zeros(3*ns) if frame is None else frame_eta4(mesh.points, (mesh.Lx, mesh.Ly), frame))
     if frame is not None: cfg['plate']['edges'] = f'absorbing frame {frame*1e3:g} mm (test plate)'
     first = 3*ns; pat = {p['id']: p for p in mesh.patches}
     for p in cfg['pzts']:
