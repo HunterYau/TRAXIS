@@ -1,0 +1,303 @@
+{
+ "gate_unit": {
+  "below_floor_ignored": true,
+  "judged_over_limit_fails": true,
+  "nonfinite_judged_fails": true,
+  "nonpropagating_excluded": true,
+  "flip_without_conv_fails": true,
+  "flip_with_conv_passes": true
+ },
+ "preflight": [
+  {
+   "tag": "D20_d0.75",
+   "nnz": 2956274,
+   "layout": [
+    11,
+    1
+   ],
+   "cached_orders": [],
+   "build_s": 1.1048176288604736
+  },
+  {
+   "tag": "D20_d1.5",
+   "nnz": 2956284,
+   "layout": [
+    11,
+    1
+   ],
+   "cached_orders": [],
+   "build_s": 1.1076669692993164
+  },
+  {
+   "tag": "D20_d2",
+   "nnz": 2956278,
+   "layout": [
+    11,
+    1
+   ],
+   "cached_orders": [],
+   "build_s": 1.1171672344207764
+  },
+  {
+   "tag": "D30_d0.75",
+   "nnz": 2977370,
+   "layout": [
+    11,
+    1
+   ],
+   "cached_orders": [],
+   "build_s": 1.146791934967041
+  },
+  {
+   "tag": "D30_d1.5",
+   "nnz": 2977338,
+   "layout": [
+    11,
+    1
+   ],
+   "cached_orders": [],
+   "build_s": 1.1348588466644287
+  },
+  {
+   "tag": "D30_d2",
+   "nnz": 2977365,
+   "layout": [
+    11,
+    1
+   ],
+   "cached_orders": [],
+   "build_s": 1.1354644298553467
+  },
+  {
+   "tag": "D40_d0.75",
+   "nnz": 3005440,
+   "layout": [
+    11,
+    1
+   ],
+   "cached_orders": [],
+   "build_s": 1.1755039691925049
+  },
+  {
+   "tag": "D40_d1.5",
+   "nnz": 3005431,
+   "layout": [
+    11,
+    1
+   ],
+   "cached_orders": [],
+   "build_s": 1.1898205280303955
+  },
+  {
+   "tag": "D40_d2",
+   "nnz": 3005439,
+   "layout": [
+    11,
+    1
+   ],
+   "cached_orders": [],
+   "build_s": 1.177370309829712
+  },
+  {
+   "tag": "D20_d0.75_ref",
+   "nnz": 6670695,
+   "layout": [
+    7,
+    1
+   ],
+   "cached_orders": [],
+   "build_s": 2.1247458457946777
+  },
+  {
+   "tag": "D40_d2_ref",
+   "nnz": 6851062,
+   "layout": [
+    7,
+    1
+   ],
+   "cached_orders": [],
+   "build_s": 2.1647427082061768
+  }
+ ],
+ "mechanics": {
+  "stop_mid_run": {
+   "exit": 0,
+   "statuses": {
+    "table_dry_n0": "done",
+    "user_stop": "done",
+    "table_dry_n8": "stopped",
+    "C4_C7_C8_dry": null,
+    "C9_dry": null,
+    "gate_dry": null
+   },
+   "s": 37.876888275146484
+  },
+  "resume": {
+   "exit": 2,
+   "statuses": {
+    "table_dry_n0": "done",
+    "user_stop": "done",
+    "table_dry_n8": "done",
+    "C4_C7_C8_dry": "done",
+    "C9_dry": "done",
+    "gate_dry": "halted"
+   },
+   "s": 74.40118670463562,
+   "halt": {
+    "task": "gate_dry",
+    "reason": "FAIL: C9: worst judged 1.46e-02 > 1e-4",
+    "time": 1797799564.6320055
+   }
+  },
+  "restart_with_halt_refused": {
+   "exit": 2
+  },
+  "rerun_after_halt_removed": {
+   "exit": 2,
+   "s": 0.004999637603759766,
+   "statuses": {
+    "table_dry_n0": "done",
+    "user_stop": "done",
+    "table_dry_n8": "done",
+    "C4_C7_C8_dry": "done",
+    "C9_dry": "done",
+    "gate_dry": "halted"
+   }
+  }
+ },
+ "order_timing": {
+  "0": {
+   "wall_s": 27.540393400005996,
+   "split_s": 2.0724479000200517,
+   "workers": 11,
+   "threads": 1,
+   "peak_worker_rss": 324177920,
+   "max_residual": 2.0986309498280652e-11
+  },
+  "8": {
+   "wall_s": 36.321326699981,
+   "split_s": 2.1919254999957047,
+   "workers": 11,
+   "threads": 1,
+   "peak_worker_rss": 403288064,
+   "max_residual": 2.0792750584389565e-11
+  }
+ },
+ "conv": {
+  "s": 1.5551626682281494,
+  "min_q_top": 0.7218336233479625,
+  "negative_factors": 404,
+  "max_abs_imag": 1.0988307893009842e-06
+ },
+ "C9_dry": {
+  "limit": 0.0001,
+  "judge": 0.001,
+  "rows": [
+   {
+    "shape": "30 x 1.5",
+    "order": 0,
+    "source": 0,
+    "peak": 4.377516831622816e-09,
+    "err": 6.378764197208257e-11,
+    "ratio": 0.014571649733311355,
+    "ratio_rel_max_peak": 0.014571649733311355,
+    "judged": true
+   },
+   {
+    "shape": "30 x 1.5",
+    "order": 0,
+    "source": 1,
+    "peak": 9.822834448275906e-09,
+    "err": 6.750499712685534e-11,
+    "ratio": 0.006872252350613906,
+    "ratio_rel_max_peak": 0.006872252350613906,
+    "judged": true
+   },
+   {
+    "shape": "30 x 1.5",
+    "order": 0,
+    "source": 2,
+    "peak": 5.52795063012465e-09,
+    "err": 8.588720657950666e-12,
+    "ratio": 0.0015536898269579876,
+    "ratio_rel_max_peak": 0.0015536898269579876,
+    "judged": true
+   },
+   {
+    "shape": "30 x 1.5",
+    "order": 0,
+    "source": 3,
+    "peak": 3.046901935654833e-10,
+    "err": 4.733945728731427e-13,
+    "ratio": 0.0015536915295286714,
+    "ratio_rel_max_peak": 0.0015536915295286714,
+    "judged": true
+   },
+   {
+    "shape": "30 x 1.5",
+    "order": 0,
+    "source": 4,
+    "peak": 3.042448502881551e-08,
+    "err": 3.134586590823432e-10,
+    "ratio": 0.010302841898078523,
+    "ratio_rel_max_peak": 0.010302841898078523,
+    "judged": true
+   },
+   {
+    "shape": "30 x 1.5",
+    "order": 0,
+    "source": 5,
+    "peak": 1.6964628178399234e-09,
+    "err": 1.7710136874292985e-11,
+    "ratio": 0.010439448886267366,
+    "ratio_rel_max_peak": 0.010439448886267366,
+    "judged": true
+   }
+  ],
+  "worst_judged": 0.014571649733311355,
+  "n_judged": 6,
+  "worst_all_unfloored": 0.014571649733311355,
+  "worst_rel_max_peak": 0.014571649733311355,
+  "passed": false
+ },
+ "dry_log_tail": [
+  "2026-12-20 12:45:31    D30_d1.5_dry7: C4 worst 4.48e-06 over 4622 judged (0 > 1e-3; below floor, not judged: 9.0e+04), C7 7.93e-04, C8 5.71e-05",
+  "2026-12-20 12:45:31  TASK C4_C7_C8_dry: done in 0.0 min",
+  "2026-12-20 12:45:31  TASK C9_dry: start",
+  "2026-12-20 12:45:32    pardiso: 11 workers x 1 threads (requested <= 12, nnz 2.98 M, commit headroom 16.3 GB)",
+  "2026-12-20 12:46:04    C9: worst judged 1.46e-02 (6/6 records judged), unfloored 1.46e-02",
+  "2026-12-20 12:46:04  TASK C9_dry: done in 0.6 min",
+  "2026-12-20 12:46:04  TASK gate_dry: start",
+  "2026-12-20 12:46:04  TASK gate_dry: HALT, FAIL: C9: worst judged 1.46e-02 > 1e-4",
+  "2026-12-20 12:46:04  HALT.json present (FAIL: C9: worst judged 1.46e-02 > 1e-4): not starting. Inspect, then delete it to continue.",
+  "2026-12-20 12:46:04  queue start (pid 18744, workers <= 12, layout (12, 1), swap stop > 4 GB)",
+  "2026-12-20 12:46:04  TASK gate_dry: start",
+  "2026-12-20 12:46:04  TASK gate_dry: HALT, FAIL: C9: worst judged 1.46e-02 > 1e-4"
+ ],
+ "projection": {
+  "per_order_v5_basis_s": 55.397837000000436,
+  "measured_n8_s": 36.321326699981,
+  "scale": 0.6556452140898699,
+  "projection_s": {
+   "table_20x0.75": 758.1572554851693,
+   "table_20x1.5": 758.1594348457916,
+   "table_20x2.0": 758.158127229418,
+   "table_30x0.75": 1053.3281049978173,
+   "table_30x1.5": 1053.318474299449,
+   "table_30x2.0": 1053.3266002011972,
+   "table_40x0.75": 1354.6797665255028,
+   "table_40x1.5": 1354.676310682231,
+   "table_40x2.0": 1354.679382542917,
+   "C4_C7_C8": 60.0,
+   "C5_40x2": 73.2259125698874,
+   "C9_wrap": 291.5831043451163,
+   "C2_20x0.75": 1667.5907695795147,
+   "C2_40x2.0": 3223.5549440759237,
+   "summary": 60.0,
+   "gate": 60.0
+  },
+  "tables_h": 2.638467626891526,
+  "total_h": 4.148455052049982,
+  "basis": "fd_pilot_v5.json per task x (measured 404-bin order n=8 at 30 x 1.5 / v5 per-order basis 1607 s / 29 orders); C4/C7/C8, summary and gate: 60 s each (analysis only)"
+ }
+}

@@ -1,0 +1,32 @@
+[
+ {
+  "shape": "30 x 1.5",
+  "tag": "D30_d1.5_dry7",
+  "N": null,
+  "C4": {
+   "limit": 0.001,
+   "judge": 0.001,
+   "judged": 4622,
+   "over_limit": 0,
+   "nonfinite_judged": 0,
+   "worst": 4.479608956648199e-06,
+   "median": 8.94835567913098e-09,
+   "frac_over": 0.0,
+   "worst_below_floor_not_judged": 89688.0517178387,
+   "worst_abs_rel_freq_max": 8.427068766515306e-08,
+   "worst_entries": [],
+   "passed": true
+  },
+  "C4_protocol_row_measure": {
+   "rel_floor": 0.0001,
+   "worst": 8.203478526645701e-05,
+   "at_order_freq_index": [
+    8,
+    18
+   ]
+  },
+  "C7": 0.0007933400569385154,
+  "C7_flag": false,
+  "C8_rel_freq_max": 5.7086798066860774e-05
+ }
+]
