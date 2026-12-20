@@ -39,6 +39,26 @@ BACKWARD_TOL = 1e-13           # acceptance of a solve that stays above RES_TOL 
 REFINED = [0, 0]                # (total refinement steps, most steps for one solve) in this process (not added to fd.STATS: worker STATS snapshots)
 
 
+def _pardiso_iparm_override():
+    """Optimization study only (O2): TRAXIS_PARDISO_IPARM='1=3,23=1' sets those iparm entries on every new mtype-6 Pardiso
+    object in this process (pool workers inherit the environment). Unset: no change."""
+    import os
+    spec = os.environ.get('TRAXIS_PARDISO_IPARM', '')
+    if not spec: return
+    from traxis import pardiso_mkl as pm
+    if getattr(pm.Pardiso, '_iparm_override', None) == spec: return
+    orig = getattr(pm.Pardiso, '_orig_init', pm.Pardiso.__init__); pm.Pardiso._orig_init = orig
+    sets = [tuple(int(v) for v in kv.split('=')) for kv in spec.split(',')]
+    def init(self, K, mtype=6):
+        orig(self, K, mtype)
+        if mtype == 6:
+            for k, v in sets: self.iparm[k] = v
+    pm.Pardiso.__init__ = init; pm.Pardiso._iparm_override = spec
+
+
+_pardiso_iparm_override()
+
+
 def solve_refined(system, omegas, dt, load_full, gather, *, check_residual=True, solver=None, residual_vector=None):
     """traxis.axisym_fd.solve (PARDISO path) plus up to REFINE_STEPS steps of iterative refinement with the same
     factorisation before the existing fallbacks; RES_TOL unchanged. Installed (fd.solve = solve_refined) only in processes

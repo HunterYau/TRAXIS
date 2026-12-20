@@ -1,0 +1,29 @@
+{
+ "kind": "local_z750_750_w187.5",
+ "level": 2,
+ "shape": "30 x 1.5",
+ "order": 8,
+ "bins": 404,
+ "workers": 12,
+ "threads": 1,
+ "iparm": "",
+ "interleave": false,
+ "order_wall_s": 53.18536319996929,
+ "solve_cpu_s": 556.4637816999457,
+ "peak_worker_rss": 408518656,
+ "max_rel_diff_vs_ref": {
+  "T1": 0.00033990459849755726,
+  "T1_ge50kHz": 1.1945135514931314e-08,
+  "T1_vs_table_max": 3.516515537639716e-09,
+  "T2": 0.0022337796695921282,
+  "T2_ge50kHz": 3.104639403319819e-10,
+  "T2_vs_table_max": 3.885981348783819e-09,
+  "rec_h": 2.1039630448363384e-12,
+  "rec_h_ge50kHz": 2.1039630448363384e-12,
+  "rec_h_vs_table_max": 1.1432039040735255e-12,
+  "rec_d": 8.37986803232623e-13,
+  "rec_d_ge50kHz": 8.37986803232623e-13,
+  "rec_d_vs_table_max": 2.9633640926812914e-13
+ },
+ "reference": "6 x 2, default iparm, contiguous chunks (fillet cost run)"
+}

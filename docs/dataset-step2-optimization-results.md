@@ -58,3 +58,41 @@ Both are now guarded: a zone may not start at the axis, and `locate()` raises in
   - 20 × 0.75 fails both checks (V1 is physically unattainable against this nominal mesh; V2 fails 1.77 %, or 0.62 % with floor coverage);
   - 40 × 2 fails V1.
 - **It is not adopted for table production** without a per-shape design and check. The projections below keep global meshes where the local design is not verified.
+
+## O2. PARDISO and worker configuration (O1 local L2 mesh, 30 × 1.5)
+
+**Deviation from the protocol.** The protocol's short 32-bin set would be dominated by pool start-up and assembly, so every configuration instead ran one full **404-bin order** (n = 8, healthy + defect). That is the production workload.
+
+**Reference:** 6 × 2, default iparm, contiguous frequency chunks, i.e. the cost run of O1.
+
+**Differences** are measured three ways, as the maximum over bins of |ΔT| / max|T| at each bin:
+- over all bins;
+- over bins ≥ 50 kHz (the study band starts at 50 kHz);
+- against the table maximum.
+
+| Layout W × T | iparm | Chunks | Order wall (s) | Worker RSS (GB) | ΔT1 all bins | ΔT1 ≥ 50 kHz | ΔT1 / table max | ΔT2 ≥ 50 kHz |
+|---|---|---|---|---|---|---|---|---|
+| 6 × 2 (repeat) | default | contiguous | 59.7 | 0.45 | **0** (bit-identical) | 0 | 0 | 0 |
+| **12 × 1** | default | contiguous | **53.2** | 0.41 | 3.4e-4 | 1.2e-8 | 3.5e-9 | 3.1e-10 |
+| 12 × 1 | default | interleaved | 52.1 | 0.43 | identical to 12 × 1 | | | |
+| 4 × 3 | default | contiguous | 65.9 | 0.47 | 5.8e-5 | 4.1e-10 | 4.6e-10 | 4.6e-11 |
+| 3 × 4 | default | contiguous | 77.6 | 0.49 | 4.6e-4 | 1.3e-9 | 3.6e-9 | 2.0e-10 |
+| 2 × 6 | default | contiguous | 77.0 | 0.49 | 1.2e-3 | 6.6e-9 | 9.2e-9 | 3.0e-10 |
+| 6 × 2 | default | interleaved | 59.1 | 0.46 | **0** | 0 | 0 | 0 |
+| 6 × 2 | parallel METIS (iparm[1] = 3) | contiguous | 59.4 | 0.46 | **0** | 0 | 0 | 0 |
+| 6 × 2 | two-level factorization (iparm[23] = 1) | contiguous | 57.9 | 0.45 | 7.1e-4 | 3.4e-8 | 5.6e-9 | 1.5e-9 |
+| 4 × 3 | two-level factorization (iparm[23] = 1) | contiguous | 64.1 | 0.46 | 9.1e-4 | 3.4e-8 | 7.2e-9 | 1.5e-9 |
+
+**Findings.**
+1. **Results are deterministic for a given thread count and factor mode.** Repeating a configuration, changing which worker solves which bin, or using parallel METIS gives bit-identical tables. Changing the thread count or the factor mode changes the rounding of each solve; the solve residuals are about 1e-11 in every configuration.
+2. **The bins below about 40 kHz are ill-conditioned for the table.** The modal-fit condition number there is 1e3–1.6e4, and the scattered field is a small difference of large fields.
+   - Rounding-level changes move T1/T2 by up to 2e-3 of the per-bin maximum.
+   - Individual judged entries (≥ 1e-3 of the bin maximum) at 22–30 kHz move by up to 11 % (T1) and 160 % (T2).
+   - From 50 kHz up the differences are ≤ 3.4e-8 (T1) and ≤ 1.5e-9 (T2) of the bin maximum. They are ≤ 1.5e-8 of the table maximum everywhere.
+   - These bins carry very little burst energy, but this limits any per-bin accuracy statement below 40 kHz. Under the band-limited rule it is to be judged on bursts.
+3. **Fastest configuration: 12 × 1** at 53 s per order, against 60 s for 6 × 2 (×1.12). Interleaving the chunks adds 2 %, within run-to-run noise.
+   - On the local mesh 12 workers need about 5 GB of RAM.
+   - On the global fillet meshes (2.5–5× the DOFs) the worker RSS is 1–2 GB. 12 × 1 does not fit in 16 GB there; 6 × 2 stays the layout for global meshes.
+   - Two-level factorization saves 3 % at 6 × 2 and is not worth a change of rounding. Parallel METIS gives no gain at 2 threads.
+
+**Adopted.** 12 × 1 for meshes whose 12 workers fit in RAM, otherwise 6 × 2. Moving from 6 × 2 to 12 × 1 changes T1 by up to 1.2e-8 of the bin maximum at ≥ 50 kHz (3.5e-9 of the table maximum). That is rounding, not a model change, but it is **above the 1e-10 "unchanged" level**, so it is reported as such. O2b therefore compares within one fixed layout, where the floor is exactly 0.

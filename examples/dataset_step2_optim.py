@@ -4,6 +4,7 @@
   python -m examples.dataset_step2_optim v2 [D d level ref_level_kind]   # O1 V2: local far field vs converged reference
 """
 import json
+import os
 import sys
 import time
 
@@ -79,7 +80,42 @@ def v2(D=30, d=1.5, level=1, kind='local', ref_kind='fillet'):
     print(f'V2 {D:g} x {d:g} {kind} L{level}: {"PASS" if out["passed"] else "FAIL"}; {out["speed"]}', flush=True); return out
 
 
+O2_REF = dict(W=6, Tn=2, ip='', interleave=0)
+O2_KIND = ('local_z750_750_w187.5', 2, 30, 1.5)
+
+
+def o2(W, Tn, ip='', interleave=0, n=8):
+    """One 404-bin order (both fields) on the O1 local L2 30 x 1.5 mesh with layout W x Tn, PARDISO iparm override `ip`
+    ('k=v,...'), and optionally interleaved frequency chunks; T1/T2/receivers compared with the reference configuration."""
+    kind, level, D, d = O2_KIND
+    os.environ['TRAXIS_PARDISO_IPARM'] = ip; fl._pardiso_iparm_override()
+    nb = len(fl.BINS); c = max(1, W//2); perm = np.concatenate([np.arange(j, nb, c) for j in range(c)]) if interleave else np.arange(nb)
+    label = f'_o2_{W}x{Tn}' + (f'_ip{ip.replace("=", "-").replace(",", "_")}' if ip else '') + ('_il' if interleave else '')
+    pool = fd.Pool(W, 'pardiso', Tn); sh = fl.StudyShape(kind, D, d, level, pool, freqs=fl.BINS[perm], label=label)
+    cl = fl.clamp_radii(D, d, [n]); p = sh.fdir/f'n{n}.npz'; fresh = not p.exists(); t0 = time.perf_counter()
+    try:
+        sh.run_order(n, cl[n])
+    finally:
+        pool.close()
+    wall = time.perf_counter()-t0; z = np.load(p); st = json.loads(str(z['stats'])); inv = np.argsort(perm)
+    ref = np.load(fl.FDIR/(fl.tag(kind, D, d, level)+'_cost404')/f'n{n}.npz'); diff = {}
+    for k in ('T1', 'T2', 'rec_h', 'rec_d'):
+        a, b = z[k][inv], ref[k]
+        if (np.isnan(a) != np.isnan(b)).any(): diff[k] = float('inf'); continue
+        a, b = np.nan_to_num(a), np.nan_to_num(b); den = np.abs(b).reshape(nb, -1).max(1); dd = np.abs(a-b).reshape(nb, -1).max(1)
+        per = dd/np.where(den > 0, den, np.inf); hi = fl.BINS >= 50e3
+        diff[k] = float(per.max()); diff[k+'_ge50kHz'] = float(per[hi].max()); diff[k+'_vs_table_max'] = float(dd.max()/den.max())
+    out = dict(kind=kind, level=level, shape=f'{D:g} x {d:g}', order=n, bins=nb, workers=W, threads=Tn, iparm=ip, interleave=bool(interleave),
+               order_wall_s=wall if fresh else st['wall_s'], solve_cpu_s=st['cpu_s'], peak_worker_rss=st['peak_worker_rss'], max_rel_diff_vs_ref=diff,
+               reference='6 x 2, default iparm, contiguous chunks (fillet cost run)')
+    RES.mkdir(parents=True, exist_ok=True); fl.jdump(RES/f'o2{label}.json', out)
+    print(f'O2 {W}x{Tn} ip={ip or "-"} il={interleave}: {out["order_wall_s"]:.1f} s, RSS {st["peak_worker_rss"]/1e9:.2f} GB, max diff vs ref '
+          + ' '.join(f'{k} {v:.1e}' for k, v in diff.items() if k.startswith('T')), flush=True)
+    return out
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[0] == 'v1': v1(*(float(x) for x in a[1:3]), int(a[3]), 4, 3, *a[4:5])
+    elif a[0] == 'o2': o2(int(a[1]), int(a[2]), *(a[3:4] if len(a) > 3 and a[3] != '-' else ['']), *(int(x) for x in a[4:5]))
     elif a[0] == 'v2': v2(*(float(x) for x in a[1:3]), int(a[3]), *a[4:6])
