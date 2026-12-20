@@ -38,9 +38,17 @@ def shift(system, omega, dt):
     return -(2-2*np.cos(th))/dt**2*system.mass+1j*np.sin(th)/dt*system.eta*system.mass
 
 
+def kx(K, x):
+    """K @ x for real CSR K and complex x as one real product on the interleaved (re, im) columns. Bit-identical to the
+    complex product K @ x (whose real part is sum a*xr - 0*xi), without scipy's per-call complex copy of K."""
+    if np.isrealobj(x) or np.iscomplexobj(K.data): return K@x
+    xc = np.ascontiguousarray(x, dtype=complex); m = xc.reshape(xc.shape[0], -1)
+    return (K@m.view(np.float64)).view(np.complex128).reshape(xc.shape)
+
+
 def _residual(system, d, x, f, nf):
     dx = d[:, None]*x if x.ndim == 2 else d*x
-    return float(np.linalg.norm(system.K@x+dx-f)/nf)
+    return float(np.linalg.norm(kx(system.K, x)+dx-f)/nf)
 
 
 def _superlu(system, w, dt, f, nf):

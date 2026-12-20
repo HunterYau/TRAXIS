@@ -96,3 +96,32 @@ Both are now guarded: a zone may not start at the axis, and `locate()` raises in
    - Two-level factorization saves 3 % at 6 × 2 and is not worth a change of rounding. Parallel METIS gives no gain at 2 threads.
 
 **Adopted.** 12 × 1 for meshes whose 12 workers fit in RAM, otherwise 6 × 2. Moving from 6 × 2 to 12 × 1 changes T1 by up to 1.2e-8 of the bin maximum at ≥ 50 kHz (3.5e-9 of the table maximum). That is rounding, not a model change, but it is **above the 1e-10 "unchanged" level**, so it is reported as such. O2b therefore compares within one fixed layout, where the floor is exactly 0.
+
+## O2b. Redundant work (verification: results unchanged to ≤ 1e-10)
+
+**Profile** of one 404-bin order (local L2 30 × 1.5, 6 × 2, 59.2 s wall, 320 s of worker time):
+
+| Stage | Share of worker time |
+|---|---|
+| PARDISO factorization (phases 11 + 22) | 45 % |
+| Solve (phase 33, 7 right-hand sides) | 27 % |
+| **Residual check** | **21 %** |
+| System build | 4 % |
+| Refinement | < 1 % |
+
+The main process adds 1.2 s of shape set-up per shape, 0.5 s of load assembly per order and 2.2 s of `split_fd` (0.9 s from the 2nd order on).
+
+| Candidate | Finding | Effect | Verification | Decision |
+|---|---|---|---|---|
+| **Residual `K @ x` with real K, complex x** | scipy copies K to complex on every call, 808 times per order. Now one real product on the interleaved (re, im) columns (`traxis.axisym_fd.kx`), computed in place in the study solver. | residual 40 → 22 ms per call; order **59.2 → 52.5 s (−11 %)** at 6 × 2; 53.2 → 44.6 s at 12 × 1 | **bit-identical**: T1, T2 and receivers of the whole 404-bin order at 6 × 2 and at 12 × 1; the production path `fd.solve` (fields and residuals) and `kx` on 1-D and 2-D input | **adopted** (core `_residual` and study solver) |
+| Re-assembly of K00/K01/K11 for every order (`_task` clears `mesh._cache`) | cached system build would take 0.15 s instead of 1.34 s per task | ≈ 2 % of the order | identical (cached system equals cold system bitwise) | not adopted: costs +0.37 GB per worker per field on the local mesh, +1.0 GB on global L1, which rules out 12 × 1 and risks the RAM guard |
+| PARDISO symbolic analysis per task and order | 0.52 s per task. The pattern is identical across orders n ≥ 2 at the same clamp radius (checked n = 8/9; n = 2/20 differ in clamp). | ≈ 1–2 % | — | not adopted: small gain, and a worker-level cache of handles across orders adds memory and state |
+| Factorization reuse across frequencies or orders | each frequency and order has a different matrix. Reuse is only possible as a preconditioner for an iterative solve, which does not reproduce the direct solve to 1e-10. | — | — | not applicable |
+| Bloch mode sets (`split_fd`) | already cached per frequency across orders | — | — | nothing to remove |
+| Mesh build in workers | already cached per worker (`_MESH`) | — | — | nothing to remove |
+| Diagnostics | the check (b) receiver column is study-only; production `FDShape` solves only the 6 source columns. The fit diagnostics (cond, SVD) are 0.1 % of the order. | — | — | nothing to remove |
+| Healthy solves | each (D, d) mesh has its own r/z edges, so no healthy field is shared across shapes. V1 shows that different discretizations differ at about 1e-6, far above 1e-10. Exact reuse exists only within the fixed-grid fillet-radius family (O3). | — | — | reuse only in O3 |
+
+**Combined O2 + O2b** on the local L2 mesh: 404-bin order **44.6 s** at 12 × 1, against 59.7 s (6 × 2, before), i.e. ×1.34.
+- Against global fillet L1 (282 s) that is ×6.3.
+- The O2b part is bit-identical. The 12 × 1 part changes rounding as reported in O2.

@@ -57,6 +57,7 @@ def _pardiso_iparm_override():
 
 
 _pardiso_iparm_override()
+for _k in ('t_factor', 't_solve', 't_refine_solve', 't_residual', 'pardiso_internal_refine'): fd.STATS.setdefault(_k, 0.)   # timing only
 
 
 def solve_refined(system, omegas, dt, load_full, gather, *, check_residual=True, solver=None, residual_vector=None):
@@ -69,16 +70,18 @@ def solve_refined(system, omegas, dt, load_full, gather, *, check_residual=True,
     use = red >= 0; out = np.zeros((len(omegas), len(g))+f.shape[1:], complex); res = 0.; nf = max(np.linalg.norm(f), 1e-300)
     if residual_vector is None:
         def residual_vector(K, d, x, f):
-            dx = d[:, None]*x if x.ndim == 2 else d*x
-            return f-(K@x+dx)
+            r = fd.kx(K, x); r += d[:, None]*x if x.ndim == 2 else d*x    # O2b: f - (K x + d x), same operation order,
+            return np.subtract(f, r, out=r)                                  # real-split product and in place (bit-identical)
     P = getattr(system, '_pardiso', None)
     if P is None: P = pm.Pardiso(system.K); system._pardiso = P
+    S = fd.STATS; pc = time.perf_counter
     for i, w in enumerate(omegas):
-        d = fd.shift(system, w, dt); P.factor(d); x = P.solve(f)
-        residual = residual_vector(system.K, d, x, f); r = float(np.linalg.norm(residual)/nf); steps = 0
+        t = pc(); d = fd.shift(system, w, dt); P.factor(d); S['t_factor'] += pc()-t
+        t = pc(); x = P.solve(f); S['t_solve'] += pc()-t; S['pardiso_internal_refine'] += P.refinement_steps
+        t = pc(); residual = residual_vector(system.K, d, x, f); r = float(np.linalg.norm(residual)/nf); steps = 0; S['t_residual'] += pc()-t
         while r > .1*fd.RES_TOL and steps < REFINE_STEPS:
-            x = x+P.solve(residual)
-            residual = residual_vector(system.K, d, x, f); r = float(np.linalg.norm(residual)/nf); steps += 1
+            t = pc(); x = x+P.solve(residual); S['t_refine_solve'] += pc()-t
+            t = pc(); residual = residual_vector(system.K, d, x, f); r = float(np.linalg.norm(residual)/nf); steps += 1; S['t_residual'] += pc()-t
         REFINED[0] += steps; REFINED[1] = max(REFINED[1], steps)
         eta = None
         if r > fd.RES_TOL:          # rounding floor? normwise backward error after refinement (study only; RES_TOL unchanged)
@@ -94,7 +97,7 @@ def solve_refined(system, omegas, dt, load_full, gather, *, check_residual=True,
         if r > fd.RES_TOL:          # rounding floor: accept on the normwise backward error, flagged (study only; RES_TOL unchanged)
             if not hasattr(system, '_anorm'): system._anorm = float(abs(system.K).sum(axis=1).max())
             dx = d[:, None]*x if x.ndim == 2 else d*x; an = system._anorm+float(abs(d).max())
-            eta = float(np.linalg.norm(system.K@x+dx-f)/(an*np.linalg.norm(x)+nf))
+            eta = float(np.linalg.norm(fd.kx(system.K, x)+dx-f)/(an*np.linalg.norm(x)+nf))
             if eta > BACKWARD_TOL: raise ArithmeticError(f'residual {r:.1e}, backward error {eta:.1e} at omega {w}')
             print(f'FLAG n={system.n} defect={system.defect} f={w.real/2/np.pi:.1f} Hz residual {r:.2e} backward error {eta:.2e}', flush=True)
         res = max(res, r); out[i][use] = (coef[use]*x[red[use]].T).T

@@ -84,13 +84,13 @@ O2_REF = dict(W=6, Tn=2, ip='', interleave=0)
 O2_KIND = ('local_z750_750_w187.5', 2, 30, 1.5)
 
 
-def o2(W, Tn, ip='', interleave=0, n=8):
+def o2(W, Tn, ip='', interleave=0, n=8, suffix=''):
     """One 404-bin order (both fields) on the O1 local L2 30 x 1.5 mesh with layout W x Tn, PARDISO iparm override `ip`
     ('k=v,...'), and optionally interleaved frequency chunks; T1/T2/receivers compared with the reference configuration."""
     kind, level, D, d = O2_KIND
     os.environ['TRAXIS_PARDISO_IPARM'] = ip; fl._pardiso_iparm_override()
     nb = len(fl.BINS); c = max(1, W//2); perm = np.concatenate([np.arange(j, nb, c) for j in range(c)]) if interleave else np.arange(nb)
-    label = f'_o2_{W}x{Tn}' + (f'_ip{ip.replace("=", "-").replace(",", "_")}' if ip else '') + ('_il' if interleave else '')
+    label = f'_o2_{W}x{Tn}' + (f'_ip{ip.replace("=", "-").replace(",", "_")}' if ip else '') + ('_il' if interleave else '') + suffix
     pool = fd.Pool(W, 'pardiso', Tn); sh = fl.StudyShape(kind, D, d, level, pool, freqs=fl.BINS[perm], label=label)
     cl = fl.clamp_radii(D, d, [n]); p = sh.fdir/f'n{n}.npz'; fresh = not p.exists(); t0 = time.perf_counter()
     try:
@@ -117,5 +117,5 @@ def o2(W, Tn, ip='', interleave=0, n=8):
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[0] == 'v1': v1(*(float(x) for x in a[1:3]), int(a[3]), 4, 3, *a[4:5])
-    elif a[0] == 'o2': o2(int(a[1]), int(a[2]), *(a[3:4] if len(a) > 3 and a[3] != '-' else ['']), *(int(x) for x in a[4:5]))
+    elif a[0] == 'o2': o2(int(a[1]), int(a[2]), a[3] if len(a) > 3 and a[3] != '-' else '', int(a[4]) if len(a) > 4 else 0, 8, a[5] if len(a) > 5 else '')
     elif a[0] == 'v2': v2(*(float(x) for x in a[1:3]), int(a[3]), *a[4:6])
