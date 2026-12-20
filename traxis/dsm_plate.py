@@ -112,7 +112,14 @@ def config(mesh, transmitter, removed=(), material=PZT_MATERIAL, body_mass='lump
                 source=dict(actuator=transmitter, waveform='unit impulse (1 V) at step 0, t = 0', amplitude_v=1.))
 
 
-def build_cpu(mesh, transmitter, removed=(), material=PZT_MATERIAL, body_mass='lumped'):
+def frame_eta4(points, L, width, cmax=5400.):
+    """Mass-proportional absorbing frame on all four edges (Stage 5 test plates only; the validation plate has free edges):
+    eta = eta_max s^3, eta_max = 9 cmax 4 / width (the layout_slab.frame_eta profile)."""
+    p = points; d = np.maximum.reduce([width-p[:, 0], p[:, 0]-(L-width), width-p[:, 1], p[:, 1]-(L-width)])
+    s = np.clip(d/width, 0, 1); return np.tile(9*cmax*4/width*s**3, 3)
+
+
+def build_cpu(mesh, transmitter, removed=(), material=PZT_MATERIAL, body_mass='lumped', frame=None):
     """Element subset, constraints and PZT bodies (in mesh.pzt_centers order) on the CPU, as q5_plate8.build_cpu (frame full)."""
     from traxis.conforming_bond import load_bond
     from traxis.material_config import plate_material, pzt_material
@@ -124,7 +131,9 @@ def build_cpu(mesh, transmitter, removed=(), material=PZT_MATERIAL, body_mass='l
     fixed = np.zeros(3*ns, bool); fixed[np.tile(inert, 3)] = True
     hm, hlog = plate_material(); pm, plog = pzt_material(material); bond = load_bond(log=None, **BOND)
     out = SimpleNamespace(name=f'{"+".join(removed) or "healthy"}/{transmitter}', cfg=cfg, mesh=mesh, keep=keep, fixed=fixed, inert=inert, hm=hm,
-                          hlog=hlog, pm=pm, plog=plog, bond=bond, bodies=[], ids=[p['id'] for p in cfg['pzts']], eta=np.zeros(3*ns))
+                          hlog=hlog, pm=pm, plog=plog, bond=bond, bodies=[], ids=[p['id'] for p in cfg['pzts']],
+                          eta=np.zeros(3*ns) if frame is None else frame_eta4(mesh.points, mesh.Lx, frame))
+    if frame is not None: cfg['plate']['edges'] = f'absorbing frame {frame*1e3:g} mm (test plate)'
     first = 3*ns; pat = {p['id']: p for p in mesh.patches}
     for p in cfg['pzts']:
         b = build_body(mesh, pat[p['id']], DiskGeometry(tuple(p['model_center_m']), RPZT, TPZT, 'top', 1), 'full', pm, z_order=3,
