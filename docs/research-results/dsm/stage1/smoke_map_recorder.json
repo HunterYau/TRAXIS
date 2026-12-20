@@ -1,0 +1,198 @@
+{
+ "healthy": {
+  "info": {
+   "scalar_nodes": 682011,
+   "vector_dofs": 2046033,
+   "elements": 4928,
+   "dropped_elements": 0,
+   "inert_nodes": 0,
+   "min_gll_det": 5.204152591455014e-11,
+   "min_edge_m": 0.0005999999999999998,
+   "max_det_ratio": 2.61236983708804,
+   "host_dt_s": 6.880237749849399e-09,
+   "mass_kg": 0.08572499999999969,
+   "defect": false,
+   "deterministic": true
+  },
+  "volt_bitwise_equal": true,
+  "map_vs_probe_dft_rel": 2.552168857946284e-08,
+  "map": {
+   "path": "outputs\\dsm\\smoke\\map_0.npy",
+   "channels": 10728,
+   "nodes": 3576,
+   "samples": 172,
+   "tail_samples": 161,
+   "first_sample_step": 54,
+   "decimation": 54,
+   "dt_s": 4.61186e-09,
+   "filter": {
+    "order": 12,
+    "cutoff_hz": 650000.0,
+    "decimation": 54,
+    "sample_dt_s": 2.4904044e-07,
+    "fs_out_hz": 4015412.115397804,
+    "alias_floor": 1.5808478965161855e-09
+   },
+   "sos": [
+    [
+     4.529923483398646e-25,
+     9.059846966797292e-25,
+     4.529923483398646e-25,
+     1.0,
+     -1.9629904837032628,
+     0.9633387336670477
+    ],
+    [
+     1.0,
+     2.0,
+     1.0,
+     1.0,
+     -1.9654457231341242,
+     0.9657944086767111
+    ],
+    [
+     1.0,
+     2.0,
+     1.0,
+     1.0,
+     -1.9702063170470425,
+     0.9705558471564631
+    ],
+    [
+     1.0,
+     2.0,
+     1.0,
+     1.0,
+     -1.9769783176171967,
+     0.9773290491328253
+    ],
+    [
+     1.0,
+     2.0,
+     1.0,
+     1.0,
+     -1.9853359818996237,
+     0.9856881961306847
+    ],
+    [
+     1.0,
+     2.0,
+     1.0,
+     1.0,
+     -1.9947415013450986,
+     0.9950953841893463
+    ]
+   ],
+   "channel_order": "component-major: channel = c * nodes + node_index (c = x, y, z)",
+   "convention": "sample j = filtered u at t = (j + 1) D dt (slot (j + 1) D - 1); record x_m = 0 for m > steps"
+  },
+  "stable": {
+   "coupled_cd_s": 6.92168099971455e-09,
+   "engine_cd_s": 6.92168099971455e-09,
+   "limit_s": 6.92168099971455e-09
+  },
+  "wall_s": [
+   1.687357200018596,
+   1.6840565000311472
+  ],
+  "dofs": 2060925
+ },
+ "A": {
+  "info": {
+   "scalar_nodes": 682011,
+   "vector_dofs": 2046033,
+   "elements": 4208,
+   "dropped_elements": 720,
+   "inert_nodes": 89005,
+   "min_gll_det": 5.204152591455014e-11,
+   "min_edge_m": 0.0005999999999999998,
+   "max_det_ratio": 2.61236983708804,
+   "host_dt_s": 6.880237749849399e-09,
+   "mass_kg": 0.07893915986824579,
+   "defect": true,
+   "deterministic": true
+  },
+  "volt_bitwise_equal": true,
+  "map_vs_probe_dft_rel": 1.4372984424106785e-08,
+  "map": {
+   "path": "outputs\\dsm\\smoke\\map_1.npy",
+   "channels": 10728,
+   "nodes": 3576,
+   "samples": 172,
+   "tail_samples": 161,
+   "first_sample_step": 54,
+   "decimation": 54,
+   "dt_s": 4.61186e-09,
+   "filter": {
+    "order": 12,
+    "cutoff_hz": 650000.0,
+    "decimation": 54,
+    "sample_dt_s": 2.4904044e-07,
+    "fs_out_hz": 4015412.115397804,
+    "alias_floor": 1.5808478965161855e-09
+   },
+   "sos": [
+    [
+     4.529923483398646e-25,
+     9.059846966797292e-25,
+     4.529923483398646e-25,
+     1.0,
+     -1.9629904837032628,
+     0.9633387336670477
+    ],
+    [
+     1.0,
+     2.0,
+     1.0,
+     1.0,
+     -1.9654457231341242,
+     0.9657944086767111
+    ],
+    [
+     1.0,
+     2.0,
+     1.0,
+     1.0,
+     -1.9702063170470425,
+     0.9705558471564631
+    ],
+    [
+     1.0,
+     2.0,
+     1.0,
+     1.0,
+     -1.9769783176171967,
+     0.9773290491328253
+    ],
+    [
+     1.0,
+     2.0,
+     1.0,
+     1.0,
+     -1.9853359818996237,
+     0.9856881961306847
+    ],
+    [
+     1.0,
+     2.0,
+     1.0,
+     1.0,
+     -1.9947415013450986,
+     0.9950953841893463
+    ]
+   ],
+   "channel_order": "component-major: channel = c * nodes + node_index (c = x, y, z)",
+   "convention": "sample j = filtered u at t = (j + 1) D dt (slot (j + 1) D - 1); record x_m = 0 for m > steps"
+  },
+  "stable": {
+   "coupled_cd_s": 6.921681072115634e-09,
+   "engine_cd_s": 6.921681072115634e-09,
+   "limit_s": 6.921681072115634e-09
+  },
+  "wall_s": [
+   1.6492760999826714,
+   1.6583999000140466
+  ],
+  "dofs": 2060925
+ }
+}
