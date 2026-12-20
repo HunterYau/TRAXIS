@@ -1,0 +1,89 @@
+{
+ "L_mm": 500.0,
+ "variant": "healthymap",
+ "transmitter": "P1",
+ "removed": [],
+ "steps": 483,
+ "before": {
+  "ram_available_gb": 10.362281984,
+  "swap_used_gb": 1.065398272,
+  "disk_c_free_gb": 18.846490624,
+  "gpu_used_mib": 620.0,
+  "gpu_free_mib": 7405.0
+ },
+ "map": {
+  "positions": 16,
+  "nodes": 88570,
+  "channels": 265710,
+  "bytes_full_record": 2090606280
+ },
+ "available_drop_gb": 5.988859904,
+ "peak_private_commit_gb": 11.151888384,
+ "phases": {
+  "mesh": {
+   "rss_gb": 1.061593088,
+   "s": 12.971879299962893
+  },
+  "cpu": {
+   "rss_gb": 2.09186816,
+   "s": 29.689525199995842
+  },
+  "solver": {
+   "rss_gb": 3.556442112,
+   "s": 59.96325369999977,
+   "peak_rss_gb": 6.053625856
+  }
+ },
+ "dofs": 34927569,
+ "info": {
+  "scalar_nodes": 11602811,
+  "vector_dofs": 34808433,
+  "elements": 84224,
+  "dropped_elements": 0,
+  "inert_nodes": 0,
+  "min_gll_det": 5.204152591363513e-11,
+  "min_edge_m": 0.0005999999999999894,
+  "max_det_ratio": 2.612369837139123,
+  "host_dt_s": 6.8797583462386254e-09,
+  "mass_kg": 2.1431249999999262,
+  "defect": false,
+  "deterministic": true
+ },
+ "wall_s": 13.62537369999336,
+ "capture_s": 0.03400119999423623,
+ "eager_steps": 3,
+ "s_per_step": 0.028209883436839257,
+ "peak_rss_gb": 6.053625856,
+ "lifetime_peak_gb": 6.053625856,
+ "peak_device_used_gb": 6.053953536,
+ "peak_pool_gb": 4.87215872,
+ "engine_memory": {
+  "plate": 1221518056,
+  "engine_body_work": 15558144,
+  "dense_inverse": 394260736,
+  "state": 1397102760,
+  "body_group": 1143519112,
+  "map": 95655888
+ },
+ "total_s": 164.81653619999997,
+ "projected_record_s": 2903.7705392496,
+ "max_residual": 4.895993858690151e-16,
+ "ids": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5",
+  "P6",
+  "P7",
+  "P8"
+ ],
+ "volt_finite": true,
+ "after": {
+  "ram_available_gb": 9.828827136,
+  "swap_used_gb": 1.065336832,
+  "disk_c_free_gb": 18.678444032,
+  "gpu_used_mib": 781.0,
+  "gpu_free_mib": 7244.0
+ }
+}

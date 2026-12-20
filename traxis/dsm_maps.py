@@ -77,18 +77,18 @@ class MapEngine(Engine):
             self.k_map(((mp.nch+255)//256,), (256,), (un, mp.idx, np.int32(mp.nch), mp.sos, np.int32(mp.nsec), mp.zs, self.ctr,
                                                       np.int64(mp.D), mp.ring, np.int64(mp.ringlen)))
 
-    def _flush(self, done, out):
-        """Copy the ring samples j < done // D not yet written."""
+    def _flush(self, done, fh):
+        """Append the ring samples j < done // D not yet written (rows are written in order to the open .npy file)."""
         mp = self.mp; avail = done//mp.D
         while mp.flushed < avail:
             j = mp.flushed; n = min(avail-j, mp.ringlen-(j % mp.ringlen))
-            blk = self.cp.asnumpy(mp.ring[(j % mp.ringlen)*mp.nch:((j % mp.ringlen)+n)*mp.nch]).reshape(n, mp.nch)
-            out[j:j+n] = blk; mp.flushed += n
+            blk = self.cp.asnumpy(mp.ring[(j % mp.ringlen)*mp.nch:((j % mp.ringlen)+n)*mp.nch])
+            fh.write(np.ascontiguousarray(blk, np.float32).tobytes()); mp.flushed += n
 
     def run(self, dt, signal_v, steps, *, probes=None, graph=0, residual_check_every=0, residual_limit=1e-12, dft=None, log=print,
             damping=True, progress=None, energy_every=0):
         """Engine.run with the map ring flushed between graph launches; the map record lands in mp.path ('.npy' memmap,
-        (steps // D + tail, channels) float32)."""
+        (steps // D + tail, channels) float32, written sequentially)."""
         cp = self.cp; n, B = self.n, self.B; g = self.g; mp = self.mp
         if graph and graph % 3: raise ValueError('graph block must be a multiple of 3 (buffer rotation)')
         if graph and graph > mp.D: raise ValueError('graph block must not exceed the map decimation (one sample per launch at most)')
@@ -104,7 +104,9 @@ class MapEngine(Engine):
         self.R = R; self.ctr.fill(0); mp.zs.fill(0.); mp.flushed = 0
         tail = tail_samples(mp.sos_host, dt, mp.D)
         nsamp = steps//mp.D+tail; mp.path.parent.mkdir(parents=True, exist_ok=True)
-        rec = np.lib.format.open_memmap(mp.path, mode='w+', dtype=np.float32, shape=(nsamp, mp.nch))
+        rec = open(mp.path, 'wb')                    # plain sequential writes (no memory map: no dirty mapped pages in RAM)
+        np.lib.format.write_array_header_1_0(rec, dict(descr=np.lib.format.dtype_to_descr(np.dtype(np.float32)), fortran_order=False,
+                                                       shape=(nsamp, mp.nch)))
         bufs = [cp.zeros((B, n)) for _ in range(3)]; r = cp.zeros((B, n)); self.residual_log = []; self.energies = []; self.energy_steps = []
         roles = [0, 1, 2]
 
@@ -139,7 +141,8 @@ class MapEngine(Engine):
         # zero-input continuation of the filter (the record is x = 0 after the last step), same sampling phase
         zs = cp.asnumpy(mp.zs).reshape(mp.nsec, 2, mp.nch)
         y_tail = continue_zero_input(mp.sos_host, zs, done, mp.D, tail)
-        rec[steps//mp.D:steps//mp.D+tail] = y_tail.astype(np.float32); rec.flush(); del rec
+        if mp.flushed != steps//mp.D: raise RuntimeError(f'map: {mp.flushed} samples written, expected {steps//mp.D}')
+        rec.write(np.ascontiguousarray(y_tail, np.float32).tobytes()); rec.close()
         if residual_check_every: self._check(done, residual_limit, log)
         self.final = bufs[roles[0]]
         out = SimpleNamespace(disp=cp.asnumpy(R['disp']).reshape(B, steps, 3, max(P, 1))[..., :P], volt=cp.asnumpy(R['volt']).reshape(B, steps, self.nbody),

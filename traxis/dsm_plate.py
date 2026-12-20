@@ -134,15 +134,19 @@ def build_cpu(mesh, transmitter, removed=(), material=PZT_MATERIAL, body_mass='l
 
 
 def host_and_solver(b, solver_config):
-    """GPU host operator (deterministic, no symmetry plane) + CoupledSolver, as q5_plate8.host_and_solver."""
+    """GPU host operator (deterministic, no symmetry plane) + CoupledSolver, as q5_plate8.host_and_solver.
+    Host-memory only difference: CuPy's pinned staging pool is disabled for the process (cupy otherwise keeps pinned host
+    blocks as large as the largest host-to-device copy: ~3-5 GB of resident RAM on the 500 mm plate). Copies stay bitwise
+    identical; the computed values are unchanged."""
     import gc
     import cupy as cp
+    cp.cuda.set_pinned_memory_allocator(None)
     from traxis.layout_slab import host_system
     from traxis.q5_solver import CoupledSolver
     base, fixed, info = host_system(b.mesh, b.hm, defect=bool(b.cfg['removed']), deterministic=True, symmetry_y0=False)
     if not np.array_equal(fixed, b.fixed): raise RuntimeError(f'{b.name}: host_system constraints differ from the builder\'s')
     solver = CoupledSolver(solver_config, base, fixed, b.bodies, b.eta, mesh=b.mesh, material=b.hm, defect=bool(b.cfg['removed']))
-    gc.collect(); cp.get_default_memory_pool().free_all_blocks()
+    gc.collect(); cp.get_default_memory_pool().free_all_blocks(); cp.get_default_pinned_memory_pool().free_all_blocks()
     return solver, info
 
 

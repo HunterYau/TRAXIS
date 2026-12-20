@@ -1,0 +1,85 @@
+{
+ "L_mm": 500.0,
+ "variant": "two",
+ "transmitter": "P1",
+ "removed": [
+  "A",
+  "B"
+ ],
+ "steps": 483,
+ "before": {
+  "ram_available_gb": 10.241826816,
+  "swap_used_gb": 1.055698943,
+  "disk_c_free_gb": 18.848145408,
+  "gpu_used_mib": 620.0,
+  "gpu_free_mib": 7405.0
+ },
+ "available_drop_gb": 5.703827456,
+ "peak_private_commit_gb": 11.052040192,
+ "phases": {
+  "mesh": {
+   "rss_gb": 1.062674432,
+   "s": 13.069596599962097
+  },
+  "cpu": {
+   "rss_gb": 2.094477312,
+   "s": 28.281768599990755
+  },
+  "solver": {
+   "rss_gb": 3.555733504,
+   "s": 58.363187599985395,
+   "peak_rss_gb": 5.988569088
+  }
+ },
+ "dofs": 34927569,
+ "info": {
+  "scalar_nodes": 11602811,
+  "vector_dofs": 34808433,
+  "elements": 82784,
+  "dropped_elements": 1440,
+  "inert_nodes": 178010,
+  "min_gll_det": 5.204152591363513e-11,
+  "min_edge_m": 0.0005999999999999894,
+  "max_det_ratio": 2.612369837139123,
+  "host_dt_s": 6.879758346238624e-09,
+  "mass_kg": 2.1295533197364183,
+  "defect": true,
+  "deterministic": true
+ },
+ "wall_s": 13.638972599990666,
+ "capture_s": 0.031618000008165836,
+ "eager_steps": 3,
+ "s_per_step": 0.028238038509297445,
+ "peak_rss_gb": 5.988569088,
+ "lifetime_peak_gb": 5.988569088,
+ "peak_device_used_gb": 6.032982016,
+ "peak_pool_gb": 4.855242752,
+ "engine_memory": {
+  "plate": 1197317080,
+  "engine_body_work": 15558144,
+  "dense_inverse": 394260736,
+  "state": 1397102760,
+  "body_group": 1143519112
+ },
+ "total_s": 127.32017659995472,
+ "projected_record_s": 2869.007812044666,
+ "max_residual": 4.895993858690151e-16,
+ "ids": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5",
+  "P6",
+  "P7",
+  "P8"
+ ],
+ "volt_finite": true,
+ "after": {
+  "ram_available_gb": 9.707470848,
+  "swap_used_gb": 1.055625216,
+  "disk_c_free_gb": 18.848362496,
+  "gpu_used_mib": 779.0,
+  "gpu_free_mib": 7246.0
+ }
+}
