@@ -39,7 +39,7 @@ BACKWARD_TOL = 1e-13           # acceptance of a solve that stays above RES_TOL 
 REFINED = [0, 0]                # (total refinement steps, most steps for one solve) in this process (not added to fd.STATS: worker STATS snapshots)
 
 
-def solve_refined(system, omegas, dt, load_full, gather, *, check_residual=True, solver=None):
+def solve_refined(system, omegas, dt, load_full, gather, *, check_residual=True, solver=None, residual_vector=None):
     """traxis.axisym_fd.solve (PARDISO path) plus up to REFINE_STEPS steps of iterative refinement with the same
     factorisation before the existing fallbacks; RES_TOL unchanged. Installed (fd.solve = solve_refined) only in processes
     that import this module (the fillet study's main process and its pool workers)."""
@@ -47,18 +47,23 @@ def solve_refined(system, omegas, dt, load_full, gather, *, check_residual=True,
     if (solver or fd.SOLVER) != 'pardiso': return _solve_orig(system, omegas, dt, load_full, gather, check_residual=check_residual, solver=solver)
     f = system.reduce_load(load_full).astype(complex); g = np.asarray(gather); red = system.red[g]; coef = system.coef[g]
     use = red >= 0; out = np.zeros((len(omegas), len(g))+f.shape[1:], complex); res = 0.; nf = max(np.linalg.norm(f), 1e-300)
+    if residual_vector is None:
+        def residual_vector(K, d, x, f):
+            dx = d[:, None]*x if x.ndim == 2 else d*x
+            return f-(K@x+dx)
     P = getattr(system, '_pardiso', None)
     if P is None: P = pm.Pardiso(system.K); system._pardiso = P
     for i, w in enumerate(omegas):
-        d = fd.shift(system, w, dt); P.factor(d); x = P.solve(f); r = fd._residual(system, d, x, f, nf); steps = 0
+        d = fd.shift(system, w, dt); P.factor(d); x = P.solve(f)
+        residual = residual_vector(system.K, d, x, f); r = float(np.linalg.norm(residual)/nf); steps = 0
         while r > .1*fd.RES_TOL and steps < REFINE_STEPS:
-            dx = d[:, None]*x if x.ndim == 2 else d*x; x = x+P.solve(f-(system.K@x+dx)); r = fd._residual(system, d, x, f, nf); steps += 1
+            x = x+P.solve(residual)
+            residual = residual_vector(system.K, d, x, f); r = float(np.linalg.norm(residual)/nf); steps += 1
         REFINED[0] += steps; REFINED[1] = max(REFINED[1], steps)
         eta = None
         if r > fd.RES_TOL:          # rounding floor? normwise backward error after refinement (study only; RES_TOL unchanged)
             if not hasattr(system, '_anorm'): system._anorm = float(abs(system.K).sum(axis=1).max())
-            dx = d[:, None]*x if x.ndim == 2 else d*x
-            eta = float(np.linalg.norm(system.K@x+dx-f)/((system._anorm+float(abs(d).max()))*np.linalg.norm(x)+nf))
+            eta = float(np.linalg.norm(residual)/((system._anorm+float(abs(d).max()))*np.linalg.norm(x)+nf))
             if eta <= BACKWARD_TOL:
                 print(f'FLAG n={system.n} defect={system.defect} f={w.real/2/np.pi:.1f} Hz residual {r:.2e} backward error {eta:.2e} (after refinement)', flush=True)
                 res = max(res, r); out[i][use] = (coef[use]*x[red[use]].T).T; continue
@@ -235,14 +240,16 @@ def clamp_radii(D, d, orders, T=T_PLATE):
 class StudyShape(FDShape):
     """Table split (FDShape.split_fd) + check (b) receivers on a fillet / sharp study mesh at the study frequencies."""
 
-    def __init__(self, kind, D, d, level, pool=None, freqs=FREQS_C, rho=RHO_F, T=T_PLATE, label=''):
+    def __init__(self, kind, D, d, level, pool=None, freqs=FREQS_C, rho=RHO_F, T=T_PLATE, label='',
+                 *, mesh=None, load_weights=None):
         from examples.dataset_step2b_accuracy import base_meta, point_loads, receivers
         self.kind, self.D, self.d, self.level, self.rho, self.T = kind, D, d, level, rho, T
-        self.mesh = study_mesh(kind, D, d, level, rho, T)
+        self.mesh = study_mesh(kind, D, d, level, rho, T) if mesh is None else mesh
         if kind in ('fillet', 'graded'): self.R, self.dd, _, _, self.fit1, self.fit2, self.rs, _ = fillet_edges(D, d, rho, level, T); self.hp = H
         else: self.R, self.dd, _, _, self.fit1, self.fit2, self.rs, _, self.hp = sharp_edges(D, d, level, T)
         self.ze = self.mesh.z_edges; n1, n2 = fit_nodes(self.mesh, self.fit1), fit_nodes(self.mesh, self.fit2); self.nz = len(n1[0])
-        self.nodes = np.concatenate(n1+n2); self.n1 = len(self.fit1)*self.nz; self.F = sources(self.mesh, self.rs, T)
+        weights = None if load_weights is None else load_weights(self.mesh)
+        self.nodes = np.concatenate(n1+n2); self.n1 = len(self.fit1)*self.nz; self.F = sources(self.mesh, self.rs, T, weights=weights)
         self.cells = {k: aw.cell(5, self.hp, self.ze, self.mesh.lam, self.mesh.mu, self.mesh.rho, k) for k in ('lamb', 'sh')}
         self.freqs = np.asarray(freqs, float); self.nb = len(self.freqs); self._mf = {}; self.dt = DT_FIX; self.pool = pool
         _, _, probes = base_meta(); self.rnames, self.rz, self.th = receivers(probes); self.rnodes, self.Wr = ax.receiver_operator(self.mesh, self.rz)

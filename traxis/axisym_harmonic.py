@@ -159,6 +159,10 @@ class AxiMesh:
         K00, K01, K11, mass = self.assemble(defect)
         K = (K00+0.*K01).tocsr() if n == 0 else (K00+n*K01+(n*n)*K11).tocsr()
         K.eliminate_zeros()
+        return self.reduce_system(n, K, mass, defect=defect, clamp_r=clamp_r)
+
+    def reduce_system(self, n, K, mass, *, defect, clamp_r=0.):
+        """Apply the standard axis and clamp constraints to an assembled operator."""
         n3 = 3*self.nodes; m3 = np.repeat(mass, 3); eta3 = np.repeat(self.eta_node, 3)
         fixed = m3 == 0.; ax = self.axis_nodes(); combine = []
         if n == 0: fixed[3*ax] = True; fixed[3*ax+1] = True

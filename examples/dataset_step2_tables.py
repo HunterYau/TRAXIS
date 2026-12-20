@@ -43,11 +43,12 @@ def gaussian3(steps, dt):
     t = np.arange(steps)*dt; s = (t-6*TAU)/TAU; return (-s**3+3*s)*np.exp(-s*s/2)
 
 
-def sources(mesh, rs, T=T_PLATE):
+def sources(mesh, rs, T=T_PLATE, *, weights=None):
     """6 ring-source types on the top/bottom surface nodes (Gaussian ring, width 2 mm): F_r, F_theta, F_z, each
     top + bottom and top - bottom (column 2c + (0: +, 1: -))."""
     P = mesh.points; top = abs(P[:, 1]-T) < 1e-12; surf = top | (abs(P[:, 1]) < 1e-12)
-    g = np.exp(-((P[:, 0]-rs)/.002)**2)*surf*ax.nodal_weights(mesh); F = np.zeros((3*mesh.nodes, 6))
+    if weights is None: weights = ax.nodal_weights(mesh)
+    g = np.exp(-((P[:, 0]-rs)/.002)**2)*surf*weights; F = np.zeros((3*mesh.nodes, 6))
     for c in range(3): F[c::3, 2*c] = g; F[c::3, 2*c+1] = g*np.where(top, 1., -1.)
     return F
 
