@@ -1,0 +1,32 @@
+[
+ {
+  "shape": "40 x 2.0",
+  "tag": "D40_d2",
+  "N": 31,
+  "C4": {
+   "limit": 0.001,
+   "judge": 0.001,
+   "judged": 50155,
+   "over_limit": 0,
+   "nonfinite_judged": 0,
+   "worst": 0.0008771274535442966,
+   "median": 1.6621968095401206e-08,
+   "frac_over": 0.0,
+   "worst_below_floor_not_judged": 1.857356412506895e+23,
+   "worst_abs_rel_freq_max": 2.6918095743491466e-06,
+   "worst_entries": [],
+   "passed": true
+  },
+  "C4_protocol_row_measure": {
+   "rel_floor": 0.0001,
+   "worst": 0.014199021519512444,
+   "at_order_freq_index": [
+    8,
+    3
+   ]
+  },
+  "C7": 0.0007642346521548309,
+  "C7_flag": false,
+  "C8_rel_freq_max": 0.0002479295115968315
+ }
+]

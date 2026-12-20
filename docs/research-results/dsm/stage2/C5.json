@@ -1,0 +1,29 @@
+{
+ "orders": [
+  30,
+  31
+ ],
+ "C5": {
+  "limit": 0.001,
+  "judge": 0.001,
+  "judged": 0,
+  "over_limit": 0,
+  "nonfinite_judged": 0,
+  "worst": 0.0,
+  "median": null,
+  "frac_over": null,
+  "worst_below_floor_not_judged": 933.1595032783072,
+  "worst_abs_rel_freq_max": 9.936625310842102e-07,
+  "worst_entries": [],
+  "passed": true
+ },
+ "protocol_row_measure": {
+  "rel_floor": 0.0001,
+  "worst": 0.002133570025742631,
+  "at_order_freq_index": [
+   31,
+   403
+  ]
+ },
+ "note": "no judged entry: the clamped orders are below the floor at every frequency"
+}
