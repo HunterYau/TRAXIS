@@ -1,0 +1,99 @@
+# Dataset step 2: scattering-table optimization, protocol
+
+**Committed before any verification run.** This continues the fillet study (`docs/dataset-step2-fillet-results.md`) and the earlier pilot harness (commit fe1957e).
+
+**Limits.**
+- Each test is ≤ 15 min. Longer work is split into order chunks of ≤ 15 min, and anything that cannot be split is asked first.
+- Local CPU only. No paid cloud use. GPU/distributed (O4) is estimates only.
+- RAM guard and the 4 GB swap stop as before. Commit locally, no push.
+
+**Reference data** (fillet study, unchanged):
+- converged fillet reference L∞ for 30 × 1.5: `outputs/dataset-step2/fillet/fillet_D30_d1.5_{a_far_field,b_receivers}_Linf.npz`, with the judged-entry masks from check 1;
+- global fillet levels L1–L3 (`fillet_D*_L*`);
+- the nominal sharp table mesh (`sharp_mesh(D, d, 1)` = `dataset_step2_tables.geometry`).
+
+**Fixed numerics** (as the fillet study):
+- 10 study frequencies (50 … 468.9 kHz) unless stated;
+- dt = 4.793342 ns;
+- clamp radii from the nominal sharp mesh;
+- solver = PARDISO plus the study's refinement and flagged backward-error acceptance;
+- table coefficients in the top-surface mode convention (`mode_conv`), so that A0 has one sign convention across meshes, frequencies and radii.
+
+## O1. Local corner refinement
+
+**Mesh.** `examples/dataset_step2_localmesh.py`, mesh kind `local`.
+- The base is the nominal 2-layer tensor mesh on the fillet's r edges (nominal outside [R − 2h_R, R + 2H]).
+- In those zone columns, the fillet level's fine thickness layers replace the coarse ones. An even per-half count is made odd by splitting the thickest layer.
+- One conforming transition column on each side uses a recursive strip template; m = 3 is the 3:1 quad template.
+- All elements are Q5 GLL with a diagonal mass. The far field and the Bloch cell are nominal (2 layers).
+- The refined region is the zone plus the two transition columns: 10.5–19.5 mm for 30 × 1.5.
+
+**Structural verification (step 0)**, all 9 meshes:
+- rigid modes ≤ 1e-12;
+- ∫ r dA exact to ≤ 1e-12 (healthy plate; defect = plate − recess + fillet sliver);
+- conformity: linear-field strain energy equal to the nominal mesh's to ≤ 1e-8.
+
+**V1, no transition reflections.**
+- **Solves:** healthy solves on the local L1 mesh and on the nominal sharp mesh, 30 × 1.5. The same loads (6 ring sources and the check (b) source column), 10 study frequencies, orders 0, 1, 2, 5, 10, 15, 20, 27.
+- **Compared nodes:** every node outside the refined region, on both sides of it, matched by coordinate (identical elements there).
+- **Metric:** for each order, frequency and load column, max|u_local − u_nominal| / max|u_nominal| over the compared nodes and components.
+- **PASS if the worst value is ≤ 1e-6.**
+
+**V2, far-field accuracy.**
+- **Quantity:** the 30 × 1.5 fillet far-field coefficients T (fit annulus 1, all orders 0–27, 10 frequencies) on the local L1 mesh, against the converged reference L∞.
+- **Judged entries:** the check 1 mask (entries ≥ 1e-3 of the frequency maximum).
+- **Error:** relative to each entry, as in check 1.
+- **PASS if the worst error is ≤ 0.3 %.**
+- **Reported alongside (information):** the check (b) receivers against their L∞; local L2 and L3 if each run fits in 15 min; and the same comparison for 20 × 0.75 (local L2) and 40 × 2 (local L1) against their check 3 references.
+
+**Speedup.** Wall time per order:
+- at 10 frequencies, with the check 1 layout (4 × 3), against global L1;
+- for one 404-bin order at 6 × 2 against the measured global L1 cost (282 s).
+
+## O2. PARDISO and worker configuration (local mesh)
+
+**Test case:** order 8 on the local L1 30 × 1.5 mesh, a fixed short set of 32 bins (every 13th bin, plus the last), healthy and defect.
+
+**Grid.**
+- Layouts W × T: 12 × 1, 6 × 2, 4 × 3, 3 × 4, 2 × 6.
+- On the best layout, PARDISO ordering (iparm[1] = 2 METIS, 3 parallel METIS) and factor mode (iparm[23] = 0, 1).
+
+**Choice:** the fastest configuration whose T1 differs from the reference configuration by no more than the measured rounding floor (O2b). The worker memory peak is reported.
+
+## O2b. Redundant work (results unchanged)
+
+**Candidates:**
+- assembly repeated per order and worker (K00/K01/K11 rebuilt for every order);
+- symbolic analysis repeated where the pattern is unchanged;
+- solve-phase refinement and residual work beyond what the acceptance rule needs;
+- redundant healthy solves (shared only where the healthy problem is identical, e.g. the same grid for several fillet radii);
+- per-frequency Bloch mode sets, mesh rebuilds and diagnostics in the order loop;
+- caching.
+
+**Verification.** Each change must leave the order results (T1, T2, receivers) unchanged to **≤ 1e-10 relative** to the per-frequency maximum entry.
+
+**Rounding floor.** Any change that alters the floating-point operation order changes PARDISO's output at the level of the conditioning-limited floor. The pilots already show up to 1.7e-9 (relative to the table maximum) just from the thread count. So the floor is measured first: the same configuration run twice, and the same run with a different thread count.
+- A change is "unchanged" if it is bit-identical, or within 1e-10.
+- A change whose differences are at the measured floor but above 1e-10 is reported as such, and is not adopted as "unchanged" without saying so.
+
+## O3. Interpolation (each validated at held-out points; one consistent A0 sign convention)
+
+**Frequency interpolation.**
+- **Interpolant:** T(f) per entry, built from a subset of the 404 bins: every m-th bin, plus band edges and mode cut-on bins. The scheme is chosen before validation; a rational (AAA) and a piecewise-cubic variant are tested.
+- **Held-out points:** direct solves at frequencies not used to build the interpolant. These include frequencies near the |T| resonances (local maxima) and minima found in the dense data, plus off-grid frequencies between bins near the sharpest features.
+- **Rejected** if any held-out judged entry (≥ 1e-3 of the frequency maximum) misses 0.3 % relative to its direct solve.
+
+**Fillet-radius interpolation.**
+- **Interpolant:** T(ρ) per entry from a set of radii on one fixed grid (the healthy problem is then identical and solved once).
+- **Held-out point:** a radius not used to build it, solved directly.
+- **Rejected** if any judged entry misses 0.3 %.
+- **Radius meaning:** "radius" is read as the fillet radius ρ (the parameter that may be randomised), not the recess radius. Recess-radius interpolation is reported as an estimate only.
+
+## O4. GPU and distributed computing
+
+Estimates only: runtime, memory, cost and complexity. No implementation unless the estimate shows a big, clear win, and then only after asking.
+
+## Reporting
+
+- One update per finished optimization.
+- At the end, the full report: PASS/FAIL per check, rates and extrapolated errors, cost per table order, the projected time for the 9 nominal tables and the convergence check, and 3D feasibility, all updated with the adopted optimizations.
