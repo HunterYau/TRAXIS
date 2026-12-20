@@ -141,3 +141,30 @@ The 2-layer nominal cell's A0 wavenumber differs from the refined cell's by up t
 2. Finer zone layers (local L2) at R ± 0.75 mm.
 
 Each must pass V1 (full set) first. The variant chosen then gets an independent V2-type check on 20 × 0.75 and 40 × 2 against their check 3 references, so the choice is not tuned to the 30 × 1.5 reference alone.
+
+## Addendum 3 (O3 details, fixed before any O3 data exist)
+
+**Common to both interpolations.**
+- **Mesh:** the O1 mesh `local_z750_750_w187.5` L2, 30 × 1.5.
+- **Coefficients:** T1, all orders 0–27, in the **top-surface convention**. Each mode's factor c = u_top/|u_top| of its in-plane displacement is computed at every frequency used. The minimum |u_top| / max|u| over the band is reported, so that a sign flip of the convention can be detected.
+- **Judged entries:** those ≥ 1e-3 of the largest |T1| entry at the same frequency and order (the check-1 floor rule, per order).
+- **Error:** |T_interp − T_direct| / |T_direct|.
+- **Rejected** if any judged held-out entry exceeds 0.3 %.
+- **Two scopes are reported:** all bins, and bins ≥ 50 kHz. Bins below about 40 kHz are not reproducible beyond rounding (O2). **The verdict uses all bins, as the user's rule says**, and the ≥ 50 kHz scope is reported alongside.
+
+**Frequency interpolation (F).**
+- **Direct data:** 404 bins, every order, both fields, 12 × 1.
+- **Interpolants:** built from every m-th bin (m = 2, 3, 4), always including the first and last bin. Each entry is interpolated only within its contiguous propagating range of the coarse set; held-out bins outside that range (e.g. next to a cut-on) count as **not interpolable** and are reported. Two schemes:
+  - **F-cubic:** a not-a-knot cubic spline on the real and imaginary parts;
+  - **F-AAA:** scipy `AAA` (rtol 1e-13, default max terms) on the complex values.
+- **Held-out points:**
+  1. every bin not in the coarse set;
+  2. off-grid frequencies (midpoints of two adjacent bins), solved directly, at the 12 sharpest features of the dense data. Sharpness is the largest |second difference| / |T| over judged entries at ≥ 50 kHz, taken over all orders.
+
+   Resonances (local maxima of |T|) and minima (local minima of |T| above the floor) are tagged and reported separately.
+
+**Fillet-radius interpolation (R).**
+- **Grid:** one fixed grid for all radii: the local mesh built at ρ = 0.25 mm. The nodes in the corner zone are redistributed along the wall and the floor to the radius ρ as in `fixed_grid_mesh`, using the zone's fine edges, and then mapped by `fillet_map`. The healthy problem is identical for all radii and is solved once.
+- **Radii:** 0.125, 0.1875, 0.25, 0.3125 and 0.375 mm, at the 10 study frequencies and orders 0–27.
+- **R-cubic:** Lagrange cubic through 0.125, 0.1875, 0.3125 and 0.375 mm; held out **0.25 mm**.
+- **R-quad:** Lagrange quadratic through 0.125, 0.25 and 0.375 mm; held out **0.1875 and 0.3125 mm**.
