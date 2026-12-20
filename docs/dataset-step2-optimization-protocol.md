@@ -127,3 +127,17 @@ The 2-layer nominal cell's A0 wavenumber differs from the refined cell's by up t
 **V1 result.** On the full V1 set (8 orders × 10 frequencies × 7 load columns), the revised mesh **PASSES at 4.76e-7**. The compared nodes are all nominal nodes outside 12–18 mm, the span where the r edges differ from the nominal mesh.
 
 **V2** is run once on this revised design, with no further mesh changes before its result is recorded.
+
+## Addendum 2 (V2 on the revised design: FAIL)
+
+**V2 fails.** `local_z750_750_w187.5`, 30 × 1.5, L1, against L∞: worst **0.435 %** (limit 0.3 %), median 0.0011 %.
+- Three judged entries exceed the limit, all at 1.4–2.5 % of the frequency maximum.
+- The worst entry is n = 8 at 422 kHz, S0/S0 (1, 1). For comparison, global L1 had 0.177 % worst; that entry is 0.106 % on global L1.
+- Receivers: 0.088 % worst.
+- Speed: 4.3 s/order, against 12.7 s/order for global L1 (×2.96).
+
+**Next variants, tried in this order.** The table records every variant tried, including failures.
+1. A wider fine zone, R ± 1.75 mm.
+2. Finer zone layers (local L2) at R ± 0.75 mm.
+
+Each must pass V1 (full set) first. The variant chosen then gets an independent V2-type check on 20 × 0.75 and 40 × 2 against their check 3 references, so the choice is not tuned to the 30 × 1.5 reference alone.

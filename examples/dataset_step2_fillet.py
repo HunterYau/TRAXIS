@@ -436,15 +436,15 @@ def check2_detail(D=30, d=1.5):
     jdump(RES/f'check2_detail_D{D:g}_d{d:g}.json', out); return out
 
 # -------------------------------------------------------------------------------------------------- cost and projection
-def cost(level, argv, D=30, d=1.5, n=8):
+def cost(level, argv, D=30, d=1.5, n=8, kind='fillet'):
     """One table order (n = 8, as the PARDISO pilot) with all 404 bins on the fillet level-`level` mesh, both fields."""
     W, T_ = (int(argv[0]), int(argv[1])) if len(argv) > 1 else (6, 2)
-    pool = fd.Pool(W, 'pardiso', T_); sh = StudyShape('fillet', D, d, level, pool, freqs=BINS, label='_cost404')
+    pool = fd.Pool(W, 'pardiso', T_); sh = StudyShape(kind, D, d, level, pool, freqs=BINS, label='_cost404')
     cl = clamp_radii(D, d, [n]); t0 = time.perf_counter(); sh.run_order(n, cl[n]); wall = time.perf_counter()-t0; pool.close()
     st = json.loads(str(np.load(sh.fdir/f'n{n}.npz')['stats'])); nnz = sh.mesh.system(n, defect=True).K.nnz
-    out = dict(level=level, shape=f'{D:g} x {d:g}', order=n, bins=len(BINS), workers=W, threads=T_, order_wall_s=wall, solve_cpu_s=st['cpu_s'],
-               peak_worker_rss=st['peak_worker_rss'], dofs=sh.mesh.info['dofs_full'], nnz=nnz, z_layers=sh.mesh.info['z_layers'])
-    RES.mkdir(parents=True, exist_ok=True); jdump(RES/f'cost_L{level}.json', out); print(out, flush=True); return out
+    out = dict(kind=kind, level=level, shape=f'{D:g} x {d:g}', order=n, bins=len(BINS), workers=W, threads=T_, order_wall_s=wall, solve_cpu_s=st['cpu_s'],
+               peak_worker_rss=st['peak_worker_rss'], dofs=sh.mesh.info['dofs_full'], dofs_active=sh.mesh.info.get('dofs_active'), nnz=nnz, z_layers=sh.mesh.info['z_layers'])
+    RES.mkdir(parents=True, exist_ok=True); jdump(RES/(f'cost_L{level}.json' if kind == 'fillet' else f'cost_{kind}_D{D:g}_d{d:g}_L{level}.json'), out); print(out, flush=True); return out
 
 
 def project(level, cost_level=None):
@@ -552,5 +552,5 @@ if __name__ == '__main__':
     elif cmd == 'patch': patch_test()
     elif cmd == 'sliver': sliver_test()
     elif cmd == 'check2_detail': check2_detail(float(a[0]), float(a[1]))
-    elif cmd == 'cost': cost(int(a[0]), a[1:])
+    elif cmd == 'cost': cost(int(a[0]), a[1:3], *( (float(a[4]), float(a[5])) if len(a) > 5 else ()), **({'kind': a[3]} if len(a) > 3 else {}))
     elif cmd == 'project': project(int(a[0]), int(a[1]) if len(a) > 1 else None)

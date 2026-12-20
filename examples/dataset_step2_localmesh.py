@@ -35,9 +35,10 @@ def local_edges(D, d, rho, level, T, trans_width=None, zone=None):
     R, dd, re, ze, fit1, fit2, rs, ls = fillet_edges(D, d, rho, level, T)
     hR = R/math.ceil(R/H); lo_r, hi_r = R-2*hR, R+2*H
     if zone is not None:                            # (a, b): zone [R - a, R + b] snapped to the nearest existing r edges
-        lo_r = float(re[np.argmin(abs(re-(R-zone[0])))]); hi_r = float(re[np.argmin(abs(re-(R+zone[1])))])
+        lo_r = 0. if np.isinf(zone[0]) else float(re[int(-zone[0])]) if zone[0] < 0 else float(re[np.argmin(abs(re-(R-zone[0])))]); hi_r = float(re[np.argmin(abs(re-(R+zone[1])))])
+    if lo_r == 0.: raise ValueError('a zone starting at the axis is not supported (axis column needs GLJ nodes; locate() serves base elements only)')
     if trans_width is not None:                     # narrow transition sub-columns: extra r edges next to the zone
-        re = np.unique(np.r_[re, lo_r-trans_width, hi_r+trans_width])
+        re = np.unique(np.r_[re, [lo_r-trans_width] if lo_r > 0 else [], hi_r+trans_width])
     i_lo = int(np.flatnonzero(abs(re-lo_r) < 1e-12)[0]); i_hi = int(np.flatnonzero(abs(re-hi_r) < 1e-12)[0])
     z_lo = _odd_layers(ze[ze <= dd+1e-12]); z_hi = _odd_layers(ze[ze >= dd-1e-12])
     return dict(R=R, dd=dd, re=re, ze_nom=np.array([0., dd, T]), z_lo=z_lo, z_hi=z_hi, fit1=fit1, fit2=fit2, rs=rs, ls=ls,
@@ -74,6 +75,11 @@ def quad_nodes(c, order=ax.ORDER):
 class LocalMesh(ax.AxiMesh):
     """AxiMesh with inactive base elements and appended general Q5 elements (see module docstring)."""
 
+    def locate(self, r, z):
+        e, v = ax.AxiMesh.locate(self, r, z)
+        if not self.active[e]: raise ValueError(f'point (r={r:g}, z={z:g}) lies in the refined region; locate() only serves base elements')
+        return e, v
+
     def assemble(self, defect):
         key = bool(defect)
         if key in self._cache: return self._cache[key]
@@ -107,7 +113,9 @@ def parse_kind(kind):
     """'local' -> defaults; 'local_z<a>_<b>_w<w>' (micrometres) -> zone (a, b) around R and transition width w."""
     out = {}
     for part in kind.split('_')[1:]:
-        if part.startswith('z'): out['zone'] = (float(part[1:])*1e-6, None)
+        if part == 'zaxis': out['zone'] = (np.inf, None)
+        elif part.startswith('zcol'): out['zone'] = (-float(part[4:]), None)      # zone starts at r edge index k (k >= 2)
+        elif part.startswith('z'): out['zone'] = (float(part[1:])*1e-6, None)
         elif part.startswith('w'): out['trans_width'] = float(part[1:])*1e-6
         else: out['zone'] = (out['zone'][0], float(part)*1e-6)
     return out
@@ -126,7 +134,8 @@ def local_mesh(D, d, rho, level, T, material=None, *, trans_cols=1, s_frac=None,
             for k in range(len(zf)-1):
                 r0, r1, z0, z1 = re[i], re[i+1], zf[k], zf[k+1]
                 quads.append(np.array([(r0, z0), (r1, z0), (r1, z1), (r0, z1)])); rect.append((r0, r1, z0, z1))
-    for r_fine, r_coarse in ((re[i_lo], re[i_lo-t]), (re[i_hi], re[i_hi+t])):        # transitions
+    sides = ([(re[i_lo], re[i_lo-t])] if i_lo > 0 else [])+[(re[i_hi], re[i_hi+t])]   # no inner transition when the zone starts at the axis
+    for r_fine, r_coarse in sides:                                                     # transitions
         for zf in (g['z_lo'], g['z_hi']):
             for qd in transition_quads(zf, r_fine, r_coarse, s_frac): quads.append(qd); rect.append(None)
     X = np.array([quad_nodes(qd, m.order) for qd in quads]); flat = X.reshape(-1, 2)
@@ -149,7 +158,7 @@ def local_mesh(D, d, rho, level, T, material=None, *, trans_cols=1, s_frac=None,
     used = np.zeros(len(points), bool); used[m.elements[m.active].ravel()] = True
     m.info.update(kind='local', rho_m=rho, level=level, nodes=len(points), dofs_full=3*len(points), dofs_active=3*int(used.sum()),
                   z_layers=len(g['ze_nom'])-1, zone_z_layers=[len(g['z_lo'])-1, len(g['z_hi'])-1], zone_r_mm=[re[i_lo]*1e3, re[i_hi]*1e3],
-                  refined_region_r_mm=[re[i_lo-t]*1e3, re[i_hi+t]*1e3], trans_cols=t, trans_width_m=trans_width, zone_offsets_m=zone, new_elements=len(quads), transition_elements=sum(x is None for x in rect),
+                  refined_region_r_mm=[re[max(i_lo-t, 0)]*1e3, re[i_hi+t]*1e3], trans_cols=t, trans_width_m=trans_width, zone_offsets_m=zone, new_elements=len(quads), transition_elements=sum(x is None for x in rect),
                   moved_nodes=int(mv.sum()), max_shift_m=float(np.linalg.norm(m.points_def-points, axis=1).max()))
     return m
 
