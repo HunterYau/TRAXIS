@@ -92,7 +92,7 @@ Both are now guarded: a zone may not start at the axis, and `locate()` raises in
    - These bins carry very little burst energy, but this limits any per-bin accuracy statement below 40 kHz. Under the band-limited rule it is to be judged on bursts.
 3. **Fastest configuration: 12 × 1** at 53 s per order, against 60 s for 6 × 2 (×1.12). Interleaving the chunks adds 2 %, within run-to-run noise.
    - On the local mesh 12 workers need about 5 GB of RAM.
-   - On the global fillet meshes (2.5–5× the DOFs) the worker RSS is 1–2 GB. 12 × 1 does not fit in 16 GB there; 6 × 2 stays the layout for global meshes.
+   - On the global fillet meshes (2.5–5× the DOFs) the worker RSS is 1.03 GB measured on global L1 (L2 and L3 larger, unmeasured). Twelve such workers need about 12 GB, more than the 7–10 GB free, so 6 × 2 stays the layout for global meshes.
    - Two-level factorization saves 3 % at 6 × 2 and is not worth a change of rounding. Parallel METIS gives no gain at 2 threads.
 
 **Adopted.** 12 × 1 for meshes whose 12 workers fit in RAM, otherwise 6 × 2. Moving from 6 × 2 to 12 × 1 changes T1 by up to 1.2e-8 of the bin maximum at ≥ 50 kHz (3.5e-9 of the table maximum). That is rounding, not a model change, but it is **above the 1e-10 "unchanged" level**, so it is reported as such. O2b therefore compares within one fixed layout, where the floor is exactly 0.
