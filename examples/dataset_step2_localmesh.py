@@ -30,22 +30,26 @@ def _odd_layers(z):
     return np.array(z)
 
 
-def local_edges(D, d, rho, level, T):
+def local_edges(D, d, rho, level, T, trans_width=None, zone=None):
     from examples.dataset_step2_fillet import H, fillet_edges
     R, dd, re, ze, fit1, fit2, rs, ls = fillet_edges(D, d, rho, level, T)
     hR = R/math.ceil(R/H); lo_r, hi_r = R-2*hR, R+2*H
+    if zone is not None:                            # (a, b): zone [R - a, R + b] snapped to the nearest existing r edges
+        lo_r = float(re[np.argmin(abs(re-(R-zone[0])))]); hi_r = float(re[np.argmin(abs(re-(R+zone[1])))])
+    if trans_width is not None:                     # narrow transition sub-columns: extra r edges next to the zone
+        re = np.unique(np.r_[re, lo_r-trans_width, hi_r+trans_width])
     i_lo = int(np.flatnonzero(abs(re-lo_r) < 1e-12)[0]); i_hi = int(np.flatnonzero(abs(re-hi_r) < 1e-12)[0])
     z_lo = _odd_layers(ze[ze <= dd+1e-12]); z_hi = _odd_layers(ze[ze >= dd-1e-12])
     return dict(R=R, dd=dd, re=re, ze_nom=np.array([0., dd, T]), z_lo=z_lo, z_hi=z_hi, fit1=fit1, fit2=fit2, rs=rs, ls=ls,
                 i_lo=i_lo, i_hi=i_hi, ze_fillet=ze)
 
 
-def transition_quads(zf, r_fine, r_coarse):
+def transition_quads(zf, r_fine, r_coarse, s_frac=None):
     """Quads (corner lists CCW in (r, z): v0 (xi,eta = -1,-1), v1 (1,-1), v2 (1,1), v3 (-1,1)) closing fine edges zf
     (m + 1 values, m odd) at r_fine onto one coarse edge zf[0]..zf[-1] at r_coarse (recursive strip template)."""
     m = len(zf)-1
     if m % 2 == 0: raise ValueError('transition needs an odd number of fine layers')
-    K = (m-1)//2; s = [k/(K+1) for k in range(K+1)]; E, F = (1., zf[0]), (1., zf[-1]); quads = []
+    K = (m-1)//2; s = [k/(K+1) for k in range(K+1)] if s_frac is None else [0.]+list(s_frac); E, F = (1., zf[0]), (1., zf[-1]); quads = []
     for k in range(1, K+1):
         a, b = s[k-1], s[k]
         quads.append([(a, zf[k-1]), E, (b, zf[k]), (a, zf[k])])                         # bottom end
@@ -99,12 +103,22 @@ class LocalMesh(ax.AxiMesh):
         self._cache[key] = (*out, mass); return self._cache[key]
 
 
-def local_mesh(D, d, rho, level, T, material=None):
+def parse_kind(kind):
+    """'local' -> defaults; 'local_z<a>_<b>_w<w>' (micrometres) -> zone (a, b) around R and transition width w."""
+    out = {}
+    for part in kind.split('_')[1:]:
+        if part.startswith('z'): out['zone'] = (float(part[1:])*1e-6, None)
+        elif part.startswith('w'): out['trans_width'] = float(part[1:])*1e-6
+        else: out['zone'] = (out['zone'][0], float(part)*1e-6)
+    return out
+
+
+def local_mesh(D, d, rho, level, T, material=None, *, trans_cols=1, s_frac=None, trans_width=None, zone=None):
     from examples.dataset_step2_fillet import LAYER, fillet_map
-    g = local_edges(D, d, rho, level, T); R, dd, re = g['R'], g['dd'], g['re']
+    g = local_edges(D, d, rho, level, T, trans_width, zone); R, dd, re = g['R'], g['dd'], g['re']
     m = ax.build(re, g['ze_nom'], recess=(R, dd), layer_start=g['ls'], layer_m=LAYER, material=material)
     nb = len(m.elements); i_lo, i_hi = g['i_lo'], g['i_hi']
-    cols = np.arange(i_lo-1, i_hi+1)                                                   # zone columns + 2 transition columns
+    t = int(trans_cols); cols = np.arange(i_lo-t, i_hi+t)                              # zone columns + transition columns (t per side)
     active = ~np.isin(m.el_ij[:, 0], cols)
     quads, rect = [], []
     for i in range(i_lo, i_hi):                                                        # zone: fine rectangles
@@ -112,9 +126,9 @@ def local_mesh(D, d, rho, level, T, material=None):
             for k in range(len(zf)-1):
                 r0, r1, z0, z1 = re[i], re[i+1], zf[k], zf[k+1]
                 quads.append(np.array([(r0, z0), (r1, z0), (r1, z1), (r0, z1)])); rect.append((r0, r1, z0, z1))
-    for r_fine, r_coarse in ((re[i_lo], re[i_lo-1]), (re[i_hi], re[i_hi+1])):        # transitions
+    for r_fine, r_coarse in ((re[i_lo], re[i_lo-t]), (re[i_hi], re[i_hi+t])):        # transitions
         for zf in (g['z_lo'], g['z_hi']):
-            for qd in transition_quads(zf, r_fine, r_coarse): quads.append(qd); rect.append(None)
+            for qd in transition_quads(zf, r_fine, r_coarse, s_frac): quads.append(qd); rect.append(None)
     X = np.array([quad_nodes(qd, m.order) for qd in quads]); flat = X.reshape(-1, 2)
     tree = cKDTree(m.points); dist, idx = tree.query(flat, distance_upper_bound=TOL)
     new = ~np.isfinite(dist); keys = np.rint(flat[new]/TOL).astype(np.int64)
@@ -135,7 +149,7 @@ def local_mesh(D, d, rho, level, T, material=None):
     used = np.zeros(len(points), bool); used[m.elements[m.active].ravel()] = True
     m.info.update(kind='local', rho_m=rho, level=level, nodes=len(points), dofs_full=3*len(points), dofs_active=3*int(used.sum()),
                   z_layers=len(g['ze_nom'])-1, zone_z_layers=[len(g['z_lo'])-1, len(g['z_hi'])-1], zone_r_mm=[re[i_lo]*1e3, re[i_hi]*1e3],
-                  refined_region_r_mm=[re[i_lo-1]*1e3, re[i_hi+1]*1e3], new_elements=len(quads), transition_elements=sum(x is None for x in rect),
+                  refined_region_r_mm=[re[i_lo-t]*1e3, re[i_hi+t]*1e3], trans_cols=t, trans_width_m=trans_width, zone_offsets_m=zone, new_elements=len(quads), transition_elements=sum(x is None for x in rect),
                   moved_nodes=int(mv.sum()), max_shift_m=float(np.linalg.norm(m.points_def-points, axis=1).max()))
     return m
 

@@ -97,3 +97,33 @@ Estimates only: runtime, memory, cost and complexity. No implementation unless t
 
 - One update per finished optimization.
 - At the end, the full report: PASS/FAIL per check, rates and extrapolated errors, cost per table order, the projected time for the 9 nominal tables and the convergence check, and 3D feasibility, all updated with the adopted optimizations.
+
+## Addendum 1 (after V1 on the first design, before any V2 run)
+
+**First design failed V1.** The `local` mesh (zone [R − 2h_R, R + 2H], one full nominal-width 3:1 transition column per side) failed V1 at 30 × 1.5 L1.
+- Worst: **1.72e-5** (n = 15, 468.9 kHz, check (b) column), against the 1e-6 limit.
+- The error peaks just outside the transition (19.5–22 mm) and is 2–9e-7 further away. It grows with frequency (1e-10 at 50 kHz).
+- The base mesh without the local layers matches the nominal mesh to 6e-10. The difference therefore comes from the transition and zone elements, not from the base mesh.
+
+**Diagnosis.** Variant sweeps at n = 15 (`examples/dataset_step2_localmesh.py` options):
+
+| Variant | Worst |
+|---|---|
+| Wider transition (2 or 3 columns) | 2.9e-5, 3.8e-4 |
+| Moved inner template point | 1.6–1.8e-5 |
+| Narrow transition sub-columns, w = 750 / 375 / 187.5 / 94 µm | 2.1e-6, 1.15e-6, 1.05e-6, 1.01e-6 |
+| w = 187.5 µm with the fine-layer zone narrowed to R ± 1.75 mm | 7.8e-7 |
+| w = 187.5 µm with the fine-layer zone narrowed to R ± 0.75 mm | 4.8e-7 |
+
+R ± 0.25 mm is not possible, because the fillet map reaches the base elements.
+
+The 2-layer nominal cell's A0 wavenumber differs from the refined cell's by up to 6e-8 at 469 kHz. Any fine-layer region is therefore a weak impedance step, and it shrinks with the region's width. A wide transition column of distorted elements adds a stronger one.
+
+**Revised design (adopted for O1).** Mesh kind `local_z750_750_w187.5`:
+- fine thickness layers in [R − 0.75, R + 0.75] mm (snapped to the fillet r edges);
+- conforming transitions in 187.5 µm sub-columns on each side;
+- everything else as the nominal 2-layer mesh on the fillet r edges.
+
+**V1 result.** On the full V1 set (8 orders × 10 frequencies × 7 load columns), the revised mesh **PASSES at 4.76e-7**. The compared nodes are all nominal nodes outside 12–18 mm, the span where the r edges differ from the nominal mesh.
+
+**V2** is run once on this revised design, with no further mesh changes before its result is recorded.

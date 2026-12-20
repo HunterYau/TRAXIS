@@ -216,15 +216,15 @@ def sharp_mesh(D, d, level=1, T=T_PLATE, material=None):
 def study_mesh(kind, D, d, level, rho=RHO_F, T=T_PLATE):
     if kind == 'graded':            # diagnostic: the fillet's graded grid with a SHARP recess (map off)
         m = fillet_mesh(D, d, rho, level, T); m.points_def = m.points.copy(); m.moved_el[:] = False; m.info.update(kind='graded', moved_nodes=0, max_shift_m=0.); return m
-    if kind == 'local':             # fillet layers only near the corner (examples.dataset_step2_localmesh)
-        from examples.dataset_step2_localmesh import local_mesh
-        return local_mesh(D, d, rho, level, T)
+    if kind.startswith('local'):    # fillet layers only near the corner (examples.dataset_step2_localmesh); variants local_z<a>_<b>_w<w> (um)
+        from examples.dataset_step2_localmesh import local_mesh, parse_kind
+        return local_mesh(D, d, rho, level, T, **parse_kind(kind))
     return fillet_mesh(D, d, rho, level, T) if kind == 'fillet' else sharp_mesh(D, d, level, T)
 
 
 # -------------------------------------------------------------------------------------------------- study shape
 def tag(kind, D, d, level, rho=RHO_F):
-    return f'{kind}_D{D:g}_d{d:g}_L{level}'+(f'_rho{rho*1e3:g}' if kind in ('fillet', 'graded', 'local') and rho != RHO_F else '')
+    return f'{kind}_D{D:g}_d{d:g}_L{level}'+(f'_rho{rho*1e3:g}' if (kind in ('fillet', 'graded') or kind.startswith('local')) and rho != RHO_F else '')
 
 
 def clamp_radii(D, d, orders, T=T_PLATE):
@@ -248,7 +248,7 @@ class StudyShape(FDShape):
         from examples.dataset_step2b_accuracy import base_meta, point_loads, receivers
         self.kind, self.D, self.d, self.level, self.rho, self.T = kind, D, d, level, rho, T
         self.mesh = study_mesh(kind, D, d, level, rho, T) if mesh is None else mesh
-        if kind in ('fillet', 'graded', 'local'): self.R, self.dd, _, _, self.fit1, self.fit2, self.rs, _ = fillet_edges(D, d, rho, level, T); self.hp = H
+        if kind in ('fillet', 'graded') or kind.startswith('local'): self.R, self.dd, _, _, self.fit1, self.fit2, self.rs, _ = fillet_edges(D, d, rho, level, T); self.hp = H
         else: self.R, self.dd, _, _, self.fit1, self.fit2, self.rs, _, self.hp = sharp_edges(D, d, level, T)
         self.ze = self.mesh.z_edges; n1, n2 = fit_nodes(self.mesh, self.fit1), fit_nodes(self.mesh, self.fit2); self.nz = len(n1[0])
         weights = None if load_weights is None else load_weights(self.mesh)
@@ -305,7 +305,7 @@ def mode_conv(kind, D, d, level, rho=RHO_F, T=T_PLATE):
     T in the top-surface convention: T'_ij = c_i T_ij / c_j. Cached in FDIR."""
     path = FDIR/f'conv_{tag(kind, D, d, level, rho)}.npy'
     if path.exists(): return np.load(path)
-    m = study_mesh(kind, D, d, level, rho, T); hp = H if kind in ('fillet', 'graded', 'local') else sharp_edges(D, d, level, T)[8]
+    m = study_mesh(kind, D, d, level, rho, T); hp = H if (kind in ('fillet', 'graded') or kind.startswith('local')) else sharp_edges(D, d, level, T)[8]
     cells = {k: aw.cell(5, hp, m.z_edges, m.lam, m.mu, m.rho, k) for k in ('lamb', 'sh')}; c = np.full((len(FREQS_C), 5), np.nan+0j)
     for i, f in enumerate(FREQS_C):
         ms = aw.ModeSet(cells, hp, float(f), DT_FIX)
