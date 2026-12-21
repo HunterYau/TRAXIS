@@ -126,11 +126,13 @@ def k0fix(bi):
                 bb = np.zeros((len(cols), nT+1, 2, 3), complex)
                 for j, (n, f) in enumerate(cols): bb[j, n, f, i] = 1.
                 A = wp.apply(bb, k, ident, [nT]*3, paths=[path])
-                for lo, hi in ((0, 4), (5, 8), (9, nT)):
-                    if lo > nT: continue
-                    X = np.array([[Gt[m, fm, n, f] for (n, f) in cols if lo <= n <= hi] for m in range(lo, min(hi, nT)+1) for fm in (0, 1)])
-                    Y = np.array([[A[j, m, fm, i] for j, (n, f) in enumerate(cols) if lo <= n <= hi] for m in range(lo, min(hi, nT)+1) for fm in (0, 1)])
-                    kk = f'{key} orders {lo}-{min(hi, nT)}'; b_w[kk] = max(b_w.get(kk, 0.), float(np.abs(X-Y).max()/max(np.abs(X).max(), 1e-300)))
+                blocks = [(lo, min(hi, nT)) for lo, hi in ((0, 4), (5, 8), (9, nT)) if lo <= nT]
+                for rlo, rhi in blocks:              # receiver block x source block, all 9 combinations (Codex review)
+                    for slo, shi in blocks:
+                        X = np.array([[Gt[m, fm, n, f] for (n, f) in cols if slo <= n <= shi] for m in range(rlo, rhi+1) for fm in (0, 1)])
+                        Y = np.array([[A[j, m, fm, i] for j, (n, f) in enumerate(cols) if slo <= n <= shi] for m in range(rlo, rhi+1) for fm in (0, 1)])
+                        kk = f'{key} orders {rlo}-{rhi}' if (rlo, rhi) == (slo, shi) else f'{key} rec {rlo}-{rhi} <- src {slo}-{shi}'
+                        b_w[kk] = max(b_w.get(kk, 0.), float(np.abs(X-Y).max()/max(np.abs(X).max(), 1e-300)))
     worst = max(list(a_w.values())+list(b_w.values()))
     out = dict(test='K0 fixed (amendment 3 addendum A): K0a Graf N=60 vs pointwise exact; K0b v3 coefficients vs exact image coefficients; limit 1e-6',
                bin=bi, f_kHz=round(BINS[bi]/1e3, 2), nT=nT, K0a=a_w, K0b=b_w, worst=worst, passed=worst <= 1e-6, t_s=time.time()-t0)
@@ -154,8 +156,10 @@ def check(bi):
 
     # main builds (saved, reused later); then load M and M_corr
     for s, r in (('B', 'B'), ('A', 'B'), ('B', 'A')): run(f'main {s}->{r}', 'free', s, r, bi)
+    if guards:                                       # a failed main build: record the K1 failure, never load an older file
+        res.update({'K1 guard errors': guards, 'K1 passed': False, 'runs': runs, 't_s': time.time()-t0}); jdump(f'check_{bi:03d}.json', res); return res
     def load(s, r):
-        z = np.load(w3.OUT/f'free_{s}_{r}'/f'M_{bi:03d}.npz'); return z['M'], z['M_corr']
+        return w3.load_parts('free', s, r, bi)        # version-checked (Codex review)
     parts = {}
     for s, r in (('B', 'B'), ('A', 'B'), ('B', 'A')):
         M, Mc = load(s, r)

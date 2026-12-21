@@ -1,0 +1,39 @@
+{
+ "test": "K0 fixed (amendment 3 addendum A): K0a Graf N=60 vs pointwise exact; K0b v3 coefficients vs exact image coefficients; limit 1e-6",
+ "bin": 71,
+ "f_kHz": 100.0,
+ "nT": 18,
+ "K0a": {
+  "one-axis n=0": 6.284555536657477e-13,
+  "one-axis n=3": 6.284189974154559e-13,
+  "one-axis n=12": 6.283610718338341e-13,
+  "one-axis n=18": 6.283332401955067e-13,
+  "corner n=0": 6.562126052101716e-13,
+  "corner n=3": 6.565253678414897e-13,
+  "corner n=12": 6.560347008091777e-13,
+  "corner n=18": 6.561121346730957e-13
+ },
+ "K0b": {
+  "one-axis orders 0-4": 2.3473494749709854e-09,
+  "one-axis rec 0-4 <- src 5-8": 5.180119644774651e-09,
+  "one-axis rec 0-4 <- src 9-18": 2.7072159643783527e-08,
+  "one-axis rec 5-8 <- src 0-4": 5.1608973170468055e-09,
+  "one-axis orders 5-8": 9.711695960478704e-09,
+  "one-axis rec 5-8 <- src 9-18": 5.42918077174301e-08,
+  "one-axis rec 9-18 <- src 0-4": 2.660519267380559e-08,
+  "one-axis rec 9-18 <- src 5-8": 5.4291808195876494e-08,
+  "one-axis orders 9-18": 8.140760910432353e-06,
+  "corner orders 0-4": 0.0,
+  "corner rec 0-4 <- src 5-8": 0.0,
+  "corner rec 0-4 <- src 9-18": 0.0,
+  "corner rec 5-8 <- src 0-4": 0.0,
+  "corner orders 5-8": 0.0,
+  "corner rec 5-8 <- src 9-18": 0.0,
+  "corner rec 9-18 <- src 0-4": 0.0,
+  "corner rec 9-18 <- src 5-8": 0.0,
+  "corner orders 9-18": 0.0
+ },
+ "worst": 8.140760910432353e-06,
+ "passed": false,
+ "t_s": 166.9953260421753
+}

@@ -1,0 +1,79 @@
+diff --git a/traxis/dsm_walls3.py b/traxis/dsm_walls3.py
+index 0556a06..9d4ef01 100644
+--- a/traxis/dsm_walls3.py
++++ b/traxis/dsm_walls3.py
+@@ -31,7 +31,7 @@ from scipy.special import hankel2
+ 
+ from traxis import dsm_walls as dw, dsm_walls2 as dw2
+ 
+-VERSION = 'walls3-raycorner-1'
++VERSION = 'walls3-raycorner-2'     # 2: exact segment ends, all switches per bracket (Codex review)
+ 
+ 
+ def _mirror(E, e, p):
+@@ -92,35 +92,47 @@ class WallPaths3(dw2.WallPaths2):
+         self._g2_source_total = True   # G2 at the receiver: total decay for source-anchored components (amendment 3)
+ 
+     def _switches(self, xw, yw, k, lo, hi, n=4001):
+-        """As WallPaths2._switches (order switches of all chains on [lo, hi]), with all bisections done together and the
+-        result cached per (path, type, segment): identical switch points, far fewer propagations."""
++        """Order switches of the converting chains on [lo, hi]: scan on n points, then 6 rounds of refinement with 63
++        interior points per bracket in one batch call; every change inside a bracket becomes a bracket of its own (two
++        switches in one scan interval are both kept). Cached per (path, type, segment)."""
+         if self.kall is None: return []
+-        i = int(np.argmin([abs(x-k) for x in self.kall])); key = (tuple(xw), tuple(yw), i, round(lo, 12), round(hi, 12))
++        i = int(np.argmin([abs(x-k) for x in self.kall])); key = (tuple(xw), tuple(yw), i, round(lo, 12), round(hi, 12), n)
+         if key in self._swcache: return self._swcache[key]
+         a = np.linspace(lo, hi, n); s = self._signature(xw, yw, self.kall, a.astype(complex), i)
+-        q = np.flatnonzero(s[:-1] != s[1:]); x0, x1, s0 = a[q].copy(), a[q+1].copy(), s[q].copy()
+-        # refinement: 63 interior points per bracket in one call, 6 rounds (bracket / 64^6 ~ 1e-14 rad), first change kept
+-        u = np.arange(1, 64)/64.
++        br = [(a[j], a[j+1], s[j], s[j+1]) for j in np.flatnonzero(s[:-1] != s[1:])]; u = np.arange(1, 64)/64.
+         for _ in range(6):
+-            if not len(q) or (x1-x0).max() < 1e-12: break
+-            xm = x0[:, None]+(x1-x0)[:, None]*u[None, :]
+-            sm = self._signature(xw, yw, self.kall, xm.ravel().astype(complex), i).reshape(xm.shape)
+-            ch = sm != s0[:, None]; j = np.where(ch.any(1), ch.argmax(1), 63)
+-            nx0 = np.where(j > 0, xm[np.arange(len(q)), np.maximum(j-1, 0)], x0); nx1 = np.where(j < 63, xm[np.arange(len(q)), np.minimum(j, 62)], x1)
+-            x0, x1 = nx0, nx1
+-        out = list(.5*(x0+x1)); self._swcache[key] = out; return out
++            if not br or max(x1-x0 for x0, x1, _, _ in br) < 1e-12: break
++            X = np.array([x0+(x1-x0)*u for x0, x1, _, _ in br]); S = self._signature(xw, yw, self.kall, X.ravel().astype(complex), i).reshape(X.shape)
++            new = []
++            for (x0, x1, s0, s1), xs, ss in zip(br, X, S):
++                pts = np.r_[x0, xs, x1]; full = np.r_[s0, ss, s1]
++                for c in np.flatnonzero(full[:-1] != full[1:]): new.append((pts[c], pts[c+1], full[c], full[c+1]))
++            br = new
++        out = [.5*(x0+x1) for x0, x1, _, _ in br]; self._swcache[key] = out; return out
+ 
+     def _segment(self, xw, yw):
+         px, _ = self.E[xw[0]]; py, _ = self.E[yw[0]]; d = (py-px+math.pi) % (2*math.pi)-math.pi
+         a = px if d > 0 else py; return a, a+math.pi/2
+ 
+     def contour(self, xw, yw, k, nalpha_per, D, nmin, delta=None, xmin=.1, gap=None):
+-        al, w = super().contour(xw, yw, k, nalpha_per, D, nmin, delta=delta, xmin=xmin, gap=gap)
+-        if not (xw and yw) or self._mode is None: return al, w
+-        re = al.imag == 0; al, w = al[re], w[re]
++        """One-axis paths: dsm_walls / v2 contour (unchanged). Corner paths (real segment only): panels on the exact
++        quadrant segment [a, b] split at the branch points (dsm_walls rule) and the order switches; the v2 rebuild used
++        the first / last Gauss node instead of a, b (two small end intervals were missing; Codex review)."""
++        if not (xw and yw) or self._mode is None:
++            return super().contour(xw, yw, k, nalpha_per, D, nmin, delta=delta, xmin=xmin, gap=gap)
++        a, b = self._segment(xw, yw); bp = list(self._base_breaks(k, a, b))
++        if self.split_switches:
++            sw = self._switches(xw, yw, k, a, b); self.stats['switches'] += len(sw); bp += sw
++        bp = np.unique(np.round(np.array(bp), 12)); xg, wg = np.polynomial.legendre.leggauss(16); phi, wphi = [], []
++        for p0, p1 in zip(bp[:-1], bp[1:]):
++            if p1-p0 < 1e-11: continue
++            npan = max(2, int(1.5*nalpha_per*k*D*(p1-p0)/math.pi/16)+1, int(nmin*(p1-p0)/(b-a)/16)+1)
++            e = np.linspace(0., 1., npan+1); sv = (((e[:-1]+e[1:])/2)[:, None]+(np.diff(e)/2)[:, None]*xg[None, :]).ravel()
++            ws = ((np.diff(e)/2)[:, None]*wg[None, :]).ravel()
++            phi.append(p0+(p1-p0)*(3*sv**2-2*sv**3)); wphi.append((p1-p0)*6*sv*(1-sv)*ws)
++        al = np.concatenate(phi).astype(complex); w = np.concatenate(wphi)/math.pi
+         if self.taper > 0:
+-            a, b = self._segment(xw, yw); t = self.taper*(b-a); x = al.real
+-            w = w*smooth_step((x-a)/t)*smooth_step((b-x)/t)
++            t = self.taper*(b-a); x = al.real; w = w*smooth_step((x-a)/t)*smooth_step((b-x)/t)
+         return al, w
+ 
+     def _corner_real(self, b, k, rint, cor, out, corr, dmax_type, path_weight, P, nalpha_per, nmin):

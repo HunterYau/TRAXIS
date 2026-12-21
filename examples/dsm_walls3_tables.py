@@ -62,9 +62,17 @@ def tag(params):
 
 def load_M(plate, src, rec, bi, params=None, variant='main'):
     """variant 'main': the v3 method; 'main+corr': plus the R(alpha) - R(ray) integral of type-preserving corner chains."""
+    M, Mc = load_parts(plate, src, rec, bi, params)
+    return M if variant == 'main' else M+Mc
+
+
+def load_parts(plate, src, rec, bi, params=None):
+    """(M, M_corr) of one saved bin, tag (method version + parameters) and finiteness checked."""
     p = OUT/f'{plate}_{src}_{rec}'/f'M_{bi:03d}.npz'; z = np.load(p)
     if str(z['tag']) != tag(params or PARAMS): raise RuntimeError(f'{p}: method version / parameters differ from the current method')
-    return z['M'] if variant == 'main' else z['M']+z['M_corr']
+    M, Mc = z['M'], z['M_corr']
+    if not (np.isfinite(M).all() and np.isfinite(Mc).all()): raise ArithmeticError(f'{p}: non-finite')
+    return M, Mc
 
 
 def wall_loader(variant='main'):
@@ -82,9 +90,11 @@ def build_bin(plate, src, rec, bi, T=None, save=True, paths=None, ctx=None, **ov
     from traxis import dsm_edge as de, dsm_method as dmm, dsm_walls3 as dw3
     prm = dict(PARAMS, **{k: v for k, v in over.items() if k != 'corner_parts'})
     if 'corner_parts' in over and save: raise ValueError('corner_parts is a diagnostic option (save=False only)')
+    if paths is not None and save: raise ValueError('a path filter gives a partial matrix: save=False only (Codex review)')
     c = wt.CFG[plate]; d = OUT/f'{plate}_{src}_{rec}'; path = d/f'M_{bi:03d}.npz'
     if save and path.exists():
-        if str(np.load(path)['tag']) == tag(prm): return dict(bin=bi, cached=True)
+        z = np.load(path)
+        if str(z['tag']) == tag(prm) and np.isfinite(z['M']).all() and np.isfinite(z['M_corr']).all(): return dict(bin=bi, cached=True)
         print(f'bin {bi}: wall matrix version / parameters differ, recomputing', flush=True)
     t0 = time.perf_counter(); r0 = _rss(); tracemalloc.start()
     if T is None: T, _ = load_table()
@@ -123,6 +133,7 @@ def build_bin(plate, src, rec, bi, T=None, save=True, paths=None, ctx=None, **ov
                 t_s=time.perf_counter()-t0, peak_alloc_MB=peak/1e6, rss_MB=_rss()/1e6, rss_start_MB=r0/1e6,
                 finite=bool(np.isfinite(M).all()), direct_R_failures=rb.direct_bad, **wp.stats)
     info['finite'] = info['finite'] and bool(np.isfinite(Mc).all())
+    if not info['finite']: raise ArithmeticError(f'bin {bi}: non-finite wall matrix (not saved)')
     if not save: return info, (M, Mc) if prm['correction'] else M, wp
     d.mkdir(parents=True, exist_ok=True); tmp = d/f'M_{bi:03d}.tmp.npz'; np.savez(tmp, M=M, M_corr=Mc, tag=tag(prm)); os.replace(tmp, path)
     with open(d/'log.jsonl', 'a') as fh: fh.write(json.dumps(info)+'\n')

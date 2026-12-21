@@ -98,3 +98,36 @@ The Stage 4 corner figure (old method) was 0.14–0.68.
   order-switch detection is about half.
 - **Projection for one full pair** (404 bins): ≈ 21 CPU-h, about 3 h on 7 workers. RAM < 1 GB per worker. Disk
   ≈ 0.6 GB per pair (npz with M and M_corr).
+
+## Follow-up on the Codex review notes (after the STOP; diagnostics only; no limits changed)
+1. **Cache safety (`examples/dsm_walls3_tables.py`, kept):**
+   - `build_bin` refuses a path filter together with save=True.
+   - It raises instead of saving a non-finite matrix.
+   - A cache hit requires a matching tag and finite M / M_corr.
+   - New `load_parts` (tag + finiteness checked) is used by `load_M` and by the check driver.
+
+   No saved matrix was affected: all saved files are full, finite, and carry the current tag.
+2. **Check driver (`examples/dsm_walls3_checks.py`, kept):**
+   - A failed main build now records the K1 failure and returns; it no longer loads an older file.
+   - K0b now covers all 9 receiver × source order blocks; the diagonal results are unchanged.
+   - Outcome with full blocks (k0full/): the same 4 bins fail. Off-diagonal blocks > 1e-6 appear only where orders 9+
+     are involved (5–8 ↔ 9+: 1.4e-6 to 9.6e-6). Every block with receiver and source orders ≤ 8 is ≤ 1.1e-7.
+3. **K5 driver (`examples/dsm_stage5_free_v3.py`, kept; not yet run):**
+   - An unmeasured e8/e1 (fewer than 8 increments) is now unresolved, never 0.
+   - A failed K5 or K6 now stops the command loop (exit 2) before 5.8b.
+4. **Corner quadrature (Codex suggestion 2, diagnostic, reverted):**
+   - Tried exact quadrant ends instead of the first / last Gauss node, and every switch per bracket (switch count went
+     1534 → 2350 at 25.6 kHz).
+   - Result at 25.6 / 240 / 400 kHz: M changes ≤ 4.5e-9, M_corr ≤ 1e-5. K3, K4 and ρ are unchanged to 4 digits
+     (diag_v2/).
+   - Not the cause, so it was reverted: method version stays walls3-raycorner-1, and the patch is kept in
+     diag_v2/quadrature_v2.patch.
+5. **K3 at 240 kHz by path (Codex suggestion 1):**
+   - The 1.67 % comes from the longest multi-bounce corner paths (D 1.35–1.50 m, 5–6 reflections), all SH0 input:
+     SH0←SH0 ≤ 0.56 % and S0←SH0 ≤ 0.23 % per path. Paths with D < 1 m are ≤ 5e-4 (k3_per_path_197.json).
+   - This is under-resolution of strongly oscillatory, switch-rich integrands on long paths. Finer quadrature would
+     fix K3 at roughly 2× the corner cost.
+   - It does **not** touch the K3 taper sensitivity (9–35 %) or the K4 non-reciprocity of the converting chains
+     (32–58 %). Those are properties of the real-segment truncation itself.
+6. **K0b one-axis (Codex suggestion 3): not pursued.** The failing entries are orders 9+ with |T ΔM| / |T M| ≤ 8.2e-9
+   (k0b_relevance.json); they cannot affect the result.

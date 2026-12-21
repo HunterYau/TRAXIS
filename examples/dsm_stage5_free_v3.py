@@ -87,7 +87,7 @@ def k5():
     out = {}
     for variant in ('main', 'main+corr'):
         t = time.time(); _, info, _ = asm(['B'], walls=True, variant=variant, log=print); e = info['increments']
-        ratio = e[7]/e[0] if len(e) >= 8 else (0. if e and e[-1] < 1e-8 else None)
+        ratio = e[7]/e[0] if len(e) >= 8 else None      # unmeasured ratio = unresolved, never a pass (Codex review)
         falling = all(e[j+1] < e[j] for j in range(7, len(e)-1))
         out[variant] = dict(increments=e, iterations=info['iterations'], e8_over_e1=ratio, falling_after_8=falling,
                             passed=bool(ratio is not None and ratio <= 1e-4 and falling), t_s=time.time()-t)
@@ -118,5 +118,7 @@ def t58b():
 
 if __name__ == '__main__':
     t0 = time.time(); fns = dict(checkpi=checkpi, k5=k5, k6=k6, t58b=t58b)
-    for a in sys.argv[1:]: print('==', a, flush=True); fns[a]()
+    for a in sys.argv[1:]:
+        print('==', a, flush=True); r = fns[a]()
+        if a in ('k5', 'k6') and not (r and r.get('passed')): print(f'STOP: {a} failed (amendment 3)'); sys.exit(2)
     print(f'{time.time()-t0:.0f} s')
