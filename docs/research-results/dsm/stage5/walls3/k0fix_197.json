@@ -1,0 +1,27 @@
+{
+ "test": "K0 fixed (amendment 3 addendum A): K0a Graf N=60 vs pointwise exact; K0b v3 coefficients vs exact image coefficients; limit 1e-6",
+ "bin": 197,
+ "f_kHz": 240.0,
+ "nT": 26,
+ "K0a": {
+  "one-axis n=0": 1.107687447342945e-12,
+  "one-axis n=3": 1.117502321667164e-12,
+  "one-axis n=12": 1.1165019683182298e-12,
+  "one-axis n=26": 1.1153928381206486e-12,
+  "corner n=0": 1.1104063321666983e-12,
+  "corner n=3": 1.1108453897089965e-12,
+  "corner n=12": 1.1106156456099155e-12,
+  "corner n=26": 1.1133579481955332e-12
+ },
+ "K0b": {
+  "one-axis orders 0-4": 8.959077726829338e-10,
+  "one-axis orders 5-8": 1.5931580905029582e-09,
+  "one-axis orders 9-26": 4.1789376332846687e-07,
+  "corner orders 0-4": 0.0,
+  "corner orders 5-8": 0.0,
+  "corner orders 9-26": 0.0
+ },
+ "worst": 4.1789376332846687e-07,
+ "passed": true,
+ "t_s": 266.7894341945648
+}
