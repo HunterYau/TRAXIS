@@ -95,9 +95,13 @@ def apply_op(ops, x):
 
 # ------------------------------------------------------------------------------------------------------------ driver
 def assemble_walls(tx_run, rx_runs, sites, centres, T, CW, *, plate, t_split, steps, receivers, walls=True, interact=True,
-                   t0=300e-6, inc_run=None, wall_sites=None, log=None, tol=1e-8, maxit=30):
+                   t0=300e-6, inc_run=None, wall_sites=None, log=None, tol=1e-8, maxit=30, wall_loader=None, pi_mode='a_and_b'):
     """Assembly for one or more recesses with optional wall and interaction terms. sites: map groups; centres: their centres
-    (m); wall_sites: the names of the wall tables per site (default = sites). Returns {m: dict(y, ...)} and info."""
+    (m); wall_sites: the names of the wall tables per site (default = sites). Returns {m: dict(y, ...)} and info.
+    (amendment 3) wall_loader(plate, src, rec) -> [M per bin] replaces wall_matrices (default: the v1 tables);
+    pi_mode: 'a_and_b' (original: db <- Pi T Pi (M + G) db) or 'b_only' (amendment 2: db <- Pi T (M + G) db, the cut
+    acts on the scattered-wave coefficients only)."""
+    if pi_mode not in ('a_and_b', 'b_only'): raise ValueError(pi_mode)
     from examples.dataset_step2_axisym import band_weight_v4
     W4 = band_weight_v4(BINS)[:, None, None, None]; dt = tx_run['dt']; Pi = Trunc(t0)
     wall_sites = wall_sites or sites
@@ -117,7 +121,7 @@ def assemble_walls(tx_run, rx_runs, sites, centres, T, CW, *, plate, t_split, st
     ops = {}
     for s, ws in zip(sites, wall_sites):
         for r, wr in zip(sites, wall_sites):
-            Wl = wall_matrices(plate, ws, wr) if walls else None
+            Wl = (wall_loader or wall_matrices)(plate, ws, wr) if walls else None
             G = None
             if s != r and interact:
                 c_s, c_r = centres[sites.index(s)], centres[sites.index(r)]
@@ -132,7 +136,7 @@ def assemble_walls(tx_run, rx_runs, sites, centres, T, CW, *, plate, t_split, st
             else:
                 for p, Wp in enumerate(Wins): y = y+apply_op([m[p] for m in Wl], Wp(x))
         return y
-    info = dict(iterations=0, increments=[], ops=sorted(f'{s}->{r}' for s, r in ops))
+    info = dict(iterations=0, increments=[], ops=sorted(f'{s}->{r}' for s, r in ops), pi_mode=pi_mode)
     tot = {s: np.zeros(inc[s]['coef'].shape[:1]+inc[s]['coef'].shape[2:], complex) for s in sites}
     if ops:
         db = {s: Pi(da.scatter(T, (W4*inc[s]['coef'].sum(1))[:, None])[:, 0]) for s in sites}     # b^0 (W4 first), truncated
@@ -142,7 +146,7 @@ def assemble_walls(tx_run, rx_runs, sites, centres, T, CW, *, plate, t_split, st
             for r in sites:
                 a = sum(apply_pair(ops[(s, r)], db[s]) for s in sites if (s, r) in ops)
                 if isinstance(a, int): continue
-                new[r] = Pi(da.scatter(T, Pi(a)[:, None])[:, 0])
+                new[r] = Pi(da.scatter(T, (Pi(a) if pi_mode == 'a_and_b' else a)[:, None])[:, 0])
             for r in sites:
                 if r not in new: new[r] = np.zeros_like(db[r])
                 tot[r] += new[r]

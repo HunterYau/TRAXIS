@@ -185,7 +185,7 @@ class WallPaths2(dw.WallPaths):
                         crx = np.where(choose_x, evn_new & (w['crx'] | ~evx | conv), w['crx']); cry = np.where(choose_x, w['cry'], evn_new & (w['cry'] | ~evy | conv))
                         new.append(dict(amp=np.where(keep, w['amp'], 0.)+0j, ti=tj, beta=nb, ph=w['ph'], ix=w['ix']+choose_x, iy=w['iy']+(~choose_x),
                                         pos=pos, ancx=w['ancx'], ancy=w['ancy'], cx=w['cx'], cy=w['cy'], gx=w['gx'], gy=w['gy'], crx=crx,
-                                        cry=cry, sig=s))
+                                        cry=cry, sig=s, cv=w.get('cv', False) or tj != ti))
                     continue
                 R = rint(np.where(keep, kt, 0.)) if nopole is None else rint(np.where(keep, kt, 0.), nopole=nopole)
                 if self.guards:
@@ -231,6 +231,14 @@ class WallPaths2(dw.WallPaths):
                                     sig=w['sig']*10+np.where(choose_x, 1, 4)+tj))       # history digits: 1-3 x-edge, 4-6 y-edge, new type
             waves = new
         if orders_only:
+            if getattr(self, '_sig_additive', False):
+                # (amendment 3) batch-independent: a sum over the live chains of a mixed hash of their history; chains
+                # that are dead at an angle add nothing, whatever other angles are in the same call
+                for w in waves:
+                    if getattr(self, '_sig_conv_only', False) and not w.get('cv', False): continue     # converting chains only
+                    x = w['sig'].astype(np.uint64)*np.uint64(0x9E3779B97F4A7C15); x ^= x >> np.uint64(29)
+                    sig_all = sig_all+np.where(w['amp'] != 0, x, np.uint64(0)).astype(np.int64)
+                return sig_all
             for w in waves: sig_all = sig_all*1000003+np.where(w['amp'] != 0, w['sig'], 0)
             return sig_all
         out = []
