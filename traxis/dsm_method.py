@@ -98,18 +98,29 @@ def c_n(n):
 
 
 def n_incident(waves, r_max, margin=10):
-    """Order count for the incident field: ceil(k_max r_max) + margin (the k r rule, check (b) diagnosis)."""
+    """Order count for the incident field: ceil(k_max r_max) + margin (the k r rule, check (b) diagnosis). With per_wave=True
+    use n_incident_waves."""
     return int(math.ceil(waves.k.max()*r_max))+margin
+
+
+def n_incident_waves(waves, r_max, margin=10):
+    """Per-wave k r rule: N_i = ceil(k_i r_max) + margin. Orders above a wave's own N_i are not determined by the ring data
+    (J_n(k_i r) is negligible there) and are left out: with the common N (k_max), the S0 / SH0 columns of high order are
+    fitted to noise with huge coefficients (Stage 5 test 5.2, first run)."""
+    return [int(math.ceil(k*r_max))+margin for k in waves.k]
 
 
 def basis_columns(waves, n_max, xy, zi):
     """Regular-wave basis at points (xy relative to the centre (N, 2), profile rows zi (N,)), Cartesian components stacked
-    (3N rows: x block, y block, z block). Columns: (n, family, wave) with family 'c' / 's' (n = 0: 'c' only)."""
+    (3N rows: x block, y block, z block). Columns: (n, family, wave) with family 'c' / 's' (n = 0: 'c' only). n_max: one
+    order limit for all waves, or a list per wave."""
+    nm = list(n_max) if np.ndim(n_max) else [int(n_max)]*len(waves.k)
     r = np.hypot(xy[:, 0], xy[:, 1]); th = np.arctan2(xy[:, 1], xy[:, 0]); co, si = np.cos(th), np.sin(th)
     cols, keys = [], []
-    for n in range(n_max+1):
+    for n in range(max(nm)+1):
         cn, sn = np.cos(n*th), np.sin(n*th)
         for i in range(len(waves.k)):
+            if n > nm[i]: continue
             U = waves.U(i, n, r, zi, 'J')
             fams = (('c', cn, sn, 1.),) if n == 0 else (('c', cn, sn, 1.), ('s', sn, cn, -1.))
             for fam, f1, f2, sg in fams:
@@ -184,8 +195,20 @@ def map_spectrum(y, meta, freqs, *, t_split=None, scale=None):
 
 # ------------------------------------------------------------------------------------------------ synthesis
 def synth(X, freqs, period, t, dt_unit):
-    """x(t) = (dt_unit / period) sum over +-f of X e^{i w t} for one-sided bins (no DC / Nyquist): 2 Re(...)."""
-    f = np.asarray(freqs, float); out = np.zeros(len(t))
-    for a in range(0, len(t), 8192):
-        tt = t[a:a+8192]; out[a:a+8192] = 2*np.real(np.exp(2j*np.pi*tt[:, None]*f[None, :])@X)
+    """Inverse of the bin DFT X(f_k) = sum_j x(t_j) e^{-i w_k t_j} (samples at spacing dt_unit) for a signal periodic in
+    `period` and band-limited to the given one-sided bins f_k = k / period:
+        x(t) = (dt_unit / period) sum_{k, -k} X e^{i w_k t}   (DC / Nyquist bins counted once).
+    Commensurate grids (period = N dt_unit) use irfft (exact rfft inverse); otherwise a direct sum (the 900 us period is not a
+    multiple of the solver dt)."""
+    f = np.asarray(freqs, float); X = np.asarray(X, complex); t = np.asarray(t, float); N = period/dt_unit
+    k = np.rint(f*period).astype(int)
+    if np.any(abs(k-f*period) > 1e-6): raise ValueError('frequencies are not bins of the period')
+    if abs(N-round(N)) < 1e-9*N:
+        from scipy.fft import irfft
+        N = int(round(N)); j = np.rint(t/dt_unit).astype(int)
+        if np.any(abs(j*dt_unit-t) > 1e-6*dt_unit): raise ValueError('t not on the grid')
+        F = np.zeros(N//2+1, complex); F[k] = X; return irfft(F, n=N)[j % N]
+    wgt = np.where((k == 0), 1., 2.); out = np.zeros(len(t))
+    for a in range(0, len(t), 4096):
+        out[a:a+4096] = np.real(np.exp(2j*np.pi*t[a:a+4096, None]*f[None, :])@(wgt*X))
     return out*dt_unit/period

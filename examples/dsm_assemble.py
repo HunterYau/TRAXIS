@@ -1,15 +1,19 @@
 """DSM assembly pipeline (stage 4c): maps x table x maps per frequency with the exact electrode reciprocity, time synthesis
-on the 900 us period, and the v3 processing used for the direct runs.
+on the 900 us period, and the v3-compatible processing.
 
 Formulation (docs/dsm-stage4-method.md):
   V_m^sc = P(u_sc^(a), g_m) - V_m^{h,(a)} * P(u_sc^(a), g_a)
-  * u_sc^(a): outgoing waves b = T a_a (a_a: regular-wave coefficients of transmitter a's voltage-driven healthy map);
-  * g_m: receiver m's healthy map driven by a unit CHARGE impulse (time-domain deconvolution of the voltage-driven map by
-    the band-limited Q_m^{-1}; exact over the record);
-  * P(1, 2) = sum_{n, family, wave} c_n W_{n,i} b_i a2_i;
-  * no 900 us wrap: map records are split at T_SPLIT (raw-record time); only the pairs (early tx x all rx) + (late tx x early
-    rx) are kept (all pairs that reach outputs t <= 2 T_SPLIT); the transmitter self term is W4-filtered, cut at the
-    record length and convolved with the direct healthy record V_m^{h,(a)} (causal).
+  * u_sc^(a): outgoing waves b = T a (a: regular-wave coefficients of transmitter a's voltage-driven healthy map at the
+    recess centre);
+  * g_x: PZT x's healthy map driven by a unit CHARGE impulse (the voltage-driven map convolved with the band-limited
+    inverse charge sequence of x's own run);
+  * P(1, 2) = sum_{n, family, wave} c_n W_{n,i} b_i g_i;
+  * the 900 us wrap is avoided by splitting both maps at t_split (raw-record time) and keeping (early tx x all rx) + (late tx x
+    early rx): every pair with t1 + t3 < 2 t_split (outputs up to 2 t_split are complete) while all content stays below
+    t1_max + t3_max + T duration < 900 us;
+  * the self term is W4-filtered, cut at the record length and convolved (causally) with the direct healthy record V_m^{h,(a)}.
+Coefficient arrays: (bins, parts, n, family, wave) with family 0 = cos, 1 = sin (n = 0: cos only), zeros beyond a wave's own
+k r order limit (dsm_method.n_incident_waves).
 """
 import json
 import math
@@ -21,7 +25,8 @@ from traxis import dsm_method as dmm
 
 BINS = np.arange(19, 423)/900e-6
 PERIOD = 900e-6
-T_SPLIT = 250e-6
+NMAX = 64
+FITS = Path('outputs/dsm/fits')
 
 
 # ------------------------------------------------------------------------------------------------------------ loading
@@ -34,124 +39,138 @@ def load_run(d):
 
 
 def transmitter_w(run):
-    """The transmitter's w record (slot k at (k+1) dt): its column in P order."""
     return run['volt'][:, run['ids'].index(run['tx'])]
 
 
-def group_samples(run, name, *, charge=False, kernel_cache={}):
-    """Map samples (samples, 3 x nodes) of one position group, component-major (x block, y block, z block); optionally
-    converted to unit-charge drive."""
+def charge_kernel_for(run, nsamp):
+    mm = run['map_meta']; nfft = 1 << int(math.ceil(math.log2(8*nsamp)))
+    k = dmm.charge_kernel(transmitter_w(run), run['cap'][run['ids'].index(run['tx'])], run['dt'], mm['decimation'], nfft)
+    return k, dmm.kernel_wrap(k, nsamp)
+
+
+def group_samples(run, name, *, charge=False):
+    """Map samples (samples, 3 x nodes) of one position group, component-major (x, y, z blocks); optionally converted to a
+    unit-charge drive. Returns (y, points, kernel wrap or None)."""
     mn = run['map_nodes']; idx = mn[f'group_{name}']; nn = len(mn['nodes'])
     rec = np.load(run['dir']/'map.npy', mmap_mode='r'); cols = np.r_[idx, idx+nn, idx+2*nn]
-    y = np.asarray(rec[:, cols], np.float64)
+    y = np.asarray(rec[:, cols], np.float64); wrap = None
     if charge:
-        mm = run['map_meta']; key = (str(run['dir']), len(y))
-        if key not in kernel_cache:
-            nfft = 1 << int(math.ceil(math.log2(8*len(y))))
-            kernel_cache[key] = dmm.charge_kernel(transmitter_w(run), run['cap'][run['ids'].index(run['tx'])], run['dt'], mm['decimation'], nfft)
-        y = dmm.to_charge_driven(y, kernel_cache[key])
-    return y, mn['points'][idx]
+        k, wrap = charge_kernel_for(run, len(y)); y = dmm.to_charge_driven(y, k)
+    return y, mn['points'][idx], wrap
 
 
 # ------------------------------------------------------------------------------------------------------------ fits
-def fit_position(run, name, centre, *, charge=False, t_split=T_SPLIT, n_max_cap=None, pc=None, transform=None, bins=BINS, log=None):
-    """Regular-wave coefficients of one map group at every bin, for the early / late raw-record parts (t_split) or the
-    whole record (t_split None). transform: (R (2x2), map point -> plate point function) for the symmetry rotation: points are
-    mapped by `transform[1]`, vectors by R. Returns dict(keys, early, late | full, residual, cond, n_inc)."""
-    pc = pc or dmm.plate_cells(); y, pts = group_samples(run, name, charge=charge); nn = len(pts)
+def fit_position(run, name, centre, *, charge=False, t_split=None, transform=None, bins=BINS, pc=None, cache=True, log=None):
+    """Regular-wave coefficients of one map group at every bin: dict(coef (bins, parts, NMAX+1, 2, 3), residual (bins,),
+    energy (bins,), N (bins, 3)). parts: (early, late) with t_split, else (all,). transform = (R 2x2, point map, label) for
+    the symmetry rotation (points mapped, vectors rotated by R). Cached in outputs/dsm/fits."""
+    tagx = f"{Path(run['dir']).name}_{name}_{'Q' if charge else 'V'}_{'all' if t_split is None else f'{t_split*1e6:g}us'}"
+    tagx += '' if transform is None else f"_{transform[2]}"
+    path = FITS/f'{tagx}.npz'
+    if cache and path.exists():
+        z = np.load(path); return {k: z[k] for k in z.files}
+    pc = pc or dmm.plate_cells(); y, pts, wrap = group_samples(run, name, charge=charge); nn = len(pts)
     if transform is not None:
-        R, fpt = transform; pts = np.c_[fpt(pts[:, :2]), pts[:, 2]]
-        vx, vy = y[:, :nn], y[:, nn:2*nn]; y = np.c_[R[0, 0]*vx+R[0, 1]*vy, R[1, 0]*vx+R[1, 1]*vy, y[:, 2*nn:]]
-    xy = pts[:, :2]-np.asarray(centre, float); zi = np.where(pts[:, 2] > 1e-3, -1, 0)
-    rmax = float(np.hypot(xy[:, 0], xy[:, 1]).max())
-    parts = dmm.map_spectrum(y, run['map_meta'], bins, t_split=t_split)
-    parts = parts if isinstance(parts, tuple) else (parts,)
-    out = dict(n_inc=[], residual=[], cond=[], coef=[[] for _ in parts]); keys_all = None
+        R, fpt = transform[0], transform[1]; pts = np.c_[fpt(pts[:, :2]), pts[:, 2]]
+        vx, vy = y[:, :nn].copy(), y[:, nn:2*nn].copy(); y[:, :nn] = R[0, 0]*vx+R[0, 1]*vy; y[:, nn:2*nn] = R[1, 0]*vx+R[1, 1]*vy
+    xy = pts[:, :2]-np.asarray(centre, float); zi = np.where(pts[:, 2] > 1e-3, -1, 0); rmax = float(np.hypot(xy[:, 0], xy[:, 1]).max())
+    parts = dmm.map_spectrum(y, run['map_meta'], bins, t_split=t_split); parts = parts if isinstance(parts, tuple) else (parts,)
+    Y = np.stack(parts, axis=-1)                                   # (bins, 3 nn, parts)
+    coef = np.zeros((len(bins), len(parts), NMAX+1, 2, 3), complex); res = np.zeros(len(bins)); en = np.zeros(len(bins)); Ns = np.zeros((len(bins), 3), int)
+    fam = {'c': 0, 's': 1}
     for b, f in enumerate(bins):
-        wv = dmm.Waves(pc, f, run['dt']); N = dmm.n_incident(wv, rmax)
-        if n_max_cap is not None: N = min(N, n_max_cap)
+        wv = dmm.Waves(pc, f, run['dt']); N = dmm.n_incident_waves(wv, rmax)
+        if max(N) > NMAX: raise ValueError('NMAX too small')
         A, keys = dmm.basis_columns(wv, N, xy, zi); s = np.linalg.norm(A, axis=0); s[s == 0] = 1.
-        Y = np.stack([p[b] for p in parts], axis=1)          # (3 nn, parts)
-        Yr = Y.reshape(3, nn, -1).reshape(3*nn, -1)
-        c, *_ = np.linalg.lstsq(A/s, Yr, rcond=None); c = c/s[:, None]
-        res = np.linalg.norm(A@c-Yr, axis=0)/np.maximum(np.linalg.norm(Yr, axis=0), 1e-300)
-        full = np.linalg.norm(A@c.sum(1)-Yr.sum(1))/max(np.linalg.norm(Yr.sum(1)), 1e-300)
-        out['n_inc'].append(N); out['residual'].append(float(full)); out['cond'].append(None)
-        for j in range(len(parts)): out['coef'][j].append(dict(zip(keys, c[:, j])))
-        if log and b % 50 == 0: log(f'    {name} bin {b} ({f/1e3:.1f} kHz): N {N}, residual {full:.2e}')
+        c, *_ = np.linalg.lstsq(A/s, Y[b], rcond=None); c = c/s[:, None]
+        yt = Y[b].sum(1); res[b] = np.linalg.norm(A@c.sum(1)-yt)/max(np.linalg.norm(yt), 1e-300); en[b] = np.linalg.norm(yt)**2; Ns[b] = N
+        for j, (n, fm, i) in enumerate(keys): coef[b, :, n, fam[fm], i] = c[j]
+        if log and b % 100 == 0: log(f'    {tagx} bin {b} ({f/1e3:.1f} kHz): N {N}, residual {res[b]:.2e}')
+    out = dict(coef=coef, residual=res, energy=en, N=Ns, rmax=np.array(rmax), kernel_wrap=np.array(np.nan if wrap is None else wrap))
+    if cache: FITS.mkdir(parents=True, exist_ok=True); np.savez(path, **out)
     return out
 
 
 # ------------------------------------------------------------------------------------------------------------ table
-def load_table(D=40, d=2.):
+def load_table(D=40, d=2., scale=1.):
+    """Top-convention table, propagating 3 x 3 block, as an array (bins, NMAX+1, 3, 3) (orders beyond the table: 0)."""
     from examples.dataset_step2_tables import tag
     from examples.dataset_step2_tables_queue import apply_conv, conv_table, load_T
     st, T1 = load_T(tag(D, d)); c, q = conv_table(D, d, False); Tt = apply_conv(T1, c)
     fr = np.array(st['freqs_hz'])
     if not np.allclose(fr, BINS, rtol=0, atol=1e-3): raise RuntimeError('table bins differ from the assembly bins')
-    N = max(Tt); return {n: Tt[n][:, :3, :3] for n in Tt}, dict(N=N, N_rule=st.get('N'), min_q_top=float(np.nanmin(q[:, :3])))
+    T = np.zeros((len(fr), NMAX+1, 3, 3), complex)
+    for n, Tn in Tt.items():
+        if n <= NMAX: T[:, n] = np.nan_to_num(Tn[:, :3, :3])*scale
+    return T, dict(orders=sorted(Tt), N_rule=st.get('N'), min_q_top=float(np.nanmin(q[:, :3])))
 
 
 # ------------------------------------------------------------------------------------------------------------ pairing
-def scatter(T, coef, b):
-    """Outgoing coefficients per (n, family): b = T_n a (3 waves)."""
-    out = {}
-    for (n, fam, i), v in coef.items():
-        if n not in T or i != 0: continue
-        a = np.array([coef.get((n, fam, j), 0.) for j in range(3)]); bb = T[n][b]@a
-        for j in range(3): out[(n, fam, j)] = bb[j]
-    return out
+def W_table(dt, bins=BINS, r=.030, pc=None):
+    """c_n W_{n,i} (bins, NMAX+1, 3): the full pairing weight. Cached."""
+    pc = pc or dmm.plate_cells(); path = FITS/f'W_{dt:.6e}.npy'
+    if path.exists(): return np.load(path)
+    out = np.zeros((len(bins), NMAX+1, 3), complex)
+    for b, f in enumerate(bins):
+        wv = dmm.Waves(pc, f, dt)
+        for n in range(NMAX+1):
+            for i in range(3): out[b, n, i] = dmm.c_n(n)*wv.W(n, r, i=i)
+    FITS.mkdir(parents=True, exist_ok=True); np.save(path, out); return out
 
 
-def pair(bsc, coef_rx, Wn):
-    """P = sum c_n W_{n,i} b_i g_i."""
-    return sum(dmm.c_n(n)*Wn[i]*v*coef_rx.get((n, fam, i), 0.) for (n, fam, i), v in bsc.items())
+def scatter(T, a):
+    """b[bin, part, n, fam, :] = T[bin, n] @ a[bin, part, n, fam, :]."""
+    return np.einsum('bnij,bpnfj->bpnfi', T, a)
 
 
-def W_table(pc, dt, bins=BINS):
-    out = []
-    for f in bins:
-        wv = dmm.Waves(pc, f, dt); out.append([wv.W(0, .03, i=i) for i in range(3)])
-    return np.array(out)
+def pair(CW, b, g):
+    """sum_{n, fam, i} c_n W_{n,i} b g -> (bins,) for single parts b (bins, n, fam, i), g likewise."""
+    return np.einsum('bni,bnfi,bnfi->b', CW, b, g)
 
 
-def assemble_single(T, Wt, inc, rxg, selfg, v_h_ma, dt, *, bins=BINS, scale=1.):
-    """Per-bin V^sc spectrum pieces. inc: fit_position(tx map, voltage, split) -> coef[0] early / coef[1] late; rxg / selfg:
-    fit_position(charge-driven, split) of the receiver and of the transmitter itself. Returns (P_main, P_self) per bin."""
-    Pm = np.zeros(len(bins), complex); Ps = np.zeros(len(bins), complex)
-    for b in range(len(bins)):
-        bE = scatter(T, inc['coef'][0][b], b); bL = scatter(T, inc['coef'][1][b], b)
-        gF = {k: rxg['coef'][0][b].get(k, 0.)+rxg['coef'][1][b].get(k, 0.) for k in rxg['coef'][0][b]}
-        sF = {k: selfg['coef'][0][b].get(k, 0.)+selfg['coef'][1][b].get(k, 0.) for k in selfg['coef'][0][b]}
-        Pm[b] = scale*(pair(bE, gF, Wt[b])+pair(bL, rxg['coef'][0][b], Wt[b]))
-        Ps[b] = scale*(pair(bE, sF, Wt[b])+pair(bL, selfg['coef'][0][b], Wt[b]))
-    return Pm, Ps
+def pairs_split(CW, bsc, g):
+    """Early/late pairing: bsc, g (bins, parts, ...). parts == 1: plain product; parts == 2: (E x all) + (L x E)."""
+    if bsc.shape[1] == 1: return pair(CW, bsc[:, 0], g[:, 0])
+    return pair(CW, bsc[:, 0], g[:, 0]+g[:, 1])+pair(CW, bsc[:, 1], g[:, 0])
 
 
+# ------------------------------------------------------------------------------------------------------------ synthesis
 def to_time(Pm, Ps, v_h_ma, dt, steps, *, bins=BINS):
     """W4-filtered assembled V^sc on the record slots t = (k+1) dt, k < steps:
-    y = synth(W4 P_main) - [cut_{record}(synth(W4 P_self)) (*) V_m^{h,(a)}] (causal convolution on the dt grid)."""
+    y = synth(W4 P_main) - [cut_record(synth(W4 P_self)) (*) V_m^{h,(a)}] (causal convolution on the dt grid)."""
     from scipy.signal import fftconvolve
     from examples.dataset_step2_axisym import band_weight_v4
     W4 = band_weight_v4(bins); t = (np.arange(steps)+1)*dt
     y_main = dmm.synth(W4*Pm, bins, PERIOD, t, dt)
-    rho = dmm.synth(W4*Ps, bins, PERIOD, np.r_[0., t[:-1]], dt)      # rho at t = j dt, j = 0..steps-1 (Q-sequence grid)
-    y_self = fftconvolve(rho, np.asarray(v_h_ma, float)[:steps])[:steps]   # v slot k at (k+1) dt: (rho * v)[k] at (k+1) dt
+    rho = dmm.synth(W4*Ps, bins, PERIOD, np.arange(steps)*dt, dt)          # rho at t = j dt, j = 0..steps-1
+    y_self = fftconvolve(rho, np.asarray(v_h_ma, float)[:steps])[:steps]    # slot k at (k+1) dt
     return y_main-y_self, dict(main=y_main, self=y_self)
 
 
-def process(y, dt, freqs, *, prefiltered):
-    """v3 processing: burst (5-cycle Hann) then the W4 band on the full record (skipped for the assembled signal, which is
-    already W4-filtered on the 900 us period). Returns {fc: signal on t = (k+1) dt}."""
-    from examples.dataset_step2_axisym import band_v4, bursts
-    out = {}
-    for fc in freqs:
-        b = bursts(np.asarray(y, float), dt, [fc])[fc]; out[fc] = b if prefiltered else band_v4(b, dt)
+def bursts_of(y, dt, freqs):
+    """5-cycle Hann bursts of an already W4-filtered signal (the band is not applied again)."""
+    from examples.dataset_step2_axisym import bursts
+    return bursts(np.asarray(y, float), dt, list(freqs))
+
+
+def band_generic(y, dt, weight):
+    """Zero-phase band W on the full record (zero-padded to next_fast_len(4 n)), the v3 rule for any weight function."""
+    from scipy.fft import irfft, next_fast_len, rfft
+    y = np.asarray(y, float); n = len(y); N = next_fast_len(4*n)
+    return irfft(weight(np.arange(N//2+1)/(N*dt))*rfft(y, n=N), n=N)[:n]
+
+
+# ------------------------------------------------------------------------------------------------------------ driver
+def assemble(tx_run, rx_runs, site, centre, T, CW, *, t_split, steps, receivers, log=None, inc_run=None):
+    """Single-defect assembly without a wall correction. tx_run: healthy map run of the transmitter a (V^{h,(a)} records and
+    a's own charge-driven map for the self term); rx_runs {m: healthy map run of m}; site / centre: map group and the defect
+    centre (m). inc_run overrides the incident field only (negative control: wrong transmitter).
+    Returns {m: dict(y, main, self, Pm, Ps)} on t = (k+1) dt, k < steps."""
+    inc = fit_position(inc_run or tx_run, site, centre, t_split=t_split, log=log)
+    gA = fit_position(tx_run, site, centre, charge=True, t_split=t_split, log=log)
+    bsc = scatter(T, inc['coef']); Ps = pairs_split(CW, bsc, gA['coef']); out = {}
+    for m in receivers:
+        gm = fit_position(rx_runs[m], site, centre, charge=True, t_split=t_split, log=log)
+        Pm = pairs_split(CW, bsc, gm['coef']); v = tx_run['volt'][:, tx_run['ids'].index(m)]
+        y, parts = to_time(Pm, Ps, v, tx_run['dt'], steps); out[m] = dict(y=y, **parts, Pm=Pm, Ps=Ps)
     return out
-
-
-def compare(y_asm, y_dir, dt, fc, win_end):
-    from traxis.mesh_pass_metrics import windowed_errors
-    t = (np.arange(len(y_dir))+1)*dt; r = windowed_errors(t, y_asm, y_dir, win_end, fc)
-    keep = t < win_end
-    return dict(envelope=r['envelope_relative'], phase_periods=r['phase_periods'], norm_dir=float(np.linalg.norm(y_dir[keep])))

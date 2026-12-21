@@ -1,0 +1,22 @@
+{
+ "modules": [
+  "examples",
+  "examples.dsm_compare"
+ ],
+ "banned_prefixes": [
+  "traxis.dsm_method",
+  "examples.dsm_assemble",
+  "traxis.dsm_maps",
+  "traxis.axisym",
+  "examples.dataset_step2_tables",
+  "examples.dataset_step2_fdtables",
+  "traxis.scattering_tables"
+ ],
+ "hits": [],
+ "passed": true,
+ "stderr": "",
+ "assembly_uses_direct": [
+  "V_m^{h,(a)}: healthy direct record of receiver m in transmitter a's run (self term)",
+  "w of each driven PZT in its own healthy run (charge Q^(x))"
+ ]
+}
