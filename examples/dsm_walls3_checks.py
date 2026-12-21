@@ -92,6 +92,51 @@ def k0(bi):
     jdump(f'k0_{bi:03d}.json', out); print(json.dumps(out, indent=1, default=str)); return out
 
 
+def k0fix(bi):
+    """K0 as fixed in amendment 3 addendum A (limit 1e-6): K0a Graf (N = 60) vs pointwise exact image field (60 points within
+    20 mm), every path / type, source orders 0, 3, 12, nT; K0b v3 operator (R = identity) coefficients, orders <= nT, vs
+    the exact image coefficients, every path / type, by order block (relative to the block max)."""
+    from examples import dsm_wall_tables as wt
+    from examples.dsm_stage1 import DT0
+    from traxis import dsm_method as dmm, dsm_walls as dw, dsm_walls3 as dw3
+    t0 = time.time(); T, _ = load_table(); nT = wt.n_table(T[bi]); c = wt.CFG['free']; NB = 60
+    k = dmm.Waves(dmm.plate_cells(), BINS[bi], DT0).k.real.astype(float)
+    rng = np.random.default_rng(0); rr = .02*np.sqrt(rng.random(60)); th = 2*np.pi*rng.random(60); px, py = rr*np.cos(th), rr*np.sin(th)
+    def basis(fam, i, n, x, y, kind):
+        r = np.hypot(x, y); t = np.arctan2(y, x); Z = hankel2(n, k[i]*r) if kind == 'H' else jv(n, k[i]*r)
+        return Z*dw._trig(fam, i, n, t)
+    orders = sorted({0, 3, 12, nT} & set(range(nT+1)) | {nT}); a_w = {}; b_w = {}
+    for s, r in (('B', 'B'), ('A', 'B')):
+        src, rec = c['pos'][s], c['pos'][r]; wp = dw3.WallPaths3(src, rec, *c['L'], 1.52, nT, guards=False, corner_parts=('ray',)); E = wp.E
+        def mirror(e, x, y):
+            psi, X = E[e]; nx, ny = math.cos(psi), math.sin(psi); d = x*nx+y*ny-X; return x-2*d*nx, y-2*d*ny
+        for path in wp.paths:
+            D, xw, yw, gap = path; key = 'corner' if (xw and yw) else 'one-axis'
+            for i in range(3):
+                G = dw3.image_graf(E, xw, yw, wp.shift, k[i], i, NB)
+                for n in orders:
+                    for fam in (0, 1):
+                        if n == 0 and fam == 1: continue
+                        qx, qy = px+wp.shift[0], py+wp.shift[1]
+                        for e in reversed(xw+yw): qx, qy = mirror(e, qx, qy)
+                        ref = basis(fam, i, n, qx, qy, 'H'); f = sum(G[m, fm, n, fam]*basis(fm, i, m, px, py, 'J') for m in range(NB+1) for fm in (0, 1))
+                        kk = f'{key} n={n}'; a_w[kk] = max(a_w.get(kk, 0.), float(np.linalg.norm(f-ref)/np.linalg.norm(ref)))
+                Gt = dw3.image_graf(E, xw, yw, wp.shift, k[i], i, nT)
+                cols = [(n, f) for n in range(nT+1) for f in (0, 1) if not (n == 0 and f == 1)]
+                bb = np.zeros((len(cols), nT+1, 2, 3), complex)
+                for j, (n, f) in enumerate(cols): bb[j, n, f, i] = 1.
+                A = wp.apply(bb, k, ident, [nT]*3, paths=[path])
+                for lo, hi in ((0, 4), (5, 8), (9, nT)):
+                    if lo > nT: continue
+                    X = np.array([[Gt[m, fm, n, f] for (n, f) in cols if lo <= n <= hi] for m in range(lo, min(hi, nT)+1) for fm in (0, 1)])
+                    Y = np.array([[A[j, m, fm, i] for j, (n, f) in enumerate(cols) if lo <= n <= hi] for m in range(lo, min(hi, nT)+1) for fm in (0, 1)])
+                    kk = f'{key} orders {lo}-{min(hi, nT)}'; b_w[kk] = max(b_w.get(kk, 0.), float(np.abs(X-Y).max()/max(np.abs(X).max(), 1e-300)))
+    worst = max(list(a_w.values())+list(b_w.values()))
+    out = dict(test='K0 fixed (amendment 3 addendum A): K0a Graf N=60 vs pointwise exact; K0b v3 coefficients vs exact image coefficients; limit 1e-6',
+               bin=bi, f_kHz=round(BINS[bi]/1e3, 2), nT=nT, K0a=a_w, K0b=b_w, worst=worst, passed=worst <= 1e-6, t_s=time.time()-t0)
+    jdump(f'k0fix_{bi:03d}.json', out); print(json.dumps(out, indent=1, default=str)); return out
+
+
 def check(bi):
     T, _ = load_table(); t0 = time.time(); ctx = {}; res = dict(bin=bi, f_kHz=round(BINS[bi]/1e3, 2)); runs = {}; guards = []
 
@@ -157,4 +202,4 @@ def check(bi):
 
 
 if __name__ == '__main__':
-    {'k0': k0, 'bin': check}[sys.argv[1]](int(sys.argv[2]))
+    {'k0': k0, 'k0fix': k0fix, 'bin': check}[sys.argv[1]](int(sys.argv[2]))
