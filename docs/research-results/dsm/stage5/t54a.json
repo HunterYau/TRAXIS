@@ -1,0 +1,180 @@
+{
+ "test": "5.4a healthy reciprocity, direct runs: V_b^(a) q_b^(b) vs V_a^(b) q_a^(a), v3 bursts, window 0-200 us",
+ "limit": {
+  "envelope": 0.001,
+  "phase_periods": 0.001
+ },
+ "worst_envelope": 1.3859773948504525e-06,
+ "worst_phase": 2.542633146913767e-07,
+ "passed": true,
+ "rows": [
+  {
+   "pair": "TR",
+   "fc_kHz": 50.0,
+   "envelope": 8.509384765405489e-07,
+   "phase_periods": 5.911386066682981e-08,
+   "norm_dir": 2.0882018267244314e-10
+  },
+  {
+   "pair": "TR",
+   "fc_kHz": 100.0,
+   "envelope": 7.721927044018161e-07,
+   "phase_periods": 1.1767315556531481e-07,
+   "norm_dir": 2.196215026994103e-10
+  },
+  {
+   "pair": "TR",
+   "fc_kHz": 150.0,
+   "envelope": 3.113664692243269e-07,
+   "phase_periods": 6.726959439067305e-08,
+   "norm_dir": 2.1582725105121103e-10
+  },
+  {
+   "pair": "TR",
+   "fc_kHz": 200.0,
+   "envelope": 5.003337758052625e-07,
+   "phase_periods": 6.734274383448471e-08,
+   "norm_dir": 2.026195247671214e-10
+  },
+  {
+   "pair": "TR",
+   "fc_kHz": 250.0,
+   "envelope": 4.365140537610722e-07,
+   "phase_periods": 4.610584347522544e-08,
+   "norm_dir": 1.936524350870201e-10
+  },
+  {
+   "pair": "TR",
+   "fc_kHz": 270.0,
+   "envelope": 3.97625420797132e-07,
+   "phase_periods": 4.132268468915061e-08,
+   "norm_dir": 1.9292953326510922e-10
+  },
+  {
+   "pair": "TR",
+   "fc_kHz": 285.0,
+   "envelope": 3.380226394680686e-07,
+   "phase_periods": 4.645168194994354e-08,
+   "norm_dir": 1.9350853087588878e-10
+  },
+  {
+   "pair": "TR",
+   "fc_kHz": 300.0,
+   "envelope": 3.0393226327897724e-07,
+   "phase_periods": 4.6989617278211796e-08,
+   "norm_dir": 1.957566936176228e-10
+  },
+  {
+   "pair": "TS",
+   "fc_kHz": 50.0,
+   "envelope": 1.3859773948504525e-06,
+   "phase_periods": 1.1041538164428237e-07,
+   "norm_dir": 1.9592275811571224e-10
+  },
+  {
+   "pair": "TS",
+   "fc_kHz": 100.0,
+   "envelope": 6.062200004634628e-07,
+   "phase_periods": 9.737134566567127e-08,
+   "norm_dir": 2.0357030817543474e-10
+  },
+  {
+   "pair": "TS",
+   "fc_kHz": 150.0,
+   "envelope": 4.1913954140576913e-07,
+   "phase_periods": 6.87350754217282e-08,
+   "norm_dir": 1.952956222983453e-10
+  },
+  {
+   "pair": "TS",
+   "fc_kHz": 200.0,
+   "envelope": 6.512074994139335e-07,
+   "phase_periods": 9.820680271789025e-08,
+   "norm_dir": 1.8372354347738508e-10
+  },
+  {
+   "pair": "TS",
+   "fc_kHz": 250.0,
+   "envelope": 4.994052024024384e-07,
+   "phase_periods": 7.836489294198762e-08,
+   "norm_dir": 1.768273451078936e-10
+  },
+  {
+   "pair": "TS",
+   "fc_kHz": 270.0,
+   "envelope": 4.7289512740922926e-07,
+   "phase_periods": 6.577217956277706e-08,
+   "norm_dir": 1.763812850649464e-10
+  },
+  {
+   "pair": "TS",
+   "fc_kHz": 285.0,
+   "envelope": 4.345368371835869e-07,
+   "phase_periods": 6.135927346719598e-08,
+   "norm_dir": 1.7723928242785153e-10
+  },
+  {
+   "pair": "TS",
+   "fc_kHz": 300.0,
+   "envelope": 4.355092024633588e-07,
+   "phase_periods": 4.98226723863612e-08,
+   "norm_dir": 1.792904803994391e-10
+  },
+  {
+   "pair": "RS",
+   "fc_kHz": 50.0,
+   "envelope": 8.649525899190523e-07,
+   "phase_periods": 2.542633146913767e-07,
+   "norm_dir": 1.975364471000937e-10
+  },
+  {
+   "pair": "RS",
+   "fc_kHz": 100.0,
+   "envelope": 5.199354034421259e-07,
+   "phase_periods": 8.324010760062977e-08,
+   "norm_dir": 2.2025560943521156e-10
+  },
+  {
+   "pair": "RS",
+   "fc_kHz": 150.0,
+   "envelope": 5.676127312901363e-07,
+   "phase_periods": 9.733750760675841e-08,
+   "norm_dir": 2.0804681053283594e-10
+  },
+  {
+   "pair": "RS",
+   "fc_kHz": 200.0,
+   "envelope": 6.446744279173693e-07,
+   "phase_periods": 8.992766836647402e-08,
+   "norm_dir": 1.961575891878341e-10
+  },
+  {
+   "pair": "RS",
+   "fc_kHz": 250.0,
+   "envelope": 3.8377013345128624e-07,
+   "phase_periods": 7.37168704296295e-08,
+   "norm_dir": 1.8849304494956497e-10
+  },
+  {
+   "pair": "RS",
+   "fc_kHz": 270.0,
+   "envelope": 2.9885554834458366e-07,
+   "phase_periods": 6.841839698525598e-08,
+   "norm_dir": 1.8812605616134248e-10
+  },
+  {
+   "pair": "RS",
+   "fc_kHz": 285.0,
+   "envelope": 2.922645197658875e-07,
+   "phase_periods": 6.136462180705463e-08,
+   "norm_dir": 1.891375411764734e-10
+  },
+  {
+   "pair": "RS",
+   "fc_kHz": 300.0,
+   "envelope": 2.85972070218009e-07,
+   "phase_periods": 5.6067219330219396e-08,
+   "norm_dir": 1.9104439042096235e-10
+  }
+ ]
+}

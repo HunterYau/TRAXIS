@@ -1,0 +1,26 @@
+{
+ "test": "5.3 decomposition vs map: fit residual, abs healthy maps at C",
+ "limit": 0.01,
+ "per_run": {
+  "T": {
+   "worst": 0.034479266281564995,
+   "at_kHz": 35.55555555555556,
+   "judged_bins": 404,
+   "median": 0.008518408072466828
+  },
+  "R": {
+   "worst": 0.033184154983553205,
+   "at_kHz": 35.55555555555556,
+   "judged_bins": 404,
+   "median": 0.008713603643316904
+  },
+  "S": {
+   "worst": 0.03441656331589665,
+   "at_kHz": 36.666666666666664,
+   "judged_bins": 404,
+   "median": 0.00921688154428544
+  }
+ },
+ "worst": 0.034479266281564995,
+ "passed": false
+}

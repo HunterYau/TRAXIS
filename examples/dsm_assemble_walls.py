@@ -26,15 +26,24 @@ PERIOD = da.PERIOD; BINS = da.BINS; WALLS = Path('outputs/dsm/walls')
 
 # ------------------------------------------------------------------------------------------------------------ time ops
 class Trunc:
-    """Pi on bin arrays (bins, ...): band-limited periodic signal on N points of the 900 us period, times a window, back."""
+    """Time window on bin arrays (bins, ...): band-limited periodic signal on N points of the 900 us period, times a window
+    w(t), back to the bins. Default (Pi): keep [-neg, t0], cos^2 tapers of length `taper` after t0 and before -neg.
+    rise = (r0, r1): w rises as sin^2 over [r0, r1] instead of the negative-time start; fall = (f0, f1): cos^2 fall over
+    [f0, f1] (default (t0, t0 + taper); None with t0 None: no fall). Windows with matching ramps sum to 1."""
 
-    def __init__(self, t0, taper=20e-6, neg=40e-6, N=2048):
+    def __init__(self, t0=None, taper=20e-6, neg=40e-6, N=2048, rise=None, fall=None):
         self.k = np.rint(BINS*PERIOD).astype(int); self.N = N; t = np.arange(N)*PERIOD/N
         ts = np.where(t < PERIOD/2, t, t-PERIOD)                    # signed time
-        w = np.zeros(N)
-        w[(ts >= -neg) & (ts <= t0)] = 1.
-        m = (ts > t0) & (ts < t0+taper); w[m] = np.cos(.5*np.pi*(ts[m]-t0)/taper)**2
-        m = (ts < -neg) & (ts > -neg-taper); w[m] = np.cos(.5*np.pi*(-neg-ts[m])/taper)**2
+        if fall is None and t0 is not None: fall = (t0, t0+taper)
+        hi = np.inf if fall is None else fall[0]; w = np.zeros(N)
+        lo = -neg if rise is None else rise[1]
+        w[(ts >= lo) & (ts <= hi)] = 1.
+        if fall is not None:
+            m = (ts > fall[0]) & (ts < fall[1]); w[m] = np.cos(.5*np.pi*(ts[m]-fall[0])/(fall[1]-fall[0]))**2
+        if rise is None:
+            m = (ts < -neg) & (ts > -neg-taper); w[m] = np.cos(.5*np.pi*(-neg-ts[m])/taper)**2
+        else:
+            m = (ts > rise[0]) & (ts < rise[1]); w[m] = np.sin(.5*np.pi*(ts[m]-rise[0])/(rise[1]-rise[0]))**2
         self.w = w; self.t0 = t0
 
     def __call__(self, X):
@@ -102,16 +111,27 @@ def assemble_walls(tx_run, rx_runs, sites, centres, T, CW, *, plate, t_split, st
         for m in receivers: Pm[m] = Pm[m]+W4[:, 0, 0, 0]*da.pairs_split(CW, bsc, gm[m][s]['coef'])
     # coupled terms
     nT = [max([n for n in range(T.shape[1]) if np.any(T[b, n])]) for b in range(len(BINS))]
+    from examples.dsm_wall_tables import part_specs
+    specs = part_specs(plate) if walls else []
+    Wins = [Trunc(rise=q.get('rise'), fall=q.get('fall')) for q in specs] if len(specs) > 1 else None
     ops = {}
     for s, ws in zip(sites, wall_sites):
         for r, wr in zip(sites, wall_sites):
-            O = None
-            if walls: O = wall_matrices(plate, ws, wr)
+            Wl = wall_matrices(plate, ws, wr) if walls else None
+            G = None
             if s != r and interact:
                 c_s, c_r = centres[sites.index(s)], centres[sites.index(r)]
-                G = graf_ops(c_s, c_r, wave_k(dt), [o.shape[0]-1 for o in O] if O is not None else nT)
-                O = G if O is None else [a+g for a, g in zip(O, G)]
-            if O is not None: ops[(s, r)] = O
+                G = graf_ops(c_s, c_r, wave_k(dt), nT)
+            if Wl is not None or G is not None: ops[(s, r)] = (Wl, G)
+
+    def apply_pair(op, x):
+        Wl, G = op; y = 0.
+        if G is not None: y = y+apply_op(G, x)
+        if Wl is not None:
+            if Wins is None: y = y+apply_op(Wl, x)
+            else:
+                for p, Wp in enumerate(Wins): y = y+apply_op([m[p] for m in Wl], Wp(x))
+        return y
     info = dict(iterations=0, increments=[], ops=sorted(f'{s}->{r}' for s, r in ops))
     tot = {s: np.zeros(inc[s]['coef'].shape[:1]+inc[s]['coef'].shape[2:], complex) for s in sites}
     if ops:
@@ -120,7 +140,7 @@ def assemble_walls(tx_run, rx_runs, sites, centres, T, CW, *, plate, t_split, st
         for it in range(maxit):
             new = {}
             for r in sites:
-                a = sum(apply_op(ops[(s, r)], db[s]) for s in sites if (s, r) in ops)
+                a = sum(apply_pair(ops[(s, r)], db[s]) for s in sites if (s, r) in ops)
                 if isinstance(a, int): continue
                 new[r] = Pi(da.scatter(T, Pi(a)[:, None])[:, 0])
             for r in sites:

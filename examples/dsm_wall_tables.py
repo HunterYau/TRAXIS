@@ -5,7 +5,8 @@
 
 Per bin, M maps outgoing coefficients (n <= nT, family, wave) at src to regular coefficients (m <= nT, family, wave) at rec,
 nT = the highest table order with |T| > 1e-9 max|T| at that bin (only those orders are scattered again). Stored as
-outputs/dsm/walls/<plate>_<src>_<rec>/M_<bin>.npy, shape (nT+1, 2, 3, nT+1, 2, 3) [out..., in...].
+outputs/dsm/walls/<plate>_<src>_<rec>/M_<bin>.npy, shape (nT+1, 2, 3, nT+1, 2, 3) [out..., in...]; plates with time
+parts (CFG 'parts') have a leading part axis (P, ...).
 
 Path selection (time limits; docs/dsm-stage4-method.md):
   * S0 / SH0 initial types: every image path with D <= D_s (a fixed set at all bins: no spectral edge);
@@ -26,7 +27,18 @@ OUT = Path('outputs/dsm/walls')
 CFG = {
     'free': dict(L=(.380, .280), pos={'A': (.115, .140), 'B': (.265, .140), 'Bs': (.275, .140)},
                  D_s=1.52, tau1=280e-6, tau2=340e-6),
+    # Stage 6 plate (450 us records, window 400 us): b is split into three time parts (partition of unity, 20 us cos^2
+    # ramps); part p uses the paths that can still reach the window from its start t_a (tau <= 422 us - t_a: 382 us of
+    # needed b time + 40 us guard), and its end t_b plus the slowest included delay (D_s / c_SH0) stays below 860 us
+    'val': dict(L=(.500, .500), pos={'A': (.180, .300), 'B': (.300, .150)},
+                parts=[dict(win=None, rise=None, fall=(110e-6, 130e-6), D_s=2.20, tau1=404e-6, tau2=464e-6),
+                       dict(rise=(110e-6, 130e-6), fall=(270e-6, 290e-6), D_s=1.70, tau1=312e-6, tau2=372e-6),
+                       dict(rise=(270e-6, 290e-6), fall=None, D_s=0.83, tau1=152e-6, tau2=212e-6)]),
 }
+
+
+def part_specs(plate):
+    c = CFG[plate]; return c.get('parts') or [dict(rise=None, fall=None, D_s=c['D_s'], tau1=c['tau1'], tau2=c['tau2'])]
 
 
 def n_table(Tb, rel=1e-9):
@@ -52,22 +64,28 @@ def build_bin(plate, src, rec, bi, T=None, save=True, nalpha_per=2., nmin=128):
     rb.set_poles(de.edge_poles(cell, wv, DT0)); t_r = time.perf_counter()-t0
     cg = cg_A0(pc, f, DT0)
 
-    def weight(D, i):
-        if i != 1: return 1. if D <= c['D_s'] else 0.
-        tau = D/cg
-        if tau <= c['tau1']: return 1.
-        if tau >= c['tau2']: return 0.
-        return math.cos(.5*math.pi*(tau-c['tau1'])/(c['tau2']-c['tau1']))**2
+    ps = part_specs(plate); P = len(ps)
 
-    Dmax = max(c['D_s'], cg*c['tau2'])
+    def w1(D, i, q):
+        if i != 1: return 1. if D <= q['D_s'] else 0.
+        tau = D/cg
+        if tau <= q['tau1']: return 1.
+        if tau >= q['tau2']: return 0.
+        return math.cos(.5*math.pi*(tau-q['tau1'])/(q['tau2']-q['tau1']))**2
+
+    def weight(D, i): return np.array([w1(D, i, q) for q in ps])
+
+    Dmax = max(max(q['D_s'], cg*q['tau2']) for q in ps)
     wp = dw.WallPaths(c['pos'][src], c['pos'][rec], c['L'][0], c['L'][1], Dmax, nT)
-    M = np.zeros((nT+1, 2, 3, nT+1, 2, 3), complex)
+    M = np.zeros((P, nT+1, 2, 3, nT+1, 2, 3), complex)
     for i in range(3):
         cols = [(n, fm) for n in range(nT+1) for fm in (0, 1) if not (n == 0 and fm == 1)]
         b = np.zeros((len(cols), nT+1, 2, 3), complex)
         for j, (n, fm) in enumerate(cols): b[j, n, fm, i] = 1.
-        a = wp.apply(b, wv.k, rb, [nT]*3, chunk=20000, path_weight=weight, nalpha_per=nalpha_per, nmin=nmin)
-        for j, (n, fm) in enumerate(cols): M[:, :, :, n, fm, i] = a[j]
+        a = wp.apply(b, wv.k, rb, [nT]*3, chunk=20000, path_weight=weight, nweights=P, nalpha_per=nalpha_per, nmin=nmin)
+        for p in range(P):
+            for j, (n, fm) in enumerate(cols): M[p, :, :, :, n, fm, i] = a[p*len(cols)+j]
+    if P == 1: M = M[0]
     if not save: info0 = M
     info = dict(bin=bi, f_hz=float(f), nT=nT, paths=len(wp.paths), Dmax=Dmax, cg_A0=cg, t_rbin_s=t_r, t_s=time.perf_counter()-t0,
                 finite=bool(np.isfinite(M).all()))
