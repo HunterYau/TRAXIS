@@ -60,34 +60,54 @@ def group_samples(run, name, *, charge=False):
 
 
 # ------------------------------------------------------------------------------------------------------------ fits
+def _fit_tag(run, name, charge, t_split, transform):
+    tagx = f"{Path(run['dir']).name}_{name}_{'Q' if charge else 'V'}_{'all' if t_split is None else f'{t_split*1e6:g}us'}"
+    return tagx+('' if transform is None else f"_{transform[2]}")
+
+
 def fit_position(run, name, centre, *, charge=False, t_split=None, transform=None, bins=BINS, pc=None, cache=True, log=None):
     """Regular-wave coefficients of one map group at every bin: dict(coef (bins, parts, NMAX+1, 2, 3), residual (bins,),
     energy (bins,), N (bins, 3)). parts: (early, late) with t_split, else (all,). transform = (R 2x2, point map, label) for
     the symmetry rotation (points mapped, vectors rotated by R). Cached in outputs/dsm/fits."""
-    tagx = f"{Path(run['dir']).name}_{name}_{'Q' if charge else 'V'}_{'all' if t_split is None else f'{t_split*1e6:g}us'}"
-    tagx += '' if transform is None else f"_{transform[2]}"
-    path = FITS/f'{tagx}.npz'
-    if cache and path.exists():
-        z = np.load(path); return {k: z[k] for k in z.files}
-    pc = pc or dmm.plate_cells(); y, pts, wrap = group_samples(run, name, charge=charge); nn = len(pts)
-    if transform is not None:
-        R, fpt = transform[0], transform[1]; pts = np.c_[fpt(pts[:, :2]), pts[:, 2]]
-        vx, vy = y[:, :nn].copy(), y[:, nn:2*nn].copy(); y[:, :nn] = R[0, 0]*vx+R[0, 1]*vy; y[:, nn:2*nn] = R[1, 0]*vx+R[1, 1]*vy
-    xy = pts[:, :2]-np.asarray(centre, float); zi = np.where(pts[:, 2] > 1e-3, -1, 0); rmax = float(np.hypot(xy[:, 0], xy[:, 1]).max())
-    parts = dmm.map_spectrum(y, run['map_meta'], bins, t_split=t_split); parts = parts if isinstance(parts, tuple) else (parts,)
-    Y = np.stack(parts, axis=-1)                                   # (bins, 3 nn, parts)
-    coef = np.zeros((len(bins), len(parts), NMAX+1, 2, 3), complex); res = np.zeros(len(bins)); en = np.zeros(len(bins)); Ns = np.zeros((len(bins), 3), int)
-    fam = {'c': 0, 's': 1}
+    return fit_positions([(run, charge)], name, centre, t_split=t_split, transform=transform, bins=bins, pc=pc, cache=cache, log=log)[0]
+
+
+def fit_positions(items, name, centre, *, t_split=None, transform=None, bins=BINS, pc=None, cache=True, log=None):
+    """fit_position for several (run, charge) items of the same plate / group: one basis per bin, one least-squares solve with
+    all right-hand sides (the basis is the expensive part). Returns the list of fit dicts (cached per item)."""
+    tags = [_fit_tag(r, name, c, t_split, transform) for r, c in items]; out = [None]*len(items); todo = []
+    for j, t in enumerate(tags):
+        if cache and (FITS/f'{t}.npz').exists():
+            z = np.load(FITS/f'{t}.npz'); out[j] = {k: z[k] for k in z.files}
+        else: todo.append(j)
+    if not todo: return out
+    pc = pc or dmm.plate_cells(); Ys, wraps, pts0 = [], [], None
+    for j in todo:
+        run, charge = items[j]; y, pts, wrap = group_samples(run, name, charge=charge); nn = len(pts)
+        if transform is not None:
+            R, fpt = transform[0], transform[1]; pts = np.c_[fpt(pts[:, :2]), pts[:, 2]]
+            vx, vy = y[:, :nn].copy(), y[:, nn:2*nn].copy(); y[:, :nn] = R[0, 0]*vx+R[0, 1]*vy; y[:, nn:2*nn] = R[1, 0]*vx+R[1, 1]*vy
+        if pts0 is None: pts0 = pts
+        elif pts.shape != pts0.shape or not np.allclose(pts, pts0, rtol=0, atol=1e-9): raise ValueError('batched fits need the same map nodes')
+        parts = dmm.map_spectrum(y, run['map_meta'], bins, t_split=t_split); parts = parts if isinstance(parts, tuple) else (parts,)
+        Ys.append(np.stack(parts, axis=-1)); wraps.append(wrap); del y              # (bins, 3 nn, parts)
+    pts = pts0; xy = pts[:, :2]-np.asarray(centre, float); zi = np.where(pts[:, 2] > 1e-3, -1, 0); rmax = float(np.hypot(xy[:, 0], xy[:, 1]).max())
+    P = Ys[0].shape[-1]; Y = np.concatenate(Ys, axis=-1); nb = len(bins); fam = {'c': 0, 's': 1}
+    coef = np.zeros((len(todo), nb, P, NMAX+1, 2, 3), complex); res = np.zeros((len(todo), nb)); en = np.zeros((len(todo), nb)); Ns = np.zeros((nb, 3), int)
     for b, f in enumerate(bins):
-        wv = dmm.Waves(pc, f, run['dt']); N = dmm.n_incident_waves(wv, rmax)
+        wv = dmm.Waves(pc, f, items[todo[0]][0]['dt']); N = dmm.n_incident_waves(wv, rmax)
         if max(N) > NMAX: raise ValueError('NMAX too small')
-        A, keys = dmm.basis_columns(wv, N, xy, zi); s = np.linalg.norm(A, axis=0); s[s == 0] = 1.
-        c, *_ = np.linalg.lstsq(A/s, Y[b], rcond=None); c = c/s[:, None]
-        yt = Y[b].sum(1); res[b] = np.linalg.norm(A@c.sum(1)-yt)/max(np.linalg.norm(yt), 1e-300); en[b] = np.linalg.norm(yt)**2; Ns[b] = N
-        for j, (n, fm, i) in enumerate(keys): coef[b, :, n, fam[fm], i] = c[j]
-        if log and b % 100 == 0: log(f'    {tagx} bin {b} ({f/1e3:.1f} kHz): N {N}, residual {res[b]:.2e}')
-    out = dict(coef=coef, residual=res, energy=en, N=Ns, rmax=np.array(rmax), kernel_wrap=np.array(np.nan if wrap is None else wrap))
-    if cache: FITS.mkdir(parents=True, exist_ok=True); np.savez(path, **out)
+        A, keys = dmm.basis_columns_fast(wv, N, xy, zi); s = np.linalg.norm(A, axis=0); s[s == 0] = 1.
+        c, *_ = np.linalg.lstsq(A/s, Y[b], rcond=None); c = c/s[:, None]; Ns[b] = N
+        for q in range(len(todo)):
+            cq = c[:, q*P:(q+1)*P]; yt = Y[b][:, q*P:(q+1)*P].sum(1)
+            res[q, b] = np.linalg.norm(A@cq.sum(1)-yt)/max(np.linalg.norm(yt), 1e-300); en[q, b] = np.linalg.norm(yt)**2
+            for jj, (n, fm, i) in enumerate(keys): coef[q, b, :, n, fam[fm], i] = cq[jj]
+        if log and b % 100 == 0: log(f'    {tags[todo[0]]} (+{len(todo)-1}) bin {b} ({f/1e3:.1f} kHz): N {N}')
+    for q, j in enumerate(todo):
+        o = dict(coef=coef[q], residual=res[q], energy=en[q], N=Ns, rmax=np.array(rmax), kernel_wrap=np.array(np.nan if wraps[q] is None else wraps[q]))
+        if cache: FITS.mkdir(parents=True, exist_ok=True); np.savez(FITS/f'{tags[j]}.npz', **o)
+        out[j] = o
     return out
 
 

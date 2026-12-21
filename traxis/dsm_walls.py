@@ -168,12 +168,13 @@ class WallPaths:
             waves = new
         return [(w['amp'], w['ti'], w['beta'], w['ph']) for w in waves]
 
-    def apply(self, b, k, rint, Nw, nalpha_per=2., nmin=128, paths=None, dmax_type=None, chunk=200000):
+    def apply(self, b, k, rint, Nw, nalpha_per=2., nmin=128, paths=None, dmax_type=None, chunk=200000, path_weight=None, nweights=1):
         """a_wall (parts, nout+1, 2, 3) from the outgoing coefficients b (parts, >= nout+1, 2, 3) of one bin, summed over the
-        paths (default all; dmax_type (3,) limits the image distance per initial type). Output orders above the per-wave k r
+        paths (default all; dmax_type (3,) limits the image distance per initial type; path_weight(D, i) -> float scales a whole
+        path per initial type, 0 skips it: the A0 time taper). Output orders above the per-wave k r
         limit Nw[j] are zeroed (evanescent plane waves have growing high-order coefficients; the field at the recess does not).
         Plane waves are accumulated per final type and expanded (Jacobi-Anger) in chunks with power tables of exp(i beta)."""
-        parts = b.shape[0]; M = self.nout+1; out = np.zeros((parts, M, 2, 3), complex); self.kall = [float(x) for x in k]
+        parts = b.shape[0]; M = self.nout+1; P = nweights; out = np.zeros((P*parts, M, 2, 3), complex); self.kall = [float(x) for x in k]
         ns = np.arange(M); eps = np.where(ns == 0, 1., 2.); mi = (-1j)**ns
         acc = {0: [], 1: [], 2: []}; nacc = [0]
 
@@ -199,6 +200,8 @@ class WallPaths:
         for D, xw, yw, gap in (self.paths if paths is None else paths):
             for i in range(3):
                 if dmax_type is not None and D > dmax_type[i]: continue
+                pw = np.ones(P) if path_weight is None else np.broadcast_to(np.asarray(path_weight(D, i), float), (P,))
+                if not pw.any(): continue
                 bi = b[:, :M, :, i]
                 if not np.any(bi): continue
                 alpha, wq = self.contour(xw, yw, k[i], nalpha_per, D, nmin, gap=gap)
@@ -208,7 +211,7 @@ class WallPaths:
                 else:
                     tc = sin_.copy(); tc[0] = 1.; ts = -cos_; ts[0] = 0.
                     S = bi[:, :, 0]@(tc*(1j**ns)[:, None])+bi[:, :, 1]@(ts*(1j**ns)[:, None])
-                S *= wq[None, :]
+                S = ((pw[:, None, None]*S[None])*wq[None, None, :]).reshape(P*parts, -1)    # weight sets stacked: rows p*parts + j
                 nop = None
                 if xw and yw: nop = np.zeros(len(alpha), bool); nop[abs(alpha.imag) > 0] = True
                 for amp, tj, beta, ph in self._propagate(xw, yw, k, rint, alpha, i, nop):
@@ -220,3 +223,43 @@ class WallPaths:
         flush()
         for tj in range(3): out[:, Nw[tj]+1:, :, tj] = 0.
         return out
+
+
+# ------------------------------------------------------------------------------------------------ direct translation
+def _to_exp(i, N):
+    """(2N+1, N+1, 2) map: exponential coefficients e_nu (nu = -N..N) of Z_nu e^{i nu theta} from the (n, family) basis
+    coefficients of wave i (Lamb: c cos, s sin; SH: c sin, s -cos, n = 0: c 1), using Z_{-n} = (-1)^n Z_n."""
+    E = np.zeros((2*N+1, N+1, 2), complex); E[N, 0, 0] = 1.
+    for n in range(1, N+1):
+        sg = (-1)**n
+        if i != SH:
+            E[N+n, n, 0] = .5; E[N-n, n, 0] = .5*sg; E[N+n, n, 1] = 1/(2j); E[N-n, n, 1] = -sg/(2j)
+        else:
+            E[N+n, n, 0] = 1/(2j); E[N-n, n, 0] = -sg/(2j); E[N+n, n, 1] = -.5; E[N-n, n, 1] = -.5*sg
+    return E
+
+
+def _from_exp(i, N):
+    """(N+1, 2, 2N+1) map: (m, family) basis coefficients of a regular field sum_mu a_mu J_mu e^{i mu theta}."""
+    F = np.zeros((N+1, 2, 2*N+1), complex); F[0, 0, N] = 1.
+    for m in range(1, N+1):
+        sg = (-1)**m
+        if i != SH:
+            F[m, 0, N+m] = 1.; F[m, 0, N-m] = sg; F[m, 1, N+m] = 1j; F[m, 1, N-m] = -1j*sg
+        else:
+            F[m, 0, N+m] = 1j; F[m, 0, N-m] = -1j*sg; F[m, 1, N+m] = -1.; F[m, 1, N-m] = -sg
+    return F
+
+
+def direct_translation(src, rec, k, N):
+    """Free-space translation (no edges) of outgoing waves at src to regular waves at rec (|rec - src| > the regular-
+    expansion radius): (3, N+1, 2, N+1, 2) per wave, out[i][m, fm, n, fn]. Graf: H_nu(k|d + r|) e^{i nu arg(d + r)} =
+    sum_mu H_{nu - mu}(k|d|) e^{i (nu - mu) arg d} J_mu(k|r|) e^{i mu arg r}, d = rec - src."""
+    from scipy.special import hankel2
+    d = np.asarray(rec, float)-np.asarray(src, float); rho = math.hypot(*d); ph = math.atan2(d[1], d[0])
+    nu = np.arange(-N, N+1); out = np.zeros((3, N+1, 2, N+1, 2), complex)
+    for i in range(3):
+        q = nu[None, :]-nu[:, None]                                    # (mu, nu): nu - mu
+        G = hankel2(q, k[i]*rho)*np.exp(1j*q*ph)
+        out[i] = np.einsum('mfa,ab,bnc->mfnc', _from_exp(i, N), G, _to_exp(i, N))
+    return out

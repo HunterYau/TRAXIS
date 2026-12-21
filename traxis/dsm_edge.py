@@ -258,8 +258,10 @@ class RBin:
         kt = np.asarray(kt, complex); out = np.zeros((len(kt), 3, 3), complex); sc = np.abs(kt)+1e-30
         re = abs(kt.imag) <= 1e-9*sc; im = (abs(kt.real) <= 1e-9*sc) & ~re; gen = ~re & ~im
         if re.any(): out[re] = self.real(kt[re].real, incident_evanescent=True)
-        if nopole is not None:
-            for q in np.flatnonzero(re & nopole):
+        if nopole is not None and getattr(self, 'poles', None):
+            sel = np.flatnonzero(re & nopole); ax = np.abs(kt[sel].real); near = np.zeros(len(sel), bool)
+            for kp, _ in self.poles: near |= np.abs(ax-kp) < self.pwidth*kp           # only these can change (vectorised test)
+            for q in sel[near]:
                 v = self._nopole(kt[q].real)
                 if v is not None: out[q] = v
         if im.any():
@@ -277,7 +279,9 @@ def edge_poles(cell, waves, dt):
     extensional edge-wave pole of the S0 / SH0 block (kt ~ 1.09 k_SH0). Returns [(kt_p, Res (3, 3))], Res = lim (kt - kt_p) R."""
     from scipy.optimize import brentq
     k = waves.k; out = []
-    R = lambda kt: np.nan_to_num(EdgeReflection(cell, waves, kt, dt).matrix())
+    def R(kt):
+        try: return np.nan_to_num(EdgeReflection(cell, waves, kt, dt).matrix())
+        except ArithmeticError: return np.full((3, 3), np.nan+0j)        # wave count failed at this kt: skipped by the scan
     for j, lo, hi in ((1, k[1]*1.000001, k[1]*1.03), (2, k[2]*1.0001, min(k[2]*1.3, k[1]*.9999))):
         g = np.linspace(lo, hi, 61); v = np.array([(1/R(x)[j, j]).real if R(x)[j, j] != 0 else np.nan for x in g])
         sg = np.flatnonzero(np.isfinite(v[:-1]) & np.isfinite(v[1:]) & (np.sign(v[:-1]) != np.sign(v[1:])))
@@ -286,6 +290,7 @@ def edge_poles(cell, waves, dt):
             try: kp = brentq(lambda x: (1/R(x)[j, j]).real, g[q], g[q+1], xtol=1e-13*k[1])
             except (ValueError, ZeroDivisionError): continue
             h = 1e-6*kp; res = h*(R(kp+h)-R(kp-h))/2
+            if not np.isfinite(res).all(): continue
             if best is None or abs(res[j, j]) > abs(best[1][j, j]): best = (kp, res)
         if best is not None and abs(best[1][j, j]) > 1e-3*best[0]*1e-3: out.append(best)
     return out

@@ -212,3 +212,28 @@ def synth(X, freqs, period, t, dt_unit):
     for a in range(0, len(t), 4096):
         out[a:a+4096] = np.real(np.exp(2j*np.pi*t[a:a+4096, None]*f[None, :])@(wgt*X))
     return out*dt_unit/period
+
+
+def basis_columns_fast(waves, n_max, xy, zi):
+    """basis_columns with one Bessel evaluation per wave (all orders at once; J_n' = (J_{n-1} - J_{n+1}) / 2) instead of
+    three per order: same columns, same order (checked to round-off)."""
+    nm = list(n_max) if np.ndim(n_max) else [int(n_max)]*len(waves.k)
+    r = np.hypot(xy[:, 0], xy[:, 1]); th = np.arctan2(xy[:, 1], xy[:, 0]); co, si = np.cos(th), np.sin(th); zi = np.asarray(zi)
+    pre = []
+    for i, k in enumerate(waves.k):
+        x = k*r; J = jv(np.arange(nm[i]+2)[:, None], x[None, :]); J1 = np.empty_like(J[:-1]); J1[0] = -J[1]
+        J1[1:] = (J[:-2]-J[2:])/2; pre.append((x, J, J1, math.sqrt(math.pi*k/2), waves.prof[i][zi]))
+    cols, keys = [], []
+    for n in range(max(nm)+1):
+        cn, sn = np.cos(n*th), np.sin(n*th)
+        for i in range(len(waves.k)):
+            if n > nm[i]: continue
+            x, J, J1, s, pr = pre[i]; Z, Z1 = J[n], J1[n]
+            if waves.kind[i] == 'lamb': U = (1j*pr[:, 0]*Z1*s, -1j*n*pr[:, 0]*Z/x*s, pr[:, 2]*Z*s)
+            else: U = (-1j*n*pr[:, 1]*Z/x*s, 1j*pr[:, 1]*Z1*s, np.zeros(len(x), complex))
+            fams = (('c', cn, sn, 1.),) if n == 0 else (('c', cn, sn, 1.), ('s', sn, cn, -1.))
+            for fam, f1, f2, sg in fams:
+                if n == 0: ur, ut, uz = U
+                else: ur, ut, uz = U[0]*f1, sg*U[1]*f2, U[2]*f1
+                cols.append(np.r_[ur*co-ut*si, ur*si+ut*co, uz]); keys.append((n, fam, i))
+    return np.array(cols).T, keys
