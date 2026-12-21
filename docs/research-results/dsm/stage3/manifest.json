@@ -1,0 +1,166 @@
+{
+ "note": "Stage 3 direct simulations (outputs/dsm/stage3, gitignored); SHA256 of every file",
+ "runs": {
+  "healthy_P1_map": {
+   "result": {
+    "completed": true,
+    "accepted": true,
+    "max_residual": 6.211514692610479e-16,
+    "stability": true,
+    "peak_rss_gb": 5.777014784,
+    "wall_s": 2609.8169295999687
+   },
+   "files": {
+    "map.npy": {
+     "bytes": 2090606408,
+     "sha256": "e135aa292c6791981614483462d6707f86a271e79bb8072df19a48c7331cd51e"
+    },
+    "map_nodes.npz": {
+     "bytes": 3597834,
+     "sha256": "feba726963c0c317b7b6b6f312834bffd7214616009216f083af2e6a1ee6537d"
+    },
+    "progress.log": {
+     "bytes": 1483,
+     "sha256": "9a063c9b7f6e72b2ca2c80d519f842df2396a6b965bdb6fa1a525c69f69dc0a0"
+    },
+    "records.npz": {
+     "bytes": 6283358,
+     "sha256": "4bca762a2fcb9a37a4560aeb5f2f87c7b45f5a7d17c4b0324149c745f2a3a17c"
+    },
+    "result.json": {
+     "bytes": 682,
+     "sha256": "fdb5818a216a0745501010d2af2af2c3df8e1d050e43dec87432660b0faa5be2"
+    }
+   }
+  },
+  "healthy_P2_map": {
+   "result": {
+    "completed": true,
+    "accepted": true,
+    "max_residual": 6.137929076570643e-16,
+    "stability": true,
+    "peak_rss_gb": 6.082285568,
+    "wall_s": 2561.5448215000215
+   },
+   "files": {
+    "map.npy": {
+     "bytes": 2090606408,
+     "sha256": "ba104eb423ed6da5decf593fd5556b52256fb31f09584c1c49ff9973b3f76fe9"
+    },
+    "map_nodes.npz": {
+     "bytes": 3597834,
+     "sha256": "feba726963c0c317b7b6b6f312834bffd7214616009216f083af2e6a1ee6537d"
+    },
+    "progress.log": {
+     "bytes": 1481,
+     "sha256": "2743922c3cbd24734effc7187781e55ba791665ef4c12a4c574cf274bb6deb04"
+    },
+    "records.npz": {
+     "bytes": 6281514,
+     "sha256": "7f4dffa1bfcd282a0b511c3e5426c2cfc3867bdf371c38f9ab7630bcb6c9fc04"
+    },
+    "result.json": {
+     "bytes": 681,
+     "sha256": "37c085e7358b34eb5940b5436b58bbedf07207aaed5410e0a9bba6f0d32d242b"
+    }
+   }
+  },
+  "single_P1": {
+   "result": {
+    "completed": true,
+    "accepted": true,
+    "max_residual": 6.173024149844549e-16,
+    "stability": true,
+    "peak_rss_gb": 6.302670848,
+    "wall_s": 2585.0407548999647
+   },
+   "files": {
+    "progress.log": {
+     "bytes": 1251,
+     "sha256": "2b0af52b48acfeed1cf7f6801b6526ab7e328676896909502dabc7f4bbfc2a6c"
+    },
+    "records.npz": {
+     "bytes": 6278538,
+     "sha256": "476a1c4ef08e14dc8410efb010265f4d1cc409ca1ca992f351b338b1e4871648"
+    },
+    "result.json": {
+     "bytes": 423,
+     "sha256": "bd7e52fd352546c33403c00071719c9e3eaeede823fcde0897dbf149a370dcf0"
+    }
+   }
+  },
+  "single_P2": {
+   "result": {
+    "completed": true,
+    "accepted": true,
+    "max_residual": 6.197672046606212e-16,
+    "stability": true,
+    "peak_rss_gb": 5.751857152,
+    "wall_s": 2572.4666018999997
+   },
+   "files": {
+    "progress.log": {
+     "bytes": 1248,
+     "sha256": "88f95eef8098a158109fb226dadcba9a895b9c206377e2df8dfd1e8e66ed0acd"
+    },
+    "records.npz": {
+     "bytes": 6278002,
+     "sha256": "cbca5609a0070a9edec4d836a5f72db1b4397e808afa06c6497e8a0329617480"
+    },
+    "result.json": {
+     "bytes": 419,
+     "sha256": "f14b97c09919edfb21126a013b05b10ec51046429701d7370de21939a7509e50"
+    }
+   }
+  },
+  "two_P1": {
+   "result": {
+    "completed": true,
+    "accepted": true,
+    "max_residual": 6.255296572849333e-16,
+    "stability": true,
+    "peak_rss_gb": 6.267797504,
+    "wall_s": 2585.4582909000455
+   },
+   "files": {
+    "progress.log": {
+     "bytes": 1247,
+     "sha256": "4c2699e3466862d0b6dbd936b99c4b71b3cc297cb218f84a30e7f5c47d160e16"
+    },
+    "records.npz": {
+     "bytes": 6277698,
+     "sha256": "4f1cc47478835122672c510ca43caa44865b48bc7d25ca2201f47ba2a8ba912f"
+    },
+    "result.json": {
+     "bytes": 422,
+     "sha256": "8f2c5f3f1cf174cc1ae7c369172b232476f8be4838ca5d7d75a72c45286ab7eb"
+    }
+   }
+  },
+  "two_P2": {
+   "result": {
+    "completed": true,
+    "accepted": true,
+    "max_residual": 6.109956598035986e-16,
+    "stability": true,
+    "peak_rss_gb": 6.272782336,
+    "wall_s": 2569.6244988000253
+   },
+   "files": {
+    "progress.log": {
+     "bytes": 1247,
+     "sha256": "22927b4f3e5fafe10c4449b439fd9ca27e470246e4ba319e7b5e7ca0b2478fe7"
+    },
+    "records.npz": {
+     "bytes": 6277698,
+     "sha256": "3ee7010f64d6f8ef3379b0d7c0374ef638f801cb50e96b4db25d1fbd60785cb9"
+    },
+    "result.json": {
+     "bytes": 422,
+     "sha256": "7497ecdca12744a7cfb73a5f7be3da23c7447f74c6f67d6841b9a4dadca25644"
+    }
+   }
+  }
+ },
+ "all_accepted": true
+}
