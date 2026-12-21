@@ -56,6 +56,14 @@ def show(rows):
     for r in rows: print(f"  {r['rx']} {r['fc_kHz']:5.0f} kHz env {r['envelope']:.2e} ph {r['phase_periods']:.2e} {'J' if r['judged'] else '-'}")
 
 
+def prefit():
+    """All map fits of the free-plate tests, one batch per group (one basis per bin)."""
+    R = runs()
+    for g in ('B', 'A', 'Bs'):
+        items = [(R['T'], False), (R['T'], True), (R['R'], True), (R['S'], True)]+([(R['R'], False)] if g == 'B' else [])
+        for it in items: da.fit_positions([it], g, CENTRE[g], t_split=T_SPLIT, log=print)     # one at a time: ~0.6 GB (GPU runs share the RAM)
+
+
 def t58a():
     o, info, dt = asm(['B'], walls=False, interact=False); rows, J, we, wp = compare(o, dt, 'free_single_T', 'no wall')
     res = dict(test='5.8a free edges, single recess B, no wall correction (report only)', worst_envelope=we, worst_phase=wp, rows=rows)
@@ -116,6 +124,6 @@ def checks():
 if __name__ == '__main__':
     t0 = time.time(); a = sys.argv[1]
     if '--v2' in sys.argv: da.MAP_V2 = dict(ramp=25e-6, end=WIN); T_SPLIT = 150e-6     # docs/dsm-stage5-amendment1.md
-    fns = dict(checks=checks, t58a=t58a, t58b=t58b, t59=t59, t510=t510)
+    fns = dict(prefit=prefit, checks=checks, t58a=t58a, t58b=t58b, t59=t59, t510=t510)
     for k in (fns if a == 'all' else [a]): print('==', k, flush=True); fns[k]()
     print(f'{time.time()-t0:.0f} s')

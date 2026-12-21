@@ -1,0 +1,194 @@
+{
+ "test": "5.8b free edges, single recess B, with the wall correction",
+ "limit": {
+  "envelope": 0.01,
+  "phase_periods": 0.005
+ },
+ "worst_envelope": Infinity,
+ "worst_phase": 0.30435684286122744,
+ "passed": false,
+ "coupled": {
+  "iterations": 30,
+  "increments": [
+   407948.4195462777,
+   59854635937403.97,
+   5.084914902182151e+21,
+   8.99936855124717e+29,
+   1.0689544087608868e+38,
+   1.0519576268474192e+46,
+   1.9101904123483767e+54,
+   1.822940395039562e+62,
+   2.4355053605611234e+70,
+   3.744244000208423e+78,
+   3.197397414328408e+86,
+   5.5721636068684655e+94,
+   6.789109361202515e+102,
+   6.510930958249458e+110,
+   1.1926612606874045e+119,
+   1.161546007687089e+127,
+   1.499537048607335e+135,
+   2.357871114545772e+143,
+   2.0186546151247934e+151,
+   Infinity,
+   Infinity,
+   Infinity,
+   Infinity,
+   Infinity,
+   Infinity,
+   Infinity,
+   Infinity,
+   Infinity,
+   Infinity,
+   Infinity
+  ],
+  "ops": [
+   "B->B"
+  ]
+ },
+ "rows": [
+  {
+   "case": "wall",
+   "rx": "R",
+   "fc_kHz": 50.0,
+   "envelope": Infinity,
+   "phase_periods": 0.30435684286122744,
+   "norm_dir": 0.021858964030715692,
+   "judged": true
+  },
+  {
+   "case": "wall",
+   "rx": "R",
+   "fc_kHz": 100.0,
+   "envelope": Infinity,
+   "phase_periods": 0.2850160848683025,
+   "norm_dir": 0.07772958644049904,
+   "judged": true
+  },
+  {
+   "case": "wall",
+   "rx": "R",
+   "fc_kHz": 150.0,
+   "envelope": Infinity,
+   "phase_periods": 0.2883919475728049,
+   "norm_dir": 0.08655508351501706,
+   "judged": true
+  },
+  {
+   "case": "wall",
+   "rx": "R",
+   "fc_kHz": 200.0,
+   "envelope": Infinity,
+   "phase_periods": 0.28817175862416866,
+   "norm_dir": 0.06267184695219843,
+   "judged": true
+  },
+  {
+   "case": "wall",
+   "rx": "R",
+   "fc_kHz": 250.0,
+   "envelope": Infinity,
+   "phase_periods": 0.28912622764600315,
+   "norm_dir": 0.048746440695087004,
+   "judged": true
+  },
+  {
+   "case": "wall",
+   "rx": "R",
+   "fc_kHz": 270.0,
+   "envelope": Infinity,
+   "phase_periods": 0.2883188687316955,
+   "norm_dir": 0.04635175602224203,
+   "judged": true
+  },
+  {
+   "case": "wall",
+   "rx": "R",
+   "fc_kHz": 285.0,
+   "envelope": Infinity,
+   "phase_periods": 0.2869444818004026,
+   "norm_dir": 0.046287000238608586,
+   "judged": true
+  },
+  {
+   "case": "wall",
+   "rx": "R",
+   "fc_kHz": 300.0,
+   "envelope": Infinity,
+   "phase_periods": 0.28625263812668456,
+   "norm_dir": 0.04675348117423677,
+   "judged": true
+  },
+  {
+   "case": "wall",
+   "rx": "S",
+   "fc_kHz": 50.0,
+   "envelope": Infinity,
+   "phase_periods": 0.2527487230430462,
+   "norm_dir": 0.01201442724125374,
+   "judged": true
+  },
+  {
+   "case": "wall",
+   "rx": "S",
+   "fc_kHz": 100.0,
+   "envelope": Infinity,
+   "phase_periods": 0.2891490021033754,
+   "norm_dir": 0.06116761474337197,
+   "judged": true
+  },
+  {
+   "case": "wall",
+   "rx": "S",
+   "fc_kHz": 150.0,
+   "envelope": Infinity,
+   "phase_periods": 0.29085982668738397,
+   "norm_dir": 0.06456132925387606,
+   "judged": true
+  },
+  {
+   "case": "wall",
+   "rx": "S",
+   "fc_kHz": 200.0,
+   "envelope": Infinity,
+   "phase_periods": 0.2915983769829984,
+   "norm_dir": 0.04798258388925698,
+   "judged": true
+  },
+  {
+   "case": "wall",
+   "rx": "S",
+   "fc_kHz": 250.0,
+   "envelope": Infinity,
+   "phase_periods": 0.2897294341282287,
+   "norm_dir": 0.054085003433174836,
+   "judged": true
+  },
+  {
+   "case": "wall",
+   "rx": "S",
+   "fc_kHz": 270.0,
+   "envelope": Infinity,
+   "phase_periods": 0.29025229814663284,
+   "norm_dir": 0.0539368709904078,
+   "judged": true
+  },
+  {
+   "case": "wall",
+   "rx": "S",
+   "fc_kHz": 285.0,
+   "envelope": Infinity,
+   "phase_periods": 0.28842249293748545,
+   "norm_dir": 0.05263226051121128,
+   "judged": true
+  },
+  {
+   "case": "wall",
+   "rx": "S",
+   "fc_kHz": 300.0,
+   "envelope": Infinity,
+   "phase_periods": 0.28738476201745455,
+   "norm_dir": 0.05244607975337298,
+   "judged": true
+  }
+ ]
+}

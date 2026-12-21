@@ -1,0 +1,54 @@
+diff --git a/examples/dsm_assemble_walls.py b/examples/dsm_assemble_walls.py
+index aada9a2..70c17ed 100644
+--- a/examples/dsm_assemble_walls.py
++++ b/examples/dsm_assemble_walls.py
+@@ -9,7 +9,8 @@ Solved as a Neumann series on the 900 us period with a time truncation after eve
+   * main term: b_s^0 = T a_s with the early / late map split of dsm_assemble (unchanged; W4 at synthesis);
+   * wall / interaction terms start from W4 a_s (W4 applied first so every intermediate is smooth in f) and use
+     Pi: keep t in [-40 us, t0], cos^2 taper over [t0, t0 + 20 us] (and [-60, -40] us), zero elsewhere;
+-    db^{k+1}_s = Pi T Pi sum_r (M + G)_{r->s} db^k_r. Content cut at t0 reaches a receiver after t0 + t_min > the
++    db^{k+1}_s = Pi T sum_r (M + G)_{r->s} db^k_r (Pi only on outgoing coefficients: the regular coefficients M b have huge,
++    harmless high orders at low f, and Pi mixes bins; first run with Pi on a diverged). Content cut at t0 reaches a receiver after t0 + t_min > the
+     window, and nothing included can wrap: t0 + 20 us + the longest included path delay < 900 us - 40 us
+     (path limits in examples.dsm_wall_tables);
+   * the Neumann sum stops when the increment is < 1e-8 of the total (or 30 iterations).
+@@ -21,7 +22,7 @@ import numpy as np
+ 
+ from examples import dsm_assemble as da
+ 
+-PERIOD = da.PERIOD; BINS = da.BINS; WALLS = Path('outputs/dsm/walls')
++PERIOD = da.PERIOD; BINS = da.BINS; WALLS = Path('outputs/dsm/walls'); OUT_REL = 1e-6; RHO = .025
+ 
+ 
+ # ------------------------------------------------------------------------------------------------------------ time ops
+@@ -132,7 +133,20 @@ def assemble_walls(tx_run, rx_runs, sites, centres, T, CW, *, plate, t_split, st
+             else:
+                 for p, Wp in enumerate(Wins): y = y+apply_op([m[p] for m in Wl], Wp(x))
+         return y
+-    info = dict(iterations=0, increments=[], ops=sorted(f'{s}->{r}' for s, r in ops))
++    # outgoing orders the table produces (per bin and wave): |T[bin, n, i, :]| >= OUT_REL * max |T[bin]|. Pi (a time window)
++    # leaks a little of every order across bins; at low f the wall matrix of high S0 / SH0 orders is astronomically large
++    # (H_n of small k D), so leaked high orders that the table never produces must be removed after every Pi.
++    Tm = np.abs(T).max(axis=3)                                                   # (bins, n, i)
++    keep = (Tm >= OUT_REL*Tm.reshape(len(BINS), -1).max(1)[:, None, None])[:, :, None, :]   # (bins, n, 1, i)
++    # Pi acts on the outgoing FIELD harmonics on the ring r = RHO (g_n = H_n(k_i RHO) b_n: bounded physical values), not on
++    # b itself: b's high orders are tiny but a window leaks them across bins, and T M is unbounded there (5.8b runs 1-3).
++    from scipy.special import hankel2
++    kk = wave_k(dt); nn = np.arange(T.shape[1])
++    with np.errstate(all='ignore'):
++        H = hankel2(nn[None, :, None], kk[:, None, :]*RHO)[:, :, None, :]           # (bins, n, 1, i)
++    ok = keep & np.isfinite(H) & (np.abs(H) < 1e200); H = np.where(ok, H, 1.)
++    Pi0 = Pi; Pi = lambda X: np.where(ok, Pi0(X*H)/H, 0.)
++    info = dict(iterations=0, increments=[], ops=sorted(f'{s}->{r}' for s, r in ops), out_rel=OUT_REL)
+     tot = {s: np.zeros(inc[s]['coef'].shape[:1]+inc[s]['coef'].shape[2:], complex) for s in sites}
+     if ops:
+         db = {s: Pi(da.scatter(T, (W4*inc[s]['coef'].sum(1))[:, None])[:, 0]) for s in sites}     # b^0 (W4 first), truncated
+@@ -142,7 +156,7 @@ def assemble_walls(tx_run, rx_runs, sites, centres, T, CW, *, plate, t_split, st
+             for r in sites:
+                 a = sum(apply_pair(ops[(s, r)], db[s]) for s in sites if (s, r) in ops)
+                 if isinstance(a, int): continue
+-                new[r] = Pi(da.scatter(T, Pi(a)[:, None])[:, 0])
++                new[r] = Pi(da.scatter(T, a[:, None])[:, 0])        # Pi on b only: a = M b has huge (harmless) high orders at low f; Pi mixes bins
+             for r in sites:
+                 if r not in new: new[r] = np.zeros_like(db[r])
+                 tot[r] += new[r]
