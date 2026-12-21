@@ -28,7 +28,7 @@ def edge_bin(bi):
     if path.exists(): return dict(bin=bi, cached=True)
     t = time.perf_counter(); pc = dmm.plate_cells(); tab = de2.tabulate2(pc, BINS[bi], DT0, de.EdgeCell(pc))
     tmp = EDGE2/f'R_{bi:03d}.tmp.npz'; np.savez(tmp, **tab); os.replace(tmp, path)
-    return dict(bin=bi, nodes=len(tab['kt']), nan=int((~np.isfinite(tab['R'])).any((1, 2)).sum()),
+    return dict(bin=bi, nodes=len(tab['kt']), nan=int((~np.isfinite(tab['R'])).any((1, 2)).sum()), rejected=tab['rejected'],
                 power_max=float(np.nanmax(tab['power'])), t_s=time.perf_counter()-t)
 
 

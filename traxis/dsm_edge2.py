@@ -138,7 +138,10 @@ def tabulate2(pc, f, dt, cell=None, n_per=120, n_end=30, eps=(1e-9, 2e-2)):
             er = EdgeReflection2(cell, wv, float(x), dt); R[j] = er.matrix(); pw[j] = er.power_balance(R[j])
         except ArithmeticError:
             pass
-    return dict(kt=kt, seg=np.array(segs), br=br, R=R, power=pw, k=wv.k)
+    # nodes whose own power balance fails (> 1e-3: a sporadic mis-classified eigenpair, e.g. bin 0, 1 - kt / k_S0 = 5.2e-3,
+    # balance 0.40) are rejected (NaN: the spline skips them); found by guard G1
+    rej = pw > 1e-3; R[rej] = np.nan
+    return dict(kt=kt, seg=np.array(segs), br=br, R=R, power=pw, k=wv.k, rejected=int(rej.sum()))
 
 
 class RInterp3(RInterp2):
