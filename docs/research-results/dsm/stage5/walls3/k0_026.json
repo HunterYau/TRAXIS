@@ -1,0 +1,39 @@
+{
+ "test": "K0 (amendment 3): v3 operator with R = identity vs exact image fields; 60 points within 20 mm; limit 1e-6",
+ "bin": 26,
+ "f_kHz": 50.0,
+ "k": [
+  58.72707700910848,
+  267.8165249647956,
+  101.42918225751303
+ ],
+ "nT": 14,
+ "orders": [
+  0,
+  3,
+  12,
+  14
+ ],
+ "worst_by_class_and_order": {
+  "one-axis n=0": 5.384175936855887e-07,
+  "one-axis n=3": 2.6215720946729133e-06,
+  "one-axis n=12": 2.5340990665250366e-06,
+  "one-axis n=14": 2.500796335161382e-06,
+  "corner n=0": 5.326566927722823e-07,
+  "corner n=3": 2.1821346059913126e-06,
+  "corner n=12": 2.522956969270492e-06,
+  "corner n=14": 2.3261926987352613e-06
+ },
+ "worst": 2.6215720946729133e-06,
+ "passed": false,
+ "report_corner_G_vs_v2_spectral_coef_rel": 141231.05759795106,
+ "pairs": {
+  "B->B": {
+   "paths": 66
+  },
+  "A->B": {
+   "paths": 69
+  }
+ },
+ "t_s": 15.632226705551147
+}

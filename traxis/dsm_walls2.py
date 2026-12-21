@@ -246,9 +246,23 @@ class WallPaths2(dw.WallPaths):
             if self.guards:
                 # G2 at the receiver for the components still evanescent (decay from the anchor to the receiver point)
                 d = np.stack([np.cos(w['beta']), np.sin(w['beta'])], 1); kk = k[w['ti']]
-                for ku, cu, gu, rr in ((kk*d[:, 0], w['cx'], np.where(w['crx'], w['gx'], 1.), self.shift[0]),
-                                       (kk*d[:, 1], w['cy'], np.where(w['cry'], w['gy'], 1.), self.shift[1])):
+                src_total = getattr(self, '_g2_source_total', False)
+                if src_total:
+                    # (amendment 3) a component still anchored at the source (the source's own complex-angle spectrum, e.g.
+                    # the tangential component on the legs of a one-axis path) is checked through the total propagation
+                    # factor source -> receiver, |exp(i (ph + tr))| <= 1 + G2_TOL, not axis by axis: along a tangential
+                    # offset it may grow while the normal component decays (exact Weyl representation)
+                    tr = -kk*(d[:, 0]*self.shift[0]+d[:, 1]*self.shift[1]); tot = np.exp(np.clip(-(w['ph']+tr).imag, -700, 700))
+                    sa = (((np.abs(kk*d[:, 0].imag) > 1e-9*kk) & ~w['ancx']) | ((np.abs(kk*d[:, 1].imag) > 1e-9*kk) & ~w['ancy'])) & (w['amp'] != 0)
+                    if sa.any():
+                        self.stats['g2_total_max'] = max(self.stats.get('g2_total_max', 0.), float(tot[sa].max()))
+                        if (tot[sa] > 1+G2_TOL).any():
+                            q = np.flatnonzero(sa & (tot > 1+G2_TOL))[0]
+                            raise WallGuardError(f'G2 total growth {tot[q]:.6g} at the receiver on {pathinfo} wave {w["ti"]} alpha {alpha[q]:.6g}')
+                for ku, cu, gu, rr, anc in ((kk*d[:, 0], w['cx'], np.where(w['crx'], w['gx'], 1.), self.shift[0], w['ancx']),
+                                            (kk*d[:, 1], w['cy'], np.where(w['cry'], w['gy'], 1.), self.shift[1], w['ancy'])):
                     ev = (np.abs(ku.imag) > 1e-9*kk) & (w['amp'] != 0)
+                    if src_total: ev &= anc
                     if not ev.any(): continue
                     dec = np.exp(np.clip((-1j*ku*(rr-cu)).real, -700, 700))
                     self.stats['gain_max'] = max(self.stats.get('gain_max', 0.), float((gu*dec)[ev].max()))

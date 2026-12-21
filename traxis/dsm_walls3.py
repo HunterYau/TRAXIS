@@ -89,6 +89,7 @@ class WallPaths3(dw2.WallPaths2):
         self.corner_parts = corner_parts            # diagnostics: evaluate only some parts of the corner paths
         self._mode = None; self._rray = {}; self.ray_info = []; self._swcache = {}; self._sig_additive = True
         self._sig_conv_only = True     # order switches matter only for converting chains (type-preserving: order-free)
+        self._g2_source_total = True   # G2 at the receiver: total decay for source-anchored components (amendment 3)
 
     def _switches(self, xw, yw, k, lo, hi, n=4001):
         """As WallPaths2._switches (order switches of all chains on [lo, hi]), with all bisections done together and the

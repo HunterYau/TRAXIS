@@ -104,3 +104,32 @@ and K0 (R = identity) were completed.
   - **Limits:** worst envelope ≤ 1e-2 and worst phase ≤ 5e-3 periods.
   - Primary: variant main with `pi_mode='b_only'`.
   - Reported, not a pass: main + corr, no-wall (5.8a v2), and the error per burst frequency.
+
+## Addendum A (2026-12-21, after the first check runs; original results kept)
+1. **K0: the definition was wrong (original result: fail).**
+   - Original: worst relative field error 1.3e-6 to 7.8e-6 at all 6 bins, for one-axis and corner paths alike, against
+     the 1e-6 limit (docs/research-results/dsm/stage5/walls3/k0_<bin>.json, "passed": false).
+   - Cause: the test truncates the receiver expansion at order nT(bin). The exact field at 20 mm then contains orders
+     > nT, of size |J_{nT+1}(k_A0 × 20 mm)|. That floor is reached by the exact image solution itself: the exact
+     image coefficients truncated at nT give 7.8e-6 (bin 4), 2.6e-6 (26), 1.6e-6 (197), 4.2e-6 (341). These equal the
+     measured errors, so the test cannot pass at 1e-6 whatever the method.
+   - Fix (limit unchanged, 1e-6):
+     - K0a: the Graf image solution, with N = 60 orders, against the pointwise exact field.
+     - K0b: the v3 coefficients (orders ≤ nT) against the exact image coefficients, for every path, type and order
+       block.
+   - Prototype values (bins 4, 26, 197, 341): K0a ≤ 1.7e-12. K0b one-axis ≤ 4.2e-7 (block-relative, orders 9..nT);
+     the corner coefficients are the Graf coefficients themselves.
+   - Also found: at low frequency the v2 spectral corner integral with R = identity differs from the exact image
+     coefficients by up to 3e7 (relative to max|G|) in high-order near-field entries (|n − m| > kD). The retired corner
+     legs were inaccurate there as well.
+2. **G2: the definition was wrong for non-self pairs (original result: error).**
+   - Original: every A→B / B→A build at the 6 bins raised "G2 growth 1 at the receiver on |B type 0" (a one-axis
+     path, leg angle −0.2 + 1.7e-4 i).
+   - Cause: on the legs of a one-axis path the tangential component of the source's own complex-angle spectrum may
+     grow along a tangential source → receiver offset (0.15 m for A→B) while the normal component decays. This is the
+     exact Weyl representation (K0 exact), not a growing physical wave. B→B (no offset) never met this case.
+   - Fix (tolerance unchanged, 1e-6; flag `_g2_source_total`, used by WallPaths3): at the receiver, a source-anchored
+     complex component is checked through the total propagation factor |exp(i(ph + tr))| ≤ 1 + 1e-6. Edge-anchored
+     components are still checked axis by axis.
+   - Values: max total factor 0.99936 (A→B bins 4 and 341, B→A bin 4, B→B bin 4). Values are unchanged: B→B bin 4
+     rebuilt is bit-identical to the saved build at the same thread count.
