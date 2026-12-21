@@ -1,0 +1,615 @@
+{
+ "test": "5.10 negative controls on 5.7 (judged rows of 5.7): must clearly fail (worst >= 3 x limit and median row over the limit)",
+ "controls": {
+  "table x 1.1": {
+   "worst_envelope": 0.10072217048883438,
+   "worst_phase": 0.0011169203024377794,
+   "median_row_over_limit": 19.878602187720354,
+   "clearly_fails": true,
+   "rows": [
+    {
+     "case": "table x 1.1",
+     "rx": "R",
+     "fc_kHz": 50.0,
+     "envelope": 0.09984356933398676,
+     "phase_periods": 0.0002887844698696113,
+     "norm_dir": 0.028534407530751076,
+     "judged": false
+    },
+    {
+     "case": "table x 1.1",
+     "rx": "R",
+     "fc_kHz": 100.0,
+     "envelope": 0.09974095738695596,
+     "phase_periods": 0.0006772242637012798,
+     "norm_dir": 0.021987381196615856,
+     "judged": true
+    },
+    {
+     "case": "table x 1.1",
+     "rx": "R",
+     "fc_kHz": 150.0,
+     "envelope": 0.10035931525648441,
+     "phase_periods": 0.0004869955999757054,
+     "norm_dir": 0.0226624502911405,
+     "judged": true
+    },
+    {
+     "case": "table x 1.1",
+     "rx": "R",
+     "fc_kHz": 200.0,
+     "envelope": 0.09979556877847313,
+     "phase_periods": 0.0010045981020292164,
+     "norm_dir": 0.01944575231064913,
+     "judged": true
+    },
+    {
+     "case": "table x 1.1",
+     "rx": "R",
+     "fc_kHz": 250.0,
+     "envelope": 0.09931966811369362,
+     "phase_periods": 0.0010383029256723134,
+     "norm_dir": 0.01699469340518568,
+     "judged": true
+    },
+    {
+     "case": "table x 1.1",
+     "rx": "R",
+     "fc_kHz": 270.0,
+     "envelope": 0.09946635376350992,
+     "phase_periods": 0.000987368680226651,
+     "norm_dir": 0.015560606553197256,
+     "judged": true
+    },
+    {
+     "case": "table x 1.1",
+     "rx": "R",
+     "fc_kHz": 285.0,
+     "envelope": 0.09983563714529506,
+     "phase_periods": 0.001002995742135278,
+     "norm_dir": 0.014696766861445455,
+     "judged": true
+    },
+    {
+     "case": "table x 1.1",
+     "rx": "R",
+     "fc_kHz": 300.0,
+     "envelope": 0.100422744257172,
+     "phase_periods": 0.0011169203024377794,
+     "norm_dir": 0.013992145419875267,
+     "judged": true
+    },
+    {
+     "case": "table x 1.1",
+     "rx": "S",
+     "fc_kHz": 50.0,
+     "envelope": 0.10005647235354599,
+     "phase_periods": 0.00019220661989418993,
+     "norm_dir": 0.0561494978929934,
+     "judged": false
+    },
+    {
+     "case": "table x 1.1",
+     "rx": "S",
+     "fc_kHz": 100.0,
+     "envelope": 0.10072217048883438,
+     "phase_periods": 0.000413571025782954,
+     "norm_dir": 0.03849676343060443,
+     "judged": true
+    },
+    {
+     "case": "table x 1.1",
+     "rx": "S",
+     "fc_kHz": 150.0,
+     "envelope": 0.09887597807980532,
+     "phase_periods": 0.0006919339143345121,
+     "norm_dir": 0.038758429427176534,
+     "judged": true
+    },
+    {
+     "case": "table x 1.1",
+     "rx": "S",
+     "fc_kHz": 200.0,
+     "envelope": 0.0993013771997612,
+     "phase_periods": 0.0006610229852498548,
+     "norm_dir": 0.038532752061986225,
+     "judged": true
+    },
+    {
+     "case": "table x 1.1",
+     "rx": "S",
+     "fc_kHz": 250.0,
+     "envelope": 0.09858043419939733,
+     "phase_periods": 0.0006987232425213592,
+     "norm_dir": 0.030813395447129677,
+     "judged": true
+    },
+    {
+     "case": "table x 1.1",
+     "rx": "S",
+     "fc_kHz": 270.0,
+     "envelope": 0.09871856214330743,
+     "phase_periods": 0.0006966675428869062,
+     "norm_dir": 0.0275734292573536,
+     "judged": true
+    },
+    {
+     "case": "table x 1.1",
+     "rx": "S",
+     "fc_kHz": 285.0,
+     "envelope": 0.09904427581016974,
+     "phase_periods": 0.000681971813391649,
+     "norm_dir": 0.0275245014729626,
+     "judged": true
+    },
+    {
+     "case": "table x 1.1",
+     "rx": "S",
+     "fc_kHz": 300.0,
+     "envelope": 0.09926263812815984,
+     "phase_periods": 0.0007271576382580986,
+     "norm_dir": 0.028042113069566985,
+     "judged": true
+    }
+   ]
+  },
+  "table x (-1)": {
+   "worst_envelope": 0.004866326622134387,
+   "worst_phase": 0.4997098855287537,
+   "median_row_over_limit": 99.91678017968147,
+   "clearly_fails": true,
+   "rows": [
+    {
+     "case": "table x (-1)",
+     "rx": "R",
+     "fc_kHz": 50.0,
+     "envelope": 0.0008702301657509046,
+     "phase_periods": 0.49974347936893965,
+     "norm_dir": 0.028534407530751076,
+     "judged": false
+    },
+    {
+     "case": "table x (-1)",
+     "rx": "R",
+     "fc_kHz": 100.0,
+     "envelope": 0.004271902730425648,
+     "phase_periods": 0.49962026335430837,
+     "norm_dir": 0.021987381196615856,
+     "judged": true
+    },
+    {
+     "case": "table x (-1)",
+     "rx": "R",
+     "fc_kHz": 150.0,
+     "envelope": 0.0027121668978053225,
+     "phase_periods": 0.49966337030330593,
+     "norm_dir": 0.0226624502911405,
+     "judged": true
+    },
+    {
+     "case": "table x (-1)",
+     "rx": "R",
+     "fc_kHz": 200.0,
+     "envelope": 0.004866326622134387,
+     "phase_periods": 0.49937443802477205,
+     "norm_dir": 0.01944575231064913,
+     "judged": true
+    },
+    {
+     "case": "table x (-1)",
+     "rx": "R",
+     "fc_kHz": 250.0,
+     "envelope": 0.0041729472012152526,
+     "phase_periods": 0.4992798946633519,
+     "norm_dir": 0.01699469340518568,
+     "judged": true
+    },
+    {
+     "case": "table x (-1)",
+     "rx": "R",
+     "fc_kHz": 270.0,
+     "envelope": 0.0036976135678515516,
+     "phase_periods": 0.49929256778270675,
+     "norm_dir": 0.015560606553197256,
+     "judged": true
+    },
+    {
+     "case": "table x (-1)",
+     "rx": "R",
+     "fc_kHz": 285.0,
+     "envelope": 0.003979537221764825,
+     "phase_periods": 0.49929725597830127,
+     "norm_dir": 0.014696766861445455,
+     "judged": true
+    },
+    {
+     "case": "table x (-1)",
+     "rx": "R",
+     "fc_kHz": 300.0,
+     "envelope": 0.0046248897783897494,
+     "phase_periods": 0.499234924704649,
+     "norm_dir": 0.013992145419875267,
+     "judged": true
+    },
+    {
+     "case": "table x (-1)",
+     "rx": "S",
+     "fc_kHz": 50.0,
+     "envelope": 0.0008026072792154583,
+     "phase_periods": 0.49991410018052607,
+     "norm_dir": 0.0561494978929934,
+     "judged": false
+    },
+    {
+     "case": "table x (-1)",
+     "rx": "S",
+     "fc_kHz": 100.0,
+     "envelope": 0.0015284077472472312,
+     "phase_periods": 0.4997098855287537,
+     "norm_dir": 0.03849676343060443,
+     "judged": true
+    },
+    {
+     "case": "table x (-1)",
+     "rx": "S",
+     "fc_kHz": 150.0,
+     "envelope": 0.0033848164191143384,
+     "phase_periods": 0.499704517234276,
+     "norm_dir": 0.038758429427176534,
+     "judged": true
+    },
+    {
+     "case": "table x (-1)",
+     "rx": "S",
+     "fc_kHz": 200.0,
+     "envelope": 0.0036887632255307424,
+     "phase_periods": 0.49958545162741824,
+     "norm_dir": 0.038532752061986225,
+     "judged": true
+    },
+    {
+     "case": "table x (-1)",
+     "rx": "S",
+     "fc_kHz": 250.0,
+     "envelope": 0.0033720997351076843,
+     "phase_periods": 0.4995375510723721,
+     "norm_dir": 0.030813395447129677,
+     "judged": true
+    },
+    {
+     "case": "table x (-1)",
+     "rx": "S",
+     "fc_kHz": 270.0,
+     "envelope": 0.0029958237860663,
+     "phase_periods": 0.49958235016939645,
+     "norm_dir": 0.0275734292573536,
+     "judged": true
+    },
+    {
+     "case": "table x (-1)",
+     "rx": "S",
+     "fc_kHz": 285.0,
+     "envelope": 0.0029433271384315027,
+     "phase_periods": 0.4996304475112414,
+     "norm_dir": 0.0275245014729626,
+     "judged": true
+    },
+    {
+     "case": "table x (-1)",
+     "rx": "S",
+     "fc_kHz": 300.0,
+     "envelope": 0.003120927296258333,
+     "phase_periods": 0.4996486243271064,
+     "norm_dir": 0.028042113069566985,
+     "judged": true
+    }
+   ]
+  },
+  "defect shifted 10 mm (Cs)": {
+   "worst_envelope": 0.7229993237545739,
+   "worst_phase": 0.41185578682682594,
+   "median_row_over_limit": 116.69589532581523,
+   "clearly_fails": true,
+   "rows": [
+    {
+     "case": "defect shifted 10 mm (Cs)",
+     "rx": "R",
+     "fc_kHz": 50.0,
+     "envelope": 0.23956778641812868,
+     "phase_periods": 0.4765381326668937,
+     "norm_dir": 0.028534407530751076,
+     "judged": false
+    },
+    {
+     "case": "defect shifted 10 mm (Cs)",
+     "rx": "R",
+     "fc_kHz": 100.0,
+     "envelope": 0.5393709640795684,
+     "phase_periods": 0.2282088505084155,
+     "norm_dir": 0.021987381196615856,
+     "judged": true
+    },
+    {
+     "case": "defect shifted 10 mm (Cs)",
+     "rx": "R",
+     "fc_kHz": 150.0,
+     "envelope": 0.5996649218951379,
+     "phase_periods": 0.3219853745078435,
+     "norm_dir": 0.0226624502911405,
+     "judged": true
+    },
+    {
+     "case": "defect shifted 10 mm (Cs)",
+     "rx": "R",
+     "fc_kHz": 200.0,
+     "envelope": 0.5619152744216713,
+     "phase_periods": 0.290139852398777,
+     "norm_dir": 0.01944575231064913,
+     "judged": true
+    },
+    {
+     "case": "defect shifted 10 mm (Cs)",
+     "rx": "R",
+     "fc_kHz": 250.0,
+     "envelope": 0.5626784388812596,
+     "phase_periods": 0.35649117551140974,
+     "norm_dir": 0.01699469340518568,
+     "judged": true
+    },
+    {
+     "case": "defect shifted 10 mm (Cs)",
+     "rx": "R",
+     "fc_kHz": 270.0,
+     "envelope": 0.5252202940833418,
+     "phase_periods": 0.38639777732787817,
+     "norm_dir": 0.015560606553197256,
+     "judged": true
+    },
+    {
+     "case": "defect shifted 10 mm (Cs)",
+     "rx": "R",
+     "fc_kHz": 285.0,
+     "envelope": 0.5773136717204448,
+     "phase_periods": 0.4082736256852731,
+     "norm_dir": 0.014696766861445455,
+     "judged": true
+    },
+    {
+     "case": "defect shifted 10 mm (Cs)",
+     "rx": "R",
+     "fc_kHz": 300.0,
+     "envelope": 0.6350345014317031,
+     "phase_periods": 0.4080088781227406,
+     "norm_dir": 0.013992145419875267,
+     "judged": true
+    },
+    {
+     "case": "defect shifted 10 mm (Cs)",
+     "rx": "S",
+     "fc_kHz": 50.0,
+     "envelope": 0.4228326319575139,
+     "phase_periods": 0.40160071205752546,
+     "norm_dir": 0.0561494978929934,
+     "judged": false
+    },
+    {
+     "case": "defect shifted 10 mm (Cs)",
+     "rx": "S",
+     "fc_kHz": 100.0,
+     "envelope": 0.33396468794019607,
+     "phase_periods": 0.3499217418389435,
+     "norm_dir": 0.03849676343060443,
+     "judged": true
+    },
+    {
+     "case": "defect shifted 10 mm (Cs)",
+     "rx": "S",
+     "fc_kHz": 150.0,
+     "envelope": 0.28824148484086215,
+     "phase_periods": 0.15220675771359934,
+     "norm_dir": 0.038758429427176534,
+     "judged": true
+    },
+    {
+     "case": "defect shifted 10 mm (Cs)",
+     "rx": "S",
+     "fc_kHz": 200.0,
+     "envelope": 0.5900847096060188,
+     "phase_periods": 0.21587713698940397,
+     "norm_dir": 0.038532752061986225,
+     "judged": true
+    },
+    {
+     "case": "defect shifted 10 mm (Cs)",
+     "rx": "S",
+     "fc_kHz": 250.0,
+     "envelope": 0.5896452815377076,
+     "phase_periods": 0.2545572197508013,
+     "norm_dir": 0.030813395447129677,
+     "judged": true
+    },
+    {
+     "case": "defect shifted 10 mm (Cs)",
+     "rx": "S",
+     "fc_kHz": 270.0,
+     "envelope": 0.706940862106499,
+     "phase_periods": 0.31012184213682253,
+     "norm_dir": 0.0275734292573536,
+     "judged": true
+    },
+    {
+     "case": "defect shifted 10 mm (Cs)",
+     "rx": "S",
+     "fc_kHz": 285.0,
+     "envelope": 0.7229993237545739,
+     "phase_periods": 0.3743544306892247,
+     "norm_dir": 0.0275245014729626,
+     "judged": true
+    },
+    {
+     "case": "defect shifted 10 mm (Cs)",
+     "rx": "S",
+     "fc_kHz": 300.0,
+     "envelope": 0.6737445007816979,
+     "phase_periods": 0.41185578682682594,
+     "norm_dir": 0.028042113069566985,
+     "judged": true
+    }
+   ]
+  },
+  "wrong transmitter (R incident map)": {
+   "worst_envelope": 1.9590047129615864,
+   "worst_phase": 0.3817599243621911,
+   "median_row_over_limit": 168.3307079161512,
+   "clearly_fails": true,
+   "rows": [
+    {
+     "case": "wrong transmitter (R incident map)",
+     "rx": "R",
+     "fc_kHz": 50.0,
+     "envelope": 0.5914332255858269,
+     "phase_periods": 0.4391231780495781,
+     "norm_dir": 0.028534407530751076,
+     "judged": false
+    },
+    {
+     "case": "wrong transmitter (R incident map)",
+     "rx": "R",
+     "fc_kHz": 100.0,
+     "envelope": 1.1406359571771723,
+     "phase_periods": 0.3489293642924595,
+     "norm_dir": 0.021987381196615856,
+     "judged": true
+    },
+    {
+     "case": "wrong transmitter (R incident map)",
+     "rx": "R",
+     "fc_kHz": 150.0,
+     "envelope": 0.851746453148889,
+     "phase_periods": 0.1726879146532251,
+     "norm_dir": 0.0226624502911405,
+     "judged": true
+    },
+    {
+     "case": "wrong transmitter (R incident map)",
+     "rx": "R",
+     "fc_kHz": 200.0,
+     "envelope": 1.4758082152194838,
+     "phase_periods": 0.36230150726258564,
+     "norm_dir": 0.01944575231064913,
+     "judged": true
+    },
+    {
+     "case": "wrong transmitter (R incident map)",
+     "rx": "R",
+     "fc_kHz": 250.0,
+     "envelope": 0.8411641028733511,
+     "phase_periods": 0.3652359007115752,
+     "norm_dir": 0.01699469340518568,
+     "judged": true
+    },
+    {
+     "case": "wrong transmitter (R incident map)",
+     "rx": "R",
+     "fc_kHz": 270.0,
+     "envelope": 1.2210823506814792,
+     "phase_periods": 0.37372490067762365,
+     "norm_dir": 0.015560606553197256,
+     "judged": true
+    },
+    {
+     "case": "wrong transmitter (R incident map)",
+     "rx": "R",
+     "fc_kHz": 285.0,
+     "envelope": 1.620400271914011,
+     "phase_periods": 0.3780195332616409,
+     "norm_dir": 0.014696766861445455,
+     "judged": true
+    },
+    {
+     "case": "wrong transmitter (R incident map)",
+     "rx": "R",
+     "fc_kHz": 300.0,
+     "envelope": 1.9590047129615864,
+     "phase_periods": 0.3817599243621911,
+     "norm_dir": 0.013992145419875267,
+     "judged": true
+    },
+    {
+     "case": "wrong transmitter (R incident map)",
+     "rx": "S",
+     "fc_kHz": 50.0,
+     "envelope": 0.5769020702864466,
+     "phase_periods": 0.4465817419710931,
+     "norm_dir": 0.0561494978929934,
+     "judged": false
+    },
+    {
+     "case": "wrong transmitter (R incident map)",
+     "rx": "S",
+     "fc_kHz": 100.0,
+     "envelope": 0.5684666879308453,
+     "phase_periods": 0.12679550980921322,
+     "norm_dir": 0.03849676343060443,
+     "judged": true
+    },
+    {
+     "case": "wrong transmitter (R incident map)",
+     "rx": "S",
+     "fc_kHz": 150.0,
+     "envelope": 0.6406719850594033,
+     "phase_periods": 0.2659039305297399,
+     "norm_dir": 0.038758429427176534,
+     "judged": true
+    },
+    {
+     "case": "wrong transmitter (R incident map)",
+     "rx": "S",
+     "fc_kHz": 200.0,
+     "envelope": 0.7003182016864135,
+     "phase_periods": 0.30278260012931835,
+     "norm_dir": 0.038532752061986225,
+     "judged": true
+    },
+    {
+     "case": "wrong transmitter (R incident map)",
+     "rx": "S",
+     "fc_kHz": 250.0,
+     "envelope": 0.7113988524592664,
+     "phase_periods": 0.2310898617844715,
+     "norm_dir": 0.030813395447129677,
+     "judged": true
+    },
+    {
+     "case": "wrong transmitter (R incident map)",
+     "rx": "S",
+     "fc_kHz": 270.0,
+     "envelope": 0.7505671595411022,
+     "phase_periods": 0.2345130020198105,
+     "norm_dir": 0.0275734292573536,
+     "judged": true
+    },
+    {
+     "case": "wrong transmitter (R incident map)",
+     "rx": "S",
+     "fc_kHz": 285.0,
+     "envelope": 0.800489956412229,
+     "phase_periods": 0.25778804257775356,
+     "norm_dir": 0.0275245014729626,
+     "judged": true
+    },
+    {
+     "case": "wrong transmitter (R incident map)",
+     "rx": "S",
+     "fc_kHz": 300.0,
+     "envelope": 0.8421429762881609,
+     "phase_periods": 0.2840567369247152,
+     "norm_dir": 0.028042113069566985,
+     "judged": true
+    }
+   ]
+  }
+ },
+ "all_clearly_fail": true,
+ "STOP": false
+}

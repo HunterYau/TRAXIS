@@ -60,9 +60,25 @@ def group_samples(run, name, *, charge=False):
 
 
 # ------------------------------------------------------------------------------------------------------------ fits
+# Method v2 (docs/dsm-stage5-amendment1.md): None = v1 (sharp split, sharp record end); dict(ramp=Delta, end=t_window) =
+# cos^2 split ramps of half-width Delta around t_split and a cos^2 taper from t_window to the record end. Set by the drivers.
+MAP_V2 = None
+
+
 def _fit_tag(run, name, charge, t_split, transform):
     tagx = f"{Path(run['dir']).name}_{name}_{'Q' if charge else 'V'}_{'all' if t_split is None else f'{t_split*1e6:g}us'}"
+    if MAP_V2 is not None: tagx += f"_v2r{MAP_V2['ramp']*1e6:g}e{MAP_V2['end']*1e6:g}"
     return tagx+('' if transform is None else f"_{transform[2]}")
+
+
+def map_windows(t, t_split, T_rec):
+    """(w_early, w_late) or (w_all,) on the map sample times (v1: sharp; v2: smooth)."""
+    if MAP_V2 is None:
+        return (np.ones_like(t),) if t_split is None else ((t < t_split).astype(float), (t >= t_split).astype(float))
+    e0 = MAP_V2['end']; we = np.ones_like(t); m = t > e0; we[m] = np.cos(.5*np.pi*np.clip((t[m]-e0)/(T_rec-e0), 0, 1))**2
+    if t_split is None: return (we,)
+    d = MAP_V2['ramp']; wE = np.ones_like(t); m = t > t_split-d; wE[m] = np.cos(.5*np.pi*np.clip((t[m]-t_split+d)/(2*d), 0, 1))**2
+    return (wE*we, (1-wE)*we)
 
 
 def fit_position(run, name, centre, *, charge=False, t_split=None, transform=None, bins=BINS, pc=None, cache=True, log=None):
@@ -89,7 +105,11 @@ def fit_positions(items, name, centre, *, t_split=None, transform=None, bins=BIN
             vx, vy = y[:, :nn].copy(), y[:, nn:2*nn].copy(); y[:, :nn] = R[0, 0]*vx+R[0, 1]*vy; y[:, nn:2*nn] = R[1, 0]*vx+R[1, 1]*vy
         if pts0 is None: pts0 = pts
         elif pts.shape != pts0.shape or not np.allclose(pts, pts0, rtol=0, atol=1e-9): raise ValueError('batched fits need the same map nodes')
-        parts = dmm.map_spectrum(y, run['map_meta'], bins, t_split=t_split); parts = parts if isinstance(parts, tuple) else (parts,)
+        if MAP_V2 is None:
+            parts = dmm.map_spectrum(y, run['map_meta'], bins, t_split=t_split); parts = parts if isinstance(parts, tuple) else (parts,)
+        else:
+            mm = run['map_meta']; ts = (np.arange(len(y))+1)*mm['decimation']*mm['dt_s']
+            parts = tuple(dmm.map_spectrum(y*w[:, None], mm, bins) for w in map_windows(ts, t_split, len(run['volt'])*run['dt']))
         Ys.append(np.stack(parts, axis=-1)); wraps.append(wrap); del y              # (bins, 3 nn, parts)
     pts = pts0; xy = pts[:, :2]-np.asarray(centre, float); zi = np.where(pts[:, 2] > 1e-3, -1, 0); rmax = float(np.hypot(xy[:, 0], xy[:, 1]).max())
     P = Ys[0].shape[-1]; Y = np.concatenate(Ys, axis=-1); nb = len(bins); fam = {'c': 0, 's': 1}

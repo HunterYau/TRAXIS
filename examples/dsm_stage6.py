@@ -25,6 +25,7 @@ OPS = [(np.eye(2), (0, 0)), (np.array([[0, 1], [1, 0]]), (0, 0)), (np.array([[-1
 
 
 def jdump(name, obj):
+    if da.MAP_V2 is not None: name = name.replace('.json', '_v2.json')
     RES.mkdir(parents=True, exist_ok=True)
     (RES/name).write_text(json.dumps(obj, indent=1, default=lambda o: o.tolist() if hasattr(o, 'tolist') else str(o)))
 
@@ -150,6 +151,7 @@ def prefit():
 
 if __name__ == '__main__':
     t0 = time.time(); a = sys.argv[1]
+    if '--v2' in sys.argv: da.MAP_V2 = dict(ramp=25e-6, end=WIN); T_SPLIT = 225e-6     # docs/dsm-stage5-amendment1.md
     fns = dict(healthy=healthy, prefit=prefit, case1=lambda: case(1), case2=lambda: case(2), case3=lambda: case(3))
     for k in (fns if a == 'all' else [a]): print('==', k, flush=True); fns[k]()
     print(f'{time.time()-t0:.0f} s')

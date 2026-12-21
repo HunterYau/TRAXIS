@@ -1,6 +1,6 @@
 # DSM Stage 5, amendment 1: method v2 (smooth map time windows)
 
-Written 2026-12-20 18:40, after the v1 abs-plate results (commit 0c5dfe5) and before any v2 computation. No limit changes.
+Written 2026-12-20 about 18:25 (an earlier version of this line said 18:40 by mistake), after the v1 abs-plate results (commit 0c5dfe5) and before any v2 computation. No limit changes.
 
 ## What v1 showed
 | test | v1 result | limit | verdict |

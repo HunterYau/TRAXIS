@@ -18,6 +18,7 @@ JUDGED = (100e3, 150e3, 200e3, 250e3, 270e3, 285e3, 300e3); ENV_LIM, PH_LIM = 5e
 
 
 def jdump(name, obj):
+    if da.MAP_V2 is not None: name = name.replace('.json', '_v2.json')
     RES.mkdir(parents=True, exist_ok=True)
     (RES/name).write_text(json.dumps(obj, indent=1, default=lambda o: o.tolist() if hasattr(o, 'tolist') else str(o)))
 
@@ -94,11 +95,15 @@ def asm_bursts(y, dt):
     return da.bursts_of(y, dt, dc.BURSTS)
 
 
-def t54b():
+def t54b(key='y'):
+    """key 'y' (protocol definition): V_b^sc(a) q_b vs V_a^sc(b) q_a. key 'main' (definition fix, recorded): the pure
+    scattered transfer P(b^(a), g_b) q_b vs P(b^(b), g_a) q_a. V^sc contains -V_b^h(a) (*) P(b^(a), g_a), which depends on
+    the transmitter's own scattered charge; that term is not symmetric in a <-> b in exact physics either (only the
+    charge-to-open-voltage transfer H^sc_ba = H^sc_ab is), so the protocol quantity is not a reciprocity test."""
     R = runs(); rows = []
     for a, b in (('T', 'R'), ('T', 'S'), ('R', 'S')):
         oa, dt, n = assembled(a, [b], R=R); ob, _, _ = assembled(b, [a], R=R)
-        y1 = causal(oa[b]['y'], qseq(R[b]), n); y2 = causal(ob[a]['y'], qseq(R[a]), n)
+        y1 = causal(oa[b][key], qseq(R[b]), n); y2 = causal(ob[a][key], qseq(R[a]), n)
         B1, B2 = asm_bursts(y1, dt), asm_bursts(y2, dt)
         for fc in dc.BURSTS: rows.append(dict(pair=f'{a}{b}', fc_kHz=fc/1e3, **dc.metrics(B1[fc], B2[fc], dt, fc, WIN)))
     # judged as in 5.7: rows whose reference norm is >= 1 % of the larger of the pairs with the same burst
@@ -109,7 +114,8 @@ def t54b():
     we = max(r['envelope'] for r in J); wp = max(r['phase_periods'] for r in J)
     res = dict(test='5.4b assembled reciprocity: scattered charge products T->R vs R->T etc., abs plate, assembled route, window 0-200 us',
                limit=dict(envelope=1e-2, phase_periods=5e-3), worst_envelope=we, worst_phase=wp, passed=we <= 1e-2 and wp <= 5e-3, rows=rows)
-    jdump('t54b.json', res); print({k: v for k, v in res.items() if k != 'rows'}); return res
+    if key != 'y': res['test'] += ' [DEFINITION FIX: pure scattered transfer P(b, g_m) q_m; see docstring]'
+    jdump('t54b.json' if key == 'y' else 't54b_fixdef.json', res); print({k: v for k, v in res.items() if k != 'rows'}); return res
 
 
 # ------------------------------------------------------------------------------------------------------------ 5.5
@@ -191,6 +197,7 @@ def t510():
 
 if __name__ == '__main__':
     t0 = time.time(); a = sys.argv[1]
-    fns = dict(prefit=prefit, t53=t53, t54a=t54a, t54b=t54b, t55=t55, t56b=t56b, t57=t57, t510=t510)
+    if '--v2' in sys.argv: da.MAP_V2 = dict(ramp=25e-6, end=WIN)                     # docs/dsm-stage5-amendment1.md
+    fns = dict(t54b_fix=lambda: t54b('main'), prefit=prefit, t53=t53, t54a=t54a, t54b=t54b, t55=t55, t56b=t56b, t57=t57, t510=t510)
     for k in (fns if a == 'all' else [a]): print('==', k, flush=True); fns[k]()
     print(f'{time.time()-t0:.0f} s')

@@ -14,11 +14,12 @@ import numpy as np
 from examples import dsm_assemble as da, dsm_assemble_walls as aw, dsm_compare as dc
 
 RES = Path('docs/research-results/dsm/stage5'); RUNS = Path('outputs/dsm/stage5')
-CENTRE = {'A': (.115, .140), 'B': (.265, .140), 'Bs': (.275, .140)}; WIN = 250e-6; T_SPLIT = 125e-6
+CENTRE = {"A": (.115, .140), "B": (.265, .140), "Bs": (.275, .140)}; WIN = 250e-6; T_SPLIT = 125e-6   # v2: 150e-6 (amendment 1)
 ENV_LIM, PH_LIM = 1e-2, 5e-3
 
 
 def jdump(name, obj):
+    if da.MAP_V2 is not None: name = name.replace('.json', '_v2.json')
     RES.mkdir(parents=True, exist_ok=True)
     (RES/name).write_text(json.dumps(obj, indent=1, default=lambda o: o.tolist() if hasattr(o, 'tolist') else str(o)))
 
@@ -114,6 +115,7 @@ def checks():
 
 if __name__ == '__main__':
     t0 = time.time(); a = sys.argv[1]
+    if '--v2' in sys.argv: da.MAP_V2 = dict(ramp=25e-6, end=WIN); T_SPLIT = 150e-6     # docs/dsm-stage5-amendment1.md
     fns = dict(checks=checks, t58a=t58a, t58b=t58b, t59=t59, t510=t510)
     for k in (fns if a == 'all' else [a]): print('==', k, flush=True); fns[k]()
     print(f'{time.time()-t0:.0f} s')
