@@ -1,0 +1,51 @@
+{
+ "test": "K0: WallPaths2 vs exact image solutions, R = identity, k = (150, 400, 260) rad/m, |image - rec| <= 1 m, orders 0c, 3c, 12c, 60 points within 20 mm",
+ "results": [
+  {
+   "src": [
+    0.265,
+    0.14
+   ],
+   "rec": [
+    0.265,
+    0.14
+   ],
+   "paths": 31,
+   "worst": {
+    "one-axis": 7.340827109949392e-09,
+    "corner": 5.3526206498871736e-05
+   },
+   "stats": {
+    "e1_dropped": 0,
+    "g1_max": 0.0,
+    "g2_max": 0.0,
+    "gain_max": 0.0,
+    "switches": 780
+   }
+  },
+  {
+   "src": [
+    0.115,
+    0.14
+   ],
+   "rec": [
+    0.265,
+    0.14
+   ],
+   "paths": 28,
+   "worst": {
+    "one-axis": 1.2147499736016865e-09,
+    "corner": 3.591216518627841e-05
+   },
+   "stats": {
+    "e1_dropped": 0,
+    "g1_max": 0.0,
+    "g2_max": 0.0,
+    "gain_max": 0.0,
+    "switches": 636
+   }
+  }
+ ],
+ "worst": 5.3526206498871736e-05,
+ "t_s": 87.31300067901611
+}
