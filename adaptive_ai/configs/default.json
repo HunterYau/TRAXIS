@@ -33,6 +33,6 @@
     "mismatch_test": {"healthy": 0, "one": 4, "two": 4, "three": 4}
   },
   "option_test": {"active_layouts": 16384, "active_layouts_early": 65536, "early_until": 8, "noise_draws": 4},
-  "rule": {"zone_mm": 30.0, "novelty": 1.0, "frequency_similarity_khz": 60.0, "reference_defect_mm": [20.0, 1.25]},
+  "rule": {"zone_mm": 30.0, "look_mm": 70.0, "focus": 4.0, "novelty_power": 2.0, "novelty": 4.0, "frequency_similarity_khz": 60.0, "reference_defect_mm": [20.0, 1.25]},
   "limits": {"rss_mib": 2500, "free_ram_mib": 3072, "vram_mib": 4096, "free_vram_mib": 1024, "gpu_seconds": 7200, "other_gpu_mib": 700, "threads": 2}
 }

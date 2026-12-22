@@ -1,0 +1,32 @@
+{
+ "build_list_s": 1.3,
+ "layouts": 2000001,
+ "list_vram_mib": 415,
+ "update_one_scan": 2.65,
+ "maps_16_scans": 24.82,
+ "strict_score_16_scans_cpu": 4.49,
+ "rule_16_scans": 0.29,
+ "atom_sums_once_per_plate": 2.27,
+ "test_all_options_4096_layouts": 29.99,
+ "error_4096": {
+  "largest": 9e-05,
+  "spread_of_true": 0.02207,
+  "correlation": 1.0
+ },
+ "test_all_options_16384_layouts": 34.84,
+ "error_16384": {
+  "largest": 0.0,
+  "spread_of_true": 0.02057,
+  "correlation": 1.0
+ },
+ "test_all_options_65536_layouts": 53.72,
+ "error_65536": {
+  "largest": 0.0,
+  "spread_of_true": 0.02571,
+  "correlation": 1.0
+ },
+ "peak_rss_mib": 1589,
+ "peak_vram_allocated_mib": 1325,
+ "peak_vram_with_context_mib": 2084,
+ "gpu_seconds": 3.9
+}

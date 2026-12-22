@@ -10,12 +10,17 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from .methods import unsure
+from .methods import some_left, unsure
 from .rule import choose, rule_score
 
 IMAGE = ('probability', 'probability_max', 'loss', 'unsure', 'unsure_max', 'coverage', 'signal_energy', 'sensors')
 FACTS = ('rule', 'overlap', 'overlap_max', 'new_angle', 'reverse_done', 'pair_done', 'zone_unsure', 'zone_probability', 'zone_unsure_max', 'zone_probability_max', 'sensitivity', 'length')
 GLOBAL = ('count', 'log_count', 'defect_area', 'highest_probability', 'mean_unsure', 'area_over_half', 'missing_sensors')
+
+
+def standardize(rule, ok):
+    """Rule score as a ranking inside one scan: mean 0, spread 1 over the options that are left."""
+    n = ok.sum(1, keepdim=True).clamp_min(1); m = torch.where(ok, rule, 0.).sum(1, keepdim=True)/n; sd = (torch.where(ok, (rule-m).square(), 0.).sum(1, keepdim=True)/n).sqrt().clamp_min(1e-3); return ((rule-m)/sd).clamp(-6, 6)
 
 
 class Inputs:
@@ -33,7 +38,7 @@ class Inputs:
         energy = (v.recordings.square().sum(-1).sqrt()*acq); epair = torch.zeros(b, npair, device=p.device).index_add_(1, g.pair, energy); cov = (pair @ self.zone_u).reshape(b, 64, 64); en = (epair @ self.zone_u).reshape(b, 64, 64)/(cov+1)
         sens = ((~v.missing_sensors).float() @ self.spots.reshape(len(self.spots), -1)).reshape(b, 64, 64)
         img = torch.stack([mean(p), peak(p), mean(v.maps['loss'])/1.5, u, peak(u_full), torch.log1p(cov)/2, en*3, sens], 1)
-        rule = rule_score(g, u, v.acquired); ok = v.remaining; n = ok.sum(1, keepdim=True).clamp_min(1); m = torch.where(ok, rule, 0.).sum(1, keepdim=True)/n; sd = (torch.where(ok, (rule-m).square(), 0.).sum(1, keepdim=True)/n).sqrt().clamp_min(1e-3); z = ((rule-m)/sd).clamp(-4, 4)
+        rule = rule_score(g, u, v.acquired); ok = v.remaining; z = standardize(rule, ok)
         done = past > 0; over = past @ g.overlap; omax = torch.where(done[:, None], g.overlap[None], 0.).amax(2); pd = pair > 0; new = torch.where(pd[:, None], (g.angle+1-g.pair_overlap)[None], torch.ones((), device=p.device)).amin(2).clamp(max=1)
         flat_u, flat_p = u_full.reshape(b, -1), p.reshape(b, -1); zu, zp = flat_u @ self.zone_f.T, flat_p @ self.zone_f.T
         zum = torch.stack([(flat_u*q).amax(1) for q in self.zone_peak], 1); zpm = torch.stack([(flat_p*q).amax(1) for q in self.zone_peak], 1); P = g.pair; U = g.und
@@ -92,7 +97,7 @@ class Selector:
 
     def __call__(self, view):
         if self.start and view.count < self.start.length: return self.start(view)
-        x, s, _ = self.scores(view); odd = unusual(x, self.limits) if self.fallback else torch.zeros(len(s), dtype=torch.bool, device=s.device)
+        some_left(view); x, s, _ = self.scores(view); odd = unusual(x, self.limits) if self.fallback else torch.zeros(len(s), dtype=torch.bool, device=s.device)
         pick = torch.where(odd, choose(x['rule'], view.remaining, self.geo.tie), choose(s, view.remaining, self.geo.tie))
         for i in torch.nonzero(odd).flatten().tolist():
             if self.log: self.log[i].append(view.count)

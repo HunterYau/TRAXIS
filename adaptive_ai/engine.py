@@ -60,6 +60,8 @@ FACTS = ('found', 'missed', 'false', 'location_mm', 'diameter_mm', 'depth_mm', '
 def run(cfg, bank, plates, truths, draws, policy, steps, counts, available=None, missing=None, change=None, guard=None, offline=None, hook=None):
     """One batch of scans with one policy. Returns errors [B, counts, 7], facts [B, counts, 7], targets met [B, counts], options [B, steps].
 
+    Put scans with the same missing sensors in one batch: when one runs out of options, the batch ends.
+
     policy(view) -> options. offline(scans) -> options is only for the oracle. hook(scans) runs before each choice."""
     b = len(plates); opt = bank.opt; hidden = np.stack([recordings(cfg, opt, p, k) for p, k in zip(plates, draws)]); s = Scans(bank, plates, hidden, available, missing)
     err = np.full((b, len(counts), 7), np.nan, np.float32); fact = np.full_like(err, np.nan); ok = np.zeros((b, len(counts)), bool); chosen = np.full((b, steps), -1, np.int16)
@@ -71,7 +73,9 @@ def run(cfg, bank, plates, truths, draws, policy, steps, counts, available=None,
             for i, (e, f, g) in enumerate(score_maps(cfg, s.maps(), truths)): err[i, j] = [e[t] for t in TERMS]; fact[i, j] = [f[t] for t in FACTS]; ok[i, j] = g
         if hook: hook(s)
         if k == steps: break
-        pick = offline(s) if offline else policy(s.view(getattr(policy, 'needs_maps', True), change)); pick = [int(v) for v in pick]; chosen[:, k] = pick; s.acquire(pick)
+        try: pick = offline(s) if offline else policy(s.view(getattr(policy, 'needs_maps', True), change))
+        except LookupError: break                    # no option left: later counts stay empty (NaN) and are reported as unavailable
+        pick = [int(v) for v in pick]; chosen[:, k] = pick; s.acquire(pick)
     return dict(errors=err, facts=fact, met=ok, options=chosen)
 
 

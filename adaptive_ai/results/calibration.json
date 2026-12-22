@@ -1,0 +1,226 @@
+{
+ "layouts": 4000001,
+ "allowance": [
+  {
+   "extra_noise": 0.02,
+   "counts": [
+    2,
+    5,
+    8,
+    12,
+    16,
+    20,
+    25,
+    30
+   ],
+   "damaged_score": [
+    0.092,
+    0.142,
+    0.267,
+    0.371,
+    0.349,
+    0.373,
+    0.448,
+    0.451
+   ],
+   "mean": 0.3119,
+   "map_error": 0.8264,
+   "effective_layouts": [
+    5901.7,
+    90.3,
+    16.0,
+    5.6,
+    2.3,
+    2.1,
+    1.8,
+    1.1
+   ]
+  },
+  {
+   "extra_noise": 0.035,
+   "counts": [
+    2,
+    5,
+    8,
+    12,
+    16,
+    20,
+    25,
+    30
+   ],
+   "damaged_score": [
+    0.083,
+    0.123,
+    0.254,
+    0.365,
+    0.357,
+    0.372,
+    0.452,
+    0.472
+   ],
+   "mean": 0.3097,
+   "map_error": 0.804,
+   "effective_layouts": [
+    7482.5,
+    224.4,
+    37.8,
+    6.8,
+    2.9,
+    2.8,
+    2.8,
+    1.2
+   ]
+  },
+  {
+   "extra_noise": 0.05,
+   "counts": [
+    2,
+    5,
+    8,
+    12,
+    16,
+    20,
+    25,
+    30
+   ],
+   "damaged_score": [
+    0.082,
+    0.116,
+    0.218,
+    0.34,
+    0.363,
+    0.385,
+    0.439,
+    0.449
+   ],
+   "mean": 0.2989,
+   "map_error": 0.7781,
+   "effective_layouts": [
+    8366.0,
+    607.9,
+    107.5,
+    9.7,
+    3.8,
+    3.8,
+    3.5,
+    1.5
+   ]
+  }
+ ],
+ "option_checks": [
+  {
+   "after": 0,
+   "spread": 0.0226,
+   "error": {
+    "16384": 0.00742,
+    "65536": 0.0038,
+    "200000": 0.00236
+   },
+   "draws": {
+    "2": {
+     "rank_agreement": 0.71,
+     "share_of_best_gain_kept": 0.69
+    },
+    "4": {
+     "rank_agreement": 0.8,
+     "share_of_best_gain_kept": 0.87
+    }
+   }
+  },
+  {
+   "after": 1,
+   "spread": 0.0404,
+   "error": {
+    "16384": 0.00533,
+    "65536": 0.00271,
+    "200000": 0.00073
+   },
+   "draws": {
+    "2": {
+     "rank_agreement": 0.88,
+     "share_of_best_gain_kept": 0.9
+    },
+    "4": {
+     "rank_agreement": 0.85,
+     "share_of_best_gain_kept": 0.91
+    }
+   }
+  },
+  {
+   "after": 2,
+   "spread": 0.0541,
+   "error": {
+    "16384": 0.00296,
+    "65536": 0.00156,
+    "200000": 0.00037
+   },
+   "draws": {
+    "2": {
+     "rank_agreement": 0.75,
+     "share_of_best_gain_kept": 0.91
+    },
+    "4": {
+     "rank_agreement": 0.88,
+     "share_of_best_gain_kept": 0.95
+    }
+   }
+  },
+  {
+   "after": 4,
+   "spread": 0.0351,
+   "error": {
+    "16384": 0.00077,
+    "65536": 0.0001,
+    "200000": 1e-05
+   },
+   "draws": {
+    "2": {
+     "rank_agreement": 0.75,
+     "share_of_best_gain_kept": 0.92
+    },
+    "4": {
+     "rank_agreement": 0.8,
+     "share_of_best_gain_kept": 0.86
+    }
+   }
+  },
+  {
+   "after": 8,
+   "spread": 0.0565,
+   "error": {
+    "16384": 1e-05,
+    "65536": 0.0,
+    "200000": 0.0
+   },
+   "draws": {
+    "2": {
+     "rank_agreement": 0.41,
+     "share_of_best_gain_kept": 0.69
+    },
+    "4": {
+     "rank_agreement": 0.57,
+     "share_of_best_gain_kept": 0.78
+    }
+   }
+  },
+  {
+   "after": 20,
+   "spread": 0.059,
+   "error": {
+    "16384": 0.0,
+    "65536": 0.0,
+    "200000": 0.0
+   },
+   "draws": {
+    "2": {
+     "rank_agreement": 0.46,
+     "share_of_best_gain_kept": 0.76
+    },
+    "4": {
+     "rank_agreement": 0.61,
+     "share_of_best_gain_kept": 0.78
+    }
+   }
+  }
+ ]
+}

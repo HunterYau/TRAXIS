@@ -15,6 +15,10 @@ def unsure(maps, size=64):
     return torch.nn.functional.avg_pool2d(u[:, None], k)[:, 0]
 
 
+def some_left(view):
+    if not view.remaining.any(1).all(): raise LookupError('no option left')
+
+
 class FixedList:
     """Fixed order without reverses. slots: one list per position; the first entry is the choice, the rest are backups.
     If missing sensors use up the list, it continues in one fixed shuffled order."""
@@ -57,7 +61,7 @@ class Rule:
 
     def __call__(self, view):
         if self.start and view.count < self.start.length: return self.start(view)
-        return choose(rule_score(self.geo, unsure(view.maps), view.acquired), view.remaining, self.geo.tie).tolist()
+        some_left(view); return choose(rule_score(self.geo, unsure(view.maps), view.acquired), view.remaining, self.geo.tie).tolist()
 
 
 class Oracle:
@@ -67,6 +71,7 @@ class Oracle:
 
     def __call__(self, scans):
         pick = []
+        if not (scans.allowed & ~scans.acquired).any(1).all(): raise LookupError('no option left')
         for i, p in enumerate(scans.plates):
             if p.id not in self.cache: self.cache[p.id] = self.smooth[i].sums_of_atoms(scans.bank)
             g, _ = self.t.improvements(scans.logw[i], self.cache[p.id], self.smooth[i], scans._hidden[i][None], scans.count)

@@ -134,6 +134,11 @@ class Methods(unittest.TestCase):
         cfg, opt, bank, _ = parts(); f = FixedList(opt, [[0], [1]]); p = [make_plate(cfg, opt, 'train', 20, 1)]; r = run(cfg, bank, p, [Truth(cfg, p[0].defects)], [0], f, 60, [60], available=opt.available([0, 1])[None])['options'][0]
         self.assertEqual(len({opt.und[o] for o in r}), 60); self.assertFalse(np.isin(opt.tx[r], [0, 1]).any() or np.isin(opt.rx[r], [0, 1]).any())
 
+    def test_impossible_counts_are_unavailable(self):
+        cfg, opt, bank, geo = parts(); p = [make_plate(cfg, opt, 'train', 20, 1)]; av = opt.available([0, 1, 2, 3, 4, 5])[None]; self.assertEqual(av.sum(), 10)
+        for pol, most in ((Random(opt), 5), (Random(opt, reverses=True), 10), (Rule(geo), 10)):
+            r = run(cfg, bank, p, [Truth(cfg, p[0].defects)], [0], pol, 12, list(range(1, 13)), available=av); self.assertTrue(np.isfinite(r['errors'][0, :most]).all()); self.assertTrue(np.isnan(r['errors'][0, most:]).all()); self.assertEqual((r['options'] >= 0).sum(), most)
+
     def test_oracle_beats_random_here(self):
         cfg, opt, bank, geo = parts(); plates = [make_plate(cfg, opt, 'train', 900+i, 1) for i in range(4)]; tr = [Truth(cfg, p.defects) for p in plates]; sm = [SmoothTruth(cfg, p.defects) for p in plates]; from adaptive_ai.score import combine
         a = run(cfg, bank, plates, tr, [0]*4, None, 6, [6], offline=Oracle(bank, geo, sm)); b = run(cfg, bank, plates, tr, [0]*4, Random(opt), 6, [6]); self.assertGreater(combine(cfg, a['errors']).mean(), combine(cfg, b['errors']).mean()-.02)
