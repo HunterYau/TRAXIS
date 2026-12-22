@@ -807,3 +807,106 @@ Energy fraction beyond 550 µs (and before −20 µs), worst bin over families a
     300 kHz.
   - If the A–B rounds still miss 1e-3 but stay below 1 %, this is recorded as a failed check and a known error, and
     work continues (user decision).
+
+## Part 2. Ray wall correction for recess B (registered before any Part 2 comparison runs)
+
+**Case and data**
+- Single recess B (D40, d 2, at (300, 150) mm) on the 500 mm plate.
+- Transmitter P1 for all development and diagnostic decisions. P2 is the holdout, run once after the implementation
+  is frozen.
+- All 7 receivers per transmitter. Bursts 100, 150, 200, 250, 270, 285, 300 kHz.
+- Direct reference: Stage 3 single_<tx> − healthy_<tx>_map impulse records, through the P1b direct route (burst → h5b).
+- Method route: R × spectra → synthesis on the grid period → burst → h5b.
+
+**Grid:** 1800 µs (grid choice above): 807 frequencies, 21.1–468.9 kHz.
+- Wall parts are built at every frequency.
+- Until the band-b inputs exist, no comparison is run. The six-frequency early check uses bins shared with the 900 µs
+  grid.
+- Disk: the wall parts are about 1–1.7 GB (complex128). C: is checked before the build; the ≥ 10 GB rule holds, or the
+  build is not started.
+
+**Method (examples/dsm_rw_walls.py, rw-walls-1; examples/dsm_rw_assemble.py, rw-assemble-1)**
+- **Wall operator M = Σ parts**, built per frequency for B → B and cached by part.
+  - **'one', straight edges:** one-axis image paths, the existing method (dsm_walls2 spectral integral with legs, guards
+    G1/G2). Edge reflection tables tabulate2 at the frequency, as edge3.
+  - **'cray', type-keeping corner chains:** exact image solution (Graf) × product of edge reflections at the ray
+    (dsm_walls3).
+  - **'cconv', converting S0 ↔ SH0 corner chains:** modal pencil (traxis/dsm_pencil.py, pencil-stationary-1), fully
+    propagating chains only. Uniform Fresnel / endpoint treatment at order switches, as specified in the module.
+- **Path selection (one part, no time split):**
+  - S0/SH0 initial types: every image path with D ≤ D_s = 2.20 m (fixed set at all frequencies).
+  - A0: weight w(τ), τ = D / c_g,A0(f), 1 for τ ≤ 404 µs, cos² to 0 at 464 µs.
+- **Rounds:**
+  - b⁰ = T a.
+  - aʲ = M bʲ⁻¹, bʲ = T aʲ for j = 1 .. K_w.
+  - K_w is the largest j whose earliest arrival (S0 bound, rim to rim, PZT radius: tx → B, j × (B → nearest edge → B),
+    B → m) is ≤ 410 µs at some receiver. K_w = 7 for P1.
+- **Received signal:** main term (early/late pairing, as before) + Σⱼ pair(bʲ, g_m), with g_m both fit parts. Self term
+  likewise.
+- **Π (time window on b⁰ and every bʲ; keep [−40, 420] µs with 20 µs cos² tapers):** used only if check W1 below passes.
+  Otherwise rounds run uncut and the wrap checks decide.
+
+**Pencil compatibility (development record, before registration; not pass/fail)**
+- With R = identity, pencil against the exact image (Graf), all B → B one-axis and corner paths to 1.1 m, source orders
+  ≤ 10:
+  - one-axis: 1/(8 kD), i.e. 4e-4 to 2.6e-3 at 100 kHz and 1.5e-4 to 1.3e-3 at 300 kHz;
+  - corners (stationary point on an order switch): ≤ 9e-3.
+
+  Normalisation, phase convention and spreading are therefore consistent with the cylindrical matrices.
+- With the real edge R, pencil against the exact one-axis spectral integral, single edge:
+  - 1–7 % at 100 kHz and 0.7–2 % at 240 kHz, for converting and type-keeping chains alike. This is the angle
+    dependence of R across the Fresnel zone, the same error as image × R(ray).
+  - Double conversion at near-normal incidence (parallel edges): 10–98 % of a small term (≤ 0.1 of the single-edge
+    size).
+- At 240 kHz, 74 % of the converting-corner magnitude comes from stationary points within 2 widths of a critical-angle
+  end. The dominant B → B corner rays meet the right edge at about 37°, against an SH0 → S0 critical angle of 35.5°.
+  The leading-order pencil is not reliable there. This is a known limitation, quantified by the comparison below.
+- Corner diffraction and edge waves around corners are not modelled. The papers were not available.
+
+**Checks (in this order)**
+1. **Six-frequency early check** (25.6, 35.6, 50, 100, 240, 400 kHz):
+   - K1, guards: zero G1/G2 errors in every build;
+   - finite parts;
+   - per-part timing and memory;
+   - the converting near-end fraction.
+
+   Stop before the full build if K1 fails or any part is non-finite.
+2. **Full build** at every frequency of the grid, with per-part timing.
+3. **W1, Π test (Codex):**
+   - First bounce (K_w = 1) and two bounces (K_w = 2), cut against uncut.
+   - Compared after the wall operator, the rescattering and the receiver pairing, as processed receiver signals in
+     0–400 µs.
+   - Limit: relative L2 ≤ 1e-3 for every receiver and burst.
+   - Pass → Π is used. Fail → rounds uncut.
+4. **W2, wall wraparound check (own):**
+   - Per wall round j and receiver, the content before wall_tmin(j) − 10 µs, summed over rounds, relative to the
+     0–400 µs norm of the all-round wall signal. Limit ≤ 1e-3.
+   - Also: the raw synthesized wall signal (all rounds) in the last 300 µs of the period, relative to its peak. Limit
+     ≤ 1e-4 (nothing reaches the fold).
+5. **K5 (amendment 2 criterion, adapted to bounded rounds):**
+   - Report ‖bʲ‖ / ‖b⁰‖ per round.
+   - Pass: the last round's received contribution ≤ 1e-3 of the all-round wall signal in 0–400 µs, for every receiver
+     and burst.
+6. **K6 (causality):**
+   - Kernel = every entry of M (orders ≤ nT), × R, on the grid period.
+   - Energy before t_min = 0.230 m / 5400 m/s − 10 µs, against the total.
+   - Limit ≤ 1e-4, for the sum of parts and for each part.
+7. **Cumulative comparison (P1, on the 1800 µs grid):**
+   - a: no wall; b: + 'one'; c: + 'cray'; d: + 'cconv' (all with K_w rounds); e: d with the first bounce only, against
+     d full.
+   - Reported per cumulative window (150–400 µs), per 50 µs slice, per pair and frequency. Counting rule as second
+     hits: F ≥ 0.10 (cumulative) / 0.02 (slice), and norm ≥ 1 % of the max per transmitter and burst.
+   - **Pass (variant d):** every counted row at [0, 400 µs] has envelope ≤ 1e-2 and phase ≤ 5e-3 periods.
+8. **Negative control:**
+   - Variant d with the wall part built for B shifted +10 mm in x. The main term and maps are unchanged.
+   - Must clearly fail: median envelope of the counted [0, 400 µs] rows > 1e-2, and worst ≥ 5e-2.
+   - If it does not clearly fail, the comparison cannot separate a correct wall term from a wrong one, and is reported
+     as inconclusive.
+9. **P2 holdout:** after the implementation is frozen, P2 once, with the same pass rule. A P2 failure after a P1 pass
+   is a STOP.
+
+**Known missing terms (error budget):**
+- PZT returns 0.2–0.9 % (user decision: not built);
+- corner diffraction;
+- pencil accuracy near critical angles;
+- the A–B rounds (not in this single-B test).
