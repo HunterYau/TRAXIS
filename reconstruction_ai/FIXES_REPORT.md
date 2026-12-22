@@ -1,18 +1,18 @@
 # Fixes report, Part 1
 
 Date: 2026-12-21. Branch: `research/ai-reconstruction-v2`, starting from `b4965ab`.
-Commits: `5645f17` (Commit B, fixes 4-7) and `d736fdc` (Commit C, fixes 8-9). Nothing was pushed.
+Commits: `5645f17` (Commit B, fixes 4-7), `d736fdc` (Commit C, fixes 8-9), `aee4dab` (first version of this report), and a follow-up commit that adds the accuracy-model outline option.
 
 ## 1. Summary
 
-Fixes 4-9 are in place and tested. The original behavior is still the default: with default settings, six test configurations gave exactly the same weights and losses as `b4965ab`. Your four main configs now turn the new behavior on.
+Fixes 4-9 are in place and tested. The original behavior is still the default: with default settings, six test configurations gave exactly the same weights and losses as `b4965ab`. Your four main configs now turn the new behavior on, except the accuracy model's outline option, which stays off.
 
 **Most important thing to know:** these results show that the code does what it should. They do not show that the AI can find real defects. No simulated plate or real scan was used, only tiny made-up fixtures with random signals.
 
 Two findings affect Part 2:
 
 1. **The new outline loss starts slower.** On the random fixture it found no defects after 60 updates, when the old loss had already found most of them. By 900 updates it found all of them. Do not judge it on a very short run.
-2. **The accuracy model still draws outlines about 8% too wide when size is uncertain.** I found the cause but did not change it, because fix 5 covered only the baseline (see section 6).
+2. **The accuracy model still draws outlines about 8% too wide when size is uncertain, with your main configs.** An option now fixes this. It is off until the learning test compares both settings (see section 7).
 
 ## 2. The fixes
 
@@ -45,7 +45,8 @@ The separate `surrogate_center` head, used only for magnet-style pretraining, ke
 
 - **Wrong:** defect and background got equal total weight, although a defect covers well under 1% of the plate. Drawing too large was cheap.
 - **Changed:** `footprint_loss: "unbalanced"` counts every pixel equally and adds a Dice term so small defects still matter. The material-loss map had the same 50/50 problem and also widened outlines, so this option fixes it too. A depth term that uses only defect pixels keeps depth training strong.
-- **Files:** `model.py`, `objectives.py`, `train.py`, `configs/future-target.json`.
+- **Accuracy model option (added later, at your request):** the same setting, `footprint_loss: "unbalanced"`, now also works for the accuracy model. It changes only the material-loss map term, in its main and global copies. It is **off** in all three accuracy configs, and a test checks that.
+- **Files:** `model.py`, `accuracy_loss.py`, `objectives.py`, `train.py`, `configs/future-target.json`.
 
 Best outline when the true diameter is uncertain (24 to 36 mm, middle 30 mm):
 
@@ -53,8 +54,8 @@ Best outline when the true diameter is uncertain (24 to 36 mm, middle 30 mm):
 |---|---|
 | Baseline, old | 36.1 mm |
 | Baseline, new | 30.2 mm |
-| Accuracy model, unchanged | 32.4 mm |
-| Accuracy model, material-loss term not balanced (experiment only) | 30.2 mm |
+| Accuracy model, option off (your configs) | 32.4 mm |
+| Accuracy model, option on | 30.2 mm |
 
 A full 500 mm plate map gave the same numbers as the smaller window.
 
@@ -107,8 +108,8 @@ This is a small check with two seeds, so treat it as a hint. Fixture defects cov
 
 | | Count |
 |---|---|
-| Total | 141 (110 earlier, 31 new) |
-| Passed | 139 |
+| Total | 144 (110 earlier, 34 new) |
+| Passed | 142 |
 | Failed | 0 |
 | Skipped | 2, both need a CUDA (GPU) version of PyTorch |
 
@@ -141,11 +142,13 @@ Also note: a run started with older code cannot be resumed exactly with this cod
 
 ## 6. Where I disagree or am unsure
 
-- **Accuracy model outlines.** Its material-loss term still gives defect and background equal weight. That alone explains the extra 2.4 mm above. I recommend the same opt-in fix there.
+- **Accuracy model outlines.** The balanced material-loss term alone explains the extra 2.4 mm. I expect the option to help, but only the learning test can show whether it also slows learning.
 - **4 mm center width** is your starting value. It has not been tuned.
 - **Merge limit of 10%** is my choice. It is recorded with every result.
 
 ## 7. Left for Part 2
+
+Part 2 starts only when you say the simulator is finished.
 
 1. Step 1: choose two simulated plates, copy and verify them, and report their details.
 2. Fix 1: reduce the sampling rate to about 4-5 MHz and retune the network's time and frequency settings.
@@ -154,10 +157,42 @@ Also note: a run started with older code cannot be resumed exactly with this cod
 5. Signal check with before/after numbers.
 6. Step 3: memorization test on the two plates, with your pass/fail targets.
 
-## 8. Next steps and decisions
+### Rules for the learning test
 
-1. **Decide:** should I add the outline fix to the accuracy model, as an option?
-2. **Decide:** should I push these commits?
-3. Tell me when the simulator is stable, so Part 2 can start.
-4. In the memorization test, give the new outline loss enough updates before judging it.
-5. Choose the center threshold on validation plates once a model is trained.
+- **Do not judge the new outline loss on a short run.** The short check asks only one thing: is the loss falling? Missed defects in a short run are expected and are not a failure.
+- **Find and locate defects from the predicted footprints, not from a center-score cutoff.** `memorize-check` already works this way.
+- **Report center scores separately.** `memorize-check` now lists the highest center score inside each true defect and the highest score far from any defect, without a cutoff. Choose the final cutoff later, on validation plates.
+
+### How many updates the full test needs
+
+I measured this on the random fixture, where each defect covers 0.39% of the map. A real 30 mm defect covers about 0.3%. "Passed" means every defect found, no false alarms and Dice of at least 0.80.
+
+| Tiny model, new outline loss | Learning rate | Not passed at | Passed by |
+|---|---|---|---|
+| Accuracy model | 0.001 | 110 | 200 |
+| Accuracy model | 0.0002 (your config) | 100 | 200 |
+| Baseline | 0.001 (your config) | 600 | 800 |
+
+A second baseline seed had not passed at 379 updates. It was stopped because free RAM fell below 3 GB, so its answer is unknown.
+
+**Planning estimate: about 1,000 updates for the accuracy model and 3,000 for the baseline.** That is 4 to 5 times what the tiny models needed, to allow for real waves and a finer map. The margin is my judgment, not a measurement. If the loss is still falling at the end, continue from the saved checkpoint before deciding that a model failed.
+
+### Prepared on/off comparison for the outline option
+
+Nothing has been run yet, because it needs the two real plates. These commands make two configs that differ only in this option, with physics maps and ROI off, and then compare the results:
+
+```powershell
+python -B -m reconstruction_ai outline-pair --config reconstruction_ai/configs/accuracy-target.json --samples PLATE_A PLATE_B --updates 1000 --output reconstruction_ai/runs/outline-pair
+# Train each config, then run memorize-check on each last.pt. Then:
+python -B -m reconstruction_ai outline-compare --off reconstruction_ai/runs/check-off/memorization-results.json --on reconstruction_ai/runs/check-on/memorization-results.json --output reconstruction_ai/runs/outline-comparison
+```
+
+The table shows diameter error, Dice, misses and too-shallow defects, plus false alarms, merges, location and center scores. It refuses to compare runs with different plates, settings, seeds or numbers of updates.
+
+## 8. Next steps
+
+1. Tell me when the simulator is finished, so Part 2 can start.
+2. Run the learning test under the rules above, with the outline option on and off.
+3. If the option gives better outlines without more misses, turn it on in the accuracy configs.
+4. Choose the center threshold on validation plates once a model is trained.
+5. Tune the 4 mm center width only if center errors turn out to matter.

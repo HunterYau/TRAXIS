@@ -212,7 +212,8 @@ def masked_loss(pred, labels, thickness_mm, weights=None,support=None,options=Lo
     options.footprint="unbalanced" gives every known pixel equal weight in BOTH
     losses that act on occupancy (footprint BCE and expected loss). Dice keeps
     small defects from being ignored, and a positive-pixel-only term, which has
-    no occupancy gradient, keeps physical depth strongly supervised.
+    no occupancy gradient, keeps physical depth strongly supervised. The accuracy
+    model passes no weight for those two because it has its own versions.
     """
     weights = weights or {"footprint": 1., "center": .25, "surrogate_center": .25, "depth_mm": 1., "beta_nll": .05,
                           "dice": .5, "physical_depth": 1.}
@@ -234,6 +235,7 @@ def masked_loss(pred, labels, thickness_mm, weights=None,support=None,options=Lo
         raw = F.binary_cross_entropy_with_logits(logits, target, reduction="none")
         if name == "footprint" and unbalanced:
             losses[name] = raw[valid].mean()
+            if not weights.get("dice"): continue
             p = torch.where(valid, pred["footprint"], 0.)
             losses["dice"] = 1-(2*(p*target).sum()+1)/(p.sum()+target.sum()+1)
             continue
@@ -252,7 +254,7 @@ def masked_loss(pred, labels, thickness_mm, weights=None,support=None,options=Lo
             losses["depth_mm"] = raw[valid].mean() if unbalanced else sum(raw[v].mean() for v in regions) / len(regions)
             pos = valid & (target > 0)
             if support["depth_mm_positive"] if support is not None else pos.any():
-                if unbalanced:
+                if unbalanced and weights.get("physical_depth"):
                     losses["physical_depth"] = F.smooth_l1_loss(pred["conditional_depth_mm"] / h, target / h, reduction="none", beta=.05)[pos].mean()
                 y = (target / h).clamp(1e-5, 1-1e-5)
                 a, b = pred["alpha"], pred["beta"]

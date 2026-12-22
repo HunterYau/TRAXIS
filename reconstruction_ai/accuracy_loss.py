@@ -40,7 +40,10 @@ def signed_distance_term(probability,truth,valid):
 
 
 def accuracy_loss(pred,labels,thickness,prepared=None,options=LossOptions()):
-    if options.footprint!="balanced":raise ValueError("the unbalanced footprint option belongs to the compact baseline")
+    """options.footprint="unbalanced" changes one term here, in its main and global
+    copies: expected material loss becomes a plain mean over known pixels. The
+    outline BCE, Dice and defect-only depth terms were never class balanced.
+    """
     support=prepared["support"] if prepared is not None else None
     active=lambda key,value:support[key] if support is not None else bool(value.any())
     total,terms=masked_loss(pred,labels,thickness,weights={"footprint":0.,"center":.25,"surrogate_center":.25,"depth_mm":1.,"beta_nll":.05},support=support,options=options,prepared=prepared)

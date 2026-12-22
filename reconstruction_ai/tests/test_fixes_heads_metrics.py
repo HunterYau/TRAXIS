@@ -105,6 +105,21 @@ class ObjectiveTests(unittest.TestCase):
         self.assertGreater(before["outline_diameter_mm"],after["outline_diameter_mm"]+2.)
         self.assertLess(abs(after["outline_diameter_mm"]-after["median_true_diameter_mm"]),3.)
 
+    def test_accuracy_outline_option_changes_only_the_material_loss_term(self):
+        labels=self.labels();aux=prepare_targets(labels,[.032,.032,.003175]);raw,pred=self.prediction();h=float(H)
+        off,a=accuracy_loss(pred,labels,H,aux);on,b=accuracy_loss(pred,labels,H,aux,LossOptions(footprint="unbalanced"))
+        self.assertEqual(set(a),set(b));changed={k for k in a if float(a[k].detach())!=float(b[k].detach())};self.assertEqual(changed,{"depth_mm","global_depth_mm"})
+        plain=torch.nn.functional.smooth_l1_loss(pred["depth_mm"]/h,labels["depth_mm"][0]/h,beta=.05);self.assertAlmostEqual(float(b["depth_mm"].detach()),float(plain.detach()),places=6)
+        # Weight 1 for the main map and 0.2 for its global copy; nothing else moved.
+        self.assertAlmostEqual(float((on-off).detach()),1.2*float((b["depth_mm"]-a["depth_mm"]).detach()),places=5)
+        value,ok=labels["depth_mm"];ok=ok.clone();ok[...,:4,:]=False;value=value.clone();value[...,:4,:]=float("nan")
+        loss,_=accuracy_loss(pred,{"depth_mm":(value,ok)},H,options=LossOptions(footprint="unbalanced"));gradient,=torch.autograd.grad(loss,raw)
+        self.assertTrue(torch.isfinite(gradient).all())
+
+    def test_accuracy_outline_option_removes_the_extra_width(self):
+        off,on=[outline_optimum(k,steps=150)["outline_diameter_mm"] for k in ("accuracy","accuracy-unbalanced")]
+        self.assertGreater(off,on+1.);self.assertLess(abs(on-30.),1.)
+
     def test_separation_switch_removes_loss_and_gradient(self):
         labels=self.labels();ids=torch.zeros(1,1,16,16);ids[...,5:11,5:8]=1;ids[...,5:11,8:11]=2
         labels={"instance_id":(ids,torch.ones_like(ids,dtype=torch.bool)),"center":labels["center"]};aux=prepare_targets(labels,[.032,.032,.003175])
@@ -112,11 +127,9 @@ class ObjectiveTests(unittest.TestCase):
             raw,pred=self.prediction();loss,terms=accuracy_loss(pred,labels,H,aux,LossOptions(separation=enabled));loss.backward()
             self.assertEqual("instance_separation" in terms,enabled);self.assertEqual(float(raw.grad[:,7].abs().sum())>0,enabled)
 
-    def test_invalid_or_misplaced_options_are_refused(self):
+    def test_invalid_options_are_refused(self):
         for bad in ({"center_loss":"typo"},{"center_sigma_mm":0.},{"footprint_loss":"typo"},{"separation_training":1}):
             with self.assertRaises(ValueError):TrainConfig(**bad)
-        with self.assertRaisesRegex(ValueError,"compact baseline"):
-            train("unused","unused",ModelConfig(architecture="accuracy",output_size=32),TrainConfig(footprint_loss="unbalanced"))
 
 
 class DefectMetricTests(unittest.TestCase):
@@ -210,6 +223,7 @@ class IntegrationTests(unittest.TestCase):
         for name in ("accuracy-target","accuracy-h100-pcie","accuracy-h100-pilot","future-target"):
             spec=json.loads((root/(name+".json")).read_text());ModelConfig(**spec["model"]);tc=TrainConfig(**spec["training"])
             self.assertEqual((tc.center_loss,tc.center_sigma_mm,tc.separation_training),("gaussian_focal",4.,False))
+            # The accuracy model's outline option stays OFF until it is compared.
             self.assertEqual(tc.footprint_loss,"unbalanced" if name=="future-target" else "balanced")
 
 

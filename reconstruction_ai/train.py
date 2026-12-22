@@ -197,8 +197,6 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
     mixes abundant magnet examples into the scarce depth updates.
     """
     start = time.perf_counter()
-    if model_config.architecture=="accuracy" and config.footprint_loss!="balanced":
-        raise ValueError("footprint_loss applies to the compact baseline; the accuracy model has its own footprint objective")
     dataset = Dataset(manifest,cache_mib=config.host_cache_mib)
     train_samples = [s for s in dataset.select("train") if compatible(s, config.stage,config.pretrain_kinds)]
     validation = [s for s in dataset.select("validation") if compatible(s, config.stage,config.pretrain_kinds)]

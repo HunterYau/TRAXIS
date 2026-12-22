@@ -9,7 +9,8 @@ from torch.nn import functional as F
 @dataclass(frozen=True)
 class LossOptions:
     """center: "balanced" (original one-pixel target) or "gaussian_focal".
-    footprint: "balanced" (original) or "unbalanced" (compact baseline only).
+    footprint: "balanced" (original) or "unbalanced" (no forced 50/50
+    defect/background weight in any loss that can widen the outline).
     separation: False stops training the touching-defect seam head.
     """
     center: str = "balanced"

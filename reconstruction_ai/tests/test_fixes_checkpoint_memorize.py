@@ -17,7 +17,7 @@ from reconstruction_ai.aggregate import aggregate
 from reconstruction_ai.data import Dataset
 from reconstruction_ai.evaluate import evaluate_run,plot_learning
 from reconstruction_ai.fixtures import make_fixture
-from reconstruction_ai.memorize import evaluate_memorized
+from reconstruction_ai.memorize import compare_outline,evaluate_memorized,outline_pair
 from reconstruction_ai.model import ModelConfig
 from reconstruction_ai.pipeline import InputPipeline
 from reconstruction_ai.runtime import PlannedMemoryLimit
@@ -161,6 +161,21 @@ class MemorizationTests(Fixture):
         with self.assertRaisesRegex(ValueError,"only checkpoints from memorization"):evaluate_memorized(self.manifest,self.root/"normal/last.pt",self.root/"wrong-kind")
         changed=self.manifest.with_name("changed.json");changed.write_text(self.manifest.read_text()+" ")
         with self.assertRaisesRegex(ValueError,"exact manifest"):evaluate_memorized(changed,run/"last.pt",self.root/"wrong-data")
+
+    def test_outline_option_comparison_is_matched_and_reports_requested_results(self):
+        base=json.loads((Path(__file__).parents[1]/"configs/accuracy-target.json").read_text())
+        paths=outline_pair(base,["plate-a","plate-b"],1000,self.root/"pair");off,on=[json.loads(p.read_text()) for p in paths]
+        self.assertEqual((off["training"].pop("footprint_loss"),on["training"].pop("footprint_loss")),("balanced","unbalanced"));self.assertEqual(off,on)
+        self.assertEqual((off["model"]["roi_count"],off["model"]["physics_mode"],off["training"]["max_steps"]),(0,"none",1000))
+        checks=[]
+        for name,loss,steps in (("off","balanced",2),("on","unbalanced",2),("longer","unbalanced",3)):
+            run=self.root/("pair-"+name);train(self.manifest,run,self.accuracy,self.config(max_steps=steps,footprint_loss=loss))
+            evaluate_memorized(self.manifest,run/"last.pt",self.root/(name+"-check"),write_plots=False);checks.append(self.root/(name+"-check/memorization-results.json"))
+        table=compare_outline(checks[0],checks[1],self.root/"outline");self.assertEqual([(r["outline_option"],r["plate"]) for r in table],[(o,p) for o in ("off","on") for p in self.ids])
+        self.assertLessEqual({"diameter_abs_error_mm","dice","misses","too_shallow_defects","false_alarms"},set(table[0]));self.assertTrue((self.root/"outline/outline-comparison.csv").exists())
+        plates=json.loads(checks[0].read_text())["plates"];self.assertEqual([len(p["center_scores"]["highest_inside_each_true_defect"]) for p in plates],[1,2])
+        with self.assertRaisesRegex(ValueError,"off first"):compare_outline(checks[1],checks[0],self.root/"swapped")
+        with self.assertRaisesRegex(ValueError,"fair comparison"):compare_outline(checks[0],checks[2],self.root/"unfair")
 
     def test_split_and_configuration_protection(self):
         for ids in (("fixture-1","fixture-4"),("fixture-1","fixture-6"),("fixture-1","missing")):   # validation, test, unknown

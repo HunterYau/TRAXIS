@@ -115,7 +115,7 @@ Dataset findings and outstanding acceptance work are in [DATASETS.md](DATASETS.m
 Details and measured before/after numbers: [FIXES_REPORT.md](FIXES_REPORT.md). Defaults reproduce earlier runs exactly.
 
 * `center_loss: "gaussian_focal"`, `center_sigma_mm: 4.0`: center target with a width in mm. Center scores are lower than with the old loss when location is uncertain, so choose `--center-threshold` on validation plates.
-* `footprint_loss: "unbalanced"` (compact baseline only): no forced 50/50 weight between defect and background.
+* `footprint_loss: "unbalanced"`: no forced 50/50 weight between defect and background. On in the baseline config; off in the accuracy configs until `outline-pair` and `outline-compare` have tested it.
 * `separation_training: false`: leaves the touching-defect head untrained; evaluation then ignores its map.
 * Every evaluation writes `defect-summary.json/.csv/.png`: depth error and bias, Dice, diameter, location, misses and false alarms by measurement count.
 * When `max_seconds` or a memory limit is reached, training saves the last completed update to `last.pt` and `summary.json` says `planned_time_limit` or `planned_memory_limit`. Continue with `--resume`. A real out-of-memory crash saves nothing new.

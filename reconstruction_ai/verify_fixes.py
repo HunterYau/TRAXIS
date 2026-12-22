@@ -56,7 +56,9 @@ def outline_optimum(kind,radii_mm=(12.,13.5,15.,16.5,18.),plate_mm=500.,grid=64,
     for _ in range(steps):
         out=AccuracyReconstructor.outputs(torch.cat([logits,fixed],1),h.reshape(1,1,1,1));loss=0.
         for labels,aux in cases:
-            if kind=="accuracy":loss=loss+accuracy_loss({**out,**{"global_"+k:v for k,v in out.items()}},labels,h,aux)[0]
+            if kind.startswith("accuracy"):
+                option=LossOptions(footprint="unbalanced" if kind=="accuracy-unbalanced" else "balanced")
+                loss=loss+accuracy_loss({**out,**{"global_"+k:v for k,v in out.items()}},labels,h,aux,option)[0]
             else:loss=loss+masked_loss(out,labels,h,support=aux["support"],options=LossOptions(footprint=kind),prepared=aux)[0]
         optimizer.zero_grad();loss.backward();optimizer.step()
     area=float((logits>0).sum())*pixel**2
@@ -66,7 +68,7 @@ def outline_optimum(kind,radii_mm=(12.,13.5,15.,16.5,18.),plate_mm=500.,grid=64,
 def evidence():
     return {"scope":"minimizers of the losses under stated uncertainty; not network accuracy",
             "center":[center_optimum(u) for u in (2.,4.,8.)],
-            "outline":[outline_optimum(kind) for kind in ("balanced","unbalanced","accuracy")]}
+            "outline":[outline_optimum(kind) for kind in ("balanced","unbalanced","accuracy","accuracy-unbalanced")]}
 
 
 if __name__=="__main__":

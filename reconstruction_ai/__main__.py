@@ -7,7 +7,7 @@ from .adapters import convert_bank
 from .evaluate import evaluate_run, plot_learning
 from .fixtures import make_fixture
 from .model import ModelConfig
-from .memorize import evaluate_memorized
+from .memorize import compare_outline,evaluate_memorized,outline_pair
 from .train import TrainConfig, train
 
 
@@ -55,6 +55,15 @@ def main():
     m.add_argument("--threshold", type=float, default=.5)
     m.add_argument("--center-threshold", type=float, default=.5)
     m.add_argument("--no-plots", action="store_true")
+    o = sub.add_parser("outline-pair",help="write matching memorization configs with the outline option off and on; trains nothing")
+    o.add_argument("--config", required=True, type=Path)
+    o.add_argument("--samples", required=True, nargs=2)
+    o.add_argument("--updates", required=True, type=int)
+    o.add_argument("--output", required=True, type=Path)
+    q = sub.add_parser("outline-compare",help="compare two memorize-check results: option off, then on")
+    q.add_argument("--off", required=True, type=Path)
+    q.add_argument("--on", required=True, type=Path)
+    q.add_argument("--output", required=True, type=Path)
     c = sub.add_parser("convert-bank")
     c.add_argument("--source", required=True, type=Path)
     c.add_argument("--output", required=True, type=Path)
@@ -81,6 +90,10 @@ def main():
     elif a.command == "memorize-check":
         print(json.dumps(evaluate_memorized(a.manifest,a.checkpoint,a.output,threshold=a.threshold,center_threshold=a.center_threshold,
                                             write_plots=not a.no_plots),indent=2))
+    elif a.command == "outline-pair":
+        for path in outline_pair(json.loads(a.config.read_text()),a.samples,a.updates,a.output):print(path)
+    elif a.command == "outline-compare":
+        print(json.dumps(compare_outline(a.off,a.on,a.output),indent=2))
     else:
         print(convert_bank(a.source,a.output,group_id=a.group_id,geometry_id=a.geometry_id,
                            material=a.material,license_id=a.license_id))
