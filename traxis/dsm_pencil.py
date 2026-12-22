@@ -41,7 +41,7 @@ def _sig_digits(s):
     return out[::-1]
 
 
-def chains(wp, xw, yw, k, rint, i, alpha):
+def chains(wp, xw, yw, k, rint, i, alpha, amp_tol=0.):
     """Fully propagating chains of path (xw, yw), initial type i, on the real angles alpha (increasing): list of dict(types,
     sig, a (angles of one contiguous run), A, theta, beta, tj, conv). One entry per contiguous run of constant edge order."""
     g = wp.guards; wp.guards = False; wp.debug = True
@@ -56,7 +56,7 @@ def chains(wp, xw, yw, k, rint, i, alpha):
         # contiguous runs of constant signature
         br = np.flatnonzero(np.diff(s) != 0)+1; st = np.r_[0, br]; en = np.r_[br, len(s)]
         for a0, a1 in zip(st, en):
-            if s[a0] < 0 or a1-a0 < 8: continue
+            if s[a0] < 0 or a1-a0 < 8 or np.abs(amp[a0:a1]).max() <= amp_tol: continue
             d = _sig_digits(s[a0]); types = [(x-1) % 3 for x in d]
             # an end is an order switch when the neighbouring angle carries a live chain of the same wave (types) with
             # another edge order: the integrand jumps there and the run integral is truncated at that end
@@ -76,7 +76,7 @@ def _fresnel_part(P2, x0, lo, hi):
     return np.where(P2 > 0, v, np.conj(v))
 
 
-def pencil_exp(ch, N, T=8.):
+def pencil_exp(ch, N, T=8., nbr=2500):
     """C (2N+1, 2N+1) [mu, nu] exponential-basis pencil values of one chain (one run [a, b] of constant edge order), plus
     diagnostics. Uniform leading-order evaluation of the run integral int_a^b A exp(i Phi), with the quadratic expansion
     at a stationary point x0 (Phi'(x0) = 0):
@@ -91,59 +91,74 @@ def pencil_exp(ch, N, T=8.):
     For an integrand continuous across a switch (type-preserving chains) the two runs' end terms cancel and their Full /
     Tail parts recombine into one Gaussian, so the split is invisible. For converting chains they are the GO jump of the
     edge order at a corner ray (corner diffraction is not modelled)."""
-    a = ch['a']; sth = CubicSpline(a, ch['theta']); sbe = CubicSpline(a, ch['beta'])
-    sAr = CubicSpline(a, ch['A'].real); sAi = CubicSpline(a, ch['A'].imag)
+    af = ch['a']; sth = CubicSpline(af, ch['theta']); sbe = CubicSpline(af, ch['beta'])
+    sAr = CubicSpline(af, ch['A'].real); sAi = CubicSpline(af, ch['A'].imag)
     Af = lambda x: sAr(x)+1j*sAi(x)
-    t1 = sth(a, 1); b1 = sbe(a, 1); swl, swr = ch.get('switch', (False, False))
-    nu = np.arange(-N, N+1); C = np.zeros((2*N+1, 2*N+1), complex); nsp = 0; wmin = np.inf; nend = 0; nuni = 0
-    pref = lambda mu, n: (1/math.pi)*(1j**n)*((-1j)**mu)
-    for im, mu in enumerate(nu):
-        F = t1[:, None]+nu[None, :]-mu*b1[:, None]                       # Phi' on the grid, all nu
-        sgn = np.sign(F); q, j = np.nonzero(sgn[:-1]*sgn[1:] < 0)
-        xs = np.array([]); js = np.array([], int)
-        if len(q):
-            lo, hi = a[q], a[q+1]; x = .5*(lo+hi); nuj = nu[j]
-            for _ in range(30):
-                f = sth(x, 1)+nuj-mu*sbe(x, 1); fp = sth(x, 2)-mu*sbe(x, 2)
-                xn = x-f/np.where(fp != 0, fp, 1.); bad = (xn <= lo) | (xn >= hi)
-                fl = sth(lo, 1)+nuj-mu*sbe(lo, 1); left = np.sign(f) == np.sign(fl)
-                lo = np.where(left, x, lo); hi = np.where(left, hi, x)
-                x = np.where(bad, .5*(lo+hi), xn)
-            xs, js = x, j
-            P2 = sth(x, 2)-mu*sbe(x, 2); Ph = sth(x)+nu[j]*x-mu*sbe(x); w = np.sqrt(2*math.pi/np.abs(P2))
-            Full = w*np.exp(1j*np.sign(P2)*math.pi/4)
-            np.add.at(C[im], j, pref(mu, nu[j])*Af(x)*np.exp(1j*Ph)*Full); nsp += len(x)
-            dl = np.where(swl, np.inf, (x-a[0])/w); dr = np.where(swr, np.inf, (a[-1]-x)/w); wmin = min(wmin, float(np.minimum(dl, dr).min()))
-        for e, on, se in ((0, swl, -1.), (1, swr, 1.)):
-            if not on: continue
-            xe = a[0] if e == 0 else a[-1]; fe = F[0 if e == 0 else -1]; fpe = sth(xe, 2)-mu*sbe(xe, 2)
-            Pe = sth(xe)+nu*xe-mu*sbe(xe); ge = Af(xe)
-            exact = se*ge*np.exp(1j*Pe)/(1j*fe)                             # exact leading endpoint term, all nu
-            # nearest stationary point: interior roots of this nu, else the extrapolated root beyond this end
-            x0 = np.full(len(nu), np.nan)
-            if len(xs):
-                d = np.abs(xs-xe); order = np.argsort(-d)                   # nearest last -> wins in the assignment
-                x0[js[order]] = xs[order]
-            xe0 = xe-fe/(fpe if fpe != 0 else 1e-300); beyond = (xe0-xe)*(1 if e == 1 else -1) > 0
-            x0 = np.where(np.isnan(x0) & beyond, xe0, x0)
-            ok = ~np.isnan(x0); val = exact.copy()
-            if ok.any():
-                x0o = x0[ok]; P2 = sth(np.clip(x0o, a[0], a[-1]), 2)-mu*sbe(np.clip(x0o, a[0], a[-1]), 2)
-                inside = (x0o >= a[0]) & (x0o <= a[-1]); P2 = np.where(inside, P2, fpe)
-                w = np.sqrt(2*math.pi/np.abs(P2)); t = (xe-x0o)/w; use = np.abs(t) <= T
-                if use.any():
-                    xu, P2u, tu = x0o[use], P2[use], t[use]; nuu = nu[ok][use]
-                    xc = np.clip(xu, a[0], a[-1]); dx = xu-xc
-                    Ph0 = sth(xc)+nuu*xc-mu*sbe(xc)+(sth(xc, 1)+nuu-mu*sbe(xc, 1))*dx+.5*P2u*dx**2   # phase at x0 (exterior: continued)
-                    g0 = Af(xc)
-                    Full = np.sqrt(2*math.pi/np.abs(P2u))*np.exp(1j*np.sign(P2u)*math.pi/4)
-                    Tail = _fresnel_part(P2u, xu, xu, np.full(len(xu), xe))-np.sign(xe-xu)*Full/2
-                    # kappa: far from x0 the Tail term equals the exact endpoint term
-                    q_e = Ph0+.5*P2u*(xe-xu)**2; fq = P2u*(xe-xu)
-                    kap = np.where(np.abs(tu) > 1e-3, (ge*np.exp(1j*Pe[ok][use])/fe[ok][use])/np.where(np.abs(tu) > 1e-3, g0*np.exp(1j*q_e)/fq, 1.), 1.)
-                    vv = val[ok]; vv[use] = se*g0*np.exp(1j*Ph0)*Tail*kap; val[ok] = vv; nuni += int(use.sum())
-            C[im] += pref(mu, nu)*val; nend += len(nu)
-    return C, dict(n_stationary=nsp, min_end_distance_widths=wmin, n_endpoint_terms=nend, n_uniform=nuni)
+    # bracketing grid: at most `nbr` points (the splines keep the full resolution); always includes both ends
+    step = max(1, (len(af)-1)//nbr); a = np.r_[af[:-1:step], af[-1]]
+    swl, swr = ch.get('switch', (False, False))
+    nu = np.arange(-N, N+1); M = 2*N+1
+    pref = (1/math.pi)*((-1j)**nu)[:, None]*(1j**nu)[None, :]            # [mu, nu]
+    C = np.zeros((M, M), complex); info = dict(n_stationary=0, min_end_distance_widths=np.inf, n_endpoint_terms=0, n_uniform=0)
+    t1 = sth(a, 1); b1 = sbe(a, 1)
+    G = t1[:, None]-nu[None, :]*b1[:, None]                                  # Phi' = G(a; mu) + nu   [a, mu]
+    # roots: for each mu, invert G along its monotone pieces at the levels -nu (O(n M), not O(n M^2))
+    Q, IM, IV = [], [], []
+    for jm in range(M):
+        g = G[:, jm]; d = np.sign(np.diff(g)); d[d == 0] = 1
+        cut = np.flatnonzero(d[1:] != d[:-1])+1; st = np.r_[0, cut]; en = np.r_[cut, len(g)-1]
+        for s0, s1 in zip(st, en):
+            seg = g[s0:s1+1]
+            if d[s0] < 0: seg = seg[::-1]
+            lev = -nu.astype(float); m = (lev > seg[0]) & (lev <= seg[-1])
+            if not m.any(): continue
+            pos = np.searchsorted(seg, lev[m])                                # seg[pos-1] < lev <= seg[pos]
+            idx = (s0+pos-1) if d[s0] > 0 else (s1-pos)
+            Q.append(idx); IM.append(np.full(len(idx), jm)); IV.append(np.flatnonzero(m))
+    q = np.concatenate(Q) if Q else np.array([], int); im = np.concatenate(IM) if IM else q; iv = np.concatenate(IV) if IV else q
+    F = None
+    xs = np.array([]); MU = NU = np.array([], int)
+    if len(q):
+        MU, NU = nu[im], nu[iv]; lo, hi = a[q], a[q+1]
+        flo = G[q, im]+NU; fhi = G[q+1, im]+NU; x = lo-flo*(hi-lo)/np.where(fhi != flo, fhi-flo, 1.)   # secant start
+        for _ in range(12):
+            f = sth(x, 1)+NU-MU*sbe(x, 1); fp = sth(x, 2)-MU*sbe(x, 2)
+            left = (f > 0) == (flo > 0); lo = np.where(left, x, lo); hi = np.where(left, hi, x); flo = np.where(left, f, flo)
+            xn = x-f/np.where(fp != 0, fp, 1.); bad = (xn <= lo) | (xn >= hi) | ~np.isfinite(xn)
+            x = np.where(bad, .5*(lo+hi), xn)
+        xs = x; P2 = sth(x, 2)-MU*sbe(x, 2); Ph = sth(x)+NU*x-MU*sbe(x); w = np.sqrt(2*math.pi/np.abs(P2))
+        Full = w*np.exp(1j*np.sign(P2)*math.pi/4)
+        np.add.at(C, (im, iv), pref[im, iv]*Af(x)*np.exp(1j*Ph)*Full); info['n_stationary'] = len(x)
+        dl = np.where(swl, np.inf, (x-a[0])/w); dr = np.where(swr, np.inf, (a[-1]-x)/w)
+        info['min_end_distance_widths'] = float(np.minimum(dl, dr).min())
+    for e, on, se in ((0, swl, -1.), (1, swr, 1.)):
+        if not on: continue
+        xe = a[0] if e == 0 else a[-1]; fe = G[0 if e == 0 else -1][:, None]+nu[None, :]   # (mu, nu)
+        fpe = (sth(xe, 2)-nu*sbe(xe, 2))[:, None]*np.ones((1, M))
+        Pe = sth(xe)+nu[None, :]*xe-nu[:, None]*sbe(xe); ge = complex(Af(xe))
+        val = se*ge*np.exp(1j*Pe)/(1j*fe)                                               # exact leading endpoint terms
+        x0 = np.full((M, M), np.nan)
+        if len(xs):
+            order = np.argsort(-np.abs(xs-xe)); x0[im[order], iv[order]] = xs[order]   # nearest interior root wins
+        xe0 = xe-fe/np.where(fpe != 0, fpe, 1e-300); beyond = (xe0-xe)*(1 if e == 1 else -1) > 0
+        x0 = np.where(np.isnan(x0) & beyond, xe0, x0)
+        ok = ~np.isnan(x0)
+        if ok.any():
+            ii, jj = np.nonzero(ok); x0o = x0[ii, jj]; muo, nuo = nu[ii], nu[jj]
+            inside = (x0o >= a[0]) & (x0o <= a[-1]); xc = np.clip(x0o, a[0], a[-1])
+            P2 = np.where(inside, sth(xc, 2)-muo*sbe(xc, 2), fpe[ii, jj])
+            wv = np.sqrt(2*math.pi/np.abs(P2)); tt = (xe-x0o)/wv; use = np.abs(tt) <= T
+            if use.any():
+                ii, jj, xu, P2u, tu, mu_u, nu_u, xcu = ii[use], jj[use], x0o[use], P2[use], tt[use], muo[use], nuo[use], xc[use]
+                dx = xu-xcu
+                Ph0 = sth(xcu)+nu_u*xcu-mu_u*sbe(xcu)+(sth(xcu, 1)+nu_u-mu_u*sbe(xcu, 1))*dx+.5*P2u*dx**2
+                g0 = Af(xcu); Fu = np.sqrt(2*math.pi/np.abs(P2u))*np.exp(1j*np.sign(P2u)*math.pi/4)
+                Tail = _fresnel_part(P2u, xu, xu, np.full(len(xu), xe))-np.sign(xe-xu)*Fu/2
+                q_e = Ph0+.5*P2u*(xe-xu)**2; fq = P2u*(xe-xu); big = np.abs(tu) > 1e-3
+                kap = np.where(big, (ge*np.exp(1j*Pe[ii, jj])/fe[ii, jj])/np.where(big, g0*np.exp(1j*q_e)/np.where(big, fq, 1.), 1.), 1.)
+                val[ii, jj] = se*g0*np.exp(1j*Ph0)*Tail*kap; info['n_uniform'] += int(use.sum())
+        C += pref*val; info['n_endpoint_terms'] += M*M
+    return C, info
 
 
 def pencil_basis(C, i, tj, N):
