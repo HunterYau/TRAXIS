@@ -1,7 +1,7 @@
 {
  "test": "R1 (registered 6a58efd / f91c01b): candidate (b), V5b",
  "version": "wrap-remedies-1",
- "filter": "causal-band5-1",
+ "filter": "causal-band5b-1",
  "tx": "P1",
  "K_base": 13,
  "h5_tail": {
@@ -2149,5 +2149,6 @@
   "285": "P8",
   "300": "P8"
  },
- "passed": false
+ "passed": false,
+ "filter_note": "corrected after Codex review 9fd3478: r1_b5 wrote c5.VERSION; the run used h5b (W5b + R)"
 }

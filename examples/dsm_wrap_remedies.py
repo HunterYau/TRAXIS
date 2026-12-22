@@ -157,7 +157,7 @@ def r1_b5(tx='P1', variant='V5'):
     print('h5 tail', json.dumps(tail), flush=True)
     res, Kb = round_metrics(tx, variant, freqs=list(c5.BURSTS))
     worst = {fc: max(res[m][fc]['pre_sum'] for m in res) for fc in res['_self']}
-    out = dict(test=f'R1 (registered 6a58efd / f91c01b): candidate (b), {variant}', version=VERSION, filter=c5.VERSION,
+    out = dict(test=f'R1 (registered 6a58efd / f91c01b): candidate (b), {variant}', version=VERSION, filter=c5.VERSION_B if variant == 'V5b' else c5.VERSION,
                tx=tx, K_base=Kb, h5_tail=tail, per=res, worst=worst, worst_at={fc: max(res, key=lambda m: res[m][fc]['pre_sum']) for fc in worst},
                passed=bool(max(worst.values()) <= 1e-3))
     i2.jdump(f'wrap_b5_R1_{tx}.json' if variant == 'V5' else f'wrap_{variant}_R1_{tx}.json', out); print(json.dumps({k: out[k] for k in ('worst', 'worst_at', 'passed')}), flush=True); return out
