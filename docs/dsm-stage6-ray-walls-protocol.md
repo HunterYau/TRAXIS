@@ -275,3 +275,50 @@ separately and never deducted from or added to the limits.
 - **Pass** if the worst relative L2 difference against the unperturbed waveforms (0–400 µs, every receiver and frequency)
   is ≤ 1e-3. The worst case is reported.
 - **If it fails:** fall back to per-wave order limits, registered before use.
+
+### Step 2 result: FAIL (`part1_step2.json`)
+- **Passed:**
+  - Insensitivity: worst 7e-8 for K + 2 rounds and for M = 150 µs.
+  - Convergence: the K-round sum matches the direct balanced solve to ≤ 1.1e-8.
+  - Reciprocity: ≤ 3.2e-15.
+- **(a) Wraparound fails:**
+  - Σ pre reaches 8.8e-3 and Σ tail reaches 2.5e-2.
+  - The main term (round 0) alone has pre 0.4–2.5e-3 and tail 2–8e-3.
+- **Diagnosis:** the main-term content runs well past 450 µs. Relative to the window norm it is 0.07–0.13 at 600–700 µs,
+  1.8e-2 at 700–750 µs and 2–3e-3 at 850–900 µs. The wrapped part shows up as 1.3e-3 in 0–50 µs.
+  - The (early inc × all rx) and (late inc × early rx) products end at about 700 µs.
+  - The causal filter's tail and the scattering response then spread that content past 900 µs.
+  - The interaction rounds add similar relative amounts.
+
+### Step 2b (registered before it runs): time-limited inputs, still bounded iteration with no intermediate cuts
+- **Fits:** re-fit every map (incident and receiver) in 4 time parts.
+  - Split points 112.5, 225 and 337.5 µs, with the same cos² ramps (half-width 25 µs) and the same 400 → 450 µs end taper.
+  - The parts sum to the v2 window exactly.
+- **Nominal part starts:** s = (0, 87.5, 200, 312.5) µs, each split point minus the ramp.
+- **Pairs included:** an incident part p, carried through j rounds, is paired with receiver part q only if
+  s_p + s_q + j (d_AB − 40 mm)/5400 m/s ≤ 400 µs + M, with M = 50 µs. Excluded pairs cannot reach a receiver before 450 µs.
+- **Rounds:** K is as in step 2.
+- **Rerun:** the step 2 checks (a)–(d) and step 3 run unchanged, with the same limits.
+
+### Step 2 diagnostics (report-only, after the failure; step 2b was NOT run)
+- **Per burst frequency:** the registered check used broadband signals. I redid it after the burst, with each round j
+  synthesised on the 900 µs period, cut to the record and then burst. The worst Σ_j pre-arrival content, relative to the
+  0–400 µs window:
+
+  | Burst | All rounds | Main term alone |
+  |---|---|---|
+  | 50 kHz | 4.2e-2 (P1), 1.1e-1 (P2) | 8.5e-3 to 9.1e-3 |
+  | 100 kHz | 0.9–1.4e-2 | 2–9e-4 |
+  | 150–300 kHz | 1.8–3.5e-3 | 2–4e-4 |
+
+- **At 50 kHz, higher rounds do not decay inside the window:** the rounds 1–3 norms are 0.029, 0.011 and 0.010 at
+  P1 → P5. Their in-window content is dominated by wrapped content.
+- **Not a noise-floor effect:** truncating the table orders at 1e-9 or 1e-7 leaves these numbers unchanged to the
+  printed precision.
+- **Cause:** at low frequency each A ↔ B hop adds 90–150 µs (A0). The map-fit products already reach about 700 µs. The
+  causal filter's low-edge tail is long: 5 % of its rms amplitude lies beyond 200 µs and 1.6 % beyond 300 µs. So content
+  passes 900 µs and wraps into the window.
+- **Why step 2b would not fix it:** the registered 4-part refit (about 2.2 h of fits) still admits pairs that end near
+  700 µs with M = 50 µs, and it does not shorten the 90–150 µs per-hop delays at 50 kHz.
+- **Conclusion:** bounded iteration on the 900 µs bin grid cannot be made wrap-free at 50–100 kHz. The fix needs a longer
+  period or complex frequency. That is a user decision (STOP).
