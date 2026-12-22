@@ -322,3 +322,19 @@ separately and never deducted from or added to the limits.
   700 µs with M = 50 µs, and it does not shorten the 90–150 µs per-hop delays at 50 kHz.
 - **Conclusion:** bounded iteration on the 900 µs bin grid cannot be made wrap-free at 50–100 kHz. The fix needs a longer
   period or complex frequency. That is a user decision (STOP).
+
+---
+## User addition 2026-12-21: Part 2, step 6 (applies when Part 2 starts)
+- **Method:** the converting (S0 ↔ SH0) corner paths use the modal pencil method instead of a plain Snell ray. The pencil
+  method is also the reference for all ray paths.
+  - 2020, finite isotropic plates: doi 10.1016/j.ultras.2020.106078.
+  - 2022, composite extension: doi 10.1016/j.ndteint.2021.102598.
+- **How:** follow the papers' chaining of propagation and reflection matrices, so the pencil spreading is right through
+  every reflection and mode conversion.
+- **Compatibility checks against our cylindrical scattering matrices:** angular-order normalisation, phase conventions,
+  geometric spreading and mode conversion.
+- **No double counting:** exact Hankel (image-source) propagation already includes spreading. Pencil spreading applies
+  only where no image source exists (the converting paths).
+- **To record:** where our implementation differs from the papers and why; whether the papers treat corner diffraction;
+  the accuracy they report.
+- **Paths:** keep only paths that arrive inside the window.
