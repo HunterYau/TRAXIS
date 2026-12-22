@@ -125,16 +125,20 @@ def test_1a(tx='P1'):
 def test_1b(tx='P1', taper=False):
     rx = [m for m in sh.PZT8 if m != tx]; cen = i2.centres(['A', 'B']); K = i2.K_rounds(tx, rx, ['A', 'B'], cen, 50e-6)
     T0, _ = da.load_table(); dt = s6.run(f'healthy_{tx}_map')['dt']; Tw = weighted_table(T0, dt)
+    e1 = None
     if taper:
-        A = assemble_tapered(tx, rx, K, 30e-6, T=Tw); A0 = assemble_tapered(tx, rx, 0, 30e-6, T=T0)
+        A = assemble_tapered(tx, rx, K, 30e-6, T=Tw); A80 = assemble_tapered(tx, rx, K, 80e-6, T=Tw)
+        e1 = rel_all(final_signals(A80, range(K+1), rx), final_signals(A, range(K+1), rx), A['dt']); w1 = max(e1, key=e1.get)
+        print('E1 worst', e1[w1], w1, flush=True)
     else:
-        A = i2.assemble2(tx, rx, K=K, T=Tw); P, Ps, _, _ = wr.load_spectra(tx)
-        A0 = dict(P={m: P[m][:1] for m in rx}, Ps=Ps[:1], dt=A['dt'], run=A['run'])
+        A = i2.assemble2(tx, rx, K=K, T=Tw)
+    P, Ps, _, _ = wr.load_spectra(tx); A0 = dict(P={m: P[m][:1] for m in rx}, Ps=Ps[:1], dt=A['dt'], run=A['run'])   # untapered, unweighted
     e2 = rel_all(final_signals(A, [0], rx), final_signals(A0, [0], rx), A['dt']); w = max(e2, key=e2.get); print('E2 worst', e2[w], w, flush=True)
     res, worst, at = r1_metrics(tx, A, K); print('R1', json.dumps({k: f'{v:.1e}' for k, v in worst.items()}), at, flush=True)
     lab = 'test1ab' if taper else 'test1b'
     out = dict(test=f'Test {lab} (registered 8a0b78d): smooth order weight{" + end tapers" if taper else ""}; E2 accuracy guard, R1',
-               version=VERSION, tx=tx, K=K, E2_worst=e2[w], E2_at=w, E2_passed=bool(e2[w] <= 1e-3), E2=e2,
+               version=VERSION, tx=tx, K=K, E1_worst=None if e1 is None else max(e1.values()), E1_passed=None if e1 is None else bool(max(e1.values()) <= 1e-3),
+               E2_worst=e2[w], E2_at=w, E2_passed=bool(e2[w] <= 1e-3), E2=e2,
                R1_worst=worst, R1_at=at, R1_passed=bool(max(worst.values()) <= 1e-3), R1=res)
     i2.jdump(f'{lab}_{tx}.json', out)
     np.savez(f'outputs/dsm/stage6/{lab}_{tx}.npz', **{f'P_{m}': A['P'][m] for m in rx}, Ps=A['Ps'], K=K); return out

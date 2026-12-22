@@ -686,3 +686,17 @@ Worst 6.3e-4 (P8, 100 kHz), median about 1e-6. The 50 kHz noise failure (7.2e-3)
   - Tapering them in time destroys those cancellations.
 - **Valid alternative (not cheap):** taper the map records in time and refit for each round's limit. That is about 1 h of
   fitting per distinct limit, for about 14 limits per transmitter.
+
+### Test 1b: E2 PASSES, R1 FAILS, unchanged (`test1b_P1.json`)
+- **E2:** 2.9e-5 (P8, 100 kHz). The order weight does not change the physics.
+- **R1:** 5.9e-3 (100 kHz), 1.6–2.8e-3 (150–300 kHz), identical to b-P1b to the printed digits. The main term is
+  ≤ 4.7e-4.
+- **Answer to the user's question:** the late tail of the A–B rounds is **real** content beyond 900 µs. It is not an
+  artefact of bin-to-bin jumps.
+
+### Combination 1a + 1b: run as registered (neither passed R1 alone)
+- **Checks:** E1 (M = 30 against 80 µs) and R1.
+- **E2:** compared against the untapered, unweighted main term (the saved b-P1b spectra). This is stricter than a tapered
+  baseline and was fixed in code before the run.
+- **Why it could work:** the order weight sets T_n to zero exactly in the high orders where the fit coefficients are not
+  compact, which is the cause of the 1a failure.
