@@ -124,3 +124,17 @@ Written 2026-12-21. Sections are added and committed before each test runs; limi
 - **Also reported:** |H_t| at the out-of-band frequencies 1–20 kHz (as max over f ≤ 20 kHz) and the in-band deviation
   max ||H_t| − W4| over 21–469 kHz.
 - **Signals, windows and limit:** as Q1.
+
+### Q1f result: FAIL, 4 of 246 counted rows (q1f_tapered_causal_route.json)
+- **100–300 kHz:** pass with a wide margin. Worst L2 2.5e-4 at 100 kHz and ≤ 5.3e-5 at 150–300 kHz.
+- **50 kHz:** four rows fail, up to L2 2.0e-3 / envelope 1.5e-3. They are low-energy windows (F 0.03–0.11).
+- **Filter cost:** the taper changes |H| by up to 0.096 against W4 (at the low edge). It leaks up to 3.5 % at 19–20 kHz
+  (≤ 1e-3 below 9 kHz).
+
+### STOP (2026-12-21) before any validation, per the registered Q1b rule
+- **Q1 and Q1b fail.** With the current Stage 6 routes, processing alone moves the 0–400 µs metrics by up to about 0.6–1.2 %
+  at 50 kHz and about 0.1–0.3 % at 100–300 kHz.
+- **Causal-filter routes (Q1e, Q1f)** remove most of the mismatch, but they change the Stage 6 band filter.
+- **Q2** estimates defect → PZT → defect returns at 0.15–0.2 % of defect − healthy (200–300 kHz), above the 0.1 % threshold.
+- **Next step:** the user's decision.
+- **Note:** after Q1b failed, Q1c–Q1f were run as report-only diagnostics and proposal checks. No validation was run.
