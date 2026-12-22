@@ -1,0 +1,160 @@
+"""Modal pencil (ray-tube) evaluation of wall-path chains (NEW research module; Stage 6 ray walls, Part 2).
+
+Standard theory, implemented without the papers (doi 10.1016/j.ultras.2020.106078, 10.1016/j.ndteint.2021.102598 were
+not available). The pencil method follows a ray tube through every edge reflection and mode conversion and gets the
+amplitude from the tube's spreading. In 2D this is exactly the leading stationary-phase term of the chain's plane-wave
+integral (Sommerfeld / Weyl), because the tube spreading through the chain is the second derivative of the chain phase
+with respect to the launch angle:
+    straight leg:        q -> q + l
+    reflection k1 -> k2: q -> q k2 cos^2(th2) / (k1 cos^2(th1))    (flat edge, Snell k1 sin th1 = k2 sin th2)
+and Phi''(alpha0) = k1 q_final (q_final measured in launch-angle units). Here Phi'' is taken directly from the exact chain
+phase (dsm_walls2 propagation), so the chaining of propagation and reflection matrices is the same one the image and
+spectral methods use.
+
+Conventions (dsm_walls): an outgoing exponential wave H_nu(k r) e^{i nu theta} at the source is
+    (1 / pi) int i^nu e^{i nu alpha} e^{-i k d(alpha).x} d alpha,
+and a plane wave e^{-i k d(beta).x} at the receiver has regular exponential coefficients (-i)^mu e^{-i mu beta}. For one
+chain (fixed edge order and wave types) with amplitude A(alpha) (product of edge reflection coefficients), chain phase
+theta(alpha) (source -> receiver centre) and final direction beta(alpha):
+    C[mu, nu] = (1 / pi) int i^nu (-i)^mu A(alpha) exp(i Phi(alpha)) d alpha,   Phi = theta + nu alpha - mu beta,
+and the pencil value is the sum over the real stationary points Phi'(alpha0) = 0 of
+    (1 / pi) i^nu (-i)^mu A(alpha0) sqrt(2 pi / |Phi''|) exp(i Phi(alpha0) + i sgn(Phi'') pi / 4).
+The orders nu and mu are kept in the phase (uniform in the order: the Debye form of H_q for a straight path), so the
+error is O(1 / (k L)) per chain, not O(n^2 / (k L)).
+
+Applies to fully propagating chains only (real stationary points). Spreading is counted once: these values replace the
+whole plane-wave integral of a chain; they are never multiplied with an image (Hankel) solution.
+"""
+import math
+
+import numpy as np
+from scipy.interpolate import CubicSpline
+
+from traxis import dsm_walls as dw, dsm_walls3 as dw3
+
+VERSION = 'pencil-stationary-1'
+
+
+def _sig_digits(s):
+    out = []; s = int(s)
+    while s: out.append(s % 10); s //= 10
+    return out[::-1]
+
+
+def chains(wp, xw, yw, k, rint, i, alpha):
+    """Fully propagating chains of path (xw, yw), initial type i, on the real angles alpha (increasing): list of dict(types,
+    sig, a (angles of one contiguous run), A, theta, beta, tj, conv). One entry per contiguous run of constant edge order."""
+    g = wp.guards; wp.guards = False; wp.debug = True
+    try: res = wp._propagate(xw, yw, k, rint, alpha.astype(complex), i)
+    finally: wp.guards = g
+    out = []
+    for (amp, tj, beta, ph), sig in zip(res, wp.last_hist):
+        tr = -k[tj]*(np.cos(beta)*wp.shift[0]+np.sin(beta)*wp.shift[1]); th = ph+tr
+        ok = (amp != 0) & (np.abs(beta.imag) < 1e-12) & (np.abs(th.imag) < 1e-9*max(1., np.abs(th.real).max()))
+        if not ok.any(): continue
+        s = np.where(ok, sig, -1)
+        # contiguous runs of constant signature
+        br = np.flatnonzero(np.diff(s) != 0)+1; st = np.r_[0, br]; en = np.r_[br, len(s)]
+        for a0, a1 in zip(st, en):
+            if s[a0] < 0 or a1-a0 < 8: continue
+            d = _sig_digits(s[a0]); types = [(x-1) % 3 for x in d]
+            # an end is an order switch when the neighbouring angle carries a live chain of the same wave (types) with
+            # another edge order: the integrand jumps there and the run integral is truncated at that end
+            sw = (a0 > 0 and s[a0-1] >= 0, a1 < len(s) and s[a1] >= 0)
+            out.append(dict(sig=int(s[a0]), types=types, tj=tj, conv=any(t != i for t in types), a=alpha[a0:a1].real.copy(),
+                            A=amp[a0:a1].copy(), theta=th[a0:a1].real.copy(), beta=np.unwrap(beta[a0:a1].real), switch=sw))
+    return out
+
+
+def _fresnel_part(P2, x0, lo, hi):
+    """int_lo^hi exp(i P2 (x - x0)^2 / 2) dx (lo / hi may be -inf / inf), vectorised."""
+    from scipy.special import fresnel
+    c = np.sqrt(np.abs(P2)/math.pi)
+    def F(x):
+        t = np.clip((x-x0)*c, -1e8, 1e8); S, C = fresnel(t); return C+1j*S
+    v = (F(hi)-F(lo))/c
+    return np.where(P2 > 0, v, np.conj(v))
+
+
+def pencil_exp(ch, N, T=8.):
+    """C (2N+1, 2N+1) [mu, nu] exponential-basis pencil values of one chain (one run [a, b] of constant edge order), plus
+    diagnostics. Uniform leading-order evaluation of the run integral int_a^b A exp(i Phi), with the quadratic expansion
+    at a stationary point x0 (Phi'(x0) = 0):
+        int_a^b ~ A0 exp(i Phi0) [ Full (H(b - x0) - H(a - x0)) + Tail(b) - Tail(a) ],
+        Full = sqrt(2 pi / |P2|) exp(i sgn(P2) pi / 4),  Tail(x) = int_x0^x exp(i P2 (s - x0)^2 / 2) ds - sgn(x - x0) Full / 2.
+      * every stationary point inside the run gives Full (the pencil value of the ray);
+      * an order-switch end e (the integrand jumps there) gives the endpoint function Tail(e) of the stationary point
+        nearest to it (inside the run, or beyond e by the linear extrapolation of Phi' from e), scaled by kappa so that
+        far from x0 it equals the exact leading endpoint term A(e) exp(i Phi(e)) / (i Phi'(e)); with no stationary point
+        within T widths (w = sqrt(2 pi / |Phi''|)) the exact endpoint term is used;
+      * ends that are not order switches (critical angles, segment ends) are not truncated and give no term.
+    For an integrand continuous across a switch (type-preserving chains) the two runs' end terms cancel and their Full /
+    Tail parts recombine into one Gaussian, so the split is invisible. For converting chains they are the GO jump of the
+    edge order at a corner ray (corner diffraction is not modelled)."""
+    a = ch['a']; sth = CubicSpline(a, ch['theta']); sbe = CubicSpline(a, ch['beta'])
+    sAr = CubicSpline(a, ch['A'].real); sAi = CubicSpline(a, ch['A'].imag)
+    Af = lambda x: sAr(x)+1j*sAi(x)
+    t1 = sth(a, 1); b1 = sbe(a, 1); swl, swr = ch.get('switch', (False, False))
+    nu = np.arange(-N, N+1); C = np.zeros((2*N+1, 2*N+1), complex); nsp = 0; wmin = np.inf; nend = 0; nuni = 0
+    pref = lambda mu, n: (1/math.pi)*(1j**n)*((-1j)**mu)
+    for im, mu in enumerate(nu):
+        F = t1[:, None]+nu[None, :]-mu*b1[:, None]                       # Phi' on the grid, all nu
+        sgn = np.sign(F); q, j = np.nonzero(sgn[:-1]*sgn[1:] < 0)
+        xs = np.array([]); js = np.array([], int)
+        if len(q):
+            lo, hi = a[q], a[q+1]; x = .5*(lo+hi); nuj = nu[j]
+            for _ in range(30):
+                f = sth(x, 1)+nuj-mu*sbe(x, 1); fp = sth(x, 2)-mu*sbe(x, 2)
+                xn = x-f/np.where(fp != 0, fp, 1.); bad = (xn <= lo) | (xn >= hi)
+                fl = sth(lo, 1)+nuj-mu*sbe(lo, 1); left = np.sign(f) == np.sign(fl)
+                lo = np.where(left, x, lo); hi = np.where(left, hi, x)
+                x = np.where(bad, .5*(lo+hi), xn)
+            xs, js = x, j
+            P2 = sth(x, 2)-mu*sbe(x, 2); Ph = sth(x)+nu[j]*x-mu*sbe(x); w = np.sqrt(2*math.pi/np.abs(P2))
+            Full = w*np.exp(1j*np.sign(P2)*math.pi/4)
+            np.add.at(C[im], j, pref(mu, nu[j])*Af(x)*np.exp(1j*Ph)*Full); nsp += len(x)
+            dl = np.where(swl, np.inf, (x-a[0])/w); dr = np.where(swr, np.inf, (a[-1]-x)/w); wmin = min(wmin, float(np.minimum(dl, dr).min()))
+        for e, on, se in ((0, swl, -1.), (1, swr, 1.)):
+            if not on: continue
+            xe = a[0] if e == 0 else a[-1]; fe = F[0 if e == 0 else -1]; fpe = sth(xe, 2)-mu*sbe(xe, 2)
+            Pe = sth(xe)+nu*xe-mu*sbe(xe); ge = Af(xe)
+            exact = se*ge*np.exp(1j*Pe)/(1j*fe)                             # exact leading endpoint term, all nu
+            # nearest stationary point: interior roots of this nu, else the extrapolated root beyond this end
+            x0 = np.full(len(nu), np.nan)
+            if len(xs):
+                d = np.abs(xs-xe); order = np.argsort(-d)                   # nearest last -> wins in the assignment
+                x0[js[order]] = xs[order]
+            xe0 = xe-fe/(fpe if fpe != 0 else 1e-300); beyond = (xe0-xe)*(1 if e == 1 else -1) > 0
+            x0 = np.where(np.isnan(x0) & beyond, xe0, x0)
+            ok = ~np.isnan(x0); val = exact.copy()
+            if ok.any():
+                x0o = x0[ok]; P2 = sth(np.clip(x0o, a[0], a[-1]), 2)-mu*sbe(np.clip(x0o, a[0], a[-1]), 2)
+                inside = (x0o >= a[0]) & (x0o <= a[-1]); P2 = np.where(inside, P2, fpe)
+                w = np.sqrt(2*math.pi/np.abs(P2)); t = (xe-x0o)/w; use = np.abs(t) <= T
+                if use.any():
+                    xu, P2u, tu = x0o[use], P2[use], t[use]; nuu = nu[ok][use]
+                    xc = np.clip(xu, a[0], a[-1]); dx = xu-xc
+                    Ph0 = sth(xc)+nuu*xc-mu*sbe(xc)+(sth(xc, 1)+nuu-mu*sbe(xc, 1))*dx+.5*P2u*dx**2   # phase at x0 (exterior: continued)
+                    g0 = Af(xc)
+                    Full = np.sqrt(2*math.pi/np.abs(P2u))*np.exp(1j*np.sign(P2u)*math.pi/4)
+                    Tail = _fresnel_part(P2u, xu, xu, np.full(len(xu), xe))-np.sign(xe-xu)*Full/2
+                    # kappa: far from x0 the Tail term equals the exact endpoint term
+                    q_e = Ph0+.5*P2u*(xe-xu)**2; fq = P2u*(xe-xu)
+                    kap = np.where(np.abs(tu) > 1e-3, (ge*np.exp(1j*Pe[ok][use])/fe[ok][use])/np.where(np.abs(tu) > 1e-3, g0*np.exp(1j*q_e)/fq, 1.), 1.)
+                    vv = val[ok]; vv[use] = se*g0*np.exp(1j*Ph0)*Tail*kap; val[ok] = vv; nuni += int(use.sum())
+            C[im] += pref(mu, nu)*val; nend += len(nu)
+    return C, dict(n_stationary=nsp, min_end_distance_widths=wmin, n_endpoint_terms=nend, n_uniform=nuni)
+
+
+def pencil_basis(C, i, tj, N):
+    """Exponential-basis chain values -> (N+1, 2, N+1, 2) [m, fm, n, fn] in the dsm_method basis."""
+    return np.einsum('mfa,ab,bnc->mfnc', dw._from_exp(tj, N), C, dw._to_exp(i, N))
+
+
+def grid(wp, xw, yw, k, n_per_rad=None, nmin=20000):
+    """Real angles of the path's propagating segment: the corner quadrant (corner paths) or the half plane (one-axis)."""
+    if xw and yw: a, b = wp._segment(xw, yw)
+    else:
+        psi, _ = wp.E[(xw or yw)[0]]; a, b = psi-math.pi/2, psi+math.pi/2
+    n = max(nmin, int((b-a)*(n_per_rad or 0)))
+    e = 1e-7*(b-a); return np.linspace(a+e, b-e, n)

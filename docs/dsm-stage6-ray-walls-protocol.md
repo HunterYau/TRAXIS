@@ -710,3 +710,44 @@ Worst 6.3e-4 (P8, 100 kHz), median about 1e-6. The 50 kHz noise failure (7.2e-3)
 
 **Outcome of 1a and 1b:** neither passes R1, so the 900 µs grid is not kept for the interaction. Next: measure the length
 needed (A–B from the 1800 µs reference, plus a kinematic bound for the Part 2 wall paths), then choose 1200 or 1800 µs.
+
+### Diagnostic (report only): which coefficients are time-compact (P1, recess B, 900 µs grid, R window)
+Energy fraction beyond 550 µs (and before −20 µs), worst bin over families and waves.
+
+| order n | incident a_n (fit) | scattered b_n = T a_n |
+|---|---|---|
+| 0 / 2 / 5 | 1e-6 / 3e-6 / 8e-6 | 3e-5 / 6e-5 / 2e-4 |
+| 8 / 11 / 14 | 1.3e-2 / 3.1e-2 / 6.5e-2 | 9e-5 / 2e-5 / 5e-5 |
+| 18 / 22 / 26 | 9.4e-2 / 5.1e-2 / 5.7e-2 | 7e-5 / 4e-4 / 2e-4 |
+| 30 | 2.6e-2 | 0.21 (norm 1.4e-8 against 2e-4 at n = 0; negligible) |
+
+- The incident coefficients are not field-like above n ≈ 8. They are normalised by J_n(kr), so their size and time
+  spread grow with the order, which is why 1a failed.
+- The scattered coefficients are compact at every order that matters. This is necessary for a time window on b (the
+  existing wall method's Π, 'b_only') to be valid, but **not sufficient** (Codex). Compact tails before translation do
+  not bound the error after the return operator and the receiver pairing. The earlier P1 A → B test with an outgoing
+  cut alone gave a coefficient ratio of 8.8e8 against 0.18 without it.
+- **Consequence:** any Π used in Part 2 is tested directly. Cut against uncut, after the actual wall operator, the
+  rescattering and the receiver pairing, in the 0–400 µs window (registered with Part 2).
+
+### R2 on the 1800 µs band: definition details (registered before it runs; Codex review after f232021)
+- **Reference:** the A + B rounds (b-P1b spectra, K = 13 for P1) on the 1800 µs grid. These are the 900 µs bins plus
+  the 266 mid-bins in 25–320 kHz, from mid-bin fits (stored with their frequency vector) and the D40_d2_mid1800 table.
+  Synthesis is on the 1800 µs period.
+- **Processing:** both grids use the same raised-cosine band weight (15 % edges) and the same processing, synthesis →
+  5-cycle bursts → h5b.
+  - Band 1: 25–200 kHz, bursts 100 and 150 kHz.
+  - Band 2: 100–320 kHz, bursts 150 and 200 kHz.
+- **Fold check (Codex):** raw synthesis per round, before any cropping, burst, filter or self-term convolution.
+  - x900(t) = x1800(t) + x1800(t + 900 µs) must hold to round-off. Checked on the P7 main part and the self term.
+  - The folded half x1800(t + 900 µs) after processing (P7 100 kHz and all others) is reported as the measured 900 µs
+    fold.
+- **R1 of the reference:** every receiver and the self term. Per round j, the content before t_min(j) − 10 µs, summed
+  over rounds, relative to the 0–400 µs norm of the all-round signal. The self term is on ts with the tx → tx limits. The
+  band weight replaces R, because the reference exists only in the band.
+- **Pass:** R2 < 1e-3 for every receiver and burst, AND the reference passes R1 (≤ 1e-3, finite, complete).
+  - A failed reference is reported as a failed reference, not as a disagreement.
+  - 250–300 kHz are not covered by either band and are checked after the full build.
+- **Reported, not registered:** the reference content in [1200, 1600] µs after processing, an estimate of what a
+  1200 µs period would fold into the window. It assumes no content beyond 1800 µs and approximates the self-term
+  convolution at the segment start.

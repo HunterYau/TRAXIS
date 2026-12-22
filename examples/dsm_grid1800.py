@@ -25,12 +25,17 @@ def build_table(workers=8):
 
 # ------------------------------------------------------------------------------------------------------------ inputs at the mid-bins
 def _save_fit(name, o):
-    FITDIR.mkdir(parents=True, exist_ok=True); np.savez(FITDIR/f'{name}.npz', **o)
+    FITDIR.mkdir(parents=True, exist_ok=True); np.savez(FITDIR/f'{name}.npz', **o, _freqs=mid_bins())
 
 
 def _load_fit(name):
+    """Cached fit at the mid-bins; the stored frequency vector must equal mid_bins() (Codex: keys must carry the band)."""
     p = FITDIR/f'{name}.npz'
-    if p.exists(): z = np.load(p); return {k: z[k] for k in z.files}
+    if not p.exists(): return None
+    z = np.load(p)
+    if '_freqs' not in z.files or len(z['_freqs']) != len(mid_bins()) or not np.allclose(z['_freqs'], mid_bins(), rtol=0, atol=1e-3):
+        raise RuntimeError(f'{p}: stored frequencies missing or different from the current band')
+    return {k: z[k] for k in z.files if k != '_freqs'}
 
 
 def tx_fit_mid(tx, site, charge):
@@ -81,7 +86,7 @@ def table_mid():
 
 def W_mid(dt, r=.030):
     from traxis import dsm_method as dmm
-    p = FITDIR/f'W_{dt:.6e}.npy'
+    p = FITDIR/f'W_{dt:.6e}_{len(mid_bins())}_{mid_bins()[0]:.0f}.npy'
     if p.exists(): return np.load(p)
     pc = dmm.plate_cells(); f = mid_bins(); out = np.zeros((len(f), da.NMAX+1, 3), complex)
     for b, ff in enumerate(f):
@@ -93,7 +98,7 @@ def W_mid(dt, r=.030):
 
 def k_mid(dt):
     from traxis import dsm_method as dmm
-    p = FITDIR/f'k_{dt:.6e}.npy'
+    p = FITDIR/f'k_{dt:.6e}_{len(mid_bins())}_{mid_bins()[0]:.0f}.npy'
     if p.exists(): return np.load(p)
     pc = dmm.plate_cells(); k = np.array([dmm.Waves(pc, f, dt).k.real for f in mid_bins()]); FITDIR.mkdir(parents=True, exist_ok=True); np.save(p, k)
     return k
@@ -140,6 +145,90 @@ def assemble_mid(tx='P1', K=None):
     print(f'mid assembly {tx}: K {K}, {time.time()-t0:.0f} s', flush=True); return A
 
 
+# ------------------------------------------------------------------------------------------------------------ R2 and length
+BANDS = {'b1': ((25e3, 200e3), (100e3, 150e3)), 'b2': ((100e3, 320e3), (150e3, 200e3))}
+
+
+def band_weight(f, lo, hi, edge=.15):
+    f = np.asarray(f, float); w = np.zeros_like(f); L = edge*(hi-lo); m = (f >= lo) & (f <= hi); w[m] = 1.
+    a = m & (f < lo+L); w[a] = .5*(1-np.cos(np.pi*(f[a]-lo)/L)); b = m & (f > hi-L); w[b] = .5*(1+np.cos(np.pi*(hi-f[b])/L)); return w
+
+
+def r2(tx='P1'):
+    """R2 (registered 9797470, restated 6a58efd / 8a0b78d) with the Codex additions (review after f232021):
+      * fold check (raw synthesis per round, before cropping, burst, filter or self-term convolution):
+        x900(t) = x1800(t) + x1800(t + 900 us) for identical band weights and identical spectra at the shared bins;
+      * the folded second half x1800(t + 900 us) after processing, in 0-400 us (what the 900 us period adds);
+      * R1 of the 1800 us reference: every receiver and the self term (t_min of dsm_interact2, self term on ts with the
+        tx -> tx limits), with the band weight in place of R (the reference exists only in the band);
+      * R2: 900 us vs 1800 us, same band weight, same processing (synthesis -> bursts -> h5b), every receiver;
+      * passed only if R2 < 1e-3 everywhere AND the reference passes R1 (<= 1e-3, finite, complete). A failed reference
+        is reported as such, not as a disagreement.
+    Also reported (estimate, not registered): the content of the 1800 us reference in [1200, 1600] us after processing,
+    i.e. what a 1200 us period would fold into the window (assuming no content beyond 1800 us)."""
+    from scipy.signal import fftconvolve
+    from examples import dsm_causal_band5 as c5, dsm_interact2 as i2, dsm_stage6 as s6, dsm_wrap_remedies as wr
+    from traxis import dsm_method as dmm
+    P9, Ps9, K, rx = wr.load_spectra(tx); z = np.load(f'outputs/dsm/stage6/grid1800_mid_{tx}.npz')
+    if int(z['K']) != K: raise RuntimeError('K differs')
+    Pm = {m: z[f'P_{m}'] for m in rx}; Psm = z['Ps']; rh = s6.run(f'healthy_{tx}_map'); dt = rh['dt']; n = len(rh['volt'])
+    t = (np.arange(n)+1)*dt; ts = np.arange(n)*dt; fm = mid_bins(); f9 = da.BINS; cen = i2.centres(['A', 'B']); h = c5.h5b(dt)
+    sel9 = (f9 >= LO-1e-6) & (f9 <= HI+1e-6); fu = np.r_[f9[sel9], fm]; o = np.argsort(fu); fu = fu[o]; P2 = 2*da.PERIOD
+    U = lambda X9, Xm: np.concatenate([np.asarray(X9)[..., sel9], np.asarray(Xm)], -1)[..., o]
+    S9 = lambda X, w, tt: dmm.synth(w*X, f9, da.PERIOD, tt, dt)
+    SU = lambda X, w, tt: dmm.synth(w*X, fu, P2, tt, dt)
+    proc = lambda y, fc: fftconvolve(da.bursts_of(y, dt, [fc])[fc], h)[:len(y)]
+    vv = {m: np.asarray(rh['volt'][:, rh['ids'].index(m)], float) for m in rx}
+    out = dict(test='R2 + R1 of the 1800 us reference + fold check (registered; Codex additions)', tx=tx, K=K, band_edge=.15, bands={},
+               untested='bursts 250, 270, 285, 300 kHz (outside both bands; checked after the full build)')
+    ok_all = True
+    for bk, ((lo, hi), fcs) in BANDS.items():
+        w9 = band_weight(f9, lo, hi); wu = band_weight(fu, lo, hi); res = {}
+        # fold check, raw, per round (P7 receiver main part and the self term)
+        fold = []
+        for j in range(K+1):
+            for X9, Xm, tt in ((P9['P7'][j], Pm['P7'][j], t), (Ps9[j], Psm[j], ts)):
+                x9 = S9(X9, w9, tt); x18 = SU(U(X9, Xm), wu, tt)+SU(U(X9, Xm), wu, tt+da.PERIOD)
+                fold.append(float(np.abs(x9-x18).max()/max(np.abs(x9).max(), 1e-300)))
+        # per-round signals on both grids (receivers: main - self convolution; self term on ts)
+        sig9 = {m: [] for m in rx+['_self']}; sigU = {m: [] for m in rx+['_self']}; sigF = {m: [] for m in rx+['_self']}
+        for j in range(K+1):
+            r9 = S9(Ps9[j], w9, ts); rU = SU(U(Ps9[j], Psm[j]), wu, ts); rF = SU(U(Ps9[j], Psm[j]), wu, ts+da.PERIOD)
+            sig9['_self'].append(r9); sigU['_self'].append(rU); sigF['_self'].append(rF)
+            for m in rx:
+                Xu = U(P9[m][j], Pm[m][j])
+                sig9[m].append(S9(P9[m][j], w9, t)-fftconvolve(r9, vv[m])[:n])
+                sigU[m].append(SU(Xu, wu, t)-fftconvolve(rU, vv[m])[:n])
+                sigF[m].append(SU(Xu, wu, t+da.PERIOD)-fftconvolve(rF, vv[m])[:n])
+        for m in rx+['_self']:
+            tt = ts if m == '_self' else t; W = tt <= 400e-6
+            for fc in fcs:
+                a = proc(sum(sig9[m]), fc); bU = proc(sum(sigU[m]), fc); bF = proc(sum(sigF[m]), fc); ref = np.linalg.norm(bU[W])
+                pre = 0.
+                for j in range(K+1):
+                    tm = i2.t_min_round(tx, tx if m == '_self' else m, ['A', 'B'], cen, j)-10e-6
+                    pre += np.linalg.norm(proc(sigU[m][j], fc)[tt < tm])/ref
+                # 1200 us estimate: reference content in [1200, 1600] us (raw, then processed on that segment's own axis)
+                y12 = None
+                if m != '_self':
+                    tl = t+1200e-6; seg = SU(U(P9[m].sum(0), Pm[m].sum(0)), wu, tl)-fftconvolve(SU(U(Ps9.sum(0), Psm.sum(0)), wu, ts+1200e-6), vv[m])[:n]
+                    y12 = float(np.linalg.norm(proc(seg, fc)[W])/ref)
+                res[f'{m}_{fc/1e3:g}'] = dict(R2=float(np.linalg.norm((a-bU)[W])/ref), R1_ref=float(pre),
+                                             fold_900=float(np.linalg.norm(bF[W])/ref), est_1200=y12)
+        r2w = max(v['R2'] for v in res.values()); r1w = max(v['R1_ref'] for v in res.values())
+        finite = all(np.isfinite([v['R2'], v['R1_ref']]).all() for v in res.values())
+        ref_ok = bool(finite and r1w <= 1e-3); agree = bool(finite and r2w < 1e-3)
+        out['bands'][bk] = dict(band=(lo, hi), bursts=list(fcs), fold_check_max=max(fold), R2_worst=r2w, R1_ref_worst=r1w,
+                                reference_passes_R1=ref_ok, R2_passes=agree, fold_900_worst=max(v['fold_900'] for v in res.values()),
+                                est_1200_worst=max(v['est_1200'] for v in res.values() if v['est_1200'] is not None), rows=res)
+        ok_all &= ref_ok and agree
+        print(bk, f'fold check {max(fold):.1e}; R2 worst {r2w:.2e}; R1(ref) worst {r1w:.2e}; fold900 worst '
+              f'{out["bands"][bk]["fold_900_worst"]:.2e}; est1200 worst {out["bands"][bk]["est_1200_worst"]:.2e}', flush=True)
+    out['passed'] = bool(ok_all)
+    from examples.dsm_interact2 import jdump
+    jdump(f'grid1800_R2_{tx}.json', out); return out
+
+
 if __name__ == '__main__':
     {'table': lambda: build_table(int(sys.argv[2]) if len(sys.argv) > 2 else 8), 'fits': lambda: fits(*sys.argv[2:]),
-     'assemble': lambda: assemble_mid(*sys.argv[2:])}[sys.argv[1]]()
+     'assemble': lambda: assemble_mid(*sys.argv[2:]), 'r2': lambda: r2(*sys.argv[2:])}[sys.argv[1]]()
