@@ -665,3 +665,24 @@ Worst 6.3e-4 (P8, 100 kHz), median about 1e-6. The 50 kHz noise failure (7.2e-3)
 - **Then:** R1. If R1 passes, R5, R2 and R4.
 
 **Combination 1a + 1b:** run only if neither 1a nor 1b passes R1 alone, with the same checks.
+
+### Table D40_d2_mid1800: done
+- **Build:** 1210 s, 266 bins × 35 orders, max solver residual 2.8e-11, 2 fallbacks, no non-finite propagating entries.
+- **Consistency:** a cubic-spline interpolation of D40_d2 to the mid-bins agrees with the solved values to 1e-5–2e-3 of
+  max |T| (orders 0, 3, 8, 15; A0A0, S0S0, SH0←S0).
+  - The exception is order 0 SH0←S0, which is zero by symmetry and noise in both tables.
+
+### Test 1a: FAILS (`test1a_P1.json`)
+- **E1 (margin insensitivity):** 2.57 (P6, 285 kHz). The limit was 1e-3.
+- **R1 (M = 30 µs):** 6.3 at 100 kHz; 0.06–2.0 at 150–300 kHz.
+- **Implementation check:** with the tapers moved beyond the window, the code reproduces the untapered main term × R² to
+  2e-9, so the code is correct.
+- **Cause:** in this normalisation the fit coefficients are not field-like time functions.
+  - Above order 10 they are large (A at site A: 3.9 at n = 10 against 7e-5 at n = 0) and enter only through
+    cancellations with tiny T_n.
+  - The fit's order limit N(f) steps up with frequency (A0: 16 at 21 kHz up to 52 at 470 kHz), so they jump between
+    bins.
+  - 4–29 % of their peak lies beyond 500 µs.
+  - Tapering them in time destroys those cancellations.
+- **Valid alternative (not cheap):** taper the map records in time and refit for each round's limit. That is about 1 h of
+  fitting per distinct limit, for about 14 limits per transmitter.
