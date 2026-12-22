@@ -751,3 +751,59 @@ Energy fraction beyond 550 µs (and before −20 µs), worst bin over families a
 - **Reported, not registered:** the reference content in [1200, 1600] µs after processing, an estimate of what a
   1200 µs period would fold into the window. It assumes no content beyond 1800 µs and approximates the self-term
   convolution at the segment start.
+
+### R2 on the 1800 µs band: FAILS, and the reference fails R1 (`grid1800_R2_P1.json`)
+- **Fold check (Codex):** x900(t) = x1800(t) + x1800(t + 900 µs) holds to 1.9e-13 (band 1) and 4.3e-13 (band 2). The
+  normalisation and synthesis are consistent.
+
+| band | R2 worst | R1 of the reference, worst | folded half (900 µs), worst | estimate for 1200 µs, worst |
+|---|---|---|---|---|
+| 1 (25–200 kHz; 100, 150 kHz bursts) | 6.2e-2 (P5, 150) | 6.6e-2 (P5, 150) | 6.2e-2 | 5.9e-2 |
+| 2 (100–320 kHz; 150, 200 kHz bursts) | 2.5e-3 | 3.0e-3 (P2, 200) | 2.5e-3 | 1.2e-3 |
+
+- **P7 at 100 kHz (Codex):** folded half 4.6e-3, reference R1 7.5e-3.
+- **Band 1 is confounded by its own registered band choice (disclosed; the limits are not changed).**
+  - Its upper edge (174–200 kHz) lies inside the 150 kHz burst's main lobe (about 90–210 kHz).
+  - Diagnostic on the 900 µs grid, same rounds, 150 kHz:
+
+    | weight | P5 R1 | P7 R1 |
+    |---|---|---|
+    | flat R window | 1.5e-3 | 1.4e-3 |
+    | band-1 weight | 8.7e-2 | 2.7e-2 |
+    | 25–260 kHz weight | 7.3e-3 | 6.9e-3 |
+
+  - Almost all of it is in round 0, the main term, which has no interaction. A zero-phase band edge inside the burst's
+    main lobe smears content ahead of the arrival. This is an artifact of the test weight, not wrap.
+  - Band 2's lower edge (100–133 kHz) also cuts the 150 kHz lobe, less strongly.
+- **Clean rows** (200 kHz burst, main lobe inside band 2's flat part) still show real late A–B content:
+  - P8: folded half 1.6e-3, content at 1200–1600 µs about 1.2e-3;
+  - P5: 1.1e-3 and 0.8e-3;
+  - P2: 1.2e-3 and 1.1e-3.
+
+### Grid choice (user rule, fourth round, item 3)
+- **900 µs is not kept:** neither 1a nor 1b passes R1.
+- **Measured length needed:**
+  - **A–B rounds:** content beyond 900 µs and beyond 1200 µs is at the 1e-3 level in the clean rows. A 1200 µs period
+    would fold about 1.2e-3 into the window, above the 1e-3 limit.
+  - **Wall paths of Part 2:**
+    - The path set reaching the window is S0/SH0 with D ≤ 2.2 m (slowest leg SH0, about 3130 m/s: up to 703 µs) and A0
+      with τ ≤ 464 µs.
+    - With b windowed at 420 µs, wall output reaches about 420 + 20 + 703 ≈ 1145 µs, plus tails. That needs a period
+      above about 1250 µs without splitting b into time parts.
+    - Without Π, the late content grows by up to about 350–700 µs per round over K_w = 7 rounds, which no fixed
+      period contains. Π is tested directly in W1.
+- **Choice: 1800 µs.**
+  - Build: 807 frequencies, 21.1–468.9 kHz = the 404 bins of 900 µs + 266 mid-bins (done) + 137 mid-bins (band b:
+    21.7–23.9 kHz and 320.6–468.3 kHz).
+  - Cost: table band b about 11 min; P1 fits band b about 32 min; P2 fits, both bands, about 1.5 h (needed only for the
+    holdout); edge tables about 10 min.
+
+    Total about 2.3 h, under the approved ~4 h.
+  - The Part 2 wall build (about 2 h on 6 workers) is separate.
+- **After the full build:**
+  - **R1 on the 1800 µs grid with the flat R window**, all bursts 100–300 kHz, every receiver and the self term. It has
+    no band-edge confound.
+  - **R2 for all bursts**, 900 µs against 1800 µs with the same R window. This is the deferred check of 250 and
+    300 kHz.
+  - If the A–B rounds still miss 1e-3 but stay below 1 %, this is recorded as a failed check and a known error, and
+    work continues (user decision).
