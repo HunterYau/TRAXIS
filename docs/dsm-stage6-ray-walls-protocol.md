@@ -28,3 +28,24 @@ Written 2026-12-21. Sections are added and committed before each test runs; limi
   the defect − healthy signal at the receivers?
 - **Threshold:** if the estimate could exceed 0.1 %, report it and propose how to include them before relying on the
   wall comparison.
+
+### Q1 result (original definition): FAIL (recorded in q1_processing.json)
+- **Size:** in counted windows the routes differ by up to 2 % (50 kHz, 350–400 µs, P1 → P2), 0.6 % in the 0–400 µs
+  window, and up to 3.7 % on the synthetic pulse.
+- **Cause:**
+  - The direct route cuts the burst output at the record end (450 µs) before the zero-phase W4 filter. That filter needs
+    about 100 µs of future signal (its 20–30 kHz edge).
+  - The method route filters a signal that continues past 450 µs.
+  - So the two disagree within about one filter length of 450 µs, and near t = 0 at low frequency.
+
+### Q1b (definition fix, registered before it runs): identical route for the method
+- **New route:** synthesise the method's in-band signal with weight 1 at the 404 bins (no W4), on the record slots,
+  truncated at the record length. Treat it exactly as a direct impulse record: burst, then `band_v4`, then the window.
+- **What still differs:** only the direct record's content outside the 21.1–468.9 kHz bins.
+- **Test:** apply both routes to the same direct records.
+  - Route 1: the direct pipeline on the record.
+  - Route 2: the direct pipeline on its in-band reconstruction (bin DFT of the record, weight 1, synthesised on the
+    slots).
+- **Signals and limit:** as Q1 (counted windows: envelope difference < 1e-3 and relative L2 < 1e-3).
+- **If it passes:** all new comparisons in this protocol use the Q1b route for the method.
+- **If it fails:** STOP and report.
