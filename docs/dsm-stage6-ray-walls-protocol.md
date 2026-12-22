@@ -493,3 +493,43 @@ started.
 - **R3:** Q1 consistency at 100–300 kHz, ≤ 1e-3, with P1 processing.
 - **R4 and R5:** as registered, at 100–300 kHz.
 - **Order:** R1 then R5 (wraparound and noise first, per the user), then R3 and R4.
+
+### Candidate (b) with the P1 rule (h5): R1 FAILS (`wrap_b5_R1_P1.json`)
+- **Worst:** 9.7e-3 at 100 kHz (P7); 3.5–4.3e-3 at 150–300 kHz (self term). Limit 1e-3.
+- **h5 tail** (1e-2 / 1e-3 of the envelope peak): 93 / 136 µs at 100 kHz, ≤ 53 / ≤ 124 µs at 150–300 kHz. W4 gave
+  76 / 215 µs at 100 kHz.
+- **Diagnosis (report only):** the main term alone carries 1–3e-3, concentrated at 10–60 µs after the record start.
+  - The raw reconstruction (no band weight, sharp bin-band edges) has an out-of-band floor of about 2 % of its peak
+    before the arrivals.
+  - Cutting it at t = 0 and filtering gives a start transient. Between the transient and the arrival, the in-band level
+    is only 6–9e-5.
+  - Tapering the raw spectra smoothly over 455–470 kHz and 21.1–25 kHz removes the transient: main-term pre-arrival
+    content falls to 0.3–2.7e-4. The change in the 0–400 µs window equals the removed transient.
+  - The low-edge taper alone does almost nothing; the upper edge is the cause.
+- **Noise check R5** on this candidate is running, as instructed.
+
+### Amendment P1b to the processing rule (registered before any run with it; disclosed: made after seeing the R1 failure above)
+- **Why:**
+  - The taper must change nothing in the final result. With W5 it would change the composite by up to 7 % of max in
+    455–470 kHz.
+  - So the upper edge of the band moves down by 15 kHz, making the filter exactly zero where the taper acts.
+  - This targets a mechanism identified by the diagnostics. It does not tune the result to pass a limit.
+  - R1 still probes the in-band pre-arrival region; nothing is muted in time.
+- **Band W5b:**
+  - 0 below 25 kHz;
+  - raised cosine from 25 to 60 kHz;
+  - 1 on 60–425 kHz;
+  - cosine to 0 at 455 kHz;
+  - 0 above 455 kHz.
+  - The 300 kHz burst's main lobe (180–420 kHz) stays at unit gain.
+- **Filter h5b:** the P0 recipe with W5b (cepstrum, eps 1e-12, taper 300–420 µs). The same h5b is used for the method and
+  the direct runs.
+- **Method reconstruction window R (spectra only):**
+  - 0.5·(1 − cos(π (f − 20 kHz)/5 kHz)) on 21.1–25 kHz;
+  - 1 on 25–455 kHz;
+  - 0.5·(1 + cos(π (f − 455 kHz)/15 kHz)) on 455–470 kHz.
+  - R·W5b = W5b exactly, so R is invisible in the final result except through the removed reconstruction artifacts.
+  - **Check:** max |R·W5b − W5b| over the bins must be 0 (asserted in code).
+- **Method route:** R × raw spectra, then the periodic synthesis on the record, then the burst, then linear h5b.
+- **Direct route:** burst, then h5b.
+- **Candidate (b-P1b):** checked with R1, then R5, then R3 and R4, all as registered. The limits are unchanged.
