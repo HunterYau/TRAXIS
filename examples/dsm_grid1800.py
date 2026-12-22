@@ -288,7 +288,8 @@ def r_full(tx='P1'):
     from scipy.signal import fftconvolve
     from examples import dsm_causal_band5 as c5, dsm_interact2 as i2, dsm_stage6 as s6, dsm_wrap_remedies as wr
     from traxis import dsm_method as dmm
-    P9, Ps9, K, rx = wr.load_spectra(tx); parts_f = [np.asarray(da.BINS, float)]; parts_P = {m: [P9[m]] for m in rx}; parts_s = [Ps9]
+    P9, Ps9, K, rx = wr.load_spectra(tx); P9 = {m: P9[m][:K+1] for m in rx}; Ps9 = Ps9[:K+1]   # rounds 0..K (the file holds extra R4 rounds)
+    parts_f = [np.asarray(da.BINS, float)]; parts_P = {m: [P9[m]] for m in rx}; parts_s = [Ps9]
     for suf, key in (('', 'a'), ('_b', 'b')):
         z = np.load(f'outputs/dsm/stage6/grid1800_mid{suf}_{tx}.npz'); use_band(key); fm = mid_bins(); use_band('a')
         if int(z['K']) != K: raise RuntimeError('K differs')
@@ -296,7 +297,7 @@ def r_full(tx='P1'):
         parts_f.append(fm); parts_s.append(z['Ps'])
         for m in rx: parts_P[m].append(z[f'P_{m}'])
     fu = np.concatenate(parts_f); o = np.argsort(fu); fu = fu[o]
-    if len(fu) != 807 or np.diff(fu).min() < 1e3: raise RuntimeError('full 1800 us grid incomplete')
+    if len(fu) != 807 or np.abs(np.diff(fu)-1/(2*da.PERIOD)).max() > 1e-3: raise RuntimeError('full 1800 us grid incomplete')
     PU = {m: np.concatenate(parts_P[m], -1)[..., o] for m in rx}; PsU = np.concatenate(parts_s, -1)[..., o]
     rh = s6.run(f'healthy_{tx}_map'); dt = rh['dt']; n = len(rh['volt']); t = (np.arange(n)+1)*dt; ts = np.arange(n)*dt
     f9 = np.asarray(da.BINS, float); w9 = c5.R_window(f9); wu = c5.R_window(fu); cen = i2.centres(['A', 'B']); h = c5.h5b(dt)

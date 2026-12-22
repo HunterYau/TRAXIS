@@ -981,3 +981,19 @@ Energy fraction beyond 550 µs (and before −20 µs), worst bin over families a
 
 3. W1 → W2/K5 → K6 → cumulative comparison a–e → negative control (B +10 mm: needs shifted wall parts and the shifted-B
    fits on the 1800 µs grid) → P2 mid-band fits (both bands) and the P2 holdout.
+
+### Full 1800 µs grid, A–B rounds re-check (`grid1800_full_P1.json`; 807 bins, flat R window, K = 13)
+- **R1 on the 1800 µs grid: PASSES.**
+  - Worst 3.35e-4 (P8, 100 kHz; rounds 0/1/2 give 2e-4 / 9e-5 / 1e-5).
+  - Per burst 100…300 kHz: 3.3e-4, 1.7e-4, 1.1e-4, 1.2e-4, 1.1e-4, 1.1e-4, 1.0e-4.
+  - All receivers and the self term. The A–B interaction rounds now meet the 1e-3 limit on the chosen grid.
+- **R2, 900 vs 1800 µs with the same R: FAILS.**
+  - Worst 2.49e-3 at 100 kHz.
+  - Per burst 100…300 kHz: 2.5e-3, 1.1e-3, 8.0e-4, 7.8e-4, 9.2e-4, 1.0e-3, 1.1e-3.
+  - R2 equals the folded half to 12 digits: the whole difference is the 900 µs wrap. The 900 µs grid is not used.
+- **250 and 300 kHz** are now checked; this was deferred earlier. R1 passes; R2 fails, as above.
+- **Correction to the grid-choice note.**
+  - The 1200 µs estimate with the flat window is ≤ 5.8e-4 (100 kHz), 3.3e-4 (150) and ≤ 1.8e-4 above that. The
+    earlier 1.2e-3 came from the confounded band weight.
+  - So the A–B hops alone would allow 1200 µs. The wall paths of Part 2 need more than about 1250 µs (single part,
+    D_s 2.2 m), so the choice stays 1800 µs, as the user's rule requires ("including the wall paths").
