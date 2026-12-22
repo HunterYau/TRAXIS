@@ -110,6 +110,21 @@ The local target is a 3060 Ti with 8 GB VRAM and about 16 GB RAM; this task used
 
 Dataset findings and outstanding acceptance work are in [DATASETS.md](DATASETS.md); development evidence and limitations are in [DEVELOPMENT_REPORT.md](DEVELOPMENT_REPORT.md).
 
+## Opt-in objectives, planned limits and memorization check
+
+Details and measured before/after numbers: [FIXES_REPORT.md](FIXES_REPORT.md). Defaults reproduce earlier runs exactly.
+
+* `center_loss: "gaussian_focal"`, `center_sigma_mm: 4.0`: center target with a width in mm. Center scores are lower than with the old loss when location is uncertain, so choose `--center-threshold` on validation plates.
+* `footprint_loss: "unbalanced"` (compact baseline only): no forced 50/50 weight between defect and background.
+* `separation_training: false`: leaves the touching-defect head untrained; evaluation then ignores its map.
+* Every evaluation writes `defect-summary.json/.csv/.png`: depth error and bias, Dice, diameter, location, misses and false alarms by measurement count.
+* When `max_seconds` or a memory limit is reached, training saves the last completed update to `last.pt` and `summary.json` says `planned_time_limit` or `planned_memory_limit`. Continue with `--resume`. A real out-of-memory crash saves nothing new.
+* `mode: "memorization"` with `memorize_samples: ["plate-a","plate-b"]` trains on every valid record of two training plates at every update. It is a learning check, not accuracy evidence, and its checkpoints are refused everywhere except this command:
+
+```powershell
+python -B -m reconstruction_ai memorize-check --manifest path/to/manifest.json --checkpoint reconstruction_ai/runs/memorize/last.pt --output reconstruction_ai/runs/memorize-check
+```
+
 ## Phase 2 usage
 
 See [PHASE2_REPORT.md](PHASE2_REPORT.md) for physics assumptions, metadata examples, symmetry eligibility, multi-fidelity protocols, public conversion, active-learning limitations and measured checks. Set model `physics_mode` to `none`/`das`/`rapid`/`both`; default `physics_missing: error` requires legitimate baselines and documented propagation metadata. `configs/physics-example.json` is intentionally incomplete and cannot substitute for calibration. Training `symmetry` requires explicit invariant-material/boundary/transducer declarations and a valid sensor permutation. Set `domains` and `balance_domains` only after auditing `fidelity` metadata; full-model transfer requires compatible genuine material loss and the same observable. Encoder-only source comparisons remain separate.
@@ -136,6 +151,6 @@ python -B -m reconstruction_ai.active_learning --pool reconstruction_ai/data/des
 python -B -m reconstruction_ai.verify_phase2 --tag phase2-new-check
 ```
 
-Resume writes a new segment, restores optimizer/scheduler/scaler, all relevant RNG/sampler/SSL decoder/early-stop states, and preserves earlier history. It checks configuration, code/data fingerprints and fitted scales. Keep the same planned `max_steps`; only resource limits may change. Legacy Phase 1 checkpoints support inference/transfer, but lack exact-resume state. CUDA/AMP state is supported but GPU equivalence is untested. Use `--init-model` for a new compatible-domain fine-tuning run, and `--init-encoder` for representation transfer; both start fresh optimizers.
+Resume writes a new segment, restores optimizer/scheduler/scaler, all relevant RNG/sampler/SSL decoder/early-stop states, and preserves earlier history. It checks configuration, code/data fingerprints and fitted scales. Keep the same planned `max_steps`; only resource limits (time, memory, `prefetch_mib`) may change. Legacy Phase 1 checkpoints support inference/transfer, but lack exact-resume state. CUDA/AMP state is supported but GPU equivalence is untested. Use `--init-model` for a new compatible-domain fine-tuning run, and `--init-encoder` for representation transfer; both start fresh optimizers.
 
 For 128/256 output comparisons, supply a common reference label grid at least as fine as both outputs. Predictions are expanded by exact integer cell repetition; ground truth is never coarsened and no finer predicted detail is invented. Evaluation records native/reference grids, method configurations, physics status and explicit non-target exclusions. Choose center thresholds, training methods, physics parameters and capacities on development specimens only; retain test and uncertainty-calibration groups independently.

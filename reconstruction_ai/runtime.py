@@ -3,6 +3,22 @@ import os
 import torch
 
 
+class PlannedLimit(Exception):
+    """A declared budget was reached while the process is still healthy.
+
+    Only these allow saving the last completed update. A genuine allocation
+    failure (MemoryError, torch.OutOfMemoryError) is never converted to one.
+    """
+
+
+class PlannedTimeLimit(TimeoutError,PlannedLimit):
+    reason="planned_time_limit"
+
+
+class PlannedMemoryLimit(MemoryError,PlannedLimit):
+    reason="planned_memory_limit"
+
+
 def configure_runtime(config,model_config):
     if config.device=="cuda":
         if not torch.cuda.is_available():raise RuntimeError("CUDA requested but this AI environment has no usable CUDA device")

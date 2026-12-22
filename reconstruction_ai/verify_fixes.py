@@ -41,9 +41,8 @@ def center_optimum(uncertainty_mm,pixel_mm=500/256,sigma_mm=4.,size=65,total_pix
 def outline_optimum(kind,radii_mm=(12.,13.5,15.,16.5,18.),plate_mm=500.,grid=64,window_mm=125.,steps=400):
     """Outline diameter that minimizes the loss when radius is uncertain.
 
-    The map is a window at the 256-grid pixel size; the far background a full
-    plate has is represented by the real loss code on the window itself, so the
-    imbalance (and the oversizing) shown here is SMALLER than on a whole plate.
+    The map is a window at the 256-grid pixel size, scored by the real loss
+    code. A full 500 mm / 256-grid map gave the same diameters.
     """
     pixel=window_mm/grid;h=torch.tensor([3.175]);axis=(np.arange(grid)+.5)*pixel-window_mm/2
     r=np.hypot(axis[:,None],axis[None]);ok=torch.ones(1,1,grid,grid,dtype=torch.bool);cases=[]

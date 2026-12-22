@@ -7,6 +7,7 @@ from .adapters import convert_bank
 from .evaluate import evaluate_run, plot_learning
 from .fixtures import make_fixture
 from .model import ModelConfig
+from .memorize import evaluate_memorized
 from .train import TrainConfig, train
 
 
@@ -47,6 +48,13 @@ def main():
     e.add_argument("--cache-mib",type=float,default=0.)
     e.add_argument("--physics-cache-mib",type=float,default=0.)
     e.add_argument("--no-plots",action="store_true")
+    m = sub.add_parser("memorize-check",help="score a memorization run on its own two training plates (diagnostic, not accuracy)")
+    m.add_argument("--manifest", required=True, type=Path)
+    m.add_argument("--checkpoint", required=True, type=Path)
+    m.add_argument("--output", required=True, type=Path)
+    m.add_argument("--threshold", type=float, default=.5)
+    m.add_argument("--center-threshold", type=float, default=.5)
+    m.add_argument("--no-plots", action="store_true")
     c = sub.add_parser("convert-bank")
     c.add_argument("--source", required=True, type=Path)
     c.add_argument("--output", required=True, type=Path)
@@ -70,6 +78,9 @@ def main():
                             fit_probability=a.fit_probability,probability_calibrations=a.probability_calibration,center_tolerance_mm=a.center_tolerance_mm,
                             device=a.device,precision=a.precision,cache_mib=a.cache_mib,write_plots=not a.no_plots,physics_cache_mib=a.physics_cache_mib)
         print(json.dumps({"evaluated_rows":len(rows),"output":str(a.output)}))
+    elif a.command == "memorize-check":
+        print(json.dumps(evaluate_memorized(a.manifest,a.checkpoint,a.output,threshold=a.threshold,center_threshold=a.center_threshold,
+                                            write_plots=not a.no_plots),indent=2))
     else:
         print(convert_bank(a.source,a.output,group_id=a.group_id,geometry_id=a.geometry_id,
                            material=a.material,license_id=a.license_id))

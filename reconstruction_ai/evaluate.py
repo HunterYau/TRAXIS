@@ -258,13 +258,14 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
     return rows
 
 
-def plot_maps(path, pred, labels, plate,fixture_only=False):
+def plot_maps(path, pred, labels, plate,fixture_only=False,note=None):
     os.environ["MPLCONFIGDIR"] = str(Path(__file__).parent / "runs/matplotlib-cache")
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     fig, axes = plt.subplots(1, 4, figsize=(12,3), constrained_layout=True)
     if fixture_only: fig.suptitle("Random plumbing fixture; no reconstruction-accuracy claim",fontsize=11)
+    if note: fig.suptitle(note,fontsize=11)
     truth = labels.get("depth_mm")
     maps = [truth[0] if truth else np.full_like(pred["depth_mm"], np.nan), pred["depth_mm"],
             np.abs(pred["depth_mm"]-truth[0]) if truth else np.full_like(pred["depth_mm"], np.nan),
@@ -309,11 +310,14 @@ def plot_learning(run):
     run = Path(run)
     rows = [json.loads(x) for x in (run / "history.jsonl").read_text().splitlines()]
     fig, ax = plt.subplots(figsize=(5,3), constrained_layout=True)
-    if json.loads((run/"config.json").read_text())["provenance"]["fixture_only"]:
+    provenance=json.loads((run/"config.json").read_text())["provenance"]
+    memorizing=provenance.get("diagnostic")=="memorization"
+    if memorizing:fig.suptitle("Memorization diagnostic; no held-out plates"+(" (random fixture)" if provenance["fixture_only"] else ""),fontsize=9)
+    elif provenance["fixture_only"]:
         fig.suptitle("Random fixture; software debugging only",fontsize=10)
     ax.plot([r["step"] for r in rows], [r["training_loss"] for r in rows], label="Training")
     val = [r for r in rows if "validation_loss" in r]
-    ax.plot([r["step"] for r in val], [r["validation_loss"] for r in val], label="Validation")
+    ax.plot([r["step"] for r in val], [r["validation_loss"] for r in val], label="Same plates, dropout off" if memorizing else "Validation")
     ax.set(xlabel="Optimizer step", ylabel="Loss"); ax.legend()
     fig.savefig(run / "learning-curve.png", dpi=120)
     plt.close(fig)

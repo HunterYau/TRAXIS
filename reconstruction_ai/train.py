@@ -1,5 +1,6 @@
 """Streaming, explicitly bounded AI training; no simulation or adaptive policy."""
 from dataclasses import asdict, dataclass
+import contextlib
 import json
 import os
 from pathlib import Path
@@ -20,7 +21,7 @@ from .augmentation import sensor_permutation,transform_sample,transform_labels
 from .fidelity import group_strata,validate_domains
 from .grids import project_prediction
 from .accuracy_context import validate_accuracy_samples,attach_accuracy_context,compatibility_signature
-from .runtime import configure_runtime,autocast_context
+from .runtime import configure_runtime,autocast_context,PlannedLimit,PlannedTimeLimit,PlannedMemoryLimit
 from .pipeline import InputPipeline,forward_loss,scalarize
 from .objectives import LossOptions,initialize_center_bias
 
@@ -73,12 +74,13 @@ class TrainConfig:
     center_sigma_mm: float = 4.
     footprint_loss: str = "balanced"
     separation_training: bool = True
+    memorize_samples: tuple = ()
 
     def loss_options(self):
         return LossOptions(self.center_loss,self.center_sigma_mm,self.footprint_loss,self.separation_training)
 
     def __post_init__(self):
-        if self.mode not in ("debug", "research") or self.stage not in ("target", "ssl", "surrogate"):
+        if self.mode not in ("debug", "research", "memorization") or self.stage not in ("target", "ssl", "surrogate"):
             raise ValueError("unknown training mode or stage")
         if self.max_steps < 1 or (self.mode == "debug" and self.max_steps > 8):
             raise ValueError("debug training is capped at eight updates")
@@ -112,6 +114,14 @@ class TrainConfig:
         if not isinstance(self.validation_budgets,(tuple,list)) or any(x!="full" and (type(x) is not int or x<1) for x in self.validation_budgets):
             raise ValueError("validation_budgets must contain positive counts or full")
         self.loss_options()
+        ids=self.memorize_samples
+        if self.mode=="memorization":
+            if not isinstance(ids,(tuple,list)) or len(ids)!=2 or len(set(ids))!=2 or any(not isinstance(x,str) or not x for x in ids):
+                raise ValueError("memorization needs exactly two distinct training plate ids in memorize_samples")
+            if (self.stage!="target" or self.symmetry or self.domains or self.balance_domains or self.target_groups is not None
+                    or self.accumulation_steps!=1 or self.specimen_batch_size!=1 or tuple(self.validation_budgets) not in ((),("full",))):
+                raise ValueError("memorization always uses both plates with every record; sampling, symmetry, batching and budget options do not apply")
+        elif ids:raise ValueError("memorize_samples belongs only to the labeled memorization diagnostic")
 
 
 def save_json(path, value):
@@ -159,10 +169,12 @@ def checkpoint(path, model, optimizer, config, scales, provenance, step, generat
         if temporary is not None:temporary.unlink(missing_ok=True)
 
 
-def load_checkpoint(path, device="cpu"):
+def load_checkpoint(path, device="cpu",*,allow_diagnostic=False):
     # Optimizer/RNG/provenance stay on CPU for inference and transfer; only the
     # model is moved. Optimizer.load_state_dict handles device placement on resume.
     obj = torch.load(path, map_location="cpu", weights_only=True)
+    if obj.get("provenance",{}).get("diagnostic") and not allow_diagnostic:
+        raise ValueError("diagnostic memorization checkpoint: trained and checked on the same plates, so it cannot be evaluated, transferred or used as a normal model")
     model = build_model(ModelConfig(**obj["model_config"])).to(device)
     model.load_state_dict(obj["model"], strict=True)
     model.eval()
@@ -190,6 +202,17 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
     dataset = Dataset(manifest,cache_mib=config.host_cache_mib)
     train_samples = [s for s in dataset.select("train") if compatible(s, config.stage,config.pretrain_kinds)]
     validation = [s for s in dataset.select("validation") if compatible(s, config.stage,config.pretrain_kinds)]
+    memorizing=config.mode=="memorization"
+    if memorizing:
+        # Dataset splits are untouched: both plates must already be training
+        # plates, and no held-out plate is read. The repeat check below uses the
+        # SAME plates on purpose and is labeled as a diagnostic everywhere.
+        if init_encoder is not None or init_model is not None:raise ValueError("memorization starts from random weights or its own exact resume")
+        chosen={s["id"]:s for s in train_samples}
+        if not set(config.memorize_samples)<=set(chosen):raise ValueError("memorization plates must be compatible specimens already in the training split")
+        train_samples=[chosen[k] for k in config.memorize_samples]
+        if any({"depth_mm","footprint"}-set(s.get("labels",{})) for s in train_samples):raise ValueError("memorization plates need depth and footprint labels")
+        validation=list(train_samples)
     if config.domains:
         train_samples=[s for s in train_samples if s["domain"] in config.domains]
         validation=[s for s in validation if s["domain"] in config.domains]
@@ -204,7 +227,7 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
         for transform in config.symmetry: sensor_permutation(s,transform)
     if not train_samples or not validation:
         raise ValueError("need compatible independent training AND validation groups")
-    if model_config.architecture=="accuracy" or config.mode=="research":validate_accuracy_samples(train_samples+validation,config.stage)
+    if model_config.architecture=="accuracy" or config.mode!="debug":validate_accuracy_samples(train_samples+validation,config.stage)
     if model_config.architecture=="accuracy" and model_config.accuracy_version>=2:
         rate=(train_samples+validation)[0]["dt_s"]
         if any(not np.isclose(s["dt_s"],rate,rtol=1e-9,atol=0.) for s in train_samples+validation):
@@ -298,7 +321,7 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
                   "validation_groups": sorted({s["group_id"] for s in validation}),
                   "training_geometry_ids": sorted({s["geometry_id"] for s in train_samples}),
                   "validation_geometry_ids": sorted({s["geometry_id"] for s in validation}),
-                  "initial_encoder_sha256": init_sha, "fixture_only": config.mode == "debug",
+                  "initial_encoder_sha256": init_sha, "fixture_only": config.mode == "debug" or (memorizing and any(s["validation_status"]=="plumbing_only" for s in train_samples)),
                   "pretraining_groups": sorted(used_groups) if init_sha is not None else [],
                   "pretraining_geometry_ids": sorted(used_geometry) if init_sha is not None else [],
                   "domain_profiles":[{"domain":s["domain"],"observable":s["observable"],
@@ -309,19 +332,24 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
                              "travel_prior":model_config.architecture=="accuracy" and model_config.physics_mode!="none" and model_config.accuracy_travel_time},
                   "architecture":model_config.architecture,"validation_budgets":list(config.validation_budgets),
                   "spectral_dt_s":train_samples[0]["dt_s"] if model_config.architecture=="accuracy" and model_config.accuracy_version>=2 else None,
-                  "physical_compatibility":compatibility_signature(train_samples+validation) if model_config.architecture=="accuracy" or config.mode=="research" else None,
+                  "physical_compatibility":compatibility_signature(train_samples+validation) if model_config.architecture=="accuracy" or config.mode!="debug" else None,
                   "runtime_policy":runtime_policy,
                   "software": {"python": platform.python_version(), "torch": str(torch.__version__),
                                "numpy": np.__version__, "device": config.device}}
+    if memorizing:
+        provenance.update(diagnostic="memorization",memorized_sample_ids=list(config.memorize_samples),validation_budgets=["full"],
+                          validation_meaning="the SAME plates with every record; this is not validation evidence")
     best, stale, history, peak_rss, stop_reason = float("inf"), 0, [], 0., "max_steps"
+    updates_per_step=len(train_samples) if memorizing else config.accumulation_steps
+    pending=None
     gen = torch.Generator().manual_seed(config.seed)
     start_step=0
     if resume is not None:
-        _,restored=load_checkpoint(resume,config.device)
+        _,restored=load_checkpoint(resume,config.device,allow_diagnostic=memorizing)
         runtime=restored.get("runtime_v2")
         if runtime is None: raise ValueError("legacy checkpoint has no exact-resume state; use explicit transfer instead")
         old=dict(restored["train_config"]);new=asdict(config)
-        for key in ("max_seconds","max_rss_mib","min_free_ram_mib","max_cuda_allocated_mib","min_free_cuda_mib","max_cuda_reserved_mib"):
+        for key in ("max_seconds","max_rss_mib","min_free_ram_mib","max_cuda_allocated_mib","min_free_cuda_mib","max_cuda_reserved_mib","prefetch_mib"):
             old.pop(key,None);new.pop(key,None)
         # JSON list/tuple normalization preserves configuration semantics.
         if json.dumps(old,sort_keys=True)!=json.dumps(new,sort_keys=True) or restored["model_config"]!=asdict(model_config):
@@ -345,7 +373,8 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
         best,stale=runtime["best"],runtime["stale"]
         start_step=restored["step"];history=list(restored["history"])
         provenance=restored["provenance"]
-        if start_step>=config.max_steps or stale>=config.patience: raise ValueError("checkpoint is already complete/early-stopped")
+        pending=runtime.get("pending_row")
+        if pending is None and (start_step>=config.max_steps or stale>=config.patience): raise ValueError("checkpoint is already complete/early-stopped")
     save_json(output / "config.json", {"model": asdict(model_config), "training": asdict(config), "provenance": provenance,
                                         "resume_checkpoint_sha256":sha(resume) if resume is not None else None})
 
@@ -358,21 +387,26 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
                 "optimized":pretrainer.state_dict() if pretrainer is not None else None,
                 "training_ids":[s["id"] for s in train_samples]}
 
+    def boundary(step,pending=None):
+        """Everything besides weights/optimizer that defines a completed update."""
+        return {"step":step,"torch":torch.get_rng_state(),"subset":rng.bit_generator.state,
+                "runtime":{**runtime_state(),**({"pending_row":pending} if pending is not None else {})}}
+
     def guard():
         nonlocal peak_rss
         rss = psutil.Process().memory_info().rss / 1024**2
         peak_rss = max(rss, peak_rss)
         if rss > config.max_rss_mib or psutil.virtual_memory().available / 1024**2 < config.min_free_ram_mib:
-            raise MemoryError("AI resource bound exceeded; no simulation process is touched")
+            raise PlannedMemoryLimit("AI resource bound exceeded; no simulation process is touched")
         if config.device=="cuda":
             free,_=torch.cuda.mem_get_info()
             if free/1024**2<config.min_free_cuda_mib or torch.cuda.max_memory_allocated()/1024**2>config.max_cuda_allocated_mib:
-                raise MemoryError("AI CUDA memory bound exceeded; no other process or pod is changed")
-            if config.max_cuda_reserved_mib and torch.cuda.max_memory_reserved()/1024**2>config.max_cuda_reserved_mib:raise MemoryError("AI reserved CUDA memory bound exceeded")
+                raise PlannedMemoryLimit("AI CUDA memory bound exceeded; no other process or pod is changed")
+            if config.max_cuda_reserved_mib and torch.cuda.max_memory_reserved()/1024**2>config.max_cuda_reserved_mib:raise PlannedMemoryLimit("AI reserved CUDA memory bound exceeded")
         if time.perf_counter()-start > config.max_seconds:
-            raise TimeoutError("AI wall-time bound exceeded")
+            raise PlannedTimeLimit("AI wall-time bound exceeded")
 
-    use_pipeline=model_config.accuracy_version>=2 or config.specimen_batch_size>1 or config.data_workers>0 or bool(config.host_cache_mib or config.physics_cache_mib or config.target_cache_mib) or config.loss_options()!=LossOptions()
+    use_pipeline=memorizing or model_config.accuracy_version>=2 or config.specimen_batch_size>1 or config.data_workers>0 or bool(config.host_cache_mib or config.physics_cache_mib or config.target_cache_mib) or config.loss_options()!=LossOptions()
     input_pipeline=InputPipeline(dataset,scales,model_config,config) if use_pipeline else None
     last_input={}
     def loss_for(s, indices, training=False, local_gen=None):
@@ -410,157 +444,185 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
             return accuracy_loss(predicted,labels,observation["thickness_mm"])
         return masked_loss(predicted, labels, observation["thickness_mm"])
 
-    with (output / "history.jsonl").open("x", encoding="utf-8") as log:
-        for old_row in history: log.write(json.dumps(old_row,allow_nan=False)+"\n")
-        for step in range(start_step+1, config.max_steps+1):
-            guard()
-            optimized.train()
-            if config.stage!="ssl":
-                for p in model.encoder.parameters(): p.requires_grad_(step>config.freeze_encoder_steps)
-            optimizer.zero_grad(set_to_none=True)
-            microbatches=[];mean_loss=0.;mean_terms={};term_counts={};diagnostics={}
-            prepared_batches=None
-            if input_pipeline is not None:
-                plans=[]
-                for _ in range(config.accumulation_steps):
-                    group_plans=[]
-                    for _ in range(config.specimen_batch_size):
-                        strata=sorted(groups)
-                        if config.balance_domains:
-                            domain=str(rng.choice(sorted({s["domain"] for s in train_samples})))
-                            strata=[k for k in strata if k.rsplit(":",1)[0]==domain]
-                        grouped=groups[rng.choice(strata)];members=grouped[rng.choice(sorted(grouped))]
-                        sample=members[int(rng.integers(len(members)))];available=sum(r["valid"] for r in sample["records"])
-                        if available<config.min_measurements:raise ValueError("specimen has fewer than declared minimum measurements")
-                        count=int(rng.integers(config.min_measurements,min(config.max_measurements,available)+1))
-                        indices=dataset.indices(sample,count,int(rng.integers(2**31)))
-                        transform=str(rng.choice(("r0",*config.symmetry))) if config.symmetry else "r0"
-                        group_plans.append({"sample":sample,"indices":indices.tolist(),"transform":transform})
-                    plans.append(group_plans)
-                prepared_batches=iter(input_pipeline.batches(plans))
-            for micro in range(config.accumulation_steps):
-                guard()
-                if prepared_batches is not None:
-                    loss,terms,records=forward_loss(next(prepared_batches),model,pretrainer,config,gen)
-                    last=records[-1];sample={"id":last["sample_id"],"domain":last["domain"],"group_id":last["group_id"]}
-                    count=last["measurements"];indices=np.array(last["indices"])
-                    last_input.update(transform=last["augmentation"],physics=last["physics"],native_grid=last["native_grid"],reference_grid=last["reference_grid"])
-                else:
-                    available_strata=sorted(groups)
-                    if config.balance_domains:
-                        domain=str(rng.choice(sorted({s["domain"] for s in train_samples})))
-                        available_strata=[k for k in available_strata if k.rsplit(":",1)[0]==domain]
-                    stratum = rng.choice(available_strata);grouped = groups[stratum]
-                    group = rng.choice(sorted(grouped));sample = grouped[group][int(rng.integers(len(grouped[group])))]
-                    available = sum(r["valid"] for r in sample["records"])
-                    if available < config.min_measurements:raise ValueError("specimen has fewer than declared minimum measurements")
-                    count = int(rng.integers(config.min_measurements, min(config.max_measurements, available)+1))
-                    indices = dataset.indices(sample, count, int(rng.integers(2**31)))
-                    loss, terms = loss_for(sample, indices, True)
-                if not torch.isfinite(loss) or not loss.requires_grad or not terms:raise ValueError("nonfinite loss or no valid supervision")
-                if config.gradient_diagnostics and config.stage!="ssl":
-                    params=[p for p in model.encoder.parameters() if p.requires_grad]
-                    vectors={k:torch.cat([(g if g is not None else torch.zeros_like(p)).flatten() for p,g in zip(params,torch.autograd.grad(v,params,retain_graph=True,allow_unused=True))])
-                             for k,v in terms.items()} if params else {}
-                    for a,va in vectors.items():
-                        for b,vb in vectors.items():
-                            if a<b and va.numel()==vb.numel():diagnostics[f"micro{micro}:"+a+":"+b]=float(torch.nn.functional.cosine_similarity(va,vb,dim=0).detach())
-                scaler.scale(loss/config.accumulation_steps).backward()
-                mean_loss+=loss.detach().double()/config.accumulation_steps
-                for name,value in terms.items():
-                    mean_terms[name]=mean_terms.get(name,0.)+value.detach().double()/config.accumulation_steps
-                    term_counts[name]=term_counts.get(name,0)+1
-                microbatches.append({"sample_id":sample["id"],"group_id":sample["group_id"],"domain":sample["domain"],"measurements":count,
-                                     "indices":indices.tolist(),"training_loss":loss.detach(),"augmentation":last_input["transform"],"physics":last_input["physics"],
-                                     **({"specimens":records} if prepared_batches is not None else {})})
-            if prepared_batches is not None:
-                # Exhaust copy/worker iterators before snapshotting RNG/state.
-                try:next(prepared_batches);raise RuntimeError("unexpected prefetched microbatch")
-                except StopIteration:pass
-            scaler.unscale_(optimizer)
-            grads = [p.grad for p in optimized.parameters() if p.grad is not None]
-            if not grads or not torch.stack([torch.isfinite(g).all() for g in grads]).all():
-                raise ValueError("missing or nonfinite gradients")
-            torch.nn.utils.clip_grad_norm_(optimized.parameters(), 1.)
-            scaler.step(optimizer);scaler.update()
-            if scheduler is not None: scheduler.step()
-            row = {"step": step, "training_loss": mean_loss, "terms":mean_terms,"term_microbatch_counts":term_counts,
-                   "sample_id": sample["id"],"domain":sample["domain"], "measurements": count, "indices": indices.tolist(), "elapsed_s": time.perf_counter()-start,
-                   "augmentation":last_input["transform"],"physics":last_input["physics"],"learning_rate":optimizer.param_groups[0]["lr"],"gradient_cosines":diagnostics}
-            row["microbatches"]=microbatches;row["effective_specimens_per_update"]=config.accumulation_steps*config.specimen_batch_size
-            row["unique_groups_this_update"]=len({record["group_id"] for microbatch in microbatches for record in microbatch.get("specimens",[microbatch])})
-            if input_pipeline is not None:
-                counts={}
-                for microbatch in microbatches:
-                    for record in microbatch["specimens"]:
-                        for name in record["term_names"]:counts[name]=counts.get(name,0)+1
-                row["term_specimen_counts"]=counts
-            row=scalarize(row)
-            if config.stage!="ssl":row["grid"]={"native":last_input["native_grid"],"reference":last_input["reference_grid"]}
-            if step % config.validation_interval == 0 or step == config.max_steps:
-                optimized.eval()
-                vals = {}
-                budget_vals={}
-                with torch.no_grad():
-                    budgets=config.validation_budgets or (config.validation_budget,)
-                    if input_pipeline is not None:
-                        cases=[]
-                        for s in validation:
-                            for budget in budgets:
-                                if budget!="full" and budget>sum(r["valid"] for r in s["records"]):raise ValueError("declared validation budget exceeds available measurements")
-                                cases.append({"sample":s,"indices":dataset.indices(s,budget,7919).tolist(),"transform":"r0","budget":str(budget)})
-                        batches=[cases[i:i+config.specimen_batch_size] for i in range(0,len(cases),config.specimen_batch_size)]
-                        for prepared in input_pipeline.batches(batches):
+    def finish(step,row,log):
+        """Validation, best/periodic checkpoints and logging for one completed update.
+
+        Weights are not changed here, so an interrupted check can be repeated
+        exactly after resume from the saved pending row.
+        """
+        nonlocal best,stale
+        if step % config.validation_interval == 0 or step == config.max_steps:
+            optimized.eval()
+            vals = {}
+            budget_vals={}
+            with torch.no_grad():
+                budgets=("full",) if memorizing else config.validation_budgets or (config.validation_budget,)
+                if input_pipeline is not None:
+                    cases=[]
+                    for s in validation:
+                        for budget in budgets:
+                            if budget!="full" and budget>sum(r["valid"] for r in s["records"]):raise ValueError("declared validation budget exceeds available measurements")
+                            cases.append({"sample":s,"indices":dataset.indices(s,budget,7919).tolist(),"transform":"r0","budget":str(budget)})
+                    batches=[cases[i:i+config.specimen_batch_size] for i in range(0,len(cases),config.specimen_batch_size)]
+                    # Closing stops loader threads before any interrupted-state save.
+                    with contextlib.closing(input_pipeline.batches(batches)) as stream:
+                        for prepared in stream:
                             guard();val,_,records=forward_loss(prepared,model,pretrainer,config,gen,validation=True)
                             if not torch.isfinite(val):raise ValueError("nonfinite validation loss")
                             for record in scalarize(records):
                                 value=record["training_loss"];gid=record["group_id"]
                                 vals.setdefault(gid,[]).append(value)
                                 budget_vals.setdefault(record["budget"],{}).setdefault(gid,[]).append(value)
-                    else:
-                        for s in validation:
-                            guard()
-                            for budget in budgets:
-                                if budget!="full" and budget>sum(r["valid"] for r in s["records"]):
-                                    raise ValueError("declared validation budget exceeds available measurements; configure representative supported budgets")
-                                indices = dataset.indices(s, budget, 7919)
-                                val, _ = loss_for(s, indices, local_gen=torch.Generator().manual_seed(7919))
-                                if not torch.isfinite(val):raise ValueError("nonfinite validation loss")
-                                vals.setdefault(s["group_id"], []).append(float(val))
-                                budget_vals.setdefault(str(budget),{}).setdefault(s["group_id"],[]).append(float(val))
-                score = float(np.mean([np.mean(v) for v in vals.values()]))
-                row["validation_loss"] = score
-                row["validation_group_losses"] = {k: float(np.mean(v)) for k,v in vals.items()}
-                row["validation_budget_losses"]={k:float(np.mean([np.mean(v) for v in groups.values()])) for k,groups in budget_vals.items()}
-                if score < best:
-                    best, stale = score, 0
-                    # Versioned files retain unfavorable outcomes and prior bests.
-                    checkpoint(output / f"best-{step:06d}.pt", model, optimizer, config, scales, provenance, step, rng, history+[row],runtime=runtime_state())
                 else:
-                    stale += 1
-            guard()
-            row["rss_mib"] = psutil.Process().memory_info().rss / 1024**2
-            log.write(json.dumps(row, allow_nan=False)+"\n")
-            log.flush()
-            history.append(row)
-            if config.checkpoint_interval and step%config.checkpoint_interval==0:
-                checkpoint(output/f"step-{step:06d}.pt",model,optimizer,config,scales,provenance,step,rng,history,runtime=runtime_state())
-            if stale >= config.patience:
-                stop_reason = "early_stopping"
-                break
-            if stop_after is not None and step>=stop_after:
-                stop_reason="cooperative_interruption";break
-        checkpoint(output / "last.pt", model, optimizer, config, scales, provenance, step, rng, history,runtime=runtime_state())
+                    for s in validation:
+                        guard()
+                        for budget in budgets:
+                            if budget!="full" and budget>sum(r["valid"] for r in s["records"]):
+                                raise ValueError("declared validation budget exceeds available measurements; configure representative supported budgets")
+                            indices = dataset.indices(s, budget, 7919)
+                            val, _ = loss_for(s, indices, local_gen=torch.Generator().manual_seed(7919))
+                            if not torch.isfinite(val):raise ValueError("nonfinite validation loss")
+                            vals.setdefault(s["group_id"], []).append(float(val))
+                            budget_vals.setdefault(str(budget),{}).setdefault(s["group_id"],[]).append(float(val))
+            score = float(np.mean([np.mean(v) for v in vals.values()]))
+            row["validation_loss"] = score
+            row["validation_group_losses"] = {k: float(np.mean(v)) for k,v in vals.items()}
+            row["validation_budget_losses"]={k:float(np.mean([np.mean(v) for v in groups.values()])) for k,groups in budget_vals.items()}
+            if score < best:
+                best, stale = score, 0
+                # Versioned files retain unfavorable outcomes and prior bests.
+                checkpoint(output / f"best-{step:06d}.pt", model, optimizer, config, scales, provenance, step, rng, history+[row],runtime=runtime_state())
+            else:
+                stale += 1
+        row["rss_mib"] = psutil.Process().memory_info().rss / 1024**2
+        log.write(json.dumps(row, allow_nan=False)+"\n")
+        log.flush()
+        history.append(row)
+        if config.checkpoint_interval and step%config.checkpoint_interval==0:
+            checkpoint(output/f"step-{step:06d}.pt",model,optimizer,config,scales,provenance,step,rng,history,runtime=runtime_state())
+
+    with (output / "history.jsonl").open("x", encoding="utf-8") as log:
+        for old_row in history: log.write(json.dumps(old_row,allow_nan=False)+"\n")
+        try:
+            step=start_step;completed=boundary(step);prepared_batches=None;limit_message=None
+            if pending is not None:
+                finish(step,pending,log);completed=boundary(step)
+                if stale>=config.patience:stop_reason="early_stopping"
+            for step in range(start_step+1, (start_step if stop_reason=="early_stopping" else config.max_steps)+1):
+                guard()
+                optimized.train()
+                if config.stage!="ssl":
+                    for p in model.encoder.parameters(): p.requires_grad_(step>config.freeze_encoder_steps)
+                optimizer.zero_grad(set_to_none=True)
+                microbatches=[];mean_loss=0.;mean_terms={};term_counts={};diagnostics={}
+                prepared_batches=None
+                if input_pipeline is not None:
+                    plans=[]
+                    if memorizing:plans=[[{"sample":s,"indices":[i for i,r in enumerate(s["records"]) if r["valid"]],"transform":"r0"}] for s in train_samples]
+                    for _ in range(0 if memorizing else updates_per_step):
+                        group_plans=[]
+                        for _ in range(config.specimen_batch_size):
+                            strata=sorted(groups)
+                            if config.balance_domains:
+                                domain=str(rng.choice(sorted({s["domain"] for s in train_samples})))
+                                strata=[k for k in strata if k.rsplit(":",1)[0]==domain]
+                            grouped=groups[rng.choice(strata)];members=grouped[rng.choice(sorted(grouped))]
+                            sample=members[int(rng.integers(len(members)))];available=sum(r["valid"] for r in sample["records"])
+                            if available<config.min_measurements:raise ValueError("specimen has fewer than declared minimum measurements")
+                            count=int(rng.integers(config.min_measurements,min(config.max_measurements,available)+1))
+                            indices=dataset.indices(sample,count,int(rng.integers(2**31)))
+                            transform=str(rng.choice(("r0",*config.symmetry))) if config.symmetry else "r0"
+                            group_plans.append({"sample":sample,"indices":indices.tolist(),"transform":transform})
+                        plans.append(group_plans)
+                    prepared_batches=iter(input_pipeline.batches(plans))
+                for micro in range(updates_per_step):
+                    guard()
+                    if prepared_batches is not None:
+                        loss,terms,records=forward_loss(next(prepared_batches),model,pretrainer,config,gen)
+                        last=records[-1];sample={"id":last["sample_id"],"domain":last["domain"],"group_id":last["group_id"]}
+                        count=last["measurements"];indices=np.array(last["indices"])
+                        last_input.update(transform=last["augmentation"],physics=last["physics"],native_grid=last["native_grid"],reference_grid=last["reference_grid"])
+                    else:
+                        available_strata=sorted(groups)
+                        if config.balance_domains:
+                            domain=str(rng.choice(sorted({s["domain"] for s in train_samples})))
+                            available_strata=[k for k in available_strata if k.rsplit(":",1)[0]==domain]
+                        stratum = rng.choice(available_strata);grouped = groups[stratum]
+                        group = rng.choice(sorted(grouped));sample = grouped[group][int(rng.integers(len(grouped[group])))]
+                        available = sum(r["valid"] for r in sample["records"])
+                        if available < config.min_measurements:raise ValueError("specimen has fewer than declared minimum measurements")
+                        count = int(rng.integers(config.min_measurements, min(config.max_measurements, available)+1))
+                        indices = dataset.indices(sample, count, int(rng.integers(2**31)))
+                        loss, terms = loss_for(sample, indices, True)
+                    if not torch.isfinite(loss) or not loss.requires_grad or not terms:raise ValueError("nonfinite loss or no valid supervision")
+                    if config.gradient_diagnostics and config.stage!="ssl":
+                        params=[p for p in model.encoder.parameters() if p.requires_grad]
+                        vectors={k:torch.cat([(g if g is not None else torch.zeros_like(p)).flatten() for p,g in zip(params,torch.autograd.grad(v,params,retain_graph=True,allow_unused=True))])
+                                 for k,v in terms.items()} if params else {}
+                        for a,va in vectors.items():
+                            for b,vb in vectors.items():
+                                if a<b and va.numel()==vb.numel():diagnostics[f"micro{micro}:"+a+":"+b]=float(torch.nn.functional.cosine_similarity(va,vb,dim=0).detach())
+                    scaler.scale(loss/updates_per_step).backward()
+                    mean_loss+=loss.detach().double()/updates_per_step
+                    for name,value in terms.items():
+                        mean_terms[name]=mean_terms.get(name,0.)+value.detach().double()/updates_per_step
+                        term_counts[name]=term_counts.get(name,0)+1
+                    microbatches.append({"sample_id":sample["id"],"group_id":sample["group_id"],"domain":sample["domain"],"measurements":count,
+                                         "indices":indices.tolist(),"training_loss":loss.detach(),"augmentation":last_input["transform"],"physics":last_input["physics"],
+                                         **({"specimens":records} if prepared_batches is not None else {})})
+                if prepared_batches is not None:
+                    # Exhaust copy/worker iterators before snapshotting RNG/state.
+                    try:next(prepared_batches);raise RuntimeError("unexpected prefetched microbatch")
+                    except StopIteration:pass
+                scaler.unscale_(optimizer)
+                grads = [p.grad for p in optimized.parameters() if p.grad is not None]
+                if not grads or not torch.stack([torch.isfinite(g).all() for g in grads]).all():
+                    raise ValueError("missing or nonfinite gradients")
+                torch.nn.utils.clip_grad_norm_(optimized.parameters(), 1.)
+                scaler.step(optimizer);scaler.update()
+                if scheduler is not None: scheduler.step()
+                row = {"step": step, "training_loss": mean_loss, "terms":mean_terms,"term_microbatch_counts":term_counts,
+                       "sample_id": sample["id"],"domain":sample["domain"], "measurements": count, "indices": indices.tolist(), "elapsed_s": time.perf_counter()-start,
+                       "augmentation":last_input["transform"],"physics":last_input["physics"],"learning_rate":optimizer.param_groups[0]["lr"],"gradient_cosines":diagnostics}
+                row["microbatches"]=microbatches;row["effective_specimens_per_update"]=updates_per_step*config.specimen_batch_size
+                row["unique_groups_this_update"]=len({record["group_id"] for microbatch in microbatches for record in microbatch.get("specimens",[microbatch])})
+                if input_pipeline is not None:
+                    counts={}
+                    for microbatch in microbatches:
+                        for record in microbatch["specimens"]:
+                            for name in record["term_names"]:counts[name]=counts.get(name,0)+1
+                    row["term_specimen_counts"]=counts
+                row=scalarize(row)
+                if config.stage!="ssl":row["grid"]={"native":last_input["native_grid"],"reference":last_input["reference_grid"]}
+                # From here on this update is complete and safe to save.
+                completed=boundary(step,row)
+                finish(step,row,log)
+                completed=boundary(step)
+                if stale >= config.patience:
+                    stop_reason = "early_stopping"
+                    break
+                if stop_after is not None and step>=stop_after:
+                    stop_reason="cooperative_interruption";break
+        except PlannedLimit as limit:
+            # Nothing new completed: keep the original failure and the older file.
+            if completed["step"]==start_step:raise
+            stop_reason,limit_message=limit.reason,str(limit)
+            step=completed["step"]
+            if prepared_batches is not None:prepared_batches.close()
+            optimizer.zero_grad(set_to_none=True)
+            # Discard random draws made by the unfinished update.
+            torch.set_rng_state(completed["torch"]);rng.bit_generator.state=completed["subset"]
+        checkpoint(output / "last.pt", model, optimizer, config, scales, provenance, step, rng, history,runtime=completed["runtime"])
     if pretrainer is not None:
         with (output / "ssl-decoder.pt").open("xb") as f:
             torch.save(pretrainer.state_dict(), f)
-    summary = {"updates": step,"updates_this_segment":step-start_step, "stop_reason": stop_reason, "elapsed_s": time.perf_counter()-start,
-               "specimen_exposures_this_segment":(step-start_step)*config.accumulation_steps*config.specimen_batch_size,
-               "specimens_per_second":(step-start_step)*config.accumulation_steps*config.specimen_batch_size/(time.perf_counter()-start),
+    summary = {"updates": step,"updates_this_segment":step-start_step, "stop_reason": stop_reason, "limit_message":limit_message, "pending_check":"pending_row" in completed["runtime"], "elapsed_s": time.perf_counter()-start,
+               "specimen_exposures_this_segment":(step-start_step)*updates_per_step*config.specimen_batch_size,
+               "specimens_per_second":(step-start_step)*updates_per_step*config.specimen_batch_size/(time.perf_counter()-start),
                "peak_sampled_rss_mib": peak_rss, "best_validation_loss": best if np.isfinite(best) else None,
                "cuda_peak_allocated_mib": torch.cuda.max_memory_allocated()/1024**2 if config.device == "cuda" else 0.,
                "cuda_peak_reserved_mib":torch.cuda.max_memory_reserved()/1024**2 if config.device=="cuda" else None,
                "pipeline":input_pipeline.stats() if input_pipeline is not None else None,
-               "accuracy_claim": "none; debug checks are plumbing only" if config.mode == "debug" else "requires held-out evaluation"}
+               "accuracy_claim": "none; memorization diagnostic: training and checking use the same plates" if memorizing else "none; debug checks are plumbing only" if config.mode == "debug" else "requires held-out evaluation"}
     save_json(output / "summary.json", summary)
     return model, summary

@@ -13,6 +13,7 @@ from .data import collate,get_scale
 from .physics import attach_physics,attach_cached_physics
 from .accuracy_context import attach_accuracy_context
 from .storage import BoundedCache,payload_bytes
+from .runtime import PlannedMemoryLimit
 from .targets import prepare_targets
 
 
@@ -52,7 +53,7 @@ class InputPipeline:
         # Conservative signal-stack/normalization scratch estimate before any
         # waveform allocation; never truncate the recording to fit staging.
         if 3*len(indices)*2*sample["n_time"]*4>self.config.prefetch_mib*1024**2:
-            raise MemoryError("planned full waveforms exceed the staging scratch estimate; reduce specimen batch/record count deliberately or raise the reviewed memory bound")
+            raise PlannedMemoryLimit("planned full waveforms exceed the staging scratch estimate; reduce specimen batch/record count deliberately or raise the reviewed memory bound")
         observation=self.dataset.observe(sample,indices,get_scale(self.scales,original))
         metadata={"sample_id":original["id"],"group_id":original["group_id"],"domain":original["domain"],
                   "measurements":len(indices),"indices":indices,"augmentation":transform,"planned_indices":plan["indices"],"budget":plan.get("budget")}
@@ -71,7 +72,7 @@ class InputPipeline:
         metadata.update(physics=status,reference_grid=list(reference) if reference else None,native_grid=[self.model_config.output_size]*2)
         value={"observation":observation,"labels":labels,"aux":aux,"metadata":metadata,"reference":reference}
         size=payload_bytes(value)
-        if size>self.config.prefetch_mib*1024**2:raise MemoryError("one prepared specimen exceeds the configured prefetch payload bound")
+        if size>self.config.prefetch_mib*1024**2:raise PlannedMemoryLimit("one prepared specimen exceeds the configured prefetch payload bound")
         return value
 
     @staticmethod
@@ -88,7 +89,7 @@ class InputPipeline:
 
     def prepare_micro(self,plans):
         value=self.pack([self.prepare(plan) for plan in plans])
-        if payload_bytes(value)>self.config.prefetch_mib*1024**2:raise MemoryError("prepared microbatch exceeds configured staging payload bound")
+        if payload_bytes(value)>self.config.prefetch_mib*1024**2:raise PlannedMemoryLimit("prepared microbatch exceeds configured staging payload bound")
         if self.config.device=="cuda" and self.config.async_prefetch:
             # Pin in the CPU worker after collation, including the actual
             # padded batch allocation. No duplicate waveform H2D copy.
@@ -124,7 +125,7 @@ class CUDAPrefetch:
         self.retained=deque((event,source) for event,source in self.retained if not event.query())
         try:host=next(self.iterator)
         except StopIteration:self.next=None;return
-        if payload_bytes(host)>self.limit:raise MemoryError("prefetch batch exceeds configured host/device payload bound")
+        if payload_bytes(host)>self.limit:raise PlannedMemoryLimit("prefetch batch exceeds configured host/device payload bound")
         with torch.cuda.stream(self.stream):
             self.next=tree_map(host,lambda t:t.to("cuda",non_blocking=True))
             event=torch.cuda.Event();event.record(self.stream)
