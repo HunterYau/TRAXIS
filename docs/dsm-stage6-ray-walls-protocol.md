@@ -962,3 +962,22 @@ Energy fraction beyond 550 µs (and before −20 µs), worst bin over families a
   0.84 / 0.83 / 0.81 / 0.78 / 0.74 / 0.68 of the low-order total. This is the registered known limitation; the
   cumulative comparison (variant d vs c) quantifies it.
 - **Full build projection:** about 807 × 50 s ≈ 11 CPU-h, so about 2 h on 6 workers. Disk about 1 GB.
+
+### State at pause (2026-12-22, user asked to stop after the band-b fits)
+**Done**
+- 1800 µs inputs for P1: table band b (137 mid-bins, 694 s, residual ≤ 9.9e-11, 1 fallback).
+- P1 fits for band b: 18 files, frequency-stamped and checked.
+- Edge tables at all 807 frequencies.
+- Six-frequency wall check (passes).
+
+**Not yet run, in order**
+1. Band-b A–B assembly, then the full-grid A–B R1/R2 re-check, all bursts 100–300 kHz:
+
+   `python -m examples.dsm_grid1800 assemble P1 --band b`, then `python -m examples.dsm_grid1800 full P1`
+
+2. Full wall build, about 2 h on 6 workers. The six check frequencies are cached.
+
+   `python -m examples.dsm_rw_walls build g1800 B B --workers 6`
+
+3. W1 → W2/K5 → K6 → cumulative comparison a–e → negative control (B +10 mm: needs shifted wall parts and the shifted-B
+   fits on the 1800 µs grid) → P2 mid-band fits (both bands) and the P2 holdout.
