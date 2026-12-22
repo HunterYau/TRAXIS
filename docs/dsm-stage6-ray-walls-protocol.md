@@ -414,3 +414,82 @@ A candidate passes only if every item below holds (P1 first; P2 once, when froze
 **Record kept:** the step 2 (a) broadband pre/tail limits (1e-4) stay recorded as failed for the H_t-periodic route. For
 the remedies they are replaced by R1 and R2, per the user's new definition of the verification. The tail norm is report
 only, because it can hold valid late echoes (Codex).
+
+### Remedy (a) result: budget, report only (`wrap_a_budget.json`, plus diagnostics below)
+- **R1 measure on the existing A + B spectra** (part1 step 2 npz, K_base rounds), for two processings:
+  - V0: H_t applied to the bins before the synthesis (P0 as implemented).
+  - V1: raw spectra, then synthesis, then the record cut, then the burst, then linear h_t. V1 is remedy (b).
+
+  Worst over receivers and the self term:
+
+  | | P1, 50 kHz | P1, 100 kHz | P1, 150–300 kHz | P2, 50 kHz |
+  |---|---|---|---|---|
+  | V0 | 4.2e-2 (main 1.1e-2) | 9.0e-3 | 1.7–2.7e-3 | 1.05e-1 |
+  | V1 | 3.3e-2 (main 8.4e-3) | 9.6e-3 | 3.5–4.3e-3 | 4.5e-2 |
+
+- **Pieces:**
+  - **Map-fit products** (early inc ≤ 250 µs × all rx ≤ 450 µs; late inc × early rx): up to about 700 µs by construction.
+    - The main term alone (existing method) already carries 0.7–1.1 % pre-arrival content at 50 kHz in V0.
+    - Fit coefficients themselves, under a smooth band weight on an 1800 µs grid built from 116 mid-bin fits of
+      existing records: low orders decay to 1e-4 by 400–500 µs. Order 15 has about 1e-3 at 700 µs and a 1e-2
+      precursor before t = 0.
+  - **Interaction hops:** an A0 hop of 192 mm takes 125/118/110/99/91/81/73 µs at 22/26/30/40/50/70/100 kHz.
+    Recess dwell adds about 50 µs at the 1 % level at 50 kHz.
+    - Rounds ≥ 3 at 50 kHz have in-window content that is entirely pre-arrival (wrapped). At P8, round 3 is larger than
+      round 2.
+  - **Filter tail** (burst ⊛ h_t envelope, 1e-2 / 1e-3 of the peak): 231 / 418 µs at 50 kHz, 76 / 215 µs at 100 kHz,
+    ≤ 50 / ≤ 134 µs at 150–300 kHz.
+    - Moving h_t after the reconstruction (V1) reduces 50 kHz from 4.2 to 3.3 % (P1) and from 10.5 to 4.5 % (P2).
+    - It worsens 100–300 kHz: the main term goes from 2–4e-4 to 0.7–2e-3.
+- **Diagnostic:** V1 is sensitive to the edges of the bin band (21.1 and 470 kHz), because the raw reconstruction has no
+  smooth band weight.
+  - Tapering both edges of the raw spectra (diagnostic only, not a processing change) cuts the P1 main-term V1
+    pre-arrival content from 7.0e-3 to 1.8e-3 (P5, 50 kHz) and from 1.3e-3 to 5e-4 (P8, 100 kHz).
+  - V0 is insensitive to the edge tapers.
+
+### Remedy (b) as first defined (W4-based h_t moved after the reconstruction): FAILS R1
+V1 above is exactly candidate (b), measured with the R1 definition registered in 9797470: it fails at every burst
+frequency. The worst is 3.3e-2 (P1, 50 kHz), and 3.5–4.3e-3 at 150–300 kHz. R2–R5 were not run. Remedy (c) was not
+started.
+
+---
+## SCOPE CHANGE (user, 2026-12-21, after seeing the 50 kHz wrap and noise results)
+- **Bursts:** burst centres are now 100–300 kHz only, for the method, tests, dataset, AI and experiment. 50 kHz is dropped.
+- **Record kept:** this change was made after seeing the 50 kHz results (step 2 wrap, step 3 noise, remedy (a)). Those
+  results stay on record unchanged.
+- **Limits:** unchanged.
+- **Instructions:** wherever an instruction says 50 kHz, read 100 kHz. This includes R1, R2 and the full-window check.
+- **No new simulations.** Reuse existing results.
+
+### P1 processing rule (replaces P0 for all new comparisons; registered before any comparison)
+**Band weight W5(f):**
+- 0 below 25 kHz;
+- raised cosine from 25 to 60 kHz: 0.5·(1 − cos(π (f − 25k)/35k));
+- 1 on 60–440 kHz;
+- cosine to 0 at 470 kHz (the upper edge is unchanged from W4).
+
+**Why these edges:**
+- 60 kHz keeps the 100 kHz burst's main lobe (60–140 kHz) at unit gain.
+- 25 kHz is above the method's lowest bin (21.1 kHz), so the method has bins over the whole ramp. The ramp is 3.5 times
+  wider than W4's (20–30 kHz), which shortens the filter tail.
+
+**Filter h5:**
+- Built with the same recipe as P0, with W5 in place of W4: minimum phase from the real cepstrum with |H| = max(W5, 1e-12);
+  N = next_fast_len(8·97575); cosine taper from 1 at 300 µs to 0 at 420 µs; truncated to n_ref.
+- **Direct route:** burst, then causal linear convolution with h5 (as P0).
+- **Method route (remedy b):** raw bin spectra (no band weight), then the periodic synthesis on the record, then the
+  burst, then causal linear convolution with h5 on the cut record (zero-padded, no wrap).
+- **The same h5 is used for both routes.**
+- **Burst centres:** 100, 150, 200, 250, 270, 285, 300 kHz.
+
+### R1–R5 restated for the scope change (registered now; limits unchanged)
+- **R1:** as registered, at 100–300 kHz.
+- **R2:**
+  - Low band: the 100 kHz burst band, bins 25–200 kHz. Higher band: the 200 kHz burst band, bins 100–320 kHz.
+  - Both use a raised cosine with 15 % edges, zero at the band ends, and the same processing.
+  - Limit: < 1e-3 over 0–400 µs.
+  - It needs recess-table mid-bins. Those are new axisymmetric solves, which conflicts with "no new simulations". R2 is
+    run only if R1 and R5 pass, and only with the user's approval of those solves.
+- **R3:** Q1 consistency at 100–300 kHz, ≤ 1e-3, with P1 processing.
+- **R4 and R5:** as registered, at 100–300 kHz.
+- **Order:** R1 then R5 (wraparound and noise first, per the user), then R3 and R4.
