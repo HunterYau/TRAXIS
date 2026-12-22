@@ -58,6 +58,9 @@ def edge_min(c):
     return min(c[0], L-c[0], c[1], L-c[1])
 
 
+OPEN_MISSING = False      # results addendum: 'two_super' (no A <-> B interaction) also misses the open-plate A -> B paths
+
+
 def timing(tx, rx, sites):
     """Arrival times (s) at the fastest speed: first echo of each defect, the second-hit candidates and the earliest."""
     P, Q = np.array(PZT8[tx])/1e3, np.array(PZT8[rx])/1e3; C = {s: np.array(REC500[s])/1e3 for s in sites}
@@ -68,6 +71,7 @@ def timing(tx, rx, sites):
         for s, r in ((sites[0], sites[1]), (sites[1], sites[0])):
             mid = min(math.dist(_mirror(C[s], e), C[r]) for e in ('x0', 'xL', 'y0', 'yL'))-2*R_REC
             out[f't2_{s}e{r}'] = (leg(P, C[s])+mid+leg(Q, C[r]))/C_MAX
+            if OPEN_MISSING: out[f't2_{s}open{r}'] = (leg(P, C[s])+math.dist(C[s], C[r])-2*R_REC+leg(Q, C[r]))/C_MAX
     out['t2'] = min(v for k, v in out.items() if k.startswith('t2_')); return out
 
 
@@ -167,9 +171,22 @@ def summary(rows):
 
 
 # ------------------------------------------------------------------------------------------------------------ assembly
-def assemble(tx, sites, *, interact, receivers, scale=1., shift_mm=None):
-    """dsm_stage6.assemble with walls off; options for the negative controls (table scale, B shifted by shift_mm)."""
+def truncate_table(T, eps):
+    """(results addendum, after the first A + B run diverged) Per bin, zero the orders after the first order whose largest
+    3 x 3 entry is below eps x the bin's largest entry. Above that order the table holds its numerical floor (1e-12..1e-13),
+    which the Graf translation (Hankel functions of order up to 2 nT at small k d) amplifies without bound."""
+    T = T.copy(); nc = []
+    for b in range(T.shape[0]):
+        mx = np.abs(T[b]).max(axis=(1, 2)); low = np.flatnonzero(mx < eps*mx.max()); n = int(low[0])-1 if len(low) else T.shape[1]-1
+        T[b, n+1:] = 0.; nc.append(n)
+    return T, nc
+
+
+def assemble(tx, sites, *, interact, receivers, scale=1., shift_mm=None, t_eps=None):
+    """dsm_stage6.assemble with walls off; options for the negative controls (table scale, B shifted by shift_mm) and the
+    table-order truncation t_eps (results addendum)."""
     rh = s6.run(f'healthy_{tx}_map'); T, _ = da.load_table(scale=scale); CW = da.W_table(rh['dt'])
+    if t_eps is not None: T, _ = truncate_table(T, t_eps)
     sh = np.zeros(2) if shift_mm is None else np.asarray(shift_mm, float); lab = None if shift_mm is None else f'shift{sh[0]:g}_{sh[1]:g}'
     cen = {s: np.array(REC500[s], float)+(sh if s == 'B' else 0.) for s in sites}
     orig = da.fit_position
@@ -199,19 +216,24 @@ def assemble(tx, sites, *, interact, receivers, scale=1., shift_mm=None):
     return out, info, rh['dt']
 
 
-def case(name, *, scale=1., shift_mm=None, save=True):
-    sites, interact, defect = {'single': (['B'], False, 'single'), 'two': (['A', 'B'], True, 'two')}[name]
-    rows = []; infos = {}; t0 = time.time()
+def case(name, *, scale=1., shift_mm=None, save=True, t_eps=None):
+    global OPEN_MISSING
+    sites, interact, defect = {'single': (['B'], False, 'single'), 'two': (['A', 'B'], True, 'two'), 'two_super': (['A', 'B'], False, 'two')}[name]
+    OPEN_MISSING = name == 'two_super'; rows = []; infos = {}; t0 = time.time()
     for tx in ('P1', 'P2'):
         rec = [m for m in PZT8 if m != tx]
-        o, info, dt = assemble(tx, sites, interact=interact, receivers=rec, scale=scale, shift_mm=shift_mm)
+        o, info, dt = assemble(tx, sites, interact=interact, receivers=rec, scale=scale, shift_mm=shift_mm, t_eps=t_eps)
         rows += rows_for(o, dt, tx, defect, rec, name, sites); infos[tx] = info
         print(f'  {name} {tx}: assembled ({time.time()-t0:.0f} s)', flush=True)
     judge(rows); sm = summary(rows)
+    sm['coupled_series'] = {tx: dict(iterations=v['iterations'], final_increment=(v['increments'] or [None])[-1],
+                                     finite=bool(np.all(np.isfinite(v['increments']))), converged=bool(not v['increments'] or v['increments'][-1] < 1e-8))
+                            for tx, v in infos.items()}       # Codex review: flag nonfinite / unconverged interaction series
     res = dict(test=f'second hits ({VERSION}): {name}, no wall correction' + (f', control table x{scale}' if scale != 1 else '')
-               + (f', control B shifted {shift_mm} mm' if shift_mm is not None else ''), limits=dict(envelope=ENV_LIM, phase=PH_LIM,
+               + (f', control B shifted {shift_mm} mm' if shift_mm is not None else '') + (f', table orders truncated at {t_eps:g}' if t_eps else ''), limits=dict(envelope=ENV_LIM, phase=PH_LIM,
                F_cum=F_CUM, F_slice=F_SLICE, rel_rx=REL_RX), summary=sm, coupled=infos, rows=rows, t_s=time.time()-t0)
-    if save: jdump(f'{name}.json' if scale == 1 and shift_mm is None else f'{name}_control_{"scale" if scale != 1 else "shift"}.json', res)
+    if save: jdump((f'{name}.json' if scale == 1 and shift_mm is None else f'{name}_control_{"scale" if scale != 1 else "shift"}.json')
+                   .replace('.json', f'_teps{t_eps:g}.json' if t_eps else '.json'), res)
     print(json.dumps({k: v for k, v in sm.items() if k != 'onset'}, indent=0, default=str)[:4000], flush=True)
     return res
 
@@ -247,6 +269,11 @@ def selftest():
 
 
 if __name__ == '__main__':
-    t0 = time.time(); fns = dict(verify=verify, selftest=selftest, single=lambda: case('single'), two=lambda: case('two'), controls=controls)
-    for a in (fns if sys.argv[1] == 'all' else sys.argv[1:]): print('==', a, flush=True); fns[a]()
+    t0 = time.time(); fns = dict(verify=verify, selftest=selftest, single=lambda: case('single'), two=lambda: case('two'), controls=controls,
+               two_super=lambda: case('two_super'), two_teps9=lambda: case('two', t_eps=1e-9), two_teps7=lambda: case('two', t_eps=1e-7), single_teps9=lambda: case('single', t_eps=1e-9))
+    for a in (fns if sys.argv[1] == 'all' else sys.argv[1:]):
+        print('==', a, flush=True); r = fns[a]()
+        if a == 'selftest' and not r: sys.exit('STOP: self-test failed')
+        if isinstance(r, dict) and 'summary' in r and r['summary']['guard']['failed']:
+            sys.exit(f'STOP: {a}: guard rows fail before the earliest second-hit arrival (Codex review: enforce the registered STOP)')
     print(f'{time.time()-t0:.0f} s')

@@ -91,3 +91,16 @@ hits": back to the same defect, or for A + B to the other defect. This measures 
   with one edge bounce on either leg. Each is given for S0 (c_g at fc) and A0 (c_g at fc).
 - **Other positions (estimate):** earliest second hit and rough strength for defect centres 45 mm from the nearest edge
   (the Stage 1 rule: recess rim ≥ 25 mm from the plate edges and PZT patches), and for 50, 80 and 120 mm.
+
+## Changes after the first results (recorded; no limit changed)
+- **Pre-registered guard:** vacuous (no counted row before t2). Recorded as inconclusive.
+- **Report-only diagnostics added:** residual onset, and the [0, t2'] window (examples/dsm_stage6_second_hits_diag.py).
+- **Pre-registered A + B:** the interaction diverged; the original result is kept (two.json).
+  - Variants: table-order truncation (two_teps*.json), and superposition without the A ↔ B interaction
+    (two_super*.json).
+  - The superposition variant's timing also counts the open-plate A → B path as missing.
+- **Codex review (driver only, after the runs):**
+  - the CLI exits on a failed self-test or on failed guard rows;
+  - the interaction series is flagged when nonfinite or unconverged.
+
+  Neither change affects any result.

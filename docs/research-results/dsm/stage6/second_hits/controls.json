@@ -1,0 +1,20 @@
+{
+ "test": "negative controls (single B): every counted row must fail in every cumulative window",
+ "results": {
+  "table x 1.1": {
+   "rows": 429,
+   "passed_rows": [],
+   "median_ratio": 10.982377031739075,
+   "min_ratio": 6.068982592613844,
+   "clearly_fails": true
+  },
+  "B shifted +10 mm in x": {
+   "rows": 429,
+   "passed_rows": [],
+   "median_ratio": 57.01324395429196,
+   "min_ratio": 6.3692973891839655,
+   "clearly_fails": true
+  }
+ },
+ "all_clearly_fail": true
+}
