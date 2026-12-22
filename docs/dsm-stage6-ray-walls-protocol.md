@@ -72,3 +72,19 @@ Written 2026-12-21. Sections are added and committed before each test runs; limi
 - **In the slices from 150 µs:** (b) ≤ 7e-4 and (a) ≤ 1.7e-3 at 50 kHz; both ≤ 1.3e-4 at 100–300 kHz.
 - **Conclusion:** with the current Stage 6 routes, the processing alone can move the 0–400 µs envelope metric by up to
   about 0.75 % (50 kHz) and 0.1–0.3 % at other frequencies. That is a material share of the 1 % limit.
+
+### Q2 method (registered before it runs; report-only estimate, threshold 0.1 %)
+- **Data:** the Stage 5 absorbing-plate records, which have no walls.
+- **PZT backscatter S_P(r), from the healthy run with transmitter T:**
+  - receiver R: the A0 envelope peak in the window around the T → S → R path (149 + 131 mm; 127° at S), divided by
+    the direct A0 peak at S;
+  - receiver S: the window around T → R → S (125 + 131 mm; 109° at R), divided by the direct A0 peak at R.
+- **Recess scattering S_D(r), from single − healthy (recess C):**
+  - receiver R: the A0 peak around T → C → R (75 + 79 mm; 72°);
+  - receiver S: the A0 peak around T → C → S (75 + 82 mm; 38°);
+  - each divided by the incident at C, estimated as the direct A0 peak at R × √(125/75).
+- **Scaling to 121 mm:** each factor by √(r/121).
+- **Estimate:** the defect → P2 → defect return relative to defect − healthy is S_D(121) · S_P(121).
+- **Window:** the expected peak (path / A0 group velocity + 2.5/fc) ± max(0.6 × 5/fc, 10 µs).
+- **Bias:** any other arrival in the window raises the estimate, so it is an upper-bound-type estimate. Overlapping
+  arrivals are listed with the result.

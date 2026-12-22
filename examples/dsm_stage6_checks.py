@@ -131,5 +131,33 @@ def q1c():
     for fc, v in per.items(): print(fc, {k: (round(q['leak'], 5), round(q['tail'], 5)) for k, q in v.items()})
     return res
 
+
+def q2():
+    from scipy.signal import hilbert
+    R5 = Path('outputs/dsm/stage5'); h = dc.load_records(R5/'abs_healthy_T_map'); s = dc.load_records(R5/'abs_single_T'); dt = h['dt']
+    n = min(len(h['volt']), len(s['volt'])); t = (np.arange(n)+1)*dt
+    CG = {50e3: 2116, 100e3: 2621, 150e3: 2865, 200e3: 2996, 250e3: 3068, 270e3: 3085, 285e3: 3096, 300e3: 3106}
+    col = lambda d, k: d['volt'][:n, d['ids'].index(k)]
+    env = {}
+    for nm, x in [('hR', col(h, 'R')), ('hS', col(h, 'S')), ('dR', col(s, 'R')-col(h, 'R')), ('dS', col(s, 'S')-col(h, 'S'))]:
+        env[nm] = {fc: np.abs(hilbert(b)) for fc, b in direct_route(x, dt).items()}
+    def peak(nm, fc, L_mm):
+        tc = L_mm/1e3/CG[fc]+2.5/fc; hw = max(.6*5/fc, 10e-6); m = (t > tc-hw) & (t < tc+hw)
+        return float(env[nm][fc][m].max()) if m.any() else float('nan'), (tc-hw)*1e6, (tc+hw)*1e6
+    rows = []
+    for fc in dc.BURSTS:
+        iS = peak('hS', fc, 149)[0]; iR = peak('hR', fc, 125)[0]; incC = iR*np.sqrt(125/75)
+        eR, a1, b1 = peak('hR', fc, 280); eS, a2, b2 = peak('hS', fc, 256)
+        dR = peak('dR', fc, 154)[0]; dS = peak('dS', fc, 157)[0]
+        SP = [eR/iS*np.sqrt(131/121), eS/iR*np.sqrt(131/121)]; SD = [dR/incC*np.sqrt(79/121), dS/incC*np.sqrt(82/121)]
+        rows.append(dict(fc_kHz=fc/1e3, S_P_127deg=SP[0], S_P_109deg=SP[1], S_D_72deg=SD[0], S_D_38deg=SD[1],
+                         return_est=max(SP)*max(SD), echo_windows_us=[(a1, b1), (a2, b2)],
+                         direct_A0_end_at_R_us=(125/1e3/CG[fc]+5/fc)*1e6, S0_TSR_us=280/5350e-3*1e3))
+    res = dict(test='Q2 PZT-return estimate (report; threshold 1e-3)', rows=rows, worst=max(r['return_est'] for r in rows),
+               exceeds_threshold=bool(max(r['return_est'] for r in rows) > 1e-3))
+    (RES/'q2_pzt_returns.json').write_text(json.dumps(res, indent=1, default=float))
+    for r in rows: print({k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items()})
+    return res
+
 if __name__ == '__main__':
-    {'q1': q1, 'q1b': q1b, 'q1c': q1c}[sys.argv[1]]()
+    {'q1': q1, 'q1b': q1b, 'q1c': q1c, 'q2': q2}[sys.argv[1]]()
