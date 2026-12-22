@@ -608,3 +608,60 @@ Worst 6.3e-4 (P8, 100 kHz), median about 1e-6. The 50 kHz noise failure (7.2e-3)
   simulations), or a new smoothing method. Both are outside this remedy as registered.
 - **Verdict:** (d) fails. Next is (e), a longer grid. It needs new recess-table solves at the new bins, which conflicts with
   "no new simulations". **STOP for a user decision.**
+
+---
+## User decisions 2026-12-21 (fourth round)
+- **Approved:** the 1800 µs recess table over 25–320 kHz and the P1 fits for that band. "No new simulations" meant no
+  new full-plate runs; recess-table solves are allowed. P1b is accepted as disclosed.
+- **Cheap tests 1a and 1b on the 900 µs grid:** run them while the table builds.
+- **R2:** uses the 1800 µs band and covers the 100–200 kHz bursts only. **250 and 300 kHz are not yet checked by R2**;
+  they are checked after the full build.
+- **Choosing the grid:**
+  - Keep 900 µs if 1a or 1b passes R1, R2 and R5.
+  - Otherwise measure the length needed, including the Part 2 wall paths, then choose 1200 or 1800 µs.
+  - The full one-time build is approved if it takes under about 4 h.
+- **PZT table:** not built. The PZT returns (0.2–0.9 %) are a known missing term in the error budget. The PZT
+  confirmation is skipped for now.
+- **Then Part 2:**
+  - If the A–B rounds still miss 0.1 % but stay under 1 %, record a failed check and a known error, and continue.
+  - The limit is not changed.
+  - The wall terms need their own wraparound check.
+
+### Started: table D40_d2_mid1800
+266 mid-bins, 25.0–319.4 kHz, orders 0–34 (the same order set as D40_d2), PARDISO with 7 workers. Run by
+`examples/dsm_grid1800.py`.
+
+### Test 1a: per-round end tapers (registered before any code or run)
+**Taper rule:**
+- Only the two end terms of each round j (j = 0 … K_base, the main term included) are tapered: the incident-map fit
+  coefficients a_s and the receiver-map fit coefficients g_m,s (the self term uses g_a).
+- No cuts are made inside the chain (T, G, L untouched).
+- **Causal limits** (S0 bound 5400 m/s, rim to rim, PZT edge):
+  - X_inc(j) = 400 µs − j·(|c_A − c_B| − 40 mm)/5400 − min over s and over m ∈ (receivers + tx) of
+    (|c_s − P_m| − 23.5 mm)/5400.
+  - X_rx(j) = 400 µs − j·(|c_A − c_B| − 40 mm)/5400 − min over s of (|P_tx − c_s| − 23.5 mm)/5400.
+- **Coefficient time response:** R × coefficients (R = the P1b reconstruction window), synthesised on the 900 µs grid
+  (1800 points) over the window [−150, 750) µs.
+- **Taper:** 1 for t ≤ X + M, then cos² to 0 over 20 µs, 0 after; then the rfft back at the bins. Both fit parts are
+  tapered the same way. The safety margin M pushes the taper later than the causal limit.
+- **Processing:** the b-P1b route.
+
+**Checks:**
+- **E1 (margin insensitivity):** M = 30 µs against M = 80 µs must agree to ≤ 1e-3 relative L2 over 0–400 µs for every
+  receiver and burst (100–300 kHz).
+- **Then:** R1 (M = 30 µs). If R1 passes, R5, then R2 (100–200 kHz), then R4.
+
+### Test 1b: order limit that varies smoothly with frequency (registered before any code or run)
+- **Finding (from the table, no run):** D40_d2 keeps all 35 orders at every bin (nT = 34 everywhere), so there is no
+  per-bin truncation. The jumps come from the table's noise floor: max |T_n|/max |T| < 1e-10 from n = 13 (21 kHz) up to
+  n = 34 (400 kHz). Balancing (|H_n|/|H_m|) amplifies it.
+  - The order of the last entry ≥ 1e-6 relative follows n6 ≈ 1.21·k_A0·a + 4.9 (a = 20 mm), within one order.
+- **Rule:** T_n(f) → w_n(f)·T_n(f), with:
+  - w_n(f) = ½ erfc((n − n_c(f))/1.0);
+  - n_c(f) = 1.21·k_A0(f)·0.020 + 6.4 (1.5 orders beyond n6).
+  - The rule is applied to the main term and all rounds.
+- **E2 (accuracy guard):** the main term (round 0) with w must agree with the main term without w to ≤ 1e-3 relative L2
+  over 0–400 µs, every receiver and burst. Otherwise the rule changes the physics, and 1b is invalid.
+- **Then:** R1. If R1 passes, R5, R2 and R4.
+
+**Combination 1a + 1b:** run only if neither 1a nor 1b passes R1 alone, with the same checks.
