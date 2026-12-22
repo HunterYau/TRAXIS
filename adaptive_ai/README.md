@@ -47,13 +47,20 @@ Run one command at a time. If a command prints `STOPPED`, what was finished is s
 & $py -B -m adaptive_ai.train collect --round 0
 & $py -B -m adaptive_ai.train fit --rounds 0 --seed 0 --name first
 & $py -B -m adaptive_ai.train collect --round 1 --model first     # DAgger
-& $py -B -m adaptive_ai.train fit --rounds 0 1 --seed 0 --name dagger
-& $py -B -m adaptive_ai.compare validation --name check --models dagger --repeats 4
-& $py -B -m adaptive_ai.compare freeze --model NAME               # once
+& $py -B -m adaptive_ai.train fit --rounds 0 1 --seed 0 --name dagger   # also --seed 1 --name dagger_s1 and --seed 2 --name dagger_s2
+& $py -B -m adaptive_ai.train average --of dagger dagger_s1 dagger_s2 --name dagger_avg
+& $py -B -m adaptive_ai.train collect --round 2 --model dagger_avg
+& $py -B -m adaptive_ai.train fit --rounds 0 1 2 --seed 0 --name d2_s0   # also seeds 1 and 2
+& $py -B -m adaptive_ai.train average --of d2_s0 d2_s1 d2_s2 --name d2_avg
+& $py -B -m adaptive_ai.compare validation --name selectors --models first dagger dagger_avg d2_s0 d2_avg --repeats 6 --draws 2 --no-oracle
+& $py -B -m adaptive_ai.compare validation --name missing_two_sensors --models d2_s0 --repeats 4 --draws 1 --no-oracle --missing-sensors 2 5
+& $py -B -m adaptive_ai.compare freeze --model d2_s0              # once
 & $py -B -m adaptive_ai.compare final                             # once
 & $py -B -m adaptive_ai.report plots
 & $py -B -m adaptive_ai.report examples
 ```
+
+The final selector is `runs/models/d2_s0.pt`. It exists only on this computer, because models are not committed. Its fingerprint is in `results/freeze.json`. Repeating the commands gives a similar selector, not an identical one: the first training round was collected before the rule was tuned (see REPORT.md).
 
 A frozen test cannot be frozen again. For a new version, choose a new `splits.seed` so the test plates are new, and move the old results away.
 
@@ -67,7 +74,7 @@ from adaptive_ai.methods import load_design
 from adaptive_ai.selector import load
 
 cfg = load_config(); opt = build_options(cfg); geo = Geometry(cfg, opt, "cuda")
-selector, about = load("adaptive_ai/runs/models/NAME.pt", geo, load_design(opt, DESIGN, 2))
+selector, about = load("adaptive_ai/runs/models/d2_s0.pt", geo, load_design(opt, DESIGN, 2))
 option = selector(view)[0]                 # view: a SelectorView, from Scans.view() or RealReconstructor.view()
 print(opt.name(option))                    # for example P4>P5@200
 ```
