@@ -138,3 +138,80 @@ Written 2026-12-21. Sections are added and committed before each test runs; limi
 - **Q2** estimates defect → PZT → defect returns at 0.15–0.2 % of defect − healthy (200–300 kHz), above the 0.1 % threshold.
 - **Next step:** the user's decision.
 - **Note:** after Q1b failed, Q1c–Q1f were run as report-only diagnostics and proposal checks. No validation was run.
+
+---
+## User decisions 2026-12-21 (after the STOP above)
+- **Processing:** option (a), the tapered causal filter, for every new comparison.
+- **PZT returns:** option (i) first: measure them with small absorbing-plate runs (2–4 runs, about 25–50 min, approved).
+  Then build a PZT table (option ii) only if the returns could exceed 0.2 % of defect − healthy anywhere the dataset
+  allows.
+- **Part 1:** steps 1–3 start now.
+
+## P0. Processing rule for all new comparisons (registered before any comparison)
+This rule is mandatory from now on for the dataset, all validation and any future real-experiment processing. Results
+already published keep their original scores.
+
+**Filter `h_t`** (`examples/dsm_causal_band.py`; this is the Q1f filter):
+1. Minimum-phase impulse response with |H| = max(W4, 1e-12), from the real cepstrum (the Q1e recipe).
+2. Computed on the dt0 grid with n_ref = 97 575 samples (450 µs), N = next_fast_len(8 n_ref).
+3. Multiplied by a cosine taper: 1 up to 300 µs, falling to 0 at 420 µs. Truncated to n_ref samples.
+4. Delay: energy-weighted group delay of about 37 µs at 50 kHz and 10–14 µs at 100–300 kHz.
+
+**Direct signals:** defect − healthy impulse record, then the 5-cycle Hann burst (`dataset_step2_axisym.bursts`), then
+causal linear convolution with h_t, keeping the first n samples.
+
+**Method signals:**
+1. Assemble with W4 → 1, so the spectra carry no band weight.
+2. Multiply every spectrum by H_t(bins), the DTFT of the same h_t on the dt0 lags. This applies to the main term and to
+   the self term (cut at the record length, then convolved with V^h, as before).
+3. Synthesise on the record slots, then apply the burst.
+
+**Metrics:** windows, metrics and limits are unchanged. All 8 burst frequencies, 50 kHz included, count for pass/fail.
+50 kHz carries a processing residual (Q1f: up to 2.0e-3 L2 and 1.5e-3 envelope in low-energy windows). It is reported
+separately and never deducted from or added to the limits.
+
+## PZT-return measurement (step 1, registered before the runs)
+
+### Plate
+- **Size and edges:** 420 × 300 mm, the Stage 5 absorbing frame (100 mm, cubic, all edges), so the interior is
+  x 100–320, y 100–200 mm. Same mesh rules, PZT model, bond, recess model and dt0 as Stage 5.
+- **Recess D:** 40 × 2 mm at (145, 150).
+- **PZTs:** P (passive, open circuit) at (265, 150); transmitter T at (265, 175); receiver R at (265, 125).
+- **Distances:** D–P = 120 mm (B–P2 is 120.8 mm). T and R are 25 mm from P and 122.6 mm from D.
+- **Symmetry:** the plate is symmetric about y = 150 mm.
+- **Mesh:** one mesh for all runs. P's mesh patch is present in every run; only its body is absent in runs 2 and 4.
+- **Record length:** 280 µs.
+
+### Runs (transmitter T in all four)
+| Run | Recess D | Passive PZT P | Map |
+|---|---|---|---|
+| 1 `DP` | present | present | no |
+| 2 `D` | present | absent | no |
+| 3 `P` | removed | present | rings 25/30/35 mm around D, for the step 2 validation |
+| 4 `none` | removed | absent | no |
+
+### Quantities (causal processing P0, at R)
+- **Interaction:** I = (1 − 2) − (3 − 4) contains only paths that involve both D and P.
+- **Defect signal:** S = 1 − 3, defect − healthy with P present.
+- **Path lengths:**
+  - direct defect path 245 mm;
+  - first-order cross paths T→D→P→R and T→P→D→R 268 mm (included in the method through the healthy maps);
+  - P→D→P 290 mm;
+  - the return T→D→P→D→R 485 mm.
+- **Return window:** from (290 mm / c_A0(fc) + 5/fc + τ_g(fc)) to the record end.
+- **Result:** ρ(fc) = the peak envelope of I in the return window ÷ the peak envelope of S over the record. Also reported:
+  the I energy in that window and the time of I's envelope peak against the expected A0 return time.
+- **Noise floor:** the peak envelope of I before 45 µs, before any D–P path can arrive. A frequency is inconclusive if
+  the floor exceeds 30 % of the return peak, or if the window start lies after (record end − 5/fc).
+
+### Scaling to the closest dataset range
+- **Range:** rim 25 mm from the PZT edge, so a centre distance of 48.5 mm.
+- **Factor:** κ(fc) = [S_D(48.5)/S_D(120)] · √(120/48.5).
+  - S_D(r) is the A0 → A0 backscattered field magnitude of the recess table, Σ_n T_n(−1)^n H_n(k r), as a band-averaged
+    magnitude over the burst band.
+  - The PZT is treated as a far-field point scatterer (√r spreading).
+
+### Decision (user rule)
+- **Build the table (step 2)** if max over fc of ρ · κ > 0.2 % at any judged frequency (one that is not inconclusive), or
+  if ρ alone > 0.2 %.
+- **Otherwise:** report the size and carry it in the error budget.
