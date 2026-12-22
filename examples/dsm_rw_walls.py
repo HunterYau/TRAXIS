@@ -87,11 +87,17 @@ def tag():
                            pencil_nmin=5000), sort_keys=True)
 
 
-def path_of(grid, src, rec, f): return OUT/grid/f'{src}_{rec}'/f'M_{fkey(f)}.npz'
+def path_of(grid, src, rec, f, label=''): return OUT/grid/f'{src}_{rec}{label}'/f'M_{fkey(f)}.npz'
 
 
-def load_parts(grid, src, rec, f):
-    p = path_of(grid, src, rec, f); z = np.load(p)
+def pos_label(pos):
+    """Cache label of a position override (negative control); '' for the true positions."""
+    if not pos: return ''
+    return '_'+'_'.join(f'{k}{v[0]*1e3:g}x{v[1]*1e3:g}' for k, v in sorted(pos.items()))
+
+
+def load_parts(grid, src, rec, f, label=''):
+    p = path_of(grid, src, rec, f, label); z = np.load(p)
     if str(z['tag']) != tag(): raise RuntimeError(f'{p}: tag differs from the current method')
     out = {k: z[k] for k in ('one', 'cray', 'cconv')}
     for k, v in out.items():
@@ -104,10 +110,10 @@ def build_f(grid, src, rec, f, save=True, pos=None):
     from examples import dsm_wall_tables as wt
     from examples.dsm_stage1 import DT0
     from traxis import dsm_edge as de, dsm_method as dmm, dsm_pencil as pen, dsm_walls as dw, dsm_walls3 as dw3
-    P = dict(POS, **(pos or {})); p = path_of(grid, src, rec, f)
+    P = dict(POS, **(pos or {})); lab = pos_label(pos); p = path_of(grid, src, rec, f, lab)
     if save and p.exists():
         try:
-            load_parts(grid, src, rec, f); return dict(f=f, cached=True)
+            load_parts(grid, src, rec, f, lab); return dict(f=f, cached=True)
         except (RuntimeError, ArithmeticError, KeyError):
             print(f'{f}: cached parts invalid, recomputing', flush=True)
     t0 = time.perf_counter(); pc = dmm.plate_cells(); cell = de.EdgeCell(pc); wv = dmm.Waves(pc, f, DT0); rb = rbin_f(f, pc, cell, wv, DT0)
@@ -185,4 +191,7 @@ if __name__ == '__main__':
     if '--bins' in args:
         a, b = args[args.index('--bins')+1].split(':'); fr = fr[int(a):int(b)]
     if args[0] == 'edge': sys.exit(1 if pool(edge_f, [(f,) for f in fr], w, 'edge') else 0)
-    if args[0] == 'build': sys.exit(1 if pool(build_f, [(args[1], args[2], args[3], f) for f in fr], w, 'build') else 0)
+    pos = None
+    if '--shiftB' in args:
+        dx = float(args[args.index('--shiftB')+1])*1e-3; pos = {'B': (POS['B'][0]+dx, POS['B'][1])}
+    if args[0] == 'build': sys.exit(1 if pool(build_f, [(args[1], args[2], args[3], f, True, pos) for f in fr], w, 'build') else 0)
