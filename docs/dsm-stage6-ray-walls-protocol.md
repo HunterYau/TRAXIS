@@ -700,3 +700,13 @@ Worst 6.3e-4 (P8, 100 kHz), median about 1e-6. The 50 kHz noise failure (7.2e-3)
   baseline and was fixed in code before the run.
 - **Why it could work:** the order weight sets T_n to zero exactly in the high orders where the fit coefficients are not
   compact, which is the cause of the 1a failure.
+
+### Combination 1a + 1b: FAILS (`test1ab_P1.json`)
+- **Results:** E1 2.57, R1 6.3 (100 kHz), identical to 1a. E2 is 1.4e6: the tapered main term is wrong by orders of
+  magnitude.
+- **Cause:** the order weight cannot repair 1a. Coefficient-domain factors (a_n, g_n, normalised by J_n) are not
+  time-limited fields at any order where the normalisation is large, so tapering them in time is invalid.
+- **What a valid 1a would need:** tapers on field-like quantities, i.e. the map records, followed by refits.
+
+**Outcome of 1a and 1b:** neither passes R1, so the 900 µs grid is not kept for the interaction. Next: measure the length
+needed (A–B from the 1800 µs reference, plus a kinematic bound for the Part 2 wall paths), then choose 1200 or 1800 µs.
