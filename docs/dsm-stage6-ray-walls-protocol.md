@@ -587,3 +587,24 @@ started.
 - **Extra registered check D1 (damping insensitivity):** σ = 4.0e3 /s against 5.0e3 /s must agree to ≤ 1e-3 relative L2
   over 0–400 µs for every receiver and burst.
 - **R2** (1800 µs reference) needs new table mid-bin solves. It runs only with the user's approval.
+
+### R5 on candidate b-P1b: PASS (`wrap_V5b_R5_P1.json`)
+Worst 6.3e-4 (P8, 100 kHz), median about 1e-6. The 50 kHz noise failure (7.2e-3) does not recur at 100–300 kHz.
+
+### Remedy (d): INVALID AS BUILT (registered guard fails); R1 not run
+- **Implementation check:** σ = 0 reproduces the saved undamped rounds × R^(j+2) to 2e-15 (rounds 1–3). The assembly is
+  correct.
+- **Guard:** the registered limit is ≤ 1e-4. The result is 1.0, at L(A→B), the balanced hop operator.
+  - Of the 34 283 entries with a peak ≥ 1e-6 of the largest, 77–100 % per magnitude class have guard > 1e-4.
+  - Many entries spread over the whole 900 µs window.
+- **Cause:** across neighbouring bins the balanced entries are not smooth.
+  - For example, (out order 27, in order 0) has |L| = 1.9e-29, 9.6e-21, 1.2e-21, 1.4e-12, 2.8e-16, 4.2e-14, 5.2e-5,
+    1.6e-7, … at every 40th bin.
+  - This comes from the per-bin order truncation (N rule) and the table's noise floor, amplified by the balancing ratios
+    |H_n|/|H_m|.
+  - Such factors have no compact time response, so damping them factor by factor is not valid. Their physical products
+    are smooth only because the large entries multiply small partners.
+- **Possible fix:** smooth, fixed-order factors would need tables rebuilt with fixed orders and lower noise (new
+  simulations), or a new smoothing method. Both are outside this remedy as registered.
+- **Verdict:** (d) fails. Next is (e), a longer grid. It needs new recess-table solves at the new bins, which conflicts with
+  "no new simulations". **STOP for a user decision.**
