@@ -937,3 +937,28 @@ Energy fraction beyond 550 µs (and before −20 µs), worst bin over families a
   - The originals were re-saved in place with the added `_freqs` key; no copies were kept (disclosed).
   - Independent consistency: R2 in band 2 agrees with the 900 µs result to 2.5e-3. Fits assigned to the wrong
     frequencies would give O(1).
+
+**Part 2 implementation details (fixed before W1/W2/K5/K6 run; the limits are unchanged)**
+- **W1 normalisation:** ‖y_cut − y_uncut‖ / ‖y_uncut‖ in 0–400 µs.
+  - y is the processed wall-round contribution only, summed over rounds and including its self-term subtraction.
+  - This is stricter than normalising by the full received signal. The main term is identical in both.
+- **K6 pre-arrival region:**
+  - [0, t_min) with t_min = 0.230 m / 5400 m/s − 10 µs, plus, on the periodic grid, the negative times
+    [P − 200 µs, P).
+  - Judged on this stricter region. The literal [0, t_min) fraction is also reported.
+  - Fraction = summed over all kernel entries; the worst significant entry (energy ≥ 1e-3 of the largest) is also
+    reported.
+- **W2 raw end check:** the R-weighted wall signal (all rounds, receiver main part) on the full period. The max |x| in
+  the last 300 µs divided by the max |x| overall.
+
+### Part 2 check 1, six-frequency early check: PASSES (`part2_six_bin_check.json`)
+- Frequencies: 25.6, 35.6, 50, 100, 240 and 400 kHz on the 1800 µs grid, B → B, 16 one-axis + 42 corner paths.
+- **Guards:** no G1/G2 violation (G1 max 1.000036, G2 max 0.99990). Every part is finite.
+- **Time:** 34–85 s per frequency, one thread.
+  - Converting corners (pencil) take 28–47 s.
+  - One-axis paths take 4–31 s; this part grows with the order count nT (11 → 33).
+- **Memory:** about 0.12 GB RSS.
+- **Converting-corner magnitude near critical-angle ends** (stationary point < 2 widths from a non-switch end):
+  0.84 / 0.83 / 0.81 / 0.78 / 0.74 / 0.68 of the low-order total. This is the registered known limitation; the
+  cumulative comparison (variant d vs c) quantifies it.
+- **Full build projection:** about 807 × 50 s ≈ 11 CPU-h, so about 2 h on 6 workers. Disk about 1 GB.

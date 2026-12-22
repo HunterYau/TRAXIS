@@ -184,3 +184,86 @@ def summary(rr):
         if q['counted']: by.setdefault(f"{r['fc_kHz']:g}", []).append(q['envelope'])
     sm['by_freq_400'] = {k: dict(worst=max(v), median=float(np.median(v)), n=len(v)) for k, v in by.items()}
     return sm
+
+
+# ------------------------------------------------------------------------------------------------------------ Part 2 checks
+def wall_round_signals(A, grid, freqs=None):
+    """Processed wall-round signals y[m][j][fc] (j = 1 .. K; P1b method route, self-term subtraction of the same round)."""
+    from scipy.signal import fftconvolve
+    from traxis import dsm_method as dmm
+    inp = A['inp']; f = A['f']; R = c5.R_window(f); rh = inp['rh']; dt = inp['dt']; n = len(rh['volt'])
+    t = (np.arange(n)+1)*dt; ts = np.arange(n)*dt; per = period_of(grid); out = {m: {} for m in inp['rx']}
+    for j in range(1, A['K']+1):
+        rho = dmm.synth(R*A['rs'][j], f, per, ts, dt)
+        for m in inp['rx']:
+            y = dmm.synth(R*A['rounds'][m][j], f, per, t, dt)-fftconvolve(rho, np.asarray(rh['volt'][:, rh['ids'].index(m)], float))[:n]
+            out[m][j] = c5.direct_b(y, dt, freqs or c5.BURSTS)
+    return out, t
+
+
+def check_W1(grid, tx, parts, inp, pi=None):
+    """Pi cut vs uncut, K_w = 1 and 2: ||y_cut - y_uncut|| / ||y_uncut|| in 0-400 us (wall rounds only, processed)."""
+    pi = {} if pi is None else pi; res = {}
+    for K in (1, 2):
+        Ac = assemble(grid, tx, parts=parts, K=K, pi=pi, inp=inp); Au = assemble(grid, tx, parts=parts, K=K, pi=None, inp=inp)
+        yc, t = wall_round_signals(Ac, grid); yu, _ = wall_round_signals(Au, grid); W = t <= 400e-6
+        for m in yc:
+            for fc in c5.BURSTS:
+                a = sum(yc[m][j][fc] for j in yc[m]); b = sum(yu[m][j][fc] for j in yu[m])
+                res[f'K{K}_{m}_{fc/1e3:g}'] = float(np.linalg.norm((a-b)[W])/max(np.linalg.norm(b[W]), 1e-300))
+    worst = max(res.values())
+    return dict(rows=res, worst=worst, passed=bool(np.isfinite(worst) and worst <= 1e-3))
+
+
+def check_W2_K5(A, grid, tx):
+    """W2: per-round content before wall_tmin(j) - 10 us (summed over rounds) / ||all rounds|| in 0-400 us (<= 1e-3), and the
+    raw (R-weighted, unprocessed) all-round wall signal in the last 300 us of the period / its peak (<= 1e-4).
+    K5: last round / all rounds in 0-400 us (<= 1e-3). Also ||b^j|| / ||b^0|| is not available here (see assemble log)."""
+    from traxis import dsm_method as dmm
+    y, t = wall_round_signals(A, grid); W = t <= 400e-6; K = A['K']; w2 = {}; k5 = {}
+    for m in y:
+        for fc in c5.BURSTS:
+            tot = sum(y[m][j][fc] for j in y[m]); ref = max(np.linalg.norm(tot[W]), 1e-300)
+            w2[f'{m}_{fc/1e3:g}'] = float(sum(np.linalg.norm(y[m][j][fc][t < wall_tmin(tx, m, j)-10e-6]) for j in y[m])/ref)
+            k5[f'{m}_{fc/1e3:g}'] = float(np.linalg.norm(y[m][K][fc][W])/ref)
+    f = A['f']; R = c5.R_window(f); per = period_of(grid); dt = A['inp']['dt']; tt = np.arange(int(round(per/dt)))*dt; raw = {}
+    for m in A['rounds']:
+        x = dmm.synth(R*A['rounds'][m][1:].sum(0), f, per, tt, dt); raw[m] = float(np.abs(x[tt >= per-300e-6]).max()/max(np.abs(x).max(), 1e-300))
+    out = dict(W2_rows=w2, W2_worst=max(w2.values()), W2_raw_end=raw, W2_raw_end_worst=max(raw.values()), K5_rows=k5, K5_worst=max(k5.values()))
+    out['W2_passed'] = bool(out['W2_worst'] <= 1e-3 and out['W2_raw_end_worst'] <= 1e-4); out['K5_passed'] = bool(out['K5_worst'] <= 1e-3)
+    return out
+
+
+def check_K6(grid, f, parts, t_min=.230/C_S0-10e-6, neg=200e-6, loader=None):
+    """K6: kernel entries of M (sum of parts and each part) x R synthesized on the grid period; energy in the pre-arrival
+    region [0, t_min) and, on the periodic grid, the negative times [-neg, 0) = [P - neg, P), against the total (<= 1e-4)."""
+    from examples import dsm_rw_walls as rw
+    per = period_of(grid); R = c5.R_window(f); dt = .25e-6; tt = np.arange(int(round(per/dt)))*dt
+    pre = (tt < t_min) | (tt >= per-neg); lit = tt < t_min
+    nmax = 0; Ms = []
+    for ff in f:
+        z = (loader or rw.load_parts)(grid, 'B', 'B', ff); Ms.append(z); nmax = max(nmax, z['one'].shape[0]-1)
+    out = {}
+    for lab in list(parts)+['sum']:
+        X = np.zeros((len(f), nmax+1, 2, 3, nmax+1, 2, 3), complex)
+        for b, z in enumerate(Ms):
+            M = sum(z[p] for p in parts) if lab == 'sum' else z[lab]; n = M.shape[0]
+            X[b, :n, :, :, :n] = M
+        Xf = X.reshape(len(f), -1); keep = np.abs(Xf).max(0) > 0; Xf = Xf[:, keep]
+        E = np.zeros(Xf.shape[1]); Ep = np.zeros(Xf.shape[1]); El = np.zeros(Xf.shape[1])
+        for c0 in range(0, Xf.shape[1], 256):
+            x = _synth_cols(R[:, None]*Xf[:, c0:c0+256], f, per, tt)
+            e = np.abs(x)**2; E[c0:c0+256] = e.sum(0); Ep[c0:c0+256] = e[pre].sum(0); El[c0:c0+256] = e[lit].sum(0)
+        sig = E >= 1e-3*E.max()
+        out[lab] = dict(pre_fraction=float(Ep.sum()/E.sum()), literal_fraction=float(El.sum()/E.sum()),
+                        worst_entry_pre=float((Ep[sig]/E[sig]).max()), entries=int(len(E)), significant=int(sig.sum()))
+    out['passed'] = bool(all(v['pre_fraction'] <= 1e-4 for k, v in out.items() if isinstance(v, dict)))
+    return out
+
+
+def _synth_cols(X, f, per, tt):
+    """Real periodic signal Re sum_k X_k e^{i w_k t} at the uniform times tt (= j per / len(tt)); scale-free (K6 uses
+    energy fractions only)."""
+    k = np.rint(np.asarray(f)*per).astype(int); N = len(tt)
+    F = np.zeros((N, X.shape[1]), complex); F[k] = X
+    return 2*np.real(np.fft.ifft(F, axis=0))*N/per
