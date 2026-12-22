@@ -249,5 +249,39 @@ def q1e():
     print(json.dumps(dict(tail=tail, group_delay_us=gd, counted=len(C), failed=len(res['failed']), per_fc=per_fc, passed=res['passed']), indent=1, default=float))
     return res
 
+
+def q1f():
+    from scipy.signal import fftconvolve
+    d = dc.load_records(sh.RUNS/'single_P1'); hh = dc.load_records(sh.RUNS/'healthy_P1_map'); dt = d['dt']; n = min(len(d['volt']), len(hh['volt']))
+    h, _ = h_minphase(n, dt); t = (np.arange(n)+1)*dt; lag = np.arange(n)*dt
+    tap = np.where(lag < 300e-6, 1., np.where(lag > 420e-6, 0., .5*(1+np.cos(np.pi*(lag-300e-6)/120e-6)))); h = h*tap
+    Hb = H_bins(h, dt); fo = np.arange(1e3, 20.01e3, 250.); Ho = np.abs(np.exp(-2j*np.pi*np.outer(fo, lag))@h)
+    dev = float(np.max(np.abs(np.abs(Hb)-band_weight_v4(da.BINS))))
+    sigs = {f'P1->{m} defect-healthy': d['volt'][:n, d['ids'].index(m)]-hh['volt'][:n, hh['ids'].index(m)] for m in ('P2', 'P5', 'P7')}
+    def hann_burst(fc, t0, nc=3):
+        u = (t-t0)*fc; return np.where((u >= 0) & (u <= nc), np.sin(2*np.pi*u)*np.sin(np.pi*u/nc)**2, 0.)
+    sigs['synthetic pulses'] = hann_burst(60e3, 30e-6)+.5*hann_burst(250e3, 200e-6)
+    rows = []
+    for nm, x in sigs.items():
+        X = np.zeros(len(da.BINS), complex)
+        for a in range(0, n, 8192): X += np.exp(-2j*np.pi*np.outer(da.BINS, t[a:a+8192]))@x[a:a+8192]
+        A = da.bursts_of(dmm.synth(Hb*X, da.BINS, da.PERIOD, t, dt), dt, dc.BURSTS)
+        B = {fc: fftconvolve(b, h)[:n] for fc, b in bursts(x, dt, list(dc.BURSTS)).items()}
+        for fc in dc.BURSTS:
+            a, b = A[fc][:n], B[fc][:n]; E = float(np.sum(b**2))
+            for wa, wb in [(0., W) for W in sh.CUM]+sh.SLICES:
+                w = sh.slice_weight(t, wa, wb, fc); F = float(np.sum((w*b)**2)/E)
+                e = sh.slice_errors(t, a, b, wa, wb, fc); l2 = float(np.linalg.norm(w*(a-b))/max(np.linalg.norm(w*b), 1e-300))
+                rows.append(dict(signal=nm, fc_kHz=fc/1e3, window=f'{wa*1e6:.0f}-{wb*1e6:.0f}', F=F, l2=l2, **e,
+                                 counted=F >= .02, passed=bool(e['envelope'] is not None and e['envelope'] < 1e-3 and l2 < 1e-3)))
+    C = [r for r in rows if r['counted']]
+    per_fc = {fc/1e3: dict(worst_l2=max(r['l2'] for r in C if r['fc_kHz'] == fc/1e3), worst_env=max(r['envelope'] for r in C if r['fc_kHz'] == fc/1e3)) for fc in dc.BURSTS}
+    res = dict(test='Q1f tapered minimum-phase route, proposal check (limit 1e-3)', out_of_band_max=float(Ho.max()),
+               out_of_band_at_kHz={f'{a/1e3:g}': float(b) for a, b in zip(fo[::8], Ho[::8])}, inband_dev=dev,
+               counted=len(C), failed=[r for r in C if not r['passed']], per_fc=per_fc, passed=all(r['passed'] for r in C), rows=rows)
+    (RES/'q1f_tapered_causal_route.json').write_text(json.dumps(res, indent=1, default=float))
+    print(json.dumps({k: v for k, v in res.items() if k not in ('rows',)}, indent=1, default=float)[:3500])
+    return res
+
 if __name__ == '__main__':
-    {'q1': q1, 'q1b': q1b, 'q1c': q1c, 'q2': q2, 'q1d': q1d, 'q1e': q1e}[sys.argv[1]]()
+    {'q1': q1, 'q1b': q1b, 'q1c': q1c, 'q2': q2, 'q1d': q1d, 'q1e': q1e, 'q1f': q1f}[sys.argv[1]]()

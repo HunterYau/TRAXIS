@@ -107,3 +107,20 @@ Written 2026-12-21. Sections are added and committed before each test runs; limi
   out-of-band content cannot leak through the record end.
 - **Test:** the same signals, windows and limit as Q1 (counted rows: envelope < 1e-3 and relative L2 < 1e-3).
 - **Also reported:** the energy of h_mp beyond n, and its energy-weighted group delay at each burst frequency.
+
+### Q1e result: FAIL, 7 of 246 counted rows (q1e_causal_route.json)
+- **Overall:** much closer than Q1/Q1b. 239 of 246 counted rows pass.
+- **150–300 kHz:** worst L2 ≤ 3.3e-4.
+- **100 kHz:** 1.17e-3, one row.
+- **50 kHz:** up to 9.1e-3, in rows with F = 0.03–0.49.
+- **h_mp:** 6.3e-4 of its energy lies beyond the record length (the long ringing of the 20–30 kHz edge). Group delay is
+  37 µs at 50 kHz and 10–14 µs at 100–300 kHz.
+- **Suspected cause:** truncating h_mp gives it out-of-band response below 20 kHz. The direct record has content there,
+  but the method has no bins there.
+
+### Q1f (proposal check, registered before it runs; not adopted): tapered minimum-phase filter
+- **Filter:** h_t = h_mp × a cosine taper from 1 at 300 µs to 0 at 420 µs.
+- **Routes:** as Q1e with h_t.
+- **Also reported:** |H_t| at the out-of-band frequencies 1–20 kHz (as max over f ≤ 20 kHz) and the in-band deviation
+  max ||H_t| − W4| over 21–469 kHz.
+- **Signals, windows and limit:** as Q1.
