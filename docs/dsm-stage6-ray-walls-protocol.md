@@ -997,3 +997,109 @@ Energy fraction beyond 550 µs (and before −20 µs), worst bin over families a
     earlier 1.2e-3 came from the confounded band weight.
   - So the A–B hops alone would allow 1200 µs. The wall paths of Part 2 need more than about 1250 µs (single part,
     D_s 2.2 m), so the choice stays 1800 µs, as the user's rule requires ("including the wall paths").
+
+### Part 2 results, P1 (registered checks; `part2_*.json`). STOP: the multi-round wall series is invalid
+**Full build (check 2):**
+- 807 frequencies in 8917 s on 6 workers, 14.9 CPU-h:
+  - one 4.0 h;
+  - cray 0.65 h;
+  - cconv 9.7 h.
+- G1 ≤ 1.00031, G2 ≤ 0.99990, all finite, 976 MB.
+- Near-critical fraction of the converting corners: 0.64–0.84.
+
+**W1, Π cut vs uncut: FAILS (worst 262; K1 P8 100 kHz 137).**
+- Cause: Π mixes frequencies in each order. High-order content from high frequencies leaks into the 20–60 kHz bins,
+  where the radiation weight of those orders is huge. Round-1 received spectrum at 20–30 kHz: 31 cut against 3.7e-4
+  uncut.
+- This is the same instability as Codex's earlier A → B outgoing-cut result. By the registration, the rounds run
+  uncut.
+
+**W2, wall wrap: FAILS.**
+- Pre-arrival content summed over rounds is up to 8.3 × the in-window wall signal.
+- Raw wall signal in the last 300 µs of the period: 0.54–0.95 of its peak.
+
+**K5, last round: FAILS** (round 7 is up to 2.4 × the all-round wall signal).
+
+**K6, kernel causality: FAILS.**
+
+| part | pre-arrival energy fraction |
+|---|---|
+| one | 0.47 |
+| cray | 2.7e-3 |
+| cconv | 5.3e-3 |
+| sum | 0.47 |
+
+- The 'one' figure is dominated by 16 entries at the table's top S0 orders (n = 10–12) at 21–26 kHz, |M| up to 1.8e8:
+  orders above kD, where the cylindrical basis grows like a Hankel function.
+- Entries with max(m, n) ≥ 9 hold 1 − 3e-9 of the energy. This matches the Stage 5 amendment-3 finding (one-axis
+  kernels non-causal at orders 9+).
+
+**Round operator** (diagnostic): spectral radius of T·M per frequency, B → B.
+
+| frequency (kHz) | 25 | 40 | 60 | 100 | 150 | 200 | 300 | 400 |
+|---|---|---|---|---|---|---|---|---|
+| spectral radius | 0.50 | 0.72 | 0.49 | 0.97 | 1.31 | 1.07 | 1.08 | 1.73 |
+
+- Above 1 comes from orders ≥ 8. The straight-edge part alone already exceeds 1 (1.29 at 150 kHz, 1.74 at 400 kHz).
+- The frequency-domain round series diverges, and the late tails of the rounds wrap into the window.
+
+**Per-round causality** (diagnostic), pre-arrival content (< wall_tmin(j) − 10 µs) relative to ‖round 1‖ in 0–400 µs:
+
+| round | median | worst |
+|---|---|---|
+| 1 | 4.8e-3 | 2.1e-2 |
+| 2 | 0.13 | 0.44 |
+| 3 | 0.83 | 5.9 |
+
+Round 2's in-window content (median 0.16 of round 1) is mostly spurious; round 3's is entirely spurious.
+
+**Cumulative comparison, P1, [0, 400 µs], 48 counted rows. Pass: envelope ≤ 1e-2 and phase ≤ 5e-3 periods.**
+
+| variant | passed | worst env | median env | worst phase |
+|---|---|---|---|---|
+| a, no walls | 0 | 0.149 | 0.086 | 0.026 |
+| b, + one (K_w = 7) | 0 | 0.709 | 0.169 | 0.116 |
+| c, + cray (K_w = 7) | 0 | 0.936 | 0.197 | 0.127 |
+| d, + cconv (K_w = 7) | 0 | 0.892 | 0.214 | 0.125 |
+| **e, d with the first bounce only** | **20** | **0.022** | **0.011** | **0.0046** |
+
+- **Variant e** by cumulative window:
+
+  | window (µs) | passed / counted | worst env |
+  |---|---|---|
+  | 0–200 | 15/15 | 0.008 |
+  | 0–250 | 24/24 | 0.005 |
+  | 0–300 | 41/42 | 0.012 |
+  | 0–350 | 34/44 | 0.019 |
+  | 0–400 | 20/48 | 0.022 |
+
+  - Worst per burst at 400 µs: 1.3–2.2 %.
+  - Slices 300–350 and 350–400 µs: worst 4.5 % and 4.3 %.
+- **Diagnostic, not registered.**
+  - First bounce by part, worst / median at 400 µs:
+
+    | first bounce with | worst | median | rows passed |
+    |---|---|---|---|
+    | one only | 5.7 % | 2.5 % | 6/48 |
+    | one + cray | 4.6 % | 1.8 % | 9/48 |
+    | one + cray + cconv (= e) | 2.2 % | 1.1 % | 20/48 |
+
+  - Two rounds: worst 3.3 %; at 300 µs only 4/42 rows pass. Three rounds: worst 24 %.
+- **Verdict: variant d FAILS.** Its numbers are also invalid by W2/K5/K6 (wrap and acausal content dominate).
+  - Variant e is the useful result: the first-bounce wall correction removes most of the wall error (worst 14.9 % → 2.2 %).
+  - But e does not meet 1 % after 300 µs, and its round 1 is not fully causal (W2 for round 1 alone: 2e-2).
+
+**Not run:**
+- **Negative control** (B + 10 mm, 807 more wall builds, about 1 GB).
+  - C: is at 10 GB free, the minimum; the other system's files grew by about 3 GB during the build.
+  - It is registered against variant d, which already fails.
+- **P2 holdout:** P1 did not pass, and nothing is frozen.
+
+**Stop reason:** user rules "a big new method is needed" and "anything could make results invalid".
+- The round series needs a causal, wrap-free formulation of the wall rounds. Coefficient-domain windows (Π) are
+  unstable, and the frequency-domain series diverges (spectral radius > 1).
+- Candidate routes, not started:
+  - (i) first bounce only, plus a separately tabulated second-bounce term built from paths arriving inside the window
+    (the user's "keep only paths arriving inside the window", applied per round with a path-delay budget);
+  - (ii) order-limited wall operator for rounds ≥ 2 (rho < 1 for n ≤ 5–8), which needs its own error budget;
+  - (iii) time-domain round assembly by explicit path delays.

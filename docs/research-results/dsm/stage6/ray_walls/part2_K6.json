@@ -1,0 +1,34 @@
+{
+ "one": {
+  "pre_fraction": 0.4688700716293828,
+  "literal_fraction": 0.10241863146092811,
+  "worst_entry_pre": 0.5672686170955968,
+  "entries": 23805,
+  "significant": 16
+ },
+ "cray": {
+  "pre_fraction": 0.00270359693871678,
+  "literal_fraction": 0.0007341091188667525,
+  "worst_entry_pre": 0.6531051471916768,
+  "entries": 14283,
+  "significant": 10732
+ },
+ "cconv": {
+  "pre_fraction": 0.005304109603107346,
+  "literal_fraction": 0.0008053083214557391,
+  "worst_entry_pre": 0.1269927841678573,
+  "entries": 19044,
+  "significant": 18366
+ },
+ "sum": {
+  "pre_fraction": 0.4688700722752844,
+  "literal_fraction": 0.10241863192241141,
+  "worst_entry_pre": 0.5672686420171507,
+  "entries": 23805,
+  "significant": 16
+ },
+ "passed": false,
+ "test": "K6: kernel energy in [0, t_min) and [P - 200 us, P), x R, limit 1e-4",
+ "t_min_us": 32.592592592592595,
+ "t_s": 31.706843852996826
+}

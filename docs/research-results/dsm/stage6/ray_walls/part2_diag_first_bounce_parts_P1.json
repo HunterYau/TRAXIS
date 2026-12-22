@@ -1,0 +1,341 @@
+{
+ "note": "DIAGNOSTIC, not registered: first-bounce cumulative parts and 2-3 rounds",
+ "results": {
+  "b_K1": {
+   "cum 200": {
+    "counted": 15,
+    "of": 49,
+    "passed": 15,
+    "all_passed": true,
+    "worst_envelope": 0.007438883589377782,
+    "worst_phase": 0.0008622292646189177,
+    "median_envelope": 0.0018264744912239186
+   },
+   "cum 250": {
+    "counted": 24,
+    "of": 49,
+    "passed": 24,
+    "all_passed": true,
+    "worst_envelope": 0.00694350379600529,
+    "worst_phase": 0.0009757569529724241,
+    "median_envelope": 0.0031815418841892327
+   },
+   "cum 300": {
+    "counted": 42,
+    "of": 49,
+    "passed": 31,
+    "all_passed": false,
+    "worst_envelope": 0.015221794947247645,
+    "worst_phase": 0.0024482901604824356,
+    "median_envelope": 0.005592602103205302
+   },
+   "cum 350": {
+    "counted": 44,
+    "of": 49,
+    "passed": 19,
+    "all_passed": false,
+    "worst_envelope": 0.0468096473085835,
+    "worst_phase": 0.006710019644110759,
+    "median_envelope": 0.011355948893883926
+   },
+   "cum 400": {
+    "counted": 48,
+    "of": 49,
+    "passed": 6,
+    "all_passed": false,
+    "worst_envelope": 0.05734597575536564,
+    "worst_phase": 0.008395727210717449,
+    "median_envelope": 0.02480221476922647
+   },
+   "by_freq_400": {
+    "100": {
+     "worst": 0.01960693685582563,
+     "median": 0.009874114024518864,
+     "n": 6
+    },
+    "150": {
+     "worst": 0.04345889641049023,
+     "median": 0.013605396690025834,
+     "n": 7
+    },
+    "200": {
+     "worst": 0.049406107304074603,
+     "median": 0.018710791915229404,
+     "n": 7
+    },
+    "250": {
+     "worst": 0.04649327421832783,
+     "median": 0.027092547516695223,
+     "n": 7
+    },
+    "270": {
+     "worst": 0.052152427978136476,
+     "median": 0.037590181452318225,
+     "n": 7
+    },
+    "285": {
+     "worst": 0.05559151343702653,
+     "median": 0.03535092582641852,
+     "n": 7
+    },
+    "300": {
+     "worst": 0.05734597575536564,
+     "median": 0.03558280307635885,
+     "n": 7
+    }
+   }
+  },
+  "c_K1": {
+   "cum 200": {
+    "counted": 15,
+    "of": 49,
+    "passed": 15,
+    "all_passed": true,
+    "worst_envelope": 0.007437762467503541,
+    "worst_phase": 0.0008627861494812195,
+    "median_envelope": 0.0018303816638623478
+   },
+   "cum 250": {
+    "counted": 24,
+    "of": 49,
+    "passed": 24,
+    "all_passed": true,
+    "worst_envelope": 0.008247852471793465,
+    "worst_phase": 0.0009972134670714293,
+    "median_envelope": 0.003009229839961748
+   },
+   "cum 300": {
+    "counted": 42,
+    "of": 49,
+    "passed": 32,
+    "all_passed": false,
+    "worst_envelope": 0.014371591529527647,
+    "worst_phase": 0.002503255716194478,
+    "median_envelope": 0.006065381213130102
+   },
+   "cum 350": {
+    "counted": 44,
+    "of": 49,
+    "passed": 20,
+    "all_passed": false,
+    "worst_envelope": 0.03381894963281246,
+    "worst_phase": 0.004137098188448215,
+    "median_envelope": 0.010685155093355669
+   },
+   "cum 400": {
+    "counted": 48,
+    "of": 49,
+    "passed": 9,
+    "all_passed": false,
+    "worst_envelope": 0.04551911352050045,
+    "worst_phase": 0.006990674121995317,
+    "median_envelope": 0.01815195842647877
+   },
+   "by_freq_400": {
+    "100": {
+     "worst": 0.02799986482500452,
+     "median": 0.009731507186844375,
+     "n": 6
+    },
+    "150": {
+     "worst": 0.019978526158742745,
+     "median": 0.011013639792030733,
+     "n": 7
+    },
+    "200": {
+     "worst": 0.029227050159805243,
+     "median": 0.015476484616121352,
+     "n": 7
+    },
+    "250": {
+     "worst": 0.035635592857605494,
+     "median": 0.017144540483770163,
+     "n": 7
+    },
+    "270": {
+     "worst": 0.03991853227218416,
+     "median": 0.027240683860907944,
+     "n": 7
+    },
+    "285": {
+     "worst": 0.04079612567977565,
+     "median": 0.028357153873789794,
+     "n": 7
+    },
+    "300": {
+     "worst": 0.04551911352050045,
+     "median": 0.02900356559878082,
+     "n": 7
+    }
+   }
+  },
+  "d_K2": {
+   "cum 200": {
+    "counted": 15,
+    "of": 49,
+    "passed": 0,
+    "all_passed": false,
+    "worst_envelope": 0.060707516039959504,
+    "worst_phase": 0.004324472101892369,
+    "median_envelope": 0.026492543982650545
+   },
+   "cum 250": {
+    "counted": 24,
+    "of": 49,
+    "passed": 4,
+    "all_passed": false,
+    "worst_envelope": 0.042080415591821935,
+    "worst_phase": 0.003349869457237668,
+    "median_envelope": 0.01911037536930701
+   },
+   "cum 300": {
+    "counted": 42,
+    "of": 49,
+    "passed": 4,
+    "all_passed": false,
+    "worst_envelope": 0.05472108334767952,
+    "worst_phase": 0.0037477287312671173,
+    "median_envelope": 0.025986817216074442
+   },
+   "cum 350": {
+    "counted": 44,
+    "of": 49,
+    "passed": 7,
+    "all_passed": false,
+    "worst_envelope": 0.0448128295258502,
+    "worst_phase": 0.0042146287329613225,
+    "median_envelope": 0.021639317676297377
+   },
+   "cum 400": {
+    "counted": 48,
+    "of": 49,
+    "passed": 8,
+    "all_passed": false,
+    "worst_envelope": 0.033353481524706734,
+    "worst_phase": 0.004590056806556056,
+    "median_envelope": 0.01835310241494157
+   },
+   "by_freq_400": {
+    "100": {
+     "worst": 0.017852793206265836,
+     "median": 0.012172835845326031,
+     "n": 6
+    },
+    "150": {
+     "worst": 0.022833595029935982,
+     "median": 0.012861945574854997,
+     "n": 7
+    },
+    "200": {
+     "worst": 0.02339043677117124,
+     "median": 0.012971402205997414,
+     "n": 7
+    },
+    "250": {
+     "worst": 0.022883630762508655,
+     "median": 0.017150519535510996,
+     "n": 7
+    },
+    "270": {
+     "worst": 0.026156805974428834,
+     "median": 0.021730058593534333,
+     "n": 7
+    },
+    "285": {
+     "worst": 0.02808325285426209,
+     "median": 0.025121388948283488,
+     "n": 7
+    },
+    "300": {
+     "worst": 0.033353481524706734,
+     "median": 0.028629170527361525,
+     "n": 7
+    }
+   }
+  },
+  "d_K3": {
+   "cum 200": {
+    "counted": 15,
+    "of": 49,
+    "passed": 0,
+    "all_passed": false,
+    "worst_envelope": 0.25637066435708245,
+    "worst_phase": 0.023483295771833685,
+    "median_envelope": 0.09989981394630355
+   },
+   "cum 250": {
+    "counted": 24,
+    "of": 49,
+    "passed": 0,
+    "all_passed": false,
+    "worst_envelope": 0.23074314760201134,
+    "worst_phase": 0.01928379422243754,
+    "median_envelope": 0.09818241979564753
+   },
+   "cum 300": {
+    "counted": 42,
+    "of": 49,
+    "passed": 0,
+    "all_passed": false,
+    "worst_envelope": 0.555377193839412,
+    "worst_phase": 0.04579432656868789,
+    "median_envelope": 0.13189658423892567
+   },
+   "cum 350": {
+    "counted": 44,
+    "of": 49,
+    "passed": 0,
+    "all_passed": false,
+    "worst_envelope": 0.2836699621272412,
+    "worst_phase": 0.02346532511066966,
+    "median_envelope": 0.10192721769018247
+   },
+   "cum 400": {
+    "counted": 48,
+    "of": 49,
+    "passed": 0,
+    "all_passed": false,
+    "worst_envelope": 0.2407693193462636,
+    "worst_phase": 0.01860155146668455,
+    "median_envelope": 0.08111747748251763
+   },
+   "by_freq_400": {
+    "100": {
+     "worst": 0.2407693193462636,
+     "median": 0.10125008431061652,
+     "n": 6
+    },
+    "150": {
+     "worst": 0.11980367210824593,
+     "median": 0.09432164897193543,
+     "n": 7
+    },
+    "200": {
+     "worst": 0.10890697505315745,
+     "median": 0.045996939208448134,
+     "n": 7
+    },
+    "250": {
+     "worst": 0.11245638113155076,
+     "median": 0.06445431126642875,
+     "n": 7
+    },
+    "270": {
+     "worst": 0.10496722911324301,
+     "median": 0.07377727984774275,
+     "n": 7
+    },
+    "285": {
+     "worst": 0.11820597212354841,
+     "median": 0.08555363353216061,
+     "n": 7
+    },
+    "300": {
+     "worst": 0.13205057102239898,
+     "median": 0.09319470716677722,
+     "n": 7
+    }
+   }
+  }
+ }
+}
