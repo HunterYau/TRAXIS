@@ -346,3 +346,25 @@ separately and never deducted from or added to the limits.
 - **Interpretation:** the sensitivity sits where the step 2 wrap is largest: 50 kHz, many rounds. The registered fallback
   (per-wave order limits) was not tried. It would not touch the wrap, which is what step 2 found, and the user's decision
   on the period comes first.
+
+### PZT-return step 1 result (`pzt_returns_step1.json`): BUILD TABLE (the registered rule triggers)
+- **Runs:** all 4 completed, on one mesh (17.5 M DOFs, 580–705 s each). They are stable, with max residual ≤ 5.9e-16.
+- **Registered ρ (window maximum):** 0.96–3.4 % at 100–300 kHz. 50 kHz is inconclusive (the window starts too late).
+  These maxima sit at the window start, so they are the tails of the first-order cross terms. As registered, ρ is an
+  upper bound.
+- **κ (scaling to the closest dataset range, 48.5 mm):** 1.29–2.65.
+- **Report-only look at the expected return time** (A0, 485 mm, plus the filter delay):
+  - I is 0.2–0.4 % of the peak of defect − healthy: 100 kHz 0.24 %, 150 kHz 0.39–0.41 %, 200 kHz 0.28 %,
+    250–300 kHz 0.2–0.44 %.
+  - The noise floor is ≤ 0.04 % at 150–300 kHz and 0.11 % at 100 kHz.
+  - So at 120 mm the return is about 0.2–0.4 %. At 48.5 mm it is about 0.4–0.9 %. Either way it is above 0.2 %.
+- **First-order cross terms (D→P→R, T→P→D):** 1–7 % of defect − healthy. The method already includes these through the
+  healthy maps.
+- **Decision:** a PZT scattering table is needed (option ii). The build waits for the user's decision on the bin grid; see
+  the STOP below.
+
+## STOP (2026-12-21, second): Part 1 fails on the 900 µs grid
+- **Failures:** step 2 (wrap, mainly at 50–100 kHz) and step 3 (noise sensitivity, 7.2e-3 at 50 kHz).
+- **Parts not started:** Part 2 (walls), the PZT table and Part 4. Their round-trip paths (D ↔ wall, D ↔ PZT) last
+  longer than A ↔ B, so they would wrap the same way.
+- **Pencil papers:** they could not be fetched. The publisher, CORE and HAL pages all block automated access.
