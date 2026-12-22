@@ -368,3 +368,49 @@ separately and never deducted from or added to the limits.
 - **Parts not started:** Part 2 (walls), the PZT table and Part 4. Their round-trip paths (D ↔ wall, D ↔ PZT) last
   longer than A ↔ B, so they would wrap the same way.
 - **Pencil papers:** they could not be fetched. The publisher, CORE and HAL pages all block automated access.
+
+---
+## User decisions 2026-12-21 (third round)
+- **Bin grid:** keep the 900 µs grid for now, using existing results only (no new simulations).
+  - Try the remedies one at a time, in this order, and stop at the first one that passes every check: (a) measure,
+    (b) a linear causal filter after reconstruction, (c) causal exclusion of whole paths and rounds, (d) an exponential
+    window without complex-frequency tables, (e) a longer grid, choosing 1200 µs or 1800 µs, costed before building.
+  - Wraparound is checked over the whole 0–400 µs window.
+- **Noise test:** re-run it after the wrap fix. If it still fails, use per-wave order limits based on the table's noise
+  floor, and check the role of the < 40 kHz table entries.
+- **Order of work:** finish Part 1 (steps 2–4), then Part 2, then the PZT question.
+  - For PZT, first confirm that the returns are genuinely missing from the formulation and that the closest-range value
+    holds up beyond extrapolation.
+  - Also check, quickly, whether the axisymmetric solver can model the PZT disc.
+- **Papers:** continue without them. Implement the converting paths from standard theory.
+
+## Wrap remedies: checks a candidate must pass (registered before any remedy is evaluated)
+A candidate passes only if every item below holds (P1 first; P2 once, when frozen):
+
+- **R1. Causality per burst.**
+  - Signal: the route's own final processed signals (each round, cut and filtered exactly as the route does, then burst).
+  - Measure: the content before t_min(j) − 10 µs, summed over rounds.
+  - Pass: ≤ 1e-3 of the 0–400 µs window norm at every burst frequency (50 kHz included), for every receiver and for the
+    self term.
+- **R2. Independent full-window check.**
+  - Reference: the same A + B assembly on an 1800 µs period, in two bands:
+    - 50 kHz burst band: bins 21.1–150 kHz, with fit and table mid-bins in that band only;
+    - 150 kHz burst band: bins 60–260 kHz.
+  - Both results get the same smooth band weight (raised cosine, flat over the burst's main lobe ± 1 sidelobe, zero at the
+    band edges) and the same processing.
+  - Pass: relative L2 difference < 1e-3 over 0–400 µs for every receiver (P1: all 7). The 1800 µs reference must itself
+    pass R1.
+- **R3. Processing consistency.**
+  - Test: the Q1 test with the route's method processing (same records, signals, windows).
+  - Pass: 100–300 kHz rows ≤ 1e-3. The 50 kHz residual is reported separately (P0 rule).
+- **R4. Step 2 (b) insensitivity.**
+  - Variants: K + 2 rounds; M = 150 µs. Any exclusion masks are recomputed for each variant (Codex).
+  - Pass: ≤ 1e-3.
+  - Report: the step 2 (c) convergence and (d) reciprocity values again, with reciprocity ≤ 1e-8.
+- **R5. Step 3 noise test.**
+  - Test: unchanged (three seeds, limit 1e-3, worst case reported).
+  - If only R5 fails: per-wave order limits from the table noise floor (to be registered before use).
+
+**Record kept:** the step 2 (a) broadband pre/tail limits (1e-4) stay recorded as failed for the H_t-periodic route. For
+the remedies they are replaced by R1 and R2, per the user's new definition of the verification. The tail norm is report
+only, because it can hold valid late echoes (Codex).
