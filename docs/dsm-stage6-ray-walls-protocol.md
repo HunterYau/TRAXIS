@@ -215,3 +215,63 @@ separately and never deducted from or added to the limits.
 - **Build the table (step 2)** if max over fc of ρ · κ > 0.2 % at any judged frequency (one that is not inconclusive), or
   if ρ alone > 0.2 %.
 - **Otherwise:** report the size and carry it in the error budget.
+
+## Part 1. Stable A ↔ B interaction (`examples/dsm_interact2.py`, interact2-1)
+
+### Step 1 result: Codex's diagnostic reproduced (`part1_step1_codex_check.json`)
+- **Relative chain norms (all bins):**
+
+  | Chain | Norm |
+  |---|---|
+  | P T P G P x | 4.53e35 |
+  | P T G P x | 8.80e8 |
+  | P T P G x | 9.38e5 |
+  | P T G x (no internal cut) | 0.175 |
+
+- **Balancing:** the largest operator entry goes from 1.61e25 to 1.72. The largest spectral radius is 0.3204 at
+  45.56 kHz, and balancing changes it by at most 7e-15 (relative).
+- **Two-site solve at the six bins:**
+  - The balanced solve has a residual ≤ 1.7e-15 and a condition number of 2.9–10.5.
+  - The unbalanced condition number reaches 6.5e42, so the unbalanced solve differs by 1.05e-3 at 25.6 kHz.
+  - The two agree to ≤ 2.4e-14 from 100 kHz up.
+- **Conclusion:** use balanced coordinates and no internal cuts.
+
+### Method (registered before steps 2–3 run)
+- **Iteration, per bin, in balanced coordinates:**
+  - Balancing: β = S b, with S = |H_n^(2)(k_i · 30 mm)|.
+  - Start: b_s^0 = T a_s, for each incident part (early / late map fit) separately.
+  - Rounds: b_s^{j+1} = T Σ_{r≠s} G_{r→s} b_r^j.
+- **Pairing:** round j is paired with the receiver and transmitter maps exactly as the main term: (early inc × all) +
+  (late inc × early). There is no time cut anywhere except on the final receiver signals.
+- **Processing:** P0 causal processing (H_t applied to all spectra).
+- **Number of rounds:** K = the largest j for which t_min(j) ≤ 400 µs + M.
+  - t_min(j) = min over sites and receivers of [d(tx, rim) + j (d_AB − 40 mm) + d(rim, PZT edge)] / 5400 m/s.
+  - Base M = 50 µs.
+
+### Step 2 checks (A + B, transmitters P1 and P2, all 7 receivers each)
+- **(a) Wraparound, causality and tails.**
+  - For each round j = 0..K (j = 0 is the main term), compute y_j(t) = synth(H_t P_j) over the full 900 µs period
+    (0.5 µs grid).
+  - pre_j = ‖y_j on [0, t_min(j) − 10 µs]‖; tail_j = ‖y_j on [800, 900) µs‖. Both are relative to ‖Σ_j y_j on
+    [0, 400 µs]‖.
+  - **Pass** if Σ_j pre_j ≤ 1e-4 and Σ_j tail_j ≤ 1e-4 for every receiver and transmitter.
+- **(b) Insensitivity.**
+  - Compare the P0-processed receiver waveforms (8 bursts, 0–400 µs) of the base set against K + 2 rounds, and against
+    M = 150 µs.
+  - **Pass** if every receiver and frequency changes by ≤ 1e-3 relative L2 (relative to the base waveform in the window).
+- **(c) Reported only:**
+  - the size of the series increment at round K;
+  - how far the K-round sum is from the direct balanced solve (I − L)^{-1} T a at the six bins (frequency domain only,
+    so no timing).
+- **(d) Reciprocity.**
+  - At the six bins, for random outgoing u at A and v at B: |P(v, G_AB u) − P(u, G_BA v)| / |P(v, G_AB u)|, with P the
+    CW pairing.
+  - **Pass** if ≤ 1e-8. A failure is investigated (possibly a sign or orientation convention) before any use.
+
+### Step 3: noise sensitivity
+- **Perturbation:** every table entry with |T| < 1e-11 (the noise floor) becomes T + |T| ξ, with ξ ~ CN(0, 1). Three
+  independent seeds (1, 2, 3).
+- **Run:** the full A + B assembly (main term + rounds), both transmitters.
+- **Pass** if the worst relative L2 difference against the unperturbed waveforms (0–400 µs, every receiver and frequency)
+  is ≤ 1e-3. The worst case is reported.
+- **If it fails:** fall back to per-wave order limits, registered before use.
