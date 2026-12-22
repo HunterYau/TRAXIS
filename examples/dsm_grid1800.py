@@ -11,10 +11,19 @@ from examples import dsm_assemble as da
 
 LO, HI = 25e3, 320e3; LABEL = '_mid1800'
 FITDIR = Path('outputs/dsm/fits_mid1800')
+# mid-bin bands: 'a' (R2 band, built first) and 'b' (the rest of the 1800 us grid inside the 900 us bin range)
+BANDS_MID = {'a': dict(sel=lambda f: (f >= 25e3) & (f <= 320e3), label='_mid1800', fitdir='outputs/dsm/fits_mid1800'),
+             'b': dict(sel=lambda f: ((f < 25e3) | (f > 320e3)) & (f >= 21e3) & (f <= 469e3), label='_mid1800b', fitdir='outputs/dsm/fits_mid1800b')}
+_BAND = ['a']
+
+
+def use_band(key):
+    global LABEL, FITDIR
+    _BAND[0] = key; LABEL = BANDS_MID[key]['label']; FITDIR = Path(BANDS_MID[key]['fitdir'])
 
 
 def mid_bins():
-    k = np.arange(1, 2*500, 2); f = k/1800e-6; return f[(f >= LO) & (f <= HI)]
+    k = np.arange(1, 2*500, 2); f = k/1800e-6; return f[BANDS_MID[_BAND[0]]['sel'](f)]
 
 
 def build_table(workers=8):
@@ -69,6 +78,21 @@ def fits(tx='P1'):
     for s in ('A', 'B'):
         for q in (False, True): tx_fit_mid(tx, s, q); print(f'tx fit {s} {q}: {time.time()-t0:.0f} s', flush=True)
         for m in rx: site_fit_mid(m, s, True); print(f'site fit {m} {s}: {time.time()-t0:.0f} s', flush=True)
+
+
+MID_LABELS = ['_mid1800', '_mid1800b']
+
+
+def table_mid_label(lab):
+    """(freqs, T) of a mid-bin recess table (top convention, (bins, NMAX+1, 3, 3), as dsm_assemble.load_table)."""
+    from examples.dataset_step2_tables import tag
+    from examples.dataset_step2_tables_queue import apply_conv, conv_table, load_T
+    st, T1 = load_T(tag(40, 2.)+lab); c, q = conv_table(40, 2., False, lab); Tt = apply_conv(T1, c)
+    fr = np.array(st['freqs_hz'])
+    T = np.zeros((len(fr), da.NMAX+1, 3, 3), complex)
+    for n, Tn in Tt.items():
+        if n <= da.NMAX: T[:, n] = np.nan_to_num(Tn[:, :3, :3])
+    return fr, T
 
 
 def table_mid():
@@ -229,6 +253,26 @@ def r2(tx='P1'):
     jdump(f'grid1800_R2_{tx}.json', out); return out
 
 
+def mid_sets():
+    """For dsm_rw_assemble.inputs: per band with a built table, dict(f, load(tx, dt) -> per-bin inputs)."""
+    from examples.dataset_step2_fdtables import FDIR
+    from examples.dataset_step2_tables import tag
+    out = []
+    for key, b in BANDS_MID.items():
+        if not (FDIR/(tag(40, 2.)+b['label'])/'state.json').exists(): continue
+        def load(tx, dt, key=key):
+            from examples import dsm_stage6_second_hits as sh
+            use_band(key); f = mid_bins(); fr, T = table_mid_label(BANDS_MID[key]['label'])
+            if len(fr) != len(f) or np.abs(fr-f).max() > 1e-3: raise RuntimeError(f'band {key}: table bins differ')
+            rx = [m for m in sh.PZT8 if m != tx]
+            return dict(f=f, T=T, CW=W_mid(dt), k=k_mid(dt), inc=tx_fit_mid(tx, 'B', False)['coef'],
+                        G={m: site_fit_mid(m, 'B', True)['coef'] for m in rx}, Gs=tx_fit_mid(tx, 'B', True)['coef'])
+        use_band(key); out.append(dict(f=mid_bins(), load=load))
+    use_band('a'); return out
+
+
 if __name__ == '__main__':
+    if '--band' in sys.argv:
+        i = sys.argv.index('--band'); use_band(sys.argv[i+1]); del sys.argv[i:i+2]
     {'table': lambda: build_table(int(sys.argv[2]) if len(sys.argv) > 2 else 8), 'fits': lambda: fits(*sys.argv[2:]),
      'assemble': lambda: assemble_mid(*sys.argv[2:]), 'r2': lambda: r2(*sys.argv[2:])}[sys.argv[1]]()
