@@ -6,6 +6,8 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
+from .objectives import LossOptions,center_focal
+
 
 @dataclass(frozen=True)
 class ModelConfig:
@@ -200,14 +202,21 @@ class Reconstructor(nn.Module):
                 "aleatoric_variance_mm2": (second - mean.square()).clamp_min(0)}
 
 
-def masked_loss(pred, labels, thickness_mm, weights=None,support=None):
+def masked_loss(pred, labels, thickness_mm, weights=None,support=None,options=LossOptions(),prepared=None):
     """Task means are separately normalized; unknown entries have zero gradient.
 
     Depth-map supervision anchors the expected mixture loss; conditional Beta
     likelihood uses only explicitly known positive depth pixels. No fabricated
     zeros or per-pixel depth inferred from a region-average label are accepted.
+
+    options.footprint="unbalanced" gives every known pixel equal weight in BOTH
+    losses that act on occupancy (footprint BCE and expected loss). Dice keeps
+    small defects from being ignored, and a positive-pixel-only term, which has
+    no occupancy gradient, keeps physical depth strongly supervised.
     """
-    weights = weights or {"footprint": 1., "center": .25, "surrogate_center": .25, "depth_mm": 1., "beta_nll": .05}
+    weights = weights or {"footprint": 1., "center": .25, "surrogate_center": .25, "depth_mm": 1., "beta_nll": .05,
+                          "dice": .5, "physical_depth": 1.}
+    unbalanced = options.footprint == "unbalanced"
     losses = {}
     for name in ("footprint", "center", "surrogate_center"):
         if name not in labels:
@@ -217,7 +226,17 @@ def masked_loss(pred, labels, thickness_mm, weights=None,support=None):
             continue
         target = torch.where(valid, value, 0.)
         logits = pred[name + "_logits"]
+        if name == "center" and options.center == "gaussian_focal":
+            if prepared is None or "center_heatmap" not in prepared:
+                raise ValueError("gaussian center objective requires prepared physical-width targets")
+            losses[name] = center_focal(logits, prepared["center_heatmap"], valid)
+            continue
         raw = F.binary_cross_entropy_with_logits(logits, target, reduction="none")
+        if name == "footprint" and unbalanced:
+            losses[name] = raw[valid].mean()
+            p = torch.where(valid, pred["footprint"], 0.)
+            losses["dice"] = 1-(2*(p*target).sum()+1)/(p.sum()+target.sum()+1)
+            continue
         # Balance known foreground/background without allowing localization-only
         # datasets to increase depth-loss weight by their pixel/sample count.
         pos, neg = valid & (target > 0), valid & (target == 0)
@@ -230,9 +249,11 @@ def masked_loss(pred, labels, thickness_mm, weights=None,support=None):
             target = torch.where(valid, value, 0.)
             raw = F.smooth_l1_loss(pred["depth_mm"] / h, target / h, reduction="none", beta=.05)
             regions = [v for v,flag in ((valid&(target>0),"depth_mm_positive"),(valid&(target==0),"depth_mm_zero")) if (support[flag] if support is not None else v.any())]
-            losses["depth_mm"] = sum(raw[v].mean() for v in regions) / len(regions)
+            losses["depth_mm"] = raw[valid].mean() if unbalanced else sum(raw[v].mean() for v in regions) / len(regions)
             pos = valid & (target > 0)
             if support["depth_mm_positive"] if support is not None else pos.any():
+                if unbalanced:
+                    losses["physical_depth"] = F.smooth_l1_loss(pred["conditional_depth_mm"] / h, target / h, reduction="none", beta=.05)[pos].mean()
                 y = (target / h).clamp(1e-5, 1-1e-5)
                 a, b = pred["alpha"], pred["beta"]
                 nll = torch.lgamma(a) + torch.lgamma(b) - torch.lgamma(a+b) - (a-1)*y.log() - (b-1)*torch.log1p(-y)

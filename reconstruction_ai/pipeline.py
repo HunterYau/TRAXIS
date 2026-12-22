@@ -66,7 +66,7 @@ class InputPipeline:
             labels=transform_labels(self.dataset.labels(original),transform)
             reference=next(iter(labels.values()))[0].shape[-2:] if labels else (self.model_config.output_size,)*2
             key=json.dumps({"labels":original.get("labels",{}),"transform":transform,"plate":original["plate_m"],"reference":list(reference)},sort_keys=True)
-            aux=self.targets.compute(key,lambda:prepare_targets(labels,original["plate_m"]))
+            aux=self.targets.compute(key,lambda:prepare_targets(labels,original["plate_m"],self.config.center_sigma_mm if self.config.center_loss=="gaussian_focal" else None))
             observation["plate_xy_cpu"]=torch.tensor([sample["plate_m"][:2]],dtype=torch.float64)
         metadata.update(physics=status,reference_grid=list(reference) if reference else None,native_grid=[self.model_config.output_size]*2)
         value={"observation":observation,"labels":labels,"aux":aux,"metadata":metadata,"reference":reference}
@@ -153,7 +153,7 @@ def forward_loss(batch,model,pretrainer,config,generator,validation=False):
     from .grids import project_prediction
     from .accuracy_loss import accuracy_loss
     from .model import masked_loss
-    total=0.;terms={};records=[];den=batch["specimens"]
+    total=0.;terms={};records=[];den=batch["specimens"];options=config.loss_options()
     for bucket in batch["buckets"]:
         obs=bucket["observation"]
         if pretrainer is None:
@@ -166,8 +166,8 @@ def forward_loss(batch,model,pretrainer,config,generator,validation=False):
                 components={"masked_waveform_mse":loss}
             else:
                 one={k:v[i:i+1] for k,v in prediction.items()}
-                if model.config.architecture=="accuracy":loss,components=accuracy_loss(one,item["labels"],obs["thickness_mm"][i:i+1],item["aux"])
-                else:loss,components=masked_loss(one,item["labels"],obs["thickness_mm"][i:i+1],support=item["aux"]["support"])
+                if model.config.architecture=="accuracy":loss,components=accuracy_loss(one,item["labels"],obs["thickness_mm"][i:i+1],item["aux"],options)
+                else:loss,components=masked_loss(one,item["labels"],obs["thickness_mm"][i:i+1],support=item["aux"]["support"],options=options,prepared=item["aux"])
             total=total+loss/den
             for name,value in components.items():terms[name]=terms.get(name,0.)+value/den
             records.append({**item["metadata"],"training_loss":loss.detach(),"term_names":sorted(components),

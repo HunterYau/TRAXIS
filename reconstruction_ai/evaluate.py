@@ -19,6 +19,7 @@ from .storage import BoundedCache
 from .grids import project_prediction
 from .accuracy_context import validate_accuracy_samples,attach_accuracy_context,compatibility_signature
 from .pipeline import tree_map
+from .defect_summary import summarize,write_table,plot_summary
 
 
 def arrays(prediction):
@@ -27,6 +28,19 @@ def arrays(prediction):
     keys=list(prediction)
     maps=torch.cat([prediction[k].detach() for k in keys],1).cpu().numpy()[0]
     return {key:maps[i] for i,key in enumerate(keys)}
+
+
+def separation_status(meta):
+    """Does this checkpoint's touching-defect seam map mean anything?
+
+    Older checkpoints keep their original processing. Newer ones use the map
+    only if the seam head was enabled AND actually received instance labels.
+    """
+    config=meta["train_config"]
+    if "separation_training" not in config:return True,"legacy checkpoint: original processing"
+    if not config["separation_training"]:return False,"seam head was not trained; connected components only"
+    if any("instance_separation" in row.get("terms",{}) for row in meta["history"]):return True,"seam head trained with instance labels"
+    return False,"seam head enabled but never received instance labels"
 
 
 def preserve_failure(function):
@@ -122,6 +136,7 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
         if set(calibration["groups"]) & {s["group_id"] for s in samples}:
             raise ValueError("calibration and evaluation groups must be independent")
         if set(calibration.get("geometry_ids",[])) & {s["geometry_id"] for s in samples}:raise ValueError("depth calibration reused evaluation geometry")
+    seams=[separation_status(m) for m in metas];use_seam=all(used for used,_ in seams)
     out.mkdir(parents=True)
     save_json(out / "provenance.json", {"manifest_sha256": sha(manifest), "checkpoint_sha256": checkpoint_hashes,
               "split": split, "budgets": list(budgets), "seeds": list(seeds), "mc_passes": mc_passes,
@@ -131,7 +146,7 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
               "training_seeds": [m["train_config"]["seed"] for m in metas],
               "aggregation": metas[0]["model_config"]["aggregation"],
               "model_config":metas[0]["model_config"],"training_methods":metas[0]["provenance"].get("methods",{}),
-              "instance_extraction":{"mode":instance_mode,"center_threshold":center_threshold,"min_separation_mm":min_separation_mm},
+              "instance_extraction":{"mode":instance_mode,"center_threshold":center_threshold,"min_separation_mm":min_separation_mm,"seam_map_used":use_seam,"seam_map_reason":[reason for _,reason in seams]},
               "center_metric":{"threshold":center_threshold,"matching_tolerance_mm":center_tolerance_mm},
               "excluded_non_target_samples":excluded,"requested_domains":domains,
               "probability_sha256":temperature_hashes,"temperatures":temperatures,"fit_probability":fit_probability,
@@ -170,6 +185,7 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
                 with torch.autocast(device_type=device,dtype=dtype,enabled=precision!="float32"):
                     native_prediction=predict(models, obs, mc_passes,temperatures=temperatures) if probability_calibrations else predict(models,obs,mc_passes)
                 prediction = arrays(project_prediction(native_prediction,reference))
+                if not use_seam:prediction.pop("separation",None)
                 if device=="cuda":torch.cuda.synchronize()
                 elapsed = time.perf_counter()-begin
                 if calibration is not None:
@@ -235,6 +251,9 @@ def evaluate_run(manifest, checkpoints, output, *, split="test", budgets=(5, 10,
             calibration["conditional"]=conformal_from_scores(conditional_scores,alpha=alpha)
             calibration["conditional"]["scope"]="simultaneous_known_defect_region; healthy groups do not supply conditional depth labels"
         save_json(out / "calibration.json", calibration)
+    table=summarize(rows)
+    save_json(out/"defect-summary.json",table);write_table(out/"defect-summary.csv",table)
+    if write_plots and table:plot_summary(out/"defect-summary.png",{"model":table},"Random fixture; no physical accuracy claim" if any(m["provenance"]["fixture_only"] for m in metas) else None)
     if write_plots:plot_budget_curve(out / "measurement-curve.png", rows,fixture_only=any(m["provenance"]["fixture_only"] for m in metas))
     return rows
 

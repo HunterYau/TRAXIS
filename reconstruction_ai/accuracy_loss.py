@@ -5,6 +5,7 @@ from scipy.ndimage import distance_transform_edt
 from torch.nn import functional as F
 
 from .model import masked_loss
+from .objectives import LossOptions
 
 
 def known_neighborhood(valid):
@@ -38,10 +39,11 @@ def signed_distance_term(probability,truth,valid):
     return torch.stack(losses).mean() if losses else None
 
 
-def accuracy_loss(pred,labels,thickness,prepared=None):
+def accuracy_loss(pred,labels,thickness,prepared=None,options=LossOptions()):
+    if options.footprint!="balanced":raise ValueError("the unbalanced footprint option belongs to the compact baseline")
     support=prepared["support"] if prepared is not None else None
     active=lambda key,value:support[key] if support is not None else bool(value.any())
-    total,terms=masked_loss(pred,labels,thickness,weights={"footprint":0.,"center":.25,"surrogate_center":.25,"depth_mm":1.,"beta_nll":.05},support=support)
+    total,terms=masked_loss(pred,labels,thickness,weights={"footprint":0.,"center":.25,"surrogate_center":.25,"depth_mm":1.,"beta_nll":.05},support=support,options=options,prepared=prepared)
     h=thickness.reshape(-1,1,1,1)
     if "footprint" in labels:
         truth,valid=labels["footprint"]
@@ -94,7 +96,7 @@ def accuracy_loss(pred,labels,thickness,prepared=None):
                 b=F.avg_pool2d(torch.where(valid,truth,0.)/h,factor,factor)
                 loss=(a-b).abs()[known].mean()
                 terms[f"loss_scale_{factor}"]=loss;total=total+.1*loss
-    if "instance_id" in labels:
+    if "instance_id" in labels and options.separation:
         ids,valid=labels["instance_id"]
         ids=torch.where(valid,ids,0.)
         neighborhood=prepared["instance_id_neighborhood"] if prepared is not None else known_neighborhood(valid)
@@ -116,7 +118,7 @@ def accuracy_loss(pred,labels,thickness,prepared=None):
         terms["global_footprint"]=loss;total=total+.2*loss
     if "global_center_logits" in pred:
         global_pred={k.removeprefix("global_"):v for k,v in pred.items() if k.startswith("global_")}
-        auxiliary,details=masked_loss(global_pred,labels,thickness,weights={"footprint":0.,"center":.25,"surrogate_center":.25,"depth_mm":1.,"beta_nll":.05},support=support)
+        auxiliary,details=masked_loss(global_pred,labels,thickness,weights={"footprint":0.,"center":.25,"surrogate_center":.25,"depth_mm":1.,"beta_nll":.05},support=support,options=options,prepared=prepared)
         total=total+.2*auxiliary
         for key,value in details.items():
             if key!="footprint":terms["global_"+key]=value

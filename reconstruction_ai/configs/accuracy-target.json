@@ -32,6 +32,9 @@
   "training": {
     "mode": "research",
     "stage": "target",
+    "center_loss": "gaussian_focal",
+    "center_sigma_mm": 4.0,
+    "separation_training": false,
     "max_steps": 10000,
     "seed": 2026,
     "lr": 0.0002,

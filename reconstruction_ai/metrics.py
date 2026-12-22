@@ -7,6 +7,9 @@ from scipy.ndimage import binary_erosion,distance_transform_edt
 from scipy.optimize import linear_sum_assignment
 from .center_metrics import center_metrics
 
+UNDERESTIMATE_MM = .1   # "too shallow" means more than this
+MERGE_FRACTION = .1     # share of a true defect a prediction must cover to count as joining it
+
 
 def errors(prediction, truth, valid):
     valid = np.asarray(valid, bool)
@@ -116,6 +119,44 @@ def match_instances(predicted, truth, min_iou=.1):
             "precision": len(matched)/n if n else None, "recall": len(matched)/m if m else None}
 
 
+def defect_report(predicted, truth, matching, physical_depth, true_depth):
+    """Per-defect errors with a sign. bias = predicted - true; negative is too shallow.
+
+    Depth is the conditional physical depth. Errors describe matched defects
+    only, so misses and false alarms are part of the same record.
+    """
+    guesses, actual = {p["id"]: p for p in predicted}, {g["id"]: g for g in truth}
+    rows = []
+    for m in matching["matched"]:
+        p, g = guesses[m["predicted_id"]], actual[m["true_id"]]
+        bias = shallow = None
+        if true_depth is not None:
+            bias = p["mean_depth_mm"] - g["mean_depth_mm"]
+            # Every pixel of the true defect, including ones the outline missed.
+            shallow = max(0., float((np.asarray(true_depth, float)-physical_depth)[g["mask"]].max()))
+        rows.append({"predicted_id": p["id"], "true_id": g["id"], "true_centroid_mm": g["centroid_mm"], "predicted_centroid_mm": p["centroid_mm"],
+                     "true_diameter_mm": g["equivalent_diameter_mm"], "predicted_diameter_mm": p["equivalent_diameter_mm"],
+                     "true_depth_mm": g["mean_depth_mm"], "predicted_depth_mm": p["mean_depth_mm"] if true_depth is not None else None,
+                     "location_error_mm": m["localization_error_mm"], "diameter_bias_mm": p["equivalent_diameter_mm"]-g["equivalent_diameter_mm"],
+                     "depth_bias_mm": bias, "underestimated": None if bias is None else bool(bias < -(UNDERESTIMATE_MM+1e-6)),
+                     "worst_pixel_underestimate_mm": shallow})
+    merged = []
+    for p in predicted:
+        joined = [g["id"] for g in truth if (p["mask"] & g["mask"]).sum() >= MERGE_FRACTION*g["mask"].sum()]
+        if len(joined) > 1:
+            merged.append({"predicted_id": p["id"], "true_ids": joined})
+    mean = lambda values: float(np.mean(values)) if values else None
+    biases = [r["depth_bias_mm"] for r in rows if r["depth_bias_mm"] is not None]
+    return {"true_defects": len(truth), "predicted_defects": len(predicted), "misses": matching["missed_defects"], "false_alarms": matching["false_positives"],
+            "matched": rows, "merged_predictions": merged, "merge_fraction": MERGE_FRACTION,
+            "depth_statistic": "conditional_physical_depth", "underestimate_threshold_mm": UNDERESTIMATE_MM, "depth_scored_defects": len(biases),
+            "depth_abs_error_mm": mean([abs(b) for b in biases]), "depth_bias_mm": mean(biases), "underestimated_defects": sum(bool(r["underestimated"]) for r in rows),
+            "worst_underestimate_defect_mean_mm": max([max(0., -b) for b in biases], default=None),
+            "worst_underestimate_pixel_mm": max([r["worst_pixel_underestimate_mm"] for r in rows if r["worst_pixel_underestimate_mm"] is not None], default=None),
+            "diameter_abs_error_mm": mean([abs(r["diameter_bias_mm"]) for r in rows]), "diameter_bias_mm": mean([r["diameter_bias_mm"] for r in rows]),
+            "location_error_mm": mean([r["location_error_mm"] for r in rows])}
+
+
 def evaluate(prediction, labels, plate_m, threshold=.5, min_iou=.1, *, instance_mode="components", center_threshold=.5,min_separation_mm=2.,center_tolerance_mm=10.):
     p = np.asarray(prediction["footprint"])
     depth = np.asarray(prediction["depth_mm"])
@@ -186,6 +227,8 @@ def evaluate(prediction, labels, plate_m, threshold=.5, min_iou=.1, *, instance_
             predicted=instances(mask,plate_m,physical_depth,center=center,center_threshold=center_threshold,min_separation_mm=min_separation_mm,barrier=prediction.get("separation"))
             ground=instances(truth,plate_m,true_depth,instance_ids=true_ids)
             result["instances"] = match_instances(predicted,ground,min_iou)
+            if "conditional_depth_mm" in prediction or true_depth is None:
+                result["defects"] = defect_report(predicted, ground, result["instances"], physical_depth, true_depth)
             result["instances"]["truth_source"]="instance_id" if true_ids is not None else "footprint_components"
             result["instances"]["depth_statistic"]="conditional_physical_depth" if "conditional_depth_mm" in prediction else "legacy_depth_field"
     return result

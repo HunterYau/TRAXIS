@@ -22,6 +22,7 @@ from .grids import project_prediction
 from .accuracy_context import validate_accuracy_samples,attach_accuracy_context,compatibility_signature
 from .runtime import configure_runtime,autocast_context
 from .pipeline import InputPipeline,forward_loss,scalarize
+from .objectives import LossOptions,initialize_center_bias
 
 
 @dataclass(frozen=True)
@@ -68,6 +69,13 @@ class TrainConfig:
     async_prefetch: bool = False
     checkpoint_interval: int = 0
     max_cuda_reserved_mib: float = 0.
+    center_loss: str = "balanced"
+    center_sigma_mm: float = 4.
+    footprint_loss: str = "balanced"
+    separation_training: bool = True
+
+    def loss_options(self):
+        return LossOptions(self.center_loss,self.center_sigma_mm,self.footprint_loss,self.separation_training)
 
     def __post_init__(self):
         if self.mode not in ("debug", "research") or self.stage not in ("target", "ssl", "surrogate"):
@@ -103,6 +111,7 @@ class TrainConfig:
                 raise ValueError(f"{name} must be a list of distinct nonempty names")
         if not isinstance(self.validation_budgets,(tuple,list)) or any(x!="full" and (type(x) is not int or x<1) for x in self.validation_budgets):
             raise ValueError("validation_budgets must contain positive counts or full")
+        self.loss_options()
 
 
 def save_json(path, value):
@@ -176,6 +185,8 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
     mixes abundant magnet examples into the scarce depth updates.
     """
     start = time.perf_counter()
+    if model_config.architecture=="accuracy" and config.footprint_loss!="balanced":
+        raise ValueError("footprint_loss applies to the compact baseline; the accuracy model has its own footprint objective")
     dataset = Dataset(manifest,cache_mib=config.host_cache_mib)
     train_samples = [s for s in dataset.select("train") if compatible(s, config.stage,config.pretrain_kinds)]
     validation = [s for s in dataset.select("validation") if compatible(s, config.stage,config.pretrain_kinds)]
@@ -221,6 +232,8 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
     if psutil.virtual_memory().available/1024**2 < config.min_free_ram_mib:
         raise MemoryError("insufficient currently available RAM for the AI run")
     model = build_model(model_config).to(config.device)
+    # Loaded weights (full transfer/resume) replace this; encoder transfer keeps it.
+    if config.center_loss=="gaussian_focal":initialize_center_bias(model)
     rng_after_target_init = torch.get_rng_state()
     init_sha = None
     if init_encoder is not None:
@@ -292,7 +305,7 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
                                       "compatibility_group":s.get("fidelity",{}).get("compatibility_group"),
                                       "level":s.get("fidelity",{}).get("level")} for s in train_samples],
                   "methods":{"physics":model_config.physics_mode,"symmetry":list(config.symmetry),"balanced_domains":config.balance_domains,
-                             "stage":config.stage,"masked_multitask":True,"ssl_decoder":"patch" if model_config.architecture=="accuracy" else "dense",
+                             "stage":config.stage,"masked_multitask":True,"objectives":asdict(config.loss_options()),"ssl_decoder":"patch" if model_config.architecture=="accuracy" else "dense",
                              "travel_prior":model_config.architecture=="accuracy" and model_config.physics_mode!="none" and model_config.accuracy_travel_time},
                   "architecture":model_config.architecture,"validation_budgets":list(config.validation_budgets),
                   "spectral_dt_s":train_samples[0]["dt_s"] if model_config.architecture=="accuracy" and model_config.accuracy_version>=2 else None,
@@ -359,7 +372,7 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
         if time.perf_counter()-start > config.max_seconds:
             raise TimeoutError("AI wall-time bound exceeded")
 
-    use_pipeline=model_config.accuracy_version>=2 or config.specimen_batch_size>1 or config.data_workers>0 or bool(config.host_cache_mib or config.physics_cache_mib or config.target_cache_mib)
+    use_pipeline=model_config.accuracy_version>=2 or config.specimen_batch_size>1 or config.data_workers>0 or bool(config.host_cache_mib or config.physics_cache_mib or config.target_cache_mib) or config.loss_options()!=LossOptions()
     input_pipeline=InputPipeline(dataset,scales,model_config,config) if use_pipeline else None
     last_input={}
     def loss_for(s, indices, training=False, local_gen=None):

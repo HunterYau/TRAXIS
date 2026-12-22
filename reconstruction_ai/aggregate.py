@@ -1,12 +1,12 @@
 """Export group-aware evaluation tables and training-size learning curves."""
 import argparse
-import csv
 import json
 import os
 from pathlib import Path
 
 import numpy as np
 
+from .defect_summary import plot_summary,summarize,write_table
 from .train import ai_output, save_json
 
 
@@ -20,15 +20,20 @@ def aggregate(runs, output):
     """
     out=ai_output(output)
     out.mkdir(parents=True,exist_ok=False)
-    table=[]
+    table=[];defects=[];curves={}
     for method, directory in runs:
         directory=Path(directory)
         if (directory/"failure.json").exists():
             raise ValueError("evaluation is incomplete; inspect failure.json and retained case rows before aggregating")
         provenance=json.loads((directory/"provenance.json").read_text())
         groups={}
-        for line in (directory/"metrics.jsonl").read_text().splitlines():
-            row=json.loads(line)
+        rows=[json.loads(line) for line in (directory/"metrics.jsonl").read_text().splitlines()]
+        label=f"{method}, {provenance['training_group_count']} training plates"
+        while label in curves:label+=" (another run)"
+        curves[label]=summarize(rows)
+        defects+=[{"method":method,"evaluation":str(directory),"training_groups":provenance["training_group_count"],
+                   "fixture_only":provenance["fixture_only"],**row} for row in curves[label]]
+        for row in rows:
             metric=row["metrics"].get("material_loss_whole_known",{}).get("mae_mm")
             if metric is not None:
                 groups.setdefault((row["count"],row["group_id"]),[]).append(metric)
@@ -40,9 +45,13 @@ def aggregate(runs, output):
                           "group_mean_mae_mm":float(np.mean(means)),"group_std_mae_mm":float(np.std(means)),
                           "fixture_only":provenance["fixture_only"]})
     save_json(out/"group-summary.json",table)
-    with (out/"group-summary.csv").open("x",newline="") as f:
-        if table:
-            writer=csv.DictWriter(f,fieldnames=list(table[0])); writer.writeheader(); writer.writerows(table)
+    write_table(out/"group-summary.csv",table)
+    save_json(out/"defect-summary.json",defects);write_table(out/"defect-summary.csv",defects)
+    fixture="Random fixture; no physical accuracy claim" if any(x["fixture_only"] for x in defects) else None
+    # Fold large studies into several readable files instead of reusing colors.
+    drawn=[(k,v) for k,v in curves.items() if v]
+    for start in range(0,len(drawn),8):
+        plot_summary(out/("defect-summary.png" if start==0 else f"defect-summary-{start//8+1}.png"),dict(drawn[start:start+8]),fixture)
     os.environ["MPLCONFIGDIR"]=str(Path(__file__).parent/"runs/matplotlib-cache")
     import matplotlib
     matplotlib.use("Agg")

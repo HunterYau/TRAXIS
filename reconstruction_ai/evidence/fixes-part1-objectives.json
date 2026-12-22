@@ -1,0 +1,49 @@
+{
+  "scope": "minimizers of the losses under stated uncertainty; not network accuracy",
+  "center": [
+    {
+      "location_uncertainty_mm": 2.0,
+      "before_peak_score": 0.999914733793511,
+      "before_region_above_0.5_mm": 17.212740281460054,
+      "before_region_above_0.3_mm": 18.306682257451577,
+      "after_peak_score": 0.707,
+      "after_region_above_0.5_mm": 6.611596682200269,
+      "after_region_above_0.3_mm": 7.946150283453553
+    },
+    {
+      "location_uncertainty_mm": 4.0,
+      "before_peak_score": 0.9996132786374906,
+      "before_region_above_0.5_mm": 32.16435894409522,
+      "before_region_above_0.3_mm": 33.057983411001345,
+      "after_peak_score": 0.35000000000000003,
+      "after_region_above_0.5_mm": 0.0,
+      "after_region_above_0.3_mm": 6.611596682200269
+    },
+    {
+      "location_uncertainty_mm": 8.0,
+      "before_peak_score": 0.9984092734816526,
+      "before_region_above_0.5_mm": 57.17321711069395,
+      "before_region_above_0.3_mm": 61.115063626949485,
+      "after_peak_score": 0.17500000000000002,
+      "after_region_above_0.5_mm": 0.0,
+      "after_region_above_0.3_mm": 0.0
+    }
+  ],
+  "outline": [
+    {
+      "loss": "balanced",
+      "median_true_diameter_mm": 30.0,
+      "outline_diameter_mm": 36.078834152767115
+    },
+    {
+      "loss": "unbalanced",
+      "median_true_diameter_mm": 30.0,
+      "outline_diameter_mm": 30.217882140215035
+    },
+    {
+      "loss": "accuracy",
+      "median_true_diameter_mm": 30.0,
+      "outline_diameter_mm": 32.3900765129377
+    }
+  ]
+}

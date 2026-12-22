@@ -4,8 +4,26 @@ import torch
 from torch.nn import functional as F
 from scipy.ndimage import distance_transform_edt
 
+from .center_metrics import peaks
 
-def prepare_targets(labels,plate_m):
+
+def center_heatmap(value,valid,plate_m,sigma_mm):
+    """Gaussian around each KNOWN center; exactly 1 at the labeled pixel.
+
+    Width is physical (mm) on each axis, but never less than one pixel, so the
+    target means the same thing at every map resolution.
+    """
+    rows,cols=value.shape
+    dy,dx=plate_m[1]*1000/rows,plate_m[0]*1000/cols
+    sy,sx=max(sigma_mm,dy),max(sigma_mm,dx)
+    y,x=np.arange(rows)[:,None]*dy,np.arange(cols)[None]*dx
+    result=np.zeros((rows,cols),np.float32)
+    for row,col in peaks(np.where(valid,value,0.),.5):
+        result=np.maximum(result,np.exp(-.5*(((y-row*dy)/sy)**2+((x-col*dx)/sx)**2)))
+    return result.astype(np.float32)
+
+
+def prepare_targets(labels,plate_m,center_sigma_mm=None):
     support={};out={"support":support}
     for name,(value,valid) in labels.items():
         known=torch.where(valid,value,0.)
@@ -20,6 +38,8 @@ def prepare_targets(labels,plate_m):
                 if min(valid.shape[-2:])<factor:continue
                 coarse=F.avg_pool2d(valid.float(),factor,factor)==1
                 support[f"{name}_scale_{factor}"]=bool(coarse.any());out[f"{name}_scale_{factor}"]=coarse
+        if name=="center" and center_sigma_mm is not None:
+            out["center_heatmap"]=torch.tensor(center_heatmap(value[0,0].numpy(),valid[0,0].numpy(),plate_m,center_sigma_mm))[None,None]
         if name=="footprint":
             out["boundary"]=F.max_pool2d(known,3,1,1)-(-F.max_pool2d(-known,3,1,1))
             mask=known[0,0].numpy()
