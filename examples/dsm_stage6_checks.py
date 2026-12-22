@@ -52,9 +52,6 @@ def q1():
     print(json.dumps({k: v for k, v in res.items() if k != 'rows'}, indent=1, default=float)); return res
 
 
-if __name__ == '__main__':
-    {'q1': q1, 'q1b': q1b}[sys.argv[1]]()
-
 
 def inband_record(x, dt):
     """In-band reconstruction of a record: bin DFT (record slots), weight 1, synthesised on the record slots (Q1b)."""
@@ -87,3 +84,52 @@ def q1b():
                passed=all(r['passed'] for r in C), rows=rows)
     (RES/'q1b_processing.json').write_text(json.dumps(res, indent=1, default=float))
     print(json.dumps({k: v for k, v in res.items() if k != 'rows'}, indent=1, default=float)[:3000]); return res
+
+
+def q1c():
+    """Report only: the two ambiguities of a 450 us direct record, per window, single B, transmitter P1:
+    (b) leakage: the record's out-of-band content (< 21.1 kHz, > 468.9 kHz) leaking through the record end, by the method
+        route (bin DFT, W4, synthesis, burst): |route(x - inband(x))| / |route(x)|;
+    (a) missing tail: the method's own in-band no-correction prediction (W4 replaced by 1) after 450 us, W4-filtered on the
+        900 us period and seen before 400 us: |route(y 1[t > 450 us])| / |route(y)|."""
+    import examples.dataset_step2_axisym as ax
+    from examples import dsm_assemble_walls as aw
+    from scipy.signal import fftconvolve
+    d = dc.load_records(sh.RUNS/'single_P1'); h = dc.load_records(sh.RUNS/'healthy_P1_map'); dt = d['dt']; n = min(len(d['volt']), len(h['volt']))
+    rec = [m for m in sh.PZT8 if m != 'P1']; t = (np.arange(n)+1)*dt; N2 = 2*n; t2 = (np.arange(N2)+1)*dt
+    cap = []; orig_w, orig_tt = ax.band_weight_v4, aw.to_time_w
+    def grab(Pm, Ps, v, dt_, steps):
+        y = dmm.synth(Pm, da.BINS, da.PERIOD, t2, dt_); rho = dmm.synth(Ps, da.BINS, da.PERIOD, np.arange(N2)*dt_, dt_)
+        y = y-fftconvolve(rho, np.asarray(v, float))[:N2]; cap.append(y); return y[:steps], {}
+    ax.band_weight_v4 = lambda f: np.ones_like(np.asarray(f, float)); aw.to_time_w = grab
+    try:
+        sh.assemble('P1', ['B'], interact=False, receivers=rec)
+    finally:
+        ax.band_weight_v4, aw.to_time_w = orig_w, orig_tt
+    def route2(z):
+        X = np.zeros(len(da.BINS), complex)
+        for a in range(0, len(z), 8192): X += np.exp(-2j*np.pi*np.outer(da.BINS, t2[a:a+8192]))@z[a:a+8192]
+        return da.bursts_of(dmm.synth(band_weight_v4(da.BINS)*X, da.BINS, da.PERIOD, t2, dt), dt, dc.BURSTS)
+    rows = []
+    for m, y in zip(rec, cap):
+        x = d['volt'][:n, d['ids'].index(m)]-h['volt'][:n, h['ids'].index(m)]
+        ref = method_route(x, dt); leak = method_route(x-inband_record(x, dt), dt)
+        ym = route2(y); tail = route2(np.where(t2 > 450e-6, y, 0.))
+        for fc in dc.BURSTS:
+            r = ref[fc][:n]; E = float(np.sum(r**2))
+            for wa, wb in [(0., W) for W in sh.CUM]+sh.SLICES:
+                w = sh.slice_weight(t, wa, wb, fc)
+                rows.append(dict(rx=m, fc_kHz=fc/1e3, window=f'{wa*1e6:.0f}-{wb*1e6:.0f}', F=float(np.sum((w*r)**2)/E),
+                                 leak_rel=float(np.linalg.norm(w*leak[fc][:n])/max(np.linalg.norm(w*r), 1e-300)),
+                                 tail_rel=float(np.linalg.norm(w*tail[fc][:n])/max(np.linalg.norm(w*ym[fc][:n]), 1e-300))))
+    C = [r for r in rows if r['F'] >= .02]
+    per = {fc/1e3: {k: dict(leak=max(r['leak_rel'] for r in C if r['fc_kHz'] == fc/1e3 and r['window'] == k),
+                            tail=max(r['tail_rel'] for r in C if r['fc_kHz'] == fc/1e3 and r['window'] == k))
+                    for k in ('0-200', '0-300', '0-400', '300-350', '350-400') if any(r['fc_kHz'] == fc/1e3 and r['window'] == k for r in C)} for fc in dc.BURSTS}
+    res = dict(test='Q1c reference ambiguity of 450 us records (report): (b) out-of-band leakage, (a) missing tail', worst_per_fc_window=per, rows=rows)
+    (RES/'q1c_reference_ambiguity.json').write_text(json.dumps(res, indent=1, default=float))
+    for fc, v in per.items(): print(fc, {k: (round(q['leak'], 5), round(q['tail'], 5)) for k, q in v.items()})
+    return res
+
+if __name__ == '__main__':
+    {'q1': q1, 'q1b': q1b, 'q1c': q1c}[sys.argv[1]]()

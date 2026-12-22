@@ -49,3 +49,26 @@ Written 2026-12-21. Sections are added and committed before each test runs; limi
 - **Signals and limit:** as Q1 (counted windows: envelope difference < 1e-3 and relative L2 < 1e-3).
 - **If it passes:** all new comparisons in this protocol use the Q1b route for the method.
 - **If it fails:** STOP and report.
+
+### Q1b result: FAIL, 79 of 248 counted rows (q1b_processing.json)
+- **Slices from 150 µs on:** the in-band reconstruction agrees with the full record to ≤ 3.6e-4 (50 kHz) and ≤ 3e-5
+  (100–300 kHz).
+- **Cumulative windows that start at 0:** they fail, up to 1.6e-2 (P1 → P2, 50 kHz, 0–250 µs) and 6.3e-3 at 0–400 µs.
+  1.0–1.3e-3 at 100–300 kHz.
+- **Cause:** the record's out-of-band content leaks through the 450 µs cut and appears as early-time error.
+
+### Q1c (report only, added after Q1b; not a pass/fail test): how ambiguous are 450 µs records?
+- **Test:** single B, transmitter P1, the 7 receivers, with the worst counted row reported.
+- **Two effects measured:**
+  - (b) the record's out-of-band leakage through its end;
+  - (a) the method's own content after 450 µs, which the zero-phase W4 filter moves into the window.
+- **Size in the 0–400 µs window:**
+
+  | Effect | 50 kHz | 100 kHz | 150–300 kHz |
+  |---|---|---|---|
+  | (b) out-of-band leakage | 7.6e-3 | 1.3e-3 | 0.7–1.2e-3 |
+  | (a) content after 450 µs | 7.5e-3 | 3.1e-3 | 1.9–2.6e-3 |
+
+- **In the slices from 150 µs:** (b) ≤ 7e-4 and (a) ≤ 1.7e-3 at 50 kHz; both ≤ 1.3e-4 at 100–300 kHz.
+- **Conclusion:** with the current Stage 6 routes, the processing alone can move the 0–400 µs envelope metric by up to
+  about 0.75 % (50 kHz) and 0.1–0.3 % at other frequencies. That is a material share of the 1 % limit.
