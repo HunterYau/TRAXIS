@@ -32,7 +32,7 @@ from scipy.interpolate import CubicSpline
 
 from traxis import dsm_walls as dw, dsm_walls3 as dw3
 
-VERSION = 'pencil-stationary-1'
+VERSION = 'pencil-stationary-2'
 
 
 def _sig_digits(s):
@@ -41,10 +41,12 @@ def _sig_digits(s):
     return out[::-1]
 
 
-def chains(wp, xw, yw, k, rint, i, alpha, amp_tol=0.):
+def chains(wp, xw, yw, k, rint, i, alpha, amp_tol=0., guards=True):
     """Fully propagating chains of path (xw, yw), initial type i, on the real angles alpha (increasing): list of dict(types,
-    sig, a (angles of one contiguous run), A, theta, beta, tj, conv). One entry per contiguous run of constant edge order."""
-    g = wp.guards; wp.guards = False; wp.debug = True
+    sig, a (angles of one contiguous run), A, theta, beta, tj, conv). One entry per contiguous run of constant edge order.
+    guards (default on, Codex 2026-12-21): the WallPaths2 guards G1 / G2 run on this propagation (every reflection and
+    every evanescent component on these real angles), so a violation raises here as in the other wall parts."""
+    g = wp.guards; wp.guards = guards; wp.debug = True
     try: res = wp._propagate(xw, yw, k, rint, alpha.astype(complex), i)
     finally: wp.guards = g
     out = []
@@ -110,9 +112,9 @@ def pencil_exp(ch, N, T=8., nbr=2500):
         for s0, s1 in zip(st, en):
             seg = g[s0:s1+1]
             if d[s0] < 0: seg = seg[::-1]
-            lev = -nu.astype(float); m = (lev > seg[0]) & (lev <= seg[-1])
+            lev = -nu.astype(float); m = (lev >= seg[0]) & (lev <= seg[-1])     # closed: a root on a sample / end counts
             if not m.any(): continue
-            pos = np.searchsorted(seg, lev[m])                                # seg[pos-1] < lev <= seg[pos]
+            pos = np.maximum(np.searchsorted(seg, lev[m]), 1)                 # seg[pos-1] <= lev <= seg[pos]
             idx = (s0+pos-1) if d[s0] > 0 else (s1-pos)
             Q.append(idx); IM.append(np.full(len(idx), jm)); IV.append(np.flatnonzero(m))
     q = np.concatenate(Q) if Q else np.array([], int); im = np.concatenate(IM) if IM else q; iv = np.concatenate(IV) if IV else q
@@ -124,11 +126,18 @@ def pencil_exp(ch, N, T=8., nbr=2500):
         for _ in range(12):
             f = sth(x, 1)+NU-MU*sbe(x, 1); fp = sth(x, 2)-MU*sbe(x, 2)
             left = (f > 0) == (flo > 0); lo = np.where(left, x, lo); hi = np.where(left, hi, x); flo = np.where(left, f, flo)
-            xn = x-f/np.where(fp != 0, fp, 1.); bad = (xn <= lo) | (xn >= hi) | ~np.isfinite(xn)
-            x = np.where(bad, .5*(lo+hi), xn)
+            xn = x-f/np.where(fp != 0, fp, 1.); bad = (xn < lo) | (xn > hi) | ~np.isfinite(xn)
+            x = np.where(f == 0, x, np.where(bad, .5*(lo+hi), xn))
+        # the same root reached from two monotone pieces (exactly on a shared sample): keep one
+        key = np.round(x/(a[-1]-a[0]+1e-300)*1e12)
+        _, uq = np.unique(np.stack([im, iv, key]), axis=1, return_index=True); uq = np.sort(uq)
+        x, im, iv, MU, NU = x[uq], im[uq], iv[uq], MU[uq], NU[uq]
         xs = x; P2 = sth(x, 2)-MU*sbe(x, 2); Ph = sth(x)+NU*x-MU*sbe(x); w = np.sqrt(2*math.pi/np.abs(P2))
         Full = w*np.exp(1j*np.sign(P2)*math.pi/4)
-        np.add.at(C, (im, iv), pref[im, iv]*Af(x)*np.exp(1j*Ph)*Full); info['n_stationary'] = len(x)
+        # a root exactly on an order-switch end: half the Gaussian (H(0) = 1/2); its Tail there is 0 (sgn(0) = 0)
+        tol = 1e-12*w; half = (swl & (np.abs(x-a[0]) <= tol)) | (swr & (np.abs(x-a[-1]) <= tol))
+        np.add.at(C, (im, iv), np.where(half, .5, 1.)*pref[im, iv]*Af(x)*np.exp(1j*Ph)*Full); info['n_stationary'] = len(x)
+        info['n_on_switch_end'] = int(half.sum())
         dl = np.where(swl, np.inf, (x-a[0])/w); dr = np.where(swr, np.inf, (a[-1]-x)/w)
         info['min_end_distance_widths'] = float(np.minimum(dl, dr).min())
     for e, on, se in ((0, swl, -1.), (1, swr, 1.)):
@@ -136,11 +145,12 @@ def pencil_exp(ch, N, T=8., nbr=2500):
         xe = a[0] if e == 0 else a[-1]; fe = G[0 if e == 0 else -1][:, None]+nu[None, :]   # (mu, nu)
         fpe = (sth(xe, 2)-nu*sbe(xe, 2))[:, None]*np.ones((1, M))
         Pe = sth(xe)+nu[None, :]*xe-nu[:, None]*sbe(xe); ge = complex(Af(xe))
-        val = se*ge*np.exp(1j*Pe)/(1j*fe)                                               # exact leading endpoint terms
+        fz = fe == 0                                                                    # stationary exactly at the end
+        val = np.where(fz, 0., se*ge*np.exp(1j*Pe)/(1j*np.where(fz, 1., fe)))          # exact leading endpoint terms
         x0 = np.full((M, M), np.nan)
         if len(xs):
             order = np.argsort(-np.abs(xs-xe)); x0[im[order], iv[order]] = xs[order]   # nearest interior root wins
-        xe0 = xe-fe/np.where(fpe != 0, fpe, 1e-300); beyond = (xe0-xe)*(1 if e == 1 else -1) > 0
+        xe0 = xe-fe/np.where(fpe != 0, fpe, 1e-300); beyond = ((xe0-xe)*(1 if e == 1 else -1) > 0) & ~fz
         x0 = np.where(np.isnan(x0) & beyond, xe0, x0)
         ok = ~np.isnan(x0)
         if ok.any():
@@ -155,7 +165,8 @@ def pencil_exp(ch, N, T=8., nbr=2500):
                 g0 = Af(xcu); Fu = np.sqrt(2*math.pi/np.abs(P2u))*np.exp(1j*np.sign(P2u)*math.pi/4)
                 Tail = _fresnel_part(P2u, xu, xu, np.full(len(xu), xe))-np.sign(xe-xu)*Fu/2
                 q_e = Ph0+.5*P2u*(xe-xu)**2; fq = P2u*(xe-xu); big = np.abs(tu) > 1e-3
-                kap = np.where(big, (ge*np.exp(1j*Pe[ii, jj])/fe[ii, jj])/np.where(big, g0*np.exp(1j*q_e)/np.where(big, fq, 1.), 1.), 1.)
+                fes = np.where(big, fe[ii, jj], 1.); fqs = np.where(big, fq, 1.)
+                kap = np.where(big, (ge*np.exp(1j*Pe[ii, jj])/fes)/(g0*np.exp(1j*q_e)/fqs), 1.)
                 val[ii, jj] = se*g0*np.exp(1j*Ph0)*Tail*kap; info['n_uniform'] += int(use.sum())
         C += pref*val; info['n_endpoint_terms'] += M*M
     return C, info

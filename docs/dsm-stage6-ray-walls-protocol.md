@@ -910,3 +910,30 @@ Energy fraction beyond 550 µs (and before −20 µs), worst bin over families a
 - corner diffraction;
 - pencil accuracy near critical angles;
 - the A–B rounds (not in this single-B test).
+
+**Part 2 addendum, before any Part 2 check has run (Codex review 22:01): pencil code risks fixed → pencil-stationary-2.**
+- **Problem: a stationary point exactly on a sample, or on an order-switch end.**
+  - The root search used a half-open bracket.
+  - The Newton/bisection safeguard moved off a root that was exactly on a sample.
+  - The endpoint term divided by Φ' = 0.
+- **Test against exact Fresnel integrals.**
+  - Setup: quadratic phase, a run split at a switch. Each half was compared with its exact half-line integral, and the
+    sum with the full Gaussian.
+  - Before the fix:
+    - a root exactly on the switch gave NaN;
+    - roots 1e-12 from the switch gave 1e-6 errors.
+  - After the fix, every case agrees to ≤ 1e-13: exactly on the switch, on an interior sample, ±1e-12, ±0.3 widths
+    and 3 widths away.
+  - Rule now used: a root exactly on a switch end counts half (H(0) = 1/2) and its Tail is 0. Duplicate roots from
+    adjacent monotone pieces are removed.
+- **Regression.** The 48 pencil-vs-exact-image cases (R = identity, 100/300 kHz) are unchanged to every printed digit.
+- **Guards.** The WallPaths2 guards G1/G2 now run on the pencil's chain propagation. Before, they were switched off
+  there.
+  - Full B → B wall parts at 240 kHz: G1 max 1.0000095, G2 max 0.99990, no violation.
+  - The converting part changes by 3.4e-6 (relative); the other parts are unchanged to 3e-14.
+- **Fit cache.**
+  - All 18 P1 mid-band fits were checked: frequency vector = D40_d2_mid1800 table frequencies (difference 0.0), shape
+    (266, 2, 65, 2, 3), finite.
+  - The originals were re-saved in place with the added `_freqs` key; no copies were kept (disclosed).
+  - Independent consistency: R2 in band 2 agrees with the 900 µs result to 2.5e-3. Fits assigned to the wrong
+    frequencies would give O(1).
