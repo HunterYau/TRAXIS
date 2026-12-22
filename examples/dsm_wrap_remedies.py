@@ -46,6 +46,9 @@ def process(Pj, Psj, v, dt, steps, variant, freqs):
     from traxis import dsm_method as dmm
     if variant == 'V0':
         H = cb.H_bins(dt); y, _ = aw.to_time_w(H*Pj, H*Psj, v, dt, steps); return da.bursts_of(y, dt, freqs)
+    if variant == 'V5b':
+        from examples import dsm_causal_band5 as c5
+        c5.check_R(da.BINS); R = c5.R_window(da.BINS); y, _ = aw.to_time_w(R*Pj, R*Psj, v, dt, steps); return c5.direct_b(y, dt, freqs)
     y, _ = aw.to_time_w(Pj, Psj, v, dt, steps)
     if variant == 'V5':
         from examples import dsm_causal_band5 as c5
@@ -59,6 +62,9 @@ def process_self(Psj, dt, steps, variant, freqs):
     t = np.arange(steps)*dt
     if variant == 'V0':
         return da.bursts_of(dmm.synth(cb.H_bins(dt)*Psj, da.BINS, da.PERIOD, t, dt), dt, freqs)
+    if variant == 'V5b':
+        from examples import dsm_causal_band5 as c5
+        return c5.direct_b(dmm.synth(c5.R_window(da.BINS)*Psj, da.BINS, da.PERIOD, t, dt), dt, freqs)
     if variant == 'V5':
         from examples import dsm_causal_band5 as c5
         return c5.method(dmm.synth(Psj, da.BINS, da.PERIOD, t, dt), dt, freqs)
@@ -140,25 +146,25 @@ def budget(txs=('P1', 'P2')):
     return out
 
 
-def r1_b5(tx='P1'):
+def r1_b5(tx='P1', variant='V5'):
     """R1 (registered, scope change): candidate (b) with the P1 rule (h5 after reconstruction), bursts 100-300 kHz."""
     from scipy.ndimage import maximum_filter1d
     from examples import dsm_causal_band5 as c5
-    rh = s6.run(f'healthy_{tx}_map'); dt = rh['dt']; n = len(rh['volt']); t = np.arange(n)*dt; h = c5.h5(dt); tail = {}
+    rh = s6.run(f'healthy_{tx}_map'); dt = rh['dt']; n = len(rh['volt']); t = np.arange(n)*dt; h = c5.h5b(dt) if variant == 'V5b' else c5.h5(dt); tail = {}
     for fc in c5.BURSTS:
         bh = fftconvolve(burst(t, fc), h)[:n]; e = maximum_filter1d(np.abs(bh), int(round(1/fc/dt))); pk = e.max()
         tail[f'{fc/1e3:g}'] = {f'end_{thr:g}_us': float(t[np.nonzero(e >= thr*pk)[0][-1]]*1e6) for thr in (1e-2, 1e-3, 1e-4)}
     print('h5 tail', json.dumps(tail), flush=True)
-    res, Kb = round_metrics(tx, 'V5', freqs=list(c5.BURSTS))
+    res, Kb = round_metrics(tx, variant, freqs=list(c5.BURSTS))
     worst = {fc: max(res[m][fc]['pre_sum'] for m in res) for fc in res['_self']}
-    out = dict(test='R1 (registered 6a58efd): candidate (b) with P1 rule h5 after reconstruction', version=VERSION, filter=c5.VERSION,
+    out = dict(test=f'R1 (registered 6a58efd / f91c01b): candidate (b), {variant}', version=VERSION, filter=c5.VERSION,
                tx=tx, K_base=Kb, h5_tail=tail, per=res, worst=worst, worst_at={fc: max(res, key=lambda m: res[m][fc]['pre_sum']) for fc in worst},
                passed=bool(max(worst.values()) <= 1e-3))
-    i2.jdump(f'wrap_b5_R1_{tx}.json', out); print(json.dumps({k: out[k] for k in ('worst', 'worst_at', 'passed')}), flush=True); return out
+    i2.jdump(f'wrap_b5_R1_{tx}.json' if variant == 'V5' else f'wrap_{variant}_R1_{tx}.json', out); print(json.dumps({k: out[k] for k in ('worst', 'worst_at', 'passed')}), flush=True); return out
 
 
 
-def r5_b5(tx='P1'):
+def r5_b5(tx='P1', variant='V5'):
     """R5 (registered step 3 noise test, scope change): candidate (b) with h5, bursts 100-300 kHz."""
     from examples import dsm_causal_band5 as c5
     T0, _ = da.load_table(); floor = (np.abs(T0) < 1e-11) & (T0 != 0); rx = [m for m in sh.PZT8 if m != tx]
@@ -168,7 +174,7 @@ def r5_b5(tx='P1'):
         rh = A['run']; dt = A['dt']; n = len(rh['volt']); Ps = A['Ps'][:Kb+1].sum(0); out = {}
         for m in rx:
             v = rh['volt'][:, rh['ids'].index(m)]
-            for fc, z in process(A['P'][m][:Kb+1].sum(0), Ps, v, dt, n, 'V5', fr).items(): out[(m, fc)] = z
+            for fc, z in process(A['P'][m][:Kb+1].sum(0), Ps, v, dt, n, variant, fr).items(): out[(m, fc)] = z
         return out
     A0 = i2.assemble2(tx, rx, K=Kb, T=T0); base = signals(A0); per = []
     for seed in (1, 2, 3):
@@ -178,9 +184,9 @@ def r5_b5(tx='P1'):
         kk = max(d, key=d.get); per.append(dict(seed=seed, worst=d[kk], at=kk, median=float(np.median(list(d.values()))), all=d))
         print(tx, seed, d[kk], kk, flush=True)
     worst = max(p['worst'] for p in per)
-    out = dict(test='R5 (registered): noise-floor perturbation, candidate (b) with h5, 100-300 kHz', version=VERSION, tx=tx, K_base=Kb,
+    out = dict(test=f'R5 (registered): noise-floor perturbation, candidate (b) {variant}, 100-300 kHz', version=VERSION, tx=tx, K_base=Kb,
                n_perturbed=int(floor.sum()), per=per, worst=worst, passed=bool(worst <= 1e-3))
-    i2.jdump(f'wrap_b5_R5_{tx}.json', out); print(json.dumps({k: out[k] for k in ('worst', 'passed')}), flush=True); return out
+    i2.jdump(f'wrap_b5_R5_{tx}.json' if variant == 'V5' else f'wrap_{variant}_R5_{tx}.json', out); print(json.dumps({k: out[k] for k in ('worst', 'passed')}), flush=True); return out
 
 
 if __name__ == '__main__':

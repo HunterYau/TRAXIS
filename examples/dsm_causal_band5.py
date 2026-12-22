@@ -49,3 +49,46 @@ def direct_signals(defect_dir, healthy_dir, receivers, freqs=BURSTS):
         x = d['volt'][:n, d['ids'].index(m)]-h['volt'][:n, h['ids'].index(m)]
         for fc, y in direct(x, d['dt'], freqs).items(): out[(m, fc)] = y
     return out, d['dt']
+
+
+# ------------------------------------------------------------------------------------------------------------ amendment P1b
+EDGES_B = (25e3, 60e3, 425e3, 455e3); R_EDGES = (20e3, 25e3, 455e3, 470e3); VERSION_B = 'causal-band5b-1'
+
+
+def W5b(f):
+    lo0, lo1, hi0, hi1 = EDGES_B; f = np.abs(np.asarray(f, float)); w = np.zeros_like(f)
+    w[(f >= lo1) & (f <= hi0)] = 1.
+    m = (f > lo0) & (f < lo1); w[m] = .5*(1-np.cos(np.pi*(f[m]-lo0)/(lo1-lo0)))
+    m = (f > hi0) & (f < hi1); w[m] = .5*(1+np.cos(np.pi*(f[m]-hi0)/(hi1-hi0)))
+    return w
+
+
+def R_window(f):
+    """Method reconstruction window (spectra only); R W5b == W5b exactly."""
+    a, b, c, d = R_EDGES; f = np.asarray(f, float); r = np.ones_like(f)
+    m = f < b; r[m] = np.where(f[m] <= a, 0., .5*(1-np.cos(np.pi*(f[m]-a)/(b-a))))
+    m = f > c; r[m] = np.where(f[m] >= d, 0., .5*(1+np.cos(np.pi*(f[m]-c)/(d-c))))
+    return r
+
+
+@lru_cache(maxsize=4)
+def h5b(dt):
+    from scipy.fft import fft, ifft, next_fast_len
+    N = next_fast_len(8*N_REF); f = np.fft.fftfreq(N, dt); L = np.log(np.maximum(W5b(f), EPS))
+    c = ifft(L).real; w = np.zeros(N); w[0] = 1.; w[1:(N+1)//2] = 2.
+    if N % 2 == 0: w[N//2] = 1.
+    h = ifft(np.exp(fft(c*w))).real[:N_REF]; lag = np.arange(N_REF)*dt; a, b = TAPER
+    tap = np.where(lag < a, 1., np.where(lag > b, 0., .5*(1+np.cos(np.pi*(lag-a)/(b-a)))))
+    out = h*tap; out.setflags(write=False); return out
+
+
+def direct_b(x, dt, freqs=BURSTS):
+    from examples.dataset_step2_axisym import bursts
+    n = len(x); h = h5b(dt)
+    return {fc: fftconvolve(b, h)[:n] for fc, b in bursts(np.asarray(x, float), dt, list(freqs)).items()}
+
+
+def check_R(bins):
+    d = float(np.abs(R_window(bins)*W5b(bins)-W5b(bins)).max())
+    if d != 0.: raise AssertionError(f'R W5b != W5b on the bins: {d}')
+    return d

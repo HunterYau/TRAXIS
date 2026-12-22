@@ -533,3 +533,57 @@ started.
 - **Method route:** R × raw spectra, then the periodic synthesis on the record, then the burst, then linear h5b.
 - **Direct route:** burst, then h5b.
 - **Candidate (b-P1b):** checked with R1, then R5, then R3 and R4, all as registered. The limits are unchanged.
+
+### Candidate (b-P1b): R1 FAILS (`wrap_V5b_R1_P1.json`); R5 on (b) with h5 PASSES (`wrap_b5_R5_P1.json`)
+- **R1 (b-P1b):**
+  - Worst 5.9e-3 at 100 kHz (P7); 1.6–2.8e-3 at 150–300 kHz (P8).
+  - The main term now passes everywhere: ≤ 4.7e-4. The amendment removed the start transient.
+  - All of the failure is in the interaction rounds. At P7 100 kHz, the in-window content of rounds 2–6 is entirely
+    pre-arrival, i.e. wrapped.
+- **R5 (b with h5):** worst 6.3e-4 (P8, 100 kHz), PASS. R5 for b-P1b is running.
+
+### Remedy (c), causal exclusion: cannot pass R1 (evaluated on the b-P1b per-round data; no code change)
+- **Valid round exclusion:**
+  - The tightest valid exclusion of whole rounds is every round whose earliest possible arrival (S0 bound, rim to rim) is
+    after 400 µs. K goes from 13 to 11, and R1 is unchanged: 5.9e-3 at 100 kHz.
+  - At P7, rounds 2–11 have earliest arrivals of 142–393 µs, so they can't be excluded. The wrapped content is the late
+    tail of rounds whose early content is genuinely in the window.
+- **Path exclusion by wave type:** paths whose hops are all A0 or SH0 (≥ 48 µs per hop) are excludable only for j ≥ 7.
+  Those rounds hold ≤ 1e-4.
+- **Invalid comparison, for scale only:** keeping only rounds 0–2 still fails (1.3–1.4e-3). Rounds 0–1 alone give
+  ≤ 1.0e-3.
+- **Verdict:** (c) cannot pass. Next is (d).
+
+### Remedy (d): exponential window on the interaction rounds (design registered before any code or run)
+**Scope:**
+- Rounds j ≥ 1 only. The main term and the self term's round 0 keep the b-P1b route, which passes R1 for the main term.
+- No complex-frequency tables, no new simulations.
+- Every factor is evaluated on the real bins, then damped through its own time response.
+
+**Factorisation (per bin, per pairing part):**
+- Round j = E_out · L^j · β0, where:
+  - β0_s = S T a_s;
+  - L_rs = S T G_rs S^-1 (balanced coordinates, step 1);
+  - E_out = CW g / S.
+- This factorisation is exact (S cancels). The self term uses the same with g_a.
+
+**Per factor:**
+1. Multiply by R (the reconstruction window). R^k · W5b = W5b, so this is exact for the final result.
+2. Synthesise on the 900 µs grid (1800 points, 0.5 µs) over the time window [−150, 750) µs.
+3. Multiply by e^(−σt).
+4. Take the rfft back at the bins.
+5. Guard: the factor's content in the first and last 50 µs of its window must be ≤ 1e-4 of its peak (every factor
+   entry with a peak ≥ 1e-6 of the factor's largest entry). Otherwise the candidate is invalid as built.
+
+**Round assembly and reconstruction:**
+- Rounds are assembled per bin from the damped factors (the same iteration as assemble2).
+- Their sum is synthesised on the record grid and multiplied by e^(+σt).
+- It is then added to the b-P1b main-term reconstruction, followed by the burst and h5b.
+
+**Damping:** σ = 5.0e3 /s (e^(−900σ) = 1.1e-2; the amplification at 400 µs is 7.4).
+
+**Checks:**
+- R1, then R5, then R4, then R3, as registered.
+- **Extra registered check D1 (damping insensitivity):** σ = 4.0e3 /s against 5.0e3 /s must agree to ≤ 1e-3 relative L2
+  over 0–400 µs for every receiver and burst.
+- **R2** (1800 µs reference) needs new table mid-bin solves. It runs only with the user's approval.
