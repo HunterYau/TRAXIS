@@ -338,3 +338,11 @@ separately and never deducted from or added to the limits.
 - **To record:** where our implementation differs from the papers and why; whether the papers treat corner diffraction;
   the accuracy they report.
 - **Paths:** keep only paths that arrive inside the window.
+
+### Step 3 result: FAIL (`part1_step3_noise.json`)
+- **Scope:** 46 079 of 127 260 table entries were perturbed (those with |T| < 1e-11).
+- **Result:** the worst extra waveform difference is 7.2e-3 (P1, seed 2). Every seed and both transmitters have their
+  worst at receiver P8, 50 kHz (2.7–7.2e-3). The medians are 1.7–2.7e-6. The limit was 1e-3.
+- **Interpretation:** the sensitivity sits where the step 2 wrap is largest: 50 kHz, many rounds. The registered fallback
+  (per-wave order limits) was not tried. It would not touch the wrap, which is what step 2 found, and the user's decision
+  on the period comes first.
