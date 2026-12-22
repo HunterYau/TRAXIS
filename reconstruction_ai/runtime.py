@@ -24,8 +24,8 @@ def configure_runtime(config,model_config):
         if not torch.cuda.is_available():raise RuntimeError("CUDA requested but this AI environment has no usable CUDA device")
         if config.amp and config.amp_dtype=="bfloat16" and not torch.cuda.is_bf16_supported():
             raise RuntimeError("BF16 requested but the selected CUDA allocation does not support it")
-        if config.determinism=="strict" and model_config.architecture=="accuracy":
-            raise ValueError("strict CUDA accuracy training is unsupported: grid_sample/interpolation/attention backward can be nondeterministic; choose recorded determinism=warn or off, or strict CPU")
+        if config.determinism=="strict" and (model_config.architecture=="accuracy" or config.stage!="ssl"):
+            raise ValueError("strict CUDA training is unsupported for either map model: pooling/grid_sample/interpolation/attention backward can be nondeterministic; choose recorded determinism=warn or off, or strict CPU")
         os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG",":4096:8")
         torch.backends.cudnn.benchmark=False
         torch.backends.cudnn.deterministic=config.determinism!="off"

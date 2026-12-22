@@ -28,7 +28,7 @@ def main():
             source_checks.append({"path":row["path"],"unchanged":sha(row["path"])==row["sha256"]})
     files=[]
     for file in sorted(root.rglob("*")):
-        if not file.is_file() or any(p in file.parts for p in (".env","runs","__pycache__")) or file.is_relative_to(out):
+        if not file.is_file() or any(p in file.parts for p in (".env",".env-gpu","runs","__pycache__")) or file.is_relative_to(out):
             continue
         files.append({"path":file.relative_to(ROOT).as_posix(),"sha256":sha(file),"bytes":file.stat().st_size})
     report={"branch":git("branch","--show-current").decode().strip(),"base":protected["base"],

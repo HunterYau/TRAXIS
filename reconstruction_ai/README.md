@@ -125,6 +125,17 @@ Details and measured before/after numbers: [FIXES_REPORT.md](FIXES_REPORT.md). D
 python -B -m reconstruction_ai memorize-check --manifest path/to/manifest.json --checkpoint reconstruction_ai/runs/memorize/last.pt --output reconstruction_ai/runs/memorize-check
 ```
 
+## Local GPU environment
+
+`.env-gpu` holds only the CUDA build of PyTorch and reads the other packages from the shared environment. `.env` stays CPU-only. To recreate it, make a venv without pip, install the official `torch==2.15.0+cu132` wheel into it with `--no-deps`, and only then add the same `readonly-existing-packages.pth` file that `.env` has. In that order pip never sees the shared CPU copy.
+
+```powershell
+# Cost only, random signals. Refuses to start if another program is using the GPU.
+& ./reconstruction_ai/.env-gpu/Scripts/python.exe -B -m reconstruction_ai.gpu_costs --config reconstruction_ai/configs/learning-test-gpu-accuracy.json --output reconstruction_ai/runs/gpu-costs-new
+```
+
+On the GPU use `determinism: "warn"`, not "strict". On a 16 GB computer keep float32, because mixed precision needs more RAM.
+
 ## Phase 2 usage
 
 See [PHASE2_REPORT.md](PHASE2_REPORT.md) for physics assumptions, metadata examples, symmetry eligibility, multi-fidelity protocols, public conversion, active-learning limitations and measured checks. Set model `physics_mode` to `none`/`das`/`rapid`/`both`; default `physics_missing: error` requires legitimate baselines and documented propagation metadata. `configs/physics-example.json` is intentionally incomplete and cannot substitute for calibration. Training `symmetry` requires explicit invariant-material/boundary/transducer declarations and a valid sensor permutation. Set `domains` and `balance_domains` only after auditing `fidelity` metadata; full-model transfer requires compatible genuine material loss and the same observable. Encoder-only source comparisons remain separate.

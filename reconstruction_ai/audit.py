@@ -43,7 +43,7 @@ def check(before):
     outside = sorted(p for p in names if not p.startswith("reconstruction_ai/"))
     imports = []
     for p in (ROOT / "reconstruction_ai").rglob("*.py"):
-        if any(x in p.parts for x in (".env", "runs", "data")):
+        if any(x in p.parts for x in (".env", ".env-gpu", "runs", "data")):
             continue
         import ast
         for node in ast.walk(ast.parse(p.read_text(encoding="utf-8"))):

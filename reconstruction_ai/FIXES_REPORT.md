@@ -1,13 +1,15 @@
 # Fixes report, Part 1
 
 Date: 2026-12-21. Branch: `research/ai-reconstruction-v2`, starting from `b4965ab`.
-Commits: `5645f17` (Commit B, fixes 4-7), `d736fdc` (Commit C, fixes 8-9), `aee4dab` (first version of this report), and a follow-up commit that adds the accuracy-model outline option.
+Commits: `5645f17` (Commit B, fixes 4-7), `d736fdc` (Commit C, fixes 8-9), `aee4dab` (first version of this report), `9ad5d0b` (accuracy-model outline option), and a final commit with the GPU setup.
 
 ## 1. Summary
 
 Fixes 4-9 are in place and tested. The original behavior is still the default: with default settings, six test configurations gave exactly the same weights and losses as `b4965ab`. Your four main configs now turn the new behavior on, except the accuracy model's outline option, which stays off.
 
 **Most important thing to know:** these results show that the code does what it should. They do not show that the AI can find real defects. No simulated plate or real scan was used, only tiny made-up fixtures with random signals.
+
+The GPU is also ready. The full learning test should take **about 1 hour** on your RTX 3060 Ti, inside the 2-hour limit (section 9).
 
 Two findings affect Part 2:
 
@@ -108,10 +110,11 @@ This is a small check with two seeds, so treat it as a hint. Fixture defects cov
 
 | | Count |
 |---|---|
-| Total | 144 (110 earlier, 34 new) |
-| Passed | 142 |
+| Total | 149 (110 earlier, 39 new) |
+| Passed on the CPU | 144 |
+| Skipped on the CPU | 5, because they need the GPU |
+| Those 5 on the GPU | all passed |
 | Failed | 0 |
-| Skipped | 2, both need a CUDA (GPU) version of PyTorch |
 
 - The first full run had one failure, and it was my mistake: a new check stopped a minimal old-format checkpoint from loading. I fixed it and reran every test file.
 - Two new tests also failed at first because of a wrong fixture size in the tests.
@@ -120,7 +123,7 @@ This is a small check with two seeds, so treat it as a hint. Fixture defects cov
 
 ## 4. What ran
 
-Everything ran on the CPU during the evening of 2026-12-21. There were no heavy jobs, so there was no waiting and the 3-minute idle check was not needed. Before the largest batch, 6.9 GB of RAM was free, CPU was at 22% and GPU at 11%.
+Everything in this table ran on the CPU during the evening of 2026-12-21. There were no heavy jobs, so the 3-minute idle check was not needed. GPU work is listed in section 9. Before the largest batch, 6.9 GB of RAM was free, CPU was at 22% and GPU at 11%.
 
 | Work | Time |
 |---|---|
@@ -129,14 +132,14 @@ Everything ran on the CPU during the evening of 2026-12-21. There were no heavy 
 | Full-plate outline comparison | about 95 s |
 | Learning-speed comparison | about 60 s per run, four at once |
 
-No simulation, cloud job, GPU work or package install was done. The simulation worktree was not accessed.
+No simulation or cloud job was run. The simulation worktree was not accessed.
 
 ## 5. What this does not prove
 
 - That either model can learn from real or simulated waves, or how accurate it would be.
 - That the new losses give better results after full training. The center and outline tables show the best possible answer for each loss, not a trained network.
-- Exact resume on a GPU. It was tested only on the CPU.
-- Speed or memory use with full-length signals.
+- Exact resume on the GPU for long runs. It was exact in short tests of 4 updates.
+- Speed or memory use with full-length (65,537-sample) signals. GPU costs were measured with 1,750 samples.
 
 Also note: a run started with older code cannot be resumed exactly with this code, because the existing rule requires identical source files. Old checkpoints still work for evaluation and transfer.
 
@@ -182,7 +185,7 @@ A second baseline seed had not passed at 379 updates. It was stopped because fre
 Nothing has been run yet, because it needs the two real plates. These commands make two configs that differ only in this option, with physics maps and ROI off, and then compare the results:
 
 ```powershell
-python -B -m reconstruction_ai outline-pair --config reconstruction_ai/configs/accuracy-target.json --samples PLATE_A PLATE_B --updates 1000 --output reconstruction_ai/runs/outline-pair
+python -B -m reconstruction_ai outline-pair --config reconstruction_ai/configs/learning-test-gpu-accuracy.json --samples PLATE_A PLATE_B --updates 1000 --output reconstruction_ai/runs/outline-pair
 # Train each config, then run memorize-check on each last.pt. Then:
 python -B -m reconstruction_ai outline-compare --off reconstruction_ai/runs/check-off/memorization-results.json --on reconstruction_ai/runs/check-on/memorization-results.json --output reconstruction_ai/runs/outline-comparison
 ```
@@ -196,3 +199,63 @@ The table shows diameter error, Dice, misses and too-shallow defects, plus false
 3. If the option gives better outlines without more misses, turn it on in the accuracy configs.
 4. Choose the center threshold on validation plates once a model is trained.
 5. Tune the 4 mm center width only if center errors turn out to matter.
+
+## 9. GPU setup and cost
+
+**Card:** RTX 3060 Ti, 8 GB. GPU work ran from 9:07 to 9:16 PM on 2026-12-21. I waited from about 8:50 to 9:06 PM because a simulator job was using the GPU. A watchdog checked every few seconds and could stop only my own process.
+
+### Installation
+
+- PyTorch 2.15.0 for CUDA 13.2 is in its own folder, `reconstruction_ai/.env-gpu` (3 GB, not committed). The download's checksum matched the official one.
+- The CPU version in `.env` still works. The simulator's environment, shared packages and drivers were not changed.
+- The disk is nearly full: about 11 GB is left. Three learning runs could write about 1.5 GB of checkpoints.
+
+### Save and resume on the GPU
+
+- Both models were stopped mid-run by the time limit, saved and resumed. The final weights matched an uninterrupted run exactly (difference 0).
+- A model saved on the GPU also loads and scores on the CPU.
+- "Strict" repeatability cannot be used for either model on the GPU, because one or more operations have no strictly repeatable version. Training now refuses it with a clear message. The configs use `determinism: "warn"`.
+
+### Cost of one forward and backward pass
+
+Random signals, 1,750 samples, normal precision (float32), 256-pixel labels. This measures cost only, not accuracy.
+
+| Records | Baseline: time | Baseline: VRAM | Accuracy: time | Accuracy: VRAM |
+|---|---|---|---|---|
+| 10 | 0.02 s | 0.05 GB | 0.14 s | 0.6 GB |
+| 50 | 0.02 s | 0.05 GB | 0.27 s | 0.8 GB |
+| 100 | 0.05 s | 0.07 GB | 0.47 s | 1.0 GB |
+| 280 | 0.10 s | 0.14 GB | 1.24 s | 2.0 GB |
+
+- Peak RAM was about 1.8 GB for the baseline and 2.0 GB for the accuracy model. Your 15% limit is about 2.4 GB.
+- At least 5 GB of VRAM stayed free in this table, so nothing had to be stopped for memory.
+- The accuracy model was measured with physics maps and ROI off, as in the learning test.
+
+Speed settings for the accuracy model at 280 records:
+
+| Setting | Time | VRAM | Peak RAM |
+|---|---|---|---|
+| Groups of 4 records (main configs) | 1.24 s | 2.0 GB | 2.0 GB |
+| **Groups of 28 records (chosen)** | **0.42 s** | **2.0 GB** | **2.0 GB** |
+| Groups of 28, mixed precision | 0.35 s | 1.5 GB | 2.2 GB |
+| Groups of 28, ROI on | 0.72 s | 3.4 GB | 2.0 GB |
+
+Do not use mixed precision for now. In a training test it went just over the 15% RAM limit, and it saves little time.
+
+### Time for the full learning test
+
+I ran the two new configs for 4 updates on two random plates with 280 records each. This was only to confirm that they fit.
+
+| Run | Time per update | Updates | Estimated time | Peak RAM |
+|---|---|---|---|---|
+| Baseline | 0.29 s | 3,000 | 15 min | 1.9 GB |
+| Accuracy, outline option off | 1.24 s | 1,000 | 21 min | 2.2 GB |
+| Accuracy, outline option on | 1.24 s (assumed the same) | 1,000 | 21 min | 2.2 GB |
+| **Total** | | | **about 57 min, plus a few minutes for checks** | |
+
+- The configs are `configs/learning-test-gpu-baseline.json` and `configs/learning-test-gpu-accuracy.json`. Replace `PLATE_A` and `PLATE_B` with the real plate names. They refuse to run until you do.
+- Each run stops and saves itself after 40 minutes, so three runs cannot pass 2 hours.
+- There is room to roughly double the updates if the loss is still falling.
+- **What could change this:** the number of updates is the weakest part of the estimate. Fix 1 may also change the network's frequency settings or the signal length, so measure again after it. Other programs on the GPU would slow it down.
+
+Raw numbers: `evidence/gpu-costs-2026-12-21.json`. Tool: `gpu_costs.py`.

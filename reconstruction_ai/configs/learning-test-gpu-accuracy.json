@@ -1,0 +1,60 @@
+{
+  "model": {
+    "architecture": "accuracy",
+    "accuracy_version": 2,
+    "output_size": 256,
+    "accuracy_width": 44,
+    "accuracy_embedding": 128,
+    "accuracy_tokens": 64,
+    "accuracy_local_tokens": 128,
+    "accuracy_patch": 16,
+    "accuracy_ffts": [
+      128,
+      512,
+      4096
+    ],
+    "accuracy_record_chunk": 28,
+    "accuracy_checkpoint": true,
+    "accuracy_travel_time": true,
+    "physics_bias_cap": 0.5,
+    "physics_dropout": 0.25,
+    "roi_min_separation_mm": 5.0,
+    "heads": 4,
+    "dropout": 0.1,
+    "roi_count": 0,
+    "roi_size": 64,
+    "roi_extent": 0.2,
+    "roi_threshold": 0.3,
+    "physics_mode": "none",
+    "physics_missing": "error",
+    "accuracy_checkpoint_min_samples": 4096
+  },
+  "training": {
+    "mode": "memorization",
+    "stage": "target",
+    "center_loss": "gaussian_focal",
+    "center_sigma_mm": 4.0,
+    "separation_training": false,
+    "max_steps": 1000,
+    "seed": 2026,
+    "lr": 0.0002,
+    "weight_decay": 0.001,
+    "validation_interval": 100,
+    "patience": 1000,
+    "max_seconds": 2400,
+    "max_rss_mib": 2400,
+    "min_free_ram_mib": 3072,
+    "device": "cuda",
+    "host_cache_mib": 64,
+    "target_cache_mib": 16,
+    "checkpoint_interval": 500,
+    "memorize_samples": [
+      "PLATE_A",
+      "PLATE_B"
+    ],
+    "determinism": "warn",
+    "cpu_threads": 1,
+    "min_free_cuda_mib": 1024,
+    "max_cuda_allocated_mib": 4000
+  }
+}

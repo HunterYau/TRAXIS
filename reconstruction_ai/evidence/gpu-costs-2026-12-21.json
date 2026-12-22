@@ -1,0 +1,420 @@
+{
+ "scope": "RTX 3060 Ti, random signals, cost only, no accuracy meaning",
+ "cases": [
+  {
+   "case": "acc-10",
+   "scope": "random signals; cost only; no weight updates; not accuracy",
+   "model": "accuracy-target",
+   "precision": "float32",
+   "samples": 1750,
+   "device": "NVIDIA GeForce RTX 3060 Ti",
+   "torch": "2.15.0+cu132",
+   "parameters": 4770897,
+   "model_overrides": {
+    "roi_count": 0,
+    "physics_mode": "none"
+   },
+   "rows": [
+    {
+     "records": 10,
+     "first_pass_s": 0.8978719000006095,
+     "forward_backward_s": 0.1362251000100514,
+     "loading_s": 0.007458899999619462,
+     "finite": true,
+     "peak_vram_allocated_mib": 488.474609375,
+     "peak_vram_reserved_mib": 594.0,
+     "lowest_free_vram_mib": 6490.0,
+     "peak_process_ram_mib": 1864.69921875,
+     "process_commit_mib": 3311.6328125,
+     "lowest_free_ram_mib": 6687.453125
+    }
+   ],
+   "stopped": null
+  },
+  {
+   "case": "acc-fp32",
+   "scope": "random signals; cost only; no weight updates; not accuracy",
+   "model": "accuracy-target",
+   "precision": "float32",
+   "samples": 1750,
+   "device": "NVIDIA GeForce RTX 3060 Ti",
+   "torch": "2.15.0+cu132",
+   "parameters": 4770897,
+   "model_overrides": {
+    "roi_count": 0,
+    "physics_mode": "none"
+   },
+   "rows": [
+    {
+     "records": 10,
+     "first_pass_s": 0.7706816999998409,
+     "forward_backward_s": 0.13974210000014864,
+     "loading_s": 0.0074619000079110265,
+     "finite": true,
+     "peak_vram_allocated_mib": 488.474609375,
+     "peak_vram_reserved_mib": 594.0,
+     "lowest_free_vram_mib": 6490.0,
+     "peak_process_ram_mib": 1856.33203125,
+     "process_commit_mib": 3313.0625,
+     "lowest_free_ram_mib": 6414.23828125
+    },
+    {
+     "records": 50,
+     "first_pass_s": 0.31301080000412185,
+     "forward_backward_s": 0.2719533999916166,
+     "loading_s": 0.02164830001129303,
+     "finite": true,
+     "peak_vram_allocated_mib": 681.416015625,
+     "peak_vram_reserved_mib": 798.0,
+     "lowest_free_vram_mib": 6286.0,
+     "peak_process_ram_mib": 1862.1953125,
+     "process_commit_mib": 3537.73046875,
+     "lowest_free_ram_mib": 6398.21875
+    },
+    {
+     "records": 100,
+     "first_pass_s": 0.5506681999977445,
+     "forward_backward_s": 0.4685553000017535,
+     "loading_s": 0.04036870000709314,
+     "finite": true,
+     "peak_vram_allocated_mib": 927.63623046875,
+     "peak_vram_reserved_mib": 1054.0,
+     "lowest_free_vram_mib": 6030.0,
+     "peak_process_ram_mib": 1866.05078125,
+     "process_commit_mib": 3787.4296875,
+     "lowest_free_ram_mib": 6372.18359375
+    },
+    {
+     "records": 280,
+     "first_pass_s": 1.3542403000028571,
+     "forward_backward_s": 1.2424533000012161,
+     "loading_s": 0.10022819999721833,
+     "finite": true,
+     "peak_vram_allocated_mib": 1815.49462890625,
+     "peak_vram_reserved_mib": 2042.0,
+     "lowest_free_vram_mib": 5042.0,
+     "peak_process_ram_mib": 1869.55859375,
+     "process_commit_mib": 4779.53125,
+     "lowest_free_ram_mib": 6322.6640625
+    }
+   ],
+   "stopped": null
+  },
+  {
+   "case": "base-10",
+   "scope": "random signals; cost only; no weight updates; not accuracy",
+   "model": "future-target",
+   "precision": "float32",
+   "samples": 1750,
+   "device": "NVIDIA GeForce RTX 3060 Ti",
+   "torch": "2.15.0+cu132",
+   "parameters": 118485,
+   "model_overrides": {},
+   "rows": [
+    {
+     "records": 10,
+     "first_pass_s": 1.037749499999336,
+     "forward_backward_s": 0.014994700002716854,
+     "loading_s": 0.007454799997503869,
+     "finite": true,
+     "peak_vram_allocated_mib": 25.150390625,
+     "peak_vram_reserved_mib": 46.0,
+     "lowest_free_vram_mib": 7050.0,
+     "peak_process_ram_mib": 1664.71875,
+     "process_commit_mib": 2528.66015625,
+     "lowest_free_ram_mib": 6973.79296875
+    }
+   ],
+   "stopped": null
+  },
+  {
+   "case": "base-fp32",
+   "scope": "random signals; cost only; no weight updates; not accuracy",
+   "model": "future-target",
+   "precision": "float32",
+   "samples": 1750,
+   "device": "NVIDIA GeForce RTX 3060 Ti",
+   "torch": "2.15.0+cu132",
+   "parameters": 118485,
+   "model_overrides": {},
+   "rows": [
+    {
+     "records": 10,
+     "first_pass_s": 1.0219291000103112,
+     "forward_backward_s": 0.017401000004610978,
+     "loading_s": 0.007280999998329207,
+     "finite": true,
+     "peak_vram_allocated_mib": 25.150390625,
+     "peak_vram_reserved_mib": 46.0,
+     "lowest_free_vram_mib": 7050.0,
+     "peak_process_ram_mib": 1668.95703125,
+     "process_commit_mib": 2532.3828125,
+     "lowest_free_ram_mib": 6739.8671875
+    },
+    {
+     "records": 50,
+     "first_pass_s": 0.021054800003184937,
+     "forward_backward_s": 0.01696490000176709,
+     "loading_s": 0.021028300005127676,
+     "finite": true,
+     "peak_vram_allocated_mib": 37.57373046875,
+     "peak_vram_reserved_mib": 50.0,
+     "lowest_free_vram_mib": 7046.0,
+     "peak_process_ram_mib": 1672.88671875,
+     "process_commit_mib": 2550.09765625,
+     "lowest_free_ram_mib": 6721.89453125
+    },
+    {
+     "records": 100,
+     "first_pass_s": 0.05457670000032522,
+     "forward_backward_s": 0.04918429999088403,
+     "loading_s": 0.038935899996431544,
+     "finite": true,
+     "peak_vram_allocated_mib": 53.10009765625,
+     "peak_vram_reserved_mib": 68.0,
+     "lowest_free_vram_mib": 7028.0,
+     "peak_process_ram_mib": 1679.18359375,
+     "process_commit_mib": 2580.0859375,
+     "lowest_free_ram_mib": 6699.12109375
+    },
+    {
+     "records": 280,
+     "first_pass_s": 0.11699690000386909,
+     "forward_backward_s": 0.09938159999728668,
+     "loading_s": 0.10270289999607485,
+     "finite": true,
+     "peak_vram_allocated_mib": 109.01904296875,
+     "peak_vram_reserved_mib": 144.0,
+     "lowest_free_vram_mib": 6952.0,
+     "peak_process_ram_mib": 1689.953125,
+     "process_commit_mib": 2684.1640625,
+     "lowest_free_ram_mib": 6672.671875
+    }
+   ],
+   "stopped": null
+  },
+  {
+   "case": "chunk28-bfloat16",
+   "scope": "random signals; cost only; no weight updates; not accuracy",
+   "model": "accuracy-target",
+   "precision": "bfloat16",
+   "samples": 1750,
+   "device": "NVIDIA GeForce RTX 3060 Ti",
+   "torch": "2.15.0+cu132",
+   "parameters": 4770897,
+   "model_overrides": {
+    "roi_count": 0,
+    "physics_mode": "none",
+    "accuracy_record_chunk": 28
+   },
+   "rows": [
+    {
+     "records": 100,
+     "first_pass_s": 1.2143795000010869,
+     "forward_backward_s": 0.17790350000723265,
+     "loading_s": 0.041438900007051416,
+     "finite": true,
+     "peak_vram_allocated_mib": 814.89111328125,
+     "peak_vram_reserved_mib": 860.0,
+     "lowest_free_vram_mib": 6216.0,
+     "peak_process_ram_mib": 2145.203125,
+     "process_commit_mib": 3926.75,
+     "lowest_free_ram_mib": 6675.65625
+    },
+    {
+     "records": 280,
+     "first_pass_s": 0.37846920000447426,
+     "forward_backward_s": 0.3468653000018094,
+     "loading_s": 0.1063943999906769,
+     "finite": true,
+     "peak_vram_allocated_mib": 1538.21923828125,
+     "peak_vram_reserved_mib": 1584.0,
+     "lowest_free_vram_mib": 5492.0,
+     "peak_process_ram_mib": 2148.24609375,
+     "process_commit_mib": 4648.9609375,
+     "lowest_free_ram_mib": 6638.46875
+    }
+   ],
+   "stopped": null
+  },
+  {
+   "case": "chunk28-float32",
+   "scope": "random signals; cost only; no weight updates; not accuracy",
+   "model": "accuracy-target",
+   "precision": "float32",
+   "samples": 1750,
+   "device": "NVIDIA GeForce RTX 3060 Ti",
+   "torch": "2.15.0+cu132",
+   "parameters": 4770897,
+   "model_overrides": {
+    "roi_count": 0,
+    "physics_mode": "none",
+    "accuracy_record_chunk": 28
+   },
+   "rows": [
+    {
+     "records": 100,
+     "first_pass_s": 0.9482580999901984,
+     "forward_backward_s": 0.19014219999371562,
+     "loading_s": 0.04236909998871852,
+     "finite": true,
+     "peak_vram_allocated_mib": 932.98681640625,
+     "peak_vram_reserved_mib": 1062.0,
+     "lowest_free_vram_mib": 6020.0,
+     "peak_process_ram_mib": 1874.31640625,
+     "process_commit_mib": 3795.8984375,
+     "lowest_free_ram_mib": 6966.4921875
+    },
+    {
+     "records": 280,
+     "first_pass_s": 0.4612136000068858,
+     "forward_backward_s": 0.4239944999862928,
+     "loading_s": 0.10308749999967404,
+     "finite": true,
+     "peak_vram_allocated_mib": 1830.50830078125,
+     "peak_vram_reserved_mib": 2038.0,
+     "lowest_free_vram_mib": 5044.0,
+     "peak_process_ram_mib": 1877.4609375,
+     "process_commit_mib": 4774.4609375,
+     "lowest_free_ram_mib": 6905.70703125
+    }
+   ],
+   "stopped": null
+  },
+  {
+   "case": "chunk4-bfloat16",
+   "scope": "random signals; cost only; no weight updates; not accuracy",
+   "model": "accuracy-target",
+   "precision": "bfloat16",
+   "samples": 1750,
+   "device": "NVIDIA GeForce RTX 3060 Ti",
+   "torch": "2.15.0+cu132",
+   "parameters": 4770897,
+   "model_overrides": {
+    "roi_count": 0,
+    "physics_mode": "none"
+   },
+   "rows": [
+    {
+     "records": 100,
+     "first_pass_s": 1.617502399996738,
+     "forward_backward_s": 0.541013500012923,
+     "loading_s": 0.040533700012019835,
+     "finite": true,
+     "peak_vram_allocated_mib": 810.7373046875,
+     "peak_vram_reserved_mib": 846.0,
+     "lowest_free_vram_mib": 6232.0,
+     "peak_process_ram_mib": 2145.16015625,
+     "process_commit_mib": 3907.64453125,
+     "lowest_free_ram_mib": 5875.3671875
+    },
+    {
+     "records": 280,
+     "first_pass_s": 1.4371308999980101,
+     "forward_backward_s": 1.3864090999995824,
+     "loading_s": 0.10597660001076292,
+     "finite": true,
+     "peak_vram_allocated_mib": 1521.47705078125,
+     "peak_vram_reserved_mib": 1572.0,
+     "lowest_free_vram_mib": 5506.0,
+     "peak_process_ram_mib": 2150.359375,
+     "process_commit_mib": 4639.87109375,
+     "lowest_free_ram_mib": 6030.07421875
+    }
+   ],
+   "stopped": null
+  },
+  {
+   "case": "chunk70-float32",
+   "scope": "random signals; cost only; no weight updates; not accuracy",
+   "model": "accuracy-target",
+   "precision": "float32",
+   "samples": 1750,
+   "device": "NVIDIA GeForce RTX 3060 Ti",
+   "torch": "2.15.0+cu132",
+   "parameters": 4770897,
+   "model_overrides": {
+    "roi_count": 0,
+    "physics_mode": "none",
+    "accuracy_record_chunk": 70
+   },
+   "rows": [
+    {
+     "records": 100,
+     "first_pass_s": 0.8839035999990301,
+     "forward_backward_s": 0.17664130000048317,
+     "loading_s": 0.042108500012545846,
+     "finite": true,
+     "peak_vram_allocated_mib": 934.8564453125,
+     "peak_vram_reserved_mib": 1054.0,
+     "lowest_free_vram_mib": 6028.0,
+     "peak_process_ram_mib": 1877.52734375,
+     "process_commit_mib": 3791.6328125,
+     "lowest_free_ram_mib": 6879.34375
+    }
+   ],
+   "stopped": "another program started using the GPU: {11040: {'name': 'taskhostw.exe', 'vram_mib': 1.66796875, 'load_percent': 0.0}}"
+  },
+  {
+   "case": "roi4-float32",
+   "scope": "random signals; cost only; no weight updates; not accuracy",
+   "model": "accuracy-target",
+   "precision": "float32",
+   "samples": 1750,
+   "device": "NVIDIA GeForce RTX 3060 Ti",
+   "torch": "2.15.0+cu132",
+   "parameters": 4770897,
+   "model_overrides": {
+    "roi_count": 4,
+    "physics_mode": "none",
+    "accuracy_record_chunk": 28
+   },
+   "rows": [
+    {
+     "records": 100,
+     "first_pass_s": 0.9959652999968966,
+     "forward_backward_s": 0.30240970000158995,
+     "loading_s": 0.04011719999834895,
+     "finite": true,
+     "peak_vram_allocated_mib": 1356.6708984375,
+     "peak_vram_reserved_mib": 1654.0,
+     "lowest_free_vram_mib": 5428.0,
+     "peak_process_ram_mib": 1875.87890625,
+     "process_commit_mib": 4392.24609375,
+     "lowest_free_ram_mib": 6968.63671875
+    },
+    {
+     "records": 280,
+     "first_pass_s": 0.7582339999935357,
+     "forward_backward_s": 0.7167741999874124,
+     "loading_s": 0.10589770000660792,
+     "finite": true,
+     "peak_vram_allocated_mib": 2951.7568359375,
+     "peak_vram_reserved_mib": 3522.0,
+     "lowest_free_vram_mib": 3560.0,
+     "peak_process_ram_mib": 1886.18359375,
+     "process_commit_mib": 6271.5,
+     "lowest_free_ram_mib": 6926.7265625
+    }
+   ],
+   "stopped": null
+  }
+ ],
+ "dry_run_seconds_per_update": {
+  "baseline": [
+   0.292,
+   0.288,
+   0.283
+  ],
+  "accuracy": [
+   1.241,
+   1.24,
+   1.25
+  ]
+ },
+ "dry_run_peak_process_ram_mib": {
+  "baseline": 1944,
+  "accuracy": 2175
+ },
+ "dry_run_records_per_plate": 280
+}

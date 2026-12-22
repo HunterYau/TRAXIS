@@ -27,6 +27,12 @@ REAL_LOSS=training.forward_loss
 
 
 class Fixture(unittest.TestCase):
+    ids=("fixture-1","fixture-2")
+
+    def config(self,**kw):
+        return TrainConfig(**{**dict(mode="memorization",memorize_samples=self.ids,max_steps=3,max_seconds=300,max_rss_mib=4096,min_free_ram_mib=512,patience=99,
+                                     center_loss="gaussian_focal",footprint_loss="unbalanced",separation_training=False),**kw})
+
     @classmethod
     def setUpClass(cls):
         torch.set_num_threads(1)
@@ -118,12 +124,6 @@ class PlannedLimitTests(Fixture):
 
 
 class MemorizationTests(Fixture):
-    ids=("fixture-1","fixture-2")
-
-    def config(self,**kw):
-        return TrainConfig(**{**dict(mode="memorization",memorize_samples=self.ids,max_steps=3,max_seconds=300,max_rss_mib=4096,min_free_ram_mib=512,patience=99,
-                                     center_loss="gaussian_focal",footprint_loss="unbalanced",separation_training=False),**kw})
-
     def test_every_record_of_both_plates_on_every_update_and_nothing_else(self):
         seen=[];observe=Dataset.observe
         def watch(data,s,indices,scale):seen.append((s["id"],tuple(int(i) for i in indices)));return observe(data,s,indices,scale)
@@ -184,12 +184,54 @@ class MemorizationTests(Fixture):
                     dict(accumulation_steps=2),dict(specimen_batch_size=2),dict(validation_budgets=(5,)),dict(stage="ssl"),dict(mode="debug")):
             with self.assertRaises(ValueError):self.config(**bad)
 
+    def test_gpu_learning_configs_are_ready_and_keep_the_outline_option_off(self):
+        for name,steps in (("accuracy",1000),("baseline",3000)):
+            spec=json.loads((Path(__file__).parents[1]/f"configs/learning-test-gpu-{name}.json").read_text());cfg=ModelConfig(**spec["model"]);tc=TrainConfig(**spec["training"])
+            self.assertEqual((tc.mode,tc.device,tc.max_steps,tc.amp,tc.cpu_threads),("memorization","cuda",steps,False,1));self.assertEqual((cfg.physics_mode,cfg.roi_count if name=="accuracy" else 0),("none",0))
+            self.assertLessEqual(tc.max_rss_mib,2400);self.assertGreaterEqual(tc.min_free_ram_mib,3072);self.assertGreaterEqual(tc.min_free_cuda_mib,1024)
+            self.assertEqual(tc.footprint_loss,"unbalanced" if name=="baseline" else "balanced");self.assertGreaterEqual(tc.patience,tc.max_steps)
+            # Placeholder ids must fail clearly until two real plates are chosen.
+            with patch.object(training,"configure_runtime"),self.assertRaisesRegex(ValueError,"training split"):train(self.manifest,self.root/("placeholder-"+name),cfg,tc)
+
+    def test_strict_mode_is_refused_on_gpu_before_training(self):
+        from reconstruction_ai.runtime import configure_runtime
+        with patch("torch.cuda.is_available",return_value=True),self.assertRaisesRegex(ValueError,"strict CUDA"):configure_runtime(self.config(device="cuda"),self.baseline)
+
     def test_loss_falls_and_planned_limit_resume_is_exact(self):
         tc=self.config(max_steps=30,lr=.01,validation_interval=10);full=self.root/"learn";train(self.manifest,full,self.baseline,tc)
         losses=[json.loads(r)["training_loss"] for r in (full/"history.jsonl").read_text().splitlines()]
         self.assertLess(np.mean(losses[-5:]),.7*np.mean(losses[:3]))
         _,summary=self.interrupted(25,"time","learn-cut",self.baseline,tc);self.assertEqual(summary["stop_reason"],"planned_time_limit")
         train(self.manifest,self.root/"learn-resumed",self.baseline,tc,resume=self.root/"learn-cut/last.pt");self.same(full/"last.pt",self.root/"learn-resumed/last.pt")
+
+
+@unittest.skipUnless(torch.cuda.is_available(),"GPU save/resume needs the separate CUDA environment")
+class CudaResumeTests(Fixture):
+    # Two passes per update, two in each check after updates 2 and 4: pass 8
+    # ends update 3, so the interrupted run must save update 3.
+    def interrupted_and_resumed(self,name,cfg,**kw):
+        tc=self.config(max_steps=4,validation_interval=2,device="cuda",max_rss_mib=2400,min_free_ram_mib=2048,**kw)
+        train(self.manifest,self.root/(name+"-full"),cfg,tc);_,summary=self.interrupted(8,"time",name+"-cut",cfg,tc)
+        self.assertEqual((summary["stop_reason"],summary["updates"]),("planned_time_limit",3))
+        train(self.manifest,self.root/(name+"-resumed"),cfg,tc,resume=self.root/(name+"-cut/last.pt"))
+        return self.root/(name+"-full/last.pt"),self.root/(name+"-resumed/last.pt")
+
+    def compare(self,name,cfg,limit,**kw):
+        """Everything restored must match exactly. Weights only closely: some
+        GPU operations in both models have no exactly repeatable version."""
+        (_,x),(_,y)=[load_checkpoint(p,allow_diagnostic=True) for p in self.interrupted_and_resumed(name,cfg,determinism="warn",**kw)]
+        self.assertEqual((x["step"],x["subset_rng"],[r["step"] for r in x["history"]]),(y["step"],y["subset_rng"],[r["step"] for r in y["history"]]))
+        self.assertTrue(torch.equal(x["torch_rng"],y["torch_rng"]));self.assertTrue(all(torch.equal(p,q) for p,q in zip(x["runtime_v2"]["cuda_rng"],y["runtime_v2"]["cuda_rng"])))
+        difference=max(float((x["model"][k].double()-y["model"][k].double()).abs().max()) for k in x["model"]);print(f"{name}: largest weight difference after resume {difference:.3g}")
+        self.assertLess(difference,limit)
+
+    def test_baseline_resume_on_gpu(self):self.compare("gpu-baseline",self.baseline,1e-4)
+
+    def test_accuracy_resume_on_gpu(self):self.compare("gpu-accuracy",self.accuracy,1e-4,footprint_loss="balanced")
+
+    def test_gpu_checkpoint_loads_and_scores_on_cpu(self):
+        run=self.root/"gpu-to-cpu";train(self.manifest,run,self.baseline,self.config(max_steps=1,device="cuda",determinism="warn",min_free_ram_mib=2048))
+        self.assertEqual(len(evaluate_memorized(self.manifest,run/"last.pt",self.root/"gpu-to-cpu-check",write_plots=False)["plates"]),2)
 
 
 if __name__=="__main__":unittest.main()
