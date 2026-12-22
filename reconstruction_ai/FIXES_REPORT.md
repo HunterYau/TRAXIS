@@ -1,0 +1,163 @@
+# Fixes report, Part 1
+
+Date: 2026-12-21. Branch: `research/ai-reconstruction-v2`, starting from `b4965ab`.
+Commits: `5645f17` (Commit B, fixes 4-7) and `d736fdc` (Commit C, fixes 8-9). Nothing was pushed.
+
+## 1. Summary
+
+Fixes 4-9 are in place and tested. The original behavior is still the default: with default settings, six test configurations gave exactly the same weights and losses as `b4965ab`. Your four main configs now turn the new behavior on.
+
+**Most important thing to know:** these results show that the code does what it should. They do not show that the AI can find real defects. No simulated plate or real scan was used, only tiny made-up fixtures with random signals.
+
+Two findings affect Part 2:
+
+1. **The new outline loss starts slower.** On the random fixture it found no defects after 60 updates, when the old loss had already found most of them. By 900 updates it found all of them. Do not judge it on a very short run.
+2. **The accuracy model still draws outlines about 8% too wide when size is uncertain.** I found the cause but did not change it, because fix 5 covered only the baseline (see section 6).
+
+## 2. The fixes
+
+Terms used here:
+
+- **Loss**: the number training tries to make small.
+- **Head**: one output of the network, such as the center map or the outline map.
+- **Dice**: overlap between predicted and true outline, from 0 (none) to 1 (perfect).
+- **Conditional physical depth**: how deep the hole is if there is a hole. Multiplying it by the probability of a hole makes uncertain defects look too shallow.
+
+### Fix 4: center head (`5645f17`)
+
+- **Wrong:** the target was a single pixel, and that pixel got the same total weight as the entire background. When the location was uncertain, the best answer was a large blob of high scores.
+- **Changed:** the target is now a smooth bump, 4 mm wide (sigma) and never narrower than one pixel. The loss is a focal loss, which mostly ignores easy background. Missing labels are still ignored. New models start with low center scores.
+- **Files:** `objectives.py`, `targets.py`, `model.py`, `pipeline.py`, `train.py`, configs.
+
+Size of the area scoring above 0.5 for the best possible map (calculated, not a trained network):
+
+| Location uncertainty | Before | After | Highest score after |
+|---|---|---|---|
+| 2 mm | 17.2 mm | 6.6 mm | 0.71 |
+| 4 mm | 32.2 mm | none | 0.35 |
+| 8 mm | 57.2 mm | none | 0.18 |
+
+**Side effect:** uncertain centers now score below 0.5. Choose the center threshold on validation plates. Defect counting uses connected areas of the outline map, so it does not depend on this threshold. The optional zoom-in step (ROI) uses 0.3 but also has a fallback based on the outline.
+
+The separate `surrogate_center` head, used only for magnet-style pretraining, keeps its old loss.
+
+### Fix 5: baseline outline (`5645f17`)
+
+- **Wrong:** defect and background got equal total weight, although a defect covers well under 1% of the plate. Drawing too large was cheap.
+- **Changed:** `footprint_loss: "unbalanced"` counts every pixel equally and adds a Dice term so small defects still matter. The material-loss map had the same 50/50 problem and also widened outlines, so this option fixes it too. A depth term that uses only defect pixels keeps depth training strong.
+- **Files:** `model.py`, `objectives.py`, `train.py`, `configs/future-target.json`.
+
+Best outline when the true diameter is uncertain (24 to 36 mm, middle 30 mm):
+
+| Loss | Outline |
+|---|---|
+| Baseline, old | 36.1 mm |
+| Baseline, new | 30.2 mm |
+| Accuracy model, unchanged | 32.4 mm |
+| Accuracy model, material-loss term not balanced (experiment only) | 30.2 mm |
+
+A full 500 mm plate map gave the same numbers as the smaller window.
+
+Learning speed, tiny baseline memorizing two random fixture plates (3 defects, two random seeds):
+
+| Updates | Old loss: missed | Old: false alarms | Old: Dice | New loss: missed | New: false alarms | New: Dice |
+|---|---|---|---|---|---|---|
+| 60 | 0 and 2 | 0 and 1 | 0.11-0.42 | 3 and 3 | 0 and 0 | 0 |
+| 300 | 0 and 0 | 0 and 0 | 0.42-1.0 | 0 and 1 | 0 and 0 | 0.67-1.0 |
+| 900 | 0 and 0 | 0 and 1 | 0.31-1.0 | 0 and 0 | 0 and 0 | 0.76-1.0 |
+
+This is a small check with two seeds, so treat it as a hint. Fixture defects cover 1.6% of the map per defect. A real 30 mm defect covers about 0.3%, so the slow start could last longer.
+
+### Fix 6: separation head (`5645f17`)
+
+- **Wrong:** this head separates touching defects, but your defects never touch, and converted data has no labels for it. An untrained map could still influence results.
+- **Changed:** `separation_training: false` in your configs. The head stays, so old checkpoints load. Evaluation ignores its map unless it was really trained, and records the reason. Checkpoints made before this change keep their original processing.
+- Connected components (each connected area is one defect) stays the default. A prediction covering at least 10% of two or more true defects is now reported as merged.
+- **Files:** `accuracy_loss.py`, `evaluate.py`, `metrics.py`, configs.
+
+### Fix 7: metrics (`5645f17`)
+
+- **Wrong:** summaries used only average error over the whole plate. Predicting nothing for a 30 mm wide, 1.5 mm deep hole scores 0.0043 mm, which looks excellent.
+- **Changed:** each evaluation now reports, per defect:
+  - depth error from conditional physical depth
+  - signed bias (predicted minus true, so negative means too shallow)
+  - whether it is more than 0.1 mm too shallow
+  - worst underestimate, as both the defect average and the worst pixel
+  - diameter and location error
+- Misses, false alarms and merges are always listed separately. Errors exist only for defects that were found, so "not measurable" is left empty and never shown as zero.
+- New files `defect-summary.json`, `.csv` and `.png` show results by measurement count. Repeats are averaged within a plate first, then across plates. Healthy plates are left out of Dice, because an empty map there scores a perfect 1.
+- **Files:** `metrics.py`, `defect_summary.py`, `evaluate.py`, `aggregate.py`.
+
+### Fix 8: planned limits (`d736fdc`)
+
+- **Wrong:** reaching the time or memory limit stopped the run without writing `last.pt`, so work since the last periodic or best checkpoint was lost.
+- **Changed:** training saves the last completed update, including random-number, sampler, optimizer and schedule state, and gives the reason in `summary.json`. If the limit hits during the validation check, the update is saved and the check is redone after resume.
+- After a real out-of-memory error nothing is saved, as you asked. If no update finished, the original error is shown.
+- **Files:** `runtime.py`, `train.py`, `pipeline.py`.
+- **Result:** in five interruption cases (mid-update, during validation, on the last update, self-supervised pretraining, and the accuracy model with loader threads), the resumed run matched an uninterrupted run exactly. When I removed the random-state restore on purpose, three tests failed, so the tests do check it.
+
+### Fix 9: memorization mode (`d736fdc`)
+
+- **Changed:** `mode: "memorization"` takes exactly two plates that are already training plates. Every update uses both plates and every valid record. The new `memorize-check` command scores them, and all results are labeled as a diagnostic.
+- **Protection:** the train/test split rules are unchanged. Validation and test plates are refused. Normal evaluation, transfer, resume and ranking all refuse these checkpoints.
+- **Files:** `memorize.py`, `train.py`, `evaluate.py`, `__main__.py`.
+- **Result:** tests confirm the exact plates and records used. One record was marked invalid on purpose and was correctly skipped.
+
+## 3. Tests
+
+| | Count |
+|---|---|
+| Total | 141 (110 earlier, 31 new) |
+| Passed | 139 |
+| Failed | 0 |
+| Skipped | 2, both need a CUDA (GPU) version of PyTorch |
+
+- The first full run had one failure, and it was my mistake: a new check stopped a minimal old-format checkpoint from loading. I fixed it and reran every test file.
+- Two new tests also failed at first because of a wrong fixture size in the tests.
+- Two old checkpoints evaluated with the new code gave the same values for every earlier metric.
+- The protected-file check passed: nothing outside `reconstruction_ai/` changed.
+
+## 4. What ran
+
+Everything ran on the CPU during the evening of 2026-12-21. There were no heavy jobs, so there was no waiting and the 3-minute idle check was not needed. Before the largest batch, 6.9 GB of RAM was free, CPU was at 22% and GPU at 11%.
+
+| Work | Time |
+|---|---|
+| Full tests, two parts at once | about 30 s |
+| Before/after loss numbers | 16 s |
+| Full-plate outline comparison | about 95 s |
+| Learning-speed comparison | about 60 s per run, four at once |
+
+No simulation, cloud job, GPU work or package install was done. The simulation worktree was not accessed.
+
+## 5. What this does not prove
+
+- That either model can learn from real or simulated waves, or how accurate it would be.
+- That the new losses give better results after full training. The center and outline tables show the best possible answer for each loss, not a trained network.
+- Exact resume on a GPU. It was tested only on the CPU.
+- Speed or memory use with full-length signals.
+
+Also note: a run started with older code cannot be resumed exactly with this code, because the existing rule requires identical source files. Old checkpoints still work for evaluation and transfer.
+
+## 6. Where I disagree or am unsure
+
+- **Accuracy model outlines.** Its material-loss term still gives defect and background equal weight. That alone explains the extra 2.4 mm above. I recommend the same opt-in fix there.
+- **4 mm center width** is your starting value. It has not been tuned.
+- **Merge limit of 10%** is my choice. It is recorded with every result.
+
+## 7. Left for Part 2
+
+1. Step 1: choose two simulated plates, copy and verify them, and report their details.
+2. Fix 1: reduce the sampling rate to about 4-5 MHz and retune the network's time and frequency settings.
+3. Fix 2: frozen training-set scales per channel and frequency.
+4. Fix 3: calibration tool for real signals.
+5. Signal check with before/after numbers.
+6. Step 3: memorization test on the two plates, with your pass/fail targets.
+
+## 8. Next steps and decisions
+
+1. **Decide:** should I add the outline fix to the accuracy model, as an option?
+2. **Decide:** should I push these commits?
+3. Tell me when the simulator is stable, so Part 2 can start.
+4. In the memorization test, give the new outline loss enough updates before judging it.
+5. Choose the center threshold on validation plates once a model is trained.
