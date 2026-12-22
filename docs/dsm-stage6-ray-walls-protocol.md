@@ -88,3 +88,22 @@ Written 2026-12-21. Sections are added and committed before each test runs; limi
 - **Window:** the expected peak (path / A0 group velocity + 2.5/fc) ± max(0.6 × 5/fc, 10 µs).
 - **Bias:** any other arrival in the window raises the estimate, so it is an upper-bound-type estimate. Overlapping
   arrivals are listed with the result.
+
+### Q1d (report only): how much the in-band-projection route changes the Stage 6 errors (single B, P1, no correction)
+- **At 400 µs:** nothing changes (median 0.0840 → 0.0840; max |change| 1.5e-2).
+- **Early windows:** much worse. The median at 150 µs goes from 0.010 to 0.034. Projecting a truncated record onto the
+  band spreads its late-time mismatch to early times.
+- **Conclusion:** rejected as a fix.
+
+### Q1e (proposal check, registered before it runs; NOT adopted without the user's approval): causal band filter
+- **Filter:** replace the zero-phase W4 by its minimum-phase counterpart h_mp.
+  - Same magnitude: |H| = max(W4, 1e-12).
+  - Computed by the real-cepstrum method on the record's grid (N = next_fast_len(8 n)).
+  - Truncated to the record length n.
+- **Direct route:** the burst on the record, then causal linear convolution with h_mp, then the window.
+- **Method route:** the bin spectrum × H_mp(bins), using the DTFT of the same truncated h_mp, then synthesis on the
+  slots, then the burst.
+- **Why it should work:** a causal filter means no output before 450 µs depends on the record after 450 µs, and
+  out-of-band content cannot leak through the record end.
+- **Test:** the same signals, windows and limit as Q1 (counted rows: envelope < 1e-3 and relative L2 < 1e-3).
+- **Also reported:** the energy of h_mp beyond n, and its energy-weighted group delay at each burst frequency.
