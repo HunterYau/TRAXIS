@@ -395,6 +395,11 @@ def compare():
     t0 = time.time(); inp = inputs(); out = dict(test='Part E holdout comparison (registration 1aca5c1)', version=VERSION, frozen=FR, cases={})
     Y = {}
     cases = done_cases(); out['cases_run'] = cases
+    ci = json.loads(str(np.load(COLS)['info'])); out['not_computable'] = {}
+    for c in list(cases):
+        if not ci.get(c, {}).get('converged', True):                   # registered shortcut undefined: report, do not compare
+            out['not_computable'][c] = dict(reason='free-plate multiple-scattering iteration did not converge (registered method)', **ci[c])
+            cases.remove(c); print(f'{c}: NOT COMPUTABLE as registered ({ci[c]})', flush=True)
     for case in cases:
         for wl in (True, False):
             P, Ps = spectra(inp, case, wl); Y[(case, wl)] = signals(inp, P, Ps)
