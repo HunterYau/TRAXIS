@@ -1579,3 +1579,19 @@ one face: γ = c |u_z,face|² / (2 ρ ∫|u|² dz).
 - **Per the holdout rule, the method is not changed.** A masked interaction would be a new registration for (d) and
   needs the user's decision; (d) is halted anyway.
 - The wall step now uses only the columns of completed runs (S1), so the NaN (d) column is not propagated.
+
+### Paused (user, 2026-12-23 01:15): resume point
+- **S1 → S1 wall term:** 120 of 807 bins are cached in `outputs/dsm/holdout4/walls/S1_S1/`. Each bin is written
+  atomically; there are no partial files.
+- **Already complete:**
+  - runs (a) and (b);
+  - fits for S1–S3 (`outputs/dsm/holdout4/fits`);
+  - columns (`outputs/dsm/holdout4/columns.npz`; the S1S3 column is NaN, see above);
+  - tables D40 and D20.
+- **Resume:**
+  1. Wall term, about 1 h with 5 workers; cached bins are skipped:
+     `OMP_NUM_THREADS=1 PYTHONPATH=. ../../.venv/Scripts/python.exe -W ignore -m examples.dsm_holdout4_cmp walls 5`.
+  2. The (b) holdout comparison, verdicts on P3 / P5 / P7, with and without walls:
+     `PYTHONPATH=. ../../.venv/Scripts/python.exe -W ignore -m examples.dsm_holdout4_cmp compare`.
+- **Still halted:** (c) and (d) are blocked by `outputs/dsm/holdout4/HALT`. Delete it to allow them. (d) also needs a
+  decision on the interaction (see the divergence finding).
