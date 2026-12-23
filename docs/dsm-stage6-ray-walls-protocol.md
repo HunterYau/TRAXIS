@@ -1501,3 +1501,18 @@ the concurrent GPU plate run):
 - (c) and (d) are blocked by `outputs/dsm/holdout4/HALT`, which `run` checks at start.
 - The comparison covers only completed runs, so the registered verdicts are evaluated for (b) only. The near-field
   estimate and the (d) registration stand for a later run.
+
+## Part C result: table D20_d2_g1800 (20 × 2 mm, sharp corner, 807 bins on the 1800 µs grid)
+- Built with `dsm_table_d20` and the C1 order rule:
+  - N = 17, with 21 orders computed;
+  - 1703 s wall, 6 workers;
+  - one paused restart during a plate build (it resumes per order).
+- **Integrity:**
+  - max solver residual 8.7e-11;
+  - 2 solver fallbacks;
+  - no non-finite coefficient in the propagating block.
+- **Order tail** (relative max entry at the rule frequency): order 17 4.8e-4, 18 7.1e-5, 19 9.3e-6, 20 1.1e-6.
+- **Order limit vs the 10 mm masks (N0 + 3 = k a + 7):**
+  - the table's own limit n_table (entries > 1e-9 of the maximum) is 8–20;
+  - it falls below N0 + 3 only at 21–66 kHz, where the dropped orders are below 1e-9 of the largest entry;
+  - so this is not a real cap.
