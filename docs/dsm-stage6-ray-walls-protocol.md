@@ -1738,3 +1738,63 @@ seven receivers). This compares method with method; no direct run is used. Each 
 
 **Target.** 0.15 CPU-h per one-defect plate with all eight transmitters, including fits, setup and preprocessing. Measured as
 process CPU time on a full plate, not projected.
+
+## Part A results: later wall bounces (`later_bounces/A_spotB.json`, `A2_screen_S1.json`, `A2_match_S1.json`)
+**Main finding: the earlier "unstable" bounce series was wraparound, not physics.** Without a time window, late content of
+the later bounces wraps round the 1800 µs period into 0–400 µs. As a fraction of the total defect signal:
+
+| wrapped content | spot B | S1, 150 kHz band |
+|---|---|---|
+| bounce 2 | 3.2 % | 0.8 % |
+| bounce 3 | 24 % | 22 % |
+
+With the registered window Π between bounces, the wrap is gone: widening the window from 420 to 520 µs changes the bounces
+by at most 8e-4 (spot B) and 1e-4 (S1). By the registration (A4 fails without Π), **Π is part of method L**.
+
+**A1, spot B, P1: the registered check FAILS narrowly.**
+
+| 48 rows, 400 µs | bounce 1 (frozen e) | + bounce 2 | + bounce 3 |
+|---|---|---|---|
+| rows passing 1 % | 20 | 25 | 25 |
+| median envelope | 1.10 % | 0.98 % | 0.98 % |
+| worst envelope | 2.21 % | 2.28 % | 2.25 % |
+
+- The check needed the worst row to improve too. It got 0.07 points worse. 36 of 48 rows improve, and the largest worsening
+  of any row is 0.17 points.
+- Bounce 2 is small here (median 0.5 % of the signal, only after 350 µs), and it lowers the median residual in every slice.
+  Spot B is therefore a weak test of the later bounces.
+
+**A2, S1, 150 kHz band (269 bins). Registered match: FAILS at P5, met at P3 and P7.** Error of the band signal in 0–400 µs:
+
+| receiver | first bounce only | + bounce 2 | + bounces 2 and 3 | correlation | lag (periods) | size |
+|---|---|---|---|---|---|---|
+| P3 | 10.2 % | 2.9 % | **1.9 %** | 0.983 | 0.000 | 1.04 |
+| P7 | 7.4 % | 1.5 % | **1.0 %** | 0.991 | 0.005 | 0.98 |
+| P5 | 4.0 % | 2.4 % | **2.6 %** | 0.76 (needs 0.85) | -0.017 | 0.95 |
+
+- The third bounce is needed at P3 and P7 by the registered rule.
+- At P3 and P7 the late error (250–400 µs) falls from 3–8 % per slice to 0.4–1.2 %.
+- At P5 about 1.8 % is left after 300 µs, and the later bounces do not explain it. The cause is not known.
+- This confirms the first-bounce truncation as the main cause of the (b) failure, but not as the only error at P5.
+
+**A3, masks: pass.** All differences are fractions of the total signal; the limit is 5e-3.
+
+| change | spot B, worst of bounces 1–3 | S1 band |
+|---|---|---|
+| margin 6 or 8 instead of 4 | 7.3e-4 | radius equal (below) |
+| hard cut instead of roll-off | 7.3e-4 | 2.2e-4 |
+| no masks, table rounding floor removed | 7.3e-4 | radius equal (below) |
+| masks repeated (w M w) instead of once | 2.8e-4 | 5.2e-5 |
+
+- The masks do not weaken real waves, and they do not create stability. The spectral radius is the same with and without
+  them, to 0.3 % at every bin (S1: 0.1 % at seven bins).
+- The radius is genuinely above 1 at many bins (spot B: 463 of 807; S1: up to 1.97). The full infinite series would
+  diverge. A finite number of windowed bounces is well defined, because each bounce arrives later than the one before.
+
+**A4, causality: pass with Π.** Content before a bounce's earliest arrival, as a fraction of the total signal: at most 3.4e-3
+at spot B (bounce 1) and 2e-4 at S1.
+
+**A5, cost with the code used here.** Dense matrix: 33 CPU-s and 0.25 MB per bin near 150 kHz, up to 51 CPU-s and 0.7 MB at
+460 kHz; about 8 CPU-h and 0.35 GB for all 807 bins, after which every bounce and transmitter costs seconds. Bounce by
+bounce: about 6–8 CPU-h for each bounce. So for this code the dense matrix is better as soon as there are two bounces.
+Part B changes this comparison; see there.
