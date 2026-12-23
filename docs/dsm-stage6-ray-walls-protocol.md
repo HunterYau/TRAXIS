@@ -1460,3 +1460,38 @@ fields through the thickness at the other recess's near rim, per order, at 11 bi
   burst centres. It is ≤ about 3e-2 only at the extreme band edges (24 and 450 kHz), where the bursts carry little
   energy. It is not expected to be visible at the 1 % level.
 - If (d) fails, the near field is therefore not the first suspect. This is recorded before the comparison.
+
+### Part B result: the combined fast version PASSES acceptance (`partB_accept.json`)
+**Version** rw-fast-1+F5a, 807 bins. Columns: P1 b0, P2 b0 and 6 random columns.
+
+| | worst rel (limit 5e-3) | median rel | wall-term worst rel | verdict |
+|---|---|---|---|---|
+| P1 (acceptance) | 1.4e-5 | 3.0e-7 | 3.7e-4 | PASS |
+| P2 (regression) | 3.9e-6 | 2.1e-7 | 6.5e-5 | PASS |
+
+Rel = ‖y_fast − y_frozen‖ / ‖y_frozen‖ over the processed receiver waveforms, t ≤ 400 µs, all 7 receivers × 7 bursts.
+
+**Measured CPU time per defect position** (807 bins, 8 columns = 8 transmitters; single-threaded workers; measured under
+the concurrent GPU plate run):
+
+| | frozen slow e (dense M) | fast | per bin, 20–120 / 120–240 / 240–360 / 360–470 kHz |
+|---|---|---|---|
+| setup (position-independent, once per plate) | included | 0.45 CPU-h | 2.0 s |
+| wall term | 14.9 CPU-h | 6.11 CPU-h | slow 43 / 56 / 73 / 91 s; fast 24 / 25 / 28 / 32 s |
+| total | 14.9 CPU-h | 6.56 CPU-h | speed-up 2.27× |
+
+- Assembly 0.3 s and signal reconstruction 16 s per transmitter (7 receivers × 7 bursts).
+- The fast wall term splits into:
+  - converting corners, 4.9 CPU-h: chains 2.9, pencil 2.1;
+  - straight edges, 0.9 CPU-h;
+  - type-keeping corners, 0.3 CPU-h.
+
+**Per plate** (measured parts; the incident-field fits are measured separately in Part E):
+- **One defect, 8 transmitters:** 0.45 setup + 6.11 wall term + 8 × 16.3 s signals ≈ 6.6 CPU-h. That is about 1.3 h on
+  this PC with 5 workers.
+- **Two defects (projection, not measured):** 0.45 + 4 site-pair wall terms × about 6.1 + the defect–defect interaction ≈
+  25 CPU-h. Part E measures the actual S1/S3 pair costs.
+- **H100:** nothing is measured. The method is CPU numpy, with no GPU port. On a pod with N vCPUs the projected wall time
+  is about CPU-h / N, which is a projection only.
+
+**Part B stops here (accepted).** Part E uses the fast version (registration 1aca5c1).
