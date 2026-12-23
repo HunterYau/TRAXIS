@@ -1600,3 +1600,46 @@ one face: γ = c |u_z,face|² / (2 ρ ∫|u|² dz).
 - Runs (c) and (d) are allowed again: HALT renamed to HALT.lifted. They are within the 4-run approval.
 - The S1 wall term resumed from 120 / 807 cached bins.
 - (d) is still not computable with the registered shortcut. The comparison reports it as such; no method change.
+
+## Part E results: holdout verdicts (`holdout4_compare.json`; shortcut = frozen e, fast first bounce; P3 / P5 / P7, 21 rows)
+**Runs.** All four were completed and accepted:
+- 45.6 / 44.8 / 44.8 / 44.8 min, 3.0 h of GPU time in total;
+- residual ≤ 6.3e-16, stability passed;
+- peak device 7.58–7.87 GB, peak RSS 5.7–6.3 GB.
+
+| case | counted | pass 1 % | 1 % test | training grade | worst env | median env | worst phase |
+|---|---|---|---|---|---|---|---|
+| (b) S1 40 × 2, walls | 21 | 0 | FAIL | **FAIL** | 8.2 % | 5.9 % | 0.0124 |
+| (b) S1, no walls | 21 | 0 | FAIL | FAIL | 58 % | 18 % | 0.082 |
+| (c) S2 20 × 2, walls | 21 | 19 | FAIL | **MET** | 1.39 % | 0.49 % | 0.0019 |
+| (c) S2, no walls | 21 | 2 | FAIL | FAIL | 9.2 % | 4.8 % | 0.0123 |
+| (d) S1 + S3 | — | — | not computable as registered (interaction diverges) | — | — | — | — |
+| (d) − (b) | — | — | not computable (needs (d)) | — | — | — | — |
+
+**(b) fails training grade. Where the error starts:**
+
+| window, µs | 0–150 | 150–200 | 200–250 | 250–300 | 300–350 | 350–400 |
+|---|---|---|---|---|---|---|
+| worst envelope per slice | 1.2 % | 5.1 % | 4.4 % | 14.6 % | 19.9 % | 18.4 % |
+| passed / counted | 5/6 | 7/14 | 8/20 | 3/21 | 1/18 | 0/20 |
+
+- The cumulative worst envelope is 1.3 % at 200 µs, 3.9 % at 250 µs, 5.6 % at 300 µs and 8.2 % at 400 µs. Up to
+  about 250 µs the result is within training grade.
+- By receiver at 400 µs, worst: P3 8.2 %, P7 7.9 %, P5 3.6 %. Phase and arrival stay small (arrival ≤ 0.0015
+  periods), so this is amplitude and shape, not timing.
+- The walls reduce the error from 58 % to 8.2 %, so the wall content dominates the late window.
+
+**Likely cause: the first-bounce truncation of variant e.**
+- S1 is 40 mm (rim to edge) from y = 0. Part A's B and S2 are 130 mm and 160 mm from the nearest edge.
+- Earliest arrivals of the 2nd and 3rd recess-edge bounces, which variant e leaves out:
+  - S1: S0 99–147 µs, A0 185–274 µs at P3 / P5 / P7;
+  - S2: A0 383–446 µs or later.
+- The S1 error grows exactly from about 150–250 µs.
+- S2's only two failing rows fail in the last slice (350–400 µs, 2.3 %), which matches its later A0 second bounce.
+- Not the near field: the estimate was ≤ 1e-3 at the burst centres, and (b) has a single recess.
+- Not the speed-up: the fast version equals frozen e to 1.4e-5.
+
+**STOP (holdout rule).** The method is not changed. Two open decisions for the user:
+1. Later wall bounces for recesses near an edge. They were put on hold in Part 2b; the masked multi-round series was
+   never tested.
+2. The S1–S3 interaction for (d). The masked version converges, spectral radius ≤ 0.46 (diagnostic only).
