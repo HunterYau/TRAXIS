@@ -111,6 +111,9 @@ def run(variant):
     from traxis import dsm_maps as dm, dsm_plate as dp
     from traxis.peak_monitor import PeakMonitor
     from traxis.q5_plate8 import engine_receivers
+    halt = OUT/'HALT'
+    if halt.exists() and variant in halt.read_text().split():                  # user halt (2026-12-22): do not start these runs
+        print(f'HALTED {variant}: listed in {halt}', flush=True); sys.exit(3)
     with_map = variant == 'healthy'; tag = f'{variant}_{TX}'+('_map' if with_map else ''); d = OUT/tag; d.mkdir(parents=True, exist_ok=True)
     for f in ('progress.log', 'result.json'): (d/f).unlink(missing_ok=True)
     logf = open(d/'progress.log', 'a', buffering=1); t_all = time.perf_counter()

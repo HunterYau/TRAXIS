@@ -30,6 +30,19 @@ CASE_PAIRS = {'S1': [('S1', 'S1')], 'S2': [('S2', 'S2')], 'S1S3': [('S1', 'S1'),
 D20_LABEL = '_g1800'
 
 
+def done_cases():
+    """Cases whose holdout run completed and was accepted (user halt 2026-12-22: (c) and (d) not run for now)."""
+    out = []
+    for c in CASES:
+        p = OUT/f'{c}_{TX}'/'result.json'
+        if p.exists() and json.loads(p.read_text()).get('accepted'): out.append(c)
+    return out
+
+
+def needed_pairs():
+    return [q for q in PAIRS if any(q in CASE_PAIRS[c] for c in done_cases())]
+
+
 def jdump(name, obj):
     RES.mkdir(parents=True, exist_ok=True)
     (RES/name).write_text(json.dumps(obj, indent=1, default=lambda o: o.tolist() if hasattr(o, 'tolist') else str(o)))
@@ -262,9 +275,9 @@ def _wall_path(s, r, f): return WALLS/f'{s}_{r}'/f'{rw.fkey(f)}.npz'
 
 
 def _wall_worker(args):
-    q, f = args; z = np.load(COLS); kk = z['k'][q]; info = {}
+    q, f, pairs = args; z = np.load(COLS); kk = z['k'][q]; info = {}
     try:
-        for s, r in PAIRS:
+        for s, r in pairs:
             p = _wall_path(s, r, f)
             if p.exists(): continue
             src_cols = [c for c in z.files if c.endswith(f'_{s}') and not c.startswith('nT')]
@@ -284,7 +297,8 @@ def walls(workers=5):
     import multiprocessing as mp
     for v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'): os.environ[v] = '1'
     z = np.load(COLS); F = z['f']; t0 = time.time(); bad = 0
-    args = sorted([(q, float(f)) for q, f in enumerate(F) if not all(_wall_path(s, r, f).exists() for s, r in PAIRS)], key=lambda x: -x[1])
+    pairs = needed_pairs(); print('wall pairs', pairs, flush=True)
+    args = sorted([(q, float(f), tuple(pairs)) for q, f in enumerate(F) if not all(_wall_path(s, r, f).exists() for s, r in pairs)], key=lambda x: -x[1])
     with mp.get_context('spawn').Pool(workers) as P:
         for n, r in enumerate(P.imap_unordered(_wall_worker, args)):
             if 'error' in r: bad += 1; print('ERROR', r, flush=True)
@@ -380,13 +394,15 @@ def onset(rr):
 def compare():
     t0 = time.time(); inp = inputs(); out = dict(test='Part E holdout comparison (registration 1aca5c1)', version=VERSION, frozen=FR, cases={})
     Y = {}
-    for case in CASES:
+    cases = done_cases(); out['cases_run'] = cases
+    for case in cases:
         for wl in (True, False):
             P, Ps = spectra(inp, case, wl); Y[(case, wl)] = signals(inp, P, Ps)
-    D = {case: direct(case)[0] for case in CASES}; dt = inp['dt']
-    D['S1S3-S1'] = {k: D['S1S3'][k]-D['S1'][k] for k in D['S1S3']}
-    for wl in (True, False): Y[('S1S3-S1', wl)] = {k: Y[('S1S3', wl)][k]-Y[('S1', wl)][k] for k in Y[('S1S3', wl)]}
-    for case in list(CASES)+['S1S3-S1']:
+    D = {case: direct(case)[0] for case in cases}; dt = inp['dt']
+    if 'S1S3' in cases and 'S1' in cases:
+        D['S1S3-S1'] = {k: D['S1S3'][k]-D['S1'][k] for k in D['S1S3']}
+        for wl in (True, False): Y[('S1S3-S1', wl)] = {k: Y[('S1S3', wl)][k]-Y[('S1', wl)][k] for k in Y[('S1S3', wl)]}
+    for case in [c for c in list(CASES)+['S1S3-S1'] if c in D]:
         for wl in (True, False):
             lab = f'{case}_{"walls" if wl else "nowalls"}'; rr = rows(Y[(case, wl)], D[case], dt, lab); sm = ra.summary(rr)
             C = [r for r in rr if r['cum']['400']['counted']]

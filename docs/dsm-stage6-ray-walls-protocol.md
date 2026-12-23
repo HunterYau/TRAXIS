@@ -1495,3 +1495,9 @@ the concurrent GPU plate run):
   is about CPU-h / N, which is a projection only.
 
 **Part B stops here (accepted).** Part E uses the fast version (registration 1aca5c1).
+
+### Part E: user halt (2026-12-22, 23:2x)
+- The user's instruction: finish (b), S1 40 × 2; do not run (c) S2 or (d) S1 + S3 for now; continue everything else.
+- (c) and (d) are blocked by `outputs/dsm/holdout4/HALT`, which `run` checks at start.
+- The comparison covers only completed runs, so the registered verdicts are evaluated for (b) only. The near-field
+  estimate and the (d) registration stand for a later run.
