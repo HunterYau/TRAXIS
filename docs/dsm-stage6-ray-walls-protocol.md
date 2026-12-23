@@ -1437,3 +1437,26 @@ depth.
 **Holdout rule.**
 - Nothing is tuned to these runs.
 - If a case fails, report which one, when the error starts and the likely cause, then STOP before changing the method.
+
+### Part E: near field at the S1–S3 gap (written before any holdout record is read; `nearfield_gap.json`)
+**Method.** From the table solutions, the non-propagating outgoing fields are compared with the propagating outgoing
+fields through the thickness at the other recess's near rim, per order, at 11 bins from 24 to 450 kHz.
+- The table split already fits every wave of the order, both propagating and non-propagating.
+- D40: stored fields of the 900 µs table, orders 0, 1, 2 and 5. The near rim of S3 is 41.5 mm from S1's centre.
+- D20: a small run with the same orders and fields kept (`D20_d2_nf`, 35 s). The near rim of S1 is 31.5 mm from S3's
+  centre.
+- Both points lie inside the table fit radii, and the two fit sets agree to 2 digits.
+
+**Results** (maximum over the four orders):
+
+| kHz | 24 | 50 | 74 | 100 | 150 | 200 | 250 | 300 | 350 | 400 | 450 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| D40 near field at S3 | 1.4e-2 | 5.3e-3 | 2.5e-3 | 3.9e-4 | 2.1e-4 | 3.0e-4 | 1.6e-4 | 1.9e-4 | 3.7e-4 | 2.0e-3 | 1.0e-2 |
+| D20 near field at S1 | 2.8e-2 | 2.4e-3 | 1.2e-3 | 5.8e-4 | 1.4e-3 | 3.0e-4 | 2.2e-4 | 1.8e-4 | 4.6e-4 | 1.9e-3 | 9.4e-3 |
+
+- At the far rim, the ratios are 1e-4 or less. The near field acts only on the S1–S3 interaction part, which is a fraction
+  of the S3 / S1 incident field.
+- **Expectation for (d):** the near field the shortcut leaves out contributes ≤ about 1e-3 of the interaction term at the
+  burst centres. It is ≤ about 3e-2 only at the extreme band edges (24 and 450 kHz), where the bursts carry little
+  energy. It is not expected to be visible at the 1 % level.
+- If (d) fails, the near field is therefore not the first suspect. This is recorded before the comparison.
