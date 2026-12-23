@@ -1,4 +1,4 @@
-"""Part C: recess table 20 x 0.75 mm, sharp corner (nominal table mesh, as D40_d2), on the 1800 us grid (807 bins,
+"""Part C: recess table 20 x 2 mm (user change 2026-12-22: was 20 x 0.75, never started), sharp corner (nominal table mesh, as D40_d2), on the 1800 us grid (807 bins,
 21.1-468.9 kHz). NEW module; uses dataset_step2_tables_queue.shape_task unchanged (C1 order rule, integrity record).
 
   python -m examples.dsm_table_d20 build [workers]
@@ -17,14 +17,14 @@ def build(workers=6):
     from examples import dsm_rw_walls as rw
     from examples.dataset_step2_tables_queue import shape_task
     F = rw.grid_freqs('g1800'); t0 = time.time()
-    r = shape_task(20, .75, workers, orders=None, label=LABEL, freqs=F)
+    r = shape_task(20, 2., workers, orders=None, label=LABEL, freqs=F)
     print('table done', r, f'{time.time()-t0:.0f} s', flush=True)
     return r
 
 
 def check():
     from examples.dataset_step2_fdtables import FDIR
-    d = next(p for p in FDIR.glob(f'*D20_d0.75{LABEL}') if p.is_dir()); st = json.loads((d/'state.json').read_text())
+    d = next(p for p in FDIR.glob(f'*D20_d2{LABEL}') if p.is_dir()); st = json.loads((d/'state.json').read_text())
     ords = sorted(int(k) for k in st['orders']); mx = st.get('max_entry_at_rule_frequency', {})
     top = max(mx.values()) if mx else float('nan')
     out = dict(tag=st['tag'], N=st.get('N'), orders=len(ords), n_freqs=len(st['freqs_hz']),
