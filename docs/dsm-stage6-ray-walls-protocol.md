@@ -1794,7 +1794,27 @@ by at most 8e-4 (spot B) and 1e-4 (S1). By the registration (A4 fails without Π
 **A4, causality: pass with Π.** Content before a bounce's earliest arrival, as a fraction of the total signal: at most 3.4e-3
 at spot B (bounce 1) and 2e-4 at S1.
 
-**A5, cost with the code used here.** Dense matrix: 33 CPU-s and 0.25 MB per bin near 150 kHz, up to 51 CPU-s and 0.7 MB at
+**A5, cost with the code used here.** Dense matrix: 31 CPU-s and 0.18 MB per bin in the 150 kHz band, up to 51 CPU-s and 0.7 MB at
 460 kHz; about 8 CPU-h and 0.35 GB for all 807 bins, after which every bounce and transmitter costs seconds. Bounce by
 bounce: about 6–8 CPU-h for each bounce. So for this code the dense matrix is better as soon as there are two bounces.
 Part B changes this comparison; see there.
+
+## C1 registration: masked two-defect interaction S1–S3 (written before any result; case (d) is not opened)
+**Method.** Free-plate multiple scattering in regular coefficients, with the masks of method L (once per crossing of a
+recess; margin 4, roll 3; each recess with its own radius and table):
+
+    a_S1 = inc_S1 + G(S3→S1) s T s a_S3,   a_S3 = inc_S3 + G(S1→S3) s T s a_S1,   received through T a.
+
+The incident part itself is not masked, so with no interaction the result is single scattering exactly as before.
+No walls in this step.
+
+**Checks.** Signals from P1 to P3, P5, P7, all bursts, 0–400 µs, as a fraction of the total two-recess signal:
+1. *Convergence:* spectral radius < 1 at every bin, last increment < 1e-8, and the iteration equals a direct linear solve
+   to 1e-6.
+2. *Larger margin:* margins 6 and 8 against 4, ≤ 5e-3.
+3. *Accuracy against an unmasked solution:* no masks, table rounding floor removed (as in A3), solved directly, ≤ 5e-3.
+4. *Accuracy of the translation:* the scattered field of one recess, summed directly from its outgoing waves at points on
+   the rim of the other, against the translated regular series on the same points, at seven bins, both directions.
+   Relative error ≤ 5e-3.
+5. *Neglected near fields:* the earlier estimate (about 1e-4 at the burst centres, up to 3e-2 at 24 and 450 kHz) is
+   carried as a known omission. It cannot be tested without case (d).
