@@ -200,6 +200,8 @@ def _worker(args):
         a, info = first_bounce(f, cols, level='F3', k_mask=kk, reuse=True, zone_direct=False)     # F1-F4 + F5a
     except Exception as e:
         return dict(f=f, error=f'{type(e).__name__}: {e}')
+    finally:
+        _SETUP.pop(rw.fkey(f), None)        # one bin per worker call: the per-frequency setup is timed, not kept (memory)
     p.parent.mkdir(parents=True, exist_ok=True); tmp = p.with_suffix('.tmp.npz'); np.savez(tmp, version=VERSION, a=a, info=json.dumps(info))
     os.replace(tmp, p); return info
 
