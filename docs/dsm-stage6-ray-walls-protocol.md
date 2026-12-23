@@ -1643,3 +1643,62 @@ one face: γ = c |u_z,face|² / (2 ρ ∫|u|² dz).
 1. Later wall bounces for recesses near an edge. They were put on hold in Part 2b; the masked multi-round series was
    never tested.
 2. The S1–S3 interaction for (d). The masked version converges, spectral radius ≤ 0.46 (diagnostic only).
+
+# Later wall bounces and speed (user message of 2026-12-23; replaces the open decisions above)
+
+Names: "S1" is the near-edge 40 × 2 mm holdout spot (100, 60) mm, case (b). "Spot B" is the original recess B (300, 150) mm.
+CPU only, no new simulations. Frozen e (first bounce only) stays unchanged as the fallback.
+
+## Part A registration: cheap checks of the later bounces (written before any result)
+**Method L (later bounces), masks placed once per crossing of the recess.** With M the wall operator, T the table, w the
+frozen-e order weight (margin 4, roll 3) and s = √w (type by type, order by order):
+
+    a¹ = M w b⁰,   a^(j+1) = M s T s a^j,   bounce j received through T w a^j.
+
+- Bounce 1 is frozen e bit for bit. Each crossing of the recess carries the weight exactly once. The naive repeat of
+  the frozen operator, w M w, would carry w² at every crossing between two bounces.
+- Between bounces an optional time window Π (keep −40 to 420 µs, 20 µs tapers) acts on the regular coefficients s a^j,
+  restricted to orders with w > 0. In Part 2 the window acted on unmasked outgoing coefficients, which was unstable.
+
+**A1, spot B (cached dense matrices, P1 only; P2 is kept for the later regression).**
+- Bounces 1, 2, 3 are compared with the direct run in the frozen processing and rows (48 counted rows).
+- Verified if bounce 2 lowers both the worst and the median envelope error at 400 µs, and no counted row gets worse by
+  more than 0.5 percentage points.
+- These numbers only verify the method. They are not used to predict S1.
+
+**A2, S1.**
+- *Screen:* dense masked matrices at about 30, 100, 150, 200, 300, 400 and 460 kHz with margin 8, giving the spectral
+  radius of the round operator at margins 4, 6 and 8, time per bin and memory.
+- *Band:* the 150 kHz burst (the worst row of case (b)). All 1800 µs bins from 75 to 225 kHz, with a smooth window
+  V = 1 on 85–215 kHz and cosine edges to 75 and 225 kHz. The burst's main lobe is 90–210 kHz.
+- *Residual:* r = V × (direct (b) − healthy − frozen e). *Prediction:* Δ_J = V × (bounce 2 + … + bounce J).
+- Both are processed identically, at P3, P5 and P7 over 0–400 µs.
+- *Match* on each receiver, all of:
+  - ‖r − Δ‖ ≤ 0.5 ‖r‖ (shape and size together);
+  - correlation ≥ 0.85;
+  - best lag ≤ 0.1 period (timing);
+  - least-squares size of r on Δ within 0.8–1.2.
+- J = 2 is judged first; J = 3 is reported as "needed" if it lowers ‖r − Δ‖ by more than 10 %.
+- The band error of the total signal before and after is reported too.
+
+**A3, masks.** Bounces 2 and 3, processed, as a fraction of the total defect signal in 0–400 µs, worst over the rows:
+- Placement: once (method L) against repeated (w M w). Reported: this is the size of the double masking.
+- Margins: 4 against 6 and 8 with single placement. Pass ≤ 5e-3 for each bounce.
+- Hard cut (no roll-off) at the same last order. Pass ≤ 5e-3.
+- **No masks at all, with the table's numerical floor removed.** Entries of T are set to 0 above the order at which
+  their size has fallen below 1e-11, because physical entries keep falling and only rounding noise stays. If the
+  stability is physical, this version is also stable and gives the same bounces. Pass: spectral radius within 5 % of
+  method L, and bounces within 5e-3.
+- Spectral radius per bin for all of these. A radius above 1 at a bin is reported; it does not by itself invalidate a
+  finite number of bounces, which is why causality and wrap are tested per bounce.
+
+**A4, wraparound and causality, per bounce.**
+- Causality: content earlier than 10 µs before the bounce's earliest arrival, as a fraction of the total defect signal
+  in 0–400 µs. Pass ≤ 5e-3. The same fraction of the bounce itself, minus the burst filter's own pre-ringing, is reported.
+- Wraparound: the bounce with Π against without Π, same fraction. Pass ≤ 5e-3 without Π; if it fails, Π is part of
+  method L and the check is repeated with Π against a wider window (Π to 520 µs).
+
+**A5, cost of the full version.** Measured time and memory per bin, applying the operator bounce by bounce to the
+transmitter columns against building the dense masked matrix once per position and reusing it.
+
+**No tuning.** Margin, roll, window and thresholds are fixed here. A failure is reported, not adjusted away.
