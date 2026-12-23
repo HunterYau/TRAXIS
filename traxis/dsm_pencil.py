@@ -184,3 +184,85 @@ def grid(wp, xw, yw, k, n_per_rad=None, nmin=20000):
         psi, _ = wp.E[(xw or yw)[0]]; a, b = psi-math.pi/2, psi+math.pi/2
     n = max(nmin, int((b-a)*(n_per_rad or 0)))
     e = 1e-7*(b-a); return np.linspace(a+e, b-e, n)
+
+
+def pencil_exp_fast(ch, N, T=8., nbr=2500):
+    """pencil_exp (pencil-stationary-2) with the same mathematics, faster (Part 2b speed-up B, change 1):
+      * one CubicSpline on the stacked (theta, beta, Re A, Im A) instead of four;
+      * the root brackets of Phi' = theta' + nu - mu beta' found for all (mu, nu) at once: on each bracketing interval
+        [a_j, a_j+1] and for each mu, the crossed integer levels nu form the contiguous range between -G(a_j; mu) and
+        -G(a_j+1; mu) (closed ends) -> one vectorised range expansion, no Python loop over mu or monotone pieces.
+    Duplicate roots (a level exactly on a shared sample) are removed as in pencil_exp. Returns (C, info) like pencil_exp."""
+    af = ch['a']; Y = np.stack([ch['theta'], ch['beta'], ch['A'].real, ch['A'].imag], 1); S = CubicSpline(af, Y)
+    sth = lambda x, d=0: S(x, d)[..., 0]; sbe = lambda x, d=0: S(x, d)[..., 1]
+    Af = lambda x: (lambda v: v[..., 2]+1j*v[..., 3])(S(x))
+    step = max(1, (len(af)-1)//nbr); a = np.r_[af[:-1:step], af[-1]]
+    swl, swr = ch.get('switch', (False, False))
+    nu = np.arange(-N, N+1); M = 2*N+1
+    pref = (1/math.pi)*((-1j)**nu)[:, None]*(1j**nu)[None, :]
+    C = np.zeros((M, M), complex); info = dict(n_stationary=0, min_end_distance_widths=np.inf, n_endpoint_terms=0, n_uniform=0)
+    d1 = S(a, 1); t1 = d1[:, 0]; b1 = d1[:, 1]
+    G = t1[:, None]-nu[None, :]*b1[:, None]                                   # [a, mu]; Phi' = G + nu
+    lo_l = np.minimum(-G[:-1], -G[1:]); hi_l = np.maximum(-G[:-1], -G[1:])   # crossed levels nu in [lo_l, hi_l] (closed)
+    v0 = np.maximum(np.ceil(lo_l), -N).astype(np.int64); v1 = np.minimum(np.floor(hi_l), N).astype(np.int64)
+    cnt = np.maximum(v1-v0+1, 0); tot = int(cnt.sum())
+    xs = np.array([]); im = iv = np.array([], int)
+    if tot:
+        jj, mm = np.nonzero(cnt); c = cnt[jj, mm]; q = np.repeat(jj, c); im = np.repeat(mm, c)
+        start = np.repeat(v0[jj, mm], c); off = np.arange(tot)-np.repeat(np.cumsum(c)-c, c); NU = start+off; iv = NU+N
+        MU = nu[im]; lo, hi = a[q], a[q+1]
+        flo = G[q, im]+NU; fhi = G[q+1, im]+NU; x = lo-flo*(hi-lo)/np.where(fhi != flo, fhi-flo, 1.)
+        act = np.arange(len(x)); xtol = 4*np.finfo(float).eps*max(abs(a[0]), abs(a[-1]), a[-1]-a[0])
+        for _ in range(12):                                   # the same safeguarded Newton; converged roots leave the set
+            xa = x[act]; v1_ = S(xa, 1); v2_ = S(xa, 2)
+            f = v1_[:, 0]+NU[act]-MU[act]*v1_[:, 1]; fp = v2_[:, 0]-MU[act]*v2_[:, 1]
+            la, ha, fa = lo[act], hi[act], flo[act]
+            left = (f > 0) == (fa > 0); la = np.where(left, xa, la); ha = np.where(left, ha, xa); fa = np.where(left, f, fa)
+            xn = xa-f/np.where(fp != 0, fp, 1.); bad = (xn < la) | (xn > ha) | ~np.isfinite(xn)
+            xnew = np.where(f == 0, xa, np.where(bad, .5*(la+ha), xn))
+            lo[act], hi[act], flo[act], x[act] = la, ha, fa, xnew
+            keep = (np.abs(xnew-xa) > xtol) & (f != 0)
+            act = act[keep]
+            if not len(act): break
+        key = np.round(x/(a[-1]-a[0]+1e-300)*1e12)
+        _, uq = np.unique(np.stack([im, iv, key]), axis=1, return_index=True); uq = np.sort(uq)
+        x, im, iv, MU, NU = x[uq], im[uq], iv[uq], MU[uq], NU[uq]
+        xs = x; v0_ = S(x); v2_ = S(x, 2)
+        P2 = v2_[:, 0]-MU*v2_[:, 1]; Ph = v0_[:, 0]+NU*x-MU*v0_[:, 1]; w = np.sqrt(2*math.pi/np.abs(P2))
+        Full = w*np.exp(1j*np.sign(P2)*math.pi/4)
+        tol = 1e-12*w; half = (swl & (np.abs(x-a[0]) <= tol)) | (swr & (np.abs(x-a[-1]) <= tol))
+        np.add.at(C, (im, iv), np.where(half, .5, 1.)*pref[im, iv]*(v0_[:, 2]+1j*v0_[:, 3])*np.exp(1j*Ph)*Full); info['n_stationary'] = len(x)
+        info['n_on_switch_end'] = int(half.sum())
+        dl = np.where(swl, np.inf, (x-a[0])/w); dr = np.where(swr, np.inf, (a[-1]-x)/w)
+        info['min_end_distance_widths'] = float(np.minimum(dl, dr).min())
+    for e, on, se in ((0, swl, -1.), (1, swr, 1.)):
+        if not on: continue
+        xe = a[0] if e == 0 else a[-1]; fe = G[0 if e == 0 else -1][:, None]+nu[None, :]
+        ve0 = S(xe); ve2 = S(xe, 2)
+        fpe = (ve2[0]-nu*ve2[1])[:, None]*np.ones((1, M))
+        Pe = ve0[0]+nu[None, :]*xe-nu[:, None]*ve0[1]; ge = complex(ve0[2]+1j*ve0[3])
+        fz = fe == 0
+        val = np.where(fz, 0., se*ge*np.exp(1j*Pe)/(1j*np.where(fz, 1., fe)))
+        x0 = np.full((M, M), np.nan)
+        if len(xs):
+            order = np.argsort(-np.abs(xs-xe)); x0[im[order], iv[order]] = xs[order]
+        xe0 = xe-fe/np.where(fpe != 0, fpe, 1e-300); beyond = ((xe0-xe)*(1 if e == 1 else -1) > 0) & ~fz
+        x0 = np.where(np.isnan(x0) & beyond, xe0, x0)
+        ok = ~np.isnan(x0)
+        if ok.any():
+            ii, jj2 = np.nonzero(ok); x0o = x0[ii, jj2]; muo, nuo = nu[ii], nu[jj2]
+            inside = (x0o >= a[0]) & (x0o <= a[-1]); xc = np.clip(x0o, a[0], a[-1])
+            vc2 = S(xc, 2); P2 = np.where(inside, vc2[:, 0]-muo*vc2[:, 1], fpe[ii, jj2])
+            wv = np.sqrt(2*math.pi/np.abs(P2)); tt = (xe-x0o)/wv; use = np.abs(tt) <= T
+            if use.any():
+                ii, jj2, xu, P2u, tu, mu_u, nu_u, xcu = ii[use], jj2[use], x0o[use], P2[use], tt[use], muo[use], nuo[use], xc[use]
+                dx = xu-xcu; vc0 = S(xcu); vc1 = S(xcu, 1)
+                Ph0 = vc0[:, 0]+nu_u*xcu-mu_u*vc0[:, 1]+(vc1[:, 0]+nu_u-mu_u*vc1[:, 1])*dx+.5*P2u*dx**2
+                g0 = vc0[:, 2]+1j*vc0[:, 3]; Fu = np.sqrt(2*math.pi/np.abs(P2u))*np.exp(1j*np.sign(P2u)*math.pi/4)
+                Tail = _fresnel_part(P2u, xu, xu, np.full(len(xu), xe))-np.sign(xe-xu)*Fu/2
+                q_e = Ph0+.5*P2u*(xe-xu)**2; fq = P2u*(xe-xu); big = np.abs(tu) > 1e-3
+                fes = np.where(big, fe[ii, jj2], 1.); fqs = np.where(big, fq, 1.)
+                kap = np.where(big, (ge*np.exp(1j*Pe[ii, jj2])/fes)/(g0*np.exp(1j*q_e)/fqs), 1.)
+                val[ii, jj2] = se*g0*np.exp(1j*Ph0)*Tail*kap; info['n_uniform'] += int(use.sum())
+        C += pref*val; info['n_endpoint_terms'] += M*M
+    return C, info

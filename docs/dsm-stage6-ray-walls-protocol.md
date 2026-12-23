@@ -1265,3 +1265,50 @@ Files: `part2b_e_P1.json`, `part2b_control_P1.json`, `part2b_e_P2.json`. Counted
 - Shifted-B wall build: 10 682 s on 5 workers, no errors.
 
 → The conditions for Part B are met (e is training grade on P1 and P2, and the control fails clearly).
+
+## Part B registration: speed-up of frozen e (written before any fast result)
+
+**Reference.**
+- The frozen slow version is e (rw-e-1).
+- Its wall operator M' = w M w comes from the cached parts `outputs/dsm/rw_walls/g1800/B_B`, with margin 4 and roll-off 3.
+- All decisions use P1. P2 is a later regression check, not a holdout.
+
+**Profile at 240 kHz** (B→B, one frequency, single thread):
+
+| part | time | breakdown |
+|---|---|---|
+| converting corners | 45 s | pencil 34 s, chains 11 s (ray tracing on 5000 angles × 84 path/type pairs) |
+| the pencil's 5836 runs | — | 4.1 M stationary points, half the runs with none |
+| straight edges, dense | 11.5 s | 159 unit columns |
+| straight edges, 8 actual columns | 1.4 s | — |
+| type-keeping corners | 1.9 s | either way |
+
+Build log over the 807 frequencies: setup 2.1–2.5 s per frequency, 0.51 CPU-h in total.
+
+**Changes, one at a time, biggest first.** "Exact" means the masked operator M' is unchanged up to rounding.
+
+| change | what it does | exact? |
+|---|---|---|
+| F1 | Pencil: same equations, vectorised root bracketing, one spline, and Newton stops per root once converged (same safeguards) | exact |
+| F2 | Only orders with mask weight > 0: the wall path order limit is N_max = the largest masked order; the pencil computes only the pairs \|mu\| ≤ N_out(t_j), \|nu\| ≤ N_in(i) | exact; zero-weight entries are never used |
+| F3 | Actual coefficients: the first bounce is applied to w·b⁰ for the transmitters, as columns (8 per plate), instead of building M | exact by linearity |
+| F4 | Position-independent setup (cells, edge reflection model, waves, table) computed once per frequency and reused | exact |
+| F5 | Optional approximate changes, only if F1–F4 are not enough: fewer pencil angles; travel-phase-removed frequency interpolation; skipping late paths; ray straight edges | approximate |
+
+**Limits** (fixed now):
+
+- **Screening**, on representative bins near 30, 100, 175, 240, 320, 400 and 465 kHz, with P1's b⁰:
+  - rel = ‖a_fast − M'_cached b⁰‖ / ‖M'_cached b⁰‖;
+  - exact changes: rel ≤ 1e-9, otherwise it is a bug;
+  - approximate changes: rel ≤ 1e-3 to go on to a full run.
+- **Full-run acceptance** of the combined fast version against frozen e, on P1:
+  - all 8 receivers × 7 bursts; processed method signals (P1b route, direct part + wall round), over t ≤ 400 µs;
+  - worst ‖y_fast − y_frozen‖ / ‖y_frozen‖ ≤ 5e-3;
+  - the wall-term-only relative difference is reported for information;
+  - P2 then rerun as a regression check, with the same 5e-3 limit against frozen e on P2.
+- **Timing:**
+  - measured single-thread CPU seconds per frequency for each part, plus totals per defect position;
+  - per plate, one defect and 8 transmitters: setup, wall term, assembly and signal reconstruction; incident-field fits
+    reported separately as measured;
+  - a two-defect plate is a projection (4 site-pair wall operators plus the defect-defect terms), labelled as such;
+  - no H100 numbers are measured; any H100 figure is a labelled projection.
