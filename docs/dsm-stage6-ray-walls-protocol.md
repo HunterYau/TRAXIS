@@ -1595,3 +1595,8 @@ one face: γ = c |u_z,face|² / (2 ρ ∫|u|² dz).
      `PYTHONPATH=. ../../.venv/Scripts/python.exe -W ignore -m examples.dsm_holdout4_cmp compare`.
 - **Still halted:** (c) and (d) are blocked by `outputs/dsm/holdout4/HALT`. Delete it to allow them. (d) also needs a
   decision on the interaction (see the divergence finding).
+
+### Resumed (user, 2026-12-23 12:19)
+- Runs (c) and (d) are allowed again: HALT renamed to HALT.lifted. They are within the 4-run approval.
+- The S1 wall term resumed from 120 / 807 cached bins.
+- (d) is still not computable with the registered shortcut. The comparison reports it as such; no method change.
