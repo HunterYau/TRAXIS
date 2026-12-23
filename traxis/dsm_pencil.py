@@ -186,32 +186,36 @@ def grid(wp, xw, yw, k, n_per_rad=None, nmin=20000):
     e = 1e-7*(b-a); return np.linspace(a+e, b-e, n)
 
 
-def pencil_exp_fast(ch, N, T=8., nbr=2500):
+def pencil_exp_fast(ch, N, T=8., nbr=2500, mu_max=None, nu_max=None):
     """pencil_exp (pencil-stationary-2) with the same mathematics, faster (Part 2b speed-up B, change 1):
       * one CubicSpline on the stacked (theta, beta, Re A, Im A) instead of four;
       * the root brackets of Phi' = theta' + nu - mu beta' found for all (mu, nu) at once: on each bracketing interval
         [a_j, a_j+1] and for each mu, the crossed integer levels nu form the contiguous range between -G(a_j; mu) and
         -G(a_j+1; mu) (closed ends) -> one vectorised range expansion, no Python loop over mu or monotone pieces.
-    Duplicate roots (a level exactly on a shared sample) are removed as in pencil_exp. Returns (C, info) like pencil_exp."""
+    Duplicate roots (a level exactly on a shared sample) are removed as in pencil_exp. Returns (C, info) like pencil_exp.
+    mu_max / nu_max (change F2): only the entries |mu| <= mu_max (output), |nu| <= nu_max (input) are computed, the rest of C
+    is 0; every computed entry is the same as without the restriction (each (mu, nu) pair is evaluated on its own)."""
     af = ch['a']; Y = np.stack([ch['theta'], ch['beta'], ch['A'].real, ch['A'].imag], 1); S = CubicSpline(af, Y)
     sth = lambda x, d=0: S(x, d)[..., 0]; sbe = lambda x, d=0: S(x, d)[..., 1]
     Af = lambda x: (lambda v: v[..., 2]+1j*v[..., 3])(S(x))
     step = max(1, (len(af)-1)//nbr); a = np.r_[af[:-1:step], af[-1]]
     swl, swr = ch.get('switch', (False, False))
     nu = np.arange(-N, N+1); M = 2*N+1
+    mu_max = int(N) if mu_max is None else min(int(mu_max), int(N)); nu_max = int(N) if nu_max is None else min(int(nu_max), int(N))
+    mus = np.arange(-mu_max, mu_max+1); nus = np.arange(-nu_max, nu_max+1); o_m, o_n = int(N)-mu_max, int(N)-nu_max
     pref = (1/math.pi)*((-1j)**nu)[:, None]*(1j**nu)[None, :]
     C = np.zeros((M, M), complex); info = dict(n_stationary=0, min_end_distance_widths=np.inf, n_endpoint_terms=0, n_uniform=0)
     d1 = S(a, 1); t1 = d1[:, 0]; b1 = d1[:, 1]
-    G = t1[:, None]-nu[None, :]*b1[:, None]                                   # [a, mu]; Phi' = G + nu
+    G = t1[:, None]-mus[None, :]*b1[:, None]                                  # [a, mu]; Phi' = G + nu
     lo_l = np.minimum(-G[:-1], -G[1:]); hi_l = np.maximum(-G[:-1], -G[1:])   # crossed levels nu in [lo_l, hi_l] (closed)
-    v0 = np.maximum(np.ceil(lo_l), -N).astype(np.int64); v1 = np.minimum(np.floor(hi_l), N).astype(np.int64)
+    v0 = np.maximum(np.ceil(lo_l), -nu_max).astype(np.int64); v1 = np.minimum(np.floor(hi_l), nu_max).astype(np.int64)
     cnt = np.maximum(v1-v0+1, 0); tot = int(cnt.sum())
     xs = np.array([]); im = iv = np.array([], int)
     if tot:
-        jj, mm = np.nonzero(cnt); c = cnt[jj, mm]; q = np.repeat(jj, c); im = np.repeat(mm, c)
+        jj, mm = np.nonzero(cnt); c = cnt[jj, mm]; q = np.repeat(jj, c); gm = np.repeat(mm, c); im = gm+o_m
         start = np.repeat(v0[jj, mm], c); off = np.arange(tot)-np.repeat(np.cumsum(c)-c, c); NU = start+off; iv = NU+N
-        MU = nu[im]; lo, hi = a[q], a[q+1]
-        flo = G[q, im]+NU; fhi = G[q+1, im]+NU; x = lo-flo*(hi-lo)/np.where(fhi != flo, fhi-flo, 1.)
+        MU = mus[gm]; lo, hi = a[q], a[q+1]
+        flo = G[q, gm]+NU; fhi = G[q+1, gm]+NU; x = lo-flo*(hi-lo)/np.where(fhi != flo, fhi-flo, 1.)
         act = np.arange(len(x)); xtol = 4*np.finfo(float).eps*max(abs(a[0]), abs(a[-1]), a[-1]-a[0])
         for _ in range(12):                                   # the same safeguarded Newton; converged roots leave the set
             xa = x[act]; v1_ = S(xa, 1); v2_ = S(xa, 2)
@@ -237,20 +241,20 @@ def pencil_exp_fast(ch, N, T=8., nbr=2500):
         info['min_end_distance_widths'] = float(np.minimum(dl, dr).min())
     for e, on, se in ((0, swl, -1.), (1, swr, 1.)):
         if not on: continue
-        xe = a[0] if e == 0 else a[-1]; fe = G[0 if e == 0 else -1][:, None]+nu[None, :]
+        xe = a[0] if e == 0 else a[-1]; fe = G[0 if e == 0 else -1][:, None]+nus[None, :]       # [mu, nu] sub-block
         ve0 = S(xe); ve2 = S(xe, 2)
-        fpe = (ve2[0]-nu*ve2[1])[:, None]*np.ones((1, M))
-        Pe = ve0[0]+nu[None, :]*xe-nu[:, None]*ve0[1]; ge = complex(ve0[2]+1j*ve0[3])
+        fpe = (ve2[0]-mus*ve2[1])[:, None]*np.ones((1, len(nus)))
+        Pe = ve0[0]+nus[None, :]*xe-mus[:, None]*ve0[1]; ge = complex(ve0[2]+1j*ve0[3])
         fz = fe == 0
         val = np.where(fz, 0., se*ge*np.exp(1j*Pe)/(1j*np.where(fz, 1., fe)))
-        x0 = np.full((M, M), np.nan)
+        x0 = np.full(fe.shape, np.nan)
         if len(xs):
-            order = np.argsort(-np.abs(xs-xe)); x0[im[order], iv[order]] = xs[order]
+            order = np.argsort(-np.abs(xs-xe)); x0[im[order]-o_m, iv[order]-o_n] = xs[order]
         xe0 = xe-fe/np.where(fpe != 0, fpe, 1e-300); beyond = ((xe0-xe)*(1 if e == 1 else -1) > 0) & ~fz
         x0 = np.where(np.isnan(x0) & beyond, xe0, x0)
         ok = ~np.isnan(x0)
         if ok.any():
-            ii, jj2 = np.nonzero(ok); x0o = x0[ii, jj2]; muo, nuo = nu[ii], nu[jj2]
+            ii, jj2 = np.nonzero(ok); x0o = x0[ii, jj2]; muo, nuo = mus[ii], nus[jj2]
             inside = (x0o >= a[0]) & (x0o <= a[-1]); xc = np.clip(x0o, a[0], a[-1])
             vc2 = S(xc, 2); P2 = np.where(inside, vc2[:, 0]-muo*vc2[:, 1], fpe[ii, jj2])
             wv = np.sqrt(2*math.pi/np.abs(P2)); tt = (xe-x0o)/wv; use = np.abs(tt) <= T
@@ -264,5 +268,5 @@ def pencil_exp_fast(ch, N, T=8., nbr=2500):
                 fes = np.where(big, fe[ii, jj2], 1.); fqs = np.where(big, fq, 1.)
                 kap = np.where(big, (ge*np.exp(1j*Pe[ii, jj2])/fes)/(g0*np.exp(1j*q_e)/fqs), 1.)
                 val[ii, jj2] = se*g0*np.exp(1j*Ph0)*Tail*kap; info['n_uniform'] += int(use.sum())
-        C += pref*val; info['n_endpoint_terms'] += M*M
+        C[o_m:o_m+len(mus), o_n:o_n+len(nus)] += pref[o_m:o_m+len(mus), o_n:o_n+len(nus)]*val; info['n_endpoint_terms'] += val.size
     return C, info

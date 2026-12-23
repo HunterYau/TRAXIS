@@ -1312,3 +1312,39 @@ Build log over the 807 frequencies: setup 2.1–2.5 s per frequency, 0.51 CPU-h 
     reported separately as measured;
   - a two-defect plate is a projection (4 site-pair wall operators plus the defect-defect terms), labelled as such;
   - no H100 numbers are measured; any H100 figure is a labelled projection.
+
+### Part B screening results (before any full run)
+File: `partB_screen.json`. Rel is against the cached M' b0 at the 7 representative bins.
+
+| change | rel (max) | time per bin (s, 30 → 465 kHz) | outcome |
+|---|---|---|---|
+| frozen slow build (log) | — | 42, 41, 53, 59, 75, 85, 92 | — |
+| F1 | 1.1e-15 | 24, 28, 34, 39, 53, 57, 62 | exact |
+| F2 | 1.1e-15 | — | exact |
+| F3 | 1.3e-15 | — | exact |
+| F4 | 1.3e-15 | 20, 21, 23, 28, 42, 44, 43 | exact |
+
+- The straight-edge part is dominated by direct edge solves for A0 waves at real kt in the SH0 pole zone (k_SH0, 1.3 k_SH0]:
+  - 3053 eigen-solves at 400 kHz, independent of the column count;
+  - so F3 helps little there; my early 8-column timing had reused contours already cached by the dense run.
+
+**Approximate changes** (`partB_screen5.json`):
+
+- **F5a: A0 reflection in the SH0 pole zone from the table, not direct solves.**
+  - A0 does not couple to S0 / SH0, and RBin2 sets those couplings to 0.
+  - Real in-plane waves never reach kt > k_SH0, and the one-axis legs are complex.
+  - |R11 direct − table| ≤ 1.3e-6 at 100–465 kHz.
+  - Rel 6e-9 to 1.2e-7. Time 17, 18, 19, 20, 23, 26, 26 s per bin.
+  - **Accepted** (≤ 1e-3).
+- **F5b: fewer chain angles** (5000 → 2500 / 1250).
+  - Rel 1.0–2.5e-2 / 1.9–4.5e-2. **Rejected** (> 1e-3).
+- **Finding: the frozen converting-corner term is not converged in its angle sampling.**
+  - At P1 b0, the first-bounce output a changes by 0.87 % / 0.93 % (100 kHz) and 1.0 % / 1.1 % (240 kHz) going from 5000
+    to 10 000 / 20 000 angles.
+  - 10 000 vs 20 000 still differ by 0.31 % / 0.93 %: no clean convergence.
+  - The wall term is about 10–15 % of the receiver signal (no-walls worst 14.9 %), so this is about 0.1–0.2 % of the
+    receiver waveforms. That is an estimate, not measured.
+  - The A verdicts are measured against the direct runs and include it. **Frozen e is not changed.** Recorded as a known
+    numerical error of e's converting-corner part.
+
+**Combined fast version** = F1 + F2 + F3 + F4 + F5a (VERSION rw-fast-1+F5a). Full 807-bin run next. Acceptance as registered.
