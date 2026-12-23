@@ -1348,3 +1348,92 @@ File: `partB_screen.json`. Rel is against the cached M' b0 at the 7 representati
     numerical error of e's converting-corner part.
 
 **Combined fast version** = F1 + F2 + F3 + F4 + F5a (VERSION rw-fast-1+F5a). Full 807-bin run next. Acceptance as registered.
+
+## Part E: four full-plate holdout runs. Registration (written before any holdout record is read)
+User approval 2026-12-22: 4 full-plate runs, about 3 h GPU in total; stop if the total goes over about 3.5 h.
+
+**Change C.** The small recess is now 20 × 2 mm (the 20 × 0.75 mm table was never started). All recesses share the 2 mm
+depth.
+
+**Setup.**
+- 500 mm plate, 8 PZTs (SM412 config as Stage 3), sharp corners, CD, transmitter P1, all 8 channels saved.
+- One shared mesh with patches at:
+  - S1 (100, 60) mm: 40 × 2, the R40 patch (R 20 mm, P 25 mm, n_in 4, n_out 6);
+  - S2 (170, 300) mm: 20 × 2;
+  - S3 (145, 85) mm: 20 × 2;
+  - S2 and S3 use the R20 patch: R 10 mm, P 12.5 mm, n_in 2, n_out 3.
+- Module `examples/dsm_holdout4.py`. Outputs in `outputs/dsm/holdout4/`, results in
+  `docs/research-results/dsm/holdout4/`, fit cache in `outputs/dsm/holdout4/fits`.
+- Runs, in order:
+  - (a) healthy, with map rings (25 / 30 / 35 mm, half-width 0.6 mm) at S1–S3 and their images for P3 (L−x, y), P5
+    (L−x, L−y) and P7 (x, L−y);
+  - (b) 40 × 2 at S1;
+  - (c) 20 × 2 at S2;
+  - (d) 40 × 2 at S1 plus 20 × 2 at S3. The rim gap is about 21.5 mm, a deliberate stress test below the 110 mm Stage 1
+    gap.
+
+**Preflight** (`smoke20.json`, `mesh_match.json`).
+- **R20 patch stable step**, on a 100 mm test plate:
+  - CD limit 6.92 ns, the same as R40, healthy and with the recess removed;
+  - dt0 4.61 ns = 0.67 of the limit; finite.
+- **Shared mesh**, all four variants:
+  - identical points, elements, PZT bodies and configuration;
+  - the dropped elements are exactly the removed recesses;
+  - constraints differ only at inert nodes;
+  - 34.48 M vector DOFs plus 119 136 body DOFs.
+- **Removed volumes** equal the cylinders to about 1e-14 relative: S1 2.513e-6 m³ (720 elements); S2 and S3 6.283e-7 m³
+  (180 elements each).
+- **Map groups:** 5672 to 7972 nodes per group, 12 groups.
+- **Resources** (user decision 2026-12-22): Windows and the user's open programs hold about 1.1 GB of the 8 GB GPU, so the
+  7.5 GB-free guard could not be met.
+  - The user approved GPU ≥ 6.8 GB free and RAM ≥ 6.3 + 1.0 GB available.
+  - The Stage 3 runs of the same size used 7.55–7.74 GB device including the same baseline.
+  - During GPU stepping, Part B runs on the CPU (3 workers); a supervisor pauses it during each plate's mesh build.
+
+**Shortcut, frozen now.** No parameter is changed after any holdout record is read.
+- Variant e with the A1 masks: margin 4, roll-off 3, parts one + cray + cconv, K_w = 1, no Π.
+  - It uses the Part B fast first bounce if Part B acceptance passes, otherwise the frozen slow e.
+- **Per recess:** its own table, radius and order limits.
+  - S1 uses D40_d2: the 900 µs table plus the mid-bin tables.
+  - S2 and S3 use D20_d2_g1800 (Part C).
+  - The mask is N0 = k_i a + 4 with a = 20 mm (S1) or 10 mm (S2, S3).
+  - The order limit nT comes from each recess's own table.
+  - The hardcoded 20 mm radius is removed. For a cross pair s → r, the input orders use s's mask and the output orders
+    use r's mask.
+- **Inputs:** fits of run (a) at S1–S3, with the Part A fit settings (map v2, t_split 225 µs, NMAX, ring radii):
+  - transmitter P1, V and Q;
+  - receivers P3, P5 and P7 through the image groups (same symmetry operators as Stage 6);
+  - pairing table W at r = 30 mm.
+- **Free-plate multiple scattering for (d):** b = (I − T G)⁻¹ T inc, iterated to 1e-8.
+  - G is the Graf translation S1 ↔ S3, with each side's own orders.
+- **Wall round for (d)**, exactly one:
+  - a_r = Σ_s M_{s→r} b_s over the self-returns S1→S1, S3→S3 and the cross-returns S1→S3, S3→S1;
+  - then b^w = (I − T G)⁻¹ T a, i.e. the direct interaction also acts on the wall-returned field;
+  - the S1→S1 wall term is reused from (b).
+- **No-wall version:** the same without the wall round. Both are reported.
+
+**Signals and rows.**
+- **Direct:** (defect − healthy) impulse records → 7 bursts, 100–300 kHz → h5b, exactly as in Part A.
+- **Shortcut:** the same route (spectra → synthesis → self-term subtraction → bursts → h5b).
+- **Receivers:** P3, P5 and P7, 21 rows per case. The counted rows follow the second-hits signal rule (energy fraction and
+  relative-norm rules within each burst).
+
+**Cases:** (b), (c), (d), and (d) − (b) against shortcut (d) − shortcut (b), so that S1 cannot hide errors at S3.
+
+**Verdicts** (per case, as in Part A, over the counted rows at [0, 400 µs]):
+- **1 % test:** every counted row has envelope ≤ 1e-2 and phase ≤ 5e-3 periods.
+- **Training grade:** worst envelope ≤ 5e-2 and worst phase ≤ 1e-2 periods.
+- **Also reported:** raw waveform error, amplitude error, arrival difference and correlation per row.
+- **Where an error starts:** the first cumulative window (150–400 µs) and the first 50 µs slice in which each failing row
+  fails.
+
+**Near field before reading (d).**
+- From both tables (D40 and D20), estimate the non-propagating outgoing content of each recess at the other recess:
+  - table columns beyond the three propagating types, at a rim-to-rim gap of 21.5 mm and centre-to-centre distance 51.5
+    mm;
+  - relative to the propagating scattered field, per burst band.
+- This is written before (d) is compared.
+
+**Holdout rule.**
+- Nothing is tuned to these runs.
+- If a case fails, report which one, when the error starts and the likely cause, then STOP before changing the method.

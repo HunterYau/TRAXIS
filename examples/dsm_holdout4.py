@@ -31,7 +31,7 @@ R20 = dict(R=.010, depth=.002, P=.0125, n_in=2, n_out=3)          # 20 x 2 mm pa
 SITES = {'S1': ((100, 60), R40), 'S2': ((170, 300), R20), 'S3': ((145, 85), R20)}
 REMOVED = {'healthy': (), 'S1': ('S1',), 'S2': ('S2',), 'S1S3': ('S1', 'S3')}
 ORDER = ['healthy', 'S1', 'S2', 'S1S3']
-TX = 'P1'; EST_PEAK_GB = 6.4; GPU_FREE_MIN_MIB = 7.5*1024
+TX = 'P1'; EST_PEAK_GB = 6.3; GPU_FREE_MIN_MIB = 6800    # user decision 2026-12-22: GPU >= 6.8 GB free, RAM >= peak 6.3 + 1.0 GB
 
 
 def plate4():
@@ -165,7 +165,7 @@ def run(variant):
 def guarded(variant):
     import subprocess
     r = resources(); why = []
-    if r['ram_available_gb'] < EST_PEAK_GB+1.5: why.append(f"RAM available {r['ram_available_gb']:.2f} GB < {EST_PEAK_GB}+1.5")
+    if r['ram_available_gb'] < EST_PEAK_GB+1.0: why.append(f"RAM available {r['ram_available_gb']:.2f} GB < {EST_PEAK_GB}+1.0")
     if r['swap_used_gb'] >= 4: why.append(f"swap {r['swap_used_gb']:.2f} GB")
     need = 11+(3.5 if variant == 'healthy' else 0)
     if r['disk_c_free_gb'] < need: why.append(f"C: free {r['disk_c_free_gb']:.1f} GB < {need}")
@@ -173,15 +173,6 @@ def guarded(variant):
     print('resources', json.dumps(r), flush=True)
     if why: print('REFUSED', variant, why, flush=True); return 1
     return subprocess.run([sys.executable, '-m', 'examples.dsm_holdout4', 'run', variant]).returncode
-
-
-if __name__ == '__main__':
-    a = sys.argv[1:]
-    if a[0] == 'smoke20': smoke20()
-    elif a[0] == 'match': match()
-    elif a[0] == 'run': run(a[1])
-    elif a[0] == 'guarded': sys.exit(guarded(a[1]))
-    elif a[0] == 'sequence': sequence()
 
 
 def sequence(budget_h=3.5, wait_max_h=12., poll_s=120):
@@ -202,3 +193,12 @@ def sequence(budget_h=3.5, wait_max_h=12., poll_s=120):
         print(f'{tag}: {r["total_s"]/60:.1f} min; projected total {proj:.2f} h (budget {budget_h} h)', flush=True)
         if proj > budget_h: print('STOP: projected total over budget', flush=True); return
     print('ALL DONE', [round(u/60, 1) for u in used], flush=True)
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if a[0] == 'smoke20': smoke20()
+    elif a[0] == 'match': match()
+    elif a[0] == 'run': run(a[1])
+    elif a[0] == 'guarded': sys.exit(guarded(a[1]))
+    elif a[0] == 'sequence': sequence()
