@@ -1,0 +1,285 @@
+{
+ "limit": 0.001,
+ "runs": {
+  "SM412-T30": {
+   "name": "SM412-T30",
+   "case": {
+    "cfg": "C2",
+    "bond": {
+     "thickness_m": 3e-05,
+     "loss_factor": 0.02,
+     "damper": true
+    },
+    "material": "sm412-fitted"
+   },
+   "mode": "normal",
+   "host_dofs": 1367388,
+   "body_dofs": 11140,
+   "stable_dt_s": 5.5129707150708826e-09,
+   "dt_s": 3.251658366518472e-09,
+   "steps": 27678,
+   "wall_s": 201.61602980000316,
+   "max_cg_residual": 3.444234199498054e-16,
+   "mass_cg_iterations": 67,
+   "capacitance_f": [
+    3.415578699243411e-10,
+    6.831157398486841e-10
+   ],
+   "peak_rss_bytes": 701235200,
+   "process_lifetime_peak_bytes": 701235200,
+   "peak_cupy_pool_bytes": 342539776,
+   "peak_device_used_bytes": 1492647936,
+   "samples": 3410
+  },
+  "SM412-RXDRIVE": {
+   "name": "SM412-RXDRIVE",
+   "case": {
+    "cfg": "C2",
+    "bond": {
+     "thickness_m": 3e-05,
+     "loss_factor": 0.02,
+     "damper": true
+    },
+    "material": "sm412-fitted",
+    "mode": "rxdrive"
+   },
+   "mode": "rxdrive",
+   "host_dofs": 1367388,
+   "body_dofs": 11140,
+   "stable_dt_s": 5.512970715070882e-09,
+   "dt_s": 3.251658366518472e-09,
+   "steps": 27678,
+   "wall_s": 201.83514719997765,
+   "max_cg_residual": 3.3967671709043035e-16,
+   "mass_cg_iterations": 67,
+   "capacitance_f": [
+    3.415578699243411e-10,
+    6.831157398486841e-10
+   ],
+   "peak_rss_bytes": 691998720,
+   "process_lifetime_peak_bytes": 727879680,
+   "peak_cupy_pool_bytes": 342539776,
+   "peak_device_used_bytes": 1492647936,
+   "samples": 3404
+  },
+  "SM412-E1-LOAD": {
+   "name": "SM412-E1-LOAD",
+   "case": {
+    "cfg": "C2",
+    "bond": {
+     "thickness_m": 3e-05,
+     "loss_factor": 0.02,
+     "damper": true
+    },
+    "material": "sm412-fitted",
+    "mode": "circuit"
+   },
+   "mode": "circuit",
+   "host_dofs": 1367388,
+   "body_dofs": 11140,
+   "stable_dt_s": 5.512970715070882e-09,
+   "dt_s": 3.251658366518472e-09,
+   "steps": 27678,
+   "wall_s": 222.0269707000116,
+   "max_cg_residual": 5.164809214730156e-16,
+   "mass_cg_iterations": 67,
+   "capacitance_f": [
+    3.415578699243411e-10,
+    6.831157398486841e-10
+   ],
+   "circuit": {
+    "source_series_ohm": 50.0,
+    "load_capacitance_f": 1.15e-10,
+    "load_resistance_ohm": 1000000.0,
+    "file": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\.worktrees\\dataset-scattering-tables\\configs\\electrical-loading.json"
+   },
+   "peak_rss_bytes": 716525568,
+   "process_lifetime_peak_bytes": 728195072,
+   "peak_cupy_pool_bytes": 342539776,
+   "peak_device_used_bytes": 1492647936,
+   "samples": 3730
+  },
+  "SM412-E2-AL300": {
+   "name": "SM412-E2-AL300",
+   "case": {
+    "cfg": "C2",
+    "bond": {
+     "thickness_m": 3e-05,
+     "loss_factor": 0.02,
+     "damper": true
+    },
+    "material": "sm412-fitted",
+    "mode": "alpha",
+    "fc": 300000.0
+   },
+   "mode": "alpha",
+   "host_dofs": 1367388,
+   "body_dofs": 11140,
+   "stable_dt_s": 5.512970715070882e-09,
+   "dt_s": 3.251658366518472e-09,
+   "steps": 27678,
+   "wall_s": 201.73632460000226,
+   "max_cg_residual": 3.4904651220888514e-16,
+   "mass_cg_iterations": 67,
+   "capacitance_f": [
+    3.415578699243411e-10,
+    6.831157398486841e-10
+   ],
+   "alpha_per_s": 2210.861615814628,
+   "eta": 0.0011728985154967763,
+   "fc": 300000.0,
+   "peak_rss_bytes": 728195072,
+   "process_lifetime_peak_bytes": 728195072,
+   "peak_cupy_pool_bytes": 342539776,
+   "peak_device_used_bytes": 1492647936,
+   "samples": 3406
+  }
+ },
+ "electrical": {
+  "config": {
+   "source_series_ohm": 50.0,
+   "load_capacitance_f": 1.15e-10,
+   "load_resistance_ohm": 1000000.0,
+   "file": "C:\\Users\\bobty\\PycharmProjects\\HelloWorld\\TRAXIS\\.worktrees\\dataset-scattering-tables\\configs\\electrical-loading.json"
+  },
+  "table": {
+   "100kHz": {
+    "C_eff_actuator_nf": 2.2708106336963882,
+    "C_eff_receiver_nf": 2.2673827869550958,
+    "source_factor": [
+     0.9959726594018091,
+     -4.0744579107559895
+    ],
+    "receiver_factor": [
+     0.9517315973488145,
+     -0.009159685568481693
+    ]
+   },
+   "150kHz": {
+    "C_eff_actuator_nf": 2.270349616304463,
+    "C_eff_receiver_nf": 2.260212232735794,
+    "source_factor": [
+     0.9912429877721981,
+     -6.0877524516045955
+    ],
+    "receiver_factor": [
+     0.9516192208313919,
+     -0.06638593547761074
+    ]
+   },
+   "200kHz": {
+    "C_eff_actuator_nf": 2.2690827735935812,
+    "C_eff_receiver_nf": 2.2744119899089354,
+    "source_factor": [
+     0.984905322198517,
+     -8.072124675464751
+    ],
+    "receiver_factor": [
+     0.9519258433936983,
+     -0.08723663117023353
+    ]
+   },
+   "250kHz": {
+    "C_eff_actuator_nf": 2.276020423881417,
+    "C_eff_receiver_nf": 2.2821537184769323,
+    "source_factor": [
+     0.9769587635039229,
+     -10.057742727059871
+    ],
+    "receiver_factor": [
+     0.9520854356649058,
+     -0.09244042465317694
+    ]
+   },
+   "300kHz": {
+    "C_eff_actuator_nf": 2.288788647083033,
+    "C_eff_receiver_nf": 2.269558282779957,
+    "source_factor": [
+     0.9672682020790421,
+     -12.04348228564294
+    ],
+    "receiver_factor": [
+     0.9519015498077508,
+     -0.14140929245867134
+    ]
+   }
+  },
+  "shortcut_vs_direct": {
+   "all": {
+    "env_pre": 0.00029555836723488336,
+    "phase_pre": 2.6422171261065163e-05,
+    "peakrel_pre": 0.00037920048089140515,
+    "env_full": 0.0005305394067322419,
+    "peakrel_full": 0.0004460588577870525
+   },
+   "S0": {
+    "env_pre": 6.590099214547426e-05,
+    "phase_pre": 6.103134669691403e-06,
+    "peakrel_pre": 0.00014963411065941782,
+    "env_full": 0.0004867078794906084,
+    "peakrel_full": 0.00032448507510050454
+   },
+   "A0": {
+    "env_pre": 0.00029555836723488336,
+    "phase_pre": 2.6422171261065163e-05,
+    "peakrel_pre": 0.00037920048089140515,
+    "env_full": 0.0005305394067322419,
+    "peakrel_full": 0.0004460588577870525
+   },
+   "voltage": {
+    "env_pre": 0.0001237484189972525,
+    "phase_pre": 1.7055764786315493e-05,
+    "peakrel_pre": 1.0896599641784486e-05,
+    "env_full": 1.853720377219315e-05,
+    "peakrel_full": 1.672327365359565e-05
+   },
+   "dip_270_285_env_pre": 0.00018285116429903064,
+   "f50_env_full_frame_affected": 0.00021419026711759178
+  },
+  "effect_size_loaded_vs_ideal": {
+   "all": {
+    "env_pre": 0.09782358926211303,
+    "phase_pre": 0.036892452196763334,
+    "peakrel_pre": 0.21202458820914968,
+    "env_full": 0.09017813024715589,
+    "peakrel_full": 0.21202458820914968
+   },
+   "S0": {
+    "env_pre": 0.05751658190466988,
+    "phase_pre": 0.03371175038997937,
+    "peakrel_pre": 0.21202458820914968,
+    "env_full": 0.041266723182288426,
+    "peakrel_full": 0.21202458820914968
+   },
+   "A0": {
+    "env_pre": 0.03943049034329164,
+    "phase_pre": 0.03274235832875353,
+    "peakrel_pre": 0.10726173523308961,
+    "env_full": 0.03942942514172634,
+    "peakrel_full": 0.10726173523308961
+   },
+   "voltage": {
+    "env_pre": 0.09782358926211303,
+    "phase_pre": 0.036892452196763334,
+    "peakrel_pre": 0.11340765556567842,
+    "env_full": 0.09017813024715589,
+    "peakrel_full": 0.1317511041370116
+   },
+   "dip_270_285_env_pre": 0.08641197555650595,
+   "f50_env_full_frame_affected": 0.04931007684171467
+  },
+  "passed": true
+ },
+ "aluminum_damping": {
+  "eta": 0.0011728985154967763,
+  "fc": 300000.0,
+  "alpha_per_s": 2210.861615814628,
+  "shortcut_vs_direct_at_fc": {
+   "env_pre": 2.2535121159354993e-06,
+   "env_full": 8.40569358186343e-06,
+   "peakrel_full": 3.1182892833211543e-06
+  },
+  "effect_size_damped_vs_undamped_env_full": 0.009045342223099644,
+  "passed": true
+ }
+}
