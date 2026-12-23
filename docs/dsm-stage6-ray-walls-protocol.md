@@ -1516,3 +1516,51 @@ the concurrent GPU plate run):
   - the table's own limit n_table (entries > 1e-9 of the maximum) is 8–20;
   - it falls below N0 + 3 only at 21–66 kHz, where the dropped orders are below 1e-9 of the largest entry;
   - so this is not a real cap.
+
+## Part D results: real-world effects (all effects OFF in every shortcut-vs-simulator test)
+**D1: requalification with the SM412 PZT** against small direct runs (`q5-effects-sm412/requalification.json`; limit 1e-3).
+- **Electrical loading:** shortcut vs direct worst envelope 5.3e-4 (S0 4.9e-4, A0 5.3e-4; voltage 1.2e-4). PASS.
+  - The loaded-vs-ideal effect itself is about 10 % of the envelope and 21 % of the peak.
+- **Aluminium damping** (α at fc = 300 kHz): 8.4e-6. PASS.
+  - The damped-vs-undamped effect is 0.9 %.
+- The 4 runs took 200–220 s each, on 1.49 GB of device memory.
+
+**D2: effects on the shortcut output** (`examples/dsm_effects.py`, `tests/test_dsm_effects.py`).
+- The order of operations: damping on the impulse response, then burst and filter. Receiver loading Fr is always applied.
+  Generator loading Fs is applied only when the input is the generator voltage. Fs and Fr come from D1's factors.npz.
+- Tests:
+  - OFF is bitwise identical to the shortcut route;
+  - damping equals `damp_impulse` → `direct_b`;
+  - unit factors are identities;
+  - Fs acts only for generator input.
+- All tests pass (run without pytest, which is not installed in the shared venv).
+
+**D3: solder on a PZT** (`examples/q5_solder.py`, `q5-solder/solder.json`). Half plate 200 × 100 mm, 25 mm probe ring;
+the solder is a hemisphere of 8400 kg/m³; the quarter slab checks receiving. The error measure is how well one complex
+gain per frequency, least-squares over directions, predicts every direction (per-direction burst envelope error):
+
+| solder | S0 error (100–300 kHz) | A0 error | gain at 300 kHz (S0 / A0) |
+|---|---|---|---|
+| 5 mg centred | 0.2–0.6 % | 0.03–0.17 % | 1.02 / 0.93, −2.9° |
+| 20 mg centred | 0.1–0.3 % | 0.04–0.20 % | 1.11 / 0.68, −11.6° |
+| 50 mg centred | 0.2–0.5 % | 0.04–0.32 % | 1.32 / 0.27 |
+| 5 mg, 2.5 mm off centre | 2.3–10 % | 0.9–14 % | — |
+| 20 mg off centre | 10–79 % | 3.9–63 % | — |
+| 50 mg off centre | 23–186 % | 9–76 % | — |
+
+- **Centred solder:** one complex gain per frequency is enough (≤ 0.6 %), but that gain is large for A0 above 200 kHz.
+- **Off-centre solder:** this is directional; a single gain fails above about 100 kHz even at 5 mg.
+- **Receiving:** the rule (receive gain = send gain × C_eff,0 / C_eff,s) was checked on the quarter slab: 0.45 / 0.44 /
+  1.6 / 1.0 / 9.7 % at 100 / 150 / 200 / 250 / 300 kHz. It is good up to 250 kHz and poor at 300 kHz.
+
+**D4: foam** (analytic modal energy; `examples/dsm_foam.py`, `q5-effects-sm412/foam_D4.json`). The foam is a dashpot c on
+one face: γ = c |u_z,face|² / (2 ρ ∫|u|² dz).
+- **Full coverage at c = 3e4:**
+  - A0 γ = 1340–1500 /s (Kirchhoff c/2ρh = 1750), so A0 loses 41–45 % of its amplitude over 400 µs;
+  - S0 loses 0.6–6 % (100–300 kHz);
+  - SH0 is unaffected.
+- **Full coverage at c = 3e3:** A0 loses about 5.5 %; S0 ≤ 0.6 %.
+- **2 × 2 cm pad:**
+  - A0 loses 0.86–1.1 % per crossing at c = 3e4, and 0.09–0.11 % at c = 3e3;
+  - S0 ≤ 0.06 %;
+  - pad reflection |R| ≤ 1.2e-3.
