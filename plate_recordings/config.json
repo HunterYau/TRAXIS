@@ -1,0 +1,36 @@
+{
+  "burst": {
+    "shape": "hann",
+    "cycles": 5,
+    "voltage_peak_v": 1.0,
+    "frequencies_hz": [100000, 150000, 200000, 250000, 300000],
+    "confirmed_by_user": false,
+    "where_from": {
+      "shape": "examples/q5_phase3_strip.py burst(), used by traxis/record_time.py: sin(pi t/T)^2 * sin(2 pi f t), T = cycles/f",
+      "cycles": "5: default of the same function, traxis/fem.py tone_burst and configs/scenarios-study.json",
+      "voltage_peak_v": "NOT A REAL VALUE. configs/pzt/user-hardware-plan.json has drive_voltage_v = null. 1 V is the simulator's own unit pulse. Signals scale exactly with this number.",
+      "frequencies_hz": "user, 2026-12-21 and 2026-12-23"
+    }
+  },
+  "recording": {"length_s": 0.0004, "dt_s": 2e-07, "why_dt": "0.2 us is the step the reconstruction AI's own cost test uses (reconstruction_ai/gpu_costs.py)"},
+  "map_size": 512,
+  "source_root": "C:/Users/bobty/PycharmProjects/HelloWorld/TRAXIS/.worktrees/dataset-scattering-tables/outputs/dsm/stage3",
+  "work_root": "E:/TRAXIS Project Outputs/plate_recordings",
+  "bundle": "dataset-v1",
+  "plates": [
+    {"id": "healthy", "runs": {"P1": "healthy_P1_map", "P2": "healthy_P2_map"}, "healthy_runs": {"P1": "healthy_P1_map", "P2": "healthy_P2_map"}},
+    {"id": "one-defect", "runs": {"P1": "single_P1", "P2": "single_P2"}, "healthy_runs": {"P1": "healthy_P1_map", "P2": "healthy_P2_map"}},
+    {"id": "two-defects", "runs": {"P1": "two_P1", "P2": "two_P2"}, "healthy_runs": {"P1": "healthy_P1_map", "P2": "healthy_P2_map"}}
+  ],
+  "split": "train",
+  "extra_runs_read_only": {
+    "holdout4_healthy_P1": "C:/Users/bobty/PycharmProjects/HelloWorld/TRAXIS/.worktrees/dataset-scattering-tables/outputs/dsm/holdout4/healthy_P1_map",
+    "holdout4_S1_P1": "C:/Users/bobty/PycharmProjects/HelloWorld/TRAXIS/.worktrees/dataset-scattering-tables/outputs/dsm/holdout4/S1_P1",
+    "holdout4_S2_P1": "C:/Users/bobty/PycharmProjects/HelloWorld/TRAXIS/.worktrees/dataset-scattering-tables/outputs/dsm/holdout4/S2_P1",
+    "holdout4_S1S3_P1": "C:/Users/bobty/PycharmProjects/HelloWorld/TRAXIS/.worktrees/dataset-scattering-tables/outputs/dsm/holdout4/S1S3_P1"
+  },
+  "direct_burst_test": {
+    "folder": "C:/Users/bobty/PycharmProjects/HelloWorld/TRAXIS/.worktrees/q5-spectral-qualification/outputs/q5-phase3",
+    "pulse": "impulse-Q5-2.0-f2-notch-A0.npz", "burst": "direct-burst-A0-300k-Q5-2.0-f2-notch.npz", "frequency_hz": 300000
+  }
+}

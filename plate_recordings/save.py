@@ -1,0 +1,92 @@
+"""Builds the dataset for the reconstruction AI.
+
+  python -B -m plate_recordings.save inventory     lists the runs (read only)
+  python -B -m plate_recordings.save copy          copies the needed runs to E: and checks the copies
+  python -B -m plate_recordings.save build         splits, writes signals, maps and manifest.json (replaces only its own bundle folder)"""
+import json
+import shutil
+import sys
+from pathlib import Path
+
+from .core import HERE, IDS, burst, load_config, maps, np, read_run, same_physics, sha, split, stay_out_of_the_way, times_of
+
+
+def needed(cfg): return sorted({n for p in cfg['plates'] for k in ('runs', 'healthy_runs') for n in p[k].values()})
+
+
+def inventory(cfg):
+    rows = []; runs = {n: read_run(Path(cfg['source_root'])/n) for n in needed(cfg)}; runs.update({k: read_run(v) for k, v in cfg['extra_runs_read_only'].items()})
+    healthy = {k: r for k, r in runs.items() if not r['defects']}
+    for k, r in runs.items():
+        partner = [h for h, q in healthy.items() if q['sender'] == r['sender'] and not same_physics(q, r)]
+        rows.append(dict(run=k, sender=r['sender'], length_us=round(r['length_s']*1e6, 3), step_ns=r['dt']*1e9, steps=len(r['volt']), units='V (open PZT) for a 1 V pulse', long_enough=bool(r['length_s'] >= cfg['recording']['length_s']),
+                         defects=[dict(x_mm=d['center_m'][0]*1e3, y_mm=d['center_m'][1]*1e3, diameter_mm=d['diameter_m']*1e3, depth_mm=d['depth_m']*1e3) for d in r['defects']], healthy_partner_same_mesh=partner, mesh=r['mesh'][0][:12],
+                         minutes=round(r['result']['total_s']/60, 1), simulator_commit=r['meta']['git']['commit'][:7], uncommitted_simulator_files=r['meta']['git']['dirty'], sha256=r['sha256']))
+        print({a: b for a, b in rows[-1].items() if a not in ('sha256', 'units')}, flush=True)
+    (HERE/'results/inventory.json').write_text(json.dumps(rows, indent=1)); return rows
+
+
+def copy(cfg):
+    out = Path(cfg['work_root'])/'source-copies'; total = sum((Path(cfg['source_root'])/n/f).stat().st_size for n in needed(cfg) for f in ('records.npz', 'result.json'))
+    free = shutil.disk_usage(Path(cfg['work_root']).anchor).free; print(f'copying {total/1e6:.1f} MB, free on target {free/1e9:.0f} GB')
+    if free < 20*total: raise SystemExit('too little disk space')
+    log = {}
+    for n in needed(cfg):
+        for f in ('records.npz', 'result.json'):
+            a, b = Path(cfg['source_root'])/n/f, out/n/f; before = sha(a); b.parent.mkdir(parents=True, exist_ok=True)
+            if not b.exists() or sha(b) != before: shutil.copyfile(a, b)
+            log[f'{n}/{f}'] = dict(bytes=b.stat().st_size, sha256=before, copy_matches=sha(b) == before, original_unchanged=sha(a) == before)
+        read_run(out/n)                                   # also checks the simulator's own checksum
+    ok = all(v['copy_matches'] and v['original_unchanged'] for v in log.values()); (HERE/'results/copies.json').write_text(json.dumps(log, indent=1)); print(len(log), 'files, all copies match:', ok)
+    if not ok: raise SystemExit('a copy does not match')
+
+
+def signals(cfg, run, t): b = cfg['burst']; return {f: split(run['volt'], run['dt'], f, t, b['cycles'], b['voltage_peak_v']) for f in b['frequencies_hz']}
+
+
+def build(cfg):
+    if cfg['burst']['shape'] != 'hann': raise ValueError('only the Hann burst is implemented')
+    root = Path(cfg['work_root']); out, tmp = root/cfg['bundle'], root/(cfg['bundle']+'.partial'); t = times_of(cfg); freqs = cfg['burst']['frequencies_hz']; yes = bool(cfg['burst']['confirmed_by_user'])
+    if tmp.exists(): shutil.rmtree(tmp)                   # my own unfinished folder
+    tmp.mkdir(parents=True); cache = {}
+    def put(name, a):
+        p = tmp/name; p.parent.mkdir(parents=True, exist_ok=True)
+        with p.open('xb') as f: np.save(f, a, allow_pickle=False)
+        return dict(path=name, sha256=sha(p))
+    def traces(name):
+        """Signals of one run, written once and shared (the healthy ones are used by all plates)."""
+        if name not in cache:
+            r = read_run(root/'source-copies'/name); s = signals(cfg, r, t); i = IDS.index(r['sender'])
+            cache[name] = r, {(f, j): put(f'signals/{name}/{r["sender"]}-{IDS[j]}-{f//1000}kHz.npy', s[f][:, j]) for f in freqs for j in range(8) if j != i}; print('split', name, flush=True)
+        return cache[name]
+    samples = []; b = cfg['burst']; note = 'the burst voltage, cycles and shape are not confirmed by the user yet'
+    for p in cfg['plates']:
+        got, first, runs = {}, None, {}
+        for tx, name in p['runs'].items():
+            r, w = traces(name); h, base = traces(p['healthy_runs'][tx]); bad = same_physics(r, h)
+            if bad or h['defects'] or r['sender'] != tx or h['sender'] != tx: raise ValueError(f'{name}: healthy partner does not fit: {bad}')
+            if first and (first['defects'] != r['defects'] or first['mesh'] != r['mesh']): raise ValueError(f'{p["id"]}: its runs are different plates')
+            first = first or r; got[IDS.index(tx)] = w, base; runs[tx] = dict(run=name, sha256=r['sha256'], healthy_run=h['name'], healthy_sha256=h['sha256'], simulator_commit=r['meta']['git']['commit'])
+        c = first['meta']['config']; plate = [c['plate']['L_m'], c['plate']['L_m'], c['plate']['thickness_m']]; records = []
+        for f in freqs:
+            for i in range(8):
+                for j in range(8):
+                    if i == j: continue
+                    if i in got: records.append(dict(tx=i, rx=j, frequency_hz=float(f), valid=True, waveform=got[i][0][f, j], baseline=got[i][1][f, j]))
+                    else: records.append(dict(tx=i, rx=j, frequency_hz=float(f), valid=False, missing_reason=f'no finished simulator run with {IDS[i]} as sender'))
+        m = maps(plate, first['defects'], cfg['map_size']); ok = put(f'maps/{p["id"]}-valid.npy', np.ones((cfg['map_size'],)*2, bool)); key = '; '.join(f"{d['center_m']} D{d['diameter_m']} d{d['depth_m']}" for d in first['defects']) or 'healthy'
+        samples.append(dict(id=f'traxis-dsm-stage3:{p["id"]}', group_id=f'traxis-sim:500mm-8pzt:{key}', geometry_id=f'traxis-sim:500mm-8pzt:{key}', split=cfg['split'], domain='traxis-simulation', domain_type='simulation', observable='voltage_v', damage_kind='material_loss',
+                            material='aluminium, alloy unidentified (simulator default values, not measured)', material_properties=dict(density_kg_m3=2700., young_modulus_pa=68.9e9, poisson_ratio=.33, source='configs/materials/aluminum-plate.json'), license='project-owned',
+                            source='TRAXIS Q5 full-plate pulse runs, outputs/dsm/stage3, split by plate_recordings', validation_status='numerically_verified', validation_note='Simulation only. The runs passed the simulator project\'s own acceptance checks. Nothing was compared with a real plate.',
+                            compatibility=dict(reviewed=yes, group='traxis-sim-500mm-8pzt-burst-v1', source='burst settings confirmed by the user' if yes else 'NOT REVIEWED: '+note),
+                            plate_m=plate, sensors_xy_m=[c['pzt_id_to_position_m'][k] for k in IDS], sensor_ids=IDS, dt_s=cfg['recording']['dt_s'], t0_s=0., n_time=len(t), signal_units='V at the open receiver', time_zero='start of the burst at the sender',
+                            burst=dict(shape=b['shape'], cycles=b['cycles'], voltage_peak_v=b['voltage_peak_v'], confirmed_by_user=yes), noise='none added', receivers='open circuit (no cable or oscilloscope load)', defects=first['defects'], runs=runs, records=records,
+                            labels={k: dict(value=put(f'maps/{p["id"]}-{k}.npy', a), valid=ok) for k, a in m.items()}))
+    (tmp/'manifest.json').write_text(json.dumps(dict(schema_version=2, made_by='plate_recordings', samples=samples), indent=1), encoding='utf-8')
+    if out.exists(): shutil.rmtree(out)                   # my own earlier bundle, fully reproducible from source-copies
+    tmp.rename(out); files = [f for f in out.rglob('*') if f.is_file()]
+    info = dict(folder=str(out), files=len(files), megabytes=round(sum(f.stat().st_size for f in files)/1e6, 2), manifest_sha256=sha(out/'manifest.json'), plates={s['id']: dict(present=sum(r['valid'] for r in s['records']), missing=sum(not r['valid'] for r in s['records'])) for s in samples})
+    (HERE/'results/bundle.json').write_text(json.dumps(info, indent=1)); print(json.dumps(info, indent=1))
+
+
+if __name__ == '__main__': stay_out_of_the_way(); dict(inventory=inventory, copy=copy, build=build)[sys.argv[1]](load_config())
