@@ -1,6 +1,7 @@
 """Plots and step-by-step examples from saved results. CPU only for the plots.
 
-  python -B -m adaptive_ai.report plots
+  python -B -m adaptive_ai.report plots         (version 1)
+  python -B -m adaptive_ai.report plots_v2      (version 2)
   python -B -m adaptive_ai.report examples      (replays a few finished test scans to draw their maps; uses the GPU briefly)"""
 import json
 import sys
@@ -43,6 +44,41 @@ def plots():
     ax[0].set_xticks(range(len(names)), [k.replace(' ', '\n') for k in names], fontsize=6.5); ax[0].legend(frameon=False, fontsize=7, ncol=5, loc='upper center', bbox_to_anchor=(.5, 1.16)); top = c['selector']['top_pairs']; ax[1].barh(list(top), list(top.values()), color=COLOR['selector']); ax[1].invert_yaxis(); ax[1].set_title('pairs the selector picks most (share of its choices)', fontsize=8.5); f.tight_layout(); f.savefig(OUT/'choices.png'); p.close(f); print('plots written')
 
 
+BLUE, ORANGE, AQUA, YELLOW, INK, SOFT = '#257de0', '#f47230', '#00b894', '#f2a600', '#191919', '#666666'
+SELECTORS = {'original (version 1)': 'original (version 1)', 'original, reverses blocked': 'original, reverses blocked', 'clean recipe': 'clean recipe (2 DAgger rounds)', 'clean recipe, reverses blocked': 'clean recipe, reverses blocked', 'retrained without reverses': 'retrained without reverses', 'one DAgger round': 'one DAgger round', 'no DAgger': 'no DAgger',
+             'no DAgger, same number of points': 'no DAgger, same number of points', 'no symmetry': 'no symmetry', 'no fixed start': 'no fixed start', '2x plates': '2x plates', '4x plates': '4x plates'}
+
+
+def tidy(a, x=True, y=True):
+    a.set_axisbelow(True); a.tick_params(colors=SOFT, length=0); [s.set_color('#d9d9d9') for s in a.spines.values()]
+    if x: a.grid(axis='x', color='#ececec', lw=.8)
+    if y: a.grid(axis='y', color='#ececec', lw=.8)
+
+
+def plots_v2():
+    p = plt(); OUT.mkdir(parents=True, exist_ok=True); load = lambda n: json.loads((HERE/f'results/{n}.json').read_text()); n = np.arange(1, 31)
+    # 1. every selector version on validation plates: seeds, their mean, the averaged selector
+    v = load('followup_validation'); f, ax = p.subplots(1, 2, figsize=(11, 4.9), sharey=True); names = list(SELECTORS)
+    for a, key, get, title in ((ax[0], 'seeds', lambda r: r['main'], 'Average score, 1-30 measurements'), (ax[1], 'seeds_at_50', lambda r: r['at']['50'], 'Score at 50 measurements')):
+        for i, k in enumerate(names):
+            r = v['selectors'][k]; a.plot(r[key], [i]*3, 'o', ms=5, color=BLUE, alpha=.4, mec='none', label='one seed' if not i else None); a.plot([get(r['mean_of_seeds'])]*2, [i-.32, i+.32], color=BLUE, lw=2.4, label='mean of 3 seeds' if not i else None); a.plot(get(r['averaged_selector']), i, 'D', ms=5.5, color=ORANGE, mec='white', mew=.8, label='the three averaged into one' if not i else None)
+        a.axvline(get(v['other_methods']['uncertainty rule']), color=SOFT, lw=1.2, label='uncertainty rule (learned part removed)'); a.set_title(title, fontsize=9.5, loc='left'); tidy(a, y=False)
+    ax[0].set_yticks(range(len(names)), [SELECTORS[k] for k in names]); ax[0].invert_yaxis(); f.suptitle('Selector versions on 120 damaged validation plates (practice world). The scale does not start at 0.', fontsize=9, color=SOFT); f.legend(*ax[0].get_legend_handles_labels(), frameon=False, fontsize=8, ncol=4, loc='lower center'); f.tight_layout(rect=(0, .05, 1, 1)); f.savefig(OUT/'v2_selector_versions.png'); p.close(f)
+    # 2. why the targets are missed
+    t = load('targets'); f, ax = p.subplots(1, 3, figsize=(12, 3.9), sharey=True); lines = (('normal signals', 'normal signals', BLUE), ('no random noise', 'no random noise', ORANGE), ('no plate differences', 'no plate differences', AQUA), ('neither', 'neither of the two', YELLOW))
+    for a, k, title in zip(ax, ('normal list', 'true layouts added to the list', 'best fit'), ('Normal reconstructor', 'True layouts added to its list (cheats)', 'No list: free fit from the truth (cheats)')):
+        for s, label, c in lines: r = t[f'{k}, {s}']; a.plot(range(len(r['counts'])), np.array(r['damaged']['all targets'])*100, 'o-', ms=5, lw=2, color=c, mec='white', mew=.8, label=label, clip_on=False)
+        a.set_xticks(range(7), r['counts']); a.set_title(title, fontsize=9.5, loc='left'); a.set_xlabel('measurements (uneven steps)'); a.set_ylim(0, 100); tidy(a, x=False)
+    ax[0].set_ylabel('plates meeting all targets (%)'); f.legend(*ax[0].get_legend_handles_labels(), frameon=False, fontsize=8, ncol=4, loc='lower center'); f.tight_layout(rect=(0, .07, 1, 1)); f.savefig(OUT/'v2_why_targets_are_missed.png'); p.close(f)
+    # 3. the new final test
+    if not (HERE/'results/final_v2_test.json').exists(): return print('plots written (no final test yet)')
+    d = load('final_v2_test')['damaged']; f, ax = p.subplots(1, 2, figsize=(12, 4.2), gridspec_kw=dict(width_ratios=[1.25, 1]))
+    for k, label, c, w, s in (('oracle', 'oracle (cheats)', SOFT, 1.4, '--'), ('selector', 'final selector', BLUE, 2.6, '-'), ('original selector', 'original selector', ORANGE, 1.8, '-'), ('fixed list', 'fixed list', AQUA, 1.8, '-'), ('uncertainty rule', 'uncertainty rule', YELLOW, 1.8, '-'), ('random without reverses', 'random without reverses', '#a8a8a8', 1.8, '-')): ax[0].plot(n, d[k]['curve'][:30], color=c, lw=w, ls=s, label=label)
+    ax[0].set_xlabel('measurements'); ax[0].set_ylabel('map score (1 = perfect)'); ax[0].set_ylim(0, .8); ax[0].legend(frameon=False, fontsize=8, ncol=2, loc='lower right'); ax[0].set_title('New final test, damaged practice plates', fontsize=9.5, loc='left', pad=12); tidy(ax[0], x=False); names = ('original selector', 'fixed list', 'uncertainty rule', 'same start, then random', 'random without reverses')
+    for i, k in enumerate(names): q = d['selector']['versus'][k]; ax[1].errorbar(q['difference'], i, xerr=[[q['difference']-q['low']], [q['high']-q['difference']]], fmt='o', ms=6, color=BLUE, capsize=3); ax[1].annotate(f"{q['difference']:+.4f}", (q['high'], i), xytext=(6, 0), textcoords='offset points', va='center', fontsize=8, color=INK)
+    ax[1].axvline(0, color=INK, lw=.8); ax[1].set_yticks(range(len(names)), ['minus '+k for k in names]); ax[1].invert_yaxis(); ax[1].margins(x=.12); ax[1].set_title('Lead of the final selector, average over 1-30 (95% interval)', fontsize=9.5, loc='left', pad=12); tidy(ax[1], y=False); f.tight_layout(); f.savefig(OUT/'v2_final_test.png'); p.close(f); print('plots written')
+
+
 def examples(count=3):
     """Replays the saved choices of selector and rule for one 1-, 2- and 3-defect test plate (the first of each kind, fixed in advance)."""
     from .engine import Scans
@@ -68,4 +104,4 @@ def examples(count=3):
     (HERE/'results/examples.json').write_text(json.dumps(text, indent=1)); print('examples written')
 
 
-if __name__ == '__main__': dict(plots=plots, examples=examples)[sys.argv[1]]()
+if __name__ == '__main__': dict(plots=plots, plots_v2=plots_v2, examples=examples)[sys.argv[1]]()

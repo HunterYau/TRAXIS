@@ -1,6 +1,177 @@
-# Adaptive measurement AI, version 1: report
+# Adaptive measurement AI: report
 
 > **Everything here comes from a simple practice world with made-up signals. It is not TRAXIS data and does not show how well this works on real plates.**
+
+This report has two parts: the version 2 follow-up first, then version 1 as it was written, with notes where version 2 changed a conclusion.
+
+# Part 1: version 2
+
+## Main result
+
+The final selector clearly beats every earlier method except the original selector and the oracle, which cheats. **Its lead over the original selector is too small to be sure of.**
+
+New final test: 120 damaged practice plates that nothing had used before, run once. Average map score over measurements 1-30 (1 = perfect):
+
+| Method | Score, 1-30 | At 50 | Final selector's lead, 1-30 (95% interval) | Plates where it wins |
+|---|---|---|---|---|
+| Oracle (cheats) | 0.635 | not run | | |
+| **Final selector** | **0.448** | **0.554** | | |
+| Original selector | 0.442 | 0.537 | +0.0065 (-0.003 to 0.016) | 61 of 120 |
+| Uncertainty rule | 0.378 | 0.522 | +0.070 (0.053 to 0.087) | 99 of 120 |
+| Fixed list | 0.367 | 0.515 | +0.082 (0.062 to 0.102) | 97 of 120 |
+| Same start, then random | 0.322 | 0.503 | +0.127 (0.109 to 0.144) | 111 of 120 |
+| Random without reverses | 0.311 | 0.496 | **+0.137 (0.119 to 0.155)** | 111 of 120 |
+| Random | 0.309 | 0.503 | not calculated | |
+
+- **At 50 measurements** the final selector leads the original by 0.017 (0.001 to 0.033). This was not a planned main comparison and only just clears zero, so treat it as a hint.
+- **Fewer measurements:** both selectors pass an average of 0.40 after 8 measurements. The rule needs 12, the fixed list 14 and random without reverses 20.
+- **Healthy plates (12):** 0.978 for both selectors, 0.970 for the fixed list.
+- **All five other sets of score weights** put the final selector first among the methods that don't cheat.
+
+![New final test](results/plots/v2_final_test.png)
+
+| Average over 1-30 | One defect | Two | Three |
+|---|---|---|---|
+| Oracle | 0.775 | 0.652 | 0.478 |
+| Final selector | 0.569 | 0.456 | 0.320 |
+| Original selector | 0.568 | 0.447 | 0.310 |
+| Uncertainty rule | 0.486 | 0.380 | 0.269 |
+| Fixed list | 0.422 | 0.402 | 0.276 |
+| Random without reverses | 0.362 | 0.343 | 0.229 |
+
+**Targets are still rarely met.** All other scans are failures.
+
+| Method | Ever met within 30 | Met at 30 |
+|---|---|---|
+| Oracle | 24% | 14% |
+| Final selector | 12% | 7% |
+| Original selector | 12% | 4% |
+| Uncertainty rule | 8% | 3% |
+| Fixed list | 6% | 3% |
+| Random without reverses | 5% | 2% |
+
+## How the experiments were done
+
+Steps 1-5 used only training plates and 120 damaged validation plates (the old 30 plus 90 new ones, because 30 were too few to separate close versions). Every version was trained with 3 seeds. "Averaged" means one selector that averages the three seeds' corrections.
+
+Part of version 1's training data came from older settings. So a **clean recipe** was trained again from the start (160 plates, two DAgger rounds), and each removed part is compared with that.
+
+Score = average over 1-30:
+
+| Version | Seeds | Mean | Averaged | Mean at 50 |
+|---|---|---|---|---|
+| Original (version 1) | 0.439, 0.429, 0.439 | 0.436 | 0.436 | 0.536 |
+| Original, reverses blocked | 0.440, 0.427, 0.439 | 0.435 | 0.433 | 0.536 |
+| Clean recipe | 0.440, 0.434, 0.423 | 0.432 | 0.438 | 0.535 |
+| Clean recipe, reverses blocked | 0.437, 0.429, 0.425 | 0.430 | 0.437 | 0.544 |
+| Retrained without reverses | 0.424, 0.433, 0.431 | 0.430 | 0.431 | 0.541 |
+| One DAgger round | 0.440, 0.440, 0.438 | 0.439 | 0.440 | 0.537 |
+| No DAgger | 0.437, 0.430, 0.445 | 0.438 | 0.440 | 0.551 |
+| No DAgger, same number of points | 0.445, 0.438, 0.450 | 0.444 | 0.441 | 0.546 |
+| No symmetry | 0.436, 0.439, 0.435 | 0.437 | 0.429 | 0.535 |
+| No fixed start | 0.436, 0.436, 0.438 | 0.437 | 0.440 | 0.544 |
+| 2x plates | 0.441, 0.438, 0.444 | 0.441 | 0.440 | 0.547 |
+| **4x plates** (averaged version chosen) | 0.444, 0.442, 0.444 | 0.443 | **0.444** | 0.551 |
+| Uncertainty rule (no learned correction) | no seeds | 0.384 | | 0.537 |
+
+For comparison: fixed list 0.357, same start then random 0.321, random without reverses 0.309, random 0.308, oracle 0.631.
+
+![Selector versions](results/plots/v2_selector_versions.png)
+
+The intervals below are across plates. They do not cover luck in data collection, because each recipe collected its practice scans only once. About 25 comparisons were made, so one or two could clear zero by chance.
+
+## 1. Reverses: they make almost no difference
+
+- **Blocking them:** -0.0004 (-0.004 to 0.003) for the original and -0.002 (-0.006 to 0.002) for the clean recipe over 1-30. At 50: -0.0003 and +0.010, both with intervals that include zero.
+- **Retraining without them:** -0.003 (-0.009 to 0.004) over 1-30, and +0.006 (-0.008 to 0.019) at 50.
+- **Did reverses ever help?** Yes, slightly. When the selector picked one, it improved the map about half the time, which was as good as its own best other choice (difference -0.0005 for the original and +0.0001 for the clean recipe).
+- **Was a reverse ever the best choice?** Sometimes: in 4-33% of cases, depending on the count. On average the best reverse was worse than the best other option at every count checked. The gap was largest early (-0.06 after 5 measurements) and small later (-0.004 to -0.008 from 30 on).
+
+**Version 1's explanation was wrong.** It suggested that reverses cause a weak score at 50 measurements. Blocking them did not clearly fix that. The weakness itself did not come back either: on the 120 new plates the original selector scores 0.537 at 50, against 0.515 for the fixed list. With 36 plates it was probably chance.
+
+## 2. Seeds: small differences
+
+Seeds of one version differ by 0.001 to 0.016, as much as most versions differ from each other. Averaging three seeds into one selector gave no reliable gain. It does remove the risk of picking one lucky seed.
+
+## 3. Removing one part at a time
+
+| Removed | Change over 1-30 (95% interval) | At 50 | Verdict |
+|---|---|---|---|
+| Learned correction | -0.048 (-0.061 to -0.035) | +0.002 (-0.018 to 0.021) | **Matters most, early in the scan** |
+| DAgger, same number of points | +0.012 (0.006 to 0.019) | +0.011 (-0.001 to 0.024) | Did not help; slightly worse with it |
+| DAgger, fewer points | +0.005 (-0.002 to 0.012) | +0.017 (0.004 to 0.030) | Did not help |
+| Symmetry | +0.004 (-0.002 to 0.011) | +0.001 (-0.013 to 0.014) | No clear effect |
+| Fixed start | +0.004 (-0.004 to 0.012) | +0.009 (0.002 to 0.017) | Not needed |
+
+Plus means better without that part. Without the learned correction the selector is exactly the uncertainty rule, so seeds make no difference there. "Same number of points" collects extra practice scans in place of the DAgger scans, so that only the kind of scan changes.
+
+## 4. Second DAgger round and more plates
+
+- **Second DAgger round:** version 1 already had one. Measured again: the first round changed the score by +0.002 (-0.004 to 0.008) and the second by -0.007 (-0.014 to -0.0001). **Neither helped.**
+- **2x plates (320):** +0.009 (0.001 to 0.017) over the clean recipe.
+- **4x plates (640):** another +0.002 (-0.003 to 0.008), not clear.
+- **Do more plates still help?** Up to 2x, a little. After that, no clear gain. Runs with more plates also had 2 and 4 times as many sample points. No DAgger with only 160 plates did equally well (4x minus that: -0.001, -0.007 to 0.006), so the gain may not come from the plates themselves.
+
+## 5. Why the targets are rarely met
+
+Parts were replaced by ideal ones, one at a time. This cheats on purpose and is only a diagnosis. The targets were not changed. Measurements were in random order. The numbers are the share of 120 damaged validation plates meeting all targets:
+
+| Reconstructor | Signals | 12 | 30 | 50 | All 280 |
+|---|---|---|---|---|---|
+| Normal | normal | 0% | 1% | 3% | 6% |
+| Normal | perfect | 0% | 5% | 7% | 10% |
+| True layouts added to its list | normal | 26% | 55% | 67% | 79% |
+| No list, free fit starting at the truth | normal | 1% | 5% | 4% | 19% |
+| Same free fit | no random noise | 24% | 28% | 30% | 53% |
+| Same free fit | no plate differences | 1% | 4% | 5% | 27% |
+
+![Why the targets are missed](results/plots/v2_why_targets_are_missed.png)
+
+There are two separate limits, and either one alone is enough to miss the targets:
+
+1. **The practice reconstructor (its fixed list).** With two or three defects it met the targets on **none of the 80 plates**, at any count, even with perfect signals. None of its layouts is close enough on every defect at once. For 36% of all defects, no single listed defect is within the targets. With one defect, 27 of 40 plates have a match in the list.
+2. **Noise.** Without the list, normal signals still allow only 5% at 30 measurements. Removing random noise raises that to 28%; removing plate differences (sensor strength, defect strength) does nothing on its own at 30. With both removed the free fit is always right, but that is only a check of the method, because it starts at the truth.
+
+**The number of measurements** helps far less within 50: the normal reconstructor goes from 1% at 30 to 3% at 50 and 6% with all 280. The free fit needs far more than 50 measurements before it improves (4% at 50, 19% at 280).
+
+**Which targets fail?** At 30 measurements, the free fit with normal signals finds everything without false alarms on 75% of plates. It meets the location target on 28%, depth on 23% and diameter on 15%. So detecting defects is much easier than measuring them this exactly.
+
+**How to read this:**
+- The 55-79% with true layouts added is too flattering. For two or three defects, the true layout is almost the only close one in the list, so finding it is like an easy multiple-choice question. With one defect, where the list has many similar layouts, it is only 5% at 30.
+- The free fit is not the best possible method. It uses no knowledge about which defects are likely, but it is told how many there are.
+- These limits belong to the practice world. The real reconstruction AI has no fixed list, and real noise is different.
+
+## The choice
+
+`plates4x_avg` was chosen on validation results and written down in [choice_v2.md](results/choice_v2.md) before the new test. The best two families were tied: 4x plates 0.4434 and no DAgger with the same number of points 0.4444. The tie was settled by the averaged selector's score over 1-30 and at 50. That rule was made after seeing the validation results. The choice, code and settings were frozen and committed before the test ran.
+
+Validation predicted a lead of 0.008 over the original. The test gave 0.0065.
+
+## What did not help
+
+Blocking reverses, retraining without them, DAgger (first or second round), the symmetry training, the fixed start, averaging seeds, and going from 2x to 4x plates. Only the learned correction itself gives a large gain. **The simplest version (no DAgger, 160 plates) would probably do as well as the final one**, but it was not in the final test.
+
+## Computer use, version 2
+
+| | Used | Limit |
+|---|---|---|
+| GPU time | 6.8 hours: comparisons 2.1, collecting 1.7, final test 1.1, training 1.0, reverses 0.5, targets 0.4 | none |
+| Highest RAM | 2.0 GB | 2.5 GB |
+| Highest GPU memory | 4.2 GB | 6.5 GB |
+
+The final test paused once, when another program left only 2.3 GB of system RAM free. It continued 1 minute later from its saved parts, with the same frozen code, settings and models. Only oracle runs were left.
+
+## Not done in version 2
+
+- The different-physics, overconfident-map and missing-sensor tests were not repeated, so the final selector's results there are unknown.
+- 4x plates with reverses blocked, and 4x plates without DAgger, were not trained or tested.
+- No new architectures and no further tuning, as agreed.
+
+---
+
+# Part 2: version 1
+
+*Written after the first final test and kept as it was, except for the notes in italics. Its test set was 36 damaged plates.*
 
 ## Main result
 
@@ -56,7 +227,7 @@ The comparison with random without reverses was fixed as the main result before 
 | Random | 0.082 | 0.084 | 0.092 | 0.118 | 0.200 | 0.300 | 0.418 | 0.475 | 0.521 |
 | Random without reverses | 0.082 | 0.083 | 0.087 | 0.112 | 0.185 | 0.285 | 0.404 | 0.481 | 0.529 |
 
-**The selector helps early, not late.** At 50 measurements it is behind the fixed list and all the random methods. Its score also drops from 30 to 50. A likely reason is that it repeats itself: 30% of its choices are reverses of something already measured. This was not tested further.
+**The selector helps early, not late.** At 50 measurements it is behind the fixed list and all the random methods. Its score also drops from 30 to 50. A likely reason is that it repeats itself: 30% of its choices are reverses of something already measured. This was not tested further. *Version 2 tested it: reverses are not the reason, and the weakness did not appear on 120 new plates.*
 
 ### By number of defects (average over 1-30)
 
@@ -82,7 +253,7 @@ There are 12 plates per damaged group and 8 healthy plates. With three defects, 
 | Uncertainty rule | 11% | 15.5 | 13% | 1% / 6% / 6% |
 | Random without reverses | 7% | 21 | 43% | 0.4% / 2% / 4% |
 
-All other scans count as failures. Even the oracle rarely gets there, so this mostly shows the limit of the practice reconstructor. The selector's 15% is 11 of 72 scans, too few for firm conclusions. The success rate at every count is in `results/final_test.json`.
+All other scans count as failures. Even the oracle rarely gets there, so this mostly shows the limit of the practice reconstructor. *Version 2 found that noise is a second limit.* The selector's 15% is 11 of 72 scans, too few for firm conclusions. The success rate at every count is in `results/final_test.json`.
 
 ### Each error on its own (average over 1-30, lower is better)
 
@@ -152,7 +323,7 @@ The code refuses to freeze if a test plate ID was used earlier. Random methods r
 - **4 noise draws instead of 2** for training labels, because rankings with 2 were not stable enough.
 - **The first training round used an older setup** (untuned rule, 3 start measurements). Its rule scores were recalculated.
 - **Selector versions were too close to separate.** Three seeds of the final setup scored 0.430, 0.409 and 0.421 on validation. The best one was used, and averaging them did not help (0.420). **Only one trained selector took the final test, so the result could change with another seed.**
-- **Not run:** removing one training method at a time, and training with miscalibrated uncertainty (the switch exists and is off).
+- **Not run** *(done in version 2, except the miscalibrated training)*: removing one training method at a time, and training with miscalibrated uncertainty (the switch exists and is off).
 - **Not built, as agreed:** the blurred or shifted map option, and combining the defect signals of two plates (README says where it would go).
 
 ## What this does NOT prove
@@ -178,6 +349,8 @@ Practice maps are 128x128. The main real configuration uses 256x256. The adapter
 9. **Compare again** with random without reverses, the uncertainty rule and the fixed list, on new plates.
 
 ## Suggestions for version 2
+
+*The first one was tested in version 2 and did not clearly help. The second was not done.*
 
 - Discourage reverses late in a scan, and check whether that fixes the drop at 50 measurements.
 - Make the "strange input" check more sensitive, since it missed the different-physics test.
