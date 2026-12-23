@@ -116,19 +116,21 @@ def option_recordings(cfg, opt, plate, draws, tag):
 class Bank:
     """The fixed list of possible layouts, their signals and compact map parts."""
 
-    def __init__(self, cfg, device='cpu', opt=None):
+    def __init__(self, cfg, device='cpu', opt=None, extra=()):
+        """extra: DIAGNOSIS ONLY (targets.py): true layouts added to the list. Never used when methods are compared."""
         self.cfg = cfg; self.device = device; self.opt = opt or build_options(cfg); b = cfg['bank']; size = cfg['map_size']; self.size = size
-        rng = np.random.default_rng(b['seed']); n = b['atoms']; atoms = draw_defects(cfg, rng, n)
-        idx = [np.full((1, 3), n), np.column_stack([np.arange(n), np.full((n, 2), n)])]; gap = cfg['defects']['gap_mm']
+        rng = np.random.default_rng(b['seed']); n = b['atoms']; atoms = draw_defects(cfg, rng, n); n0 = n; n += sum(len(e) for e in extra)
+        idx = [np.full((1, 3), n), np.column_stack([np.arange(n0), np.full((n0, 2), n)])]; gap = cfg['defects']['gap_mm']
         for want, k in ((b['pairs'], 2), (b['triples'], 3)):
             got = 0
             while got < want:
-                t = rng.integers(0, n, (want-got+1000, k)); ok = np.ones(len(t), bool)
+                t = rng.integers(0, n0, (want-got+1000, k)); ok = np.ones(len(t), bool)
                 for i in range(k):
                     for j in range(i): ok &= ~touching(atoms[t[:, i]], atoms[t[:, j]], gap)
                 t = t[ok][:want-got]; got += len(t); idx.append(np.column_stack([t, np.full((len(t), 3-k), n)]))
-        kinds = np.array([1, n, b['pairs'], b['triples']]); idx = np.concatenate(idx).astype(np.int32); self.n = n; self.count = len(idx)
-        prior = np.repeat(np.log(np.asarray(b['class_prior'])/kinds), kinds)
+        kinds = np.array([1, n0, b['pairs'], b['triples']]); prior = np.repeat(np.log(np.asarray(b['class_prior'])/kinds), kinds); at = n0
+        for e in extra: idx.append(np.array([[*range(at, at+len(e)), *[n]*(3-len(e))]])); prior = np.append(prior, np.log(b['class_prior'][len(e)]/kinds[len(e)])); at += len(e)
+        atoms = np.concatenate([atoms, *extra]); idx = np.concatenate(idx).astype(np.int32); self.n = n; self.count = len(idx)
         self.atoms = torch.tensor(np.concatenate([atoms, np.zeros((1, 4))]), dtype=torch.float32, device=device)      # last atom = "no defect"
         self.idx = torch.tensor(idx, device=device); self.log_prior = torch.tensor(prior, dtype=torch.float32, device=device); self.kinds = kinds
         phi = torch.zeros(int(self.opt.und.max())+1, n+1, CHANNELS, dtype=torch.float16, device=device)

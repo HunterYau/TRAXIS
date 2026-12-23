@@ -3,6 +3,7 @@
 Inputs come only from a SelectorView. A small CNN reads 64x64 maps and keeps their layout; for every option its features are
 collected in a narrow and a wide zone around the path. A small network reads each option's facts, and a shared scorer gives
 the correction. The last layer starts at zero, so an untrained selector is exactly the uncertainty rule."""
+from dataclasses import replace
 import json
 
 import numpy as np
@@ -84,10 +85,13 @@ class Scale:
 
 
 class Selector:
-    """Policy: shared fixed start, then the learned choice; falls back to the rule when the state is unlike anything in training."""
+    """Policy: shared fixed start, then the learned choice; falls back to the rule when the state is unlike anything in training.
+
+    reverses: 'allowed'; 'blocked' = same scores, but a reverse of a finished measurement can't be chosen; 'untrained' = the
+    selector was trained without them, so they also don't exist for its inputs."""
     needs_maps = True
 
-    def __init__(self, geo, nets, scale, limits, start=None, fallback=True): self.geo = geo; self.inputs = Inputs(geo); self.nets = [n.eval() for n in nets]; self.scale = scale; self.limits = limits; self.start = start; self.fallback = fallback; self.log = []
+    def __init__(self, geo, nets, scale, limits, start=None, fallback=True, reverses='allowed'): self.reverses = reverses; self.geo = geo; self.inputs = Inputs(geo); self.nets = [n.eval() for n in nets]; self.scale = scale; self.limits = limits; self.start = start; self.fallback = fallback; self.log = []
 
     def reset(self, plates, draws): self.log = [[] for _ in plates]
 
@@ -97,7 +101,9 @@ class Selector:
 
     def __call__(self, view):
         if self.start and view.count < self.start.length: return self.start(view)
-        some_left(view); x, s, _ = self.scores(view); odd = unusual(x, self.limits) if self.fallback else torch.zeros(len(s), dtype=torch.bool, device=s.device)
+        full = view
+        if self.reverses != 'allowed': view = replace(view, remaining=view.remaining & ~view.acquired[:, self.geo.rev])
+        some_left(view); x, s, _ = self.scores(full if self.reverses == 'blocked' else view); odd = unusual(x, self.limits) if self.fallback else torch.zeros(len(s), dtype=torch.bool, device=s.device)
         pick = torch.where(odd, choose(x['rule'], view.remaining, self.geo.tie), choose(s, view.remaining, self.geo.tie))
         for i in torch.nonzero(odd).flatten().tolist():
             if self.log: self.log[i].append(view.count)
@@ -122,4 +128,4 @@ def save(path, nets, scale, limits, meta): torch.save(dict(nets=[n.state_dict() 
 def load(path, geo, start=None, fallback=True):
     d = torch.load(path, map_location='cpu', weights_only=True); nets = []
     for s in d['nets']: n = Net(geo).to(geo.device); n.load_state_dict(s); nets.append(n)
-    return Selector(geo, nets, Scale(d['scale']), d['limits'], start, fallback), json.loads(d['meta'])
+    meta = json.loads(d['meta']); return Selector(geo, nets, Scale(d['scale']), d['limits'], start, fallback, 'untrained' if meta.get('no_reverses') else 'allowed'), meta

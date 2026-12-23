@@ -3,6 +3,7 @@
   python -B -m adaptive_ai.compare validation --name val1 --models dagger      (tuning; may be repeated)
   python -B -m adaptive_ai.compare freeze --model dagger                       (fixes code, settings, weights and the plan)
   python -B -m adaptive_ai.compare final                                       (the one planned run; continues after a stop)
+Version 2: `validation2`, `freeze2` and `final2` do the same with the larger validation set and the new test plates.
 """
 import argparse
 import gzip
@@ -19,9 +20,8 @@ from .guard import Guard, Stop
 from .methods import FixedList, Oracle, Random, Rule, load_design
 from .rule import Geometry
 from .score import SmoothTruth, TERMS, Truth, combine
-from .selector import load
 from .setup import HERE, build_options, load_config
-from .train import DESIGN, RUNS
+from .train import DESIGN, RUNS, load_spec
 from .world import Bank, make_split
 
 COUNTS = list(range(1, 31))+[50]
@@ -30,7 +30,8 @@ RANDOM = ('random', 'random without reverses', 'same start, then random')
 
 def make_methods(opt, geo, start_length, models=()):
     start = load_design(opt, DESIGN, start_length); m = {'random': Random(opt, reverses=True), 'random without reverses': Random(opt), 'same start, then random': Random(opt, start=start), 'fixed list': load_design(opt, DESIGN), 'uncertainty rule': Rule(geo, start)}
-    for name in models: m['selector' if len(models) == 1 else f'selector {name}'] = load(RUNS/f'models/{name}.pt', geo, start)[0]
+    if not isinstance(models, dict): models = {'selector' if len(models) == 1 else f'selector {s.replace("+", " ")}': s for s in models}
+    for label, spec in models.items(): m[label] = load_spec(spec, opt, geo)[0]
     return m
 
 
@@ -119,7 +120,7 @@ def summarize(cfg, opt, runs, plates, base='random without reverses'):
                            errors_average={k: round(float(v), 3) for k, v in zip(TERMS, ter)}, at_30={k: round(float(v[29]), 3) for k, v in fac.items()}, success_rate_by_count=np.round(np.mean(list(by(lambda r: r['met'][:30].astype(float)).values()), 0), 3).tolist(),
                            targets=dict(ever_met=round(float((first > 0).mean()), 3), median_first_count_if_met=float(np.median(first[first > 0])) if (first > 0).any() else None, stays_met_if_met=round(float(np.mean(stay)), 3) if stay else None))
         for m in rows:
-            for b in (base, 'uncertainty rule', 'fixed list', 'same start, then random'):
+            for b in (base, 'uncertainty rule', 'fixed list', 'same start, then random', 'original selector'):
                 if b in T and m != b: rows[m].setdefault('versus', {})[b] = interval([main_number(T[m][i])-main_number(T[b][i]) for i in ids])
         out[label] = rows
     out['other_weights'] = {w: {m: round(float(np.mean([main_number(t[i]) for i in damaged])), 4) for m, t in table(cfg, runs, n, v).items()} for w, v in WEIGHTS.items()}
@@ -134,6 +135,17 @@ def summarize(cfg, opt, runs, plates, base='random without reverses'):
 
 
 # ---------------------------------------------------------------- runs
+VALIDATION2 = ('validation', 'validation_b')
+
+
+def validation2(models, methods=(), repeats=6, draws=2):
+    """All damaged and healthy validation plates (120 + 12). Results of separate calls add up in one folder; finished runs are not repeated."""
+    cfg = load_config(); opt = build_options(cfg); plates = [p for s in VALIDATION2 for p in make_split(cfg, opt, s)]
+    with Guard(cfg, f'validation2 {" ".join([*models, *methods])}'[:150]) as g:
+        bank = Bank(cfg, 'cuda', opt); geo = Geometry(cfg, opt, 'cuda'); M = make_methods(opt, geo, 2, {f'selector {s.replace("+", " ")}': s for s in models}); M = {k: v for k, v in M.items() if k.startswith('selector ') or k in methods}
+        execute(cfg, opt, plates, jobs_for(plates, M, repeats, draws, 'oracle' in methods), M, RUNS/'validation/v2', g, bank, geo, draw_name='val')
+
+
 def validation(name, models, repeats, draws, start_length, oracle, methods=None, missing=()):
     cfg = load_config(); opt = build_options(cfg)
     with Guard(cfg, f'validation {name}', reserve=1800) as g:
@@ -158,6 +170,27 @@ PLAN = dict(repeats=20, draws=2, methods=['random', 'random without reverses', '
             main='average map score over counts 1-30, equally weighted, on damaged test plates, selector minus random without reverses', second='measurements needed to reach the targets; scans that never do are failures', splits=['test', 'mismatch_test'])
 
 
+PLAN2 = dict(PLAN, methods=[*PLAN['methods'][:-1], 'original selector', 'oracle'], overconfident=[], splits=['test_b'], main=PLAN['main']+'; and minus the original selector')
+FROZEN2 = HERE/'results/freeze_v2.json'
+
+
+def freeze2(spec, original='d2_s0'):
+    """Fixes version 2 (code, settings, both selectors, plan) and proves that no earlier step used a new test plate."""
+    if FROZEN2.exists(): raise SystemExit('already frozen')
+    cfg = load_config(); opt = build_options(cfg); ids = [p.id for s in PLAN2['splits'] for p in make_split(cfg, opt, s)]; known = [p.id for s in cfg['splits'] if s != 'seed' and s not in PLAN2['splits'] for p in make_split(cfg, opt, s)]+json.loads(DESIGN.read_text())['plate_ids']; models = {'selector': spec, 'original selector': original}; sha = {}
+    for s in models.values(): n = s.partition('+')[0]; check_final_test(ids, json.loads((HERE/f'results/fit_{n}.json').read_text()), known); sha[n] = hashlib.sha256((RUNS/f'models/{n}.pt').read_bytes()).hexdigest()
+    FROZEN2.write_text(json.dumps(dict(models=models, model_sha256=sha, code_and_settings_sha256=code_hash(), plan=PLAN2, test_plates=ids, frozen=time.strftime('%Y-%m-%d %H:%M:%S')), indent=1)); print('frozen')
+
+
+def final2():
+    z = json.loads(FROZEN2.read_text()); cfg = load_config(); opt = build_options(cfg)
+    if code_hash() != z['code_and_settings_sha256'] or any(hashlib.sha256((RUNS/f'models/{n}.pt').read_bytes()).hexdigest() != h for n, h in z['model_sha256'].items()): raise SystemExit('code, settings or a model changed after freezing')
+    split, = z['plan']['splits']; plates = make_split(cfg, opt, split)
+    with Guard(cfg, 'final test v2') as g:
+        bank = Bank(cfg, 'cuda', opt); geo = Geometry(cfg, opt, 'cuda'); M = make_methods(opt, geo, 2, z['models']); execute(cfg, opt, plates, jobs_for(plates, M, z['plan']['repeats'], z['plan']['draws'], True), M, RUNS/f'final_v2/{split}', g, bank, geo, draw_name='test')
+    runs = read(RUNS/f'final_v2/{split}'); s = summarize(cfg, opt, runs, plates); (HERE/'results/final_v2_test.json').write_text(json.dumps(s, indent=1)); write_runs(cfg, opt, runs, HERE/'results/final_v2_test_runs.jsonl.gz', dict(split=split, models=z['models'], seed_of_plates=cfg['splits']['seed'])); show(s)
+
+
 def freeze(model, start_length):
     path = HERE/'results/freeze.json'
     if path.exists(): raise SystemExit('already frozen')
@@ -179,9 +212,12 @@ def final(seconds=None):
 
 if __name__ == '__main__':
     a = argparse.ArgumentParser(); s = a.add_subparsers(dest='cmd', required=True); q = s.add_parser('validation'); q.add_argument('--name', required=True); q.add_argument('--models', nargs='*', default=[]); q.add_argument('--repeats', type=int, default=4); q.add_argument('--draws', type=int, default=1); q.add_argument('--start', type=int, default=2); q.add_argument('--no-oracle', action='store_true'); q.add_argument('--methods', nargs='*'); q.add_argument('--missing-sensors', type=int, nargs='*', default=[], help='sensor numbers 1-8')
-    q = s.add_parser('freeze'); q.add_argument('--model', required=True); q.add_argument('--start', type=int, default=2); s.add_parser('final'); v = a.parse_args()
+    q = s.add_parser('freeze'); q.add_argument('--model', required=True); q.add_argument('--start', type=int, default=2); s.add_parser('final'); s.add_parser('final2'); q = s.add_parser('freeze2'); q.add_argument('--model', required=True); q = s.add_parser('validation2'); q.add_argument('--models', nargs='*', default=[]); q.add_argument('--methods', nargs='*', default=[]); v = a.parse_args()
     try:
         if v.cmd == 'validation': validation(v.name, v.models, v.repeats, v.draws, v.start, not v.no_oracle, methods=v.methods, missing=[i-1 for i in v.missing_sensors])
         elif v.cmd == 'freeze': freeze(v.model, v.start)
+        elif v.cmd == 'validation2': validation2(v.models, v.methods)
+        elif v.cmd == 'freeze2': freeze2(v.model)
+        elif v.cmd == 'final2': final2()
         else: final()
     except Stop as e: print('STOPPED:', e, '- finished parts are saved; run the same command again'); raise SystemExit(75)

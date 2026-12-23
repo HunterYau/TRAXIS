@@ -1,0 +1,2105 @@
+{
+ "true maps meet the targets": 1.0,
+ "best fit, normal signals": {
+  "counts": [
+   5,
+   12,
+   20,
+   30,
+   50,
+   140,
+   280
+  ],
+  "damaged": {
+   "all targets": [
+    0.008,
+    0.008,
+    0.033,
+    0.05,
+    0.042,
+    0.125,
+    0.192
+   ],
+   "all found, no false alarm": [
+    0.242,
+    0.492,
+    0.65,
+    0.75,
+    0.858,
+    0.958,
+    0.975
+   ],
+   "location": [
+    0.008,
+    0.083,
+    0.15,
+    0.283,
+    0.35,
+    0.675,
+    0.833
+   ],
+   "diameter": [
+    0.05,
+    0.083,
+    0.125,
+    0.15,
+    0.175,
+    0.342,
+    0.342
+   ],
+   "depth": [
+    0.075,
+    0.125,
+    0.158,
+    0.225,
+    0.192,
+    0.333,
+    0.417
+   ]
+  },
+  "1 defects": [
+   0.025,
+   0.0,
+   0.1,
+   0.15,
+   0.1,
+   0.25,
+   0.35
+  ],
+  "2 defects": [
+   0.0,
+   0.025,
+   0.0,
+   0.0,
+   0.025,
+   0.125,
+   0.15
+  ],
+  "3 defects": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.075
+  ]
+ },
+ "best fit, no random noise": {
+  "counts": [
+   5,
+   12,
+   20,
+   30,
+   50,
+   140,
+   280
+  ],
+  "damaged": {
+   "all targets": [
+    0.225,
+    0.242,
+    0.292,
+    0.283,
+    0.3,
+    0.492,
+    0.525
+   ],
+   "all found, no false alarm": [
+    0.95,
+    0.967,
+    0.992,
+    0.983,
+    0.992,
+    1.0,
+    1.0
+   ],
+   "location": [
+    0.642,
+    0.808,
+    0.792,
+    0.85,
+    0.917,
+    0.983,
+    0.983
+   ],
+   "diameter": [
+    0.417,
+    0.425,
+    0.492,
+    0.458,
+    0.458,
+    0.6,
+    0.6
+   ],
+   "depth": [
+    0.342,
+    0.442,
+    0.45,
+    0.475,
+    0.517,
+    0.667,
+    0.717
+   ]
+  },
+  "1 defects": [
+   0.5,
+   0.45,
+   0.575,
+   0.55,
+   0.6,
+   0.85,
+   0.9
+  ],
+  "2 defects": [
+   0.15,
+   0.2,
+   0.2,
+   0.225,
+   0.275,
+   0.35,
+   0.475
+  ],
+  "3 defects": [
+   0.025,
+   0.075,
+   0.1,
+   0.075,
+   0.025,
+   0.275,
+   0.2
+  ]
+ },
+ "best fit, no plate differences": {
+  "counts": [
+   5,
+   12,
+   20,
+   30,
+   50,
+   140,
+   280
+  ],
+  "damaged": {
+   "all targets": [
+    0.0,
+    0.008,
+    0.025,
+    0.042,
+    0.05,
+    0.167,
+    0.267
+   ],
+   "all found, no false alarm": [
+    0.25,
+    0.533,
+    0.65,
+    0.775,
+    0.875,
+    0.983,
+    0.992
+   ],
+   "location": [
+    0.017,
+    0.083,
+    0.175,
+    0.308,
+    0.358,
+    0.708,
+    0.883
+   ],
+   "diameter": [
+    0.033,
+    0.117,
+    0.133,
+    0.183,
+    0.233,
+    0.383,
+    0.458
+   ],
+   "depth": [
+    0.075,
+    0.133,
+    0.192,
+    0.233,
+    0.2,
+    0.358,
+    0.5
+   ]
+  },
+  "1 defects": [
+   0.0,
+   0.0,
+   0.075,
+   0.125,
+   0.1,
+   0.35,
+   0.45
+  ],
+  "2 defects": [
+   0.0,
+   0.025,
+   0.0,
+   0.0,
+   0.05,
+   0.15,
+   0.25
+  ],
+  "3 defects": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.1
+  ]
+ },
+ "best fit, neither": {
+  "counts": [
+   5,
+   12,
+   20,
+   30,
+   50,
+   140,
+   280
+  ],
+  "damaged": {
+   "all targets": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "all found, no false alarm": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "location": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "diameter": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "depth": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "1 defects": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "2 defects": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "3 defects": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "list": [
+  {
+   "plate": "validation-0006",
+   "defects": 1,
+   "atoms_per_defect": [
+    1
+   ],
+   "layouts": 1
+  },
+  {
+   "plate": "validation-0007",
+   "defects": 1,
+   "atoms_per_defect": [
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation-0008",
+   "defects": 1,
+   "atoms_per_defect": [
+    1
+   ],
+   "layouts": 1
+  },
+  {
+   "plate": "validation-0009",
+   "defects": 1,
+   "atoms_per_defect": [
+    1
+   ],
+   "layouts": 1
+  },
+  {
+   "plate": "validation-0010",
+   "defects": 1,
+   "atoms_per_defect": [
+    2
+   ],
+   "layouts": 2
+  },
+  {
+   "plate": "validation-0011",
+   "defects": 1,
+   "atoms_per_defect": [
+    2
+   ],
+   "layouts": 2
+  },
+  {
+   "plate": "validation-0012",
+   "defects": 1,
+   "atoms_per_defect": [
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation-0013",
+   "defects": 1,
+   "atoms_per_defect": [
+    1
+   ],
+   "layouts": 1
+  },
+  {
+   "plate": "validation-0014",
+   "defects": 1,
+   "atoms_per_defect": [
+    1
+   ],
+   "layouts": 1
+  },
+  {
+   "plate": "validation-0015",
+   "defects": 1,
+   "atoms_per_defect": [
+    3
+   ],
+   "layouts": 3
+  },
+  {
+   "plate": "validation-0016",
+   "defects": 2,
+   "atoms_per_defect": [
+    2,
+    2
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation-0017",
+   "defects": 2,
+   "atoms_per_defect": [
+    3,
+    1
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation-0018",
+   "defects": 2,
+   "atoms_per_defect": [
+    1,
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation-0019",
+   "defects": 2,
+   "atoms_per_defect": [
+    0,
+    1
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation-0020",
+   "defects": 2,
+   "atoms_per_defect": [
+    2,
+    1
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation-0021",
+   "defects": 2,
+   "atoms_per_defect": [
+    0,
+    1
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation-0022",
+   "defects": 2,
+   "atoms_per_defect": [
+    0,
+    2
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation-0023",
+   "defects": 2,
+   "atoms_per_defect": [
+    1,
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation-0024",
+   "defects": 2,
+   "atoms_per_defect": [
+    1,
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation-0025",
+   "defects": 2,
+   "atoms_per_defect": [
+    3,
+    2
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation-0026",
+   "defects": 3,
+   "atoms_per_defect": [
+    1,
+    0,
+    3
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation-0027",
+   "defects": 3,
+   "atoms_per_defect": [
+    2,
+    3,
+    5
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation-0028",
+   "defects": 3,
+   "atoms_per_defect": [
+    2,
+    0,
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation-0029",
+   "defects": 3,
+   "atoms_per_defect": [
+    2,
+    0,
+    2
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation-0030",
+   "defects": 3,
+   "atoms_per_defect": [
+    2,
+    2,
+    1
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation-0031",
+   "defects": 3,
+   "atoms_per_defect": [
+    0,
+    0,
+    1
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation-0032",
+   "defects": 3,
+   "atoms_per_defect": [
+    0,
+    1,
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation-0033",
+   "defects": 3,
+   "atoms_per_defect": [
+    5,
+    2,
+    1
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation-0034",
+   "defects": 3,
+   "atoms_per_defect": [
+    1,
+    0,
+    1
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation-0035",
+   "defects": 3,
+   "atoms_per_defect": [
+    0,
+    1,
+    2
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0006",
+   "defects": 1,
+   "atoms_per_defect": [
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0007",
+   "defects": 1,
+   "atoms_per_defect": [
+    1
+   ],
+   "layouts": 1
+  },
+  {
+   "plate": "validation_b-0008",
+   "defects": 1,
+   "atoms_per_defect": [
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0009",
+   "defects": 1,
+   "atoms_per_defect": [
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0010",
+   "defects": 1,
+   "atoms_per_defect": [
+    3
+   ],
+   "layouts": 3
+  },
+  {
+   "plate": "validation_b-0011",
+   "defects": 1,
+   "atoms_per_defect": [
+    1
+   ],
+   "layouts": 1
+  },
+  {
+   "plate": "validation_b-0012",
+   "defects": 1,
+   "atoms_per_defect": [
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0013",
+   "defects": 1,
+   "atoms_per_defect": [
+    1
+   ],
+   "layouts": 1
+  },
+  {
+   "plate": "validation_b-0014",
+   "defects": 1,
+   "atoms_per_defect": [
+    2
+   ],
+   "layouts": 2
+  },
+  {
+   "plate": "validation_b-0015",
+   "defects": 1,
+   "atoms_per_defect": [
+    1
+   ],
+   "layouts": 1
+  },
+  {
+   "plate": "validation_b-0016",
+   "defects": 1,
+   "atoms_per_defect": [
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0017",
+   "defects": 1,
+   "atoms_per_defect": [
+    3
+   ],
+   "layouts": 3
+  },
+  {
+   "plate": "validation_b-0018",
+   "defects": 1,
+   "atoms_per_defect": [
+    2
+   ],
+   "layouts": 2
+  },
+  {
+   "plate": "validation_b-0019",
+   "defects": 1,
+   "atoms_per_defect": [
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0020",
+   "defects": 1,
+   "atoms_per_defect": [
+    1
+   ],
+   "layouts": 1
+  },
+  {
+   "plate": "validation_b-0021",
+   "defects": 1,
+   "atoms_per_defect": [
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0022",
+   "defects": 1,
+   "atoms_per_defect": [
+    4
+   ],
+   "layouts": 4
+  },
+  {
+   "plate": "validation_b-0023",
+   "defects": 1,
+   "atoms_per_defect": [
+    1
+   ],
+   "layouts": 1
+  },
+  {
+   "plate": "validation_b-0024",
+   "defects": 1,
+   "atoms_per_defect": [
+    1
+   ],
+   "layouts": 1
+  },
+  {
+   "plate": "validation_b-0025",
+   "defects": 1,
+   "atoms_per_defect": [
+    2
+   ],
+   "layouts": 2
+  },
+  {
+   "plate": "validation_b-0026",
+   "defects": 1,
+   "atoms_per_defect": [
+    1
+   ],
+   "layouts": 1
+  },
+  {
+   "plate": "validation_b-0027",
+   "defects": 1,
+   "atoms_per_defect": [
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0028",
+   "defects": 1,
+   "atoms_per_defect": [
+    1
+   ],
+   "layouts": 1
+  },
+  {
+   "plate": "validation_b-0029",
+   "defects": 1,
+   "atoms_per_defect": [
+    1
+   ],
+   "layouts": 1
+  },
+  {
+   "plate": "validation_b-0030",
+   "defects": 1,
+   "atoms_per_defect": [
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0031",
+   "defects": 1,
+   "atoms_per_defect": [
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0032",
+   "defects": 1,
+   "atoms_per_defect": [
+    2
+   ],
+   "layouts": 2
+  },
+  {
+   "plate": "validation_b-0033",
+   "defects": 1,
+   "atoms_per_defect": [
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0034",
+   "defects": 1,
+   "atoms_per_defect": [
+    1
+   ],
+   "layouts": 1
+  },
+  {
+   "plate": "validation_b-0035",
+   "defects": 1,
+   "atoms_per_defect": [
+    2
+   ],
+   "layouts": 2
+  },
+  {
+   "plate": "validation_b-0036",
+   "defects": 2,
+   "atoms_per_defect": [
+    0,
+    4
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0037",
+   "defects": 2,
+   "atoms_per_defect": [
+    1,
+    3
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0038",
+   "defects": 2,
+   "atoms_per_defect": [
+    0,
+    2
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0039",
+   "defects": 2,
+   "atoms_per_defect": [
+    2,
+    2
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0040",
+   "defects": 2,
+   "atoms_per_defect": [
+    0,
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0041",
+   "defects": 2,
+   "atoms_per_defect": [
+    1,
+    1
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0042",
+   "defects": 2,
+   "atoms_per_defect": [
+    0,
+    1
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0043",
+   "defects": 2,
+   "atoms_per_defect": [
+    1,
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0044",
+   "defects": 2,
+   "atoms_per_defect": [
+    1,
+    2
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0045",
+   "defects": 2,
+   "atoms_per_defect": [
+    0,
+    2
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0046",
+   "defects": 2,
+   "atoms_per_defect": [
+    4,
+    1
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0047",
+   "defects": 2,
+   "atoms_per_defect": [
+    2,
+    1
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0048",
+   "defects": 2,
+   "atoms_per_defect": [
+    1,
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0049",
+   "defects": 2,
+   "atoms_per_defect": [
+    2,
+    1
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0050",
+   "defects": 2,
+   "atoms_per_defect": [
+    1,
+    2
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0051",
+   "defects": 2,
+   "atoms_per_defect": [
+    1,
+    2
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0052",
+   "defects": 2,
+   "atoms_per_defect": [
+    1,
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0053",
+   "defects": 2,
+   "atoms_per_defect": [
+    2,
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0054",
+   "defects": 2,
+   "atoms_per_defect": [
+    1,
+    2
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0055",
+   "defects": 2,
+   "atoms_per_defect": [
+    2,
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0056",
+   "defects": 2,
+   "atoms_per_defect": [
+    0,
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0057",
+   "defects": 2,
+   "atoms_per_defect": [
+    2,
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0058",
+   "defects": 2,
+   "atoms_per_defect": [
+    1,
+    1
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0059",
+   "defects": 2,
+   "atoms_per_defect": [
+    0,
+    1
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0060",
+   "defects": 2,
+   "atoms_per_defect": [
+    0,
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0061",
+   "defects": 2,
+   "atoms_per_defect": [
+    2,
+    1
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0062",
+   "defects": 2,
+   "atoms_per_defect": [
+    3,
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0063",
+   "defects": 2,
+   "atoms_per_defect": [
+    1,
+    4
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0064",
+   "defects": 2,
+   "atoms_per_defect": [
+    1,
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0065",
+   "defects": 2,
+   "atoms_per_defect": [
+    2,
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0066",
+   "defects": 3,
+   "atoms_per_defect": [
+    0,
+    3,
+    3
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0067",
+   "defects": 3,
+   "atoms_per_defect": [
+    0,
+    3,
+    1
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0068",
+   "defects": 3,
+   "atoms_per_defect": [
+    2,
+    0,
+    2
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0069",
+   "defects": 3,
+   "atoms_per_defect": [
+    0,
+    0,
+    3
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0070",
+   "defects": 3,
+   "atoms_per_defect": [
+    1,
+    0,
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0071",
+   "defects": 3,
+   "atoms_per_defect": [
+    0,
+    1,
+    2
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0072",
+   "defects": 3,
+   "atoms_per_defect": [
+    1,
+    1,
+    1
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0073",
+   "defects": 3,
+   "atoms_per_defect": [
+    0,
+    0,
+    5
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0074",
+   "defects": 3,
+   "atoms_per_defect": [
+    2,
+    2,
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0075",
+   "defects": 3,
+   "atoms_per_defect": [
+    0,
+    0,
+    1
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0076",
+   "defects": 3,
+   "atoms_per_defect": [
+    4,
+    0,
+    4
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0077",
+   "defects": 3,
+   "atoms_per_defect": [
+    6,
+    0,
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0078",
+   "defects": 3,
+   "atoms_per_defect": [
+    0,
+    2,
+    2
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0079",
+   "defects": 3,
+   "atoms_per_defect": [
+    1,
+    0,
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0080",
+   "defects": 3,
+   "atoms_per_defect": [
+    2,
+    0,
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0081",
+   "defects": 3,
+   "atoms_per_defect": [
+    0,
+    2,
+    1
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0082",
+   "defects": 3,
+   "atoms_per_defect": [
+    2,
+    1,
+    1
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0083",
+   "defects": 3,
+   "atoms_per_defect": [
+    0,
+    1,
+    6
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0084",
+   "defects": 3,
+   "atoms_per_defect": [
+    0,
+    0,
+    4
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0085",
+   "defects": 3,
+   "atoms_per_defect": [
+    1,
+    0,
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0086",
+   "defects": 3,
+   "atoms_per_defect": [
+    0,
+    0,
+    1
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0087",
+   "defects": 3,
+   "atoms_per_defect": [
+    0,
+    1,
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0088",
+   "defects": 3,
+   "atoms_per_defect": [
+    2,
+    0,
+    1
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0089",
+   "defects": 3,
+   "atoms_per_defect": [
+    4,
+    1,
+    3
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0090",
+   "defects": 3,
+   "atoms_per_defect": [
+    2,
+    1,
+    1
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0091",
+   "defects": 3,
+   "atoms_per_defect": [
+    0,
+    3,
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0092",
+   "defects": 3,
+   "atoms_per_defect": [
+    1,
+    1,
+    1
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0093",
+   "defects": 3,
+   "atoms_per_defect": [
+    2,
+    3,
+    1
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0094",
+   "defects": 3,
+   "atoms_per_defect": [
+    1,
+    0,
+    0
+   ],
+   "layouts": 0
+  },
+  {
+   "plate": "validation_b-0095",
+   "defects": 3,
+   "atoms_per_defect": [
+    2,
+    2,
+    0
+   ],
+   "layouts": 0
+  }
+ ],
+ "normal list, normal signals": {
+  "counts": [
+   5,
+   12,
+   20,
+   30,
+   50,
+   140,
+   280
+  ],
+  "damaged": {
+   "all targets": [
+    0.0,
+    0.0,
+    0.008,
+    0.008,
+    0.025,
+    0.05,
+    0.058
+   ],
+   "all found, no false alarm": [
+    0.008,
+    0.15,
+    0.3,
+    0.417,
+    0.533,
+    0.542,
+    0.533
+   ],
+   "location": [
+    0.0,
+    0.033,
+    0.075,
+    0.142,
+    0.208,
+    0.267,
+    0.267
+   ],
+   "diameter": [
+    0.0,
+    0.05,
+    0.075,
+    0.092,
+    0.15,
+    0.175,
+    0.15
+   ],
+   "depth": [
+    0.0,
+    0.008,
+    0.075,
+    0.117,
+    0.192,
+    0.167,
+    0.208
+   ]
+  },
+  "1 defects": [
+   0.0,
+   0.0,
+   0.025,
+   0.025,
+   0.075,
+   0.15,
+   0.175
+  ],
+  "2 defects": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "3 defects": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "normal list, no random noise": {
+  "counts": [
+   5,
+   12,
+   20,
+   30,
+   50,
+   140,
+   280
+  ],
+  "damaged": {
+   "all targets": [
+    0.0,
+    0.0,
+    0.0,
+    0.025,
+    0.033,
+    0.067,
+    0.05
+   ],
+   "all found, no false alarm": [
+    0.008,
+    0.225,
+    0.4,
+    0.45,
+    0.517,
+    0.55,
+    0.55
+   ],
+   "location": [
+    0.008,
+    0.083,
+    0.225,
+    0.258,
+    0.275,
+    0.308,
+    0.325
+   ],
+   "diameter": [
+    0.0,
+    0.033,
+    0.075,
+    0.142,
+    0.15,
+    0.15,
+    0.183
+   ],
+   "depth": [
+    0.0,
+    0.033,
+    0.092,
+    0.1,
+    0.133,
+    0.2,
+    0.192
+   ]
+  },
+  "1 defects": [
+   0.0,
+   0.0,
+   0.0,
+   0.075,
+   0.1,
+   0.2,
+   0.15
+  ],
+  "2 defects": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "3 defects": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "normal list, no plate differences": {
+  "counts": [
+   5,
+   12,
+   20,
+   30,
+   50,
+   140,
+   280
+  ],
+  "damaged": {
+   "all targets": [
+    0.0,
+    0.0,
+    0.017,
+    0.025,
+    0.033,
+    0.1,
+    0.1
+   ],
+   "all found, no false alarm": [
+    0.008,
+    0.158,
+    0.325,
+    0.4,
+    0.533,
+    0.533,
+    0.583
+   ],
+   "location": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.225,
+    0.258,
+    0.258
+   ],
+   "diameter": [
+    0.0,
+    0.033,
+    0.067,
+    0.108,
+    0.125,
+    0.192,
+    0.175
+   ],
+   "depth": [
+    0.0,
+    0.017,
+    0.1,
+    0.158,
+    0.2,
+    0.233,
+    0.242
+   ]
+  },
+  "1 defects": [
+   0.0,
+   0.0,
+   0.05,
+   0.075,
+   0.1,
+   0.3,
+   0.3
+  ],
+  "2 defects": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "3 defects": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "normal list, neither": {
+  "counts": [
+   5,
+   12,
+   20,
+   30,
+   50,
+   140,
+   280
+  ],
+  "damaged": {
+   "all targets": [
+    0.0,
+    0.0,
+    0.025,
+    0.05,
+    0.067,
+    0.125,
+    0.1
+   ],
+   "all found, no false alarm": [
+    0.008,
+    0.25,
+    0.417,
+    0.5,
+    0.533,
+    0.55,
+    0.583
+   ],
+   "location": [
+    0.008,
+    0.1,
+    0.208,
+    0.3,
+    0.3,
+    0.317,
+    0.308
+   ],
+   "diameter": [
+    0.0,
+    0.067,
+    0.092,
+    0.142,
+    0.15,
+    0.192,
+    0.208
+   ],
+   "depth": [
+    0.0,
+    0.05,
+    0.117,
+    0.15,
+    0.192,
+    0.217,
+    0.217
+   ]
+  },
+  "1 defects": [
+   0.0,
+   0.0,
+   0.075,
+   0.15,
+   0.2,
+   0.375,
+   0.3
+  ],
+  "2 defects": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "3 defects": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "true layouts added to the list, normal signals": {
+  "counts": [
+   5,
+   12,
+   20,
+   30,
+   50,
+   140,
+   280
+  ],
+  "damaged": {
+   "all targets": [
+    0.008,
+    0.258,
+    0.425,
+    0.55,
+    0.667,
+    0.75,
+    0.792
+   ],
+   "all found, no false alarm": [
+    0.025,
+    0.417,
+    0.683,
+    0.8,
+    0.925,
+    0.958,
+    0.975
+   ],
+   "location": [
+    0.008,
+    0.325,
+    0.525,
+    0.675,
+    0.825,
+    0.892,
+    0.933
+   ],
+   "diameter": [
+    0.008,
+    0.3,
+    0.508,
+    0.608,
+    0.758,
+    0.792,
+    0.825
+   ],
+   "depth": [
+    0.017,
+    0.292,
+    0.492,
+    0.642,
+    0.792,
+    0.808,
+    0.85
+   ]
+  },
+  "1 defects": [
+   0.0,
+   0.0,
+   0.025,
+   0.05,
+   0.175,
+   0.375,
+   0.45
+  ],
+  "2 defects": [
+   0.0,
+   0.15,
+   0.425,
+   0.675,
+   0.9,
+   0.925,
+   0.975
+  ],
+  "3 defects": [
+   0.025,
+   0.625,
+   0.825,
+   0.925,
+   0.925,
+   0.95,
+   0.95
+  ]
+ },
+ "true layouts added to the list, no random noise": {
+  "counts": [
+   5,
+   12,
+   20,
+   30,
+   50,
+   140,
+   280
+  ],
+  "damaged": {
+   "all targets": [
+    0.058,
+    0.4,
+    0.575,
+    0.658,
+    0.7,
+    0.85,
+    0.85
+   ],
+   "all found, no false alarm": [
+    0.067,
+    0.583,
+    0.825,
+    0.875,
+    0.942,
+    0.983,
+    0.983
+   ],
+   "location": [
+    0.067,
+    0.55,
+    0.817,
+    0.85,
+    0.925,
+    0.95,
+    0.967
+   ],
+   "diameter": [
+    0.058,
+    0.433,
+    0.633,
+    0.742,
+    0.808,
+    0.892,
+    0.883
+   ],
+   "depth": [
+    0.058,
+    0.433,
+    0.667,
+    0.725,
+    0.8,
+    0.883,
+    0.9
+   ]
+  },
+  "1 defects": [
+   0.0,
+   0.0,
+   0.025,
+   0.15,
+   0.2,
+   0.65,
+   0.625
+  ],
+  "2 defects": [
+   0.025,
+   0.325,
+   0.775,
+   0.9,
+   0.95,
+   0.95,
+   0.975
+  ],
+  "3 defects": [
+   0.15,
+   0.875,
+   0.925,
+   0.925,
+   0.95,
+   0.95,
+   0.95
+  ]
+ },
+ "true layouts added to the list, no plate differences": {
+  "counts": [
+   5,
+   12,
+   20,
+   30,
+   50,
+   140,
+   280
+  ],
+  "damaged": {
+   "all targets": [
+    0.025,
+    0.308,
+    0.508,
+    0.608,
+    0.692,
+    0.892,
+    0.942
+   ],
+   "all found, no false alarm": [
+    0.033,
+    0.483,
+    0.733,
+    0.875,
+    0.933,
+    0.983,
+    0.992
+   ],
+   "location": [
+    0.025,
+    0.383,
+    0.625,
+    0.767,
+    0.858,
+    0.958,
+    0.975
+   ],
+   "diameter": [
+    0.025,
+    0.333,
+    0.55,
+    0.692,
+    0.775,
+    0.917,
+    0.958
+   ],
+   "depth": [
+    0.025,
+    0.358,
+    0.6,
+    0.725,
+    0.817,
+    0.925,
+    0.967
+   ]
+  },
+  "1 defects": [
+   0.0,
+   0.0,
+   0.075,
+   0.075,
+   0.15,
+   0.675,
+   0.825
+  ],
+  "2 defects": [
+   0.025,
+   0.15,
+   0.475,
+   0.75,
+   0.925,
+   1.0,
+   1.0
+  ],
+  "3 defects": [
+   0.05,
+   0.775,
+   0.975,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "true layouts added to the list, neither": {
+  "counts": [
+   5,
+   12,
+   20,
+   30,
+   50,
+   140,
+   280
+  ],
+  "damaged": {
+   "all targets": [
+    0.075,
+    0.475,
+    0.692,
+    0.725,
+    0.808,
+    1.0,
+    1.0
+   ],
+   "all found, no false alarm": [
+    0.083,
+    0.65,
+    0.85,
+    0.917,
+    0.95,
+    1.0,
+    1.0
+   ],
+   "location": [
+    0.083,
+    0.617,
+    0.85,
+    0.917,
+    0.95,
+    1.0,
+    1.0
+   ],
+   "diameter": [
+    0.075,
+    0.533,
+    0.733,
+    0.783,
+    0.883,
+    1.0,
+    1.0
+   ],
+   "depth": [
+    0.075,
+    0.533,
+    0.733,
+    0.808,
+    0.858,
+    1.0,
+    1.0
+   ]
+  },
+  "1 defects": [
+   0.0,
+   0.0,
+   0.15,
+   0.2,
+   0.425,
+   1.0,
+   1.0
+  ],
+  "2 defects": [
+   0.025,
+   0.425,
+   0.925,
+   0.975,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "3 defects": [
+   0.2,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ }
+}

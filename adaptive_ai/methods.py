@@ -80,4 +80,5 @@ class Oracle:
 
 
 def load_design(opt, path, length=None):
+    if length == 0: return None                     # no fixed start
     d = json.loads(path.read_text()); slots = d['slots'][:length] if length else d['slots']; return FixedList(opt, slots)

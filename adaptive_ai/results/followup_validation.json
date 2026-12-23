@@ -1,0 +1,4297 @@
+{
+ "plates": 120,
+ "selectors": {
+  "original (version 1)": {
+   "seeds": [
+    0.4388,
+    0.4292,
+    0.4392
+   ],
+   "seeds_at_50": [
+    0.5375,
+    0.5369,
+    0.5332
+   ],
+   "mean_of_seeds": {
+    "main": 0.4358,
+    "old_30_plates": 0.4201,
+    "new_90_plates": 0.441,
+    "1 defects": 0.4935,
+    "2 defects": 0.4756,
+    "3 defects": 0.3382,
+    "at": {
+     "5": 0.2828,
+     "8": 0.4039,
+     "12": 0.4678,
+     "20": 0.5207,
+     "30": 0.533,
+     "50": 0.5358
+    },
+    "targets_met_at_30": 0.0375,
+    "ever_met": 0.0875,
+    "reverse_share": 0.276,
+    "curve": [
+     0.0823,
+     0.0989,
+     0.1654,
+     0.2221,
+     0.2828,
+     0.3434,
+     0.3728,
+     0.4039,
+     0.4286,
+     0.4436,
+     0.4627,
+     0.4678,
+     0.4833,
+     0.4924,
+     0.4962,
+     0.5063,
+     0.5138,
+     0.5158,
+     0.5177,
+     0.5207,
+     0.52,
+     0.517,
+     0.5218,
+     0.5241,
+     0.5262,
+     0.5241,
+     0.5266,
+     0.529,
+     0.5303,
+     0.533,
+     0.5358
+    ]
+   },
+   "averaged_selector": {
+    "main": 0.4357,
+    "old_30_plates": 0.4195,
+    "new_90_plates": 0.441,
+    "1 defects": 0.4949,
+    "2 defects": 0.4777,
+    "3 defects": 0.3344,
+    "at": {
+     "5": 0.2899,
+     "8": 0.4036,
+     "12": 0.468,
+     "20": 0.5147,
+     "30": 0.5246,
+     "50": 0.5344
+    },
+    "targets_met_at_30": 0.0208,
+    "ever_met": 0.0917,
+    "reverse_share": 0.283,
+    "curve": [
+     0.0823,
+     0.0989,
+     0.1695,
+     0.2312,
+     0.2899,
+     0.3429,
+     0.378,
+     0.4036,
+     0.4336,
+     0.4403,
+     0.4655,
+     0.468,
+     0.4828,
+     0.4899,
+     0.4885,
+     0.5007,
+     0.5118,
+     0.5159,
+     0.512,
+     0.5147,
+     0.5138,
+     0.523,
+     0.5268,
+     0.5159,
+     0.5146,
+     0.5268,
+     0.5346,
+     0.5391,
+     0.5307,
+     0.5246,
+     0.5344
+    ]
+   },
+   "mean of seeds minus clean recipe": {
+    "1-30": {
+     "difference": 0.0034,
+     "low": -0.0034,
+     "high": 0.0105,
+     "t_low": -0.0036,
+     "t_high": 0.0105,
+     "plates": 120,
+     "plates_better": 62
+    },
+    "at 50": {
+     "difference": 0.0012,
+     "low": -0.0097,
+     "high": 0.0117,
+     "t_low": -0.0097,
+     "t_high": 0.0121,
+     "plates": 120,
+     "plates_better": 54
+    }
+   },
+   "averaged selector minus clean recipe": {
+    "1-30": {
+     "difference": -0.0019,
+     "low": -0.0119,
+     "high": 0.0081,
+     "t_low": -0.0119,
+     "t_high": 0.0082,
+     "plates": 120,
+     "plates_better": 59
+    },
+    "at 50": {
+     "difference": -0.0019,
+     "low": -0.0194,
+     "high": 0.0162,
+     "t_low": -0.0199,
+     "t_high": 0.016,
+     "plates": 120,
+     "plates_better": 54
+    }
+   },
+   "mean of seeds minus uncertainty rule": {
+    "1-30": {
+     "difference": 0.0514,
+     "low": 0.0386,
+     "high": 0.0646,
+     "t_low": 0.0383,
+     "t_high": 0.0646,
+     "plates": 120,
+     "plates_better": 91
+    },
+    "at 50": {
+     "difference": -0.0007,
+     "low": -0.0211,
+     "high": 0.0208,
+     "t_low": -0.0216,
+     "t_high": 0.0203,
+     "plates": 120,
+     "plates_better": 53
+    }
+   },
+   "averaged selector minus uncertainty rule": {
+    "1-30": {
+     "difference": 0.0513,
+     "low": 0.0375,
+     "high": 0.0653,
+     "t_low": 0.0372,
+     "t_high": 0.0655,
+     "plates": 120,
+     "plates_better": 89
+    },
+    "at 50": {
+     "difference": -0.0021,
+     "low": -0.0251,
+     "high": 0.0211,
+     "t_low": -0.0253,
+     "t_high": 0.0212,
+     "plates": 120,
+     "plates_better": 54
+    }
+   },
+   "mean of seeds minus fixed list": {
+    "1-30": {
+     "difference": 0.0787,
+     "low": 0.0613,
+     "high": 0.0963,
+     "t_low": 0.0612,
+     "t_high": 0.0963,
+     "plates": 120,
+     "plates_better": 100
+    },
+    "at 50": {
+     "difference": 0.0118,
+     "low": -0.0119,
+     "high": 0.0367,
+     "t_low": -0.0126,
+     "t_high": 0.0361,
+     "plates": 120,
+     "plates_better": 59
+    }
+   },
+   "averaged selector minus fixed list": {
+    "1-30": {
+     "difference": 0.0787,
+     "low": 0.0599,
+     "high": 0.0984,
+     "t_low": 0.0593,
+     "t_high": 0.098,
+     "plates": 120,
+     "plates_better": 99
+    },
+    "at 50": {
+     "difference": 0.0103,
+     "low": -0.0164,
+     "high": 0.039,
+     "t_low": -0.018,
+     "t_high": 0.0387,
+     "plates": 120,
+     "plates_better": 59
+    }
+   },
+   "mean of seeds minus random without reverses": {
+    "1-30": {
+     "difference": 0.1268,
+     "low": 0.111,
+     "high": 0.1427,
+     "t_low": 0.1107,
+     "t_high": 0.1429,
+     "plates": 120,
+     "plates_better": 113
+    },
+    "at 50": {
+     "difference": 0.0229,
+     "low": 0.0019,
+     "high": 0.0445,
+     "t_low": 0.001,
+     "t_high": 0.0447,
+     "plates": 120,
+     "plates_better": 68
+    }
+   },
+   "averaged selector minus random without reverses": {
+    "1-30": {
+     "difference": 0.1267,
+     "low": 0.1097,
+     "high": 0.144,
+     "t_low": 0.1092,
+     "t_high": 0.1443,
+     "plates": 120,
+     "plates_better": 110
+    },
+    "at 50": {
+     "difference": 0.0215,
+     "low": -0.0003,
+     "high": 0.0447,
+     "t_low": -0.0014,
+     "t_high": 0.0443,
+     "plates": 120,
+     "plates_better": 69
+    }
+   }
+  },
+  "original, reverses blocked": {
+   "seeds": [
+    0.4398,
+    0.4269,
+    0.4393
+   ],
+   "seeds_at_50": [
+    0.5471,
+    0.5307,
+    0.5287
+   ],
+   "mean_of_seeds": {
+    "main": 0.4354,
+    "old_30_plates": 0.4153,
+    "new_90_plates": 0.4421,
+    "1 defects": 0.4906,
+    "2 defects": 0.4787,
+    "3 defects": 0.3368,
+    "at": {
+     "5": 0.2828,
+     "8": 0.4027,
+     "12": 0.4677,
+     "20": 0.5179,
+     "30": 0.5294,
+     "50": 0.5355
+    },
+    "targets_met_at_30": 0.0319,
+    "ever_met": 0.0792,
+    "reverse_share": 0.0,
+    "curve": [
+     0.0823,
+     0.0989,
+     0.1654,
+     0.2221,
+     0.2828,
+     0.343,
+     0.3724,
+     0.4027,
+     0.428,
+     0.4425,
+     0.4611,
+     0.4677,
+     0.4796,
+     0.4908,
+     0.4984,
+     0.5049,
+     0.5067,
+     0.5172,
+     0.5184,
+     0.5179,
+     0.5203,
+     0.5182,
+     0.5225,
+     0.5206,
+     0.525,
+     0.5278,
+     0.5328,
+     0.5301,
+     0.5313,
+     0.5294,
+     0.5355
+    ]
+   },
+   "averaged_selector": {
+    "main": 0.433,
+    "old_30_plates": 0.419,
+    "new_90_plates": 0.4376,
+    "1 defects": 0.4886,
+    "2 defects": 0.4745,
+    "3 defects": 0.3358,
+    "at": {
+     "5": 0.2899,
+     "8": 0.404,
+     "12": 0.4627,
+     "20": 0.5106,
+     "30": 0.5311,
+     "50": 0.5467
+    },
+    "targets_met_at_30": 0.0375,
+    "ever_met": 0.0875,
+    "reverse_share": 0.0,
+    "curve": [
+     0.0823,
+     0.0989,
+     0.1695,
+     0.2312,
+     0.2899,
+     0.3429,
+     0.3781,
+     0.404,
+     0.4335,
+     0.439,
+     0.4645,
+     0.4627,
+     0.4766,
+     0.4835,
+     0.4816,
+     0.4961,
+     0.5126,
+     0.5132,
+     0.5113,
+     0.5106,
+     0.5144,
+     0.5107,
+     0.5145,
+     0.5099,
+     0.5164,
+     0.5195,
+     0.5296,
+     0.5307,
+     0.5302,
+     0.5311,
+     0.5467
+    ]
+   },
+   "mean of seeds minus original (version 1)": {
+    "1-30": {
+     "difference": -0.0004,
+     "low": -0.004,
+     "high": 0.0032,
+     "t_low": -0.0041,
+     "t_high": 0.0033,
+     "plates": 120,
+     "plates_better": 60
+    },
+    "at 50": {
+     "difference": -0.0003,
+     "low": -0.0159,
+     "high": 0.0155,
+     "t_low": -0.0161,
+     "t_high": 0.0154,
+     "plates": 120,
+     "plates_better": 59
+    }
+   },
+   "averaged selector minus original (version 1)": {
+    "1-30": {
+     "difference": -0.0027,
+     "low": -0.0093,
+     "high": 0.0038,
+     "t_low": -0.0094,
+     "t_high": 0.004,
+     "plates": 120,
+     "plates_better": 56
+    },
+    "at 50": {
+     "difference": 0.0123,
+     "low": -0.0072,
+     "high": 0.0303,
+     "t_low": -0.0073,
+     "t_high": 0.0318,
+     "plates": 120,
+     "plates_better": 66
+    }
+   },
+   "mean of seeds minus clean recipe": {
+    "1-30": {
+     "difference": 0.003,
+     "low": -0.0036,
+     "high": 0.0097,
+     "t_low": -0.0037,
+     "t_high": 0.0098,
+     "plates": 120,
+     "plates_better": 61
+    },
+    "at 50": {
+     "difference": 0.0009,
+     "low": -0.0173,
+     "high": 0.0189,
+     "t_low": -0.0173,
+     "t_high": 0.019,
+     "plates": 120,
+     "plates_better": 64
+    }
+   },
+   "averaged selector minus clean recipe": {
+    "1-30": {
+     "difference": -0.0046,
+     "low": -0.0152,
+     "high": 0.0058,
+     "t_low": -0.015,
+     "t_high": 0.0059,
+     "plates": 120,
+     "plates_better": 58
+    },
+    "at 50": {
+     "difference": 0.0103,
+     "low": -0.0091,
+     "high": 0.0294,
+     "t_low": -0.009,
+     "t_high": 0.0297,
+     "plates": 120,
+     "plates_better": 56
+    }
+   },
+   "mean of seeds minus uncertainty rule": {
+    "1-30": {
+     "difference": 0.051,
+     "low": 0.0394,
+     "high": 0.0629,
+     "t_low": 0.0391,
+     "t_high": 0.0629,
+     "plates": 120,
+     "plates_better": 94
+    },
+    "at 50": {
+     "difference": -0.001,
+     "low": -0.0247,
+     "high": 0.0221,
+     "t_low": -0.0245,
+     "t_high": 0.0225,
+     "plates": 120,
+     "plates_better": 60
+    }
+   },
+   "averaged selector minus uncertainty rule": {
+    "1-30": {
+     "difference": 0.0486,
+     "low": 0.0354,
+     "high": 0.0616,
+     "t_low": 0.0353,
+     "t_high": 0.062,
+     "plates": 120,
+     "plates_better": 89
+    },
+    "at 50": {
+     "difference": 0.0102,
+     "low": -0.0137,
+     "high": 0.0326,
+     "t_low": -0.0132,
+     "t_high": 0.0337,
+     "plates": 120,
+     "plates_better": 60
+    }
+   },
+   "mean of seeds minus fixed list": {
+    "1-30": {
+     "difference": 0.0784,
+     "low": 0.0611,
+     "high": 0.0962,
+     "t_low": 0.0607,
+     "t_high": 0.096,
+     "plates": 120,
+     "plates_better": 105
+    },
+    "at 50": {
+     "difference": 0.0114,
+     "low": -0.011,
+     "high": 0.0356,
+     "t_low": -0.0117,
+     "t_high": 0.0346,
+     "plates": 120,
+     "plates_better": 55
+    }
+   },
+   "averaged selector minus fixed list": {
+    "1-30": {
+     "difference": 0.076,
+     "low": 0.0567,
+     "high": 0.0959,
+     "t_low": 0.056,
+     "t_high": 0.0959,
+     "plates": 120,
+     "plates_better": 98
+    },
+    "at 50": {
+     "difference": 0.0226,
+     "low": -0.0006,
+     "high": 0.0481,
+     "t_low": -0.0021,
+     "t_high": 0.0474,
+     "plates": 120,
+     "plates_better": 57
+    }
+   },
+   "mean of seeds minus random without reverses": {
+    "1-30": {
+     "difference": 0.1264,
+     "low": 0.1105,
+     "high": 0.1425,
+     "t_low": 0.1101,
+     "t_high": 0.1427,
+     "plates": 120,
+     "plates_better": 113
+    },
+    "at 50": {
+     "difference": 0.0226,
+     "low": 0.0035,
+     "high": 0.0428,
+     "t_low": 0.0025,
+     "t_high": 0.0426,
+     "plates": 120,
+     "plates_better": 68
+    }
+   },
+   "averaged selector minus random without reverses": {
+    "1-30": {
+     "difference": 0.124,
+     "low": 0.1065,
+     "high": 0.1415,
+     "t_low": 0.1062,
+     "t_high": 0.1419,
+     "plates": 120,
+     "plates_better": 111
+    },
+    "at 50": {
+     "difference": 0.0338,
+     "low": 0.0114,
+     "high": 0.0567,
+     "t_low": 0.0105,
+     "t_high": 0.057,
+     "plates": 120,
+     "plates_better": 69
+    }
+   }
+  },
+  "clean recipe": {
+   "seeds": [
+    0.4398,
+    0.4338,
+    0.4234
+   ],
+   "seeds_at_50": [
+    0.535,
+    0.5263,
+    0.5426
+   ],
+   "mean_of_seeds": {
+    "main": 0.4323,
+    "old_30_plates": 0.4188,
+    "new_90_plates": 0.4368,
+    "1 defects": 0.4909,
+    "2 defects": 0.4765,
+    "3 defects": 0.3296,
+    "at": {
+     "5": 0.289,
+     "8": 0.3994,
+     "12": 0.4707,
+     "20": 0.5116,
+     "30": 0.5199,
+     "50": 0.5347
+    },
+    "targets_met_at_30": 0.0319,
+    "ever_met": 0.0944,
+    "reverse_share": 0.245,
+    "curve": [
+     0.0823,
+     0.0989,
+     0.1604,
+     0.2278,
+     0.289,
+     0.331,
+     0.3719,
+     0.3994,
+     0.4281,
+     0.4513,
+     0.4644,
+     0.4707,
+     0.4762,
+     0.4886,
+     0.4983,
+     0.5015,
+     0.5019,
+     0.507,
+     0.5059,
+     0.5116,
+     0.516,
+     0.517,
+     0.516,
+     0.5182,
+     0.5195,
+     0.5242,
+     0.5262,
+     0.5219,
+     0.5243,
+     0.5199,
+     0.5347
+    ]
+   },
+   "averaged_selector": {
+    "main": 0.4375,
+    "old_30_plates": 0.4268,
+    "new_90_plates": 0.4411,
+    "1 defects": 0.4989,
+    "2 defects": 0.4743,
+    "3 defects": 0.3393,
+    "at": {
+     "5": 0.2973,
+     "8": 0.4042,
+     "12": 0.486,
+     "20": 0.5167,
+     "30": 0.5303,
+     "50": 0.5364
+    },
+    "targets_met_at_30": 0.05,
+    "ever_met": 0.0958,
+    "reverse_share": 0.254,
+    "curve": [
+     0.0823,
+     0.0989,
+     0.1693,
+     0.2418,
+     0.2973,
+     0.329,
+     0.3596,
+     0.4042,
+     0.4351,
+     0.4492,
+     0.4669,
+     0.486,
+     0.4897,
+     0.4892,
+     0.4927,
+     0.4956,
+     0.5163,
+     0.5216,
+     0.515,
+     0.5167,
+     0.5224,
+     0.5316,
+     0.5318,
+     0.5281,
+     0.5246,
+     0.525,
+     0.5216,
+     0.5269,
+     0.5271,
+     0.5303,
+     0.5364
+    ]
+   },
+   "mean of seeds minus original (version 1)": {
+    "1-30": {
+     "difference": -0.0034,
+     "low": -0.0105,
+     "high": 0.0034,
+     "t_low": -0.0105,
+     "t_high": 0.0036,
+     "plates": 120,
+     "plates_better": 58
+    },
+    "at 50": {
+     "difference": -0.0012,
+     "low": -0.0117,
+     "high": 0.0097,
+     "t_low": -0.0121,
+     "t_high": 0.0097,
+     "plates": 120,
+     "plates_better": 61
+    }
+   },
+   "averaged selector minus original (version 1)": {
+    "1-30": {
+     "difference": 0.0019,
+     "low": -0.0081,
+     "high": 0.0119,
+     "t_low": -0.0082,
+     "t_high": 0.0119,
+     "plates": 120,
+     "plates_better": 61
+    },
+    "at 50": {
+     "difference": 0.0019,
+     "low": -0.0162,
+     "high": 0.0194,
+     "t_low": -0.016,
+     "t_high": 0.0199,
+     "plates": 120,
+     "plates_better": 62
+    }
+   },
+   "mean of seeds minus uncertainty rule": {
+    "1-30": {
+     "difference": 0.048,
+     "low": 0.0351,
+     "high": 0.0611,
+     "t_low": 0.035,
+     "t_high": 0.061,
+     "plates": 120,
+     "plates_better": 87
+    },
+    "at 50": {
+     "difference": -0.0019,
+     "low": -0.0214,
+     "high": 0.0179,
+     "t_low": -0.0215,
+     "t_high": 0.0178,
+     "plates": 120,
+     "plates_better": 54
+    }
+   },
+   "averaged selector minus uncertainty rule": {
+    "1-30": {
+     "difference": 0.0532,
+     "low": 0.039,
+     "high": 0.0675,
+     "t_low": 0.0388,
+     "t_high": 0.0676,
+     "plates": 120,
+     "plates_better": 91
+    },
+    "at 50": {
+     "difference": -0.0001,
+     "low": -0.0238,
+     "high": 0.0225,
+     "t_low": -0.0233,
+     "t_high": 0.023,
+     "plates": 120,
+     "plates_better": 59
+    }
+   },
+   "mean of seeds minus fixed list": {
+    "1-30": {
+     "difference": 0.0753,
+     "low": 0.0576,
+     "high": 0.0936,
+     "t_low": 0.0572,
+     "t_high": 0.0934,
+     "plates": 120,
+     "plates_better": 100
+    },
+    "at 50": {
+     "difference": 0.0106,
+     "low": -0.0159,
+     "high": 0.0385,
+     "t_low": -0.0168,
+     "t_high": 0.0379,
+     "plates": 120,
+     "plates_better": 56
+    }
+   },
+   "averaged selector minus fixed list": {
+    "1-30": {
+     "difference": 0.0805,
+     "low": 0.0607,
+     "high": 0.1007,
+     "t_low": 0.0601,
+     "t_high": 0.101,
+     "plates": 120,
+     "plates_better": 97
+    },
+    "at 50": {
+     "difference": 0.0123,
+     "low": -0.0155,
+     "high": 0.0417,
+     "t_low": -0.0165,
+     "t_high": 0.0411,
+     "plates": 120,
+     "plates_better": 58
+    }
+   },
+   "mean of seeds minus random without reverses": {
+    "1-30": {
+     "difference": 0.1234,
+     "low": 0.1078,
+     "high": 0.1392,
+     "t_low": 0.1074,
+     "t_high": 0.1393,
+     "plates": 120,
+     "plates_better": 111
+    },
+    "at 50": {
+     "difference": 0.0217,
+     "low": -0.0012,
+     "high": 0.0456,
+     "t_low": -0.0025,
+     "t_high": 0.0459,
+     "plates": 120,
+     "plates_better": 65
+    }
+   },
+   "averaged selector minus random without reverses": {
+    "1-30": {
+     "difference": 0.1286,
+     "low": 0.1112,
+     "high": 0.1463,
+     "t_low": 0.1107,
+     "t_high": 0.1465,
+     "plates": 120,
+     "plates_better": 111
+    },
+    "at 50": {
+     "difference": 0.0234,
+     "low": -0.0009,
+     "high": 0.0486,
+     "t_low": -0.0021,
+     "t_high": 0.049,
+     "plates": 120,
+     "plates_better": 70
+    }
+   }
+  },
+  "clean recipe, reverses blocked": {
+   "seeds": [
+    0.4371,
+    0.4287,
+    0.4248
+   ],
+   "seeds_at_50": [
+    0.5497,
+    0.5429,
+    0.5402
+   ],
+   "mean_of_seeds": {
+    "main": 0.4302,
+    "old_30_plates": 0.4159,
+    "new_90_plates": 0.4349,
+    "1 defects": 0.4883,
+    "2 defects": 0.4721,
+    "3 defects": 0.3302,
+    "at": {
+     "5": 0.289,
+     "8": 0.3993,
+     "12": 0.4704,
+     "20": 0.5084,
+     "30": 0.5244,
+     "50": 0.5443
+    },
+    "targets_met_at_30": 0.0403,
+    "ever_met": 0.0889,
+    "reverse_share": 0.0,
+    "curve": [
+     0.0823,
+     0.0989,
+     0.1604,
+     0.2278,
+     0.289,
+     0.331,
+     0.3719,
+     0.3993,
+     0.4283,
+     0.449,
+     0.4637,
+     0.4704,
+     0.4796,
+     0.4933,
+     0.4985,
+     0.5001,
+     0.5011,
+     0.5032,
+     0.5025,
+     0.5084,
+     0.5079,
+     0.5079,
+     0.5096,
+     0.515,
+     0.5138,
+     0.515,
+     0.5144,
+     0.5174,
+     0.5213,
+     0.5244,
+     0.5443
+    ]
+   },
+   "averaged_selector": {
+    "main": 0.4371,
+    "old_30_plates": 0.424,
+    "new_90_plates": 0.4414,
+    "1 defects": 0.4984,
+    "2 defects": 0.4726,
+    "3 defects": 0.3402,
+    "at": {
+     "5": 0.2973,
+     "8": 0.4019,
+     "12": 0.4843,
+     "20": 0.5131,
+     "30": 0.5342,
+     "50": 0.5547
+    },
+    "targets_met_at_30": 0.0417,
+    "ever_met": 0.0958,
+    "reverse_share": 0.0,
+    "curve": [
+     0.0823,
+     0.0989,
+     0.1693,
+     0.2418,
+     0.2973,
+     0.329,
+     0.3596,
+     0.4019,
+     0.4354,
+     0.449,
+     0.4666,
+     0.4843,
+     0.4911,
+     0.4898,
+     0.4917,
+     0.496,
+     0.5053,
+     0.5136,
+     0.5108,
+     0.5131,
+     0.5098,
+     0.5164,
+     0.5224,
+     0.5284,
+     0.5334,
+     0.536,
+     0.5329,
+     0.5394,
+     0.5325,
+     0.5342,
+     0.5547
+    ]
+   },
+   "mean of seeds minus original (version 1)": {
+    "1-30": {
+     "difference": -0.0056,
+     "low": -0.0145,
+     "high": 0.0032,
+     "t_low": -0.0146,
+     "t_high": 0.0035,
+     "plates": 120,
+     "plates_better": 53
+    },
+    "at 50": {
+     "difference": 0.0084,
+     "low": -0.0047,
+     "high": 0.0216,
+     "t_low": -0.0052,
+     "t_high": 0.022,
+     "plates": 120,
+     "plates_better": 67
+    }
+   },
+   "averaged selector minus original (version 1)": {
+    "1-30": {
+     "difference": 0.0014,
+     "low": -0.0096,
+     "high": 0.0122,
+     "t_low": -0.0096,
+     "t_high": 0.0124,
+     "plates": 120,
+     "plates_better": 62
+    },
+    "at 50": {
+     "difference": 0.0202,
+     "low": -0.0016,
+     "high": 0.0422,
+     "t_low": -0.0023,
+     "t_high": 0.0428,
+     "plates": 120,
+     "plates_better": 67
+    }
+   },
+   "mean of seeds minus clean recipe": {
+    "1-30": {
+     "difference": -0.0021,
+     "low": -0.0059,
+     "high": 0.0016,
+     "t_low": -0.006,
+     "t_high": 0.0017,
+     "plates": 120,
+     "plates_better": 67
+    },
+    "at 50": {
+     "difference": 0.0096,
+     "low": -0.0042,
+     "high": 0.0228,
+     "t_low": -0.004,
+     "t_high": 0.0233,
+     "plates": 120,
+     "plates_better": 63
+    }
+   },
+   "averaged selector minus clean recipe": {
+    "1-30": {
+     "difference": -0.0004,
+     "low": -0.0057,
+     "high": 0.0046,
+     "t_low": -0.0057,
+     "t_high": 0.0048,
+     "plates": 120,
+     "plates_better": 66
+    },
+    "at 50": {
+     "difference": 0.0183,
+     "low": -0.0007,
+     "high": 0.0373,
+     "t_low": -0.0008,
+     "t_high": 0.0374,
+     "plates": 120,
+     "plates_better": 64
+    }
+   },
+   "mean of seeds minus uncertainty rule": {
+    "1-30": {
+     "difference": 0.0459,
+     "low": 0.0329,
+     "high": 0.0588,
+     "t_low": 0.033,
+     "t_high": 0.0587,
+     "plates": 120,
+     "plates_better": 91
+    },
+    "at 50": {
+     "difference": 0.0078,
+     "low": -0.0152,
+     "high": 0.0307,
+     "t_low": -0.0154,
+     "t_high": 0.0309,
+     "plates": 120,
+     "plates_better": 58
+    }
+   },
+   "averaged selector minus uncertainty rule": {
+    "1-30": {
+     "difference": 0.0528,
+     "low": 0.0386,
+     "high": 0.0669,
+     "t_low": 0.0385,
+     "t_high": 0.067,
+     "plates": 120,
+     "plates_better": 91
+    },
+    "at 50": {
+     "difference": 0.0182,
+     "low": -0.0056,
+     "high": 0.0423,
+     "t_low": -0.0064,
+     "t_high": 0.0428,
+     "plates": 120,
+     "plates_better": 58
+    }
+   },
+   "mean of seeds minus fixed list": {
+    "1-30": {
+     "difference": 0.0732,
+     "low": 0.0556,
+     "high": 0.0917,
+     "t_low": 0.0548,
+     "t_high": 0.0916,
+     "plates": 120,
+     "plates_better": 98
+    },
+    "at 50": {
+     "difference": 0.0202,
+     "low": -0.0019,
+     "high": 0.0441,
+     "t_low": -0.0027,
+     "t_high": 0.0431,
+     "plates": 120,
+     "plates_better": 59
+    }
+   },
+   "averaged selector minus fixed list": {
+    "1-30": {
+     "difference": 0.0801,
+     "low": 0.0602,
+     "high": 0.1006,
+     "t_low": 0.0594,
+     "t_high": 0.1008,
+     "plates": 120,
+     "plates_better": 98
+    },
+    "at 50": {
+     "difference": 0.0306,
+     "low": 0.0047,
+     "high": 0.0575,
+     "t_low": 0.0041,
+     "t_high": 0.0571,
+     "plates": 120,
+     "plates_better": 61
+    }
+   },
+   "mean of seeds minus random without reverses": {
+    "1-30": {
+     "difference": 0.1213,
+     "low": 0.1057,
+     "high": 0.1373,
+     "t_low": 0.1051,
+     "t_high": 0.1374,
+     "plates": 120,
+     "plates_better": 111
+    },
+    "at 50": {
+     "difference": 0.0313,
+     "low": 0.012,
+     "high": 0.052,
+     "t_low": 0.0107,
+     "t_high": 0.0519,
+     "plates": 120,
+     "plates_better": 67
+    }
+   },
+   "averaged selector minus random without reverses": {
+    "1-30": {
+     "difference": 0.1281,
+     "low": 0.1107,
+     "high": 0.1456,
+     "t_low": 0.1103,
+     "t_high": 0.146,
+     "plates": 120,
+     "plates_better": 113
+    },
+    "at 50": {
+     "difference": 0.0417,
+     "low": 0.0184,
+     "high": 0.0666,
+     "t_low": 0.017,
+     "t_high": 0.0664,
+     "plates": 120,
+     "plates_better": 67
+    }
+   }
+  },
+  "retrained without reverses": {
+   "seeds": [
+    0.4242,
+    0.4331,
+    0.431
+   ],
+   "seeds_at_50": [
+    0.5416,
+    0.536,
+    0.5446
+   ],
+   "mean_of_seeds": {
+    "main": 0.4295,
+    "old_30_plates": 0.413,
+    "new_90_plates": 0.4349,
+    "1 defects": 0.4911,
+    "2 defects": 0.4675,
+    "3 defects": 0.3297,
+    "at": {
+     "5": 0.27,
+     "8": 0.3961,
+     "12": 0.4694,
+     "20": 0.5108,
+     "30": 0.5262,
+     "50": 0.5407
+    },
+    "targets_met_at_30": 0.0486,
+    "ever_met": 0.0917,
+    "reverse_share": 0.0,
+    "curve": [
+     0.0823,
+     0.0989,
+     0.1627,
+     0.2213,
+     0.27,
+     0.3203,
+     0.3591,
+     0.3961,
+     0.4213,
+     0.435,
+     0.4586,
+     0.4694,
+     0.4826,
+     0.4931,
+     0.4927,
+     0.4995,
+     0.5077,
+     0.5051,
+     0.5072,
+     0.5108,
+     0.509,
+     0.5109,
+     0.5173,
+     0.519,
+     0.518,
+     0.5184,
+     0.5247,
+     0.5238,
+     0.5226,
+     0.5262,
+     0.5407
+    ]
+   },
+   "averaged_selector": {
+    "main": 0.4311,
+    "old_30_plates": 0.4181,
+    "new_90_plates": 0.4354,
+    "1 defects": 0.4943,
+    "2 defects": 0.4693,
+    "3 defects": 0.3296,
+    "at": {
+     "5": 0.2841,
+     "8": 0.4046,
+     "12": 0.4683,
+     "20": 0.5062,
+     "30": 0.521,
+     "50": 0.543
+    },
+    "targets_met_at_30": 0.05,
+    "ever_met": 0.1,
+    "reverse_share": 0.0,
+    "curve": [
+     0.0823,
+     0.0989,
+     0.1666,
+     0.2254,
+     0.2841,
+     0.336,
+     0.3814,
+     0.4046,
+     0.4254,
+     0.4418,
+     0.4567,
+     0.4683,
+     0.4704,
+     0.4783,
+     0.4866,
+     0.4972,
+     0.4919,
+     0.4986,
+     0.4961,
+     0.5062,
+     0.5213,
+     0.5184,
+     0.5214,
+     0.5186,
+     0.5302,
+     0.5283,
+     0.5211,
+     0.5251,
+     0.5308,
+     0.521,
+     0.543
+    ]
+   },
+   "mean of seeds minus original (version 1)": {
+    "1-30": {
+     "difference": -0.0063,
+     "low": -0.0136,
+     "high": 0.0007,
+     "t_low": -0.0135,
+     "t_high": 0.0009,
+     "plates": 120,
+     "plates_better": 52
+    },
+    "at 50": {
+     "difference": 0.0049,
+     "low": -0.008,
+     "high": 0.0181,
+     "t_low": -0.0084,
+     "t_high": 0.0182,
+     "plates": 120,
+     "plates_better": 60
+    }
+   },
+   "averaged selector minus original (version 1)": {
+    "1-30": {
+     "difference": -0.0046,
+     "low": -0.0159,
+     "high": 0.0066,
+     "t_low": -0.0157,
+     "t_high": 0.0066,
+     "plates": 120,
+     "plates_better": 60
+    },
+    "at 50": {
+     "difference": 0.0086,
+     "low": -0.01,
+     "high": 0.0273,
+     "t_low": -0.0105,
+     "t_high": 0.0277,
+     "plates": 120,
+     "plates_better": 64
+    }
+   },
+   "mean of seeds minus clean recipe": {
+    "1-30": {
+     "difference": -0.0029,
+     "low": -0.0094,
+     "high": 0.0036,
+     "t_low": -0.0095,
+     "t_high": 0.0037,
+     "plates": 120,
+     "plates_better": 58
+    },
+    "at 50": {
+     "difference": 0.0061,
+     "low": -0.0075,
+     "high": 0.0193,
+     "t_low": -0.0077,
+     "t_high": 0.0198,
+     "plates": 120,
+     "plates_better": 61
+    }
+   },
+   "averaged selector minus clean recipe": {
+    "1-30": {
+     "difference": -0.0064,
+     "low": -0.0165,
+     "high": 0.0038,
+     "t_low": -0.0166,
+     "t_high": 0.0038,
+     "plates": 120,
+     "plates_better": 51
+    },
+    "at 50": {
+     "difference": 0.0067,
+     "low": -0.0117,
+     "high": 0.0249,
+     "t_low": -0.0118,
+     "t_high": 0.0251,
+     "plates": 120,
+     "plates_better": 65
+    }
+   },
+   "mean of seeds minus uncertainty rule": {
+    "1-30": {
+     "difference": 0.0451,
+     "low": 0.0327,
+     "high": 0.0576,
+     "t_low": 0.0325,
+     "t_high": 0.0578,
+     "plates": 120,
+     "plates_better": 90
+    },
+    "at 50": {
+     "difference": 0.0042,
+     "low": -0.0165,
+     "high": 0.0249,
+     "t_low": -0.0168,
+     "t_high": 0.0252,
+     "plates": 120,
+     "plates_better": 57
+    }
+   },
+   "averaged selector minus uncertainty rule": {
+    "1-30": {
+     "difference": 0.0468,
+     "low": 0.031,
+     "high": 0.0622,
+     "t_low": 0.0313,
+     "t_high": 0.0623,
+     "plates": 120,
+     "plates_better": 89
+    },
+    "at 50": {
+     "difference": 0.0065,
+     "low": -0.0198,
+     "high": 0.032,
+     "t_low": -0.0198,
+     "t_high": 0.0329,
+     "plates": 120,
+     "plates_better": 58
+    }
+   },
+   "mean of seeds minus fixed list": {
+    "1-30": {
+     "difference": 0.0724,
+     "low": 0.0549,
+     "high": 0.0905,
+     "t_low": 0.0544,
+     "t_high": 0.0905,
+     "plates": 120,
+     "plates_better": 99
+    },
+    "at 50": {
+     "difference": 0.0166,
+     "low": -0.006,
+     "high": 0.0408,
+     "t_low": -0.007,
+     "t_high": 0.0403,
+     "plates": 120,
+     "plates_better": 55
+    }
+   },
+   "averaged selector minus fixed list": {
+    "1-30": {
+     "difference": 0.0741,
+     "low": 0.0536,
+     "high": 0.0951,
+     "t_low": 0.0532,
+     "t_high": 0.095,
+     "plates": 120,
+     "plates_better": 95
+    },
+    "at 50": {
+     "difference": 0.019,
+     "low": -0.0045,
+     "high": 0.0443,
+     "t_low": -0.0056,
+     "t_high": 0.0435,
+     "plates": 120,
+     "plates_better": 59
+    }
+   },
+   "mean of seeds minus random without reverses": {
+    "1-30": {
+     "difference": 0.1205,
+     "low": 0.1048,
+     "high": 0.1368,
+     "t_low": 0.1041,
+     "t_high": 0.137,
+     "plates": 120,
+     "plates_better": 114
+    },
+    "at 50": {
+     "difference": 0.0278,
+     "low": 0.0091,
+     "high": 0.0482,
+     "t_low": 0.0077,
+     "t_high": 0.0478,
+     "plates": 120,
+     "plates_better": 69
+    }
+   },
+   "averaged selector minus random without reverses": {
+    "1-30": {
+     "difference": 0.1222,
+     "low": 0.1038,
+     "high": 0.1408,
+     "t_low": 0.1035,
+     "t_high": 0.1409,
+     "plates": 120,
+     "plates_better": 106
+    },
+    "at 50": {
+     "difference": 0.0301,
+     "low": 0.0097,
+     "high": 0.0518,
+     "t_low": 0.0083,
+     "t_high": 0.0518,
+     "plates": 120,
+     "plates_better": 69
+    }
+   }
+  },
+  "no DAgger": {
+   "seeds": [
+    0.4371,
+    0.4302,
+    0.4452
+   ],
+   "seeds_at_50": [
+    0.5527,
+    0.5505,
+    0.5508
+   ],
+   "mean_of_seeds": {
+    "main": 0.4375,
+    "old_30_plates": 0.4276,
+    "new_90_plates": 0.4408,
+    "1 defects": 0.5026,
+    "2 defects": 0.4755,
+    "3 defects": 0.3343,
+    "at": {
+     "5": 0.2722,
+     "8": 0.3954,
+     "12": 0.4738,
+     "20": 0.5247,
+     "30": 0.54,
+     "50": 0.5514
+    },
+    "targets_met_at_30": 0.0417,
+    "ever_met": 0.0931,
+    "reverse_share": 0.235,
+    "curve": [
+     0.0823,
+     0.0989,
+     0.163,
+     0.2229,
+     0.2722,
+     0.3265,
+     0.3606,
+     0.3954,
+     0.4274,
+     0.4464,
+     0.4561,
+     0.4738,
+     0.4839,
+     0.492,
+     0.4984,
+     0.5085,
+     0.5099,
+     0.5174,
+     0.5165,
+     0.5247,
+     0.5262,
+     0.5261,
+     0.5287,
+     0.5359,
+     0.5352,
+     0.536,
+     0.5403,
+     0.5404,
+     0.5391,
+     0.54,
+     0.5514
+    ]
+   },
+   "averaged_selector": {
+    "main": 0.4396,
+    "old_30_plates": 0.4287,
+    "new_90_plates": 0.4433,
+    "1 defects": 0.5102,
+    "2 defects": 0.4797,
+    "3 defects": 0.329,
+    "at": {
+     "5": 0.276,
+     "8": 0.399,
+     "12": 0.4793,
+     "20": 0.5295,
+     "30": 0.5406,
+     "50": 0.5348
+    },
+    "targets_met_at_30": 0.05,
+    "ever_met": 0.1125,
+    "reverse_share": 0.231,
+    "curve": [
+     0.0823,
+     0.0989,
+     0.1664,
+     0.231,
+     0.276,
+     0.3326,
+     0.3586,
+     0.399,
+     0.4352,
+     0.439,
+     0.4562,
+     0.4793,
+     0.4895,
+     0.4937,
+     0.5054,
+     0.5077,
+     0.5134,
+     0.5229,
+     0.5266,
+     0.5295,
+     0.5275,
+     0.5261,
+     0.5284,
+     0.5271,
+     0.5246,
+     0.5329,
+     0.5401,
+     0.5502,
+     0.5487,
+     0.5406,
+     0.5348
+    ]
+   },
+   "mean of seeds minus original (version 1)": {
+    "1-30": {
+     "difference": 0.0017,
+     "low": -0.0044,
+     "high": 0.0078,
+     "t_low": -0.0045,
+     "t_high": 0.008,
+     "plates": 120,
+     "plates_better": 54
+    },
+    "at 50": {
+     "difference": 0.0155,
+     "low": 0.0044,
+     "high": 0.0275,
+     "t_low": 0.0038,
+     "t_high": 0.0272,
+     "plates": 120,
+     "plates_better": 70
+    }
+   },
+   "averaged selector minus original (version 1)": {
+    "1-30": {
+     "difference": 0.004,
+     "low": -0.0053,
+     "high": 0.0133,
+     "t_low": -0.0055,
+     "t_high": 0.0134,
+     "plates": 120,
+     "plates_better": 57
+    },
+    "at 50": {
+     "difference": 0.0003,
+     "low": -0.0194,
+     "high": 0.0189,
+     "t_low": -0.0193,
+     "t_high": 0.0199,
+     "plates": 120,
+     "plates_better": 64
+    }
+   },
+   "mean of seeds minus clean recipe": {
+    "1-30": {
+     "difference": 0.0052,
+     "low": -0.0016,
+     "high": 0.0119,
+     "t_low": -0.0017,
+     "t_high": 0.0121,
+     "plates": 120,
+     "plates_better": 63
+    },
+    "at 50": {
+     "difference": 0.0167,
+     "low": 0.004,
+     "high": 0.0304,
+     "t_low": 0.0034,
+     "t_high": 0.03,
+     "plates": 120,
+     "plates_better": 68
+    }
+   },
+   "averaged selector minus clean recipe": {
+    "1-30": {
+     "difference": 0.0021,
+     "low": -0.0088,
+     "high": 0.0134,
+     "t_low": -0.0092,
+     "t_high": 0.0134,
+     "plates": 120,
+     "plates_better": 61
+    },
+    "at 50": {
+     "difference": -0.0016,
+     "low": -0.0207,
+     "high": 0.018,
+     "t_low": -0.0212,
+     "t_high": 0.018,
+     "plates": 120,
+     "plates_better": 52
+    }
+   },
+   "mean of seeds minus uncertainty rule": {
+    "1-30": {
+     "difference": 0.0532,
+     "low": 0.0406,
+     "high": 0.0661,
+     "t_low": 0.0403,
+     "t_high": 0.0661,
+     "plates": 120,
+     "plates_better": 88
+    },
+    "at 50": {
+     "difference": 0.0148,
+     "low": -0.0065,
+     "high": 0.0363,
+     "t_low": -0.0068,
+     "t_high": 0.0365,
+     "plates": 120,
+     "plates_better": 59
+    }
+   },
+   "averaged selector minus uncertainty rule": {
+    "1-30": {
+     "difference": 0.0553,
+     "low": 0.0407,
+     "high": 0.0703,
+     "t_low": 0.0401,
+     "t_high": 0.0706,
+     "plates": 120,
+     "plates_better": 90
+    },
+    "at 50": {
+     "difference": -0.0018,
+     "low": -0.0268,
+     "high": 0.0222,
+     "t_low": -0.0261,
+     "t_high": 0.0226,
+     "plates": 120,
+     "plates_better": 52
+    }
+   },
+   "mean of seeds minus fixed list": {
+    "1-30": {
+     "difference": 0.0805,
+     "low": 0.0625,
+     "high": 0.0987,
+     "t_low": 0.0624,
+     "t_high": 0.0986,
+     "plates": 120,
+     "plates_better": 103
+    },
+    "at 50": {
+     "difference": 0.0273,
+     "low": 0.0032,
+     "high": 0.0534,
+     "t_low": 0.0022,
+     "t_high": 0.0523,
+     "plates": 120,
+     "plates_better": 64
+    }
+   },
+   "averaged selector minus fixed list": {
+    "1-30": {
+     "difference": 0.0826,
+     "low": 0.0636,
+     "high": 0.1018,
+     "t_low": 0.0633,
+     "t_high": 0.102,
+     "plates": 120,
+     "plates_better": 99
+    },
+    "at 50": {
+     "difference": 0.0107,
+     "low": -0.0148,
+     "high": 0.0376,
+     "t_low": -0.0153,
+     "t_high": 0.0366,
+     "plates": 120,
+     "plates_better": 56
+    }
+   },
+   "mean of seeds minus random without reverses": {
+    "1-30": {
+     "difference": 0.1286,
+     "low": 0.1124,
+     "high": 0.1449,
+     "t_low": 0.1119,
+     "t_high": 0.1452,
+     "plates": 120,
+     "plates_better": 112
+    },
+    "at 50": {
+     "difference": 0.0384,
+     "low": 0.0168,
+     "high": 0.0613,
+     "t_low": 0.0157,
+     "t_high": 0.061,
+     "plates": 120,
+     "plates_better": 79
+    }
+   },
+   "averaged selector minus random without reverses": {
+    "1-30": {
+     "difference": 0.1307,
+     "low": 0.1123,
+     "high": 0.149,
+     "t_low": 0.1119,
+     "t_high": 0.1495,
+     "plates": 120,
+     "plates_better": 110
+    },
+    "at 50": {
+     "difference": 0.0218,
+     "low": -0.0027,
+     "high": 0.0466,
+     "t_low": -0.0031,
+     "t_high": 0.0467,
+     "plates": 120,
+     "plates_better": 73
+    }
+   }
+  },
+  "no DAgger, same number of points": {
+   "seeds": [
+    0.4448,
+    0.4381,
+    0.4504
+   ],
+   "seeds_at_50": [
+    0.5484,
+    0.5408,
+    0.5486
+   ],
+   "mean_of_seeds": {
+    "main": 0.4444,
+    "old_30_plates": 0.4213,
+    "new_90_plates": 0.4521,
+    "1 defects": 0.5058,
+    "2 defects": 0.4922,
+    "3 defects": 0.3353,
+    "at": {
+     "5": 0.2858,
+     "8": 0.4086,
+     "12": 0.4819,
+     "20": 0.5265,
+     "30": 0.5393,
+     "50": 0.5459
+    },
+    "targets_met_at_30": 0.05,
+    "ever_met": 0.0889,
+    "reverse_share": 0.237,
+    "curve": [
+     0.0823,
+     0.0989,
+     0.1641,
+     0.2311,
+     0.2858,
+     0.3407,
+     0.3809,
+     0.4086,
+     0.4428,
+     0.4611,
+     0.4711,
+     0.4819,
+     0.4941,
+     0.4999,
+     0.5122,
+     0.519,
+     0.519,
+     0.5233,
+     0.5268,
+     0.5265,
+     0.5282,
+     0.5348,
+     0.5355,
+     0.5343,
+     0.5376,
+     0.537,
+     0.5363,
+     0.5382,
+     0.5418,
+     0.5393,
+     0.5459
+    ]
+   },
+   "averaged_selector": {
+    "main": 0.4413,
+    "old_30_plates": 0.4209,
+    "new_90_plates": 0.4481,
+    "1 defects": 0.5015,
+    "2 defects": 0.4864,
+    "3 defects": 0.336,
+    "at": {
+     "5": 0.2942,
+     "8": 0.4002,
+     "12": 0.4829,
+     "20": 0.5258,
+     "30": 0.5385,
+     "50": 0.5458
+    },
+    "targets_met_at_30": 0.0292,
+    "ever_met": 0.0917,
+    "reverse_share": 0.257,
+    "curve": [
+     0.0823,
+     0.0989,
+     0.162,
+     0.2305,
+     0.2942,
+     0.3408,
+     0.3792,
+     0.4002,
+     0.4392,
+     0.4521,
+     0.4614,
+     0.4829,
+     0.5026,
+     0.5125,
+     0.5157,
+     0.5174,
+     0.5137,
+     0.5225,
+     0.5225,
+     0.5258,
+     0.5243,
+     0.5254,
+     0.5241,
+     0.5237,
+     0.5311,
+     0.5303,
+     0.5282,
+     0.5251,
+     0.5322,
+     0.5385,
+     0.5458
+    ]
+   },
+   "mean of seeds minus original (version 1)": {
+    "1-30": {
+     "difference": 0.0087,
+     "low": 0.0021,
+     "high": 0.0152,
+     "t_low": 0.0021,
+     "t_high": 0.0153,
+     "plates": 120,
+     "plates_better": 72
+    },
+    "at 50": {
+     "difference": 0.0101,
+     "low": -0.0017,
+     "high": 0.0229,
+     "t_low": -0.0026,
+     "t_high": 0.0227,
+     "plates": 120,
+     "plates_better": 67
+    }
+   },
+   "averaged selector minus original (version 1)": {
+    "1-30": {
+     "difference": 0.0057,
+     "low": -0.0045,
+     "high": 0.0157,
+     "t_low": -0.0044,
+     "t_high": 0.0157,
+     "plates": 120,
+     "plates_better": 70
+    },
+    "at 50": {
+     "difference": 0.0114,
+     "low": -0.0047,
+     "high": 0.0277,
+     "t_low": -0.0052,
+     "t_high": 0.0279,
+     "plates": 120,
+     "plates_better": 55
+    }
+   },
+   "mean of seeds minus clean recipe": {
+    "1-30": {
+     "difference": 0.0121,
+     "low": 0.0057,
+     "high": 0.0188,
+     "t_low": 0.0054,
+     "t_high": 0.0188,
+     "plates": 120,
+     "plates_better": 74
+    },
+    "at 50": {
+     "difference": 0.0113,
+     "low": -0.0013,
+     "high": 0.0237,
+     "t_low": -0.0017,
+     "t_high": 0.0242,
+     "plates": 120,
+     "plates_better": 64
+    }
+   },
+   "averaged selector minus clean recipe": {
+    "1-30": {
+     "difference": 0.0038,
+     "low": -0.0066,
+     "high": 0.0146,
+     "t_low": -0.0069,
+     "t_high": 0.0144,
+     "plates": 120,
+     "plates_better": 55
+    },
+    "at 50": {
+     "difference": 0.0094,
+     "low": -0.0104,
+     "high": 0.0301,
+     "t_low": -0.011,
+     "t_high": 0.0298,
+     "plates": 120,
+     "plates_better": 59
+    }
+   },
+   "mean of seeds minus uncertainty rule": {
+    "1-30": {
+     "difference": 0.0601,
+     "low": 0.0464,
+     "high": 0.074,
+     "t_low": 0.0462,
+     "t_high": 0.074,
+     "plates": 120,
+     "plates_better": 96
+    },
+    "at 50": {
+     "difference": 0.0094,
+     "low": -0.0133,
+     "high": 0.0322,
+     "t_low": -0.0134,
+     "t_high": 0.0322,
+     "plates": 120,
+     "plates_better": 62
+    }
+   },
+   "averaged selector minus uncertainty rule": {
+    "1-30": {
+     "difference": 0.057,
+     "low": 0.0415,
+     "high": 0.0725,
+     "t_low": 0.0414,
+     "t_high": 0.0726,
+     "plates": 120,
+     "plates_better": 89
+    },
+    "at 50": {
+     "difference": 0.0093,
+     "low": -0.0163,
+     "high": 0.0352,
+     "t_low": -0.0167,
+     "t_high": 0.0353,
+     "plates": 120,
+     "plates_better": 59
+    }
+   },
+   "mean of seeds minus fixed list": {
+    "1-30": {
+     "difference": 0.0874,
+     "low": 0.0692,
+     "high": 0.1059,
+     "t_low": 0.0689,
+     "t_high": 0.1059,
+     "plates": 120,
+     "plates_better": 103
+    },
+    "at 50": {
+     "difference": 0.0218,
+     "low": -0.003,
+     "high": 0.0493,
+     "t_low": -0.0044,
+     "t_high": 0.0481,
+     "plates": 120,
+     "plates_better": 64
+    }
+   },
+   "averaged selector minus fixed list": {
+    "1-30": {
+     "difference": 0.0843,
+     "low": 0.0642,
+     "high": 0.1049,
+     "t_low": 0.0639,
+     "t_high": 0.1048,
+     "plates": 120,
+     "plates_better": 101
+    },
+    "at 50": {
+     "difference": 0.0217,
+     "low": -0.0033,
+     "high": 0.0485,
+     "t_low": -0.0039,
+     "t_high": 0.0473,
+     "plates": 120,
+     "plates_better": 60
+    }
+   },
+   "mean of seeds minus random without reverses": {
+    "1-30": {
+     "difference": 0.1355,
+     "low": 0.1192,
+     "high": 0.1519,
+     "t_low": 0.1189,
+     "t_high": 0.1521,
+     "plates": 120,
+     "plates_better": 115
+    },
+    "at 50": {
+     "difference": 0.0329,
+     "low": 0.0104,
+     "high": 0.057,
+     "t_low": 0.0087,
+     "t_high": 0.0572,
+     "plates": 120,
+     "plates_better": 69
+    }
+   },
+   "averaged selector minus random without reverses": {
+    "1-30": {
+     "difference": 0.1324,
+     "low": 0.1143,
+     "high": 0.1507,
+     "t_low": 0.1137,
+     "t_high": 0.151,
+     "plates": 120,
+     "plates_better": 109
+    },
+    "at 50": {
+     "difference": 0.0328,
+     "low": 0.0093,
+     "high": 0.0569,
+     "t_low": 0.0085,
+     "t_high": 0.0571,
+     "plates": 120,
+     "plates_better": 72
+    }
+   }
+  },
+  "one DAgger round": {
+   "seeds": [
+    0.4404,
+    0.4395,
+    0.4381
+   ],
+   "seeds_at_50": [
+    0.5407,
+    0.5375,
+    0.5323
+   ],
+   "mean_of_seeds": {
+    "main": 0.4393,
+    "old_30_plates": 0.4224,
+    "new_90_plates": 0.445,
+    "1 defects": 0.501,
+    "2 defects": 0.4795,
+    "3 defects": 0.3375,
+    "at": {
+     "5": 0.2849,
+     "8": 0.412,
+     "12": 0.4803,
+     "20": 0.5213,
+     "30": 0.5325,
+     "50": 0.5368
+    },
+    "targets_met_at_30": 0.0319,
+    "ever_met": 0.0944,
+    "reverse_share": 0.25,
+    "curve": [
+     0.0823,
+     0.0989,
+     0.1657,
+     0.2295,
+     0.2849,
+     0.3345,
+     0.3797,
+     0.412,
+     0.4304,
+     0.4487,
+     0.4656,
+     0.4803,
+     0.4835,
+     0.4945,
+     0.5049,
+     0.5083,
+     0.513,
+     0.518,
+     0.5209,
+     0.5213,
+     0.5238,
+     0.5239,
+     0.5274,
+     0.5254,
+     0.5299,
+     0.5347,
+     0.5357,
+     0.5335,
+     0.5358,
+     0.5325,
+     0.5368
+    ]
+   },
+   "averaged_selector": {
+    "main": 0.4396,
+    "old_30_plates": 0.4198,
+    "new_90_plates": 0.4463,
+    "1 defects": 0.4909,
+    "2 defects": 0.4877,
+    "3 defects": 0.3404,
+    "at": {
+     "5": 0.2815,
+     "8": 0.4144,
+     "12": 0.483,
+     "20": 0.5282,
+     "30": 0.5257,
+     "50": 0.5357
+    },
+    "targets_met_at_30": 0.0333,
+    "ever_met": 0.0917,
+    "reverse_share": 0.251,
+    "curve": [
+     0.0823,
+     0.0989,
+     0.1657,
+     0.2299,
+     0.2815,
+     0.3441,
+     0.3811,
+     0.4144,
+     0.4383,
+     0.4413,
+     0.4593,
+     0.483,
+     0.4848,
+     0.4972,
+     0.5074,
+     0.5074,
+     0.5165,
+     0.5241,
+     0.5215,
+     0.5282,
+     0.5244,
+     0.5226,
+     0.5232,
+     0.5304,
+     0.5338,
+     0.5341,
+     0.5318,
+     0.5297,
+     0.5267,
+     0.5257,
+     0.5357
+    ]
+   },
+   "mean of seeds minus original (version 1)": {
+    "1-30": {
+     "difference": 0.0036,
+     "low": -0.0025,
+     "high": 0.0097,
+     "t_low": -0.0026,
+     "t_high": 0.0097,
+     "plates": 120,
+     "plates_better": 65
+    },
+    "at 50": {
+     "difference": 0.001,
+     "low": -0.0097,
+     "high": 0.0119,
+     "t_low": -0.0101,
+     "t_high": 0.0121,
+     "plates": 120,
+     "plates_better": 57
+    }
+   },
+   "averaged selector minus original (version 1)": {
+    "1-30": {
+     "difference": 0.004,
+     "low": -0.0054,
+     "high": 0.013,
+     "t_low": -0.0053,
+     "t_high": 0.0133,
+     "plates": 120,
+     "plates_better": 65
+    },
+    "at 50": {
+     "difference": 0.0013,
+     "low": -0.0142,
+     "high": 0.0171,
+     "t_low": -0.0147,
+     "t_high": 0.0173,
+     "plates": 120,
+     "plates_better": 51
+    }
+   },
+   "mean of seeds minus clean recipe": {
+    "1-30": {
+     "difference": 0.007,
+     "low": 0.0001,
+     "high": 0.0139,
+     "t_low": -0.0,
+     "t_high": 0.014,
+     "plates": 120,
+     "plates_better": 63
+    },
+    "at 50": {
+     "difference": 0.0022,
+     "low": -0.008,
+     "high": 0.0119,
+     "t_low": -0.008,
+     "t_high": 0.0124,
+     "plates": 120,
+     "plates_better": 66
+    }
+   },
+   "averaged selector minus clean recipe": {
+    "1-30": {
+     "difference": 0.0021,
+     "low": -0.0091,
+     "high": 0.013,
+     "t_low": -0.0091,
+     "t_high": 0.0134,
+     "plates": 120,
+     "plates_better": 61
+    },
+    "at 50": {
+     "difference": -0.0007,
+     "low": -0.0165,
+     "high": 0.0152,
+     "t_low": -0.0167,
+     "t_high": 0.0154,
+     "plates": 120,
+     "plates_better": 56
+    }
+   },
+   "mean of seeds minus uncertainty rule": {
+    "1-30": {
+     "difference": 0.055,
+     "low": 0.0411,
+     "high": 0.069,
+     "t_low": 0.041,
+     "t_high": 0.069,
+     "plates": 120,
+     "plates_better": 96
+    },
+    "at 50": {
+     "difference": 0.0003,
+     "low": -0.0191,
+     "high": 0.0198,
+     "t_low": -0.0191,
+     "t_high": 0.0198,
+     "plates": 120,
+     "plates_better": 54
+    }
+   },
+   "averaged selector minus uncertainty rule": {
+    "1-30": {
+     "difference": 0.0553,
+     "low": 0.0403,
+     "high": 0.0706,
+     "t_low": 0.0401,
+     "t_high": 0.0705,
+     "plates": 120,
+     "plates_better": 93
+    },
+    "at 50": {
+     "difference": -0.0008,
+     "low": -0.0223,
+     "high": 0.0206,
+     "t_low": -0.0224,
+     "t_high": 0.0208,
+     "plates": 120,
+     "plates_better": 53
+    }
+   },
+   "mean of seeds minus fixed list": {
+    "1-30": {
+     "difference": 0.0823,
+     "low": 0.0646,
+     "high": 0.1002,
+     "t_low": 0.0644,
+     "t_high": 0.1002,
+     "plates": 120,
+     "plates_better": 103
+    },
+    "at 50": {
+     "difference": 0.0128,
+     "low": -0.0117,
+     "high": 0.0389,
+     "t_low": -0.0127,
+     "t_high": 0.0382,
+     "plates": 120,
+     "plates_better": 60
+    }
+   },
+   "averaged selector minus fixed list": {
+    "1-30": {
+     "difference": 0.0826,
+     "low": 0.0647,
+     "high": 0.1011,
+     "t_low": 0.0641,
+     "t_high": 0.1012,
+     "plates": 120,
+     "plates_better": 100
+    },
+    "at 50": {
+     "difference": 0.0116,
+     "low": -0.0162,
+     "high": 0.0406,
+     "t_low": -0.0172,
+     "t_high": 0.0404,
+     "plates": 120,
+     "plates_better": 54
+    }
+   },
+   "mean of seeds minus random without reverses": {
+    "1-30": {
+     "difference": 0.1304,
+     "low": 0.1145,
+     "high": 0.1466,
+     "t_low": 0.1141,
+     "t_high": 0.1467,
+     "plates": 120,
+     "plates_better": 114
+    },
+    "at 50": {
+     "difference": 0.0239,
+     "low": 0.0032,
+     "high": 0.0454,
+     "t_low": 0.0025,
+     "t_high": 0.0453,
+     "plates": 120,
+     "plates_better": 67
+    }
+   },
+   "averaged selector minus random without reverses": {
+    "1-30": {
+     "difference": 0.1307,
+     "low": 0.1145,
+     "high": 0.1471,
+     "t_low": 0.114,
+     "t_high": 0.1474,
+     "plates": 120,
+     "plates_better": 113
+    },
+    "at 50": {
+     "difference": 0.0228,
+     "low": -0.0016,
+     "high": 0.0482,
+     "t_low": -0.0029,
+     "t_high": 0.0484,
+     "plates": 120,
+     "plates_better": 68
+    }
+   }
+  },
+  "no symmetry": {
+   "seeds": [
+    0.4364,
+    0.4387,
+    0.4346
+   ],
+   "seeds_at_50": [
+    0.5356,
+    0.5311,
+    0.5387
+   ],
+   "mean_of_seeds": {
+    "main": 0.4366,
+    "old_30_plates": 0.4274,
+    "new_90_plates": 0.4397,
+    "1 defects": 0.4981,
+    "2 defects": 0.4747,
+    "3 defects": 0.3371,
+    "at": {
+     "5": 0.2764,
+     "8": 0.4074,
+     "12": 0.4739,
+     "20": 0.5214,
+     "30": 0.5308,
+     "50": 0.5351
+    },
+    "targets_met_at_30": 0.0389,
+    "ever_met": 0.1028,
+    "reverse_share": 0.236,
+    "curve": [
+     0.0823,
+     0.0989,
+     0.1662,
+     0.2178,
+     0.2764,
+     0.3241,
+     0.3694,
+     0.4074,
+     0.4253,
+     0.4517,
+     0.4625,
+     0.4739,
+     0.4914,
+     0.495,
+     0.4979,
+     0.5072,
+     0.5167,
+     0.5158,
+     0.5186,
+     0.5214,
+     0.5188,
+     0.5241,
+     0.5282,
+     0.5247,
+     0.527,
+     0.5314,
+     0.5289,
+     0.5315,
+     0.5325,
+     0.5308,
+     0.5351
+    ]
+   },
+   "averaged_selector": {
+    "main": 0.4288,
+    "old_30_plates": 0.4218,
+    "new_90_plates": 0.4312,
+    "1 defects": 0.4859,
+    "2 defects": 0.4726,
+    "3 defects": 0.328,
+    "at": {
+     "5": 0.2671,
+     "8": 0.4067,
+     "12": 0.4602,
+     "20": 0.518,
+     "30": 0.525,
+     "50": 0.5367
+    },
+    "targets_met_at_30": 0.0375,
+    "ever_met": 0.1,
+    "reverse_share": 0.228,
+    "curve": [
+     0.0823,
+     0.0989,
+     0.1702,
+     0.2155,
+     0.2671,
+     0.3373,
+     0.3784,
+     0.4067,
+     0.423,
+     0.4286,
+     0.4416,
+     0.4602,
+     0.4794,
+     0.4838,
+     0.4883,
+     0.4977,
+     0.5052,
+     0.5051,
+     0.5153,
+     0.518,
+     0.5094,
+     0.5118,
+     0.5155,
+     0.5152,
+     0.5113,
+     0.5137,
+     0.5168,
+     0.5187,
+     0.5249,
+     0.525,
+     0.5367
+    ]
+   },
+   "mean of seeds minus original (version 1)": {
+    "1-30": {
+     "difference": 0.0008,
+     "low": -0.0064,
+     "high": 0.008,
+     "t_low": -0.0065,
+     "t_high": 0.0082,
+     "plates": 120,
+     "plates_better": 61
+    },
+    "at 50": {
+     "difference": -0.0007,
+     "low": -0.0122,
+     "high": 0.011,
+     "t_low": -0.0125,
+     "t_high": 0.0111,
+     "plates": 120,
+     "plates_better": 67
+    }
+   },
+   "averaged selector minus original (version 1)": {
+    "1-30": {
+     "difference": -0.0068,
+     "low": -0.0177,
+     "high": 0.004,
+     "t_low": -0.018,
+     "t_high": 0.0043,
+     "plates": 120,
+     "plates_better": 58
+    },
+    "at 50": {
+     "difference": 0.0023,
+     "low": -0.0173,
+     "high": 0.0212,
+     "t_low": -0.0173,
+     "t_high": 0.0219,
+     "plates": 120,
+     "plates_better": 67
+    }
+   },
+   "mean of seeds minus clean recipe": {
+    "1-30": {
+     "difference": 0.0043,
+     "low": -0.0021,
+     "high": 0.0109,
+     "t_low": -0.0023,
+     "t_high": 0.0109,
+     "plates": 120,
+     "plates_better": 63
+    },
+    "at 50": {
+     "difference": 0.0005,
+     "low": -0.0129,
+     "high": 0.0141,
+     "t_low": -0.0132,
+     "t_high": 0.0142,
+     "plates": 120,
+     "plates_better": 61
+    }
+   },
+   "averaged selector minus clean recipe": {
+    "1-30": {
+     "difference": -0.0087,
+     "low": -0.0201,
+     "high": 0.0026,
+     "t_low": -0.0204,
+     "t_high": 0.003,
+     "plates": 120,
+     "plates_better": 55
+    },
+    "at 50": {
+     "difference": 0.0004,
+     "low": -0.0185,
+     "high": 0.0198,
+     "t_low": -0.019,
+     "t_high": 0.0198,
+     "plates": 120,
+     "plates_better": 62
+    }
+   },
+   "mean of seeds minus uncertainty rule": {
+    "1-30": {
+     "difference": 0.0523,
+     "low": 0.0394,
+     "high": 0.0655,
+     "t_low": 0.0392,
+     "t_high": 0.0654,
+     "plates": 120,
+     "plates_better": 92
+    },
+    "at 50": {
+     "difference": -0.0014,
+     "low": -0.0227,
+     "high": 0.0202,
+     "t_low": -0.0232,
+     "t_high": 0.0204,
+     "plates": 120,
+     "plates_better": 57
+    }
+   },
+   "averaged selector minus uncertainty rule": {
+    "1-30": {
+     "difference": 0.0445,
+     "low": 0.0295,
+     "high": 0.0596,
+     "t_low": 0.0294,
+     "t_high": 0.0597,
+     "plates": 120,
+     "plates_better": 88
+    },
+    "at 50": {
+     "difference": 0.0002,
+     "low": -0.025,
+     "high": 0.0248,
+     "t_low": -0.0247,
+     "t_high": 0.0252,
+     "plates": 120,
+     "plates_better": 56
+    }
+   },
+   "mean of seeds minus fixed list": {
+    "1-30": {
+     "difference": 0.0796,
+     "low": 0.0617,
+     "high": 0.098,
+     "t_low": 0.0612,
+     "t_high": 0.098,
+     "plates": 120,
+     "plates_better": 95
+    },
+    "at 50": {
+     "difference": 0.0111,
+     "low": -0.0139,
+     "high": 0.0378,
+     "t_low": -0.0149,
+     "t_high": 0.037,
+     "plates": 120,
+     "plates_better": 56
+    }
+   },
+   "averaged selector minus fixed list": {
+    "1-30": {
+     "difference": 0.0718,
+     "low": 0.0529,
+     "high": 0.0913,
+     "t_low": 0.0524,
+     "t_high": 0.0913,
+     "plates": 120,
+     "plates_better": 93
+    },
+    "at 50": {
+     "difference": 0.0127,
+     "low": -0.0136,
+     "high": 0.0404,
+     "t_low": -0.0147,
+     "t_high": 0.04,
+     "plates": 120,
+     "plates_better": 55
+    }
+   },
+   "mean of seeds minus random without reverses": {
+    "1-30": {
+     "difference": 0.1277,
+     "low": 0.112,
+     "high": 0.1438,
+     "t_low": 0.1113,
+     "t_high": 0.1441,
+     "plates": 120,
+     "plates_better": 114
+    },
+    "at 50": {
+     "difference": 0.0222,
+     "low": -0.0004,
+     "high": 0.0455,
+     "t_low": -0.0015,
+     "t_high": 0.0459,
+     "plates": 120,
+     "plates_better": 67
+    }
+   },
+   "averaged selector minus random without reverses": {
+    "1-30": {
+     "difference": 0.1199,
+     "low": 0.1031,
+     "high": 0.1366,
+     "t_low": 0.1028,
+     "t_high": 0.1369,
+     "plates": 120,
+     "plates_better": 108
+    },
+    "at 50": {
+     "difference": 0.0238,
+     "low": -0.0003,
+     "high": 0.0498,
+     "t_low": -0.0019,
+     "t_high": 0.0495,
+     "plates": 120,
+     "plates_better": 66
+    }
+   }
+  },
+  "no fixed start": {
+   "seeds": [
+    0.4362,
+    0.4363,
+    0.4376
+   ],
+   "seeds_at_50": [
+    0.5427,
+    0.5513,
+    0.538
+   ],
+   "mean_of_seeds": {
+    "main": 0.4367,
+    "old_30_plates": 0.4133,
+    "new_90_plates": 0.4445,
+    "1 defects": 0.502,
+    "2 defects": 0.4762,
+    "3 defects": 0.332,
+    "at": {
+     "5": 0.2912,
+     "8": 0.4128,
+     "12": 0.4769,
+     "20": 0.5137,
+     "30": 0.5336,
+     "50": 0.544
+    },
+    "targets_met_at_30": 0.0431,
+    "ever_met": 0.0958,
+    "reverse_share": 0.297,
+    "curve": [
+     0.0822,
+     0.1089,
+     0.1604,
+     0.2346,
+     0.2912,
+     0.336,
+     0.3792,
+     0.4128,
+     0.4324,
+     0.4435,
+     0.4594,
+     0.4769,
+     0.4878,
+     0.4931,
+     0.4996,
+     0.5081,
+     0.5095,
+     0.5168,
+     0.5145,
+     0.5137,
+     0.5133,
+     0.5189,
+     0.5189,
+     0.5221,
+     0.5223,
+     0.5256,
+     0.5284,
+     0.5248,
+     0.5324,
+     0.5336,
+     0.544
+    ]
+   },
+   "averaged_selector": {
+    "main": 0.44,
+    "old_30_plates": 0.4124,
+    "new_90_plates": 0.4493,
+    "1 defects": 0.5043,
+    "2 defects": 0.4788,
+    "3 defects": 0.337,
+    "at": {
+     "5": 0.29,
+     "8": 0.423,
+     "12": 0.4844,
+     "20": 0.5149,
+     "30": 0.5225,
+     "50": 0.5357
+    },
+    "targets_met_at_30": 0.0333,
+    "ever_met": 0.0917,
+    "reverse_share": 0.31,
+    "curve": [
+     0.0821,
+     0.1123,
+     0.1586,
+     0.2431,
+     0.29,
+     0.3385,
+     0.3925,
+     0.423,
+     0.4348,
+     0.4452,
+     0.4674,
+     0.4844,
+     0.4952,
+     0.4935,
+     0.5015,
+     0.5138,
+     0.5218,
+     0.5189,
+     0.517,
+     0.5149,
+     0.521,
+     0.5264,
+     0.5249,
+     0.5324,
+     0.5262,
+     0.5241,
+     0.5267,
+     0.5265,
+     0.5219,
+     0.5225,
+     0.5357
+    ]
+   },
+   "mean of seeds minus original (version 1)": {
+    "1-30": {
+     "difference": 0.001,
+     "low": -0.0063,
+     "high": 0.0081,
+     "t_low": -0.0063,
+     "t_high": 0.0082,
+     "plates": 120,
+     "plates_better": 61
+    },
+    "at 50": {
+     "difference": 0.0082,
+     "low": -0.0012,
+     "high": 0.018,
+     "t_low": -0.0017,
+     "t_high": 0.018,
+     "plates": 120,
+     "plates_better": 62
+    }
+   },
+   "averaged selector minus original (version 1)": {
+    "1-30": {
+     "difference": 0.0044,
+     "low": -0.0062,
+     "high": 0.0154,
+     "t_low": -0.0067,
+     "t_high": 0.0154,
+     "plates": 120,
+     "plates_better": 64
+    },
+    "at 50": {
+     "difference": 0.0013,
+     "low": -0.0158,
+     "high": 0.0181,
+     "t_low": -0.0162,
+     "t_high": 0.0187,
+     "plates": 120,
+     "plates_better": 62
+    }
+   },
+   "mean of seeds minus clean recipe": {
+    "1-30": {
+     "difference": 0.0044,
+     "low": -0.0036,
+     "high": 0.0122,
+     "t_low": -0.0035,
+     "t_high": 0.0122,
+     "plates": 120,
+     "plates_better": 67
+    },
+    "at 50": {
+     "difference": 0.0093,
+     "low": 0.0019,
+     "high": 0.0169,
+     "t_low": 0.0019,
+     "t_high": 0.0168,
+     "plates": 120,
+     "plates_better": 68
+    }
+   },
+   "averaged selector minus clean recipe": {
+    "1-30": {
+     "difference": 0.0025,
+     "low": -0.0085,
+     "high": 0.0142,
+     "t_low": -0.0091,
+     "t_high": 0.0142,
+     "plates": 120,
+     "plates_better": 57
+    },
+    "at 50": {
+     "difference": -0.0006,
+     "low": -0.0173,
+     "high": 0.0157,
+     "t_low": -0.0174,
+     "t_high": 0.0161,
+     "plates": 120,
+     "plates_better": 54
+    }
+   },
+   "mean of seeds minus uncertainty rule": {
+    "1-30": {
+     "difference": 0.0524,
+     "low": 0.0379,
+     "high": 0.0669,
+     "t_low": 0.0376,
+     "t_high": 0.0671,
+     "plates": 120,
+     "plates_better": 92
+    },
+    "at 50": {
+     "difference": 0.0075,
+     "low": -0.0124,
+     "high": 0.0275,
+     "t_low": -0.0127,
+     "t_high": 0.0276,
+     "plates": 120,
+     "plates_better": 61
+    }
+   },
+   "averaged selector minus uncertainty rule": {
+    "1-30": {
+     "difference": 0.0557,
+     "low": 0.0389,
+     "high": 0.0736,
+     "t_low": 0.0382,
+     "t_high": 0.0733,
+     "plates": 120,
+     "plates_better": 88
+    },
+    "at 50": {
+     "difference": -0.0008,
+     "low": -0.0232,
+     "high": 0.0206,
+     "t_low": -0.0228,
+     "t_high": 0.0212,
+     "plates": 120,
+     "plates_better": 59
+    }
+   },
+   "mean of seeds minus fixed list": {
+    "1-30": {
+     "difference": 0.0797,
+     "low": 0.0602,
+     "high": 0.0995,
+     "t_low": 0.0601,
+     "t_high": 0.0993,
+     "plates": 120,
+     "plates_better": 94
+    },
+    "at 50": {
+     "difference": 0.0199,
+     "low": -0.0047,
+     "high": 0.0463,
+     "t_low": -0.0058,
+     "t_high": 0.0456,
+     "plates": 120,
+     "plates_better": 61
+    }
+   },
+   "averaged selector minus fixed list": {
+    "1-30": {
+     "difference": 0.083,
+     "low": 0.0644,
+     "high": 0.1026,
+     "t_low": 0.0636,
+     "t_high": 0.1025,
+     "plates": 120,
+     "plates_better": 100
+    },
+    "at 50": {
+     "difference": 0.0116,
+     "low": -0.0135,
+     "high": 0.0386,
+     "t_low": -0.0146,
+     "t_high": 0.0379,
+     "plates": 120,
+     "plates_better": 59
+    }
+   },
+   "mean of seeds minus random without reverses": {
+    "1-30": {
+     "difference": 0.1278,
+     "low": 0.1119,
+     "high": 0.1438,
+     "t_low": 0.1116,
+     "t_high": 0.144,
+     "plates": 120,
+     "plates_better": 112
+    },
+    "at 50": {
+     "difference": 0.031,
+     "low": 0.0094,
+     "high": 0.0539,
+     "t_low": 0.0081,
+     "t_high": 0.0539,
+     "plates": 120,
+     "plates_better": 68
+    }
+   },
+   "averaged selector minus random without reverses": {
+    "1-30": {
+     "difference": 0.1311,
+     "low": 0.1156,
+     "high": 0.1469,
+     "t_low": 0.1151,
+     "t_high": 0.1471,
+     "plates": 120,
+     "plates_better": 116
+    },
+    "at 50": {
+     "difference": 0.0228,
+     "low": 0.0004,
+     "high": 0.046,
+     "t_low": -0.0006,
+     "t_high": 0.0461,
+     "plates": 120,
+     "plates_better": 68
+    }
+   }
+  },
+  "2x plates": {
+   "seeds": [
+    0.441,
+    0.4382,
+    0.4442
+   ],
+   "seeds_at_50": [
+    0.5488,
+    0.5429,
+    0.5481
+   ],
+   "mean_of_seeds": {
+    "main": 0.4412,
+    "old_30_plates": 0.4244,
+    "new_90_plates": 0.4468,
+    "1 defects": 0.5058,
+    "2 defects": 0.4775,
+    "3 defects": 0.3402,
+    "at": {
+     "5": 0.2759,
+     "8": 0.4051,
+     "12": 0.4793,
+     "20": 0.5296,
+     "30": 0.5416,
+     "50": 0.5466
+    },
+    "targets_met_at_30": 0.0319,
+    "ever_met": 0.1,
+    "reverse_share": 0.281,
+    "curve": [
+     0.0823,
+     0.0989,
+     0.1683,
+     0.2233,
+     0.2759,
+     0.3322,
+     0.3744,
+     0.4051,
+     0.4247,
+     0.4414,
+     0.4582,
+     0.4793,
+     0.4943,
+     0.4999,
+     0.5064,
+     0.5173,
+     0.521,
+     0.5225,
+     0.5269,
+     0.5296,
+     0.5341,
+     0.5297,
+     0.529,
+     0.5313,
+     0.5363,
+     0.539,
+     0.5348,
+     0.5379,
+     0.5391,
+     0.5416,
+     0.5466
+    ]
+   },
+   "averaged_selector": {
+    "main": 0.4398,
+    "old_30_plates": 0.4059,
+    "new_90_plates": 0.4511,
+    "1 defects": 0.505,
+    "2 defects": 0.4839,
+    "3 defects": 0.3306,
+    "at": {
+     "5": 0.2847,
+     "8": 0.4024,
+     "12": 0.4802,
+     "20": 0.5292,
+     "30": 0.5467,
+     "50": 0.545
+    },
+    "targets_met_at_30": 0.0458,
+    "ever_met": 0.0833,
+    "reverse_share": 0.292,
+    "curve": [
+     0.0823,
+     0.0989,
+     0.1682,
+     0.2185,
+     0.2847,
+     0.337,
+     0.3676,
+     0.4024,
+     0.4215,
+     0.4465,
+     0.4698,
+     0.4802,
+     0.4896,
+     0.492,
+     0.4969,
+     0.5139,
+     0.5188,
+     0.5182,
+     0.5163,
+     0.5292,
+     0.5232,
+     0.5289,
+     0.5367,
+     0.5296,
+     0.5283,
+     0.5297,
+     0.5371,
+     0.5369,
+     0.5452,
+     0.5467,
+     0.545
+    ]
+   },
+   "mean of seeds minus original (version 1)": {
+    "1-30": {
+     "difference": 0.0054,
+     "low": -0.0011,
+     "high": 0.012,
+     "t_low": -0.0012,
+     "t_high": 0.0121,
+     "plates": 120,
+     "plates_better": 72
+    },
+    "at 50": {
+     "difference": 0.0108,
+     "low": 0.0015,
+     "high": 0.0203,
+     "t_low": 0.0013,
+     "t_high": 0.0203,
+     "plates": 120,
+     "plates_better": 67
+    }
+   },
+   "averaged selector minus original (version 1)": {
+    "1-30": {
+     "difference": 0.0042,
+     "low": -0.0054,
+     "high": 0.0137,
+     "t_low": -0.0056,
+     "t_high": 0.0139,
+     "plates": 120,
+     "plates_better": 68
+    },
+    "at 50": {
+     "difference": 0.0106,
+     "low": -0.0045,
+     "high": 0.0261,
+     "t_low": -0.0048,
+     "t_high": 0.0259,
+     "plates": 120,
+     "plates_better": 63
+    }
+   },
+   "mean of seeds minus clean recipe": {
+    "1-30": {
+     "difference": 0.0088,
+     "low": 0.0006,
+     "high": 0.0172,
+     "t_low": 0.0004,
+     "t_high": 0.0173,
+     "plates": 120,
+     "plates_better": 72
+    },
+    "at 50": {
+     "difference": 0.012,
+     "low": 0.0013,
+     "high": 0.0231,
+     "t_low": 0.0009,
+     "t_high": 0.0231,
+     "plates": 120,
+     "plates_better": 69
+    }
+   },
+   "averaged selector minus clean recipe": {
+    "1-30": {
+     "difference": 0.0023,
+     "low": -0.0094,
+     "high": 0.0143,
+     "t_low": -0.01,
+     "t_high": 0.0146,
+     "plates": 120,
+     "plates_better": 65
+    },
+    "at 50": {
+     "difference": 0.0086,
+     "low": -0.0098,
+     "high": 0.0282,
+     "t_low": -0.0103,
+     "t_high": 0.0275,
+     "plates": 120,
+     "plates_better": 58
+    }
+   },
+   "mean of seeds minus uncertainty rule": {
+    "1-30": {
+     "difference": 0.0568,
+     "low": 0.0426,
+     "high": 0.071,
+     "t_low": 0.0425,
+     "t_high": 0.0711,
+     "plates": 120,
+     "plates_better": 91
+    },
+    "at 50": {
+     "difference": 0.0101,
+     "low": -0.0108,
+     "high": 0.0312,
+     "t_low": -0.0108,
+     "t_high": 0.031,
+     "plates": 120,
+     "plates_better": 62
+    }
+   },
+   "averaged selector minus uncertainty rule": {
+    "1-30": {
+     "difference": 0.0555,
+     "low": 0.0405,
+     "high": 0.0712,
+     "t_low": 0.04,
+     "t_high": 0.071,
+     "plates": 120,
+     "plates_better": 88
+    },
+    "at 50": {
+     "difference": 0.0085,
+     "low": -0.0129,
+     "high": 0.0308,
+     "t_low": -0.0135,
+     "t_high": 0.0305,
+     "plates": 120,
+     "plates_better": 57
+    }
+   },
+   "mean of seeds minus fixed list": {
+    "1-30": {
+     "difference": 0.0842,
+     "low": 0.0665,
+     "high": 0.1022,
+     "t_low": 0.0663,
+     "t_high": 0.102,
+     "plates": 120,
+     "plates_better": 104
+    },
+    "at 50": {
+     "difference": 0.0226,
+     "low": -0.0025,
+     "high": 0.0495,
+     "t_low": -0.0035,
+     "t_high": 0.0486,
+     "plates": 120,
+     "plates_better": 60
+    }
+   },
+   "averaged selector minus fixed list": {
+    "1-30": {
+     "difference": 0.0828,
+     "low": 0.0637,
+     "high": 0.1023,
+     "t_low": 0.0636,
+     "t_high": 0.1021,
+     "plates": 120,
+     "plates_better": 97
+    },
+    "at 50": {
+     "difference": 0.0209,
+     "low": -0.0068,
+     "high": 0.0504,
+     "t_low": -0.0077,
+     "t_high": 0.0495,
+     "plates": 120,
+     "plates_better": 60
+    }
+   },
+   "mean of seeds minus random without reverses": {
+    "1-30": {
+     "difference": 0.1322,
+     "low": 0.1161,
+     "high": 0.1485,
+     "t_low": 0.1158,
+     "t_high": 0.1487,
+     "plates": 120,
+     "plates_better": 114
+    },
+    "at 50": {
+     "difference": 0.0337,
+     "low": 0.0115,
+     "high": 0.0565,
+     "t_low": 0.0106,
+     "t_high": 0.0568,
+     "plates": 120,
+     "plates_better": 72
+    }
+   },
+   "averaged selector minus random without reverses": {
+    "1-30": {
+     "difference": 0.1309,
+     "low": 0.1134,
+     "high": 0.1489,
+     "t_low": 0.1128,
+     "t_high": 0.149,
+     "plates": 120,
+     "plates_better": 110
+    },
+    "at 50": {
+     "difference": 0.032,
+     "low": 0.009,
+     "high": 0.0572,
+     "t_low": 0.0077,
+     "t_high": 0.0564,
+     "plates": 120,
+     "plates_better": 71
+    }
+   }
+  },
+  "4x plates": {
+   "seeds": [
+    0.4442,
+    0.4424,
+    0.4437
+   ],
+   "seeds_at_50": [
+    0.5463,
+    0.5477,
+    0.5574
+   ],
+   "mean_of_seeds": {
+    "main": 0.4434,
+    "old_30_plates": 0.4327,
+    "new_90_plates": 0.447,
+    "1 defects": 0.5109,
+    "2 defects": 0.4879,
+    "3 defects": 0.3314,
+    "at": {
+     "5": 0.2749,
+     "8": 0.4086,
+     "12": 0.4892,
+     "20": 0.5259,
+     "30": 0.5481,
+     "50": 0.5505
+    },
+    "targets_met_at_30": 0.0458,
+    "ever_met": 0.1069,
+    "reverse_share": 0.271,
+    "curve": [
+     0.0823,
+     0.0989,
+     0.1673,
+     0.2244,
+     0.2749,
+     0.3321,
+     0.3728,
+     0.4086,
+     0.4323,
+     0.4567,
+     0.4737,
+     0.4892,
+     0.4936,
+     0.5012,
+     0.5059,
+     0.5138,
+     0.517,
+     0.5217,
+     0.5282,
+     0.5259,
+     0.531,
+     0.5318,
+     0.5332,
+     0.5359,
+     0.5353,
+     0.54,
+     0.5424,
+     0.5424,
+     0.5422,
+     0.5481,
+     0.5505
+    ]
+   },
+   "averaged_selector": {
+    "main": 0.4438,
+    "old_30_plates": 0.4305,
+    "new_90_plates": 0.4482,
+    "1 defects": 0.509,
+    "2 defects": 0.4855,
+    "3 defects": 0.3369,
+    "at": {
+     "5": 0.2768,
+     "8": 0.4097,
+     "12": 0.483,
+     "20": 0.5351,
+     "30": 0.5374,
+     "50": 0.5515
+    },
+    "targets_met_at_30": 0.0417,
+    "ever_met": 0.1,
+    "reverse_share": 0.284,
+    "curve": [
+     0.0823,
+     0.0989,
+     0.1671,
+     0.2147,
+     0.2768,
+     0.3263,
+     0.3802,
+     0.4097,
+     0.4385,
+     0.4586,
+     0.4725,
+     0.483,
+     0.4936,
+     0.5103,
+     0.5081,
+     0.5173,
+     0.5174,
+     0.5164,
+     0.5216,
+     0.5351,
+     0.5375,
+     0.5329,
+     0.5373,
+     0.5357,
+     0.54,
+     0.5417,
+     0.5431,
+     0.5425,
+     0.5369,
+     0.5374,
+     0.5515
+    ]
+   },
+   "mean of seeds minus original (version 1)": {
+    "1-30": {
+     "difference": 0.0077,
+     "low": 0.0012,
+     "high": 0.0143,
+     "t_low": 0.0009,
+     "t_high": 0.0144,
+     "plates": 120,
+     "plates_better": 76
+    },
+    "at 50": {
+     "difference": 0.0146,
+     "low": 0.0016,
+     "high": 0.0281,
+     "t_low": 0.0012,
+     "t_high": 0.0281,
+     "plates": 120,
+     "plates_better": 70
+    }
+   },
+   "averaged selector minus original (version 1)": {
+    "1-30": {
+     "difference": 0.0081,
+     "low": -0.0012,
+     "high": 0.0175,
+     "t_low": -0.0015,
+     "t_high": 0.0178,
+     "plates": 120,
+     "plates_better": 70
+    },
+    "at 50": {
+     "difference": 0.0171,
+     "low": -0.001,
+     "high": 0.037,
+     "t_low": -0.0018,
+     "t_high": 0.036,
+     "plates": 120,
+     "plates_better": 69
+    }
+   },
+   "mean of seeds minus clean recipe": {
+    "1-30": {
+     "difference": 0.0111,
+     "low": 0.0032,
+     "high": 0.0192,
+     "t_low": 0.003,
+     "t_high": 0.0192,
+     "plates": 120,
+     "plates_better": 74
+    },
+    "at 50": {
+     "difference": 0.0158,
+     "low": 0.0025,
+     "high": 0.03,
+     "t_low": 0.002,
+     "t_high": 0.0297,
+     "plates": 120,
+     "plates_better": 67
+    }
+   },
+   "averaged selector minus clean recipe": {
+    "1-30": {
+     "difference": 0.0063,
+     "low": -0.0047,
+     "high": 0.0172,
+     "t_low": -0.005,
+     "t_high": 0.0175,
+     "plates": 120,
+     "plates_better": 64
+    },
+    "at 50": {
+     "difference": 0.0152,
+     "low": -0.0047,
+     "high": 0.0361,
+     "t_low": -0.0056,
+     "t_high": 0.0359,
+     "plates": 120,
+     "plates_better": 57
+    }
+   },
+   "mean of seeds minus uncertainty rule": {
+    "1-30": {
+     "difference": 0.0591,
+     "low": 0.0457,
+     "high": 0.0727,
+     "t_low": 0.0455,
+     "t_high": 0.0727,
+     "plates": 120,
+     "plates_better": 97
+    },
+    "at 50": {
+     "difference": 0.014,
+     "low": -0.0094,
+     "high": 0.0371,
+     "t_low": -0.0096,
+     "t_high": 0.0375,
+     "plates": 120,
+     "plates_better": 63
+    }
+   },
+   "averaged selector minus uncertainty rule": {
+    "1-30": {
+     "difference": 0.0595,
+     "low": 0.0451,
+     "high": 0.0742,
+     "t_low": 0.0448,
+     "t_high": 0.0741,
+     "plates": 120,
+     "plates_better": 90
+    },
+    "at 50": {
+     "difference": 0.015,
+     "low": -0.0099,
+     "high": 0.0407,
+     "t_low": -0.0106,
+     "t_high": 0.0407,
+     "plates": 120,
+     "plates_better": 61
+    }
+   },
+   "mean of seeds minus fixed list": {
+    "1-30": {
+     "difference": 0.0864,
+     "low": 0.0691,
+     "high": 0.1044,
+     "t_low": 0.0687,
+     "t_high": 0.1041,
+     "plates": 120,
+     "plates_better": 107
+    },
+    "at 50": {
+     "difference": 0.0264,
+     "low": 0.0028,
+     "high": 0.0522,
+     "t_low": 0.0014,
+     "t_high": 0.0514,
+     "plates": 120,
+     "plates_better": 59
+    }
+   },
+   "averaged selector minus fixed list": {
+    "1-30": {
+     "difference": 0.0868,
+     "low": 0.0693,
+     "high": 0.1047,
+     "t_low": 0.069,
+     "t_high": 0.1046,
+     "plates": 120,
+     "plates_better": 105
+    },
+    "at 50": {
+     "difference": 0.0274,
+     "low": 0.0001,
+     "high": 0.0569,
+     "t_low": -0.0013,
+     "t_high": 0.0562,
+     "plates": 120,
+     "plates_better": 64
+    }
+   },
+   "mean of seeds minus random without reverses": {
+    "1-30": {
+     "difference": 0.1345,
+     "low": 0.1178,
+     "high": 0.1513,
+     "t_low": 0.1174,
+     "t_high": 0.1516,
+     "plates": 120,
+     "plates_better": 112
+    },
+    "at 50": {
+     "difference": 0.0375,
+     "low": 0.0163,
+     "high": 0.0597,
+     "t_low": 0.0149,
+     "t_high": 0.0601,
+     "plates": 120,
+     "plates_better": 72
+    }
+   },
+   "averaged selector minus random without reverses": {
+    "1-30": {
+     "difference": 0.1348,
+     "low": 0.118,
+     "high": 0.1525,
+     "t_low": 0.1173,
+     "t_high": 0.1524,
+     "plates": 120,
+     "plates_better": 112
+    },
+    "at 50": {
+     "difference": 0.0386,
+     "low": 0.0137,
+     "high": 0.0643,
+     "t_low": 0.0125,
+     "t_high": 0.0646,
+     "plates": 120,
+     "plates_better": 64
+    }
+   }
+  }
+ },
+ "other_methods": {
+  "uncertainty rule": {
+   "main": 0.3843,
+   "old_30_plates": 0.3749,
+   "new_90_plates": 0.3875,
+   "1 defects": 0.4171,
+   "2 defects": 0.4388,
+   "3 defects": 0.297,
+   "at": {
+    "5": 0.1846,
+    "8": 0.3055,
+    "12": 0.4035,
+    "20": 0.4801,
+    "30": 0.5083,
+    "50": 0.5365
+   },
+   "targets_met_at_30": 0.0167,
+   "ever_met": 0.0708,
+   "reverse_share": 0.173,
+   "curve": [
+    0.0823,
+    0.0989,
+    0.1244,
+    0.1491,
+    0.1846,
+    0.231,
+    0.2709,
+    0.3055,
+    0.3248,
+    0.3633,
+    0.3828,
+    0.4035,
+    0.4244,
+    0.4383,
+    0.4466,
+    0.4585,
+    0.4652,
+    0.4712,
+    0.4701,
+    0.4801,
+    0.4869,
+    0.4842,
+    0.4926,
+    0.498,
+    0.4952,
+    0.4944,
+    0.497,
+    0.4984,
+    0.4994,
+    0.5083,
+    0.5365
+   ]
+  },
+  "fixed list": {
+   "main": 0.357,
+   "old_30_plates": 0.3207,
+   "new_90_plates": 0.3691,
+   "1 defects": 0.3648,
+   "2 defects": 0.4164,
+   "3 defects": 0.2898,
+   "at": {
+    "5": 0.1644,
+    "8": 0.2758,
+    "12": 0.3476,
+    "20": 0.4441,
+    "30": 0.4981,
+    "50": 0.5241
+   },
+   "targets_met_at_30": 0.0167,
+   "ever_met": 0.0333,
+   "reverse_share": 0.0,
+   "curve": [
+    0.0823,
+    0.0989,
+    0.1381,
+    0.148,
+    0.1644,
+    0.1796,
+    0.2381,
+    0.2758,
+    0.2967,
+    0.3109,
+    0.3233,
+    0.3476,
+    0.3633,
+    0.3823,
+    0.3875,
+    0.4159,
+    0.4327,
+    0.4314,
+    0.4374,
+    0.4441,
+    0.4522,
+    0.4708,
+    0.4749,
+    0.4785,
+    0.489,
+    0.4891,
+    0.4853,
+    0.4853,
+    0.4886,
+    0.4981,
+    0.5241
+   ]
+  },
+  "same start, then random": {
+   "main": 0.3207,
+   "old_30_plates": 0.293,
+   "new_90_plates": 0.3299,
+   "1 defects": 0.3226,
+   "2 defects": 0.3738,
+   "3 defects": 0.2656,
+   "at": {
+    "5": 0.1478,
+    "8": 0.2083,
+    "12": 0.3016,
+    "20": 0.4189,
+    "30": 0.4624,
+    "50": 0.5195
+   },
+   "targets_met_at_30": 0.0264,
+   "ever_met": 0.0444,
+   "reverse_share": 0.0,
+   "curve": [
+    0.0823,
+    0.0989,
+    0.1091,
+    0.1272,
+    0.1478,
+    0.1684,
+    0.1898,
+    0.2083,
+    0.2349,
+    0.254,
+    0.2765,
+    0.3016,
+    0.3212,
+    0.3361,
+    0.3523,
+    0.3696,
+    0.3826,
+    0.3932,
+    0.4046,
+    0.4189,
+    0.4247,
+    0.4295,
+    0.4344,
+    0.4367,
+    0.4425,
+    0.4455,
+    0.4514,
+    0.4545,
+    0.461,
+    0.4624,
+    0.5195
+   ]
+  },
+  "random without reverses": {
+   "main": 0.3089,
+   "old_30_plates": 0.2732,
+   "new_90_plates": 0.3208,
+   "1 defects": 0.3181,
+   "2 defects": 0.3502,
+   "3 defects": 0.2585,
+   "at": {
+    "5": 0.1171,
+    "8": 0.1892,
+    "12": 0.2915,
+    "20": 0.4125,
+    "30": 0.4576,
+    "50": 0.513
+   },
+   "targets_met_at_30": 0.0208,
+   "ever_met": 0.0403,
+   "reverse_share": 0.0,
+   "curve": [
+    0.0818,
+    0.0849,
+    0.0921,
+    0.1005,
+    0.1171,
+    0.1383,
+    0.1641,
+    0.1892,
+    0.2112,
+    0.2409,
+    0.2677,
+    0.2915,
+    0.3117,
+    0.3328,
+    0.3462,
+    0.3557,
+    0.3695,
+    0.3832,
+    0.4059,
+    0.4125,
+    0.4175,
+    0.4248,
+    0.4281,
+    0.4332,
+    0.4332,
+    0.439,
+    0.4413,
+    0.4474,
+    0.4487,
+    0.4576,
+    0.513
+   ]
+  },
+  "random": {
+   "main": 0.3084,
+   "old_30_plates": 0.2683,
+   "new_90_plates": 0.3218,
+   "1 defects": 0.32,
+   "2 defects": 0.3517,
+   "3 defects": 0.2536,
+   "at": {
+    "5": 0.1193,
+    "8": 0.1966,
+    "12": 0.2901,
+    "20": 0.3976,
+    "30": 0.4631,
+    "50": 0.5104
+   },
+   "targets_met_at_30": 0.025,
+   "ever_met": 0.0347,
+   "reverse_share": 0.052,
+   "curve": [
+    0.0818,
+    0.0865,
+    0.0934,
+    0.103,
+    0.1193,
+    0.1413,
+    0.172,
+    0.1966,
+    0.2208,
+    0.2479,
+    0.2746,
+    0.2901,
+    0.3077,
+    0.3242,
+    0.335,
+    0.3451,
+    0.3604,
+    0.3745,
+    0.3846,
+    0.3976,
+    0.4114,
+    0.4173,
+    0.4224,
+    0.4288,
+    0.44,
+    0.4496,
+    0.4504,
+    0.456,
+    0.4574,
+    0.4631,
+    0.5104
+   ]
+  },
+  "oracle": {
+   "main": 0.631,
+   "old_30_plates": 0.6071,
+   "new_90_plates": 0.6389,
+   "1 defects": 0.7438,
+   "2 defects": 0.6724,
+   "3 defects": 0.4767,
+   "at": {
+    "5": 0.5905,
+    "8": 0.6602,
+    "12": 0.6746,
+    "20": 0.6882,
+    "30": 0.6921
+   },
+   "targets_met_at_30": 0.0875,
+   "ever_met": 0.1917,
+   "reverse_share": 0.121,
+   "curve": [
+    0.0881,
+    0.2928,
+    0.4428,
+    0.5392,
+    0.5905,
+    0.6228,
+    0.6418,
+    0.6602,
+    0.6612,
+    0.6653,
+    0.6728,
+    0.6746,
+    0.6762,
+    0.6796,
+    0.6824,
+    0.6834,
+    0.6849,
+    0.6862,
+    0.6879,
+    0.6882,
+    0.689,
+    0.6908,
+    0.6902,
+    0.6899,
+    0.691,
+    0.6912,
+    0.6913,
+    0.6912,
+    0.6913,
+    0.6921
+   ]
+  }
+ },
+ "direct_comparisons": {
+  "one DAgger round minus no DAgger": {
+   "mean of seeds, 1-30": {
+    "difference": 0.0018,
+    "low": -0.0039,
+    "high": 0.0076,
+    "t_low": -0.004,
+    "t_high": 0.0076,
+    "plates": 120,
+    "plates_better": 63
+   },
+   "mean of seeds, at 50": {
+    "difference": -0.0145,
+    "low": -0.0262,
+    "high": -0.0036,
+    "t_low": -0.026,
+    "t_high": -0.0031,
+    "plates": 120,
+    "plates_better": 46
+   },
+   "averaged selector, 1-30": {
+    "difference": 0.0,
+    "low": -0.0106,
+    "high": 0.0105,
+    "t_low": -0.0107,
+    "t_high": 0.0107,
+    "plates": 120,
+    "plates_better": 65
+   },
+   "averaged selector, at 50": {
+    "difference": 0.001,
+    "low": -0.0164,
+    "high": 0.019,
+    "t_low": -0.0167,
+    "t_high": 0.0186,
+    "plates": 120,
+    "plates_better": 56
+   }
+  },
+  "clean recipe minus one DAgger round": {
+   "mean of seeds, 1-30": {
+    "difference": -0.007,
+    "low": -0.0139,
+    "high": -0.0001,
+    "t_low": -0.014,
+    "t_high": 0.0,
+    "plates": 120,
+    "plates_better": 57
+   },
+   "mean of seeds, at 50": {
+    "difference": -0.0022,
+    "low": -0.0119,
+    "high": 0.008,
+    "t_low": -0.0124,
+    "t_high": 0.008,
+    "plates": 120,
+    "plates_better": 48
+   },
+   "averaged selector, 1-30": {
+    "difference": -0.0021,
+    "low": -0.013,
+    "high": 0.0091,
+    "t_low": -0.0134,
+    "t_high": 0.0091,
+    "plates": 120,
+    "plates_better": 59
+   },
+   "averaged selector, at 50": {
+    "difference": 0.0007,
+    "low": -0.0152,
+    "high": 0.0165,
+    "t_low": -0.0154,
+    "t_high": 0.0167,
+    "plates": 120,
+    "plates_better": 57
+   }
+  },
+  "no DAgger, same number of points minus no DAgger": {
+   "mean of seeds, 1-30": {
+    "difference": 0.007,
+    "low": 0.0012,
+    "high": 0.0127,
+    "t_low": 0.0011,
+    "t_high": 0.0128,
+    "plates": 120,
+    "plates_better": 68
+   },
+   "mean of seeds, at 50": {
+    "difference": -0.0054,
+    "low": -0.0149,
+    "high": 0.0037,
+    "t_low": -0.015,
+    "t_high": 0.0041,
+    "plates": 120,
+    "plates_better": 45
+   },
+   "averaged selector, 1-30": {
+    "difference": 0.0017,
+    "low": -0.0088,
+    "high": 0.012,
+    "t_low": -0.009,
+    "t_high": 0.0123,
+    "plates": 120,
+    "plates_better": 60
+   },
+   "averaged selector, at 50": {
+    "difference": 0.011,
+    "low": -0.0042,
+    "high": 0.0259,
+    "t_low": -0.0041,
+    "t_high": 0.0262,
+    "plates": 120,
+    "plates_better": 61
+   }
+  },
+  "2x plates minus clean recipe": {
+   "mean of seeds, 1-30": {
+    "difference": 0.0088,
+    "low": 0.0006,
+    "high": 0.0172,
+    "t_low": 0.0004,
+    "t_high": 0.0173,
+    "plates": 120,
+    "plates_better": 72
+   },
+   "mean of seeds, at 50": {
+    "difference": 0.012,
+    "low": 0.0013,
+    "high": 0.0231,
+    "t_low": 0.0009,
+    "t_high": 0.0231,
+    "plates": 120,
+    "plates_better": 69
+   },
+   "averaged selector, 1-30": {
+    "difference": 0.0023,
+    "low": -0.0094,
+    "high": 0.0143,
+    "t_low": -0.01,
+    "t_high": 0.0146,
+    "plates": 120,
+    "plates_better": 65
+   },
+   "averaged selector, at 50": {
+    "difference": 0.0086,
+    "low": -0.0098,
+    "high": 0.0282,
+    "t_low": -0.0103,
+    "t_high": 0.0275,
+    "plates": 120,
+    "plates_better": 58
+   }
+  },
+  "4x plates minus 2x plates": {
+   "mean of seeds, 1-30": {
+    "difference": 0.0023,
+    "low": -0.0033,
+    "high": 0.0081,
+    "t_low": -0.0035,
+    "t_high": 0.008,
+    "plates": 120,
+    "plates_better": 63
+   },
+   "mean of seeds, at 50": {
+    "difference": 0.0038,
+    "low": -0.0062,
+    "high": 0.0145,
+    "t_low": -0.0067,
+    "t_high": 0.0144,
+    "plates": 120,
+    "plates_better": 61
+   },
+   "averaged selector, 1-30": {
+    "difference": 0.004,
+    "low": -0.0045,
+    "high": 0.0123,
+    "t_low": -0.0047,
+    "t_high": 0.0126,
+    "plates": 120,
+    "plates_better": 61
+   },
+   "averaged selector, at 50": {
+    "difference": 0.0065,
+    "low": -0.015,
+    "high": 0.0283,
+    "t_low": -0.0152,
+    "t_high": 0.0282,
+    "plates": 120,
+    "plates_better": 58
+   }
+  },
+  "4x plates minus no DAgger, same number of points": {
+   "mean of seeds, 1-30": {
+    "difference": -0.001,
+    "low": -0.0073,
+    "high": 0.0056,
+    "t_low": -0.0076,
+    "t_high": 0.0056,
+    "plates": 120,
+    "plates_better": 54
+   },
+   "mean of seeds, at 50": {
+    "difference": 0.0046,
+    "low": -0.0045,
+    "high": 0.0142,
+    "t_low": -0.0051,
+    "t_high": 0.0142,
+    "plates": 120,
+    "plates_better": 63
+   },
+   "averaged selector, 1-30": {
+    "difference": 0.0025,
+    "low": -0.0069,
+    "high": 0.0118,
+    "t_low": -0.0071,
+    "t_high": 0.012,
+    "plates": 120,
+    "plates_better": 62
+   },
+   "averaged selector, at 50": {
+    "difference": 0.0057,
+    "low": -0.0103,
+    "high": 0.0221,
+    "t_low": -0.0108,
+    "t_high": 0.0222,
+    "plates": 120,
+    "plates_better": 64
+   }
+  },
+  "2x plates minus no DAgger, same number of points": {
+   "mean of seeds, 1-30": {
+    "difference": -0.0033,
+    "low": -0.0097,
+    "high": 0.0032,
+    "t_low": -0.0098,
+    "t_high": 0.0033,
+    "plates": 120,
+    "plates_better": 56
+   },
+   "mean of seeds, at 50": {
+    "difference": 0.0007,
+    "low": -0.0086,
+    "high": 0.0097,
+    "t_low": -0.0086,
+    "t_high": 0.0101,
+    "plates": 120,
+    "plates_better": 62
+   },
+   "averaged selector, 1-30": {
+    "difference": -0.0015,
+    "low": -0.0124,
+    "high": 0.0095,
+    "t_low": -0.0126,
+    "t_high": 0.0097,
+    "plates": 120,
+    "plates_better": 61
+   },
+   "averaged selector, at 50": {
+    "difference": -0.0008,
+    "low": -0.0186,
+    "high": 0.0176,
+    "t_low": -0.0191,
+    "t_high": 0.0174,
+    "plates": 120,
+    "plates_better": 59
+   }
+  }
+ }
+}

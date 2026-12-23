@@ -1,0 +1,398 @@
+{
+ "d2_s0": {
+  "when_the_selector_picks_a_reverse": {
+   "1-10": {
+    "cases": 27,
+    "gain_of_reverse": 0.01052,
+    "gain_of_other": 0.01207,
+    "reverse_was_better": 0.519,
+    "reverse_helped_at_all": 0.741,
+    "reverse_minus_other": {
+     "difference": -0.0039,
+     "low": -0.0131,
+     "high": 0.0045,
+     "t_low": -0.0135,
+     "t_high": 0.0057,
+     "plates": 21,
+     "plates_better": 11
+    }
+   },
+   "11-20": {
+    "cases": 432,
+    "gain_of_reverse": 0.00475,
+    "gain_of_other": 0.00477,
+    "reverse_was_better": 0.514,
+    "reverse_helped_at_all": 0.609,
+    "reverse_minus_other": {
+     "difference": -0.0002,
+     "low": -0.0026,
+     "high": 0.0021,
+     "t_low": -0.0026,
+     "t_high": 0.0022,
+     "plates": 115,
+     "plates_better": 62
+    }
+   },
+   "21-30": {
+    "cases": 650,
+    "gain_of_reverse": 0.0001,
+    "gain_of_other": 0.00094,
+    "reverse_was_better": 0.485,
+    "reverse_helped_at_all": 0.498,
+    "reverse_minus_other": {
+     "difference": -0.0013,
+     "low": -0.0042,
+     "high": 0.001,
+     "t_low": -0.0039,
+     "t_high": 0.0014,
+     "plates": 118,
+     "plates_better": 63
+    }
+   },
+   "31-50": {
+    "cases": 1263,
+    "gain_of_reverse": 0.00084,
+    "gain_of_other": 0.00085,
+    "reverse_was_better": 0.473,
+    "reverse_helped_at_all": 0.489,
+    "reverse_minus_other": {
+     "difference": -0.0001,
+     "low": -0.0013,
+     "high": 0.0011,
+     "t_low": -0.0013,
+     "t_high": 0.0012,
+     "plates": 120,
+     "plates_better": 55
+    }
+   },
+   "1-50": {
+    "cases": 2372,
+    "gain_of_reverse": 0.00146,
+    "gain_of_other": 0.00171,
+    "reverse_was_better": 0.484,
+    "reverse_helped_at_all": 0.516,
+    "reverse_minus_other": {
+     "difference": -0.0005,
+     "low": -0.0017,
+     "high": 0.0006,
+     "t_low": -0.0016,
+     "t_high": 0.0007,
+     "plates": 120,
+     "plates_better": 63
+    }
+   }
+  },
+  "best_reverse_against_best_other": {
+   "after 5": {
+    "cases": 120,
+    "gain_of_reverse": 0.03231,
+    "gain_of_other": 0.09177,
+    "reverse_was_better": 0.042,
+    "reverse_helped_at_all": 0.908,
+    "reverse_minus_other": {
+     "difference": -0.0595,
+     "low": -0.0695,
+     "high": -0.0501,
+     "t_low": -0.0692,
+     "t_high": -0.0497,
+     "plates": 120,
+     "plates_better": 5
+    }
+   },
+   "after 10": {
+    "cases": 120,
+    "gain_of_reverse": 0.0313,
+    "gain_of_other": 0.05771,
+    "reverse_was_better": 0.258,
+    "reverse_helped_at_all": 0.917,
+    "reverse_minus_other": {
+     "difference": -0.0264,
+     "low": -0.0345,
+     "high": -0.0193,
+     "t_low": -0.0341,
+     "t_high": -0.0187,
+     "plates": 120,
+     "plates_better": 31
+    }
+   },
+   "after 15": {
+    "cases": 120,
+    "gain_of_reverse": 0.02871,
+    "gain_of_other": 0.04003,
+    "reverse_was_better": 0.225,
+    "reverse_helped_at_all": 0.9,
+    "reverse_minus_other": {
+     "difference": -0.0113,
+     "low": -0.0151,
+     "high": -0.0079,
+     "t_low": -0.015,
+     "t_high": -0.0076,
+     "plates": 120,
+     "plates_better": 27
+    }
+   },
+   "after 20": {
+    "cases": 120,
+    "gain_of_reverse": 0.01828,
+    "gain_of_other": 0.0279,
+    "reverse_was_better": 0.267,
+    "reverse_helped_at_all": 0.875,
+    "reverse_minus_other": {
+     "difference": -0.0096,
+     "low": -0.013,
+     "high": -0.0065,
+     "t_low": -0.0129,
+     "t_high": -0.0063,
+     "plates": 120,
+     "plates_better": 32
+    }
+   },
+   "after 30": {
+    "cases": 120,
+    "gain_of_reverse": 0.01109,
+    "gain_of_other": 0.01938,
+    "reverse_was_better": 0.275,
+    "reverse_helped_at_all": 0.75,
+    "reverse_minus_other": {
+     "difference": -0.0083,
+     "low": -0.0131,
+     "high": -0.0042,
+     "t_low": -0.0128,
+     "t_high": -0.0038,
+     "plates": 120,
+     "plates_better": 33
+    }
+   },
+   "after 40": {
+    "cases": 120,
+    "gain_of_reverse": 0.01084,
+    "gain_of_other": 0.01764,
+    "reverse_was_better": 0.217,
+    "reverse_helped_at_all": 0.783,
+    "reverse_minus_other": {
+     "difference": -0.0068,
+     "low": -0.0103,
+     "high": -0.0038,
+     "t_low": -0.0101,
+     "t_high": -0.0035,
+     "plates": 120,
+     "plates_better": 26
+    }
+   },
+   "after 49": {
+    "cases": 120,
+    "gain_of_reverse": 0.00995,
+    "gain_of_other": 0.0156,
+    "reverse_was_better": 0.233,
+    "reverse_helped_at_all": 0.708,
+    "reverse_minus_other": {
+     "difference": -0.0056,
+     "low": -0.009,
+     "high": -0.0028,
+     "t_low": -0.0088,
+     "t_high": -0.0025,
+     "plates": 120,
+     "plates_better": 28
+    }
+   }
+  }
+ },
+ "base_s0": {
+  "when_the_selector_picks_a_reverse": {
+   "1-10": {
+    "cases": 4,
+    "gain_of_reverse": 0.00712,
+    "gain_of_other": 0.00467,
+    "reverse_was_better": 0.75,
+    "reverse_helped_at_all": 1.0,
+    "reverse_minus_other": {
+     "difference": 0.0024,
+     "low": -0.0028,
+     "high": 0.0087,
+     "t_low": -0.0077,
+     "t_high": 0.0126,
+     "plates": 4,
+     "plates_better": 3
+    }
+   },
+   "11-20": {
+    "cases": 211,
+    "gain_of_reverse": 0.00757,
+    "gain_of_other": 0.0059,
+    "reverse_was_better": 0.502,
+    "reverse_helped_at_all": 0.649,
+    "reverse_minus_other": {
+     "difference": 0.0031,
+     "low": -0.002,
+     "high": 0.008,
+     "t_low": -0.002,
+     "t_high": 0.0082,
+     "plates": 78,
+     "plates_better": 39
+    }
+   },
+   "21-30": {
+    "cases": 616,
+    "gain_of_reverse": 0.00142,
+    "gain_of_other": 0.00043,
+    "reverse_was_better": 0.484,
+    "reverse_helped_at_all": 0.528,
+    "reverse_minus_other": {
+     "difference": 0.0016,
+     "low": -0.0006,
+     "high": 0.004,
+     "t_low": -0.0008,
+     "t_high": 0.0039,
+     "plates": 120,
+     "plates_better": 65
+    }
+   },
+   "31-50": {
+    "cases": 1394,
+    "gain_of_reverse": 0.00054,
+    "gain_of_other": 0.00105,
+    "reverse_was_better": 0.445,
+    "reverse_helped_at_all": 0.47,
+    "reverse_minus_other": {
+     "difference": -0.0006,
+     "low": -0.0021,
+     "high": 0.0009,
+     "t_low": -0.0022,
+     "t_high": 0.001,
+     "plates": 120,
+     "plates_better": 55
+    }
+   },
+   "1-50": {
+    "cases": 2225,
+    "gain_of_reverse": 0.00146,
+    "gain_of_other": 0.00134,
+    "reverse_was_better": 0.462,
+    "reverse_helped_at_all": 0.504,
+    "reverse_minus_other": {
+     "difference": 0.0001,
+     "low": -0.0012,
+     "high": 0.0014,
+     "t_low": -0.0012,
+     "t_high": 0.0014,
+     "plates": 120,
+     "plates_better": 64
+    }
+   }
+  },
+  "best_reverse_against_best_other": {
+   "after 5": {
+    "cases": 120,
+    "gain_of_reverse": 0.03153,
+    "gain_of_other": 0.08491,
+    "reverse_was_better": 0.058,
+    "reverse_helped_at_all": 0.95,
+    "reverse_minus_other": {
+     "difference": -0.0534,
+     "low": -0.0628,
+     "high": -0.0443,
+     "t_low": -0.0628,
+     "t_high": -0.044,
+     "plates": 120,
+     "plates_better": 7
+    }
+   },
+   "after 10": {
+    "cases": 120,
+    "gain_of_reverse": 0.02915,
+    "gain_of_other": 0.06068,
+    "reverse_was_better": 0.158,
+    "reverse_helped_at_all": 0.942,
+    "reverse_minus_other": {
+     "difference": -0.0315,
+     "low": -0.0405,
+     "high": -0.0232,
+     "t_low": -0.0405,
+     "t_high": -0.0226,
+     "plates": 120,
+     "plates_better": 19
+    }
+   },
+   "after 15": {
+    "cases": 120,
+    "gain_of_reverse": 0.02927,
+    "gain_of_other": 0.03511,
+    "reverse_was_better": 0.325,
+    "reverse_helped_at_all": 0.883,
+    "reverse_minus_other": {
+     "difference": -0.0058,
+     "low": -0.009,
+     "high": -0.0029,
+     "t_low": -0.0089,
+     "t_high": -0.0028,
+     "plates": 120,
+     "plates_better": 39
+    }
+   },
+   "after 20": {
+    "cases": 120,
+    "gain_of_reverse": 0.02061,
+    "gain_of_other": 0.02652,
+    "reverse_was_better": 0.267,
+    "reverse_helped_at_all": 0.908,
+    "reverse_minus_other": {
+     "difference": -0.0059,
+     "low": -0.0088,
+     "high": -0.0032,
+     "t_low": -0.0087,
+     "t_high": -0.0031,
+     "plates": 120,
+     "plates_better": 32
+    }
+   },
+   "after 30": {
+    "cases": 120,
+    "gain_of_reverse": 0.0133,
+    "gain_of_other": 0.02047,
+    "reverse_was_better": 0.333,
+    "reverse_helped_at_all": 0.808,
+    "reverse_minus_other": {
+     "difference": -0.0072,
+     "low": -0.0115,
+     "high": -0.0033,
+     "t_low": -0.0114,
+     "t_high": -0.003,
+     "plates": 120,
+     "plates_better": 40
+    }
+   },
+   "after 40": {
+    "cases": 120,
+    "gain_of_reverse": 0.01181,
+    "gain_of_other": 0.01814,
+    "reverse_was_better": 0.233,
+    "reverse_helped_at_all": 0.792,
+    "reverse_minus_other": {
+     "difference": -0.0063,
+     "low": -0.01,
+     "high": -0.0033,
+     "t_low": -0.0097,
+     "t_high": -0.0029,
+     "plates": 120,
+     "plates_better": 28
+    }
+   },
+   "after 49": {
+    "cases": 120,
+    "gain_of_reverse": 0.0101,
+    "gain_of_other": 0.01408,
+    "reverse_was_better": 0.275,
+    "reverse_helped_at_all": 0.767,
+    "reverse_minus_other": {
+     "difference": -0.004,
+     "low": -0.0067,
+     "high": -0.0015,
+     "t_low": -0.0066,
+     "t_high": -0.0013,
+     "plates": 120,
+     "plates_better": 33
+    }
+   }
+  }
+ }
+}
