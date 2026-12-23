@@ -1564,3 +1564,18 @@ one face: γ = c |u_z,face|² / (2 ρ ∫|u|² dz).
   - A0 loses 0.86–1.1 % per crossing at c = 3e4, and 0.09–0.11 % at c = 3e3;
   - S0 ≤ 0.06 %;
   - pad reflection |R| ≤ 1.2e-3.
+
+### Part E: the registered (d) shortcut cannot be computed (found while building the inputs; no (d) run exists)
+**Finding** (`columns`: S1S3 not converged, NaN after 200 iterations).
+- The free-plate multiple-scattering iteration b = T (inc + G b) diverges.
+- The spectral radius of the S1 ↔ S3 operator, every 10th bin, exceeds 1 in 57 of 81 bins (21–310 kHz). It reaches 24
+  at 21 kHz and 1.2e4 at 199 kHz.
+- **Cause:** at d = 51.5 mm the Graf translation reaches |G| ≈ 1e16–1e23 in the high orders, while the unmasked tables
+  keep high-order entries down to the 1e-9 order limit. Their product exceeds 1. This is the same truncation mechanism
+  that made the multi-round wall series invalid (Part 2).
+- **No effect on (b)**, which has a single site.
+- **Diagnostic only, not applied** (`interaction_masked_diag.json`): with the variant-e order masks (k a + 4, roll-off
+  3) also applied to T in the interaction, the spectral radius is ≤ 0.46 (median 0.31) at every sampled bin.
+- **Per the holdout rule, the method is not changed.** A masked interaction would be a new registration for (d) and
+  needs the user's decision; (d) is halted anyway.
+- The wall step now uses only the columns of completed runs (S1), so the NaN (d) column is not propagated.

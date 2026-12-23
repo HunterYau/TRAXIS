@@ -280,7 +280,7 @@ def _wall_worker(args):
         for s, r in pairs:
             p = _wall_path(s, r, f)
             if p.exists(): continue
-            src_cols = [c for c in z.files if c.endswith(f'_{s}') and not c.startswith('nT')]
+            src_cols = [f'{c}_{s}' for c in done_cases() if s in CASES[c]]                 # columns of completed runs only
             cols = np.stack([z[c][q] for c in src_cols])
             a, inf = first_bounce_gen(f, cols, src_pos=POS[s], rec_pos=POS[r], nT_in=int(z[f'nT_{s}'][q]), nT_out=int(z[f'nT_{r}'][q]),
                                       a_in=A_SITE[s], a_out=A_SITE[r], k_mask=kk)
