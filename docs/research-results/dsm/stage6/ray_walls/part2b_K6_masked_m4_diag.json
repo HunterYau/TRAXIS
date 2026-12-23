@@ -1,0 +1,34 @@
+{
+ "note": "DIAGNOSTIC: K6 on the margin-4 masked kernels (registered K6 definition)",
+ "results": {
+  "one": {
+   "pre_fraction": 0.00304928973176404,
+   "literal_fraction": 0.0013544659780089594,
+   "worst_entry_pre": 0.2633487831476532,
+   "entries": 11821,
+   "significant": 4658
+  },
+  "cray": {
+   "pre_fraction": 9.845888956327596e-06,
+   "literal_fraction": 6.193922778795581e-06,
+   "worst_entry_pre": 0.0011849842210623956,
+   "entries": 7899,
+   "significant": 5343
+  },
+  "cconv": {
+   "pre_fraction": 0.00018081710575165976,
+   "literal_fraction": 4.133857115087348e-05,
+   "worst_entry_pre": 0.07166883109353588,
+   "entries": 8100,
+   "significant": 6241
+  },
+  "sum": {
+   "pre_fraction": 0.0012895301280029972,
+   "literal_fraction": 0.0005538242000908179,
+   "worst_entry_pre": 0.12468662161673255,
+   "entries": 11821,
+   "significant": 8753
+  },
+  "passed": false
+ }
+}

@@ -1151,3 +1151,55 @@ Otherwise the result is "control not clearly failing", which is a STOP.
   - amplitude error (max env y − max env s)/max env s;
   - arrival-time difference: cross-correlation lag within ±1/fc, parabolic sub-sample, in µs and in periods;
   - correlation coefficient.
+
+### A1 result (`part2b_A1_sweep_P1.json`): margin 4 selected; variant e FROZEN
+**Convergence** (processed first-bounce wall term, worst row; Δ to the next two margins / Δ to unmasked):
+
+| margin | Δ to next two | Δ to unmasked |
+|---|---|---|
+| 0 | 0.34, 0.40 | 0.40 |
+| 1 | 0.095, 0.11 | 0.11 |
+| 2 | 0.032, 0.039 | 0.038 |
+| 3 | 9.3e-3, 1.1e-2 | 1.1e-2 |
+| 4 | 4.2e-3, 4.2e-3 | 4.2e-3 |
+| 6 | 5.2e-4, 5.1e-4 | 5.1e-4 |
+| 8 | 3.4e-5 | 4.4e-5 |
+| 10 | — | 1.1e-5 |
+
+- The rule selects **margin 4**.
+- Roll-off sensitivity at margin 4: 2 orders 3.1e-3, 4 orders 1.5e-3.
+- Real scattering is not removed: the unmasked result differs from margin 4 by 4.2e-3, and the margins converge
+  smoothly to it.
+- **Cached orders:** margin 4 is never capped by the table's nT. At margins 6, 8 and 10, A0 is capped at 10 %, 41 %
+  and 96 % of frequencies (S0 0 / 1 / 8 %, SH0 0 / 3 / 13 %). So the evidence above margin 6 is partly order-limited.
+
+**Acausal content vs filter pre-ringing** (round 1, before wall_tmin(1) − 10 µs, relative to the round-1 norm):
+- Measured: worst 2.08e-2, median 6.65e-3, at margin 4. It is essentially unchanged by the mask (unmasked 2.08e-2;
+  margin 0: 1.58e-2).
+- Pre-ringing floor: worst 2.4e-3. Excess acausal content: worst 2.0e-2.
+
+**Source** (diagnostics only, nothing chosen from them):
+- **By part** (worst rows):
+  - straight edges 'one': 0.95–2.0e-2;
+  - converting corners: 4–12e-3;
+  - type-keeping corners: ≤ 4e-4.
+- **Not wraparound of the incident fit tail:** cutting b⁰ after 420 µs changes the result by 1.5e-3 and leaves the
+  pre-arrival content unchanged.
+- **K6 on the masked kernels** (`part2b_K6_masked_m4_diag.json`), energy before arrival:
+
+  | part | unmasked | masked |
+  |---|---|---|
+  | one | 0.47 | 3.0e-3 |
+  | cray | — | 1e-5 |
+  | cconv | — | 1.8e-4 |
+  | sum | — | 1.3e-3 |
+
+- The remaining acausal content is in the existing one-axis straight-edge method at low orders. It is a known error of
+  e and is not tuned away.
+
+**FROZEN e:**
+- margin 4, roll-off 3, all three parts, K_w = 1, no Π;
+- code `examples/dsm_rw_e.py` (FROZEN, rw-e-1), walls rw-walls-1, pencil-stationary-2, 1800 µs grid.
+
+**A2 control code fixed:** `dsm_rw_part2.control` now evaluates the frozen e, not d, with the same masks and processing
+(change to an existing file, recorded here).

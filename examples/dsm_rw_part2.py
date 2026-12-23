@@ -80,18 +80,18 @@ def compare(tx='P1', variants=('a', 'b', 'c', 'd'), label='', wall_loader=None, 
 
 
 def control(tx='P1', dx_mm=10.):
-    """Negative control: variant d with the wall part of B shifted by dx_mm in x (main term and maps unchanged)."""
-    from examples import dsm_rw_walls as rw
+    """Negative control (Part 2b A2, registration 31deb3a): the FROZEN variant e (dsm_rw_e: first bounce, same order masks and
+    processing) with the wall part built for B moved dx_mm in x; main term and fits unchanged. Criteria: >= 80 % of counted
+    [0, 400 us] rows fail 1 % / 0.005; median envelope >= 3 x frozen e; worst >= 2 x frozen e. (Earlier version evaluated d.)"""
+    from examples import dsm_rw_e as re, dsm_rw_walls as rw
     lab = rw.pos_label({'B': (rw.POS['B'][0]+dx_mm*1e-3, rw.POS['B'][1])})
-    loader = lambda grid, src, rec, f: rw.load_parts(grid, src, rec, f, lab)
-    r = compare(tx, variants=('d',), label='_control_shiftB', wall_loader=loader, save=False)
-    rows = [q for q in r['variants']['d']['rows'] if q['cum']['400']['counted']]
-    env = [q['cum']['400']['envelope'] for q in rows]
-    r['control'] = dict(shift_mm=dx_mm, counted=len(rows), median_envelope=float(np.median(env)) if env else None,
-                        worst_envelope=float(max(env)) if env else None,
-                        clearly_fails=bool(env and np.median(env) > 1e-2 and max(env) >= 5e-2))
-    r['inconclusive'] = not r['control']['clearly_fails']
-    ra.jdump(f'part2_control_{tx}.json', r); print('control', r['control'], flush=True); return r
+    ref = json.loads((ra.RES/f'part2b_e_{tx}.json').read_text())['verdicts']
+    r = re.evaluate(tx, label=lab, name=f'part2b_control_{tx}.json'); v = r['verdicts']
+    C = [q for q in r['rows'] if q['cum']['400']['counted']]; nfail = sum(not q['cum']['400']['passed'] for q in C)
+    crit = dict(fail_fraction=nfail/max(len(C), 1), median_ratio=v['median_envelope']/ref['median_envelope'],
+                worst_ratio=v['worst_envelope']/ref['worst_envelope'])
+    crit['clearly_fails'] = bool(len(C) > 0 and crit['fail_fraction'] >= .8 and crit['median_ratio'] >= 3 and crit['worst_ratio'] >= 2)
+    r['control'] = crit; ra.jdump(f'part2b_control_{tx}.json', r); print('control', crit, flush=True); return r
 
 
 if __name__ == '__main__':
