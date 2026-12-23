@@ -1103,3 +1103,51 @@ Round 2's in-window content (median 0.16 of round 1) is mostly spurious; round 3
     (the user's "keep only paths arriving inside the window", applied per round with a path-delay budget);
   - (ii) order-limited wall operator for rounds ≥ 2 (rho < 1 for n ≤ 5–8), which needs its own error budget;
   - (iii) time-domain round assembly by explicit path delays.
+
+## Part 2b, user decision 2026-12-22: variant e (first wall bounce only). Registration (before any run)
+- Later bounces are on hold. This decision overrides "P2 needs a pass on P1" and the 2 h rule for the control build.
+- No new full-plate simulations. Previous implementations are kept. Variant e = all three wall parts, K_w = 1, no Π.
+
+**A1, order masks (on the cached wall matrices M only; T, the fits and the main term are unchanged)**
+- **Mask.** w_i(n; f) = 1 for n ≤ N0 = k_i(f)·a + margin. Then cos² to 0 over 3 orders: w = cos²(π/2·(n − N0)/3) for
+  N0 < n < N0 + 3, and 0 beyond.
+  - a = 0.020 m (the D40 recess radius); k_i is the real wavenumber of type i (S0, A0, SH0) at f.
+  - Applied as M'[m,·,i; n,·,j] = w_i(m)·M·w_j(n), so both the output and input orders are masked.
+- **Margins:** 0, 1, 2, 3, 4, 6, 8 and 10, plus the unmasked M. Roll-off sensitivity: 2 and 4 orders at the chosen
+  margin.
+- **Convergence metric.** y_M is the processed variant-e wall term (round 1, including its self-term subtraction) per
+  receiver and burst, in 0–400 µs. Δ(M → M') = max over rows of ‖y_M − y_M'‖ / ‖y_M'‖.
+- **Selection rule:** the smallest margin M with Δ ≤ 1e-2 against each of the next two larger margins.
+  - The direct run is not used; causality is reported but not used on its own.
+  - If no margin qualifies, or the table's cached orders cap the mask (N0 + 3 > nT(f)), this is reported as "cached
+    orders too few", by type and frequency.
+- **Acausal content versus filter pre-ringing**, per row:
+  - Measured: content of round 1 before wall_tmin(1) − 10 µs, relative to ‖round 1‖ in 0–400 µs.
+  - Pre-ringing floor: the same fraction for a unit delay at τ = wall_tmin(1) put through the identical chain (R →
+    synthesis → burst → h5b). This is an upper bound for later arrivals.
+  - Excess = measured − floor.
+- **Freeze:** variant e with the selected mask. Then P1 is compared with the direct run under the A4 verdicts.
+
+**A2, negative control (variant e, same masks and processing; wall part built for B at (310, 150) mm; main term and fits
+unchanged).** It counts as clearly failing only if all three hold on P1, [0, 400 µs], counted rows:
+1. ≥ 80 % of counted rows fail the 1 % / 0.005-period limit;
+2. the control's median envelope error ≥ 3 × the frozen-e median;
+3. the control's worst envelope error ≥ 2 × the frozen-e worst.
+
+Otherwise the result is "control not clearly failing", which is a STOP.
+
+**A3, P2 once** on the frozen version.
+- Inputs: the 900 µs P2 fits (cached); the mid-bin receiver fits at B reused where they exist (P3–P8); only the missing
+  recess-B mid-bin fits computed (tx P2 V/Q, receiver P1). Recess A is skipped.
+- Wall parts are B → B, independent of the transmitter.
+
+**A4, verdicts** (P1 and P2 separately; counted rows by the second-hits rule).
+- **1 % test (unchanged):** every counted row at [0, 400 µs] has envelope ≤ 1e-2 and phase ≤ 5e-3 periods.
+- **Training grade:** worst envelope ≤ 5e-2 and worst phase ≤ 1e-2 periods over the counted rows at [0, 400 µs].
+  - Spot B only. It is not a pass of the 1 % test.
+  - STOP if P2 is not training grade.
+- **Also reported per row, [0, 400 µs], processed signals:**
+  - raw waveform error ‖y − s‖/‖s‖;
+  - amplitude error (max env y − max env s)/max env s;
+  - arrival-time difference: cross-correlation lag within ±1/fc, parabolic sub-sample, in µs and in periods;
+  - correlation coefficient.
