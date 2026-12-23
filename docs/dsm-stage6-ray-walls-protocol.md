@@ -1203,3 +1203,65 @@ Otherwise the result is "control not clearly failing", which is a STOP.
 
 **A2 control code fixed:** `dsm_rw_part2.control` now evaluates the frozen e, not d, with the same masks and processing
 (change to an existing file, recorded here).
+
+### Part A results: frozen variant e (first bounce, margin-4 masks)
+Files: `part2b_e_P1.json`, `part2b_control_P1.json`, `part2b_e_P2.json`. Counted rows at [0, 400 µs].
+
+| | no walls (a) | **frozen e** | control (B + 10 mm) |
+|---|---|---|---|
+| P1: rows passing 1 % / 0.005 | 0/48 | 20/48 | 0/48 |
+| P1: worst / median envelope | 14.9 % / 8.6 % | **2.2 % / 1.1 %** | 17.9 % / 8.7 % |
+| P1: worst phase (periods) | 0.026 | **0.0046** | 0.035 |
+| P2 (holdout, once): rows passing | 0/49 | 10/49 | — |
+| P2: worst / median envelope | 28.6 % / 10.8 % | **3.8 % / 1.5 %** | — |
+| P2: worst phase (periods) | — | **0.0066** | — |
+
+**Verdicts**
+
+| | 1 % test | training grade |
+|---|---|---|
+| P1 | FAILS | MET |
+| P2 | FAILS | MET |
+
+- Training grade covers spot B only and is not a pass of the 1 % test.
+
+**Negative control: CLEARLY FAILS**, as registered.
+- 100 % of rows fail.
+- Median 8.0 × and worst 8.1 × the correct-position result (thresholds 3 × and 2 ×).
+
+**Per window, frozen e** (passed / counted, worst):
+
+| window (µs) | P1 | P2 |
+|---|---|---|
+| 0–200 | 15/15, 0.8 % | 26/26, 0.5 % |
+| 0–250 | 24/24, 0.5 % | 35/42, 1.5 % |
+| 0–300 | 41/42, 1.1 % | 36/47, 1.6 % |
+| 0–350 | 34/44, 1.9 % | 25/49, 2.3 % |
+| 0–400 | 20/48, 2.2 % | 10/49, 3.8 % |
+
+- P2's worst row grows with frequency, 1.4 % at 100 kHz to 3.8 % at 300 kHz.
+
+**Waveform metrics** (counted rows, worst / median):
+
+| metric | P1 | P2 |
+|---|---|---|
+| raw waveform error | 3.5 % / 1.6 % | 5.6 % / 2.2 % |
+| amplitude error | 2.1 % / 0.27 % | 5.6 % / 0.46 % |
+| arrival-time difference | 0.007 µs (0.0012 periods) | 0.019 µs (0.0019 periods) |
+| correlation | ≥ 0.99939 | ≥ 0.99862 |
+
+**Known errors in e:**
+- later bounces left out (on hold; they matter after about 300 µs);
+- first-bounce acausal content: 2.1e-2 of the wall term, from the one-axis kernel;
+- converting-corner pencil near critical angles;
+- PZT returns 0.2–0.9 %;
+- corner diffraction.
+
+**P2 inputs:**
+- 900 µs fits from the cache.
+- Mid-bin receiver fits at B reused: P3–P8. The P1 receiver fit is an identical computation to the cached P1 charge
+  fit (same run, group B0, centre, split and bins), so it was copied.
+- Computed: P2 transmitter fits at B, V/Q, in both bands (895 s).
+- Shifted-B wall build: 10 682 s on 5 workers, no errors.
+
+→ The conditions for Part B are met (e is training grade on P1 and P2, and the control fails clearly).
