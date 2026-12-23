@@ -1702,3 +1702,39 @@ frozen-e order weight (margin 4, roll 3) and s = √w (type by type, order by or
 transmitter columns against building the dense masked matrix once per position and reusing it.
 
 **No tuning.** Margin, roll, window and thresholds are fixed here. A failure is reported, not adjusted away.
+
+## Part B registration: second speed-up (written before any result of the new code)
+**Reference.** The unoptimised chain: frozen e as used so far (`fit_positions` fits, `first_bounce` / `first_bounce_gen`, the
+original signal synthesis).
+
+**Acceptance, in total and not per change.** Received signals of the final version against the reference, 0–400 µs, every
+receiver and burst, ‖y_new − y_ref‖ / ‖y_ref‖ ≤ 5e-3 worst. Cases: S1 and S2 from P1 (P3, P5, P7) and spot B from P1 (all
+seven receivers). This compares method with method; no direct run is used. Each change is also measured alone.
+
+**Profile of the current version (one bin at 240 kHz, near S1):**
+- setup: 302 edge eigenvalue problems, position-independent;
+- straight edges: 361 further ones on the complex legs, plus one propagation per path and wave-type sequence;
+- converting corners: 6,369 chain runs, each on a 5,000-angle grid with its own spline and root search;
+- fits: basis and least squares rebuilt per patch, though plain patches are identical relative to their centre.
+
+**Changes:**
+- **N1 material cache.** Everything that depends only on material, thickness and frequency is computed once and stored:
+  waves, pairing weights, edge reflection on the real axis and on one fixed set of complex legs. Its one-off cost is
+  reported separately and also spread over plates.
+- **N2 straight edges.** The tangential wavenumber is conserved, so all paths that start at the same edge are one repeated
+  3 × 3 reflection on one contour, instead of one integral per path and type sequence.
+- **N3 type-keeping corners.** Vectorised image solution, applied to the coefficient columns.
+- **N4 converting corners.** Closed-form phase and derivatives per chain (kx is conserved at y-edges, ky at x-edges).
+  Each chain is integrated only around its ray, on a short Gauss rule cut at the angle where the edge order changes. All
+  chains of a bin are evaluated together. Chain geometry is prepared once per position.
+- **N5 no late chains.** Chains whose own travel time exceeds the 400 µs window plus a margin of 15 µs are dropped. They
+  cannot arrive in the window.
+- **N6 fits.** One factorisation per frequency for the plain patch, shared by all positions. Patches with a different mesh
+  use a real, symmetry-split least-squares solve.
+- **N7 signals.** Chirp-z synthesis and a single filter pass.
+- **N8 fewer frequencies.** Per-chain amplitudes with the travel phase removed, on a coarser grid, then filled in.
+  Adopted only if N1–N7 leave this part significant.
+- Compiled kernels: no compiler is installed. Used only if vectorised NumPy misses the target.
+
+**Target.** 0.15 CPU-h per one-defect plate with all eight transmitters, including fits, setup and preprocessing. Measured as
+process CPU time on a full plate, not projected.
