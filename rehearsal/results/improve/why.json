@@ -1,0 +1,475 @@
+{
+ "made": "2026-12-23 23:05:58",
+ "models": {
+  "pilot_a": {
+   "training_plates": 300,
+   "steps": 8000,
+   "width": 32,
+   "embedding": 128,
+   "spatial_grid": 16,
+   "own_training_plates": [
+    {
+     "senders": "all",
+     "count": 35,
+     "plates": 270,
+     "found_share": 0.346296,
+     "false_alarms_per_plate": 0.22963,
+     "false_alarms_healthy": 0.0,
+     "dice": 0.301351,
+     "centre_mm": 11.337328,
+     "diameter_mm": 15.438662,
+     "diameter_percent": 59.525464,
+     "depth_mm": 0.118899,
+     "score": 0.358624,
+     "smooth_score": 0.399034,
+     "loss_map_error_mm": 0.008877,
+     "all_targets_met": 0.0,
+     "share_centre_ok": 0.058824,
+     "share_diameter_ok": 0.058824,
+     "share_depth_ok": 0.828877
+    },
+    {
+     "senders": "all",
+     "count": 70,
+     "plates": 270,
+     "found_share": 0.383333,
+     "false_alarms_per_plate": 0.155556,
+     "false_alarms_healthy": 0.0,
+     "dice": 0.343812,
+     "centre_mm": 9.88208,
+     "diameter_mm": 15.158088,
+     "diameter_percent": 60.460994,
+     "depth_mm": 0.115431,
+     "score": 0.395962,
+     "smooth_score": 0.429986,
+     "loss_map_error_mm": 0.008094,
+     "all_targets_met": 0.0,
+     "share_centre_ok": 0.067633,
+     "share_diameter_ok": 0.033816,
+     "share_depth_ok": 0.835749
+    }
+   ],
+   "validation": [
+    {
+     "senders": "all",
+     "count": 35,
+     "plates": 36,
+     "found_share": 0.277778,
+     "false_alarms_per_plate": 0.333333,
+     "false_alarms_healthy": 0.0,
+     "dice": 0.246493,
+     "centre_mm": 12.625935,
+     "diameter_mm": 15.856019,
+     "diameter_percent": 57.896257,
+     "depth_mm": 0.148744,
+     "score": 0.311049,
+     "smooth_score": 0.359291,
+     "loss_map_error_mm": 0.009189,
+     "all_targets_met": 0.0,
+     "share_centre_ok": 0.0,
+     "share_diameter_ok": 0.05,
+     "share_depth_ok": 0.75
+    },
+    {
+     "senders": "all",
+     "count": 70,
+     "plates": 36,
+     "found_share": 0.319444,
+     "false_alarms_per_plate": 0.25,
+     "false_alarms_healthy": 0.0,
+     "dice": 0.294702,
+     "centre_mm": 11.858846,
+     "diameter_mm": 14.633048,
+     "diameter_percent": 56.263967,
+     "depth_mm": 0.112674,
+     "score": 0.361252,
+     "smooth_score": 0.393523,
+     "loss_map_error_mm": 0.00856,
+     "all_targets_met": 0.0,
+     "share_centre_ok": 0.043478,
+     "share_diameter_ok": 0.0,
+     "share_depth_ok": 0.826087
+    }
+   ]
+  },
+  "pilot_b": {
+   "training_plates": 300,
+   "steps": 8000,
+   "width": 48,
+   "embedding": 256,
+   "spatial_grid": 16,
+   "own_training_plates": [
+    {
+     "senders": "all",
+     "count": 35,
+     "plates": 270,
+     "found_share": 0.388889,
+     "false_alarms_per_plate": 0.166667,
+     "false_alarms_healthy": 0.0,
+     "dice": 0.347563,
+     "centre_mm": 9.901353,
+     "diameter_mm": 15.408393,
+     "diameter_percent": 59.336371,
+     "depth_mm": 0.112784,
+     "score": 0.399217,
+     "smooth_score": 0.442302,
+     "loss_map_error_mm": 0.008418,
+     "all_targets_met": 0.0,
+     "share_centre_ok": 0.047619,
+     "share_diameter_ok": 0.052381,
+     "share_depth_ok": 0.847619
+    },
+    {
+     "senders": "all",
+     "count": 70,
+     "plates": 270,
+     "found_share": 0.433333,
+     "false_alarms_per_plate": 0.096296,
+     "false_alarms_healthy": 0.0,
+     "dice": 0.392273,
+     "centre_mm": 8.647651,
+     "diameter_mm": 14.062818,
+     "diameter_percent": 53.276259,
+     "depth_mm": 0.102885,
+     "score": 0.442034,
+     "smooth_score": 0.471326,
+     "loss_map_error_mm": 0.007563,
+     "all_targets_met": 0.0,
+     "share_centre_ok": 0.106838,
+     "share_diameter_ok": 0.055556,
+     "share_depth_ok": 0.876068
+    }
+   ],
+   "validation": [
+    {
+     "senders": "all",
+     "count": 35,
+     "plates": 36,
+     "found_share": 0.347222,
+     "false_alarms_per_plate": 0.277778,
+     "false_alarms_healthy": 0.0,
+     "dice": 0.299666,
+     "centre_mm": 10.862302,
+     "diameter_mm": 16.638734,
+     "diameter_percent": 66.275701,
+     "depth_mm": 0.124712,
+     "score": 0.350831,
+     "smooth_score": 0.406344,
+     "loss_map_error_mm": 0.008945,
+     "all_targets_met": 0.0,
+     "share_centre_ok": 0.04,
+     "share_diameter_ok": 0.0,
+     "share_depth_ok": 0.84
+    },
+    {
+     "senders": "all",
+     "count": 70,
+     "plates": 36,
+     "found_share": 0.402778,
+     "false_alarms_per_plate": 0.194444,
+     "false_alarms_healthy": 0.0,
+     "dice": 0.340892,
+     "centre_mm": 9.607722,
+     "diameter_mm": 14.3559,
+     "diameter_percent": 59.316943,
+     "depth_mm": 0.131261,
+     "score": 0.409334,
+     "smooth_score": 0.437742,
+     "loss_map_error_mm": 0.007911,
+     "all_targets_met": 0.0,
+     "share_centre_ok": 0.034483,
+     "share_diameter_ok": 0.068966,
+     "share_depth_ok": 0.758621
+    }
+   ]
+  },
+  "pilot_c": {
+   "training_plates": 300,
+   "steps": 8000,
+   "width": 32,
+   "embedding": 256,
+   "spatial_grid": 32,
+   "own_training_plates": [
+    {
+     "senders": "all",
+     "count": 35,
+     "plates": 270,
+     "found_share": 0.359259,
+     "false_alarms_per_plate": 0.159259,
+     "false_alarms_healthy": 0.0,
+     "dice": 0.320029,
+     "centre_mm": 10.92067,
+     "diameter_mm": 15.076506,
+     "diameter_percent": 56.944546,
+     "depth_mm": 0.11481,
+     "score": 0.372596,
+     "smooth_score": 0.408249,
+     "loss_map_error_mm": 0.008319,
+     "all_targets_met": 0.003704,
+     "share_centre_ok": 0.061856,
+     "share_diameter_ok": 0.056701,
+     "share_depth_ok": 0.829897
+    },
+    {
+     "senders": "all",
+     "count": 70,
+     "plates": 270,
+     "found_share": 0.409259,
+     "false_alarms_per_plate": 0.111111,
+     "false_alarms_healthy": 0.0,
+     "dice": 0.376287,
+     "centre_mm": 8.548874,
+     "diameter_mm": 13.944887,
+     "diameter_percent": 52.501498,
+     "depth_mm": 0.111917,
+     "score": 0.419888,
+     "smooth_score": 0.448608,
+     "loss_map_error_mm": 0.007548,
+     "all_targets_met": 0.003704,
+     "share_centre_ok": 0.099548,
+     "share_diameter_ok": 0.090498,
+     "share_depth_ok": 0.882353
+    }
+   ],
+   "validation": [
+    {
+     "senders": "all",
+     "count": 35,
+     "plates": 36,
+     "found_share": 0.291667,
+     "false_alarms_per_plate": 0.138889,
+     "false_alarms_healthy": 0.0,
+     "dice": 0.234931,
+     "centre_mm": 12.356345,
+     "diameter_mm": 14.965591,
+     "diameter_percent": 52.193347,
+     "depth_mm": 0.105797,
+     "score": 0.313388,
+     "smooth_score": 0.353509,
+     "loss_map_error_mm": 0.008155,
+     "all_targets_met": 0.0,
+     "share_centre_ok": 0.047619,
+     "share_diameter_ok": 0.047619,
+     "share_depth_ok": 0.857143
+    },
+    {
+     "senders": "all",
+     "count": 70,
+     "plates": 36,
+     "found_share": 0.361111,
+     "false_alarms_per_plate": 0.166667,
+     "false_alarms_healthy": 0.0,
+     "dice": 0.279527,
+     "centre_mm": 12.31905,
+     "diameter_mm": 12.365182,
+     "diameter_percent": 48.572093,
+     "depth_mm": 0.133977,
+     "score": 0.354852,
+     "smooth_score": 0.380277,
+     "loss_map_error_mm": 0.008022,
+     "all_targets_met": 0.0,
+     "share_centre_ok": 0.038462,
+     "share_diameter_ok": 0.115385,
+     "share_depth_ok": 0.846154
+    }
+   ]
+  },
+  "m0": {
+   "training_plates": 300,
+   "steps": 45000,
+   "width": 32,
+   "embedding": 256,
+   "spatial_grid": 16,
+   "own_training_plates": [
+    {
+     "senders": "all",
+     "count": 35,
+     "plates": 270,
+     "found_share": 0.653704,
+     "false_alarms_per_plate": 0.040741,
+     "false_alarms_healthy": 0.0,
+     "dice": 0.607174,
+     "centre_mm": 5.565924,
+     "diameter_mm": 5.049157,
+     "diameter_percent": 20.99628,
+     "depth_mm": 0.049828,
+     "score": 0.646929,
+     "smooth_score": 0.664471,
+     "loss_map_error_mm": 0.003902,
+     "all_targets_met": 0.048148,
+     "share_centre_ok": 0.23796,
+     "share_diameter_ok": 0.331445,
+     "share_depth_ok": 0.971671
+    },
+    {
+     "senders": "all",
+     "count": 70,
+     "plates": 270,
+     "found_share": 0.677778,
+     "false_alarms_per_plate": 0.037037,
+     "false_alarms_healthy": 0.0,
+     "dice": 0.670501,
+     "centre_mm": 3.946422,
+     "diameter_mm": 4.608999,
+     "diameter_percent": 19.864375,
+     "depth_mm": 0.042253,
+     "score": 0.689815,
+     "smooth_score": 0.713305,
+     "loss_map_error_mm": 0.003296,
+     "all_targets_met": 0.077778,
+     "share_centre_ok": 0.404372,
+     "share_diameter_ok": 0.39071,
+     "share_depth_ok": 0.989071
+    }
+   ],
+   "validation": [
+    {
+     "senders": "all",
+     "count": 35,
+     "plates": 36,
+     "found_share": 0.486111,
+     "false_alarms_per_plate": 0.222222,
+     "false_alarms_healthy": 0.0,
+     "dice": 0.429383,
+     "centre_mm": 9.617726,
+     "diameter_mm": 5.728681,
+     "diameter_percent": 22.567798,
+     "depth_mm": 0.12317,
+     "score": 0.490546,
+     "smooth_score": 0.510906,
+     "loss_map_error_mm": 0.005681,
+     "all_targets_met": 0.027778,
+     "share_centre_ok": 0.085714,
+     "share_diameter_ok": 0.285714,
+     "share_depth_ok": 0.857143
+    },
+    {
+     "senders": "all",
+     "count": 70,
+     "plates": 36,
+     "found_share": 0.513889,
+     "false_alarms_per_plate": 0.166667,
+     "false_alarms_healthy": 0.0,
+     "dice": 0.491687,
+     "centre_mm": 8.087224,
+     "diameter_mm": 4.85295,
+     "diameter_percent": 22.459145,
+     "depth_mm": 0.106947,
+     "score": 0.535368,
+     "smooth_score": 0.561136,
+     "loss_map_error_mm": 0.005169,
+     "all_targets_met": 0.027778,
+     "share_centre_ok": 0.081081,
+     "share_diameter_ok": 0.459459,
+     "share_depth_ok": 0.810811
+    }
+   ]
+  }
+ },
+ "m0_on_its_training_plates_35_recordings": {
+  "by_strength_over_noise": {
+   "0 to 1": {
+    "defects": 0,
+    "found": null
+   },
+   "1 to 2": {
+    "defects": 18,
+    "found": 0.055556
+   },
+   "2 to 4": {
+    "defects": 62,
+    "found": 0.225806
+   },
+   "4 to 8": {
+    "defects": 267,
+    "found": 0.599251
+   },
+   "8 to 100": {
+    "defects": 193,
+    "found": 0.92228
+   }
+  },
+  "by_strength_relative_to_strongest_defect_on_the_plate": {
+   "0 to 0.25": {
+    "defects": 15,
+    "found": 0.0
+   },
+   "0.25 to 0.5": {
+    "defects": 60,
+    "found": 0.183333
+   },
+   "0.5 to 0.75": {
+    "defects": 94,
+    "found": 0.393617
+   },
+   "0.75 to 0.9999": {
+    "defects": 101,
+    "found": 0.623762
+   },
+   "0.9999 to 1.1": {
+    "defects": 270,
+    "found": 0.896296
+   }
+  },
+  "by_number_of_defects": {
+   "1 to 2": {
+    "defects": 90,
+    "found": 0.933333
+   },
+   "2 to 3": {
+    "defects": 180,
+    "found": 0.716667
+   },
+   "3 to 4": {
+    "defects": 270,
+    "found": 0.518519
+   }
+  },
+  "by_diameter_mm": {
+   "10 to 20": {
+    "defects": 174,
+    "found": 0.356322
+   },
+   "20 to 30": {
+    "defects": 186,
+    "found": 0.66129
+   },
+   "30 to 40.1": {
+    "defects": 180,
+    "found": 0.933333
+   }
+  },
+  "by_depth_mm": {
+   "0.5 to 1": {
+    "defects": 199,
+    "found": 0.547739
+   },
+   "1 to 1.5": {
+    "defects": 165,
+    "found": 0.678788
+   },
+   "1.5 to 2.1": {
+    "defects": 176,
+    "found": 0.75
+   }
+  },
+  "by_distance_to_nearest_sensor_mm": {
+   "0 to 60": {
+    "defects": 97,
+    "found": 0.701031
+   },
+   "60 to 100": {
+    "defects": 209,
+    "found": 0.669856
+   },
+   "100 to 150": {
+    "defects": 183,
+    "found": 0.617486
+   },
+   "150 to 400": {
+    "defects": 51,
+    "found": 0.627451
+   }
+  }
+ }
+}

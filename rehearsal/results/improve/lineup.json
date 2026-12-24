@@ -1,0 +1,245 @@
+{
+ "unit": "strength relative to the healthy signal; noise alone gives about 0.03",
+ "results": {
+  "healthy plates, 0.00-0.00%, 1 recordings": {
+   "true": 0.0,
+   "plain": 0.028899,
+   "lined_up": 0.028835,
+   "error": 4e-06,
+   "error_worst_tenth": 3.8e-05,
+   "cases": 30
+  },
+  "healthy plates, 0.00-0.00%, 5 recordings": {
+   "true": 0.0,
+   "plain": 0.029839,
+   "lined_up": 0.029857,
+   "error": 1e-05,
+   "error_worst_tenth": 3e-05,
+   "cases": 30
+  },
+  "healthy plates, 0.00-0.00%, 35 recordings": {
+   "true": 0.0,
+   "plain": 0.029776,
+   "lined_up": 0.029882,
+   "error": 1.5e-05,
+   "error_worst_tenth": 2e-05,
+   "cases": 30
+  },
+  "damaged plates, 0.00-0.00%, 1 recordings": {
+   "true": 0.256046,
+   "plain": 0.258482,
+   "lined_up": 0.235592,
+   "error": 0.000215,
+   "error_worst_tenth": 0.001045,
+   "cases": 60
+  },
+  "damaged plates, 0.00-0.00%, 5 recordings": {
+   "true": 0.288445,
+   "plain": 0.289364,
+   "lined_up": 0.285451,
+   "error": 0.000145,
+   "error_worst_tenth": 0.000528,
+   "cases": 60
+  },
+  "damaged plates, 0.00-0.00%, 35 recordings": {
+   "true": 0.314421,
+   "plain": 0.315837,
+   "lined_up": 0.3157,
+   "error": 0.000148,
+   "error_worst_tenth": 0.00043,
+   "cases": 60
+  },
+  "healthy plates, 0.00-0.15%, 1 recordings": {
+   "true": 0.0,
+   "plain": 0.410018,
+   "lined_up": 0.03132,
+   "error": 0.0001,
+   "error_worst_tenth": 0.000258,
+   "cases": 35
+  },
+  "healthy plates, 0.00-0.15%, 5 recordings": {
+   "true": 0.0,
+   "plain": 0.39665,
+   "lined_up": 0.031398,
+   "error": 8.1e-05,
+   "error_worst_tenth": 0.000116,
+   "cases": 35
+  },
+  "healthy plates, 0.00-0.15%, 35 recordings": {
+   "true": 0.0,
+   "plain": 0.443738,
+   "lined_up": 0.031267,
+   "error": 8e-05,
+   "error_worst_tenth": 9.3e-05,
+   "cases": 35
+  },
+  "damaged plates, 0.00-0.15%, 1 recordings": {
+   "true": 0.245944,
+   "plain": 0.466662,
+   "lined_up": 0.215891,
+   "error": 0.000194,
+   "error_worst_tenth": 0.000921,
+   "cases": 62
+  },
+  "damaged plates, 0.00-0.15%, 5 recordings": {
+   "true": 0.289357,
+   "plain": 0.465079,
+   "lined_up": 0.254949,
+   "error": 0.000212,
+   "error_worst_tenth": 0.000563,
+   "cases": 62
+  },
+  "damaged plates, 0.00-0.15%, 35 recordings": {
+   "true": 0.314073,
+   "plain": 0.505524,
+   "lined_up": 0.292231,
+   "error": 0.000211,
+   "error_worst_tenth": 0.000624,
+   "cases": 62
+  },
+  "healthy plates, 0.15-0.30%, 1 recordings": {
+   "true": 0.0,
+   "plain": 0.738761,
+   "lined_up": 0.0395,
+   "error": 0.000107,
+   "error_worst_tenth": 0.000983,
+   "cases": 17
+  },
+  "healthy plates, 0.15-0.30%, 5 recordings": {
+   "true": 0.0,
+   "plain": 0.87143,
+   "lined_up": 0.037813,
+   "error": 9.7e-05,
+   "error_worst_tenth": 0.000148,
+   "cases": 17
+  },
+  "healthy plates, 0.15-0.30%, 35 recordings": {
+   "true": 0.0,
+   "plain": 0.946624,
+   "lined_up": 0.040708,
+   "error": 7.6e-05,
+   "error_worst_tenth": 9.5e-05,
+   "cases": 17
+  },
+  "damaged plates, 0.15-0.30%, 1 recordings": {
+   "true": 0.242534,
+   "plain": 0.771101,
+   "lined_up": 0.193693,
+   "error": 0.000684,
+   "error_worst_tenth": 0.001355,
+   "cases": 38
+  },
+  "damaged plates, 0.15-0.30%, 5 recordings": {
+   "true": 0.289336,
+   "plain": 0.810024,
+   "lined_up": 0.246641,
+   "error": 0.00025,
+   "error_worst_tenth": 0.000866,
+   "cases": 38
+  },
+  "damaged plates, 0.15-0.30%, 35 recordings": {
+   "true": 0.278328,
+   "plain": 0.837682,
+   "lined_up": 0.250624,
+   "error": 0.000314,
+   "error_worst_tenth": 0.000877,
+   "cases": 38
+  },
+  "healthy plates, 0.30-0.75%, 1 recordings": {
+   "true": 0.0,
+   "plain": 1.431936,
+   "lined_up": 0.052913,
+   "error": 6.6e-05,
+   "error_worst_tenth": 0.000253,
+   "cases": 26
+  },
+  "healthy plates, 0.30-0.75%, 5 recordings": {
+   "true": 0.0,
+   "plain": 1.378754,
+   "lined_up": 0.058232,
+   "error": 6.1e-05,
+   "error_worst_tenth": 9.9e-05,
+   "cases": 26
+  },
+  "healthy plates, 0.30-0.75%, 35 recordings": {
+   "true": 0.0,
+   "plain": 1.452592,
+   "lined_up": 0.062045,
+   "error": 5e-05,
+   "error_worst_tenth": 9.3e-05,
+   "cases": 26
+  },
+  "damaged plates, 0.30-0.75%, 1 recordings": {
+   "true": 0.243603,
+   "plain": 1.330042,
+   "lined_up": 0.184272,
+   "error": 0.0006,
+   "error_worst_tenth": 0.002972,
+   "cases": 50
+  },
+  "damaged plates, 0.30-0.75%, 5 recordings": {
+   "true": 0.316649,
+   "plain": 1.369668,
+   "lined_up": 0.232919,
+   "error": 0.000512,
+   "error_worst_tenth": 0.001998,
+   "cases": 50
+  },
+  "damaged plates, 0.30-0.75%, 35 recordings": {
+   "true": 0.322635,
+   "plain": 1.435636,
+   "lined_up": 0.264079,
+   "error": 0.000557,
+   "error_worst_tenth": 0.001802,
+   "cases": 50
+  },
+  "healthy plates, 0.75-2.00%, 1 recordings": {
+   "true": 0.0,
+   "plain": 1.421661,
+   "lined_up": 0.079227,
+   "error": 0.000268,
+   "error_worst_tenth": 0.005062,
+   "cases": 12
+  },
+  "healthy plates, 0.75-2.00%, 5 recordings": {
+   "true": 0.0,
+   "plain": 1.534857,
+   "lined_up": 0.109345,
+   "error": 9.4e-05,
+   "error_worst_tenth": 0.000127,
+   "cases": 12
+  },
+  "healthy plates, 0.75-2.00%, 35 recordings": {
+   "true": 0.0,
+   "plain": 1.575799,
+   "lined_up": 0.105915,
+   "error": 0.000116,
+   "error_worst_tenth": 0.000161,
+   "cases": 12
+  },
+  "damaged plates, 0.75-2.00%, 1 recordings": {
+   "true": 0.330702,
+   "plain": 1.358277,
+   "lined_up": 0.217712,
+   "error": 0.000366,
+   "error_worst_tenth": 0.00234,
+   "cases": 30
+  },
+  "damaged plates, 0.75-2.00%, 5 recordings": {
+   "true": 0.316102,
+   "plain": 1.521708,
+   "lined_up": 0.246139,
+   "error": 0.000232,
+   "error_worst_tenth": 0.001062,
+   "cases": 30
+  },
+  "damaged plates, 0.75-2.00%, 35 recordings": {
+   "true": 0.336251,
+   "plain": 1.496822,
+   "lined_up": 0.277295,
+   "error": 0.00019,
+   "error_worst_tenth": 0.00051,
+   "cases": 30
+  }
+ }
+}

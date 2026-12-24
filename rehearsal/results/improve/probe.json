@@ -1,0 +1,46 @@
+{
+ "task": "read the arrival time of 1 or 2 weak echoes (5-20% of the healthy signal) in noise",
+ "path": "1 us is about 3 mm of path for the slower wave type",
+ "results": {
+  "the final list of 256 numbers (current model) | 1 echo": {
+   "median_error_us": 8.051361,
+   "worst_tenth_us": 45.638836,
+   "median_error_as_path_mm": 24.154083
+  },
+  "just before it: 63 time steps of 6.4 us (current model) | 1 echo": {
+   "median_error_us": 1.448921,
+   "worst_tenth_us": 12.206797,
+   "median_error_as_path_mm": 4.346764
+  },
+  "trained only for reading times, final list, steps of 6.4 us | 1 echo": {
+   "median_error_us": 0.604233,
+   "worst_tenth_us": 2.238395,
+   "median_error_as_path_mm": 1.812698
+  },
+  "trained only for reading times, final list, steps of 3.2 us | 1 echo": {
+   "median_error_us": 0.675247,
+   "worst_tenth_us": 2.379658,
+   "median_error_as_path_mm": 2.025742
+  },
+  "the final list of 256 numbers (current model) | 2 echoes": {
+   "median_error_us": 10.140808,
+   "worst_tenth_us": 46.952686,
+   "median_error_as_path_mm": 30.422424
+  },
+  "just before it: 63 time steps of 6.4 us (current model) | 2 echoes": {
+   "median_error_us": 2.142563,
+   "worst_tenth_us": 22.439945,
+   "median_error_as_path_mm": 6.427689
+  },
+  "trained only for reading times, final list, steps of 6.4 us | 2 echoes": {
+   "median_error_us": 0.751038,
+   "worst_tenth_us": 3.65967,
+   "median_error_as_path_mm": 2.253113
+  },
+  "trained only for reading times, final list, steps of 3.2 us | 2 echoes": {
+   "median_error_us": 0.69725,
+   "worst_tenth_us": 3.744411,
+   "median_error_as_path_mm": 2.091751
+  }
+ }
+}
