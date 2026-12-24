@@ -126,7 +126,7 @@ class Dataset:
             raise ValueError("invalid frozen scale")
         sensors = np.asarray(s["sensors_xy_m"])
         w, h, t = s["plate_m"]
-        signals, context = [], []
+        signals, context, ratio = [], [], []
         for i in idx:
             if type(i) not in (int, np.int32, np.int64) or not 0 <= i < len(s["records"]):
                 raise ValueError("invalid acquired index")
@@ -142,6 +142,7 @@ class Dataset:
             if base is not None and (base.shape != raw.shape or not np.isfinite(base).all()):
                 raise ValueError("bad matched healthy baseline")
             signals.append(scale_channels(raw, base, r["frequency_hz"], scale).astype(np.float32))
+            full, change = scale_factors(scale, r["frequency_hz"]); ratio.append(change / full)
             context.append([*(sensors[r["tx"]] / [w, h]), *(sensors[r["rx"]] / [w, h]),
                             r["frequency_hz"] / 1e6, s["dt_s"] * 1e6, s["t0_s"] * 1e3,
                             w, h, t * 1000, float(base is not None)])
@@ -154,6 +155,8 @@ class Dataset:
         if "per_frequency" in scale:
             # One number can no longer undo the scaling, so nothing may assume it can.
             del result["normalization_rms"]
+            # change scale / full-signal scale: scaled healthy signal = channel 0 - ratio * channel 1.
+            result["change_scale_ratio"] = torch.tensor([ratio], dtype=torch.float64)
         return result
 
     def labels(self, s, shape=None):

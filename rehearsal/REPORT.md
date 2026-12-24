@@ -308,6 +308,52 @@ These plates vary what the 5 existing ones do not: depth, size and position.
 
 **These results can't tell you how many plates you will need.** The batch sizes are a starting point, not a calculation. Artificial plates are simpler than physics-simulated ones, and even 300 of them were not enough to reach the targets.
 
+## Later work 1: wave speeds in the dataset
+
+**Result: every plate now has its wave speeds, and the AI's physics maps load. Only simulated plates are affected; nothing here was measured on real metal.** No simulation and no GPU were used.
+
+Speeds in m/s for 3.175 mm aluminum with the simulator's default material values (Young's modulus 68.9 GPa, Poisson's ratio 0.33, density 2,700 kg/m³). Group speed is how fast a burst travels. Phase speed is how fast the waves inside it travel.
+
+| Frequency | S0 group | S0 phase | A0 group | A0 phase |
+|---|---|---|---|---|
+| 100 kHz | 5,328 | 5,344 | 2,621 | 1,574 |
+| 150 kHz | 5,298 | 5,334 | 2,865 | 1,837 |
+| 200 kHz | 5,253 | 5,320 | 2,996 | 2,026 |
+| 250 kHz | 5,190 | 5,300 | 3,068 | 2,171 |
+| 300 kHz | 5,104 | 5,274 | 3,106 | 2,284 |
+
+- **Method:** `traxis/lamb_exact.py`, the exact equation for a free plate. This file was not on this branch, so it was copied unchanged from `research/plate-recordings`.
+- **Compared with `traxis/dispersion.py`** at 100, 120, 150, 200 and 240 kHz: the largest difference is less than 1 part in 10 million. That module stops at 243.9 kHz. At 250 and 300 kHz the new values also solve its equation, so only its search range is too short.
+
+**Compared with the first arrivals in the 3 healthy runs** (21 recordings per frequency; 14 different paths, because two of the runs share the same sender):
+
+| Frequency | S0 is the first arrival | Recordings within 5 µs | Arrival later than calculated (middle value of those) |
+|---|---|---|---|
+| 100 kHz | 17 of 21 | 6 | +4.2 µs |
+| 150 kHz | 21 of 21 | 16 | -0.4 µs |
+| 200 kHz | 21 of 21 | 21 | 0.0 µs (-0.3 to +2.5) |
+| 250 kHz | 21 of 21 | 21 | +0.3 µs (+0.2 to +0.6) |
+| 300 kHz | 21 of 21 | 21 | +0.7 µs (+0.6 to +0.8) |
+
+- **250 and 300 kHz are the clean checks.** The S0 speed read from arrival time against distance is 0.5% lower and 0.1% higher than calculated. The steady 0.3 to 0.7 µs delay fits a small delay in the sensors and glue, which the calculation leaves out.
+- **100 and 150 kHz can't be checked well this way.** The burst is 33 to 50 µs long, so it overlaps with its own echo from the nearby plate edge.
+- **A0 never arrives first.** Its strongest peak near the calculated time is within about 1.6 µs (middle value) at every frequency. This is a weaker check, because the peak was only searched for within 8 µs.
+
+**The new dataset version** is `five-plates-v2`, next to the unchanged `five-plates`. All signals and maps are identical (checksums compared), and so is the rest of the manifest. Each plate has two new entries: `wave_speeds` (all speeds, units, thickness, material, method) and `physics` (the format the reader needs).
+
+**Fixed in the reader** (the default behaviour stays the same):
+
+| Problem | Fix |
+|---|---|
+| Only one burst delay for all frequencies was possible, but the middle of the burst comes at 25 µs for 100 kHz and 8.3 µs for 300 kHz | One delay per frequency is now allowed |
+| With separate signal scales, the similarity map used a wrong healthy recording | The reader now stores the ratio of the two scales. No earlier result is affected, because physics maps were never on. |
+
+**Two limits you should know:**
+- **The simple physics maps are weak.** The format holds one wave type, so I chose A0. At the 3 known defects of one-defect and two-defects, the A0 map is no brighter than the rest of the plate (0.99 to 1.05 times the average), and S0 is worse (0.54 to 0.74). Edge echoes cover the defect echoes. The travel times are right, but these maps alone don't show where a defect is.
+- **Real plates need measured speeds.** The material values are defaults, and temperature changes the speed.
+
+To turn the maps on, use `reconstruction_ai/configs/traxis-physics-maps.json`. Commands are in the README.
+
 ## Resources
 
 | | Used | Limit |
@@ -342,6 +388,9 @@ Skipped, with no code written, so there is no command: a summary of the reconstr
 | `plate_recordings/` (whole folder) | Copied from `research/plate-recordings` | Workspace |
 | `plate_recordings/save.py`, `config.json`, `results/copies.json`, `results/five-plates.json` | Adds S1, S2, S1S3 and their healthy run | Step 0, item 1 |
 | `reconstruction_ai/data.py`, `train.py` | Optional signal scales per frequency. The default is unchanged. | Step 0, item 3 |
+| `plate_recordings/speeds.py`, `save.py`, `config.json`, `tests/test_speeds.py`, `results/` | Wave speeds, new dataset version | Later work 1 |
+| `traxis/lamb_exact.py` | Copied unchanged | Later work 1 |
+| `reconstruction_ai/physics.py`, `accuracy_context.py`, `data.py`, `configs/traxis-physics-maps.json` | One burst delay per frequency, scale fix, settings with physics maps on | Later work 1 |
 
 `adaptive_ai/` was not changed. The simulator's worktree was only read.
 

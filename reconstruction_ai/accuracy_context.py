@@ -2,6 +2,8 @@
 import numpy as np
 import torch
 
+from .physics import packet_delay
+
 OBSERVABLES=("voltage_v","displacement_m","velocity_m_s","strain","arbitrary")
 DOMAINS=("simulation","experimental","surrogate","fixture")
 
@@ -52,7 +54,7 @@ def attach_accuracy_context(observation,sample,config):
         if not observation["observed"][0,i]:continue
         f=float(c[0,i,4])*1e6
         matches=[float(v) for k,v in meta.get("group_velocity_m_s",{}).items() if np.isclose(float(k),f,rtol=1e-6,atol=.01)]
-        tau=meta.get("packet_delay_s")
+        tau=packet_delay(meta,f)
         if (meta.get("path_model")=="isotropic_single_mode" and meta.get("velocity_source") and meta.get("wave_mode")
                 and meta.get("assumption_source") and len(matches)==1 and matches[0]>0 and np.isfinite(matches[0]) and tau is not None and np.isfinite(tau)):
             velocity[0,i]=matches[0];delay[0,i]=tau;valid[0,i]=True

@@ -8,6 +8,16 @@ from scipy.signal import hilbert
 import torch
 
 
+def packet_delay(meta,freq):
+    """Packet delay in seconds, or None if unknown. One number, or one per frequency:
+    the middle of an N-cycle burst comes N/(2f) after its start."""
+    value=(meta or {}).get("packet_delay_s")
+    if isinstance(value,dict):
+        matches=[v for k,v in value.items() if np.isclose(float(k),freq,rtol=1e-6,atol=.01)]
+        value=matches[0] if len(matches)==1 else None
+    return None if value is None else float(value)
+
+
 def physics_maps(observation, metadata, size, mode="both", missing="error",output_dtype=torch.float32):
     if mode not in ("das","rapid","both") or missing not in ("error","mask"):
         raise ValueError("invalid physics mode/policy")
@@ -16,6 +26,8 @@ def physics_maps(observation, metadata, size, mode="both", missing="error",outpu
     mask=observation["observed"].detach().cpu().numpy()
     if x.shape[0] != 1:
         raise ValueError("generate each specimen's physics features before batching")
+    # The two channels may have different scales; the ratio restores a comparable healthy signal.
+    channel_ratio=observation["change_scale_ratio"][0].detach().cpu().numpy() if "change_scale_ratio" in observation else np.ones(x.shape[1])
     result=np.zeros((4,size,size),np.float64)
     counts={"das":0,"rapid":0}
     problems=[]
@@ -46,7 +58,7 @@ def physics_maps(observation, metadata, size, mode="both", missing="error",outpu
         if mode in ("das","both"):
             velocities=meta.get("group_velocity_m_s",{})
             matches=[float(v) for k,v in velocities.items() if np.isclose(float(k),freq,rtol=1e-6,atol=.01)]
-            delay=meta.get("packet_delay_s")
+            delay=packet_delay(meta,freq)
             if (len(matches)!=1 or not np.isfinite(matches[0]) or matches[0]<=0
                     or delay is None or not np.isfinite(delay) or not meta.get("velocity_source") or not meta.get("wave_mode")):
                 fail("DAS requires mode, calibrated per-frequency group velocity/source and packet_delay_s")
@@ -65,7 +77,7 @@ def physics_maps(observation, metadata, size, mode="both", missing="error",outpu
                 continue
             time=t0+np.arange(raw.size)*dt
             selected=(time>=window[0])&(time<=window[1])
-            a,b=raw[selected],(raw-residual)[selected]
+            a,b=raw[selected],(raw-residual*channel_ratio[j])[selected]
             if len(a)<3:
                 fail("RAPID correlation window has fewer than three acquired samples")
                 continue
@@ -113,10 +125,12 @@ def attach_cached_physics(observation,sample,records,config,cache):
         meta=sample.get("physics",{})
         key=json.dumps({"record":record,"context":observation["context"][0,j].tolist(),"meta":meta,
                         "clock":observation["clock_s"][0,j].tolist() if "clock_s" in observation and config.accuracy_version>=2 else None,
-                        "rms":observation.get("normalization_rms",torch.ones(1)).tolist(),"size":config.output_size,
+                        "rms":observation.get("normalization_rms",torch.ones(1)).tolist(),
+                        "ratio":float(observation["change_scale_ratio"][0,j]) if "change_scale_ratio" in observation else 1.,"size":config.output_size,
                         "mode":config.physics_mode,"missing":config.physics_missing},sort_keys=True)
         def contribution():
             one={"signals":observation["signals"][:,j:j+1],"context":observation["context"][:,j:j+1],"observed":observation["observed"][:,j:j+1]}
+            if "change_scale_ratio" in observation:one["change_scale_ratio"]=observation["change_scale_ratio"][:,j:j+1]
             if "clock_s" in observation and config.accuracy_version>=2:one["clock_s"]=observation["clock_s"][:,j:j+1]
             return physics_maps(one,meta,config.output_size,config.physics_mode,config.physics_missing,torch.float64)
         item=cache.compute(key,contribution)

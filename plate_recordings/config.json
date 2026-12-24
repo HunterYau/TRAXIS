@@ -28,7 +28,24 @@
   "map_size": 512,
   "source_root": "C:/Users/bobty/PycharmProjects/HelloWorld/TRAXIS/.worktrees/dataset-scattering-tables/outputs/dsm/stage3",
   "work_root": "E:/TRAXIS Project Outputs/two-ai-rehearsal/physics-simulated",
-  "bundle": "five-plates",
+  "bundle": "five-plates-v2",
+  "wave_speeds": {
+    "thickness_m": 0.003175,
+    "material": {
+      "young_pa": 68900000000.0,
+      "poisson": 0.33,
+      "density_kg_m3": 2700.0,
+      "source": "configs/materials/aluminum-plate.json of the simulator: its default values, not measured"
+    },
+    "physics_mode_used": "A0",
+    "mode_choice": "A0, compared with S0 on one-defect and two-defects: delay-and-sum brightness at the 3 known defects is 0.99-1.05 x the plate average for A0 and 0.54-0.74 x for S0. Both are weak, because edge echoes cover the defect echoes.",
+    "rapid_beta": 1.05,
+    "correlation_window_s": [
+      0.0,
+      0.00025
+    ],
+    "compare_with": "five-plates"
+  },
   "plates": [
     {
       "id": "one-defect",

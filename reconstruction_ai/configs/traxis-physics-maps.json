@@ -1,0 +1,13 @@
+{
+  "model": {
+    "output_size": 128,
+    "width": 32,
+    "embedding": 256,
+    "heads": 8,
+    "dropout": 0.1,
+    "temporal_bins": 63,
+    "spatial_grid": 16,
+    "physics_mode": "both",
+    "physics_missing": "mask"
+  }
+}

@@ -84,6 +84,20 @@ $W rehearsal.plots
 
 `plate_recordings.check numbers` expects a dataset with P1 and P2 plates and a healthy plate, so it can't check the five-plate dataset used here. The checksums and the list of plates were checked directly.
 
+## Wave speeds and the new dataset version
+
+CPU only, one after the other:
+
+```
+python -B -m plate_recordings.speeds table      # speeds, compared with traxis/dispersion.py
+python -B -m plate_recordings.speeds arrivals   # compared with the healthy recordings
+python -B -m plate_recordings.speeds mode       # S0 or A0 for the physics maps
+python -B -m plate_recordings.save build        # new dataset version; choose a new `bundle` name in config.json first
+python -B -m plate_recordings.speeds verify     # signals unchanged, physics maps load
+```
+
+A new thickness or material goes into `wave_speeds` in `plate_recordings/config.json`. To train with physics maps, use the model settings in `reconstruction_ai/configs/traxis-physics-maps.json`.
+
 ## File names of Test 4
 
 In the version used for the final tests, `final` and `stress` in `test4.py` used the variable `name` twice, so they saved under `adaptive AI` instead of `test4` and `stress`. The files were renamed by hand. This is fixed now: the inner variable is called `method`. Because the code changed after the freeze, `test4.py` refuses to repeat the final tests, which is intended.

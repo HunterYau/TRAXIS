@@ -9,6 +9,7 @@ import json
 import shutil
 from pathlib import Path
 
+from . import speeds
 from .core import HERE, IDS, burst, load_config, maps, np, read_run, same_physics, sha, split, stay_out_of_the_way, times_of, voltage_label
 
 
@@ -50,6 +51,7 @@ def signals(cfg, run, t): b = cfg['burst']; return {f: split(run['volt'], run['d
 
 def build(cfg):
     if cfg['burst']['shape'] != 'hann': raise ValueError('only the Hann burst is implemented')
+    if cfg['wave_speeds']['physics_mode_used'] not in speeds.MODES: raise ValueError('choose the wave type for the physics maps first (speeds.py mode)')
     root = Path(cfg['work_root']); out, tmp = root/cfg['bundle'], root/(cfg['bundle']+'.partial'); t = times_of(cfg); freqs = cfg['burst']['frequencies_hz']; yes = bool(cfg['burst']['confirmed_by_user'])
     if out.exists(): raise SystemExit(f'{out} already exists. Choose a new name; datasets are never overwritten.')
     if tmp.exists(): shutil.rmtree(tmp)                   # my own unfinished folder
@@ -85,7 +87,7 @@ def build(cfg):
                             source=f'TRAXIS Q5 full-plate pulse runs ({", ".join(p["runs"].values())}), split by plate_recordings', validation_status='numerically_verified', validation_note='Simulation only. The runs passed the simulator project\'s own acceptance checks. Nothing was compared with a real plate.',
                             compatibility=dict(reviewed=yes, group=f'traxis-sim-500mm-8pzt-hann{b["cycles"]}-{"real" if b["voltage_is_real"] else "norm"}{b["voltage_peak_v"]:g}Vpeak', source=f'burst shape and cycles confirmed by the user; {label}' if yes else 'NOT REVIEWED: '+note),
                             plate_m=plate, sensors_xy_m=[c['pzt_id_to_position_m'][k] for k in IDS], sensor_ids=IDS, dt_s=cfg['recording']['dt_s'], t0_s=0., n_time=len(t), signal_units=f'V at the open receiver, {label}', voltage_normalization=dict(label=label, reference_peak_v=b['voltage_peak_v'], is_real_drive_voltage=b['voltage_is_real'], peak_means='height of the Hann window; the highest instantaneous voltage of a 5-cycle burst is 0.976 of it', to_rescale='multiply waveform AND baseline by (wanted peak V / reference_peak_v)'), time_zero='start of the burst at the sender',
-                            burst=dict(shape=b['shape'], cycles=b['cycles'], voltage_peak_v=b['voltage_peak_v'], voltage_label=label, confirmed_by_user=yes), noise='none added', receivers='open circuit (no cable or oscilloscope load)', defects=first['defects'], runs=runs, records=records,
+                            burst=dict(shape=b['shape'], cycles=b['cycles'], voltage_peak_v=b['voltage_peak_v'], voltage_label=label, confirmed_by_user=yes), noise='none added', receivers='open circuit (no cable or oscilloscope load)', defects=first['defects'], runs=runs, records=records, **speeds.entries(cfg, plate[2]),
                             labels={k: dict(value=put(f'maps/{p["id"]}-{k}.npy', a), valid=ok) for k, a in m.items()}))
     (tmp/'manifest.json').write_text(json.dumps(dict(schema_version=2, made_by='plate_recordings', samples=samples), indent=1), encoding='utf-8')
     tmp.rename(out); files = [f for f in out.rglob('*') if f.is_file()]
