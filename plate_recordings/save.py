@@ -12,11 +12,14 @@ from pathlib import Path
 from .core import HERE, IDS, burst, load_config, maps, np, read_run, same_physics, sha, split, stay_out_of_the_way, times_of, voltage_label
 
 
+def folder_of(cfg, name): return Path(cfg.get('sources', {}).get(name, Path(cfg['source_root'])/name))      # runs from other folders are listed in `sources`
+
+
 def needed(cfg): return sorted({n for p in cfg['plates'] for k in ('runs', 'healthy_runs') for n in p[k].values()})
 
 
 def inventory(cfg):
-    rows = []; runs = {n: read_run(Path(cfg['source_root'])/n) for n in needed(cfg)}; runs.update({k: read_run(v) for k, v in cfg['extra_runs_read_only'].items()})
+    rows = []; runs = {n: read_run(folder_of(cfg, n)) for n in needed(cfg)}; runs.update({k: read_run(v) for k, v in cfg['extra_runs_read_only'].items()})
     healthy = {k: r for k, r in runs.items() if not r['defects']}
     for k, r in runs.items():
         partner = [h for h, q in healthy.items() if q['sender'] == r['sender'] and not same_physics(q, r)]
@@ -28,13 +31,13 @@ def inventory(cfg):
 
 
 def copy(cfg):
-    out = Path(cfg['work_root'])/'source-copies'; total = sum((Path(cfg['source_root'])/n/f).stat().st_size for n in needed(cfg) for f in ('records.npz', 'result.json'))
+    out = Path(cfg['work_root'])/'source-copies'; total = sum((folder_of(cfg, n)/f).stat().st_size for n in needed(cfg) for f in ('records.npz', 'result.json'))
     free = shutil.disk_usage(Path(cfg['work_root']).anchor).free; print(f'copying {total/1e6:.1f} MB, free on target {free/1e9:.0f} GB')
     if free < 20*total: raise SystemExit('too little disk space')
     log = {}
     for n in needed(cfg):
         for f in ('records.npz', 'result.json'):
-            a, b = Path(cfg['source_root'])/n/f, out/n/f; before = sha(a); b.parent.mkdir(parents=True, exist_ok=True)
+            a, b = folder_of(cfg, n)/f, out/n/f; before = sha(a); b.parent.mkdir(parents=True, exist_ok=True)
             if not b.exists() or sha(b) != before: shutil.copyfile(a, b)
             log[f'{n}/{f}'] = dict(bytes=b.stat().st_size, sha256=before, copy_matches=sha(b) == before, original_unchanged=sha(a) == before)
         read_run(out/n)                                   # also checks the simulator's own checksum
@@ -77,9 +80,9 @@ def build(cfg):
                     if i in got: records.append(dict(tx=i, rx=j, frequency_hz=float(f), valid=True, waveform=got[i][0][f, j], baseline=got[i][1][f, j]))
                     else: records.append(dict(tx=i, rx=j, frequency_hz=float(f), valid=False, missing_reason=f'no finished simulator run with {IDS[i]} as sender'))
         m = maps(plate, first['defects'], cfg['map_size']); ok = put(f'maps/{p["id"]}-valid.npy', np.ones((cfg['map_size'],)*2, bool)); key = '; '.join(f"{d['center_m']} D{d['diameter_m']} d{d['depth_m']}" for d in first['defects']) or 'healthy'
-        samples.append(dict(id=f'traxis-dsm-stage3:{p["id"]}', group_id=f'traxis-sim:500mm-8pzt:{key}', geometry_id=f'traxis-sim:500mm-8pzt:{key}', split=cfg['split'], domain='traxis-simulation', domain_type='simulation', observable='voltage_v', damage_kind='material_loss',
+        samples.append(dict(id=f'{p.get("family", "traxis-dsm-stage3")}:{p["id"]}', group_id=f'traxis-sim:500mm-8pzt:{key}', geometry_id=f'traxis-sim:500mm-8pzt:{key}', split=p.get('split', cfg['split']), domain='traxis-simulation', domain_type='simulation', observable='voltage_v', damage_kind='material_loss',
                             material='aluminium, alloy unidentified (simulator default values, not measured)', material_properties=dict(density_kg_m3=2700., young_modulus_pa=68.9e9, poisson_ratio=.33, source='configs/materials/aluminum-plate.json'), license='project-owned',
-                            source='TRAXIS Q5 full-plate pulse runs, outputs/dsm/stage3, split by plate_recordings', validation_status='numerically_verified', validation_note='Simulation only. The runs passed the simulator project\'s own acceptance checks. Nothing was compared with a real plate.',
+                            source=f'TRAXIS Q5 full-plate pulse runs ({", ".join(p["runs"].values())}), split by plate_recordings', validation_status='numerically_verified', validation_note='Simulation only. The runs passed the simulator project\'s own acceptance checks. Nothing was compared with a real plate.',
                             compatibility=dict(reviewed=yes, group=f'traxis-sim-500mm-8pzt-hann{b["cycles"]}-{"real" if b["voltage_is_real"] else "norm"}{b["voltage_peak_v"]:g}Vpeak', source=f'burst shape and cycles confirmed by the user; {label}' if yes else 'NOT REVIEWED: '+note),
                             plate_m=plate, sensors_xy_m=[c['pzt_id_to_position_m'][k] for k in IDS], sensor_ids=IDS, dt_s=cfg['recording']['dt_s'], t0_s=0., n_time=len(t), signal_units=f'V at the open receiver, {label}', voltage_normalization=dict(label=label, reference_peak_v=b['voltage_peak_v'], is_real_drive_voltage=b['voltage_is_real'], peak_means='height of the Hann window; the highest instantaneous voltage of a 5-cycle burst is 0.976 of it', to_rescale='multiply waveform AND baseline by (wanted peak V / reference_peak_v)'), time_zero='start of the burst at the sender',
                             burst=dict(shape=b['shape'], cycles=b['cycles'], voltage_peak_v=b['voltage_peak_v'], voltage_label=label, confirmed_by_user=yes), noise='none added', receivers='open circuit (no cable or oscilloscope load)', defects=first['defects'], runs=runs, records=records,

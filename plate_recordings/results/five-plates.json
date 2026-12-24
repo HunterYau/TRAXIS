@@ -1,0 +1,29 @@
+{
+ "folder": "E:\\TRAXIS Project Outputs\\two-ai-rehearsal\\physics-simulated\\five-plates",
+ "voltage": "normalized to 1 V peak",
+ "files": 376,
+ "megabytes": 28.25,
+ "manifest_sha256": "30b78b6ea109e83a4b9dce909d308581f9bdffc90f39152a09a95b32f902ea19",
+ "plates": {
+  "traxis-dsm-stage3:one-defect": {
+   "present": 70,
+   "missing": 210
+  },
+  "traxis-dsm-stage3:two-defects": {
+   "present": 70,
+   "missing": 210
+  },
+  "traxis-dsm-holdout4:S1": {
+   "present": 35,
+   "missing": 245
+  },
+  "traxis-dsm-holdout4:S2": {
+   "present": 35,
+   "missing": 245
+  },
+  "traxis-dsm-holdout4:S1S3": {
+   "present": 35,
+   "missing": 245
+  }
+ }
+}
