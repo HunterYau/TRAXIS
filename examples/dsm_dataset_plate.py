@@ -101,8 +101,16 @@ def checks(D, res, dt):
     for (c, r, fc), y in Y.items(): pre[(ALL[c], r, fc)] = float(np.linalg.norm(y[t < arrival(D, ALL[c], r)-10e-6])/np.linalg.norm(y[W]))
     k = max(pre, key=pre.get)
     if pre[k] > PRE: bad.append(f'causality: {pre[k]:.2e} of the signal before the first possible arrival at {k} (limit {PRE:g}); {sum(v > PRE for v in pre.values())} signals')
-    S = res['spectra']; x = {m: i for i, m in enumerate(res['rx'])}; rec = [float(np.linalg.norm(S[i, x[b]]-S[ALL.index(b), x[a]])/np.linalg.norm(S[i, x[b]])) for i, a in enumerate(ALL) for b in ALL[i+1:]]
-    return bad, dict(pre_arrival_worst=pre[k], pre_arrival_at=list(k), reciprocity_worst=max(rec), reciprocity_median=float(np.median(rec)), largest=float(max(np.abs(y).max() for y in Y.values())))
+    return bad, dict(pre_arrival_worst=pre[k], pre_arrival_at=list(k), largest=float(max(np.abs(y).max() for y in Y.values())))
+
+
+def reciprocity(res, f, dt, n):
+    """Reported, no limit: path a -> b against b -> a (direct part without the drive correction of the transmitter), 0-400 us, all bursts. The method is not
+    symmetric by construction, so this tests the transmitters against each other. (The raw spectra also hold content after 400 us and do not agree: about 20 %.)"""
+    from examples import dsm_fast_signals as fs, dsm_rw_assemble as ra
+    P = res['spectra']*c5.R_window(f); x = {m: i for i, m in enumerate(res['rx'])}; z = np.zeros(n); W = (np.arange(n)+1)*dt <= T_END; Y = {}
+    for i, a in enumerate(ALL): Y.update({(a, b, q): y[W] for (b, q), y in fs.series(f, {b: P[i, x[b]] for b in ALL if b != a}, 0*P[i, 0], {b: z for b in ALL if b != a}, dt, ra.period_of(pf.GRID)).items()})
+    e = [float(np.linalg.norm(Y[(a, b, q)]-Y[(b, a, q)])/np.linalg.norm(Y[(a, b, q)])) for i, a in enumerate(ALL) for b in ALL[i+1:] for q in c5.BURSTS]; return dict(reciprocity_worst=max(e), reciprocity_median=float(np.median(e)))
 
 
 def git(*a): return subprocess.run(['git', *a], capture_output=True, text=True).stdout.strip()
@@ -114,9 +122,10 @@ def make(bench, name, D, folder=None, save=True):
     try:
         check_plate(D); P = {f'D{i+1}': q for i, q in enumerate(D)}; S = {}; fit = {}
         for s, q in P.items(): T, n = table(q['diameter'], q['depth']); S[s] = dict(pos=np.array([q['x'], q['y']])/1e3, a=q['diameter']/2e3, T=T, nT=n); fit.update({(s, *k): v for k, v in bench.fits((q['x'], q['y']), ck).items()})
-        R1 = bench.runs['P1']; r = pl.plate(S, fit, R1['volt'], R1['ids'], bench.healthy.dt, lambda s, q, a, b: bench.wall(P, s, q, info), bench.CW, bench.mat, clock=ck, healthy=bench.healthy); bad, m = checks(D, r, bench.healthy.dt)
+        R1 = bench.runs['P1']; r = pl.plate(S, fit, R1['volt'], R1['ids'], bench.healthy.dt, lambda s, q, a, b: bench.wall(P, s, q, info), bench.CW, bench.mat, clock=ck, healthy=bench.healthy); bad, m = checks(D, r, bench.healthy.dt); ck('checks')
+        if save and m: m.update(reciprocity(r, bench.mat.f, bench.healthy.dt, len(R1['volt']))); ck('reciprocity (report only)')
         rec.update(bounces=r['J'], change=[float(x) for x in r['change']], interaction_radius=float(r['radius']), walls=info, checks=m)
-        if not bad and save: rec['file'] = write(folder/f'{name}.npz', name, D, r, bench.healthy.dt, m)
+        if not bad and save: rec['file'] = write(folder/f'{name}.npz', name, D, r, bench.healthy.dt, m); ck('write')
         rec['signals'] = r['signals'] if not save else None
     except (BadPlate, ft.OffGrid, ArithmeticError, np.linalg.LinAlgError) as e: bad = [f'{type(e).__name__}: {e}']
     rec.update(accepted=not bad, problems=bad, cpu_s=time.process_time()-c0, wall_s=time.time()-t0, parts_s=ck.t, peak_ram_gb=max(v[1] for v in ck.m.values()) if ck.m else None, peak_commit_gb=max(v[2] for v in ck.m.values()) if ck.m else None)

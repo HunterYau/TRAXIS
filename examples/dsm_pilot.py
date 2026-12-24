@@ -77,7 +77,7 @@ def labels():
 
 
 def maps():
-    from examples import dsm_full_method as fm, dsm_holdout4_cmp as hc
+    from examples import dsm_holdout4_cmp as hc, dsm_l2_cached as l2
     B = dp.Bench(); ck = dp.pl.Clock(); out = {}; ram.wait(1.6, 'maps')
     for s in ('P1', 'P2'):
         from examples import dsm_stage6 as s6
@@ -89,7 +89,7 @@ def maps():
     R = B.runs['P1']; go = lambda fit: dp.pl.plate(S, fit, R['volt'], R['ids'], B.healthy.dt, wall, B.CW, B.mat, healthy=B.healthy)
     full = go({('B', m, bool(c)): z[f'{m}_{c}'].astype(np.complex64) for m in dp.ALL for c in (0, 1)}); thin = go({('B', *k): v for k, v in B.fits((300., 150.), ck).items()}); W_ = (np.arange(len(R['volt']))+1)*B.healthy.dt <= dp.T_END
     e = {k: float(np.linalg.norm((thin['signals'][k]-full['signals'][k])[W_])/np.linalg.norm(full['signals'][k][W_])) for k in full['signals']}; k = max(e, key=e.get); out['B_thin_against_full_rings'] = dict(worst=e[k], at=[dp.ALL[k[0]], *k[1:]], median=float(np.median(list(e.values()))), bounces=thin['J'], met=thin['met'])
-    for c in ('P1', 'P2'): Y, J = fm.stored(f'B_{c}'); i = dp.ALL.index(c); out[f'B_{c}_against_L2'] = max(float(np.linalg.norm((thin['signals'][(i, *k)]-Y[k])[W_])/np.linalg.norm(Y[k][W_])) for k in Y)
+    for c in ('P1', 'P2'): Y, J = l2.stored(f'B_{c}'); i = dp.ALL.index(c); out[f'B_{c}_against_L2'] = max(float(np.linalg.norm((thin['signals'][(i, *k)]-Y[k])[W_])/np.linalg.norm(Y[k][W_])) for k in Y)
     b, m = dp.checks([dict(x=300., y=150., diameter=40, depth=2.)], thin, B.healthy.dt); out['B_checks'] = dict(problems=b, **m)
     out['passed'] = bool(out['B_thin_against_full_rings']['worst'] <= .002 and max(out['B_P1_against_L2'], out['B_P2_against_L2']) <= .005); dj.dump('G2_maps.json', out); print(json.dumps(out, indent=1, default=float), flush=True)
 

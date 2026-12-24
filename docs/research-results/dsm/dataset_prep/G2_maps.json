@@ -1,0 +1,30 @@
+{
+ "healthy_P1": 1.5379162680810626e-06,
+ "healthy_P2": 1.4315856657326161e-06,
+ "B_thin_against_full_rings": {
+  "worst": 0.001393062062561512,
+  "at": [
+   "P8",
+   "P7",
+   100000.0
+  ],
+  "median": 0.00018653458391781896,
+  "bounces": 4,
+  "met": true
+ },
+ "B_P1_against_L2": 0.001260433247413872,
+ "B_P2_against_L2": 0.0014089846662603727,
+ "B_checks": {
+  "problems": [],
+  "pre_arrival_worst": 0.0014860800001770258,
+  "pre_arrival_at": [
+   "P7",
+   "P6",
+   300000.0
+  ],
+  "reciprocity_worst": 0.24773360099194755,
+  "reciprocity_median": 0.1905659200135083,
+  "largest": 0.002424443606287241
+ },
+ "passed": true
+}

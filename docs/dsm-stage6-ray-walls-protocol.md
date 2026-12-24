@@ -2242,3 +2242,19 @@ labelled positions; the best match must be the file's own positions. Depths: the
 - **Worst envelope error 0.62 %, median 0.21 %; worst phase 0.0008 periods; 20 of 20 counted signals pass both tests.** By receiver: P3 0.22 %, P5 0.22 %, P7 0.62 %.
 - Not counted: P3 at 100 kHz (5 % of its energy lies before 400 us; existing rule). It would also pass (0.59 %).
 - This is one position and the shallowest depth. The 2 mm deep recesses were 1.1-4.6 % at their spots, so 1 % is not claimed for the other sizes.
+
+## G2 result (2026-12-24): PASS
+- Runs P1 and P2: 2,662 and 2,644 s of stepping; residual <= 6.3e-16; stable; 500,722 nodes, 11.8 GB each on E:. Re-cut by node and checked. One re-cut wrote through a memory map and pulled free RAM
+  down to 0.6 GB for under a minute (rule: 3 GB); replaced by plain file writes.
+- Healthy voltages against the runs of 2026-12-20: 1.5e-6 and 1.4e-6.
+- Spot B, 8 transmitters, 392 signals, thin against full rings: **worst 0.14 %**, median 0.02 % (limit 0.2 %). Columns P1 and P2 against L2: **0.13 % and 0.14 %** (limit 0.5 %).
+- Path a -> b against b -> a at B, 0-400 us: median 0.7 %, worst 1.6 %. The raw spectra disagree by about 20 % because they also hold content after 400 us, which the method does not claim.
+- Correction: `dsm_plate_lean.plate` used the healthy record of P1 for all columns. That only affected the earlier timing plates (their signals were never used for a verdict on other transmitters);
+  the dataset code now passes the right record for each transmitter, taken by symmetry from the P1 and P2 runs.
+- The 0.2 % failure of thin maps off the grid stands: they are used for grid positions only.
+
+## G4. Registration: wall reuse (user, 2026-12-24; to run after the pilot, before any dataset generation)
+1. **Across diameters.** Walls stored at the 40 mm order limits (largest of its depths); each recess applies its own order masks. Tested for 20, 30 and 40 mm.
+2. **One hole to two holes.** The stored A -> A and B -> B walls are reused; only A -> B and B -> A are built.
+Each against a run from scratch (walls built for that case with its own limits, same method L2f) on S2 (20 mm), S1 + S3 (40 and 20 mm) and (d) - (b); 30 mm at spot Z. All bursts 100-300 kHz,
+0-400 us. **Limit 0.1 % waveform difference in every signal.** Reported: pass or fail and the time saved for each. If one fails, that case keeps the walls built from scratch. No full dataset.
