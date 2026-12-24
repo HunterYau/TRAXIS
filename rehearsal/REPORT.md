@@ -271,7 +271,7 @@ All cases are supported, so nothing had to be refused. Unavailable or repeated r
 | My first S0 defect rule was wrong and fitted a negative strength | Corrected the rule at the defect's rim and fitted again, before making any plates |
 | The adaptive AI's adapter assumes a healthy recording always exists | Handled in `connect.py` |
 | The model's time blocks were too coarse | A setting, not a code change |
-| **Test 4 saved its results under a wrong file name, and the stress test then overwrote the summary** (a variable called `name` was used twice) | The code was frozen, so I ran it again unchanged. The log and all saved rows were identical. The files were then renamed. The code still has this bug, see the README. |
+| **Test 4 saved its results under a wrong file name, and the stress test then overwrote the summary** (a variable called `name` was used twice) | The code was frozen, so I ran it again unchanged. The log and all saved rows were identical. The files were then renamed. **Fixed now**, after the final tests. |
 | Windows ran low on memory twice while a simulation was running, and my job was stopped | Nothing was lost. My jobs now start only with 4.5 GB or more free, and stop by themselves below 1.5 GB. |
 
 **Where I did not follow your instructions exactly:**
@@ -289,7 +289,6 @@ All cases are supported, so nothing had to be refused. Unavailable or repeated r
 3. **Save several healthy recordings**, with small differences.
 4. **Keep the new per-frequency scales and the finer time blocks.**
 5. **Improve position first.** It is what keeps nearly every plate from meeting all targets. The small model only gets a coarse 16 x 16 position grid, which is a likely cause.
-6. Fix the file name bug in `test4.py` before using it again.
 
 ### Which plates to simulate first
 
@@ -313,7 +312,7 @@ These plates vary what the 5 existing ones do not: depth, size and position.
 
 | | Used | Limit |
 |---|---|---|
-| GPU time | 4.7 hours, before the queued optional runs | 10 hours |
+| GPU time | 5.5 hours, including 0.7 hours for the stopped run | 10 hours |
 | My peak RAM, one job | 2.2 GB | 2.5 GB |
 | Peak GPU memory | 4.6 GB | 6.5 GB |
 | Lowest free system RAM while my jobs ran | 1.6 GB | 1 GB (your later rule) |
@@ -332,7 +331,7 @@ These runs are exploratory. They changed no frozen model and used no final test 
 | Seed 2 | 0.439 | +0.072 (0.047 to 0.099) |
 | Uncertainty rule | 0.402 | - |
 
-3. **Reconstruction with 50 and 100 training plates:** still running when this was written, so there is no result yet. Commands: `bash rehearsal/when_free.sh rehearsal.optional fewer --plates 50`, and the same with `100`.
+3. **Reconstruction with 50 and 100 training plates: stopped on your request, so there is no result.** The 50-plate training was stopped at step 28,500 of 45,000, and its checkpoint is saved and can be resumed. The 100-plate training never started. The learning curve in `results/train_fewer_50.json` is unfinished and must not be read as a result. Commands: `bash rehearsal/when_free.sh rehearsal.optional fewer --plates 50`, and the same with `100`.
 
 Skipped, with no code written, so there is no command: a summary of the reconstruction model's internal features for the adaptive AI (item 4), and the accuracy model on Test 1 (item 5).
 

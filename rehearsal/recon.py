@@ -112,7 +112,7 @@ def train(name, seed, model=None, settings=None, limit=None, init=None, extra=No
         meta = dict(name=name, seed=seed, train_config=c, training_groups=P.ids, training_geometry_ids=P.ids, validation_groups=V.ids, validation_geometry_ids=V.ids, initialized_from=str(init) if init else None, weights=sum(p.numel() for p in net.parameters()), started=now(), plates='ARTIFICIAL - NOT REALISTIC')
         if live.exists():
             z = torch.load(live, map_location='cpu', weights_only=False)
-            if z['config'] != (c, vars(mc)): raise ValueError('settings changed: use a new name')
+            if (z['config'][0], ModelConfig(**z['config'][1])) != (c, mc): raise ValueError('settings changed: use a new name')
             net.load_state_dict(z['model']); opt.load_state_dict(z['opt']); sched.load_state_dict(z['sched']); rng.bit_generator.state = z['rng']; gen.set_state(z['gen']); torch.set_rng_state(z['cpu']); torch.cuda.set_rng_state(z['cuda']); step, best, curve, spent = z['step'], z['best'], z['curve'], z['spent']; print('continuing at step', step, flush=True)
         keep = lambda: save_torch(live, dict(config=(c, vars(mc)), model=net.state_dict(), opt=opt.state_dict(), sched=sched.state_dict(), rng=rng.bit_generator.state, gen=gen.get_state(), cpu=torch.get_rng_state(), cuda=torch.cuda.get_rng_state(), step=step, best=best, curve=curve, spent=spent+time.time()-t0))
         report = lambda status: save_json(RESULTS/f'train_{name}.json', clean(dict(meta, model_config=vars(mc), status=status, steps_done=step, seconds=spent+time.time()-t0, best_validation_score=best, curve=curve)))
