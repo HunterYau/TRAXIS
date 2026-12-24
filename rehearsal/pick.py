@@ -34,7 +34,7 @@ from .plates import WORLD, Plates
 from .recon import OPTIONS, allowed_senders
 
 MODELS = ('m0', 'm1', 'm2'); FOLDER = OUT/'pick'; STEPS = 30; MODES = ('all', 'P1', 'P1P2'); RULE = RESULTS/'rule.json'; LISTS = RESULTS/'fixed_lists.json'
-LABELS = dict(passes=6, behaviours=['random', 'rule', 'fixed list'], points=((0, 2), (2, 6), (6, 13), (13, 30)), random=32, promising=16, senders=dict(all=.55, few=.15, P1=.15, P1P2=.15), hide_healthy=.1)
+LABELS = dict(passes=8, behaviours=['random', 'rule', 'fixed list'], points=((0, 2), (2, 6), (6, 13), (13, 30)), random=32, promising=16, senders=dict(all=.55, few=.15, P1=.15, P1P2=.15), hide_healthy=.1)
 
 
 def digest(paths): h = hashlib.sha256(); [h.update(Path(p).read_bytes()) for p in paths]; return h.hexdigest()[:16]
@@ -108,6 +108,8 @@ def tune_rule():
         link = link_up(); P = Plates('pick_validation'); check_new(link, P); idx = [i for i, d in enumerate(P.defects) if len(d)]; enc = encode_plates(link, P, idx); d = CFG['rule']; rows = []
         base = {k: d[k] for k in ('look_mm', 'focus', 'novelty', 'novelty_power')}; tries = [base]; rng = np.random.default_rng(seed_of('rule search'))
         while len(tries) < 20: t = dict(look_mm=float(rng.choice([20, 40, 70, 120])), focus=float(rng.choice([1, 2, 4])), novelty=float(rng.choice([.5, 1, 2, 4, 8])), novelty_power=float(rng.choice([.5, 1, 2, 4]))); tries += [t] if t not in tries else []
+        rng = np.random.default_rng(seed_of('rule search, wider'))                        # the best of the first 20 was at the edge, so 20 more beyond it
+        while len(tries) < 40: t = dict(look_mm=float(rng.choice([100, 150, 250])), focus=float(rng.choice([2, 4, 6])), novelty=float(rng.choice([2, 4, 8, 16])), novelty_power=float(rng.choice([2, 4, 6, 8]))); tries += [t] if t not in tries else []
         for t in tries:
             geo = geometry(t); v = [float(curve(scan(link, P, idx, Rule(geo), m, guard=g, cache=enc)).mean()) for m in ('all', 'P1P2')]; rows.append(dict(t, score_all=v[0], score_P1P2=v[1])); print(clean(rows[-1]), flush=True)
         best = max(rows, key=lambda r: r['score_all']); save_json(RULE, clean(dict(chosen={k: best[k] for k in base}, tried=rows, plates='artificial pick_validation, damaged only', models=models_used(), models_hash=link.source, sensitivity=sensitivity(), frozen=now())))
@@ -173,11 +175,11 @@ def fit(name, seed, settings=None):
     with Guard(f'fit adaptive AI {name}') as g:
         torch.manual_seed(seed_of('selector', seed)); link = link_up(); geo = geometry(); stamp = json.loads((FOLDER/'labels/made_with.json').read_text())
         if stamp['stamp'] != label_setup(link, geo): raise ValueError('labels were made with something else')
-        files = sorted((FOLDER/'labels').glob('*.pt')); d = {}; plates = []
-        for f in files: z = torch.load(f, weights_only=True); plates += z['plate']; [d.setdefault(k, []).append(v) for k, v in z.items() if torch.is_tensor(v)]
-        d = {k: torch.cat(v) for k, v in d.items()}
+        files = sorted((FOLDER/'labels').glob('*.pt')); d = {}; plates = []; sizes = [len(torch.load(f, weights_only=True, mmap=True)['count']) for f in files]; at = 0
+        for f, k in zip(files, sizes):                                                    # filled in place, pictures straight on the GPU, so nothing is held twice in RAM
+            z = torch.load(f, weights_only=True); plates += z['plate']; [d.setdefault(q, torch.empty(sum(sizes), *v.shape[1:], dtype=v.dtype, device='cuda' if q == 'image' else 'cpu')).__setitem__(slice(at, at+k), v) for q, v in z.items() if torch.is_tensor(v)]; at += k
         if not set(plates) <= set(Plates('pick_train', 'cpu').ids): raise ValueError('labels from other plates')
-        n = len(d['count']); ok = d['tested'] & d['ok']; sc = S.Scale.fit(d['count'], d['facts'][..., 0], d['gain'], ok); limits = S.training_limits(d['summary']); base, sd = sc.base(d['count'].numpy(), d['facts'][..., 0]); target = d['gain']/sd; d['image'] = d['image'].cuda()
+        n = len(d['count']); ok = d['tested'] & d['ok']; sc = S.Scale.fit(d['count'], d['facts'][..., 0], d['gain'], ok); limits = S.training_limits(d['summary']); base, sd = sc.base(d['count'].numpy(), d['facts'][..., 0]); target = d['gain']/sd
         net = S.Net(geo, dropout=c['dropout']).cuda(); optim = torch.optim.AdamW(net.parameters(), c['lr'], weight_decay=c['weight_decay']); steps = (n+c['batch']-1)//c['batch']; sched = torch.optim.lr_scheduler.OneCycleLR(optim, c['lr'], total_steps=c['epochs']*steps, pct_start=.1); sym = [(k, f, torch.tensor(np.argsort(p))) for k, f, p in symmetries(OPT)]; fixed = S.Inputs(geo).fixed; rng = np.random.default_rng(seed_of('selector batches', seed)); V = Plates('pick_validation'); check_new(link, V); idx = [i for i, q in enumerate(V.defects) if len(q)]; enc = encode_plates(link, V, idx); hist = []
         def value(): net.eval(); p = S.Selector(geo, [net], sc, limits); return {m: float(curve(scan(link, V, idx, p, m, guard=g, cache=enc)).mean()) for m in ('all', 'P1P2')}
         first = value(); print(f'{n} sample points, {int(ok.sum())} tested options; before training (= the rule): {first}', flush=True); hist.append(dict(epoch=0, validation=first)); best, bad = (-1, None), 0
@@ -194,6 +196,19 @@ def fit(name, seed, settings=None):
             hist.append(row)
             if bad >= c['patience']: break
         net.load_state_dict(best[1]); meta = dict(name=name, seed=seed, settings=c, sample_points=n, training_plates=sorted(set(plates)), selection_plates=[V.ids[i] for i in idx], early_stopping_plates=[V.ids[i] for i in idx], models_hash=link.source, before_training=first, best_validation=best[0], seconds=g.elapsed(), made=now()); S.save(path, [net], sc, limits, meta); save_json(RESULTS/f'selector_{name}.json', clean(dict(meta, history=hist)))
+
+
+def strengths(names, tries=(0., .15, .3, .5, .75, 1.)):
+    """How much should the learned correction count? Validation plates, two noise draws. 0 = only the rule. Saved as new selectors NAME_x0.5."""
+    with Guard('correction strength') as g:
+        link = link_up(); geo = geometry(); V = Plates('pick_validation'); idx = [i for i, q in enumerate(V.defects) if len(q)]; enc = [encode_plates(link, V, idx, k) for k in (0, 1)]; f = RESULTS/'correction_strength.json'; out = json.loads(f.read_text()) if f.exists() else {}
+        for n in names:
+            for a in tries:
+                key = f'{n}_x{a:g}'
+                if key in out: continue
+                z = torch.load(FOLDER/f'{n}.pt', weights_only=True)
+                for w in z['nets']: w['scorer.5.weight'] = w['scorer.5.weight']*a; w['scorer.5.bias'] = w['scorer.5.bias']*a
+                m = json.loads(z['meta']); m.update(name=key, correction_strength=a); z['meta'] = json.dumps(m); save_torch(FOLDER/f'{key}.pt', z); pol = load_selector(key, geo); out[key] = {q: float(np.mean([curve(scan(link, V, idx, pol, q, guard=g, cache=e, draw=k)).mean() for k, e in enumerate(enc)])) for q in MODES}; print(key, {k: round(v, 3) for k, v in out[key].items()}, flush=True); save_json(f, clean(out))
 
 
 # ---------------------------------------------------------------- comparison
@@ -258,6 +273,6 @@ def summary_of(split, name, modes=MODES, levels=None):
 
 
 if __name__ == '__main__':
-    a = argparse.ArgumentParser(); a.add_argument('step', choices=('rule', 'lists', 'time', 'labels', 'fit', 'compare', 'level')); a.add_argument('--name', default='s0'); a.add_argument('--seed', type=int, default=0); a.add_argument('--split', default='pick_validation'); a.add_argument('--selector', nargs='*', default=['s0']); a.add_argument('--repeats', type=int, default=10); a.add_argument('--modes', nargs='*', default=list(MODES)); v = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument('step', choices=('rule', 'lists', 'time', 'labels', 'fit', 'strengths', 'compare')); a.add_argument('--name', default='s0'); a.add_argument('--seed', type=int, default=0); a.add_argument('--split', default='pick_validation'); a.add_argument('--selector', nargs='*', default=['s0']); a.add_argument('--repeats', type=int, default=10); a.add_argument('--modes', nargs='*', default=list(MODES)); a.add_argument('--set', nargs='*', default=[], help='training settings, e.g. lr=3e-4'); v = a.parse_args()
     if v.split == 'pick_test': raise SystemExit('the test plates are used once, by rehearsal.final')
-    main({'rule': tune_rule, 'lists': make_lists, 'time': lambda: make_labels(60), 'labels': make_labels, 'fit': lambda: fit(v.name, v.seed), 'compare': lambda: compare(v.split, v.name, v.selector, v.repeats, v.modes), 'level': link_up}[v.step])
+    main({'rule': tune_rule, 'lists': make_lists, 'time': lambda: make_labels(60), 'labels': make_labels, 'fit': lambda: fit(v.name, v.seed, {k: json.loads(w) for k, w in (i.split('=') for i in v.set)}), 'strengths': lambda: strengths(v.selector), 'compare': lambda: compare(v.split, v.name, v.selector, v.repeats, v.modes)}[v.step])
