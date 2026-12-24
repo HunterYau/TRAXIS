@@ -55,9 +55,8 @@ def run(name):
     if rj.exists() and json.loads(rj.read_text()).get('accepted'): print('already done', name); return
     d.mkdir(parents=True, exist_ok=True); (d/'progress.log').unlink(missing_ok=True); logf = open(d/'progress.log', 'a', buffering=1); t_all = time.perf_counter(); low = [99.]
     log = lambda s: (logf.write(f'{time.strftime("%H:%M:%S")} {s}\n'), print(f'{time.strftime("%H:%M:%S")} {name}: {s}'[:600], flush=True))
-    ram.wait(SETUP_GB, name); r0 = resources()
-    if r0['gpu_free_mib'] < 6800: raise SystemExit(f'GPU free {r0["gpu_free_mib"]} MiB < 6800')
-    if r0['disk_c_free_gb'] < 9: raise SystemExit(f'C: free {r0["disk_c_free_gb"]:.1f} GB < 9')
+    PAUSE.touch(); ram.wait(SETUP_GB, name); r0 = resources()                     # table build releases its workers during the mesh set-up
+    if r0['gpu_free_mib'] < 6800 or r0['disk_c_free_gb'] < 9: PAUSE.unlink(missing_ok=True); raise SystemExit(f'not started: GPU free {r0["gpu_free_mib"]} MiB (6800 needed), C: free {r0["disk_c_free_gb"]:.1f} GB (9 needed)')
     note = lambda k: (low.__setitem__(0, min(low[0], ram.free_gb())), log(f'{k}: free RAM {ram.free_gb():.2f} GB, rss {psutil.Process().memory_info().rss/2**30:.2f} GB'))
     try:
         with PeakMonitor(interval_s=.5) as mon:
@@ -78,11 +77,11 @@ def run(name):
                     G = [(nm, q, dp.surface_ring_nodes(mesh, (q[0]/1e3, q[1]/1e3), RING_R, RING_HW)) for nm, q in images(Z)]; nodes = np.unique(np.concatenate([g[2] for g in G]))
                     np.savez(d/'map_nodes.npz', nodes=nodes, points=np.asarray(mesh.points[nodes]), names=np.array([g[0] for g in G]), centres_mm=np.array([g[1] for g in G]), **{f'group_{g[0]}': np.searchsorted(nodes, g[2]) for g in G})
                 elif c['map'] == 'thin': nodes, ij = thin_nodes(mesh); np.savez(d/'map_nodes.npz', nodes=nodes, points=np.asarray(mesh.points[nodes]), lines=ij, pattern='1 in 4: even x and y node lines, both faces')
-                if c['map']: spec = dict(nodes=nodes, ns=len(mesh.points), decimation=DECIM, path=d/'map.npy'); log(f'map: {len(nodes):,} nodes, {len(nodes)*3*4*RECORD_STEPS/DECIM/1e9:.1f} GB')
+                if c['map']: spec = dict(nodes=nodes, ns=len(mesh.points), decimation=DECIM, path=d/'map.npy', **(dict(ringlen=16) if c['map'] == 'thin' else {})); log(f'map: {len(nodes):,} nodes, {len(nodes)*3*4*RECORD_STEPS/DECIM/1e9:.1f} GB')
                 solver, info = dp.host_and_solver(b, dataset_config()); note('solver')
             cap = [float(x) for x in solver.slab.group.cap]; ne = len(mesh.elements)
             if DT0 > .95*info['host_dt_s']: raise RuntimeError(f'dt0 above 0.95 x stable step {info["host_dt_s"]}')
-            b = None; mesh = None; lm.clean(tmp); lm.trim(); log(f'propagating: {solver.n:,} DOFs, {ne:,} elements, {RECORD_STEPS} steps, host dt {info["host_dt_s"]*1e9:.3f} ns'); marks = []
+            b = None; mesh = None; lm.clean(tmp); lm.trim(); PAUSE.unlink(missing_ok=True); log(f'propagating: {solver.n:,} DOFs, {ne:,} elements, {RECORD_STEPS} steps, host dt {info["host_dt_s"]*1e9:.3f} ns'); marks = []
 
             def progress(done, total, el):
                 marks.append((int(done), float(el)))
@@ -99,7 +98,18 @@ def run(name):
         rj.write_text(json.dumps(res, indent=1)); log(f'done {json.dumps({k: v for k, v in res.items() if k != "files"})}'); return res
     except BaseException:
         rj.write_text(json.dumps(dict(completed=False, wall_s=time.perf_counter()-t_all, error=traceback.format_exc()), indent=1)); log('FAILED '+traceback.format_exc()); raise
-    finally: logf.close(); lm.clean(tmp)
+    finally: logf.close(); lm.clean(tmp); PAUSE.unlink(missing_ok=True)
 
 
-if __name__ == '__main__': run(sys.argv[2])
+def chain(names, poll_s=20):
+    """Runs one after the other, each in a fresh process; waits for a run already going; stops at the first run that is not accepted."""
+    import subprocess
+    where = lambda n: (BIG if RUNS[n]['map'] == 'thin' else OUT)/n/'result.json'
+    for n in names:
+        while resources()['gpu_free_mib'] < 6800: time.sleep(poll_s)
+        subprocess.run([sys.executable, '-W', 'ignore', '-m', 'examples.dsm_sim', 'run', n]); r = json.loads(where(n).read_text()) if where(n).exists() else {}
+        if not r.get('accepted'): print('STOP: not accepted', n, r.get('error', '')[-600:], flush=True); return
+    print('CHAIN DONE', names, flush=True)
+
+
+if __name__ == '__main__': run(sys.argv[2]) if sys.argv[1] == 'run' else chain(sys.argv[2:])
