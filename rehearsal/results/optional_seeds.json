@@ -1,0 +1,43 @@
+{
+ "plates": "artificial validation plates (used for tuning), new noise",
+ "results": {
+  "random without reverses": 0.366746,
+  "uncertainty rule": 0.401523,
+  "t_noranking": {
+   "score": 0.422863,
+   "versus_random": {
+    "difference": 0.0561,
+    "low": 0.0375,
+    "high": 0.0751,
+    "t_low": 0.0358,
+    "t_high": 0.0764,
+    "plates": 26,
+    "plates_better": 22
+   }
+  },
+  "t_noranking_s1": {
+   "score": 0.433961,
+   "versus_random": {
+    "difference": 0.0672,
+    "low": 0.0405,
+    "high": 0.0949,
+    "t_low": 0.038,
+    "t_high": 0.0965,
+    "plates": 26,
+    "plates_better": 20
+   }
+  },
+  "t_noranking_s2": {
+   "score": 0.439077,
+   "versus_random": {
+    "difference": 0.0723,
+    "low": 0.0465,
+    "high": 0.0991,
+    "t_low": 0.0443,
+    "t_high": 0.1004,
+    "plates": 26,
+    "plates_better": 20
+   }
+  }
+ }
+}

@@ -320,7 +320,21 @@ These plates vary what the 5 existing ones do not: depth, size and position.
 
 ## Optional work
 
-<!-- OPTIONAL -->
+These runs are exploratory. They changed no frozen model and used no final test plate again.
+
+1. **Memorizing all 5 physics-simulated plates** (P1's 35 recordings each, clearly marked, never used elsewhere): all targets met on all 5, including S1S3's small defect next to the large one. So the recordings do hold enough information to tell these five plates apart. This is memorization only.
+2. **Two more adaptive AI seeds**, same labels, on the 26 damaged validation plates with new noise. These plates were also used for tuning, so this only shows that the result does not depend on one lucky seed:
+
+| | Score | Against random without reverses |
+|---|---|---|
+| Seed 0 (the one tested above) | 0.423 | +0.056 (0.038 to 0.075) |
+| Seed 1 | 0.434 | +0.067 (0.041 to 0.095) |
+| Seed 2 | 0.439 | +0.072 (0.047 to 0.099) |
+| Uncertainty rule | 0.402 | - |
+
+3. **Reconstruction with 50 and 100 training plates:** still running when this was written, so there is no result yet. Commands: `bash rehearsal/when_free.sh rehearsal.optional fewer --plates 50`, and the same with `100`.
+
+Skipped, with no code written, so there is no command: a summary of the reconstruction model's internal features for the adaptive AI (item 4), and the accuracy model on Test 1 (item 5).
 
 ## Changed files outside `rehearsal/`
 
