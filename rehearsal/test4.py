@@ -140,12 +140,12 @@ def final(dry=False):
                 guess = link.maps_of([[]], None, [[]], [True]); geo = geometry(); sel = load_selector(json.loads(LEVELS.read_text())['selector'], geo)
                 for p in physics_scans(link, A):
                     J = Judge(p['defects']); r = J(guess); out['reconstruction'][p['name']]['average_guess_score'] = float(combine(CFG, np.array(r['errors']))); res = {}
-                    for name, pol, k in (('random without reverses', Random(OPT, False), 20), ('uncertainty rule', Rule(geo), 1), ('adaptive AI', sel, 1)):
+                    for method, pol, k in (('random without reverses', Random(OPT, False), 20), ('uncertainty rule', Rule(geo), 1), ('adaptive AI', sel, 1)):
                         s = RealScans(link, p['enc'], p['energy'], [0]*k, available=np.stack([p['available']]*k)); from types import SimpleNamespace as NS
                         if hasattr(pol, 'reset'): pol.repeats = list(range(k)); pol.reset([NS(id=p['id'])]*k, [0]*k)
                         T = SmoothTruth(CFG, p['defects'], 'cuda'); C, Q, H = [], [], []
                         for _ in range(20): s.acquire(pol(s.view(pol.needs_maps))); m = s.maps(); Q.append(T.score(T.sums_of_maps(m['probability'], m['loss'])).mean().item()); e = [J(m, i) for i in range(k)]; C.append(float(np.mean([combine(CFG, np.array(q['errors'])) for q in e]))); H.append(float(np.mean([1-q['facts'][1]/len(p['defects']) for q in e]))); g.check()
-                        res[name] = dict(score_curve=C, smooth_curve=Q, found_curve=H, average_score_1_to_20=np.mean(C), average_smooth_1_to_20=np.mean(Q), choices=[OPT.name(o) for o in s.history[0]] if k == 1 else None)
+                        res[method] = dict(score_curve=C, smooth_curve=Q, found_curve=H, average_score_1_to_20=np.mean(C), average_smooth_1_to_20=np.mean(Q), choices=[OPT.name(o) for o in s.history[0]] if k == 1 else None)
                     out['adaptive'][p['name']] = res
         save_torch(OUT/f'{name}/maps.pt', {f'{a}/{b}': v for (a, b), v in keep.items()}); (OUT/f'{name}/rows.jsonl').write_text('\n'.join(json.dumps(clean(r)) for r in rows)); save_json(RESULTS/f'{name}.json', clean(out)); print(json.dumps(clean(out['reconstruction']), indent=1)); print({p: {m: (round(r['average_score_1_to_20'], 3), round(r['average_smooth_1_to_20'], 3)) for m, r in v.items()} for p, v in out['adaptive'].items()})
 
@@ -161,7 +161,7 @@ def stress(dry=False):
         for case, c in cases.items():
             kw = {k: v for k, v in c.items() if k in ('noise', 'gain_sd')}; H = c.get('healthy', True); idx = list(range(6 if dry else len(P))); parts = [encode_plates(link, P, [i], 0, H, **kw, **(dict(stretched=slow[i]) if c.get('stretch') else {})) for i in idx]; enc = [[torch.cat([p[0][m][j] for p in parts]) for j in range(len(parts[0][0][m]))] for m in range(len(link.models))]; en = torch.cat([p[1] for p in parts])
             rows = [r for i in idx for r in judge_split(link, P, (10, 35), ('all',), [i], 3, g, H, missing=c.get('missing', ()), **kw, **(dict(stretched=slow[i]) if c.get('stretch') else {}))]; res = dict(reconstruction=table(rows)); av = no3 if c.get('missing') else None
-            for name, pol, reps in (('random without reverses', Random(OPT, False), 5), ('uncertainty rule', Rule(geo), 1), ('adaptive AI', sel, 1)): R = [q for r in range(reps) for q in scan(link, P, idx, pol, 'all', 20, 0, [r]*len(idx), g, name, (enc, en), H, av)]; res[name] = dict(damaged=curve(R).mean(0).tolist(), average_1_to_20=float(curve(R).mean()), per_plate=curve(R).mean(1).tolist())
+            for method, pol, reps in (('random without reverses', Random(OPT, False), 5), ('uncertainty rule', Rule(geo), 1), ('adaptive AI', sel, 1)): R = [q for r in range(reps) for q in scan(link, P, idx, pol, 'all', 20, 0, [r]*len(idx), g, method, (enc, en), H, av)]; res[method] = dict(damaged=curve(R).mean(0).tolist(), average_1_to_20=float(curve(R).mean()), per_plate=curve(R).mean(1).tolist())
             res['adaptive AI minus random'] = interval(np.array(res['adaptive AI']['per_plate'])-np.array(res['random without reverses']['per_plate'])); out[case] = res; print(case, {k: round(v['average_1_to_20'], 3) for k, v in res.items() if isinstance(v, dict) and 'average_1_to_20' in v}, [(r['count'], r['found_share'], r['dice'], r['score']) for r in res['reconstruction']], flush=True)
         save_json(RESULTS/f'{name}.json', clean(dict(plates=f'{len(idx)} ARTIFICIAL plates ({P.split})', cases=out)))
 

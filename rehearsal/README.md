@@ -84,6 +84,6 @@ $W rehearsal.plots
 
 `plate_recordings.check numbers` expects a dataset with P1 and P2 plates and a healthy plate, so it can't check the five-plate dataset used here. The checksums and the list of plates were checked directly.
 
-## Known bug
+## File names of Test 4
 
-In `test4.py`, `final` and `stress` use the variable `name` twice. They therefore save to `results/adaptive AI.json` and `E:\...\adaptive AI` instead of `test4` and `stress`. The code was frozen for the final tests, so it was left as it was, and the files were renamed by hand. Rename them after each of the two steps, or rename the loop variable before a new freeze.
+In the version used for the final tests, `final` and `stress` in `test4.py` used the variable `name` twice, so they saved under `adaptive AI` instead of `test4` and `stress`. The files were renamed by hand. This is fixed now: the inner variable is called `method`. Because the code changed after the freeze, `test4.py` refuses to repeat the final tests, which is intended.
