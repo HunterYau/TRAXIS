@@ -19,11 +19,13 @@ class ModelConfig:
     dropout: float = .1
     aggregation: str = "attention"
     temporal_bins: int = 8
+    temporal_stride: int = 32
     spatial_grid: int = 8
     decoder_blocks: int = 0
     task_blocks: int = 0
     physics_mode: str = "none"
     physics_missing: str = "error"
+    physics_skip: bool = False
     accuracy_width: int = 44
     accuracy_embedding: int = 128
     accuracy_tokens: int = 64
@@ -61,6 +63,10 @@ class ModelConfig:
             raise ValueError("invalid dropout or aggregation")
         if type(self.temporal_bins) is not int or not 1 <= self.temporal_bins <= 128:
             raise ValueError("temporal_bins must be an integer from 1 to 128")
+        if self.temporal_stride not in (8,16,32):
+            raise ValueError("temporal_stride (samples per time step inside the encoder) must be 8, 16 or 32")
+        if self.physics_skip and (self.physics_mode=="none" or self.architecture!="baseline"):
+            raise ValueError("physics_skip needs physics maps and the baseline architecture")
         if self.spatial_grid not in (8,16,32) or self.spatial_grid > self.output_size:
             raise ValueError("spatial grid must be 8,16,32 and no larger than output")
         if any(type(v) is not int or not 0 <= v <= 4 for v in (self.decoder_blocks,self.task_blocks)):
@@ -93,8 +99,9 @@ class WaveEncoder(nn.Module):
     def __init__(self, cfg):
         super().__init__()
         w, e = cfg.width, cfg.embedding
-        self.temporal = nn.Sequential(Residual1D(2, w, 4), Residual1D(w, 2*w, 4),
-                                      Residual1D(2*w, 2*w, 2), nn.AdaptiveAvgPool1d(cfg.temporal_bins),
+        strides = {32: (4, 4, 2), 16: (4, 4, 1), 8: (4, 2, 1)}[cfg.temporal_stride]
+        self.temporal = nn.Sequential(Residual1D(2, w, strides[0]), Residual1D(w, 2*w, strides[1]),
+                                      Residual1D(2*w, 2*w, strides[2]), nn.AdaptiveAvgPool1d(cfg.temporal_bins),
                                       nn.Flatten(), nn.Linear(2*w*cfg.temporal_bins, e))
         self.amplitude = nn.Linear(2, e)
 
@@ -156,6 +163,12 @@ class Reconstructor(nn.Module):
         if config.physics_mode != "none":
             self.physics_encoder = nn.Sequential(nn.Conv2d(4,w,3,padding=1),nn.GELU(),
                                                  nn.AdaptiveAvgPool2d((n,n)),nn.Conv2d(w,w*4,1))
+        if config.physics_skip:
+            # The path above averages the maps down to spatial_grid cells. Here every decoder
+            # level also gets them at its own resolution, up to the output grid.
+            sizes = [n*2**(i+1) for i in range(int(math.log2(config.output_size//n)))]
+            widths = [b.main[0].out_channels for b in self.decoder if isinstance(b, Residual2D)][:len(sizes)]
+            self.physics_levels = nn.ModuleList([nn.Sequential(nn.Conv2d(4,c,3,padding=1),nn.GELU(),nn.Conv2d(c,c,3,padding=1)) for c in widths])
 
     def forward(self, obs):
         x, c, mask = obs["signals"], obs["context"], obs["observed"]
@@ -186,7 +199,18 @@ class Reconstructor(nn.Module):
             if maps is None or maps.shape != (b,4,self.config.output_size,self.config.output_size) or not torch.isfinite(maps).all():
                 raise ValueError("physics model requires finite acquired-only four-channel maps")
             z = z + self.physics_encoder(maps)
-        features = self.decoder(z)
+        if self.config.physics_skip:
+            features, level = z, 0
+            for block in self.decoder:
+                if isinstance(block, Residual2D) and level < len(self.physics_levels):
+                    size = features.shape[-1]
+                    small = maps if size == maps.shape[-1] else F.adaptive_avg_pool2d(maps, size)
+                    features = block(features) + self.physics_levels[level](small)
+                    level += 1
+                else:
+                    features = block(features)
+        else:
+            features = self.decoder(z)
         out = (torch.cat([branch(features) for branch in self.task_adapters],1)
                if self.config.task_blocks else self.head(features))
         p = out[:, :1].sigmoid()
