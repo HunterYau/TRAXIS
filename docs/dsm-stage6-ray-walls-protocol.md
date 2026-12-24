@@ -2234,3 +2234,11 @@ folder: the signals must be identical bit by bit. Walls with a plate's own (smal
 **Labels.** Every file is read back: labels equal the plan, limits hold again, file hash. Blind check: the first arrivals of each file are compared with the arrival times of all ten sets of
 labelled positions; the best match must be the file's own positions. Depths: the plate is recomputed from the labels read from the file (T2, T3) and must match it; T1, T2, T3 must differ from each other.
 **Timing.** All ten plates with 4 workers if memory allows (3 GB stay free); otherwise with as many as fit, and that is reported.
+
+## G1 result (2026-12-24): PASS, training grade and the 1 % test
+- Table D30_d0.75_g1800: N 23, 27 orders, largest residual 9.0e-11, 10 fallbacks.
+- Runs: healthy 2,478 s, defect 2,452 s of stepping; largest residual 6.4e-16, stable; 34.0 M unknowns; peak RAM 3.9 GB; never less than 4.0 GB of RAM free. All mesh checks passed.
+- Prediction committed at 6f53ef2, before the defect record existed. Bounce rule met after 4 bounces.
+- **Worst envelope error 0.62 %, median 0.21 %; worst phase 0.0008 periods; 20 of 20 counted signals pass both tests.** By receiver: P3 0.22 %, P5 0.22 %, P7 0.62 %.
+- Not counted: P3 at 100 kHz (5 % of its energy lies before 400 us; existing rule). It would also pass (0.59 %).
+- This is one position and the shallowest depth. The 2 mm deep recesses were 1.1-4.6 % at their spots, so 1 % is not claimed for the other sizes.
