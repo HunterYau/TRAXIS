@@ -88,13 +88,13 @@ class Tables:
 def recut(tx, block_gb=.8):
     """map.npy (samples, channels) -> map_by_node.npy (channels, samples); checked against the original on random entries."""
     from examples import dsm_ram as ram
-    d = BIG/f'thin_{tx}'; a = np.load(d/'map.npy', mmap_mode='r'); ns, nc = a.shape; ram.wait(block_gb+.5, f'recut {tx}'); b = np.lib.format.open_memmap(d/'map_by_node.tmp.npy', 'w+', np.float32, (nc, ns)); n = int(block_gb*2**30/4/ns); t = time.time(); buf = np.empty((ns, n), np.float32)
+    d = BIG/f'thin_{tx}'; a = np.load(d/'map.npy', mmap_mode='r'); ns, nc = a.shape; ram.wait(2*block_gb+.3, f'recut {tx}'); b = open(d/'map_by_node.tmp.npy', 'wb'); np.lib.format.write_array_header_1_0(b, dict(descr='<f4', fortran_order=False, shape=(nc, ns))); n = int(block_gb*2**30/4/ns); t = time.time(); buf = np.empty((ns, n), np.float32)
     raw = open(d/'map.npy', 'rb'); off = a.offset
     for c in range(0, nc, n):
         m = min(n, nc-c)
         for r in range(ns): raw.seek(off+4*(r*nc+c)); buf[r, :m] = np.frombuffer(raw.read(4*m), np.float32)
-        b[c:c+m] = buf[:, :m].T; b.flush(); print(f'{min(c+n, nc)}/{nc} {time.time()-t:.0f} s', flush=True)
-    g = np.random.default_rng(3); r, c = g.integers(0, ns, 4000), g.integers(0, nc, 4000); ok = bool(np.array_equal(a[r, c], b[c, r])); del b; raw.close()
+        buf[:, :m].T.tofile(b); print(f'{min(c+n, nc)}/{nc} {time.time()-t:.0f} s', flush=True)
+    g = np.random.default_rng(3); r, c = g.integers(0, ns, 4000), g.integers(0, nc, 4000); b.close(); raw.close(); b = np.load(d/'map_by_node.tmp.npy', mmap_mode='r'); ok = b.shape == (nc, ns) and bool(np.array_equal(a[r, c], b[c, r])); del a, b
     if not ok: raise RuntimeError('recut differs from the map')
     os.replace(d/'map_by_node.tmp.npy', d/'map_by_node.npy'); print('recut verified', tx, flush=True)
 
@@ -105,7 +105,7 @@ class Map:
     def __init__(self, tx):
         from examples import dsm_assemble as da
         d = BIG/f'thin_{tx}'; self.run = da.load_run(d); mn = self.run['map_nodes']; self.nn = len(mn['nodes']); ij = mn['lines']//2; T = float(mn['points'][:, 2].max()); self.index = np.full((2, 501, 501), -1, np.int64)
-        self.index[(mn['points'][:, 2] > T/2).astype(int), ij[:, 0], ij[:, 1]] = np.arange(self.nn); self.rec = np.load(d/'map_by_node.npy', mmap_mode='r'); self.x = grid_lines()[::2]
+        self.index[(mn['points'][:, 2] > T/2).astype(int), ij[:, 0], ij[:, 1]] = np.arange(self.nn); self.file = d/'map_by_node.npy'; self.shape = np.load(self.file, mmap_mode='r').shape; self.x = grid_lines()[::2]
 
     def patch(self, c_mm, j):
         """(samples, 3 x 2n) of the kept ring nodes about the centre c as seen after the symmetry operation j (vectors rotated); nodes: top, then bottom."""
@@ -117,8 +117,8 @@ class Map:
         return self.read(n, None if T is None else T[0])
 
     def read(self, n, R):
-        o = np.argsort(n); m = len(n); y = np.empty((3, m, self.rec.shape[1]), np.float32)
-        for c in range(3): y[c, o] = self.rec[c*self.nn+n[o]]
+        o = np.argsort(n); m = len(n); y = np.empty((3, m, self.shape[1]), np.float32); rec = np.load(self.file, mmap_mode='r')          # opened per patch: its pages leave the RAM again
+        for c in range(3): y[c, o] = rec[c*self.nn+n[o]]
         if R is not None: vx, vy = y[0].copy(), y[1].copy(); y[0] = R[0, 0]*vx+R[0, 1]*vy; y[1] = R[1, 0]*vx+R[1, 1]*vy
         return y.reshape(3*m, -1).T
 

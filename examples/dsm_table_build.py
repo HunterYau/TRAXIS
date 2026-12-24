@@ -22,15 +22,26 @@ def low_priority():
 class LowMemory(RuntimeError): pass
 
 
+def _dt(*a):
+    from traxis import axisym_harmonic as ax
+    return ax.stable_dt(*a)
+
+
+def dt_in_child(*a):
+    """axisym_harmonic.stable_dt (the only GPU step of a table) in a short process, so that no GPU memory stays reserved during the build."""
+    import multiprocessing as mp
+    with mp.get_context('spawn').Pool(1) as P: return P.apply(_dt, a)
+
+
 def build(D, d, workers=3, worker_gb=.6, main_gb=1.):
     """Resumable. Before every order: if less than 3 GB is free, the workers are closed (memory released) and the build waits."""
     from examples import dataset_step2_fdtables as ft, dsm_ram as ram, dsm_rw_walls as rw
-    from traxis import axisym_fd as fd
+    from traxis import axisym_fd as fd, axisym_harmonic as ax
     from examples.dataset_step2_tables_queue import shape_task
     low_priority(); t0 = time.time(); run_order = ft.FDShape.run_order; now = [workers, 0]; layout = fd.layout_for
 
     def layout_for(nnz, requested): W, T = layout(nnz, requested); now[:] = [W, 0]; return W, T
-    fd.layout_for = layout_for
+    fd.layout_for = layout_for; ax.stable_dt = dt_in_child
 
     def guarded(self, n):
         if (self.fdir/f'n{n}.npz').exists(): return run_order(self, n)

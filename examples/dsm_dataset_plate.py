@@ -72,7 +72,7 @@ class Bench:
         """{(m, charge): (nb, 2, NMAX+1, 2, 3)} of one position, 8 PZTs; stored, reusable for any recess there."""
         c = ft.check_centre(c); p = OUT/f'fits/x{c[0]:g}_y{c[1]:g}.npy'; keys = [(m, q) for m in ALL for q in (False, True)]
         if not p.exists():
-            if self.maps is None: self.maps = {s: ft.Map(s) for s in ('P1', 'P2')}; self.tab = ft.Tables(); self.E = {s: fq.kernels(self.runs[s], ft.F, self.maps[s].rec.shape[1]) for s in self.maps}
+            if self.maps is None: self.maps = {s: ft.Map(s) for s in ('P1', 'P2')}; self.tab = ft.Tables(); self.E = {s: fq.kernels(self.runs[s], ft.F, self.maps[s].shape[1]) for s in self.maps}
             X = []; clock('fits: set-up'); ph = ft.phase(c)
             for m in ALL: s, j = s6.source_of(m); y = self.maps[s].patch(c, j); clock('fits: read map'); X += ft.project(self.tab, self.E[s], y, ph); del y; clock('fits: spectra')
             C = np.stack(self.tab.solve(X)); p.parent.mkdir(parents=True, exist_ok=True); t = p.with_suffix(f'.{os.getpid()}.npy'); np.save(t, C); os.replace(t, p); clock('fits: solve')
