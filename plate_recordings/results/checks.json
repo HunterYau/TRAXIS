@@ -1,0 +1,701 @@
+{
+ "checksums_equal_the_committed_simulator_manifest": true,
+ "splitting": {
+  "against_saved_300kHz_run": {
+   "channels": 16,
+   "samples": 21739,
+   "step_ns": 11.5,
+   "worst_error_relative_to_peak": 8.917268140231263e-13,
+   "median": 1.568490614922493e-13
+  },
+  "against_the_simulator_projects_own_function": {
+   "signals": 35,
+   "worst_error_relative_to_peak": 5.238212809521864e-14
+  },
+  "energy_share_at_high_frequency_worst_pair": {
+   "100 kHz": {
+    "above_2500_kHz": 1.0413763084480148e-15,
+    "above_500_kHz": 3.511959676826658e-07
+   },
+   "150 kHz": {
+    "above_2500_kHz": 9.191620384985325e-15,
+    "above_500_kHz": 1.3998416196247232e-06
+   },
+   "200 kHz": {
+    "above_2500_kHz": 6.336912573482296e-14,
+    "above_500_kHz": 6.928835556144828e-06
+   },
+   "250 kHz": {
+    "above_2500_kHz": 2.574979727469842e-13,
+    "above_500_kHz": 4.9469499866418166e-05
+   },
+   "300 kHz": {
+    "above_2500_kHz": 6.315869754718856e-13,
+    "above_500_kHz": 0.0003918905980548101
+   }
+  },
+  "last_50_us_of_run_not_used": true,
+  "signal_before_the_fastest_possible_arrival": {
+   "100 kHz": 7.398758703529513e-11,
+   "150 kHz": 1.956247618781394e-10,
+   "200 kHz": 6.037079684541434e-10,
+   "250 kHz": 9.564029712553063e-10,
+   "300 kHz": 1.5077332780388642e-09
+  },
+  "largest_real_voltage_of_1V_burst": 0.9760078763534316
+ },
+ "swap_P1_P2": {
+  "healthy": {
+   "100 kHz": {
+    "worst_difference_relative_to_peak": 0.003190628196006691,
+    "rms_difference": 0.0038078236173998696,
+    "after_electrical_correction": 1.0238345551999346e-06
+   },
+   "150 kHz": {
+    "worst_difference_relative_to_peak": 0.003289365944189031,
+    "rms_difference": 0.004191911438383159,
+    "after_electrical_correction": 6.603819062090506e-07
+   },
+   "200 kHz": {
+    "worst_difference_relative_to_peak": 0.003818563073242726,
+    "rms_difference": 0.004488488307826939,
+    "after_electrical_correction": 9.79518174927771e-07
+   },
+   "250 kHz": {
+    "worst_difference_relative_to_peak": 0.0055284576559945005,
+    "rms_difference": 0.0059355177759869305,
+    "after_electrical_correction": 6.07180229793648e-07
+   },
+   "300 kHz": {
+    "worst_difference_relative_to_peak": 0.005200309218254163,
+    "rms_difference": 0.006332033771540128,
+    "after_electrical_correction": 4.282898907821305e-07
+   }
+  },
+  "one-defect": {
+   "100 kHz": {
+    "worst_difference_relative_to_peak": 0.0031378198190750084,
+    "rms_difference": 0.004206006439983771,
+    "after_electrical_correction": 7.149630335434355e-07
+   },
+   "150 kHz": {
+    "worst_difference_relative_to_peak": 0.003552306995467247,
+    "rms_difference": 0.004320855836153168,
+    "after_electrical_correction": 8.277906159856738e-07
+   },
+   "200 kHz": {
+    "worst_difference_relative_to_peak": 0.003710984924394878,
+    "rms_difference": 0.004438613606631055,
+    "after_electrical_correction": 5.319568708491009e-07
+   },
+   "250 kHz": {
+    "worst_difference_relative_to_peak": 0.006018231138230695,
+    "rms_difference": 0.006445048520795343,
+    "after_electrical_correction": 5.589928728259655e-07
+   },
+   "300 kHz": {
+    "worst_difference_relative_to_peak": 0.005532941433744598,
+    "rms_difference": 0.00717455351210863,
+    "after_electrical_correction": 4.4786734971290175e-07
+   }
+  },
+  "two-defects": {
+   "100 kHz": {
+    "worst_difference_relative_to_peak": 0.0031367318454143724,
+    "rms_difference": 0.0042856167404924286,
+    "after_electrical_correction": 6.423374143633474e-07
+   },
+   "150 kHz": {
+    "worst_difference_relative_to_peak": 0.0035698054597075716,
+    "rms_difference": 0.004906513094024632,
+    "after_electrical_correction": 5.1012689250243e-07
+   },
+   "200 kHz": {
+    "worst_difference_relative_to_peak": 0.0038941972750885082,
+    "rms_difference": 0.00554161616589796,
+    "after_electrical_correction": 5.779221976394784e-07
+   },
+   "250 kHz": {
+    "worst_difference_relative_to_peak": 0.0057620420312557595,
+    "rms_difference": 0.007224902528473446,
+    "after_electrical_correction": 4.835469332166646e-07
+   },
+   "300 kHz": {
+    "worst_difference_relative_to_peak": 0.005618661541283067,
+    "rms_difference": 0.007586225872019756,
+    "after_electrical_correction": 4.192516448701522e-07
+   }
+  }
+ },
+ "defect_change": {
+  "one-defect": {
+   "100 kHz": {
+    "rms_median": 0.30907586167007584,
+    "rms_smallest": 0.09339767736662133,
+    "smallest_pair": "P1>P5",
+    "rms_largest": 0.7149065506977372,
+    "largest_pair": "P2>P5",
+    "peak_median": 0.3505379970704473,
+    "rms_by_pair": {
+     "P1>P2": 0.2101,
+     "P1>P3": 0.4809,
+     "P1>P4": 0.5427,
+     "P1>P5": 0.0934,
+     "P1>P6": 0.3078,
+     "P1>P7": 0.3369,
+     "P1>P8": 0.2883,
+     "P2>P1": 0.2103,
+     "P2>P3": 0.3103,
+     "P2>P4": 0.4764,
+     "P2>P5": 0.7149,
+     "P2>P6": 0.2049,
+     "P2>P7": 0.1968,
+     "P2>P8": 0.4068
+    }
+   },
+   "150 kHz": {
+    "rms_median": 0.2844758293725293,
+    "rms_smallest": 0.1145571052000788,
+    "smallest_pair": "P1>P5",
+    "rms_largest": 0.6829899232141619,
+    "largest_pair": "P2>P5",
+    "peak_median": 0.2652260422143833,
+    "rms_by_pair": {
+     "P1>P2": 0.1817,
+     "P1>P3": 0.1801,
+     "P1>P4": 0.6139,
+     "P1>P5": 0.1146,
+     "P1>P6": 0.3502,
+     "P1>P7": 0.388,
+     "P1>P8": 0.2128,
+     "P2>P1": 0.1817,
+     "P2>P3": 0.3889,
+     "P2>P4": 0.577,
+     "P2>P5": 0.683,
+     "P2>P6": 0.1803,
+     "P2>P7": 0.2188,
+     "P2>P8": 0.4401
+    }
+   },
+   "200 kHz": {
+    "rms_median": 0.29656956642681176,
+    "rms_smallest": 0.1187049584209494,
+    "smallest_pair": "P1>P5",
+    "rms_largest": 0.5529495184915073,
+    "largest_pair": "P1>P4",
+    "peak_median": 0.2984161496954502,
+    "rms_by_pair": {
+     "P1>P2": 0.2654,
+     "P1>P3": 0.1861,
+     "P1>P4": 0.5529,
+     "P1>P5": 0.1187,
+     "P1>P6": 0.3092,
+     "P1>P7": 0.3146,
+     "P1>P8": 0.3551,
+     "P2>P1": 0.2651,
+     "P2>P3": 0.4363,
+     "P2>P4": 0.3957,
+     "P2>P5": 0.4995,
+     "P2>P6": 0.2255,
+     "P2>P7": 0.2317,
+     "P2>P8": 0.2839
+    }
+   },
+   "250 kHz": {
+    "rms_median": 0.29446782767529617,
+    "rms_smallest": 0.13682271474507912,
+    "smallest_pair": "P1>P5",
+    "rms_largest": 0.4766736998120252,
+    "largest_pair": "P2>P5",
+    "peak_median": 0.2398270380145012,
+    "rms_by_pair": {
+     "P1>P2": 0.3054,
+     "P1>P3": 0.1889,
+     "P1>P4": 0.4064,
+     "P1>P5": 0.1368,
+     "P1>P6": 0.2836,
+     "P1>P7": 0.1981,
+     "P1>P8": 0.3463,
+     "P2>P1": 0.3053,
+     "P2>P3": 0.3597,
+     "P2>P4": 0.3508,
+     "P2>P5": 0.4767,
+     "P2>P6": 0.2108,
+     "P2>P7": 0.2557,
+     "P2>P8": 0.282
+    }
+   },
+   "300 kHz": {
+    "rms_median": 0.28451611918738984,
+    "rms_smallest": 0.15729909526374458,
+    "smallest_pair": "P1>P5",
+    "rms_largest": 0.4305022246911439,
+    "largest_pair": "P2>P5",
+    "peak_median": 0.2537601714735117,
+    "rms_by_pair": {
+     "P1>P2": 0.3045,
+     "P1>P3": 0.193,
+     "P1>P4": 0.4139,
+     "P1>P5": 0.1573,
+     "P1>P6": 0.2369,
+     "P1>P7": 0.1923,
+     "P1>P8": 0.276,
+     "P2>P1": 0.3043,
+     "P2>P3": 0.3706,
+     "P2>P4": 0.3653,
+     "P2>P5": 0.4305,
+     "P2>P6": 0.1883,
+     "P2>P7": 0.232,
+     "P2>P8": 0.293
+    }
+   }
+  },
+  "two-defects": {
+   "100 kHz": {
+    "rms_median": 0.4311231446790649,
+    "rms_smallest": 0.20823707955458298,
+    "smallest_pair": "P2>P6",
+    "rms_largest": 0.8071015688347718,
+    "largest_pair": "P2>P5",
+    "peak_median": 0.39135433423385446,
+    "rms_by_pair": {
+     "P1>P2": 0.2645,
+     "P1>P3": 0.5728,
+     "P1>P4": 0.6974,
+     "P1>P5": 0.2784,
+     "P1>P6": 0.699,
+     "P1>P7": 0.5224,
+     "P1>P8": 0.3556,
+     "P2>P1": 0.2645,
+     "P2>P3": 0.312,
+     "P2>P4": 0.5067,
+     "P2>P5": 0.8071,
+     "P2>P6": 0.2082,
+     "P2>P7": 0.2796,
+     "P2>P8": 0.7185
+    }
+   },
+   "150 kHz": {
+    "rms_median": 0.5100223928670122,
+    "rms_smallest": 0.21519928845077793,
+    "smallest_pair": "P1>P5",
+    "rms_largest": 0.8125673495428578,
+    "largest_pair": "P2>P5",
+    "peak_median": 0.5508202382153298,
+    "rms_by_pair": {
+     "P1>P2": 0.6397,
+     "P1>P3": 0.4046,
+     "P1>P4": 0.7471,
+     "P1>P5": 0.2152,
+     "P1>P6": 0.7681,
+     "P1>P7": 0.4331,
+     "P1>P8": 0.2501,
+     "P2>P1": 0.6404,
+     "P2>P3": 0.4082,
+     "P2>P4": 0.6403,
+     "P2>P5": 0.8126,
+     "P2>P6": 0.2547,
+     "P2>P7": 0.402,
+     "P2>P8": 0.5869
+    }
+   },
+   "200 kHz": {
+    "rms_median": 0.4466631812761992,
+    "rms_smallest": 0.257195907047025,
+    "smallest_pair": "P1>P5",
+    "rms_largest": 0.6435187935699225,
+    "largest_pair": "P1>P4",
+    "peak_median": 0.4683678675289184,
+    "rms_by_pair": {
+     "P1>P2": 0.6245,
+     "P1>P3": 0.3302,
+     "P1>P4": 0.6435,
+     "P1>P5": 0.2572,
+     "P1>P6": 0.5396,
+     "P1>P7": 0.3992,
+     "P1>P8": 0.446,
+     "P2>P1": 0.6252,
+     "P2>P3": 0.4847,
+     "P2>P4": 0.4473,
+     "P2>P5": 0.6254,
+     "P2>P6": 0.2785,
+     "P2>P7": 0.378,
+     "P2>P8": 0.3949
+    }
+   },
+   "250 kHz": {
+    "rms_median": 0.3960932843864627,
+    "rms_smallest": 0.25754355077969177,
+    "smallest_pair": "P1>P5",
+    "rms_largest": 0.5846778702012264,
+    "largest_pair": "P2>P5",
+    "peak_median": 0.3714987434425423,
+    "rms_by_pair": {
+     "P1>P2": 0.4601,
+     "P1>P3": 0.2758,
+     "P1>P4": 0.4881,
+     "P1>P5": 0.2575,
+     "P1>P6": 0.4964,
+     "P1>P7": 0.2913,
+     "P1>P8": 0.4058,
+     "P2>P1": 0.4601,
+     "P2>P3": 0.393,
+     "P2>P4": 0.3983,
+     "P2>P5": 0.5847,
+     "P2>P6": 0.2646,
+     "P2>P7": 0.3677,
+     "P2>P8": 0.3939
+    }
+   },
+   "300 kHz": {
+    "rms_median": 0.40626617023779177,
+    "rms_smallest": 0.2513556386538375,
+    "smallest_pair": "P1>P5",
+    "rms_largest": 0.5055105109396254,
+    "largest_pair": "P2>P5",
+    "peak_median": 0.38129438432665724,
+    "rms_by_pair": {
+     "P1>P2": 0.463,
+     "P1>P3": 0.3041,
+     "P1>P4": 0.4772,
+     "P1>P5": 0.2514,
+     "P1>P6": 0.4956,
+     "P1>P7": 0.3065,
+     "P1>P8": 0.3541,
+     "P2>P1": 0.4624,
+     "P2>P3": 0.4016,
+     "P2>P4": 0.4227,
+     "P2>P5": 0.5055,
+     "P2>P6": 0.2847,
+     "P2>P7": 0.3717,
+     "P2>P8": 0.4109
+    }
+   }
+  },
+  "healthy_signal_peak_microvolt_for_1V": {
+   "100 kHz": {
+    "smallest": 1064.279142574603,
+    "largest": 3402.6885840468317
+   },
+   "150 kHz": {
+    "smallest": 2592.9282131588407,
+    "largest": 4120.083190125627
+   },
+   "200 kHz": {
+    "smallest": 2606.3949369600637,
+    "largest": 5888.871257852126
+   },
+   "250 kHz": {
+    "smallest": 2750.708731652513,
+    "largest": 6438.381180738738
+   },
+   "300 kHz": {
+    "smallest": 2596.6846088669113,
+    "largest": 6911.806145576439
+   }
+  }
+ },
+ "healthy_partner": {
+  "100 kHz": {
+   "other_mesh_rms_median": 1.2855434089421189e-06,
+   "other_mesh_rms_largest": 2.7578190016762075e-06,
+   "mirror_pairs_rms_largest": 2.7701743043092557e-06
+  },
+  "150 kHz": {
+   "other_mesh_rms_median": 1.1668062841081628e-06,
+   "other_mesh_rms_largest": 1.5782809611897263e-06,
+   "mirror_pairs_rms_largest": 1.0176705296945606e-06
+  },
+  "200 kHz": {
+   "other_mesh_rms_median": 1.8132106886378934e-06,
+   "other_mesh_rms_largest": 3.4544925520138564e-06,
+   "mirror_pairs_rms_largest": 1.5061320517158409e-06
+  },
+  "250 kHz": {
+   "other_mesh_rms_median": 3.3915510704819914e-06,
+   "other_mesh_rms_largest": 7.0262995448966945e-06,
+   "mirror_pairs_rms_largest": 2.512560061484566e-06
+  },
+  "300 kHz": {
+   "other_mesh_rms_median": 6.215871863641549e-06,
+   "other_mesh_rms_largest": 1.2941274802397789e-05,
+   "mirror_pairs_rms_largest": 4.476706618048649e-06
+  }
+ },
+ "maps": {
+  "healthy": {
+   "defects": 0,
+   "true_area_mm2": 0,
+   "map_area_mm2": 0.0,
+   "true_volume_mm3": 0,
+   "map_volume_mm3": 0.0
+  },
+  "one-defect": {
+   "defects": 1,
+   "true_area_mm2": 1256.6370614359173,
+   "map_area_mm2": 1258.85009765625,
+   "true_volume_mm3": 2513.2741228718346,
+   "map_volume_mm3": 2517.7001953125
+  },
+  "two-defects": {
+   "defects": 2,
+   "true_area_mm2": 2513.2741228718346,
+   "map_area_mm2": 2516.74658203125,
+   "true_volume_mm3": 5026.548245743669,
+   "map_volume_mm3": 5033.4931640625
+  }
+ },
+ "reader": {
+  "manifest_sha256": "a12b34cc55cbfb59101389db4bcf1154e30d3c2ca04587734dbe49d9ec48e282",
+  "plates": {
+   "traxis-dsm-stage3:healthy": {
+    "recordings": 280,
+    "usable": 70,
+    "signals_shape": [
+     1,
+     70,
+     2,
+     2000
+    ],
+    "labels": {
+     "depth_mm": {
+      "shape": [
+       1,
+       1,
+       512,
+       512
+      ],
+      "largest": 0.0,
+      "cells": 0
+     },
+     "footprint": {
+      "shape": [
+       1,
+       1,
+       512,
+       512
+      ],
+      "largest": 0.0,
+      "cells": 0
+     },
+     "center": {
+      "shape": [
+       1,
+       1,
+       512,
+       512
+      ],
+      "largest": 0.0,
+      "cells": 0
+     },
+     "instance_id": {
+      "shape": [
+       1,
+       1,
+       512,
+       512
+      ],
+      "largest": 0.0,
+      "cells": 0
+     }
+    },
+    "worst_difference_from_fresh_calculation": 9.518499979369761e-08,
+    "missing_recording": "cannot reveal an unavailable record"
+   },
+   "traxis-dsm-stage3:one-defect": {
+    "recordings": 280,
+    "usable": 70,
+    "signals_shape": [
+     1,
+     70,
+     2,
+     2000
+    ],
+    "labels": {
+     "depth_mm": {
+      "shape": [
+       1,
+       1,
+       512,
+       512
+      ],
+      "largest": 2.0,
+      "cells": 1320
+     },
+     "footprint": {
+      "shape": [
+       1,
+       1,
+       512,
+       512
+      ],
+      "largest": 1.0,
+      "cells": 1320
+     },
+     "center": {
+      "shape": [
+       1,
+       1,
+       512,
+       512
+      ],
+      "largest": 1.0,
+      "cells": 1
+     },
+     "instance_id": {
+      "shape": [
+       1,
+       1,
+       512,
+       512
+      ],
+      "largest": 1.0,
+      "cells": 1320
+     }
+    },
+    "worst_difference_from_fresh_calculation": 1.0482100043686388e-07,
+    "missing_recording": "cannot reveal an unavailable record"
+   },
+   "traxis-dsm-stage3:two-defects": {
+    "recordings": 280,
+    "usable": 70,
+    "signals_shape": [
+     1,
+     70,
+     2,
+     2000
+    ],
+    "labels": {
+     "depth_mm": {
+      "shape": [
+       1,
+       1,
+       512,
+       512
+      ],
+      "largest": 2.0,
+      "cells": 2639
+     },
+     "footprint": {
+      "shape": [
+       1,
+       1,
+       512,
+       512
+      ],
+      "largest": 1.0,
+      "cells": 2639
+     },
+     "center": {
+      "shape": [
+       1,
+       1,
+       512,
+       512
+      ],
+      "largest": 1.0,
+      "cells": 2
+     },
+     "instance_id": {
+      "shape": [
+       1,
+       1,
+       512,
+       512
+      ],
+      "largest": 2.0,
+      "cells": 2639
+     }
+    },
+    "worst_difference_from_fresh_calculation": 1.108052258103922e-07,
+    "missing_recording": "cannot reveal an unavailable record"
+   }
+  },
+  "scales": [
+   {
+    "domain": "traxis-simulation",
+    "observable": "voltage_v",
+    "rms": 0.0006379561848024875
+   }
+  ],
+  "untrained_small_model_accepts_a_batch": {
+   "footprint_logits": [
+    3,
+    1,
+    128,
+    128
+   ],
+   "footprint": [
+    3,
+    1,
+    128,
+    128
+   ],
+   "center_logits": [
+    3,
+    1,
+    128,
+    128
+   ],
+   "center": [
+    3,
+    1,
+    128,
+    128
+   ],
+   "surrogate_center_logits": [
+    3,
+    1,
+    128,
+    128
+   ],
+   "surrogate_center": [
+    3,
+    1,
+    128,
+    128
+   ],
+   "alpha": [
+    3,
+    1,
+    128,
+    128
+   ],
+   "beta": [
+    3,
+    1,
+    128,
+    128
+   ],
+   "depth_mm": [
+    3,
+    1,
+    128,
+    128
+   ],
+   "conditional_depth_mm": [
+    3,
+    1,
+    128,
+    128
+   ],
+   "remaining_thickness_mm": [
+    3,
+    1,
+    128,
+    128
+   ],
+   "aleatoric_variance_mm2": [
+    3,
+    1,
+    128,
+    128
+   ]
+  },
+  "training_allowed": true,
+  "voltage_label": [
+   "V at the open receiver, normalized to 1 V peak"
+  ],
+  "dataset": "dataset-v2"
+ }
+}
