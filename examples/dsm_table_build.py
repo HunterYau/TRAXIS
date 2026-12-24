@@ -25,16 +25,22 @@ class LowMemory(RuntimeError): pass
 def build(D, d, workers=3, worker_gb=.6, main_gb=1.):
     """Resumable. Before every order: if less than 3 GB is free, the workers are closed (memory released) and the build waits."""
     from examples import dataset_step2_fdtables as ft, dsm_ram as ram, dsm_rw_walls as rw
+    from traxis import axisym_fd as fd
     from examples.dataset_step2_tables_queue import shape_task
-    low_priority(); t0 = time.time(); run_order = ft.FDShape.run_order; now = [workers]
+    low_priority(); t0 = time.time(); run_order = ft.FDShape.run_order; now = [workers, 0]; layout = fd.layout_for
+
+    def layout_for(nnz, requested): W, T = layout(nnz, requested); now[:] = [W, 0]; return W, T
+    fd.layout_for = layout_for
 
     def guarded(self, n):
-        if not (self.fdir/f'n{n}.npz').exists() and (ram.free_gb() < ram.RESERVE_GB or PAUSE.exists() or (now[0] < workers and ram.workers(worker_gb, 1))): raise LowMemory(n)
-        return run_order(self, n)
+        if (self.fdir/f'n{n}.npz').exists(): return run_order(self, n)
+        more = now[1] >= 2 and now[0] < workers and ram.free_gb() > ram.RESERVE_GB+2*worker_gb and fd.available_commit() > 4e9     # room for another worker, judged with the present ones loaded
+        if ram.free_gb() < ram.RESERVE_GB or PAUSE.exists() or more: raise LowMemory(n)
+        r = run_order(self, n); now[1] += 1; return r
     ft.FDShape.run_order = guarded
     while True:
         while PAUSE.exists(): time.sleep(5)                                              # set while a plate run builds its mesh
-        ram.wait(main_gb+worker_gb, f'table {D} x {d}'); w = now[0] = max(1, ram.workers(worker_gb, workers, main_gb)); print(f'{time.strftime("%H:%M:%S")} {w} workers, free {ram.free_gb():.2f} GB', flush=True)
+        ram.wait(main_gb+worker_gb, f'table {D} x {d}'); w = max(1, ram.workers(worker_gb, workers, main_gb)); print(f'{time.strftime("%H:%M:%S")} {w} workers, free {ram.free_gb():.2f} GB', flush=True)
         try: r = shape_task(D, d, w, orders=None, label=LABEL, freqs=rw.grid_freqs('g1800')); break
         except LowMemory as e: print(f'{time.strftime("%H:%M:%S")} workers closed before order {e} (memory short, pause, or room for one more): free {ram.free_gb():.2f} GB', flush=True); import gc; gc.collect(); time.sleep(8)
     print('table done', r, f'{time.time()-t0:.0f} s', flush=True); return r
