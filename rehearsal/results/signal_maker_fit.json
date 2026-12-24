@@ -1,0 +1,95 @@
+{
+ "healthy_signal_explained": {
+  "100 kHz": 0.871274297062346,
+  "150 kHz": 0.8728183817017572,
+  "200 kHz": 0.8296857895589012,
+  "250 kHz": 0.731145900797878,
+  "300 kHz": 0.5986912108253757
+ },
+ "defect_change": {
+  "one-defect": {
+   "100 kHz": {
+    "explained": 0.6370677287330133,
+    "size_physics": 0.3647680052767362,
+    "size_artificial": 0.27289203296722464
+   },
+   "150 kHz": {
+    "explained": 0.6476660170090691,
+    "size_physics": 0.3693496376977268,
+    "size_artificial": 0.3060589341051783
+   },
+   "200 kHz": {
+    "explained": 0.5881567297432527,
+    "size_physics": 0.3142794774105439,
+    "size_artificial": 0.2810195153675632
+   },
+   "250 kHz": {
+    "explained": 0.4728843617724868,
+    "size_physics": 0.2830888519792593,
+    "size_artificial": 0.24428604918925106
+   },
+   "300 kHz": {
+    "explained": 0.35796279037412104,
+    "size_physics": 0.2757510471426523,
+    "size_artificial": 0.23220416603479746
+   },
+   "first_echo_time_difference_us": {
+    "median": 0.0,
+    "middle_half": [
+     -2.599987030029297,
+     57.60000991821289
+    ]
+   }
+  },
+  "two-defects": {
+   "100 kHz": {
+    "explained": 0.5993487216497608,
+    "size_physics": 0.49010285398132997,
+    "size_artificial": 0.33982469931037257
+   },
+   "150 kHz": {
+    "explained": 0.6758973266687962,
+    "size_physics": 0.5250077584005279,
+    "size_artificial": 0.4484681662232928
+   },
+   "200 kHz": {
+    "explained": 0.5872426396333317,
+    "size_physics": 0.4457656818729252,
+    "size_artificial": 0.3923138144784911
+   },
+   "250 kHz": {
+    "explained": 0.46032144235858874,
+    "size_physics": 0.379911308566103,
+    "size_artificial": 0.3325720540562949
+   },
+   "300 kHz": {
+    "explained": 0.3609815211762525,
+    "size_physics": 0.380333134034022,
+    "size_artificial": 0.31960120827899285
+   },
+   "first_echo_time_difference_us": {
+    "median": 1.0999908447265625,
+    "middle_half": [
+     -0.4000072479248047,
+     75.44999694824219
+    ]
+   }
+  }
+ },
+ "edge_factor": {
+  "S0": 0.5123021178280511,
+  "A0": 0.9983178064955839
+ },
+ "defect_strength": {
+  "S0": 0.7501342660773358,
+  "A0": 0.786996996660147
+ },
+ "note": "explained = 1 - squared error / squared signal; 1 is perfect, 0 is no better than silence",
+ "healthy_first_arrival_difference_us": {
+  "median": 0.0,
+  "middle_half": [
+   -1.5499935150146484,
+   43.349998474121094
+  ]
+ }
+}
