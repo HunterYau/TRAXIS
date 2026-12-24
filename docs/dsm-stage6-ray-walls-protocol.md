@@ -1929,3 +1929,58 @@ Reciprocity between transmitters, 0–400 µs: fast median 0.7 %, worst 1.6 %; r
 **What limits it now:** fits of patches with their own mesh (182 of 442 CPU-s) and the converting chains (155). If every defect patch used
 the plain mesh, the plate would take about 0.09 CPU-h (estimated). An H100 port is not needed for the target.
 Two-defect plate: about 0.35–0.4 CPU-h (estimated: four wall operators, twice the fits), first bounce, not measured.
+
+# Full later-bounce build and final holdout (user approval of 2026-12-23)
+
+**The four missed checks stay misses. Their limits are not changed.**
+| check | limit | result | status |
+|---|---|---|---|
+| A1, spot B: every row improves or worsens ≤ 0.5 %, and worst and median fall with bounce 2 | worst must fall | worst 2.21 → 2.28 % | **miss** |
+| A2, S1 150 kHz band: timing, size and shape match at P3, P5 and P7 | all three receivers | P5 correlation 0.76 (limit 0.85) | **miss** |
+| B, fast version against its reference, P1 | ≤ 0.5 % in every row | S1 0.51 %, spot B 0.71 % | **miss** |
+| C1, translated field on the other rim, margin 4 | ≤ 0.5 % at every point | 0.57 % at one of 14 | **miss** |
+
+## C2 registration (written before any result of this step; case (d) not opened)
+**Method L2** (module `examples/dsm_full_method.py`; engine: Part B fast version, 160 nodes, drop 1e-3, late chains cut at 415 µs).
+For one recess it is method L exactly.
+
+    dress(y):  solve a = y + G s6 T s6 a over the recesses;  return T y + T w6 (a − y)     (one recess: T y)
+    b_0 = dress(inc);  a_1 = M w b_0
+    a_(j+1) = M s dress(Π s a_j);  bounce j is received through dress(w a_j)
+
+- w, s = √w: wall masks, margin 4, roll 3 (frozen e). w6, s6: interaction masks, **margin 6**, roll 3, with the table cleaned by rule
+  C1c. Margin 6 was chosen from the internal check only (0.57 → 0.09 %).
+- Direct parts are paired early / late as before. M connects every pair of recesses.
+- Π: keep −40 … 420 µs, 20 µs tapers.
+
+**Rule for the number of bounces (same at every position and case).** c_j = largest change that bounce j makes to any signal (all
+receivers, bursts 100–300 kHz, 0–400 µs), as a fraction of the method's own total up to bounce j. Stop at the first j ≥ 2 with
+c_(j−1) < 0.5 % and c_j < 0.5 %; all bounces up to j are kept. The rule never uses a direct run. The rest is bounded by travel time: a
+bounce whose earliest arrival is after 400 µs cannot change the signals, so the series always ends.
+*Early stop:* the agreed rule also allows stopping where fewer bounces already give training grade. That needs a direct run, so it can't be a rule for
+new positions. The first J that meets training grade at S1 is reported, and the rule above is what gets frozen.
+
+**Checks before the freeze**
+1. Interaction, margin 6: spectral radius < 1 at every bin; iteration equals the direct solve to 1e-6; margin 8 against 6 ≤ 5e-3; translated
+   field ≤ 5e-3 at all 14 points.
+2. Reduction: `dress` for one recess and bounces 1–3 at S1 in the 150 kHz band against the dense matrices of Part A, ≤ 5e-3 of the total.
+3. Cross pairs S1→S3 and S3→S1 of the fast walls were never checked. At seven bins against `first_bounce_gen` for unit-size random
+   columns, scattered by the table, with all chains and no interpolation: A0 ≤ 1e-2 and total ≤ 5e-2 (the reference's own grid
+   error was 1–2 % of the converting part).
+4. Π at S1: each edge moved on its own (end 410, 440, 520 µs; start −20, −80 µs; tapers 10, 40 µs). The total signal changes by
+   **< 0.2 %** in every row.
+5. For each bounce: wraparound (with against without Π, and end 420 against 520 µs) and causality (content more than 10 µs before the earliest
+   possible arrival ≤ 5e-3 of the total).
+
+**P5.** Residual per slice and burst after the final bounce, against arrival times and sizes of possible causes. Nothing is tuned to it.
+
+## C3 registration: the one-time comparison
+- Everything is committed first; the commit id is written into the result file. The program refuses a second run.
+- Method signals of all cases are computed and saved before any direct record is opened.
+- Cases: **(d)** S1 + S3 from P1 and **(d) − (b)** (true holdouts), **(c)** S2 from P1 and **spot B from P2** (regressions; both were
+  compared before with the first bounce only). (b) is repeated from step C2 for the difference.
+- Verdicts as in Part E: 1 % test (envelope ≤ 1 %, phase ≤ 0.005 periods in every counted row) and training grade (envelope ≤ 5 %,
+  phase ≤ 0.01 periods), 0–400 µs. Counted rows as before. For (d) − (b) each case uses its own number of bounces.
+- Failures are reported, with where the error starts. No change follows from them.
+- Known omissions: near fields between the recesses (estimate 1e-4 at the burst centres, up to 3e-2 at 24 and 450 kHz), recess → PZT → recess
+  returns, corner diffraction.
