@@ -18,7 +18,7 @@ from .signals import Maker, load_fit
 
 LABEL = 'ARTIFICIAL - NOT REALISTIC'; SEED = 20261223
 # healthy, 1, 2, 3 defects, and how many of the 1-defect plates come as hard pairs (same place, same volume or same echo strength, other size and depth)
-SPLITS = dict(train=(30, 90, 90, 90, 30), validation=(4, 12, 12, 12, 6), test=(6, 18, 18, 18, 8), pick_train=(10, 30, 30, 30, 8), pick_validation=(4, 9, 9, 8, 2), pick_test=(6, 18, 18, 18, 6))
+SPLITS = dict(train=(30, 90, 90, 90, 30), validation=(4, 12, 12, 12, 6), test=(6, 18, 18, 18, 8), pick_train=(10, 30, 30, 30, 8), pick_validation=(4, 9, 9, 8, 2), pick_test=(6, 18, 18, 18, 6), stress=(2, 6, 6, 6, 0))
 WORLD = dict(noise=.02, noise_range=(.7, 1.4), gain_sd=.05, drift_sd=.005, edge_mm=30., sensor_mm=26.5, gap_mm=5., diameter=(10., 40.), depth=(.5, 2.))
 HALF = lambda x: x.to(torch.float16)
 
@@ -133,7 +133,7 @@ def all_splits():
         for i, d in enumerate(P.defects):
             if len(d) == 1: seen.append((float(d[0, 2]), float(d[0, 3]), float(P.D[i].float().square().mean().sqrt())))
         seen = np.array(seen); lim = [(10, 20), (20, 30), (30, 40)]; ratio = {f'{a}-{b} mm, {"shallow" if z < 1 else "deep"} ({z}-{z+.75} mm)': round(float(np.median(q)), 4) for a, b in lim for z in (.5, 1.25) for q in [seen[(seen[:, 0] >= a) & (seen[:, 0] < b) & (seen[:, 1] >= z) & (seen[:, 1] < z+.75), 2]] if len(q)}
-        save_json(RESULTS/'artificial_plates.json', dict(label=LABEL, seed=SEED, splits=SPLITS, world=WORLD, plates=check_layouts(), change_size_relative_to_healthy_signal=ratio, noise_relative_to_healthy_signal=WORLD['noise'], ids={s: Plates(s, 'cpu').ids for s in ('train', 'validation', 'test', 'pick_train', 'pick_validation', 'pick_test')})); print(json.dumps(ratio, indent=1))
+        save_json(RESULTS/'artificial_plates.json', dict(label=LABEL, seed=SEED, splits=SPLITS, world=WORLD, plates=check_layouts(), change_size_relative_to_healthy_signal=ratio, noise_relative_to_healthy_signal=WORLD['noise'], ids={s: Plates(s, 'cpu').ids for s in SPLITS})); print(json.dumps(ratio, indent=1))
 
 
 if __name__ == '__main__': main(all_splits)

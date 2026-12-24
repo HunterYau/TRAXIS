@@ -21,8 +21,8 @@ from .connect import Judge, Linked, RealScans, encode_plates, load_models, start
 from .plates import SYMMETRY, WORLD, Plates, fit_scales, truth_maps, turn
 
 # temporal_bins: the encoder turns 2,000 points into 63 frames of 6.4 us. The original 8 bins of 50 us would blur away 75 mm of path.
-MODEL = dict(output_size=128, width=32, embedding=128, heads=8, dropout=.1, temporal_bins=63, spatial_grid=16)
-TRAIN = dict(steps=20000, batch=48, max_recordings=1200, lr=1e-3, warmup=.05, weight_decay=1e-2, hide_healthy=.15, senders=dict(all=.4, few=.2, P1=.2, P1P2=.2), most=70, rotations=True, validate_every=1000)
+MODEL = dict(output_size=128, width=32, embedding=256, heads=8, dropout=.1, temporal_bins=63, spatial_grid=16)
+TRAIN = dict(steps=45000, batch=48, max_recordings=1200, lr=1e-3, warmup=.05, weight_decay=1e-2, hide_healthy=.15, senders=dict(all=.4, few=.2, P1=.2, P1P2=.2), most=70, rotations=True, validate_every=1500)
 LOSS = LossOptions('gaussian_focal', 4., 'unbalanced', False); OPTIONS = {'all': np.ones(280, bool), 'P1': OPT.tx == 0, 'P1P2': OPT.tx <= 1}
 COUNTS = (1, 3, 5, 10, 20, 35, 70)
 

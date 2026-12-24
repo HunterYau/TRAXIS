@@ -19,6 +19,7 @@ import numpy as np
 import torch
 
 from adaptive_ai import selector as S
+from adaptive_ai.adapter import check_unseen
 from adaptive_ai.compare import interval, summarize
 from adaptive_ai.methods import FixedList, Random, Rule, unsure
 from adaptive_ai.options import subset_for_real_models
@@ -57,8 +58,7 @@ def change_level(link):
 
 def check_new(link, P):
     """Refuses plates the reconstruction models were trained or selected on, by name and by layout."""
-    used = {i for p in link.provenance for k in ('training_groups', 'validation_groups', 'training_geometry_ids', 'validation_geometry_ids') for i in p.get(k, [])}; bad = used & set(P.ids)
-    if bad: raise ValueError(f'the reconstruction models already know {sorted(bad)[:3]}')
+    check_unseen([(i, i) for i in P.ids], link.provenance, P.split)
     old = {json.dumps(np.round(d, 2).tolist()) for s in ('train', 'validation') for d in Plates(s, 'cpu').defects if len(d)}
     if any(json.dumps(np.round(d, 2).tolist()) in old for d in P.defects if len(d)): raise ValueError('same layout as a reconstruction plate')
 
@@ -193,7 +193,7 @@ def fit(name, seed, settings=None):
                 else: bad += 1
             hist.append(row)
             if bad >= c['patience']: break
-        net.load_state_dict(best[1]); meta = dict(name=name, seed=seed, settings=c, sample_points=n, training_plates=sorted(set(plates)), selection_plates=[V.ids[i] for i in idx], models_hash=link.source, before_training=first, best_validation=best[0], seconds=g.elapsed(), made=now()); S.save(path, [net], sc, limits, meta); save_json(RESULTS/f'selector_{name}.json', clean(dict(meta, history=hist)))
+        net.load_state_dict(best[1]); meta = dict(name=name, seed=seed, settings=c, sample_points=n, training_plates=sorted(set(plates)), selection_plates=[V.ids[i] for i in idx], early_stopping_plates=[V.ids[i] for i in idx], models_hash=link.source, before_training=first, best_validation=best[0], seconds=g.elapsed(), made=now()); S.save(path, [net], sc, limits, meta); save_json(RESULTS/f'selector_{name}.json', clean(dict(meta, history=hist)))
 
 
 # ---------------------------------------------------------------- comparison
