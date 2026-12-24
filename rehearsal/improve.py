@@ -7,6 +7,8 @@
   python -B -m rehearsal.improve profile                seconds per training step of every design
   python -B -m rehearsal.improve fit --name x --design maps --steps 9000 [--speeds] [--seed 0] [--set width=48] [--train lr=3e-4]
   python -B -m rehearsal.improve check --names a b      validation plates, normal and with changed wave speeds
+  python -B -m rehearsal.improve timing --names a b     the timing test on what every trained design hands over to its map part
+  python -B -m rehearsal.improve compare --names a b    which design is best (after check)
   python -B -m rehearsal.improve freeze --names new_a   writes down the final version and the plan for the last test
   python -B -m rehearsal.improve final                  the one test on 60 new plates, beside the current models"""
 import argparse
@@ -33,7 +35,7 @@ from .recon import MODEL, TRAIN, Batches, allowed_senders, loss_of, optimizer_fo
 
 HERE = RESULTS/'improve'; STORE = OUT/'improve'; HOURS = 8; NEW = 'improve_test'; FREEZE = HERE/'frozen.json'; STEPS_SLOWER = (.001, .002, .005, .01)
 SPLITS.setdefault(NEW, (6, 18, 18, 18, 8))                  # same mix as the Test 2 plates; made only after the freeze
-DESIGNS = dict(current=dict(model={}, feed={}), fine=dict(model=dict(temporal_stride=16, temporal_bins=125), feed={}), maps=dict(model=dict(physics_mode='both', physics_skip=True), feed=dict(maps=True)),
+DESIGNS = dict(current=dict(model={}, feed={}), arrivals=dict(model=dict(arrival_lookup=True), feed=dict(arrivals=True)), maps=dict(model=dict(physics_mode='both', physics_skip=True), feed=dict(maps=True)),
                accuracy=dict(model=dict(architecture='accuracy', accuracy_version=2, accuracy_width=44, accuracy_embedding=128, heads=4, accuracy_tokens=64, accuracy_local_tokens=128, accuracy_patch=16, accuracy_record_chunk=150, accuracy_checkpoint=True, roi_count=0, physics_mode='both', attention_query_chunk=1344), feed=dict(maps=True, accuracy=True), train=dict(batch=16, max_recordings=400)))     # needs more GPU memory: 16 plates and 400 recordings per step instead of 48 and 1,200
 
 
@@ -47,7 +49,7 @@ class Budget(Guard):
     """Same limits as before, with this work's own 8-hour ledger. reserve = seconds kept for the final test."""
 
     def __init__(self, task, reserve=1500.):
-        super().__init__(task); self.c = dict(self.c, gpu_seconds=HOURS*3600., threads=1, free_ram_mib=2560); self.ledger = HERE/'gpu_ledger.jsonl'; self.reserve = reserve
+        super().__init__(task); self.c = dict(self.c, gpu_seconds=HOURS*3600., threads=1, free_ram_mib=2000); self.ledger = HERE/'gpu_ledger.jsonl'; self.reserve = reserve
 
     def check(self, force=False):
         if self.device == 'cuda' and torch.cuda.memory_reserved() > 4.3*2**30: torch.cuda.empty_cache()      # give unused, scattered memory back
@@ -102,8 +104,7 @@ class SpeedBatches(Batches):
             new = torch.where(r(use)[:, None], self.slower[r(who), r(j), u].float(), H+P.D[r(who), u].float()); raw, base = P.volts(G[:, None]*new+n[:, 0], src), P.volts((G*h)[:, None]*H+n[:, 1], src); near = torch.where(use, self.changes[who, j], 0.)
         o = pick.flatten(); x, di = self.feed.signals(raw, base, o, b, near); has = torch.rand(b, device=d, generator=gen) >= c['hide_healthy']; x = x.reshape(b, m, 2, T); x[:, :, 1] *= has[:, None, None]; mask = torch.ones(b, m, dtype=torch.bool, device=d)
         obs = dict(signals=x, context=self.link.ctx[has.long()[:, None], pick], observed=mask, thickness_mm=torch.full((b,), 3.175, device=d))
-        if self.feed.maps: obs['physics_maps'] = self.feed.physics(x, di.reshape(b, m), pick, mask)*has[:, None, None, None]
-        if self.feed.accuracy: obs.update(self.feed.extras(pick, mask))
+        obs.update(self.feed.observe(x, None if di is None else di.reshape(b, m), pick, mask, has, self.feed.slower))
         return obs, turn(self.truth[who], k, flip), m
 
 
@@ -112,7 +113,7 @@ def score_of(t): return float(np.mean([r['score'] for r in t]))
 
 def fit(name, design, seed=0, model=None, settings=None, speeds=False, reserve=1500.):
     """Same plates, noise, senders, loss and checkpoint rule as the current model; only the design and (with speeds) the changed wave speeds differ."""
-    c = {**TRAIN, 'speed_share': .5, 'speeds': speeds, 'design': design, **DESIGNS[design].get('train', {}), 'feed': dict(DESIGNS[design]['feed'], **(dict(lined_up=True) if speeds else {})), **(settings or {})}; mc = ModelConfig(**{**MODEL, **DESIGNS[design]['model'], **(model or {})}); path = STORE/f'models/{name}.pt'; live = path.with_suffix('.live.pt'); best_file = path.with_suffix('.best.pt')
+    c = {**TRAIN, 'speed_share': .5, 'speeds': speeds, 'design': design, **DESIGNS[design].get('train', {}), 'feed': dict(DESIGNS[design]['feed'], lined_up=True), **(settings or {})}; mc = ModelConfig(**{**MODEL, **DESIGNS[design]['model'], **(model or {})}); path = STORE/f'models/{name}.pt'; live = path.with_suffix('.live.pt'); best_file = path.with_suffix('.best.pt')
     if path.exists(): print(name, 'already trained'); return
     with Budget(f'fit {name}', reserve) as g:
         P, V = Plates('train'), Plates('validation'); assert not set(P.ids) & set(V.ids); scale = shared_scale(None); torch.manual_seed(seed_of('model', seed)); net = build_model(mc).cuda(); initialize_center_bias(net); start = start_map(P.defects); link = Linked([net], scale, start) if mc.physics_mode == 'none' else bare(start=start); feed = Feed(link, **c['feed'])
@@ -144,13 +145,12 @@ def fit(name, design, seed=0, model=None, settings=None, speeds=False, reserve=1
 
 def profile():
     with Budget('profile designs') as g:
-        P = Plates('train'); truth = torch.stack([truth_maps(d) for d in P.defects]); out = {}
+        P = Plates('train'); truth = torch.stack([truth_maps(d) for d in P.defects]); out = {}; changed = speeds_of('train'); give_back_memory()
         for name, D in DESIGNS.items():
-            torch.cuda.empty_cache(); torch.cuda.reset_peak_memory_stats(); net = build_model(ModelConfig(**{**MODEL, **D['model']})).cuda(); initialize_center_bias(net); feed = Feed(bare(), **D['feed']); B = SpeedBatches(P, feed, dict(TRAIN, **D.get('train', {})), truth); opt, _ = optimizer_for(net, TRAIN); rng = np.random.default_rng(0); gen = torch.Generator('cuda').manual_seed(0); net.train(); ts = []
+            torch.cuda.empty_cache(); torch.cuda.reset_peak_memory_stats(); net = build_model(ModelConfig(**{**MODEL, **D['model']})).cuda(); initialize_center_bias(net); feed = Feed(bare(), **D['feed'], lined_up=True); B = SpeedBatches(P, feed, dict(TRAIN, speed_share=.5, **D.get('train', {})), truth, changed); opt, _ = optimizer_for(net, TRAIN); rng = np.random.default_rng(0); gen = torch.Generator('cuda').manual_seed(0); net.train(); ts = []
             for i in range(60): g.check(force=True); torch.cuda.synchronize(); t = time.perf_counter(); obs, maps, _ = B(rng, gen); L, _ = loss_of(net, obs, maps); opt.zero_grad(); L.backward(); opt.step(); torch.cuda.synchronize(); ts.append(time.perf_counter()-t)
             out[name] = dict(ms_per_step=float(np.mean(ts[10:])*1e3), slowest_ms=float(max(ts[10:])*1e3), peak_mib=torch.cuda.max_memory_allocated()/2**20, weights=sum(p.numel() for p in net.parameters())); print(name, clean(out[name]), flush=True); del net, opt, B, feed, L, obs, maps
         save_json(HERE/'profile.json', clean(out))
-        B2 = SpeedBatches(P, Feed(bare(), maps=True, lined_up=True), dict(TRAIN, speed_share=.5), truth, speeds_of('train')); rng = np.random.default_rng(0); gen = torch.Generator('cuda').manual_seed(0); torch.cuda.synchronize(); t = time.perf_counter(); [B2(rng, gen) for _ in range(40)]; torch.cuda.synchronize(); print('making a batch with maps and lining up:', round((time.perf_counter()-t)/40*1e3), 'ms; peak', round(torch.cuda.max_memory_allocated()/2**20), 'MiB')
 
 
 # ---------------------------------------------------------------- checks
@@ -172,7 +172,7 @@ def check(names, together=False):
     with Budget('check '+' '.join(names)) as g:
         V = Plates('validation'); VS = speeds_of('validation')[1]
         for group in [names] if together else [[n] for n in names]:
-            models, link, f, prov = load(group); out = dict(made=now(), models=group, plates='40 ARTIFICIAL validation plates', feed=f, normal=table(judge(models, Feed(link, **f), V, (3, 10, 35, 70), repeats=3, guard=g)), variants={})
+            models, link, f, prov = load(group); out = dict(made=now(), models=group, plates='40 ARTIFICIAL validation plates', feed=f, variants={}); rows = judge(models, Feed(link, **f), V, (3, 10, 35, 70), repeats=3, guard=g); out['normal'] = table(rows); (STORE/f"check_rows_{'+'.join(group)}.jsonl").write_text('\n'.join(json.dumps(clean(r)) for r in rows))
             kinds = {'as trained': {}} if f.get('lined_up') else {'as trained': {}, 'healthy recordings lined up first': dict(lined_up=True)}
             for k, extra in kinds.items(): F = Feed(link, **{**f, **extra}); out['variants'][k] = dict(no_change=table(judge(models, F, V, (10, 35), ('all',), guard=g)), **speed_table(models, F, V, VS, g)); print(group, k, {s: [round(r['score'], 3) for r in t] for s, t in out['variants'][k].items()}, flush=True)
             out['validation_score'] = score_of(out['normal']); save_json(HERE/f"check_{'+'.join(group)}.json", clean(out)); print(group, 'score', round(out['validation_score'], 3), json.dumps(brief([r for r in out['normal'] if r['count'] in (10, 35)])), flush=True)
@@ -213,34 +213,75 @@ def why():
         far = lambda w: float(np.hypot(*(OPT.sensors-np.array(w[1:3])).T).min()); out['m0_on_its_training_plates_35_recordings'] = dict(by_strength_over_noise=groups(lambda w: w[5], [0, 1, 2, 4, 8, 100]), by_strength_relative_to_strongest_defect_on_the_plate=groups(lambda w: w[5]/rel[w[0]], [0, .25, .5, .75, .9999, 1.1]), by_number_of_defects=groups(lambda w: many[w[0]], [1, 2, 3, 4]), by_diameter_mm=groups(lambda w: w[3], [10, 20, 30, 40.1]), by_depth_mm=groups(lambda w: w[4], [.5, 1, 1.5, 2.1]), by_distance_to_nearest_sensor_mm=groups(far, [0, 60, 100, 150, 400])); save_json(HERE/'why.json', clean(out)); print(json.dumps(clean(out['m0_on_its_training_plates_35_recordings']), indent=1))
 
 
+def echoes_in(P, gen):
+    """Healthy recordings with one or two added weak echoes of known arrival time: volts, healthy volts, option numbers, times (us)."""
+    def batch(n, echoes):
+        o = torch.randint(0, 280, (n,), device='cuda', generator=gen); f = P.freq[o]; t = torch.rand(n, echoes, device='cuda', generator=gen)*220+60; a = torch.rand(n, echoes, device='cuda', generator=gen)*.15+.05
+        x = (torch.arange(T, device='cuda')*.2)[None, None]-t[..., None]; hz = torch.tensor(KHZ, device='cuda')[f][:, None, None]*1e-3; d = 5/hz; w = torch.where((x >= 0) & (x <= d), torch.sin(torch.pi*x/d)**2*torch.sin(2*torch.pi*hz*x), 0.); n2 = P.noise((n, 2), gen)*WORLD['noise']; H = P.H[P.und[o]]; return P.volts(H+(w*a[..., None]).sum(1)+n2[:, 0], o), P.volts(H+n2[:, 1], o), o, t
+    return batch
+
+
+def study(features, batch, link, g, train=(), echoes=1, steps=2500):
+    """A small network learns to read the echo times from `features`. Its error on new recordings shows how much timing detail is left there."""
+    def take(n): raw, base, o, t = batch(n, echoes); return link.inputs(raw, base, o), t.sort(1).values, link.ctx[1, o, 4:5]
+    with torch.no_grad(): size = features(take(4)[0]).shape[1]
+    body = torch.nn.Sequential(torch.nn.LayerNorm(size+1), torch.nn.Linear(size+1, 512), torch.nn.GELU(), torch.nn.Linear(512, 512), torch.nn.GELU()).cuda(); head = torch.nn.Linear(512, echoes).cuda(); ps = [*body.parameters(), *head.parameters(), *train]; opt = torch.optim.AdamW(ps, 1e-3); sch = torch.optim.lr_scheduler.OneCycleLR(opt, 1e-3, steps)
+    def read(x, f):
+        with torch.set_grad_enabled(bool(train) and torch.is_grad_enabled()): z = features(x)
+        return head(body(torch.cat([z, f], 1)))*110+170
+    for _ in range(steps): x, t, f = take(512); L = torch.nn.functional.smooth_l1_loss(read(x, f), t, beta=2.); opt.zero_grad(); L.backward(); opt.step(); sch.step(); g.check()
+    with torch.no_grad(): e = torch.cat([(read(x, f)-t).abs().flatten() for x, t, f in [take(512) for _ in range(8)]])
+    return dict(median_error_us=float(e.median()), worst_tenth_us=float(e.quantile(.9)), median_error_as_path_mm=float(e.median())*3.)
+
+
+class Early(torch.nn.Module):
+    def __init__(s, net, k): super().__init__(); s.net = net[:k]
+    def forward(s, x): return s.net(x).flatten(1)
+
+
 def probe():
     """One echo of known arrival time is added to healthy recordings. A small network reads the time back, from different places inside the model.
 
     If the time can be read well before the squeeze to one list of 256 numbers but not after it, detail is lost there."""
-    from plate_recordings.core import burst
     with Budget('timing probe') as g:
-        P = Plates('train', data=None); models, link, _, _ = load(['m0']); m = models[0]; gen = torch.Generator('cuda').manual_seed(5); long = np.arange(T)*DT; out = {}
-        def batch(n, echoes):
-            o = torch.randint(0, 280, (n,), device='cuda', generator=gen); f = P.freq[o]; t = torch.rand(n, echoes, device='cuda', generator=gen)*220+60; a = torch.rand(n, echoes, device='cuda', generator=gen)*.15+.05
-            x = (torch.arange(T, device='cuda')*.2)[None, None]-t[..., None]; hz = torch.tensor(KHZ, device='cuda')[f][:, None, None]*1e-3; d = 5/hz; w = torch.where((x >= 0) & (x <= d), torch.sin(torch.pi*x/d)**2*torch.sin(2*torch.pi*hz*x), 0.); n2 = P.noise((n, 2), gen)*WORLD['noise']; H = P.H[P.und[o]]; return link.inputs(P.volts(H+(w*a[..., None]).sum(1)+n2[:, 0], o), P.volts(H+n2[:, 1], o), o), t, link.ctx[1, o, 4:5]
-        class Early(torch.nn.Module):
-            def __init__(s, net, k): super().__init__(); s.net = net[:k]
-            def forward(s, x): return s.net(x).flatten(1)
-        torch.manual_seed(1); fresh = {f'untrained, steps of {q*.2:.1f} us': build_model(ModelConfig(**{**MODEL, **k})).cuda().eval() for q, k in ((32, {}), (16, dict(temporal_stride=16, temporal_bins=125)))}
-        places = {'the final list of 256 numbers (current model)': lambda x: m.encoder(x), 'just before it: 63 time steps of 6.4 us (current model)': Early(m.encoder.temporal, 4)}; net_ok = lambda a: torch.nn.Sequential(torch.nn.LayerNorm(a), torch.nn.Linear(a, 512), torch.nn.GELU(), torch.nn.Linear(512, 512), torch.nn.GELU())
-        def study(name, features, train=(), echoes=1, steps=2500):
-            with torch.no_grad(): size = features(batch(4, echoes)[0]).shape[1]
-            body = net_ok(size+1).cuda(); head = torch.nn.Linear(512, 1+(echoes > 1)).cuda(); ps = [*body.parameters(), *head.parameters(), *train]; opt = torch.optim.AdamW(ps, 1e-3); sch = torch.optim.lr_scheduler.OneCycleLR(opt, 1e-3, steps)
-            def read(x, f):
-                with torch.set_grad_enabled(bool(train) and torch.is_grad_enabled()): z = features(x)
-                return head(body(torch.cat([z, f], 1)))*110+170
-            for _ in range(steps): x, t, f = batch(512, echoes); t = t.sort(1).values; L = torch.nn.functional.smooth_l1_loss(read(x, f), t, beta=2.); opt.zero_grad(); L.backward(); opt.step(); sch.step(); g.check()
-            with torch.no_grad(): e = torch.cat([(read(x, f)-t.sort(1).values).abs().flatten() for x, t, f in [batch(512, echoes) for _ in range(8)]])
-            out[f'{name} | {echoes} echo{"es" if echoes > 1 else ""}'] = dict(median_error_us=float(e.median()), worst_tenth_us=float(e.quantile(.9)), median_error_as_path_mm=float(e.median())*3.); print(name, echoes, clean(out[f'{name} | {echoes} echo{"es" if echoes > 1 else ""}']), flush=True)
+        P = Plates('train', data=None); models, link, _, _ = load(['m0']); m = models[0]; batch = echoes_in(P, torch.Generator('cuda').manual_seed(5)); out = {}; torch.manual_seed(1); fresh = {f'trained only for reading times, final list, steps of {q*.2:.1f} us': ModelConfig(**{**MODEL, **k}) for q, k in ((32, {}), (16, dict(temporal_stride=16, temporal_bins=125)))}
+        places = {'the final list of 256 numbers (current model)': lambda x: m.encoder(x), 'just before it: 63 time steps of 6.4 us (current model)': Early(m.encoder.temporal, 4)}
+        def note(name, echoes, r): out[f'{name} | {echoes} echo{"es" if echoes > 1 else ""}'] = r; print(name, echoes, clean(r), flush=True)
         for echoes in (1, 2):
-            for name, f in places.items(): study(name, f, echoes=echoes)
-            for name, q in fresh.items(): e = build_model(q.config).cuda().encoder; study(name.replace('untrained', 'trained only for reading times, final list')+'', e, tuple(e.parameters()), echoes)
+            for name, f in places.items(): note(name, echoes, study(f, batch, link, g, echoes=echoes))
+            for name, q in fresh.items(): e = build_model(q).cuda().encoder; note(name, echoes, study(e, batch, link, g, tuple(e.parameters()), echoes))
         save_json(HERE/'probe.json', clean(dict(task='read the arrival time of 1 or 2 weak echoes (5-20% of the healthy signal) in noise', path='1 us is about 3 mm of path for the slower wave type', results=out)))
+
+
+def handed_over(m):
+    """What the part of the model that makes the map gets from every recording."""
+    c = m.config; q = {}
+    if c.architecture == 'accuracy': q['64 time steps'] = lambda x: m.encoder(x)[0].flatten(1); return q
+    q['list of 256 numbers'] = lambda x: m.encoder(x)
+    if c.arrival_lookup: q['time steps used for the lookup'] = lambda x: m.arrivals.steps(m.encoder.temporal[0](x)).flatten(1)
+    return q
+
+
+def timing(names):
+    """The timing test for trained models, on what each design hands over to its map part. Same echoes and same reading network for all."""
+    with Budget('timing test '+' '.join(names)) as g:
+        P = Plates('train', data=None); f = HERE/'timing.json'; out = json.loads(f.read_text()) if f.exists() else {}
+        for n in names:
+            models, link, _, _ = load([n]); out[n] = {}
+            for place, q in handed_over(models[0]).items():
+                for echoes in (1, 2): torch.manual_seed(1); r = study(q, echoes_in(P, torch.Generator('cuda').manual_seed(5)), link, g, echoes=echoes); out[n][f'{place} | {echoes} echo{"es" if echoes > 1 else ""}'] = r; print(n, '|', place, echoes, clean(r), flush=True)
+            save_json(f, clean(out))
+
+
+def compare(names):
+    """Which design is best on validation plates? Rule, fixed before the results: highest map score. Designs whose paired 95% interval against the best one includes 0
+    are "about equally good"; among them the one with most defects found within 3 mm wins."""
+    R = {n: [json.loads(l) for l in (STORE/f'check_rows_{n}.jsonl').read_text().splitlines()] for n in names}; R = {n: [r for r in v if r['defects']] for n, v in R.items()}; out = {}
+    def per(rows, f): by = {}; [by.setdefault(r['plate'], []).append(f(r)) for r in rows]; return {p: float(np.mean(v)) for p, v in by.items()}
+    score = {n: per(v, lambda r: float(combine(CFG, np.array(r['errors'])))) for n, v in R.items()}; far = lambda m: float(np.hypot(m['found'][0]-m['true'][0], m['found'][1]-m['true'][1])); best = max(names, key=lambda n: np.mean(list(score[n].values())))
+    key = lambda r, m: (r['plate'], r['senders'], r['repeat'], r['count'], *np.round(m['true'], 3)); found = {n: {key(r, m): far(m) for r in v for m in r['matched']} for n, v in R.items()}; common = set.intersection(*[set(v) for v in found.values()])
+    for n in names: total = sum(r['defects'] for r in R[n]); d = list(found[n].values()); out[n] = dict(score=float(np.mean(list(score[n].values()))), minus_best=interval([score[n][p]-score[best][p] for p in sorted(score[n])]) if n != best else None, found_share=len(d)/total, found_within_3_mm=sum(v <= 3 for v in d)/total, median_centre_error_mm=float(np.median(d)) if d else None, median_centre_error_same_defects_mm=float(np.median([found[n][k] for k in common])) if common else None)
+    save_json(HERE/f"compare_{'+'.join(names)}.json", clean(dict(rule=compare.__doc__, best_score=best, defects_found_by_all=len(common), designs=out))); print('best score:', best); [print(n, clean(v), flush=True) for n, v in out.items()]
 
 
 # ---------------------------------------------------------------- the last test
@@ -279,5 +320,5 @@ def final():
 
 
 if __name__ == '__main__':
-    a = argparse.ArgumentParser(); a.add_argument('step', choices=('plates', 'why', 'probe', 'lineup', 'profile', 'fit', 'check', 'freeze', 'final')); a.add_argument('--name'); a.add_argument('--names', nargs='+'); a.add_argument('--design', choices=tuple(DESIGNS)); a.add_argument('--steps', type=int); a.add_argument('--seed', type=int, default=0); a.add_argument('--speeds', action='store_true'); a.add_argument('--together', action='store_true'); a.add_argument('--set', nargs='*', default=[]); a.add_argument('--train', nargs='*', default=[]); v = a.parse_args(); kv = lambda x: {k: json.loads(w) for k, w in (i.split('=') for i in x)}
-    main({'plates': make_plates, 'why': why, 'probe': probe, 'lineup': lineup, 'profile': profile, 'fit': lambda: fit(v.name, v.design, v.seed, kv(v.set), {**kv(v.train), **({'steps': v.steps} if v.steps else {})}, v.speeds), 'check': lambda: check(v.names, v.together), 'freeze': lambda: freeze(v.names), 'final': final}[v.step])
+    a = argparse.ArgumentParser(); a.add_argument('step', choices=('plates', 'why', 'probe', 'lineup', 'profile', 'fit', 'check', 'timing', 'compare', 'freeze', 'final')); a.add_argument('--name'); a.add_argument('--names', nargs='+'); a.add_argument('--design', choices=tuple(DESIGNS)); a.add_argument('--steps', type=int); a.add_argument('--seed', type=int, default=0); a.add_argument('--speeds', action='store_true'); a.add_argument('--together', action='store_true'); a.add_argument('--set', nargs='*', default=[]); a.add_argument('--train', nargs='*', default=[]); v = a.parse_args(); kv = lambda x: {k: json.loads(w) for k, w in (i.split('=') for i in x)}
+    main({'plates': make_plates, 'why': why, 'probe': probe, 'lineup': lineup, 'profile': profile, 'fit': lambda: fit(v.name, v.design, v.seed, kv(v.set), {**kv(v.train), **({'steps': v.steps} if v.steps else {})}, v.speeds), 'check': lambda: check(v.names, v.together), 'timing': lambda: timing(v.names), 'compare': lambda: compare(v.names), 'freeze': lambda: freeze(v.names), 'final': final}[v.step])

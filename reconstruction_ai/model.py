@@ -26,6 +26,8 @@ class ModelConfig:
     physics_mode: str = "none"
     physics_missing: str = "error"
     physics_skip: bool = False
+    arrival_lookup: bool = False
+    arrival_grid: int = 64
     accuracy_width: int = 44
     accuracy_embedding: int = 128
     accuracy_tokens: int = 64
@@ -67,6 +69,8 @@ class ModelConfig:
             raise ValueError("temporal_stride (samples per time step inside the encoder) must be 8, 16 or 32")
         if self.physics_skip and (self.physics_mode=="none" or self.architecture!="baseline"):
             raise ValueError("physics_skip needs physics maps and the baseline architecture")
+        if self.arrival_lookup and (self.architecture!="baseline" or self.arrival_grid not in (32,64,128) or self.arrival_grid>self.output_size):
+            raise ValueError("arrival_lookup needs the baseline architecture and a grid of 32, 64 or 128 cells")
         if self.spatial_grid not in (8,16,32) or self.spatial_grid > self.output_size:
             raise ValueError("spatial grid must be 8,16,32 and no larger than output")
         if any(type(v) is not int or not 0 <= v <= 4 for v in (self.decoder_blocks,self.task_blocks)):
@@ -108,7 +112,10 @@ class WaveEncoder(nn.Module):
     def forward(self, wave):
         # Explicit amplitude bypass: normalization in the residual blocks must
         # not erase size/depth evidence. Fixed training-domain RMS only upstream.
-        return self.temporal(wave) + self.amplitude(torch.log1p(wave.square().mean(-1).clamp_min(1e-12).sqrt()))
+        return self.finish(wave, self.temporal[0](wave))
+
+    def finish(self, wave, first):
+        return self.temporal[1:](first) + self.amplitude(torch.log1p(wave.square().mean(-1).clamp_min(1e-12).sqrt()))
 
 
 class Residual2D(nn.Module):
@@ -163,11 +170,15 @@ class Reconstructor(nn.Module):
         if config.physics_mode != "none":
             self.physics_encoder = nn.Sequential(nn.Conv2d(4,w,3,padding=1),nn.GELU(),
                                                  nn.AdaptiveAvgPool2d((n,n)),nn.Conv2d(w,w*4,1))
+        sizes = [n*2**(i+1) for i in range(int(math.log2(config.output_size//n)))]
+        widths = [b.main[0].out_channels for b in self.decoder if isinstance(b, Residual2D)][:len(sizes)]
+        if config.arrival_lookup:
+            from .arrivals import ArrivalLookup
+            self.arrivals = ArrivalLookup(w, w, e, grid=config.arrival_grid)
+            self.arrival_levels = nn.ModuleList([nn.Conv2d(w, c, 1) for c in (w*4, *widths)])
         if config.physics_skip:
             # The path above averages the maps down to spatial_grid cells. Here every decoder
             # level also gets them at its own resolution, up to the output grid.
-            sizes = [n*2**(i+1) for i in range(int(math.log2(config.output_size//n)))]
-            widths = [b.main[0].out_channels for b in self.decoder if isinstance(b, Residual2D)][:len(sizes)]
             self.physics_levels = nn.ModuleList([nn.Sequential(nn.Conv2d(4,c,3,padding=1),nn.GELU(),nn.Conv2d(c,c,3,padding=1)) for c in widths])
 
     def forward(self, obs):
@@ -183,7 +194,19 @@ class Reconstructor(nn.Module):
         if not torch.isfinite(x).all() or not torch.isfinite(c).all():
             raise ValueError("acquired data must be finite")
         b, m, _, t = x.shape
-        tokens = self.dropout(self.norm(self.encoder(x.reshape(b*m, 2, t)).reshape(b, m, -1) + self.geometry(c)))
+        if self.config.arrival_lookup:
+            wave = x.reshape(b*m, 2, t)
+            first = self.encoder.temporal[0](wave)
+            encoded = self.encoder.finish(wave, first)
+        else:
+            encoded = self.encoder(x.reshape(b*m, 2, t))
+        tokens = self.dropout(self.norm(encoded.reshape(b, m, -1) + self.geometry(c)))
+        if self.config.arrival_lookup:
+            echo = obs.get("echo_samples")
+            if echo is None or echo.shape[:2] != (b, m) or not torch.isfinite(echo).all():
+                raise ValueError("arrival lookup requires finite S0 and A0 echo positions for every recording")
+            row = mask.flatten().nonzero()[:, 0]
+            found = self.arrivals(first[row], tokens.flatten(0, 1)[row], echo.flatten(0, 1)[row], c.flatten(0, 1)[row], row//m, b)
         tokens = torch.cat([tokens, self.null.expand(b, -1, -1)], 1)
         valid = torch.cat([mask, ~mask.any(1, keepdim=True)], 1)
         q = self.query(self.grid).expand(b, -1, -1)
@@ -199,13 +222,18 @@ class Reconstructor(nn.Module):
             if maps is None or maps.shape != (b,4,self.config.output_size,self.config.output_size) or not torch.isfinite(maps).all():
                 raise ValueError("physics model requires finite acquired-only four-channel maps")
             z = z + self.physics_encoder(maps)
-        if self.config.physics_skip:
+        fit = lambda v, size: (v if size == v.shape[-1] else F.adaptive_avg_pool2d(v, size) if size < v.shape[-1]
+                               else F.interpolate(v, size=size, mode="bilinear", align_corners=False))
+        if self.config.arrival_lookup:
+            z = z + self.arrival_levels[0](fit(found, n))
+        if self.config.physics_skip or self.config.arrival_lookup:
             features, level = z, 0
             for block in self.decoder:
-                if isinstance(block, Residual2D) and level < len(self.physics_levels):
+                if isinstance(block, Residual2D) and level < int(math.log2(self.config.output_size//n)):
                     size = features.shape[-1]
-                    small = maps if size == maps.shape[-1] else F.adaptive_avg_pool2d(maps, size)
-                    features = block(features) + self.physics_levels[level](small)
+                    features = block(features)
+                    if self.config.physics_skip: features = features + self.physics_levels[level](fit(maps, size))
+                    if self.config.arrival_lookup: features = features + self.arrival_levels[level+1](fit(found, size))
                     level += 1
                 else:
                     features = block(features)

@@ -8,7 +8,7 @@ from reconstruction_ai.model import ModelConfig, build_model
 from reconstruction_ai.physics import physics_maps
 from rehearsal.common import DT, KHZ, OPT, T
 from rehearsal.connect import Linked
-from rehearsal.feed import Feed, estimate, line_up, maps_for, ratios
+from rehearsal.feed import Feed, echo_table, estimate, line_up, maps_for, ratios
 from rehearsal.recon import MODEL, loss_of
 
 SCALE = dict(domain='traxis-artificial', observable='voltage_v', rms=1., per_frequency=[dict(frequency_hz=k*1e3, signal_rms=.5+.1*i, change_rms=.05+.02*i) for i, k in enumerate(KHZ)])
@@ -39,7 +39,7 @@ class FeedTests(unittest.TestCase):
         for k in new: torch.testing.assert_close(new[k], old[k], atol=1e-5, rtol=1e-4)
 
     def test_result_depends_only_on_the_chosen_recordings(self):
-        for kind, feed in ((dict(physics_mode='both', physics_skip=True), dict(maps=True)), (dict(architecture='accuracy', accuracy_version=2, accuracy_width=8, accuracy_embedding=16, heads=2, roi_count=0, accuracy_checkpoint=False, physics_mode='both'), dict(maps=True, accuracy=True)), (dict(physics_mode='both', physics_skip=True), dict(maps=True, lined_up=True))):
+        for kind, feed in ((dict(physics_mode='both', physics_skip=True), dict(maps=True)), (dict(architecture='accuracy', accuracy_version=2, accuracy_width=8, accuracy_embedding=16, heads=2, roi_count=0, accuracy_checkpoint=False, physics_mode='both'), dict(maps=True, accuracy=True)), (dict(physics_mode='both', physics_skip=True), dict(maps=True, lined_up=True)), (dict(arrival_lookup=True), dict(arrivals=True, lined_up=True))):
             torch.manual_seed(0); net = build_model(ModelConfig(**{**MODEL, **SMALL, **kind})).cuda().eval(); F = Feed(link(), **feed); raw, base = volts(2); s = [4, 90, 91]; a = maps_for([net], F, raw, base, [s, list(range(20))]); raw2 = raw.roll(9, 1)*3; raw2[s] = raw[s]; b = maps_for([net], F, raw2, base, [s])
             torch.testing.assert_close(a['loss'][:1], b['loss'], atol=1e-5, rtol=1e-3); c = maps_for([net], F, raw, None, [s]); self.assertTrue(torch.isfinite(c['loss']).all())
 
@@ -47,13 +47,26 @@ class FeedTests(unittest.TestCase):
         a, b = ModelConfig(**MODEL), ModelConfig(**MODEL, temporal_stride=32, physics_skip=False); torch.manual_seed(0); A = build_model(a); torch.manual_seed(0); B = build_model(b); self.assertEqual(A.state_dict().keys(), B.state_dict().keys()); self.assertEqual(build_model(ModelConfig(**{**MODEL, 'temporal_stride': 16, 'temporal_bins': 125})).encoder.temporal[:3](torch.zeros(1, 2, T)).shape[-1], 125)
         with self.assertRaises(ValueError): ModelConfig(**MODEL, physics_skip=True)
 
+    def test_echo_positions(self):
+        """Same A0 times as the physics maps, S0 checked by hand, later when waves are slower, and unknown without healthy recordings."""
+        travel, wait = echo_table(128, 'cuda'); F = Feed(link(), maps=True, arrivals=True); torch.testing.assert_close(travel[:, 1], F.path, atol=1e-2, rtol=0); torch.testing.assert_close(wait[:, 1], F.start, atol=1e-3, rtol=0); travel, _ = echo_table(64, 'cpu'); o, cell = 137, 64*10+50; x, y = (50+.5)*500/64, (10+.5)*500/64; a, b = OPT.sensors[OPT.tx[o]], OPT.sensors[OPT.rx[o]]
+        self.assertAlmostEqual(float(travel[o, 0, cell]), (np.hypot(x-a[0], y-a[1])+np.hypot(x-b[0], y-b[1]))/1e3/{100: 5328, 150: 5298, 200: 5253, 250: 5190, 300: 5104}[KHZ[OPT.freq[o]]]/DT, delta=.3)
+        q = torch.tensor([[o], [o]], device='cuda'); m = torch.ones(2, 1, dtype=torch.bool, device='cuda'); s = F.observe(torch.zeros(2, 1, 2, T, device='cuda'), None, q, m, torch.tensor([True, False], device='cuda'), torch.tensor([.01, .01], device='cuda'))['echo_samples'][:, 0, 0, cell].cpu(); w = float(F.wait[o, 0]); self.assertAlmostEqual(float((s[0]-w)/(s[1]-w)), 1.01, places=4); self.assertAlmostEqual(float(s[1]-w), float(travel[o, 0, cell]), places=2)
+
+    def test_lookup_reads_the_right_moment(self):
+        """A signal that equals its own sample number must come back as the asked position."""
+        A = build_model(ModelConfig(**{**MODEL, **SMALL}, arrival_lookup=True)).arrivals; A.steps = torch.nn.AvgPool1d(1, 2); ramp = (torch.arange(500.)*4).expand(2, 1, 500); at = torch.rand(2, 2, 64*64)*1980; torch.testing.assert_close(A.read(ramp, at), at, atol=2e-2, rtol=0); self.assertEqual(float(A.read(ramp, at+4000).abs().max()), 0)
+
+    def test_lookup_strides_are_centred(self):
+        """The real layers must not shift the time axis: a click at sample 800 is strongest at step 100, not beside it."""
+        torch.manual_seed(0); net = build_model(ModelConfig(**{**MODEL, **SMALL}, arrival_lookup=True)); x = torch.zeros(1, 2, T, requires_grad=True); y = net.arrivals.steps(net.encoder.temporal[0](x)); self.assertEqual(y.shape[-1], 250); g, = torch.autograd.grad(y[0, :, 100].sum(), x); i = g.abs().sum((0, 1)).nonzero()[:, 0]; near = i[(i-800).abs() < 200]; self.assertLessEqual(abs(int(near.min())+int(near.max())-1600), 16)
+
     def test_every_design_can_learn(self):
         from rehearsal.improve import DESIGNS
         for name, D in DESIGNS.items():
             small = dict(accuracy_width=8, accuracy_embedding=16, heads=2) if name == 'accuracy' else SMALL; net = build_model(ModelConfig(**{**MODEL, **D['model'], **small})).cuda(); F = Feed(link(), **D['feed']); o = torch.randint(0, 280, (2, 6), device='cuda'); mask = torch.ones(2, 6, dtype=torch.bool, device='cuda'); obs = dict(signals=torch.randn(2, 6, 2, T, device='cuda'), context=F.link.ctx[1, o], observed=mask, thickness_mm=torch.full((2,), 3.175, device='cuda'))
-            if F.maps: obs['physics_maps'] = torch.rand(2, 4, 128, 128, device='cuda')
-            if F.accuracy: obs.update(F.extras(o, mask))
-            maps = torch.zeros(2, 3, 128, 128, device='cuda'); maps[:, :, 40:50, 60:70] = 1; L, _ = loss_of(net, obs, maps); L.backward(); self.assertTrue(torch.isfinite(L)); used = [n for n, p in net.named_parameters() if p.grad is not None and p.grad.abs().sum() > 0]; self.assertTrue(any('encoder' in n for n in used)); self.assertEqual(any(n.startswith('physics_levels') for n in used), name == 'maps')
+            obs.update(F.observe(obs['signals'], torch.rand(2, 6, device='cuda'), o, mask, torch.ones(2, dtype=torch.bool, device='cuda')))
+            maps = torch.zeros(2, 3, 128, 128, device='cuda'); maps[:, :, 40:50, 60:70] = 1; L, _ = loss_of(net, obs, maps); L.backward(); self.assertTrue(torch.isfinite(L)); used = [n for n, p in net.named_parameters() if p.grad is not None and p.grad.abs().sum() > 0]; self.assertTrue(any('encoder' in n for n in used)); self.assertEqual(any(n.startswith('physics_levels') for n in used), name == 'maps'); self.assertEqual(any(n.startswith('arrivals.steps') for n in used) and any(n.startswith('arrivals.place') for n in used), name == 'arrivals')
 
     def test_lining_up_removes_a_pure_speed_change(self):
         """Limit 3%: what the recording noise alone leaves after subtracting."""

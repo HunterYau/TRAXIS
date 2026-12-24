@@ -2,6 +2,7 @@
 
 * line_up: matches the healthy recording and the new one when waves run a little slower or faster, before subtracting.
 * physics maps: the same four maps as reconstruction_ai.physics.physics_maps, made for many recordings at once.
+* echo positions: where S0 and A0 echoes from every map cell would be in every recording (reconstruction_ai/arrivals.py).
 * the extra inputs of the accuracy model (wave speeds, delays, material), as reconstruction_ai.accuracy_context makes them."""
 import json
 import math
@@ -22,6 +23,12 @@ PROPERTIES = dict(density_kg_m3=2700., young_modulus_pa=68.9e9, poisson_ratio=.3
 
 
 def physics_entry(): return entries(saver_config(), CFG['setup']['plate_mm'][2]/1000)['physics']
+
+
+def echo_table(size, device):
+    """Travel time sender -> cell -> receiver for S0 and A0 [280, 2, cells] and the middle of the burst [280, 2], both in samples. Known group speeds of the healthy plate."""
+    e = entries(saver_config(), CFG['setup']['plate_mm'][2]/1000); v = torch.tensor([[e['wave_speeds']['modes'][m][str(k*1000)]['group_m_s'] for k in KHZ] for m in ('S0', 'A0')], dtype=torch.float64); f = torch.tensor(OPT.freq); wait = torch.tensor([e['physics']['packet_delay_s'][str(k*1000)] for k in KHZ], dtype=torch.float64)[f]/DT
+    a = (torch.arange(size, dtype=torch.float64)+.5)*500/size; far = torch.stack([torch.hypot(a[None]-x, a[:, None]-y).flatten() for x, y in torch.tensor(OPT.sensors, dtype=torch.float64)]); path = (far[OPT.tx]+far[OPT.rx])/1e3; return (path[:, None]/v[:, f].T[..., None]/DT).float().to(device), wait[:, None].expand(-1, 2).float().to(device)
 
 
 # ---------------------------------------------------------------- lining up
@@ -65,9 +72,10 @@ def estimate(raw, base, freq, scans=1, centre=None, most=12, biggest=.015):
     so all recordings (at most `most` per scan) are fitted together: the speed change that lets the healthy recordings explain the new
     ones best, with the known speeds of both wave types. centre [scans]: search only near this value (training knows it; saves time)."""
     d = raw.device; m = len(raw)//scans; n = min(m, most); keep = (torch.arange(scans, device=d)[:, None]*m+torch.arange(n, device=d)[None]).flatten(); f = freq[keep]; w0, mid = W0.to(d)[f][:, None], MID.to(d)[f][:, None]; Y, B, t, _, _ = envelopes(raw[keep], base[keep], w0, mid); s = torch.arange(0, T, 8, device=d); ts = t[s][None]-mid; Y = Y[:, s]; r = ratios(f, d); power = Y.abs().square().sum(1); one = torch.ones((), device=d)
-    def left(e):
-        e = e.repeat_interleave(n)[:, None]; v, _ = at_time(B, (ts/(1+e)+mid)/DT); S, A = (v*torch.polar(one, -e*q[:, None]*w0*ts) for q in r); y = blend(Y, S, A, 19); return ((Y-y).abs().square().sum(1)/power.clamp_min(1e-20)).sqrt().reshape(scans, n).mean(1)
-    def search(c, steps, h): J = torch.stack([left(c+k*h) for k in range(-steps, steps+1)]); i = J.argmin(0); return c+(i-steps)*h, J.gather(0, torch.stack([(i-1).clamp(0), i, (i+1).clamp(max=2*steps)]))
+    def left(E):
+        """E [K, scans]: K tries at once."""
+        k = len(E); e = E.repeat_interleave(n, 1).reshape(-1, 1); many = lambda q: q.repeat(k, *[1]*(q.dim()-1)); x, w, Z = many(ts), many(w0), many(Y); v, _ = at_time(many(B), (x/(1+e)+many(mid))/DT); S, A = (v*torch.polar(one, -e*many(q)[:, None]*w*x) for q in r); y = blend(Z, S, A, 19); return ((Z-y).abs().square().sum(1)/many(power).clamp_min(1e-20)).sqrt().reshape(k, scans, n).mean(2)
+    def search(c, steps, h): J = left(c[None]+h*torch.arange(-steps, steps+1, device=d)[:, None]); i = J.argmin(0); return c+(i-steps)*h, J.gather(0, torch.stack([(i-1).clamp(0), i, (i+1).clamp(max=2*steps)]))
     e, _ = search(torch.zeros(scans, device=d), round(biggest/5e-4), 5e-4) if centre is None else search(centre.float(), 4, 5e-4); e, J = search(e, 4, 1e-4); a, b, c = J; return e+1e-4*(.5*(a-c)/(a-2*b+c).clamp_min(1e-9)).clamp(-.5, .5)
 
 
@@ -92,13 +100,13 @@ NOISE = 1e-5            # keeps the share at one half where the two versions har
 
 # ---------------------------------------------------------------- inputs
 class Feed:
-    def __init__(self, link, maps=False, accuracy=False, lined_up=False, wave=None):
+    def __init__(self, link, maps=False, accuracy=False, lined_up=False, wave=None, arrivals=False):
         """link: connect.Linked (scales, sensor table). wave: 'S0' or 'A0' instead of the wave type stored with the plates (comparison only)."""
-        self.link = link; d = self.d = link.device; self.maps = maps; self.accuracy = accuracy; self.lined_up = lined_up; self.freq = link.freq
+        self.link = link; d = self.d = link.device; self.maps = maps; self.accuracy = accuracy; self.lined_up = lined_up; self.freq = link.freq; self.arrivals = arrivals; self.slower = None
+        if arrivals: self.travel, self.wait = echo_table(64, d)
         if maps or accuracy:
             c = saver_config(); c['wave_speeds']['physics_mode_used'] = wave or c['wave_speeds']['physics_mode_used']; p = entries(c, CFG['setup']['plate_mm'][2]/1000)['physics']; self.entry = p; g = lambda k: torch.tensor([p[k][str(q*1000)] for q in KHZ], dtype=torch.float64); self.speed, self.delay = g('group_velocity_m_s').to(d), g('packet_delay_s').to(d)
-            a = (torch.arange(128, dtype=torch.float64)+.5)*500/128; s = torch.tensor(OPT.sensors, dtype=torch.float64); far = torch.stack([torch.hypot(a[None]-x, a[:, None]-y).flatten() for x, y in s]); path = far[OPT.tx]+far[OPT.rx]; f = torch.tensor(OPT.freq); pos = (path/1e3/self.speed.cpu()[f][:, None]+self.delay.cpu()[f][:, None])/DT
-            self.ok = ((pos >= 0) & (pos <= T-1)).to(d); i = pos.clamp(0, T-1.001).floor(); self.at = i.to(torch.int16).to(d); self.part = (pos.clamp(0, T-1)-i).float().to(d); beta = p['rapid_beta']; self.weight = ((beta-path/(s[OPT.tx]-s[OPT.rx]).norm(dim=1)[:, None])/(beta-1)).clamp(0, 1).float().to(d); t = torch.arange(T)*DT; self.window = ((t >= p['correlation_window_s'][0]) & (t <= p['correlation_window_s'][1])).to(d)
+            a = (torch.arange(128, dtype=torch.float64)+.5)*500/128; s = torch.tensor(OPT.sensors, dtype=torch.float64); far = torch.stack([torch.hypot(a[None]-x, a[:, None]-y).flatten() for x, y in s]); path = far[OPT.tx]+far[OPT.rx]; f = torch.tensor(OPT.freq); self.path = (path/1e3/self.speed.cpu()[f][:, None]/DT).float().to(d); self.start = (self.delay/DT).float()[self.freq]; beta = p['rapid_beta']; self.weight = ((beta-path/(s[OPT.tx]-s[OPT.rx]).norm(dim=1)[:, None])/(beta-1)).clamp(0, 1).float().to(d); t = torch.arange(T)*DT; self.window = ((t >= p['correlation_window_s'][0]) & (t <= p['correlation_window_s'][1])).to(d)
         if accuracy:
             from reconstruction_ai.accuracy_context import attach_accuracy_context
             from reconstruction_ai.model import ModelConfig
@@ -116,10 +124,11 @@ class Feed:
         return x, di
 
     @torch.no_grad()
-    def parts(self, x, di, option, chunk=400):
-        """Every recording's own share of the maps: echo strength, valid cells, similarity change, coverage: 4 x [R, cells]."""
+    def parts(self, x, di, option, slow=None, chunk=400):
+        """Every recording's own share of the maps: echo strength, valid cells, similarity change, coverage: 4 x [R, cells].
+        slow [R]: measured speed change of the scan (0.01 = 1% slower); echoes then arrive later."""
         out = []
-        for j in range(0, len(x), chunk): o = option[j:j+chunk]; env = analytic(x[j:j+chunk, 1]).abs(); i = self.at[o].long(); w = self.part[o]; k = self.ok[o]; e = (env.gather(1, i)*(1-w)+env.gather(1, i+1)*w)*k; out.append((e, k.float(), di[j:j+chunk, None]*self.weight[o], self.weight[o]))
+        for j in range(0, len(x), chunk): o = option[j:j+chunk]; env = analytic(x[j:j+chunk, 1]).abs(); pos = self.path[o]*(1 if slow is None else 1+slow[j:j+chunk, None])+self.start[o][:, None]; k = pos <= T-1; i = pos.clamp(0, T-1.001).long(); w = pos.clamp(0, T-1)-i; e = (env.gather(1, i)*(1-w)+env.gather(1, i+1)*w)*k; out.append((e, k.float(), di[j:j+chunk, None]*self.weight[o], self.weight[o]))
         return [torch.cat(v) for v in zip(*out)]
 
     @staticmethod
@@ -128,12 +137,20 @@ class Feed:
         e, k, r, c = total; n = n[:, None].clamp_min(1); return torch.stack([torch.where(k > 0, e/k.clamp_min(1), 0.), k/n, r/n, c/n], 1).reshape(-1, 4, 128, 128)
 
     @torch.no_grad()
-    def physics(self, x, di, option, mask):
+    def physics(self, x, di, option, mask, slow=None):
         """x [B, M, 2, T], di [B, M], option [B, M], mask [B, M] -> maps [B, 4, 128, 128], a few recordings at a time to save GPU memory."""
         b, m = option.shape; tot = [torch.zeros(b, 128*128, device=self.d) for _ in range(4)]; r = mask.flatten().nonzero()[:, 0]
         for q in r.split(400):
-            for a, p in zip(tot, self.parts(x.flatten(0, 1)[q], di.flatten()[q], option.flatten()[q])): a.index_add_(0, q//m, p)
+            for a, p in zip(tot, self.parts(x.flatten(0, 1)[q], di.flatten()[q], option.flatten()[q], None if slow is None else slow[q//m])): a.index_add_(0, q//m, p)
         return self.join(tot, mask.sum(1))
+
+    def observe(self, x, di, option, mask, has, slow=None):
+        """Everything a design needs besides the recordings. has [B]: the plate has healthy recordings. slow [B]: measured speed change; without healthy recordings it is unknown, so 0 is used."""
+        obs = {}; slow = torch.zeros(len(option), device=self.d) if slow is None else slow*has
+        if self.maps: obs['physics_maps'] = self.physics(x, torch.zeros(option.shape, device=self.d) if di is None else di, option, mask, slow)*has[:, None, None, None]
+        if self.arrivals: obs['echo_samples'] = (self.travel[option]*(1+slow)[:, None, None, None]+self.wait[option][..., None])*mask[..., None, None]
+        if self.accuracy: obs.update(self.extras(option, mask)); obs['group_velocity_m_s'] = obs['group_velocity_m_s']/(1+slow)[:, None]
+        return obs
 
     def extras(self, option, mask):
         """Accuracy model inputs for option numbers [B, M] and mask."""
@@ -146,13 +163,13 @@ def maps_for(models, feed, raw, base, sets, most=1200):
     also for lining up. Same prediction code and output names as connect.Linked."""
     d = feed.d; out = [None]*len(sets); order = sorted(range(len(sets)), key=lambda i: len(sets[i])); every = torch.arange(280, device=d); X = None if feed.lined_up and base is not None else feed.signals(raw, base, every); healthy = base is not None
     while order:
-        m = len(sets[order[-1]]); q = [order.pop() for _ in range(min(len(order), max(1, most//m)))]; b = len(q); o = torch.zeros(b, m, dtype=torch.long, device=d); mask = torch.zeros(b, m, dtype=torch.bool, device=d); x = torch.zeros(b, m, 2, T, device=d); di = torch.zeros(b, m, device=d)
+        m = len(sets[order[-1]]); q = [order.pop() for _ in range(min(len(order), max(1, most//m)))]; b = len(q); o = torch.zeros(b, m, dtype=torch.long, device=d); mask = torch.zeros(b, m, dtype=torch.bool, device=d); x = torch.zeros(b, m, 2, T, device=d); di = torch.zeros(b, m, device=d); slow = torch.zeros(b, device=d); has = torch.full((b,), healthy, device=d)
         for j, i in enumerate(q):
             s = torch.tensor(sets[i], device=d); n = len(s); o[j, :n] = s; mask[j, :n] = True; v, w = (X[0][s], X[1][s] if X[1] is not None else None) if X else feed.signals(raw[s], base[s], s); x[j, :n] = v
             if w is not None: di[j, :n] = w
+            if not X: slow[j] = feed.slower
         obs = dict(signals=x, context=feed.link.ctx[int(healthy), o]*mask[..., None], observed=mask, thickness_mm=torch.full((b,), 3.175, device=d))
-        if feed.maps: obs['physics_maps'] = feed.physics(x, di, o, mask) if healthy else torch.zeros(b, 4, 128, 128, device=d)
-        if feed.accuracy: obs.update(feed.extras(o, mask))
+        obs.update(feed.observe(x, di, o, mask, has, slow))
         p = predict(models, obs); r = dict(zip(KEYS, (p['footprint'][:, 0], p['depth_mm'][:, 0], p['conditional_depth_mm'][:, 0], p['total_variance_mm2'][:, 0])))
         for j, i in enumerate(q): out[i] = {k: v[j] for k, v in r.items()}
     return {k: torch.stack([v[k] for v in out]) for k in KEYS}
