@@ -2104,3 +2104,15 @@ A recorded node is used directly when the point coincides with it.
 fits: ||difference|| / ||L2 signal|| over 0-400 us, for every receiver and burst (100, 150, 200, 250, 270, 285, 300 kHz), on S1, S2, S1 + S3,
 spot B from P1 and from P2, and (d) - (b) relative to the L2 (d) - (b) signal.
 **Limit: < 0.2 % for the worst signal of the worst shift.** No average is used.
+
+### P2 amendment (2026-12-23, before any judged result): a second fit from the same kept nodes
+Quick look at a few frequencies of two patches (S2_P3, S1_P3; not the judged signals): L2's full fit leaves a smooth residual of 5-15 % of the field, because the time split
+and the record end cut the waves. Fewer nodes average this residual differently: the registered plain thin fit (**V1**) is off by 0.5-0.7 % in the incoming field at
+200-300 kHz. V1 is still judged as registered and reported.
+
+**V2, "rebuild, then L2's own fit".** Same 1-in-4 pattern, same shifts, same judging, same limit (< 0.2 %, worst signal of the worst shift).
+1. The values at the full set of ring nodes are rebuilt from the kept ring nodes by one real matrix G per defect position, the same for all frequencies and
+   directions: minimum-norm interpolation with the band-limited kernel 2 J1(K r) / (K r), K = 1.1 x the largest wave number in use (A0 at 469 kHz),
+   regularisation 1e-6.
+2. L2's full-node fit is applied to the rebuilt values.
+Fixed now; no setting is changed after judging. V2 decides whether step 7 may use thin maps, V1 is for the record.
