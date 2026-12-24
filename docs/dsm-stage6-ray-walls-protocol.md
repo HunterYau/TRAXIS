@@ -2116,3 +2116,32 @@ and the record end cut the waves. Fewer nodes average this residual differently:
    regularisation 1e-6.
 2. L2's full-node fit is applied to the rebuilt values.
 Fixed now; no setting is changed after judging. V2 decides whether step 7 may use thin maps, V1 is for the record.
+
+### P2 repair (2026-12-23, after the first V1 run, before any V2 result)
+The first V1 run gave differences up to 1e5 on spot B. Cause: the *test's* resampling, not the thin fit. On three healthy patches (S3 from P1; spot B as seen by P5
+and by P8) part of the rings was not recorded (8-22, 8-10 and 119-154 of about 700 points per shift lie up to 5, 4 and 21 mm from the nearest recorded node). There the local
+quadratic had weights of 1e2-1e13. On the 17 other patches no point is more than 1 mm from a node and the weights sum to at most 10.4: their data stay as they are.
+The held-out check missed this because it only tests places where nodes exist; the distance check below is added.
+- A pattern point more than 1 mm from every recorded node is left out of the thin fit. L2's full fit does not have nodes there either (same information, thinned).
+- If the weights of a remaining point sum to more than 12, a truncated fit is used (relative cut 1e-2; degree 2, 1, 0: first one with sum <= 3).
+- Same rule for all shifts, V1 and V2. V1 is judged again; the first run stays on file as `P2_thin_maps_V1_first_run_invalid_spot_B.json`. Limits unchanged.
+- V1 already fails without spot B: 0.39 % on (d) - (b).
+
+### P2 result (2026-12-23): both thin fits FAIL the 0.2 % limit
+Worst signal over all receivers and bursts, difference to L2:
+
+| case | V1 plain, 9 shifts | V1, shifts 1-4 (real nodes) | V2 rebuild, 9 shifts | V2, shifts 1-4 |
+|---|---|---|---|---|
+| S1 | 0.145 % | 0.040 % | 21.6 % | 0.61 % |
+| S2 | 0.175 % | 0.026 % | 30.9 % | 0.25 % |
+| S1 + S3 | 0.182 % | 0.042 % | 26.6 % | 0.63 % |
+| (d) - (b) | 0.190 % | 0.044 % | 28.1 % | 0.43 % |
+| spot B, P2 | **0.222 %** | 0.067 % | 19.3 % | 0.45 % |
+| spot B, P1 | **0.563 %** | 0.096 % | 28.9 % | 0.46 % |
+
+- **V1: failed**, by spot B at shifts 5-8 (defect centre not on an element corner). The two worst values, 0.54 and 0.56 %, are at P5, whose healthy patch lacks part of its ring;
+  0.22 % at P7 is on a complete patch. How much of this is the test's own interpolation of the residual is not separated, so it is counted fully.
+- **V2: failed** also on real nodes. The rebuild is close to singular and magnifies small inconsistencies. Dropped. The quick look that suggested it had only tested the sum
+  of the early and late parts at four frequencies.
+- Observation, not a verdict: with the defect centre on an element corner (2.5 mm grid) V1 stays below 0.1 % for all four possible positions in the pattern.
+- No further variant is tried on these cases. Step 7 needs the user's decision.
