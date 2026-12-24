@@ -1,10 +1,10 @@
 #!/bin/bash
 # Runs one rehearsal step when the computer has room for it:  bash rehearsal/when_free.sh rehearsal.recon train ...
-# Waits until the RAM this step may use (2.4 GB) + 1 GB is free, and while another heavy GPU job runs. When a step stops
+# Waits until 4.5 GB RAM is free (a step may use 2.4 GB, + 1 GB margin, + 1 GB so a growing simulation is not squeezed), and while another heavy GPU job runs. When a step stops
 # early (exit code 75: simulation needs RAM or GPU) its finished parts are saved, its memory is released, and it is started again later.
 PY=../ai-reconstruction-v2/reconstruction_ai/.env-gpu/Scripts/python.exe
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1
-NEED=${NEED_MB:-3450}; said=""
+NEED=${NEED_MB:-4500}; said=""
 while true; do
   while true; do
     ram=$(powershell -NoProfile -Command "[int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1024)" | tr -d '\r')

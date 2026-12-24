@@ -25,7 +25,7 @@ for m in (adaptive_ai, reconstruction_ai):
 
 def settings():
     """The adaptive AI's own settings with this rehearsal's targets and limits. Score weights and matching rules stay untouched."""
-    c = copy.deepcopy(load_config()); c['targets'] = dict(location_mm=3., diameter_fraction=.1, diameter_mm=0., depth_mm=.2); c['limits'].update(gpu_seconds=36000., threads=2, rss_mib=2500, free_ram_mib=1024, vram_mib=6656); return c
+    c = copy.deepcopy(load_config()); c['targets'] = dict(location_mm=3., diameter_fraction=.1, diameter_mm=0., depth_mm=.2); c['limits'].update(gpu_seconds=36000., threads=2, rss_mib=2500, free_ram_mib=1536, vram_mib=6656); return c
 
 
 CFG = settings(); OPT = build_options(CFG)
