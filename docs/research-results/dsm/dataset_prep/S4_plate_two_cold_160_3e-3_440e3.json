@@ -1,0 +1,115 @@
+{
+ "plate": "two",
+ "state": "cold",
+ "nodes": "160",
+ "drop": "3e-3",
+ "fmax": "440e3",
+ "bounces": 6,
+ "change": [
+  1.4625749726214523,
+  0.1733738355883649,
+  0.032321374362781596,
+  0.008634246836142185,
+  0.002321446448638259,
+  0.0008722665970632565
+ ],
+ "signals": 392,
+ "cpu_s": 591.03125,
+ "wall_s": 602.4051523208618,
+ "peak_ram_gb": 1.506,
+ "peak_commit_gb": 1.394,
+ "parts_s": {
+  "imports": 0.6875,
+  "fits: set-up": 0.890625,
+  "fits: read patches": 9.3125,
+  "fits: spectra": 22.734375,
+  "fits: solve": 7.765625,
+  "tables of the defects": 0.203125,
+  "interaction set-up": 6.984375,
+  "walls": 503.421875,
+  "spectra": 4.703125,
+  "first order": 0.0,
+  "walls: use": 2.875,
+  "signals": 24.6875,
+  "time window": 5.078125,
+  "interaction": 1.40625,
+  "write": 0.21875
+ },
+ "memory_gb": {
+  "imports": [
+   0.091,
+   0.091,
+   0.069
+  ],
+  "fits: set-up": [
+   0.207,
+   0.503,
+   0.481
+  ],
+  "fits: read patches": [
+   0.639,
+   1.451,
+   0.981
+  ],
+  "fits: spectra": [
+   0.577,
+   1.451,
+   0.999
+  ],
+  "fits: solve": [
+   0.366,
+   1.451,
+   0.999
+  ],
+  "tables of the defects": [
+   0.383,
+   1.451,
+   0.999
+  ],
+  "interaction set-up": [
+   0.681,
+   1.451,
+   0.999
+  ],
+  "walls": [
+   0.997,
+   1.451,
+   1.06
+  ],
+  "spectra": [
+   1.321,
+   1.506,
+   1.394
+  ],
+  "first order": [
+   1.124,
+   1.451,
+   1.156
+  ],
+  "walls: use": [
+   1.361,
+   1.506,
+   1.394
+  ],
+  "signals": [
+   1.345,
+   1.506,
+   1.394
+  ],
+  "time window": [
+   1.28,
+   1.506,
+   1.394
+  ],
+  "interaction": [
+   1.28,
+   1.506,
+   1.394
+  ],
+  "write": [
+   0.683,
+   1.506,
+   1.394
+  ]
+ }
+}

@@ -20,10 +20,11 @@ from examples import dsm_dataset_json as dj, dsm_fits_fast as ff, dsm_fits_quick
 
 def quick_fits(clock, n):
     """n transmitters x both charges from plain healthy patches; the coefficients of a plain patch are returned for a check."""
-    run = hc.hrun(); tab = fr.Tables(); E = fr.kernels(run, tab.F, 1967); clock('fits: set-up'); L = [(c, m) for c in ((100, 60), (145, 85), (170, 300)) for m in ('P3', 'P5', 'P7')]; X = []
+    run = hc.hrun(); tab = fr.Tables(); E = fr.kernels(run, tab.F, 1967); clock('fits: set-up'); L = [(c, m) for c in ((100, 60), (145, 85), (170, 300)) for m in ('P3', 'P5', 'P7')]; X = []; C = []
     for i in range(n):
         c, m = L[i % len(L)]; _, j = s6.source_of(m); y, p = ff.load_patch(run, hc.group_at(run, s6.g_inv(j, c)), pr.transform(j)); clock('fits: read patches'); X += fr.spectra(tab, E, y, p, np.array(c)/1e3); del y; clock('fits: spectra')
-    C = tab.solve(X); clock('fits: solve'); return C
+        if len(X) == 8 or i == n-1: C += tab.solve(X); X = []; clock('fits: solve')                          # in batches: 35 MB of spectra per fit
+    return C
 
 
 def main(which, state, nodes, drop, fmax, name=''):

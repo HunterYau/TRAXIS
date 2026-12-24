@@ -2152,3 +2152,32 @@ Fixed: 160 coarse frequencies (L2's own), class drop 3e-3, no wall term above 44
 Tried and rejected against the 0.5 % limit (worst signal): 40 nodes 1.0-1.5 %; 60 nodes 0.61-1.24 %; cut at 420 kHz 1.05 %, at 400 kHz 1.34 %; reciprocity for the cross wall
 0.9-2.7 %; leaving out any wall 21-76 %.
 Finding: L2's own 160-node interpolation is not converged matrix by matrix (up to several % for the small S0 <-> SH0 part), so fewer nodes cannot be shown to be safe.
+
+## S3. Memory of a complete two-defect plate: result
+Old run, measured stage by stage (`S3_memory_before.json`; walls built coarsely, same stored size): peak **4.56 GB** in one process.
+1. The fit tables of all frequencies stay loaded for the whole run: 1.33 GB. 2. Interaction operators in double precision: 0.52 GB.
+3. The rest of the rise to 4.56 GB comes after the walls are ready (2.7 GB): the bounces, with full-length signals of 392 channels held several times (not split further).
+With another program using memory there was not enough left, and the system stopped the run.
+Fix: tables read one frequency at a time, fits solved in batches, one single-precision interaction matrix per bin, bounces summed as spectra, signals made one transmitter at a time.
+New complete run (8 transmitters, 392 signals, all parts): peak **1.51 GB** cold, 1.45 GB warm. Same signals as L2 to 1.5e-7 with L2's walls.
+Four complete warm plates side by side: lowest free memory 3.56 GB, starting from 8.25 GB.
+
+## S4. Result of the faster chain (L2f)
+| case | worst difference to L2 (limit 0.5 %) | worst envelope vs direct run | worst phase (periods) | training grade |
+|---|---|---|---|---|
+| S1 | 0.146 % | 2.78 % | .0046 | yes |
+| S2 | 0.101 % | 1.13 % | .0017 | yes |
+| S1 + S3 | 0.191 % | 3.09 % | .0050 | yes |
+| (d) - (b) | 0.170 % | 4.60 % | .0064 | yes |
+| spot B, P2 | 0.104 % | 3.86 % | .0065 | yes |
+
+The direct runs had been opened before: this is a regression check, not a new holdout. The 1 % test still fails, as for L2.
+
+One thread, nothing else running, complete runs (CPU s; clock time within 3 %):
+| | L2 | L2f cold | L2f warm (walls of the same positions and diameters stored) |
+|---|---|---|---|
+| one defect (4 bounces) | 550 | **232** | **43** |
+| two defects (6 bounces) | 1,922 (sum of parts) | **591** | **87** |
+
+Two defects, cold: wall construction 503, fits 41, signals 25, interaction 8, rest 14. Wall use fell from 916 to 3 s. Fits are run on plain mesh patches (what a whole-plate map gives).
+Four at a time each plate takes 1.39 x longer (measured, warm).

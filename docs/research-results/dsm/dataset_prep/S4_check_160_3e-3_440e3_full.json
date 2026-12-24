@@ -1,0 +1,87 @@
+{
+ "nodes": "160",
+ "drop": "3e-3",
+ "fmax": "440e3",
+ "fits": "full",
+ "limit": 0.005,
+ "vs_L2": {
+  "S1": [
+   0.0014559526494495809,
+   0.0005555979263893906,
+   6,
+   6
+  ],
+  "S2": [
+   0.0010129209216377041,
+   0.0003543255984982682,
+   4,
+   4
+  ],
+  "S1S3": [
+   0.0019128835854895876,
+   0.0007166477371992622,
+   6,
+   6
+  ],
+  "B_P2": [
+   0.0010365014400033267,
+   0.000508387734534615,
+   4,
+   4
+  ],
+  "d-b": [
+   0.001703141816316252,
+   0.001104159392675567
+  ]
+ },
+ "direct": {
+  "S1": {
+   "one_percent_test": false,
+   "training_grade": true,
+   "counted": 21,
+   "passed": 3,
+   "worst_envelope": 0.027781596284183138,
+   "median_envelope": 0.019651383263954346,
+   "worst_phase": 0.004603383527719908
+  },
+  "S2": {
+   "one_percent_test": false,
+   "training_grade": true,
+   "counted": 21,
+   "passed": 19,
+   "worst_envelope": 0.011311878718277732,
+   "median_envelope": 0.005000703525868646,
+   "worst_phase": 0.0017221329167338754
+  },
+  "S1S3": {
+   "one_percent_test": false,
+   "training_grade": true,
+   "counted": 21,
+   "passed": 2,
+   "worst_envelope": 0.030915744837472916,
+   "median_envelope": 0.022304625286849584,
+   "worst_phase": 0.005008081641565674
+  },
+  "d-b": {
+   "one_percent_test": false,
+   "training_grade": true,
+   "counted": 21,
+   "passed": 1,
+   "worst_envelope": 0.046030781259564245,
+   "median_envelope": 0.02662774660349637,
+   "worst_phase": 0.006426589502954882
+  },
+  "B_P2": {
+   "one_percent_test": false,
+   "training_grade": true,
+   "counted": 49,
+   "passed": 15,
+   "worst_envelope": 0.038579800762958825,
+   "median_envelope": 0.013219729145259372,
+   "worst_phase": 0.006530357089120582
+  }
+ },
+ "worst": 0.0019128835854895876,
+ "within_limit": true,
+ "all_training_grade": true
+}

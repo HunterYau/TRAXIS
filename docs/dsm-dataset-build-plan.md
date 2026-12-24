@@ -1,5 +1,8 @@
 # Dataset build with method L2: plan only (2026-12-23)
 
+**Update 2026-12-24:** the thin-map test (option B) failed its 0.2 % limit, and the times and memory in section 4 are replaced by a faster chain; see "Dataset preparation, CPU part" in
+`docs/dsm-stage6-ray-walls-protocol.md`.
+
 Nothing here has been built or started. "Measured" means timed on this computer (i7-12700F, 16 GB RAM, RTX 3060 Ti 8 GB). Everything else is an estimate.
 
 ## 1. Whole-plate healthy maps
