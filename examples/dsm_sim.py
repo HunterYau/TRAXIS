@@ -44,6 +44,17 @@ def thin_nodes(mesh):
     return s[ok], ij[ok]
 
 
+def tail_on_disk(path):
+    """dsm_maps.continue_zero_input with the result (float32, as the recorder writes it) in a file: 1.5 M channels would need about 4 GB of RAM."""
+    def go(sos, zs, done, D, tail, blk=2048):
+        from scipy.signal import sosfilt
+        nch = zs.shape[2]; first = (done//D+1)*D; steps = first-done+(tail-1)*D; out = np.lib.format.open_memmap(path, 'w+', np.float32, (tail, nch))
+        for a in range(0, nch, blk):
+            m = min(blk, nch-a); y, _ = sosfilt(sos, np.zeros((m, steps)), axis=-1, zi=np.transpose(zs[:, :, a:a+m], (0, 2, 1)).copy()); out[:, a:a+m] = y[:, first-done-1::D][:, :tail].T
+        out.flush(); del out; return np.load(path, mmap_mode='r')
+    return go
+
+
 def run(name):
     import cupy as cp
     import psutil
@@ -86,9 +97,10 @@ def run(name):
             def progress(done, total, el):
                 marks.append((int(done), float(el)))
                 if done % 9600 < 48: g = resources(); note(f'step {done}/{total} {el/60:.1f} min, eta {(total-done)*el/max(done, 1)/60:.1f} min, GPU used {g["gpu_used_mib"]:.0f} MiB'); lm.trim()
+            if c['map'] == 'thin': dm.continue_zero_input = tail_on_disk(d/'tail.tmp.npy')
             r = dm.run_coupled(solver, DT0, RECORD_STEPS, actuator=act, map_spec=spec, residual_check_every=RESIDUAL_EVERY, energy_every=ENERGY_EVERY, progress=progress)
             n = solver.n; stable = solver.stable; del solver; gc.collect(); cp.get_default_memory_pool().free_all_blocks()
-        pk = mon.peaks(); volt = r.volt[:, [rec_ids.index(p) for p in ids]]; st = stability_v2(r.energy, r.energy_steps, r.steps)
+        (d/'tail.tmp.npy').unlink(missing_ok=True); pk = mon.peaks(); volt = r.volt[:, [rec_ids.index(p) for p in ids]]; st = stability_v2(r.energy, r.energy_steps, r.steps)
         meta = dict(run=name, variant=name, removed=list(c['removed']), transmitter=tx, ids=ids, engine_receivers=rec_ids, config=bcfg, hashes=hs, mesh_checks=checks, dofs=n, host=info, solver_stable=stable, capacitance_f=cap, **dict(r.metadata.items()),
                     stability=st, map=getattr(r, 'map', None), memory=dict(**pk), lowest_free_ram_gb=low[0], progress_marks=marks[::20], record_convention='slot k = V at t = (k+1) dt; unit impulse 1 V at step 0; all 8 channels; analyse band-limited bursts only')
         np.savez(d/'records.npz', volt=volt, dt=r.dt, energy=r.energy, energy_steps=np.array(r.energy_steps), meta=json.dumps(meta, default=lambda o: o.tolist() if hasattr(o, 'tolist') else str(o)))
