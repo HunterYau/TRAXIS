@@ -2075,3 +2075,32 @@ Before (first bounce only): (c) worst 1.39 %, median 0.49 %; spot B from P2 wors
 
 Timing with later bounces (8 transmitters, one thread): one defect 550 CPU-s (one run); two defects 1,922 CPU-s (sum of parts timed separately;
 the all-in-one run was stopped at low system memory). Plan: `docs/dsm-dataset-build-plan.md`.
+
+# Dataset preparation, CPU part (registered 2026-12-23, before any result below)
+Frozen method L2 stays unchanged and is the reference for steps 2-4. No GPU work until the user says so.
+
+## P2. Thinner-map test: registration
+**Pattern ("1 in 4").** Number the node lines of the plain plate mesh 0 ... 1000 along x and along y (2.5 mm elements, 5 node intervals each). Keep the
+nodes whose x number AND y number are both even, on both faces, all three directions. Line positions repeat every 5 mm: 0, 0.894, 2.206, 2.794,
+4.106 mm. The pattern has the symmetry of the square plate, so the symmetry images of a map see the same pattern. Largest gap between lines 1.312 mm.
+Rings as in L2 (25, 30, 35 mm, +-0.6 mm): about 700 of 2,836 node pairs are used per defect.
+
+**Fit.** Same least squares, wave set and order limits as L2, on the kept nodes only.
+
+**Shifts.** u = position of the defect centre in the 5 mm pattern cell (mm), the same for every defect and transmitter of a case:
+
+| # | u | note |
+|---|---|---|
+| 1-4 | (0,0), (2.5,0), (0,2.5), (2.5,2.5) | defect centre on an element corner: true recorded nodes on plain patches |
+| 5 | (1.55,1.55) | **worst case**: centre as far as possible from the nearest kept nodes, 0.928 mm |
+| 6-9 | (1.55,0), (3.45,1.55), (0.45,3.45), (4.5,0.7) | other off-corner positions |
+
+**Values at shifted points.** No node was recorded there. Full-node fit (exact at any point) + the fit's residual, interpolated from the recorded nodes by a local
+quadratic least squares. The error of a thin fit comes only from that residual, so it must be kept. Check: at recorded nodes left out of
+their own interpolation, the interpolated residual must match to 30 % rms. If not, shifts 5-9 are reported as inconclusive.
+A recorded node is used directly when the point coincides with it.
+
+**Judged.** Whole method (first path, interaction, walls, bounces by the rule) with thin fits for incident and received waves, against L2 with full
+fits: ||difference|| / ||L2 signal|| over 0-400 us, for every receiver and burst (100, 150, 200, 250, 270, 285, 300 kHz), on S1, S2, S1 + S3,
+spot B from P1 and from P2, and (d) - (b) relative to the L2 (d) - (b) signal.
+**Limit: < 0.2 % for the worst signal of the worst shift.** No average is used.
