@@ -7,10 +7,11 @@ order rule and integrity record. Resumes per order after an interruption.
 import json
 import sys
 import time
+from pathlib import Path
 
 import numpy as np
 
-LABEL = '_g1800'
+LABEL = '_g1800'; PAUSE = Path('outputs/dsm/PAUSE_CPU')
 
 
 def low_priority():
@@ -18,10 +19,25 @@ def low_priority():
     ctypes.windll.kernel32.SetPriorityClass(ctypes.c_void_p(-1), 0x4000)      # below normal; workers inherit it
 
 
-def build(D, d, workers=6):
-    from examples import dsm_rw_walls as rw
+class LowMemory(RuntimeError): pass
+
+
+def build(D, d, workers=3, worker_gb=.5, main_gb=1.):
+    """Resumable. Before every order: if less than 3 GB is free, the workers are closed (memory released) and the build waits."""
+    from examples import dataset_step2_fdtables as ft, dsm_ram as ram, dsm_rw_walls as rw
     from examples.dataset_step2_tables_queue import shape_task
-    low_priority(); t0 = time.time(); r = shape_task(D, d, workers, orders=None, label=LABEL, freqs=rw.grid_freqs('g1800')); print('table done', r, f'{time.time()-t0:.0f} s', flush=True); return r
+    low_priority(); t0 = time.time(); run_order = ft.FDShape.run_order
+
+    def guarded(self, n):
+        if not (self.fdir/f'n{n}.npz').exists() and (ram.free_gb() < ram.RESERVE_GB or PAUSE.exists()): raise LowMemory(n)
+        return run_order(self, n)
+    ft.FDShape.run_order = guarded
+    while True:
+        while PAUSE.exists(): time.sleep(5)                                              # set while a plate run builds its mesh
+        ram.wait(main_gb+worker_gb, f'table {D} x {d}'); w = ram.workers(worker_gb, workers, main_gb); print(f'{time.strftime("%H:%M:%S")} {w} workers, free {ram.free_gb():.2f} GB', flush=True)
+        try: r = shape_task(D, d, w, orders=None, label=LABEL, freqs=rw.grid_freqs('g1800')); break
+        except LowMemory as e: print(f'{time.strftime("%H:%M:%S")} paused before order {e}: free {ram.free_gb():.2f} GB', flush=True); import gc; gc.collect(); time.sleep(30)
+    print('table done', r, f'{time.time()-t0:.0f} s', flush=True); return r
 
 
 def check(D, d):
@@ -36,5 +52,5 @@ def check(D, d):
 
 if __name__ == '__main__':
     c, D, d, *w = sys.argv[1:]
-    if c == 'build': build(int(D), float(d), int(w[0]) if w else 6)
+    if c == 'build': build(int(D), float(d), int(w[0]) if w else 3)
     else: check(int(D), float(d))

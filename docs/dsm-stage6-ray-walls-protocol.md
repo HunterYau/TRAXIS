@@ -2181,3 +2181,24 @@ One thread, nothing else running, complete runs (CPU s; clock time within 3 %):
 
 Two defects, cold: wall construction 503, fits 41, signals 25, interaction 8, rest 14. Wall use fell from 916 to 3 s. Fits are run on plain mesh patches (what a whole-plate map gives).
 Four at a time each plate takes 1.39 x longer (measured, warm).
+
+# Dataset preparation, GPU part (user go-ahead 2026-12-24)
+
+## G0. Decisions of the user, 2026-12-24
+- **Healthy maps: thin maps ("1 in 4", fit V1), defect centres on the 2.5 mm mesh grid only.** They FAILED the full 0.2 % test of P2 (worst 0.56 %, off-grid shifts)
+  and are accepted for grid positions only (worst 0.10 % over the four possible grid positions). Off-grid centres are rejected in code.
+- Dataset limits: rims at least 40 mm from PZTs and plate edges, at least 20 mm from each other.
+- At least 3 GB RAM stays free for other programs; checked before every job.
+- Order: 30 x 0.75 mm simulation, thin P1 and P2 maps, the 6 remaining tables if the simulation is training grade, then a pilot of 10 plates.
+
+## G1. Registration: 30 x 0.75 mm against a direct simulation (written before any run)
+**Spot Z = (82.5, 182.5) mm**, 30 x 0.75 mm sharp-corner recess, transmitter P1, receivers P3, P5, P7, bursts 100-300 kHz (21 signals, as (b), (c), (d)).
+82.5 mm from the nearest edge; on no symmetry line; 38 mm or more from every spot used before and from their mirror images.
+**Runs.** Own healthy run (the mesh has a new layer split, 0.75 + 2.425 mm, and a new patch), with ring maps at Z and its images for P3, P5, P7; then the defect run.
+Patch: R 15, half side 20 mm, 3 inner and 4 outer rings. 500 mm plate, 8 PZTs, same step DT0, 97,575 steps, same recorder as the earlier runs.
+**Checks before the runs.** Stable step on a 100 mm plate: limit 6.711 ns with and without the recess, DT0 / limit 0.687: passed. Low-memory set-up: signals
+bit-identical to the old set-up on a 250 mm plate. In the runs: same points and elements in both, dropped elements exactly the recess, constraints differ only at unused nodes,
+removed volume equal to the cylinder to 1e-6, residual <= 1e-12, stability test passed.
+**Method.** L2f as committed (S4), table D30_d0.75_g1800, fits from the new healthy run. The prediction is computed, saved and committed BEFORE the defect record is compared.
+**Verdicts, once:** training grade (envelope <= 5 %, phase <= 0.01 periods) and the 1 % test (envelope <= 1 %, phase <= 0.005), 0-400 us, same code as before.
+If training grade fails: stop, no further tables, no pilot.
