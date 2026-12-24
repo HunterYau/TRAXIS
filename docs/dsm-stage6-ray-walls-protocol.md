@@ -2202,3 +2202,35 @@ removed volume equal to the cylinder to 1e-6, residual <= 1e-12, stability test 
 **Method.** L2f as committed (S4), table D30_d0.75_g1800, fits from the new healthy run. The prediction is computed, saved and committed BEFORE the defect record is compared.
 **Verdicts, once:** training grade (envelope <= 5 %, phase <= 0.01 periods) and the 1 % test (envelope <= 1 %, phase <= 0.005), 0-400 us, same code as before.
 If training grade fails: stop, no further tables, no pilot.
+
+## G2. Registration: thin whole-plate maps, P1 and P2 (written before the runs)
+Plain healthy mesh, "1 in 4" pattern, all kept surface nodes of both faces, same step, recorder and record length. Checks before any use:
+1. Run accepted (residual, stability); its healthy voltages against the stored healthy runs of 2026-12-20: reported.
+2. Fits at spot B (300, 150), all 8 transmitters, against the stored full-ring fits of B, as signals of the full method (392 signals): **<= 0.2 %** each. B is a grid position.
+3. Signals of columns P1 and P2 at B against the stored L2 signals: **<= 0.5 %** (the budget of the faster chain).
+4. Spot Z from the thin P1 map against the prediction of G1 (full rings, other mesh): reported.
+If 1, 2 or 3 fails: stop.
+
+## G3. Registration: pilot of 10 plates (written before any pilot signal exists)
+Positions in mm; all on the grid, all within the limits (checked by code). The pilot shows that generation works. It does NOT show accuracy at untested positions.
+
+| plate | defects | why |
+|---|---|---|
+| A1 | 20 x 0.75 at (80, 422.5) | hard spot: near a corner and its PZT |
+| A2 | 30 x 1.5 at (135, 55) | hard spot: rim 40 mm from the edge |
+| A3 | 40 x 0.75 at (397.5, 262.5) | hard spot: rim 40 mm from PZT P4 |
+| A4 | 20 x 1.5 at (217.5, 312.5) | interior |
+| T1 | 30 x 0.75 at (152.5, 330) + 20 x 2 at (340, 187.5) | reused positions, two depths |
+| T2 | 30 x 2 + 20 x 0.75, same positions | reused, stored walls |
+| T3 | 30 x 1.5 + 20 x 1.5, same positions | reused, stored walls |
+| T4 | 40 x 1.5 at (235, 180) + 20 x 1.5 at (265, 220) | rims 20 mm apart, the minimum |
+| T5 | 40 x 2 at (125, 205) + 30 x 2 at (355, 375) | far apart |
+| T6 | 40 x 0.75 at (305, 110) + 40 x 2 at (115, 360) | two depths |
+
+**A plate is rejected, logged and not saved** if: the bounce rule is not met; the interaction does not converge; any value is not finite or a signal is empty; or more than 5e-3 of a signal
+lies earlier than 10 us before the first possible arrival (5400 m/s, rim to rim). Limits are not changed after seeing results.
+**Stored walls.** They are built with the largest order limits of the three depths, so they depend on positions and diameters only. T2 and T3 are repeated with walls built from nothing in an empty
+folder: the signals must be identical bit by bit. Walls with a plate's own (smaller) order limits, as in the frozen method: signals within **0.01 %** (T2 and T3).
+**Labels.** Every file is read back: labels equal the plan, limits hold again, file hash. Blind check: the first arrivals of each file are compared with the arrival times of all ten sets of
+labelled positions; the best match must be the file's own positions. Depths: the plate is recomputed from the labels read from the file (T2, T3) and must match it; T1, T2, T3 must differ from each other.
+**Timing.** All ten plates with 4 workers if memory allows (3 GB stay free); otherwise with as many as fit, and that is reported.

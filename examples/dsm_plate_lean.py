@@ -69,9 +69,10 @@ class Dress:
 
 
 # ------------------------------------------------------------------------------------------------------------ plate
-def plate(S, fit, volt, ids, dt, walls, CW, mat, cols=ALL, clock=None, keep=True, jmax=fm.JMAX):
+def plate(S, fit, volt, ids, dt, walls, CW, mat, cols=ALL, clock=None, keep=True, jmax=fm.JMAX, healthy=None):
     """S {name: dict(pos, a, T, nT)}; fit {(name, m, charge): (nb, 2, NMAX+1, 2, 3)}; walls(name, name, Nt_in, Nt_out) -> object with
-    apply. cols: transmitter of every column. Returns dict(signals {(tx, rx, fc): series}, J, change, met)."""
+    apply. cols: transmitter of every column. healthy(a, r): healthy record at r for transmitter a
+    (needed for every transmitter except the one of `volt`; without it `volt` is used for all columns). Returns dict(signals {(tx, rx, fc): series}, J, change, met)."""
     ck = clock or Clock(); F, K = mat.f, np.asarray(mat.k); names = list(S); m = {s: pf.mask(K, v['a'], v['nT']) for s, v in S.items()}; No = int(max(v['nT'].max() for v in S.values()))+1; cw = CW[:, :No]
     w = {s: m[s][0][:, None, :No, None, :] for s in names}; D = Dress(S, K, No); ck('interaction set-up'); M = {(s, r): walls(s, r, m[s][1], m[r][1]) for s in names for r in names}; ck('walls')
     from examples import dsm_causal_band5 as c5
@@ -94,7 +95,7 @@ def plate(S, fit, volt, ids, dt, walls, CW, mat, cols=ALL, clock=None, keep=True
             for (r, fc), y in series(P[c], a).items(): out[(c, r, fc)] = float(np.linalg.norm(y[T_]))
         ck('signals'); return out
 
-    def series(P, a): X = dict(zip(rx, Rw*P)); return fs.series(F, {r: X[r] for r in rx if r != a}, X[a], {r: vh[r] for r in rx if r != a}, dt, per)
+    def series(P, a): X = dict(zip(rx, Rw*P)); return fs.series(F, {r: X[r] for r in rx if r != a}, X[a], {r: (healthy(a, r) if healthy else vh[r]) for r in rx if r != a}, dt, per)
     # first order: early x all + late x early (pairs_split), plus the interaction part of the total field
     y0 = {s: inc[s].sum(2) for s in names}; tot = np.zeros((len(cols), len(rx), len(F)), complex)
     for s in names:
