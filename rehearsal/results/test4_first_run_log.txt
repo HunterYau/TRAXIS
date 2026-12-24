@@ -1,0 +1,680 @@
+{
+ "S1": {
+  "true": [
+   [
+    100.0,
+    60.0,
+    40.0,
+    2.0
+   ]
+  ],
+  "recordings": 35,
+  "original": {
+   "all_recordings": {
+    "found": "1 of 1",
+    "false_alarms": 0,
+    "dice": 0.802395,
+    "defects": [
+     {
+      "true": [
+       100.0,
+       60.0,
+       40.0,
+       2.0
+      ],
+      "found": [
+       106.732537,
+       59.214154,
+       40.637273,
+       1.935321
+      ],
+      "centre_error_mm": 6.778245,
+      "diameter_error_percent": 1.593183,
+      "depth_error_mm": -0.064679
+     }
+    ],
+    "targets_met": {
+     "found": true,
+     "no_false_alarms": true,
+     "centre": false,
+     "diameter": true,
+     "dice": true,
+     "depth": true
+    },
+    "all_met": false
+   },
+   "highest_probability": 0.998047,
+   "by_count": {
+    "all": {
+     "score": 0.862632,
+     "smooth_score": 0.815187,
+     "found_share": 1.0,
+     "false_alarms": 0.0,
+     "dice": 0.802395
+    },
+    "20": {
+     "score": 0.808589,
+     "smooth_score": 0.727546,
+     "found_share": 1.0,
+     "false_alarms": 0.0,
+     "dice": 0.71418
+    },
+    "10": {
+     "score": 0.713638,
+     "smooth_score": 0.612074,
+     "found_share": 0.9,
+     "false_alarms": 0.0,
+     "dice": 0.603755
+    },
+    "5": {
+     "score": 0.436605,
+     "smooth_score": 0.443132,
+     "found_share": 0.6,
+     "false_alarms": 0.6,
+     "dice": 0.321472
+    }
+   }
+  },
+  "average_guess_score": 0.081297,
+  "practised": {
+   "all_recordings": {
+    "found": "1 of 1",
+    "false_alarms": 0,
+    "dice": 0.824859,
+    "defects": [
+     {
+      "true": [
+       100.0,
+       60.0,
+       40.0,
+       2.0
+      ],
+      "found": [
+       106.846217,
+       59.930099,
+       42.961249,
+       1.992629
+      ],
+      "centre_error_mm": 6.846574,
+      "diameter_error_percent": 7.403122,
+      "depth_error_mm": -0.007371
+     }
+    ],
+    "targets_met": {
+     "found": true,
+     "no_false_alarms": true,
+     "centre": false,
+     "diameter": true,
+     "dice": true,
+     "depth": true
+    },
+    "all_met": false
+   },
+   "highest_probability": 0.999023,
+   "by_count": {
+    "all": {
+     "score": 0.867803,
+     "smooth_score": 0.793769,
+     "found_share": 1.0,
+     "false_alarms": 0.0,
+     "dice": 0.824859
+    },
+    "20": {
+     "score": 0.642245,
+     "smooth_score": 0.545973,
+     "found_share": 0.8,
+     "false_alarms": 0.0,
+     "dice": 0.50087
+    },
+    "10": {
+     "score": 0.60692,
+     "smooth_score": 0.513499,
+     "found_share": 0.8,
+     "false_alarms": 0.1,
+     "dice": 0.46898
+    },
+    "5": {
+     "score": 0.318301,
+     "smooth_score": 0.286733,
+     "found_share": 0.4,
+     "false_alarms": 0.6,
+     "dice": 0.232456
+    }
+   }
+  }
+ },
+ "S2": {
+  "true": [
+   [
+    170.0,
+    300.0,
+    20.0,
+    2.0
+   ]
+  ],
+  "recordings": 35,
+  "original": {
+   "all_recordings": {
+    "found": "0 of 1",
+    "false_alarms": 0,
+    "dice": 0.0,
+    "defects": [],
+    "targets_met": {
+     "found": false,
+     "no_false_alarms": true,
+     "centre": false,
+     "diameter": false,
+     "dice": false,
+     "depth": false
+    },
+    "all_met": false
+   },
+   "highest_probability": 0.324707,
+   "by_count": {
+    "all": {
+     "score": 0.080035,
+     "smooth_score": 0.067001,
+     "found_share": 0.0,
+     "false_alarms": 0.0,
+     "dice": 0.0
+    },
+    "20": {
+     "score": 0.129754,
+     "smooth_score": 0.132805,
+     "found_share": 0.1,
+     "false_alarms": 0.3,
+     "dice": 0.055172
+    },
+    "10": {
+     "score": 0.060023,
+     "smooth_score": 0.148283,
+     "found_share": 0.0,
+     "false_alarms": 0.8,
+     "dice": 0.014683
+    },
+    "5": {
+     "score": 0.104073,
+     "smooth_score": 0.179469,
+     "found_share": 0.1,
+     "false_alarms": 0.6,
+     "dice": 0.032736
+    }
+   }
+  },
+  "average_guess_score": 0.080255,
+  "practised": {
+   "all_recordings": {
+    "found": "0 of 1",
+    "false_alarms": 1,
+    "dice": 0.0,
+    "defects": [],
+    "targets_met": {
+     "found": false,
+     "no_false_alarms": false,
+     "centre": false,
+     "diameter": false,
+     "dice": false,
+     "depth": false
+    },
+    "all_met": false
+   },
+   "highest_probability": 0.996582,
+   "by_count": {
+    "all": {
+     "score": 0.040166,
+     "smooth_score": 0.185671,
+     "found_share": 0.0,
+     "false_alarms": 1.0,
+     "dice": 0.0
+    },
+    "20": {
+     "score": 0.174134,
+     "smooth_score": 0.268797,
+     "found_share": 0.2,
+     "false_alarms": 0.8,
+     "dice": 0.105636
+    },
+    "10": {
+     "score": 0.341675,
+     "smooth_score": 0.368508,
+     "found_share": 0.5,
+     "false_alarms": 0.4,
+     "dice": 0.190936
+    },
+    "5": {
+     "score": 0.163442,
+     "smooth_score": 0.275726,
+     "found_share": 0.2,
+     "false_alarms": 0.8,
+     "dice": 0.079116
+    }
+   }
+  }
+ },
+ "S1S3": {
+  "true": [
+   [
+    100.0,
+    60.0,
+    40.0,
+    2.0
+   ],
+   [
+    145.0,
+    85.0,
+    20.0,
+    2.0
+   ]
+  ],
+  "recordings": 35,
+  "original": {
+   "all_recordings": {
+    "found": "1 of 2",
+    "false_alarms": 0,
+    "dice": 0.673469,
+    "defects": [
+     {
+      "true": [
+       100.0,
+       60.0,
+       40.0,
+       2.0
+      ],
+      "found": [
+       108.37766,
+       55.601729,
+       42.734539,
+       1.941256
+      ],
+      "centre_error_mm": 9.462028,
+      "diameter_error_percent": 6.836347,
+      "depth_error_mm": -0.058744
+     }
+    ],
+    "targets_met": {
+     "found": false,
+     "no_false_alarms": true,
+     "centre": false,
+     "diameter": false,
+     "dice": false,
+     "depth": false
+    },
+    "all_met": false
+   },
+   "highest_probability": 0.998535,
+   "by_count": {
+    "all": {
+     "score": 0.524841,
+     "smooth_score": 0.557112,
+     "found_share": 0.5,
+     "false_alarms": 0.0,
+     "dice": 0.673469
+    },
+    "20": {
+     "score": 0.495734,
+     "smooth_score": 0.511856,
+     "found_share": 0.5,
+     "false_alarms": 0.0,
+     "dice": 0.577578
+    },
+    "10": {
+     "score": 0.475896,
+     "smooth_score": 0.488845,
+     "found_share": 0.45,
+     "false_alarms": 0.1,
+     "dice": 0.598803
+    },
+    "5": {
+     "score": 0.289922,
+     "smooth_score": 0.412956,
+     "found_share": 0.25,
+     "false_alarms": 0.6,
+     "dice": 0.390648
+    }
+   }
+  },
+  "average_guess_score": 0.081189,
+  "practised": {
+   "all_recordings": {
+    "found": "1 of 2",
+    "false_alarms": 0,
+    "dice": 0.561798,
+    "defects": [
+     {
+      "true": [
+       100.0,
+       60.0,
+       40.0,
+       2.0
+      ],
+      "found": [
+       111.482319,
+       56.178043,
+       38.425709,
+       2.011688
+      ],
+      "centre_error_mm": 12.101694,
+      "diameter_error_percent": -3.935727,
+      "depth_error_mm": 0.011688
+     }
+    ],
+    "targets_met": {
+     "found": false,
+     "no_false_alarms": true,
+     "centre": false,
+     "diameter": false,
+     "dice": false,
+     "depth": false
+    },
+    "all_met": false
+   },
+   "highest_probability": 0.992676,
+   "by_count": {
+    "all": {
+     "score": 0.500282,
+     "smooth_score": 0.499295,
+     "found_share": 0.5,
+     "false_alarms": 0.0,
+     "dice": 0.561798
+    },
+    "20": {
+     "score": 0.410577,
+     "smooth_score": 0.45144,
+     "found_share": 0.4,
+     "false_alarms": 0.2,
+     "dice": 0.470022
+    },
+    "10": {
+     "score": 0.433663,
+     "smooth_score": 0.449232,
+     "found_share": 0.4,
+     "false_alarms": 0.1,
+     "dice": 0.510487
+    },
+    "5": {
+     "score": 0.191953,
+     "smooth_score": 0.288645,
+     "found_share": 0.15,
+     "false_alarms": 0.5,
+     "dice": 0.198275
+    }
+   }
+  }
+ },
+ "one-defect": {
+  "true": [
+   [
+    300.0,
+    150.0,
+    40.0,
+    2.0
+   ]
+  ],
+  "recordings": 70,
+  "original": {
+   "all_recordings": {
+    "found": "0 of 1",
+    "false_alarms": 1,
+    "dice": 0.0,
+    "defects": [],
+    "targets_met": {
+     "found": false,
+     "no_false_alarms": false,
+     "centre": false,
+     "diameter": false,
+     "dice": false,
+     "depth": false
+    },
+    "all_met": false
+   },
+   "highest_probability": 0.530273,
+   "by_count": {
+    "all": {
+     "score": 0.044493,
+     "smooth_score": 0.120627,
+     "found_share": 0.0,
+     "false_alarms": 1.0,
+     "dice": 0.0
+    },
+    "20": {
+     "score": 0.238338,
+     "smooth_score": 0.268525,
+     "found_share": 0.3,
+     "false_alarms": 0.4,
+     "dice": 0.15827
+    },
+    "10": {
+     "score": 0.355669,
+     "smooth_score": 0.324351,
+     "found_share": 0.5,
+     "false_alarms": 0.3,
+     "dice": 0.279697
+    },
+    "5": {
+     "score": 0.182006,
+     "smooth_score": 0.224799,
+     "found_share": 0.2,
+     "false_alarms": 0.6,
+     "dice": 0.148258
+    }
+   }
+  },
+  "average_guess_score": 0.080785,
+  "practised": {
+   "all_recordings": {
+    "found": "1 of 1",
+    "false_alarms": 0,
+    "dice": 0.95,
+    "defects": [
+     {
+      "true": [
+       300.0,
+       150.0,
+       40.0,
+       2.0
+      ],
+      "found": [
+       299.328926,
+       148.4375,
+       38.928027,
+       1.981261
+      ],
+      "centre_error_mm": 1.700514,
+      "diameter_error_percent": -2.679932,
+      "depth_error_mm": -0.018739
+     }
+    ],
+    "targets_met": {
+     "found": true,
+     "no_false_alarms": true,
+     "centre": true,
+     "diameter": true,
+     "dice": true,
+     "depth": true
+    },
+    "all_met": true
+   },
+   "highest_probability": 1.0,
+   "by_count": {
+    "all": {
+     "score": 0.959351,
+     "smooth_score": 0.923477,
+     "found_share": 1.0,
+     "false_alarms": 0.0,
+     "dice": 0.95
+    },
+    "20": {
+     "score": 0.945923,
+     "smooth_score": 0.933071,
+     "found_share": 1.0,
+     "false_alarms": 0.0,
+     "dice": 0.904894
+    },
+    "10": {
+     "score": 0.926307,
+     "smooth_score": 0.932933,
+     "found_share": 1.0,
+     "false_alarms": 0.0,
+     "dice": 0.886073
+    },
+    "5": {
+     "score": 0.75997,
+     "smooth_score": 0.796604,
+     "found_share": 0.9,
+     "false_alarms": 0.1,
+     "dice": 0.702422
+    }
+   }
+  }
+ },
+ "two-defects": {
+  "true": [
+   [
+    180.0,
+    300.0,
+    40.0,
+    2.0
+   ],
+   [
+    300.0,
+    150.0,
+    40.0,
+    2.0
+   ]
+  ],
+  "recordings": 70,
+  "original": {
+   "all_recordings": {
+    "found": "0 of 2",
+    "false_alarms": 0,
+    "dice": 0.0,
+    "defects": [],
+    "targets_met": {
+     "found": false,
+     "no_false_alarms": true,
+     "centre": false,
+     "diameter": false,
+     "dice": false,
+     "depth": false
+    },
+    "all_met": false
+   },
+   "highest_probability": 0.368896,
+   "by_count": {
+    "all": {
+     "score": 0.080224,
+     "smooth_score": 0.037422,
+     "found_share": 0.0,
+     "false_alarms": 0.0,
+     "dice": 0.0
+    },
+    "20": {
+     "score": 0.06941,
+     "smooth_score": 0.085053,
+     "found_share": 0.0,
+     "false_alarms": 0.4,
+     "dice": 0.004013
+    },
+    "10": {
+     "score": 0.126289,
+     "smooth_score": 0.107862,
+     "found_share": 0.1,
+     "false_alarms": 0.4,
+     "dice": 0.057703
+    },
+    "5": {
+     "score": 0.071321,
+     "smooth_score": 0.067505,
+     "found_share": 0.0,
+     "false_alarms": 0.3,
+     "dice": 0.0
+    }
+   }
+  },
+  "average_guess_score": 0.08064,
+  "practised": {
+   "all_recordings": {
+    "found": "2 of 2",
+    "false_alarms": 0,
+    "dice": 0.907407,
+    "defects": [
+     {
+      "true": [
+       180.0,
+       300.0,
+       40.0,
+       2.0
+      ],
+      "found": [
+       181.862571,
+       299.538352,
+       41.348183,
+       1.974247
+      ],
+      "centre_error_mm": 1.918929,
+      "diameter_error_percent": 3.370458,
+      "depth_error_mm": -0.025753
+     },
+     {
+      "true": [
+       300.0,
+       150.0,
+       40.0,
+       2.0
+      ],
+      "found": [
+       298.177083,
+       149.522569,
+       37.400839,
+       1.997092
+      ],
+      "centre_error_mm": 1.8844,
+      "diameter_error_percent": -6.497903,
+      "depth_error_mm": -0.002908
+     }
+    ],
+    "targets_met": {
+     "found": true,
+     "no_false_alarms": true,
+     "centre": true,
+     "diameter": true,
+     "dice": true,
+     "depth": true
+    },
+    "all_met": true
+   },
+   "highest_probability": 1.0,
+   "by_count": {
+    "all": {
+     "score": 0.945154,
+     "smooth_score": 0.927628,
+     "found_share": 1.0,
+     "false_alarms": 0.0,
+     "dice": 0.907407
+    },
+    "20": {
+     "score": 0.906212,
+     "smooth_score": 0.88143,
+     "found_share": 1.0,
+     "false_alarms": 0.0,
+     "dice": 0.842842
+    },
+    "10": {
+     "score": 0.76815,
+     "smooth_score": 0.705577,
+     "found_share": 0.9,
+     "false_alarms": 0.1,
+     "dice": 0.678907
+    },
+    "5": {
+     "score": 0.510501,
+     "smooth_score": 0.49449,
+     "found_share": 0.6,
+     "false_alarms": 0.4,
+     "dice": 0.479033
+    }
+   }
+  }
+ }
+}
+{'S1': {'random without reverses': (np.float64(0.636), np.float64(0.592)), 'uncertainty rule': (np.float64(0.757), np.float64(0.68)), 'adaptive AI': (np.float64(0.668), np.float64(0.675))}, 'S2': {'random without reverses': (np.float64(0.102), np.float64(0.145)), 'uncertainty rule': (np.float64(0.062), np.float64(0.121)), 'adaptive AI': (np.float64(0.089), np.float64(0.279))}, 'S1S3': {'random without reverses': (np.float64(0.359), np.float64(0.429)), 'uncertainty rule': (np.float64(0.42), np.float64(0.454)), 'adaptive AI': (np.float64(0.441), np.float64(0.431))}, 'one-defect': {'random without reverses': (np.float64(0.109), np.float64(0.176)), 'uncertainty rule': (np.float64(0.074), np.float64(0.192)), 'adaptive AI': (np.float64(0.063), np.float64(0.062))}, 'two-defects': {'random without reverses': (np.float64(0.111), np.float64(0.104)), 'uncertainty rule': (np.float64(0.049), np.float64(0.051)), 'adaptive AI': (np.float64(0.065), np.float64(0.04))}}
