@@ -8,6 +8,7 @@
   python -B -m rehearsal.test4 final      the one run on the physics-simulated plates
   python -B -m rehearsal.test4 stress     stress tests on new artificial plates"""
 import argparse
+import gc
 import json
 
 import numpy as np
@@ -42,6 +43,7 @@ def practice(plates, share, link_ctx, batch=16):
 def second(name, source, setting, names):
     scale = json.loads((RESULTS/'signal_scales.json').read_text()); P, _ = physics_plates('train', scale); P = [p for p in P if p['name'] in names]; ctx = link_up([source]).ctx
     train(name, seed_of('second version', source) % 1000, settings=dict(lr=setting['lr'], steps=setting['steps'], warmup=.1, validate_every=setting['steps']), init=OUT/f'models/{source}.pt', extra=practice(P, setting['physics'], ctx), model=vars(link_up([source]).models[0].config))
+    del P, ctx; gc.collect(); torch.cuda.empty_cache()             # otherwise the next limit check takes the leftovers for another GPU job
 
 
 def physics_scans(link, plates, healthy=True):
@@ -122,11 +124,13 @@ def oracle(split='pick_test', n=12):
         R = read('final' if split == 'pick_test' else 'val', 'all'); ids = [P.ids[i] for i in idx]; out = {m: float(curve([r for r in R if r['method'] == m and r['plate'] in ids]).mean()) for m in sorted({r['method'] for r in R})}; out['oracle (cheating)'] = float(curve(torch.load(f, weights_only=False)).mean()); save_json(RESULTS/f'oracle_{split}.json', dict(plates=ids, average_score_1_to_30=out)); print(out)
 
 
-def final():
-    check_frozen()
-    if (RESULTS/'test4.json').exists(): raise SystemExit('already done once')
-    with Guard('test 4') as g:
-        scale = json.loads((RESULTS/'signal_scales.json').read_text()); A = physics_plates('test', scale)[0]+physics_plates('train', scale)[0]; N = models_used(); out = dict(made=now(), kind='PHYSICS-SIMULATED PLATES', unseen=['S1', 'S2', 'S1S3'], used_before=['one-defect', 'two-defects'], reconstruction={}, adaptive={}); keep = {}; rows = []
+def final(dry=False):
+    """dry: the same code on one-defect and two-defects only, before the freeze."""
+    if not dry: check_frozen()
+    name = 'dry_run_test4' if dry else 'test4'
+    if (RESULTS/f'{name}.json').exists(): raise SystemExit('already done once')
+    with Guard(name) as g:
+        scale = json.loads((RESULTS/'signal_scales.json').read_text()); A = ([] if dry else physics_plates('test', scale)[0])+physics_plates('train', scale)[0]; N = models_used(); out = dict(made=now(), kind='PHYSICS-SIMULATED PLATES', unseen=['S1', 'S2', 'S1S3'], used_before=['one-defect', 'two-defects'], reconstruction={}, adaptive={}); keep = {}; rows = []
         for version, names in (('original', N), ('practised', [f'{n}_practised' for n in N])):
             link = link_up(names)
             for p in physics_scans(link, A):
@@ -143,22 +147,23 @@ def final():
                         for _ in range(20): s.acquire(pol(s.view(pol.needs_maps))); m = s.maps(); Q.append(T.score(T.sums_of_maps(m['probability'], m['loss'])).mean().item()); e = [J(m, i) for i in range(k)]; C.append(float(np.mean([combine(CFG, np.array(q['errors'])) for q in e]))); H.append(float(np.mean([1-q['facts'][1]/len(p['defects']) for q in e]))); g.check()
                         res[name] = dict(score_curve=C, smooth_curve=Q, found_curve=H, average_score_1_to_20=np.mean(C), average_smooth_1_to_20=np.mean(Q), choices=[OPT.name(o) for o in s.history[0]] if k == 1 else None)
                     out['adaptive'][p['name']] = res
-        save_torch(OUT/'test4/maps.pt', {f'{a}/{b}': v for (a, b), v in keep.items()}); (OUT/'test4/rows.jsonl').write_text('\n'.join(json.dumps(clean(r)) for r in rows)); save_json(RESULTS/'test4.json', clean(out)); print(json.dumps(clean(out['reconstruction']), indent=1)); print({p: {m: (round(r['average_score_1_to_20'], 3), round(r['average_smooth_1_to_20'], 3)) for m, r in v.items()} for p, v in out['adaptive'].items()})
+        save_torch(OUT/f'{name}/maps.pt', {f'{a}/{b}': v for (a, b), v in keep.items()}); (OUT/f'{name}/rows.jsonl').write_text('\n'.join(json.dumps(clean(r)) for r in rows)); save_json(RESULTS/f'{name}.json', clean(out)); print(json.dumps(clean(out['reconstruction']), indent=1)); print({p: {m: (round(r['average_score_1_to_20'], 3), round(r['average_smooth_1_to_20'], 3)) for m, r in v.items()} for p, v in out['adaptive'].items()})
 
 
-def stress():
-    check_frozen()
-    if (RESULTS/'stress.json').exists(): raise SystemExit('already done')
+def stress(dry=False):
+    if not dry: check_frozen()
+    name = 'dry_run_stress' if dry else 'stress'
+    if (RESULTS/f'{name}.json').exists(): raise SystemExit('already done')
     from .signals import Maker, load_fit
     with Guard('stress tests') as g:
-        link = link_up(); P = Plates('stress'); check_new(link, P); geo = geometry(); sel = load_selector(json.loads(LEVELS.read_text())['selector'], geo); M = Maker(load_fit(), stretch=1.01); n = lambda y: (y.reshape(28, 5, -1)/P.unit[None, :, None].double()).reshape(140, -1).float(); slow_h = n(M.healthy()); slow = [(slow_h, n(M.change(d))) for d in P.defects]; no3 = (OPT.tx != 2) & (OPT.rx != 2); out = {}
+        link = link_up(); P = Plates('pick_validation' if dry else 'stress'); check_new(link, P); geo = geometry(); sel = load_selector(json.loads(LEVELS.read_text())['selector'], geo); M = Maker(load_fit(), stretch=1.01); n = lambda y: (y.reshape(28, 5, -1)/P.unit[None, :, None].double()).reshape(140, -1).float(); slow_h = n(M.healthy()); slow = [(slow_h, n(M.change(d))) for d in P.defects]; no3 = (OPT.tx != 2) & (OPT.rx != 2); out = {}
         cases = {'normal': {}, '3x noise': dict(noise=3.), '10% sensor strength differences': dict(gain_sd=.10), '1% time stretch': dict(stretch=True), 'P3 missing': dict(missing=(2,)), 'no healthy recordings (flag set)': dict(healthy=False)}
         for case, c in cases.items():
-            kw = {k: v for k, v in c.items() if k in ('noise', 'gain_sd')}; H = c.get('healthy', True); idx = list(range(len(P))); parts = [encode_plates(link, P, [i], 0, H, **kw, **(dict(stretched=slow[i]) if c.get('stretch') else {})) for i in idx]; enc = [[torch.cat([p[0][m][j] for p in parts]) for j in range(len(parts[0][0][m]))] for m in range(len(link.models))]; en = torch.cat([p[1] for p in parts])
+            kw = {k: v for k, v in c.items() if k in ('noise', 'gain_sd')}; H = c.get('healthy', True); idx = list(range(6 if dry else len(P))); parts = [encode_plates(link, P, [i], 0, H, **kw, **(dict(stretched=slow[i]) if c.get('stretch') else {})) for i in idx]; enc = [[torch.cat([p[0][m][j] for p in parts]) for j in range(len(parts[0][0][m]))] for m in range(len(link.models))]; en = torch.cat([p[1] for p in parts])
             rows = [r for i in idx for r in judge_split(link, P, (10, 35), ('all',), [i], 3, g, H, missing=c.get('missing', ()), **kw, **(dict(stretched=slow[i]) if c.get('stretch') else {}))]; res = dict(reconstruction=table(rows)); av = no3 if c.get('missing') else None
             for name, pol, reps in (('random without reverses', Random(OPT, False), 5), ('uncertainty rule', Rule(geo), 1), ('adaptive AI', sel, 1)): R = [q for r in range(reps) for q in scan(link, P, idx, pol, 'all', 20, 0, [r]*len(idx), g, name, (enc, en), H, av)]; res[name] = dict(damaged=curve(R).mean(0).tolist(), average_1_to_20=float(curve(R).mean()), per_plate=curve(R).mean(1).tolist())
             res['adaptive AI minus random'] = interval(np.array(res['adaptive AI']['per_plate'])-np.array(res['random without reverses']['per_plate'])); out[case] = res; print(case, {k: round(v['average_1_to_20'], 3) for k, v in res.items() if isinstance(v, dict) and 'average_1_to_20' in v}, [(r['count'], r['found_share'], r['dice'], r['score']) for r in res['reconstruction']], flush=True)
-        save_json(RESULTS/'stress.json', clean(dict(plates='20 new ARTIFICIAL plates', cases=out)))
+        save_json(RESULTS/f'{name}.json', clean(dict(plates=f'{len(idx)} ARTIFICIAL plates ({P.split})', cases=out)))
 
 
-if __name__ == '__main__': a = argparse.ArgumentParser(); a.add_argument('step', choices=('choose', 'adapt', 'plan', 'freeze', 'pick', 'final', 'stress', 'oracle_val')); a.add_argument('--selector', default='s0'); v = a.parse_args(); main({'choose': choose, 'adapt': adapt, 'plan': lambda: plan(v.selector), 'freeze': freeze, 'pick': pick_final, 'final': final, 'stress': stress, 'oracle_val': lambda: oracle('pick_validation')}[v.step])
+if __name__ == '__main__': a = argparse.ArgumentParser(); a.add_argument('step', choices=('choose', 'adapt', 'plan', 'freeze', 'pick', 'final', 'stress', 'oracle_val', 'dry')); a.add_argument('--selector', default='s0'); v = a.parse_args(); main({'choose': choose, 'adapt': adapt, 'plan': lambda: plan(v.selector), 'freeze': freeze, 'pick': pick_final, 'final': final, 'stress': stress, 'oracle_val': lambda: oracle('pick_validation'), 'dry': lambda: (final(True), stress(True))}[v.step])

@@ -1,0 +1,212 @@
+{
+ "rule": "highest average smooth score on two-defects (all, 20, 10, 5 recordings) after practising on one-defect only, among settings that lose at most 0.03 on artificial validation plates",
+ "chosen": {
+  "lr": 0.0001,
+  "steps": 1000,
+  "physics": 0.6
+ },
+ "tried": [
+  {
+   "setting": null,
+   "two_defects": {
+    "all": {
+     "smooth_score": 0.02121,
+     "score": 0.020049,
+     "new_defect_found": 0.0,
+     "false_alarms": 3.0
+    },
+    "20": {
+     "smooth_score": 0.068762,
+     "score": 0.062709,
+     "new_defect_found": 0.0,
+     "false_alarms": 1.5
+    },
+    "10": {
+     "smooth_score": 0.059249,
+     "score": 0.053716,
+     "new_defect_found": 0.0,
+     "false_alarms": 1.5
+    },
+    "5": {
+     "smooth_score": 0.093812,
+     "score": 0.087045,
+     "new_defect_found": 0.05,
+     "false_alarms": 1.0
+    }
+   },
+   "artificial_validation_score": 0.431085
+  },
+  {
+   "setting": {
+    "lr": 3e-05,
+    "steps": 400,
+    "physics": 0.3
+   },
+   "two_defects": {
+    "all": {
+     "smooth_score": 0.111863,
+     "score": 0.050843,
+     "new_defect_found": 0.0,
+     "false_alarms": 1.0
+    },
+    "20": {
+     "smooth_score": 0.217325,
+     "score": 0.186212,
+     "new_defect_found": 0.15,
+     "false_alarms": 1.0
+    },
+    "10": {
+     "smooth_score": 0.14263,
+     "score": 0.108574,
+     "new_defect_found": 0.0,
+     "false_alarms": 0.85
+    },
+    "5": {
+     "smooth_score": 0.125715,
+     "score": 0.109392,
+     "new_defect_found": 0.05,
+     "false_alarms": 0.95
+    }
+   },
+   "artificial_validation_score": 0.435482
+  },
+  {
+   "setting": {
+    "lr": 0.0001,
+    "steps": 400,
+    "physics": 0.3
+   },
+   "two_defects": {
+    "all": {
+     "smooth_score": 0.424345,
+     "score": 0.458495,
+     "new_defect_found": 0.0,
+     "false_alarms": 0.0
+    },
+    "20": {
+     "smooth_score": 0.297159,
+     "score": 0.247204,
+     "new_defect_found": 0.05,
+     "false_alarms": 0.65
+    },
+    "10": {
+     "smooth_score": 0.233313,
+     "score": 0.190386,
+     "new_defect_found": 0.0,
+     "false_alarms": 0.65
+    },
+    "5": {
+     "smooth_score": 0.141681,
+     "score": 0.130468,
+     "new_defect_found": 0.05,
+     "false_alarms": 0.85
+    }
+   },
+   "artificial_validation_score": 0.426034
+  },
+  {
+   "setting": {
+    "lr": 0.0001,
+    "steps": 1000,
+    "physics": 0.3
+   },
+   "two_defects": {
+    "all": {
+     "smooth_score": 0.484841,
+     "score": 0.496217,
+     "new_defect_found": 0.0,
+     "false_alarms": 0.0
+    },
+    "20": {
+     "smooth_score": 0.349188,
+     "score": 0.347237,
+     "new_defect_found": 0.0,
+     "false_alarms": 0.35
+    },
+    "10": {
+     "smooth_score": 0.267791,
+     "score": 0.222038,
+     "new_defect_found": 0.0,
+     "false_alarms": 0.55
+    },
+    "5": {
+     "smooth_score": 0.170402,
+     "score": 0.176084,
+     "new_defect_found": 0.05,
+     "false_alarms": 0.8
+    }
+   },
+   "artificial_validation_score": 0.428391
+  },
+  {
+   "setting": {
+    "lr": 0.0003,
+    "steps": 600,
+    "physics": 0.3
+   },
+   "two_defects": {
+    "all": {
+     "smooth_score": 0.50016,
+     "score": 0.505821,
+     "new_defect_found": 0.0,
+     "false_alarms": 0.0
+    },
+    "20": {
+     "smooth_score": 0.369232,
+     "score": 0.375659,
+     "new_defect_found": 0.05,
+     "false_alarms": 0.25
+    },
+    "10": {
+     "smooth_score": 0.281976,
+     "score": 0.230073,
+     "new_defect_found": 0.0,
+     "false_alarms": 0.55
+    },
+    "5": {
+     "smooth_score": 0.175691,
+     "score": 0.177588,
+     "new_defect_found": 0.05,
+     "false_alarms": 0.9
+    }
+   },
+   "artificial_validation_score": 0.428751
+  },
+  {
+   "setting": {
+    "lr": 0.0001,
+    "steps": 1000,
+    "physics": 0.6
+   },
+   "two_defects": {
+    "all": {
+     "smooth_score": 0.508265,
+     "score": 0.511054,
+     "new_defect_found": 0.0,
+     "false_alarms": 0.0
+    },
+    "20": {
+     "smooth_score": 0.43341,
+     "score": 0.477451,
+     "new_defect_found": 0.15,
+     "false_alarms": 0.2
+    },
+    "10": {
+     "smooth_score": 0.317841,
+     "score": 0.273493,
+     "new_defect_found": 0.0,
+     "false_alarms": 0.5
+    },
+    "5": {
+     "smooth_score": 0.207413,
+     "score": 0.180334,
+     "new_defect_found": 0.05,
+     "false_alarms": 0.8
+    }
+   },
+   "artificial_validation_score": 0.417381
+  }
+ ],
+ "made": "2026-12-23 21:38:39",
+ "note": "S1, S2 and S1S3 were not used"
+}

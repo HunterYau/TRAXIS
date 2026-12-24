@@ -1,0 +1,39 @@
+{
+ "written": "2026-12-23 21:42:49",
+ "plates": "60 new artificial pick_test plates",
+ "methods": [
+  "random",
+  "random without reverses",
+  "fixed list",
+  "uncertainty rule",
+  "adaptive AI",
+  "cheating oracle on 12 damaged plates"
+ ],
+ "main": "average strict map score over measurements 1-30, damaged plates, all senders, adaptive AI minus random without reverses, paired 95% interval from resampling plates",
+ "random_repeats": 10,
+ "counts": [
+  1,
+  2,
+  3,
+  5,
+  8,
+  12,
+  20,
+  30
+ ],
+ "score_levels": [
+  0.1,
+  0.21,
+  0.33,
+  0.44,
+  0.55
+ ],
+ "how_levels_were_set": "five even steps up to the best validation score after 30 measurements",
+ "senders": [
+  "all",
+  "P1",
+  "P1P2"
+ ],
+ "selector": "t_noranking",
+ "healthy_plates": "reported separately"
+}

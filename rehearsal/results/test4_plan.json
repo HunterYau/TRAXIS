@@ -1,0 +1,14 @@
+{
+ "written": "2026-12-23 21:42:49",
+ "reconstruction": "originals and practised copies on S1, S2, S1S3: all available recordings, and 5, 10 and 20 (10 random sets per plate, the same for both versions); one-defect and two-defects separately because they were used to adjust the artificial signals and to practise",
+ "did_practice_help": "difference in map score and smooth score, practised minus original, per plate and count; three plates, so no significance claim",
+ "adaptive": "originals only; choosing from existing recordings, measurements 1-20, against random without reverses (20 repeats) and the uncertainty rule",
+ "stress": {
+  "noise": "3 x",
+  "sensor_strength": "sd 10% instead of 5%",
+  "time_stretch": "waves 1% slower, healthy recording not stretched",
+  "missing_pzt": "P3 neither sends nor receives",
+  "no_healthy_recording": "flag set"
+ },
+ "practice_plates_only_had": "defects 40 mm wide and 2 mm deep"
+}
