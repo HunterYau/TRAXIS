@@ -1818,3 +1818,48 @@ No walls in this step.
    Relative error ≤ 5e-3.
 5. *Neglected near fields:* the earlier estimate (about 1e-4 at the burst centres, up to 3e-2 at 24 and 450 kHz) is
    carried as a known omission. It cannot be tested without case (d).
+
+### C1 first run: all four checks fail; cause found; amendment C1b (written before the second run; case (d) not opened)
+First run (`C1_interaction_first.json`), as registered:
+- The iteration grows without limit and the interaction signals are garbage (interaction / total = 1.0).
+- Margins 6 and 8 and the unmasked version differ from margin 4 by factors of 35–100.
+- Translation error is up to 6.3e-3 (limit 5e-3), S3→S1 at 100 kHz.
+
+**Cause: a mistake in the registered definition, not the physics.** The result was "received through T a", so the
+interaction part kept its unmasked high orders. The translation makes these enormous (Hankel functions of high order at a
+51.5 mm distance), and they multiply table entries that are only rounding noise. In variables scaled by the field at the
+rim, the margin-4 spectral radius is 0.25–0.47 at five test bins. At margins 6–8 below about 60 kHz it exceeds 1 because
+S0 table entries stop falling at about 1e-11 (rounding), above the 1e-11 clean-up threshold used in A3.
+
+**Amendment C1b:**
+1. The incident part is received through T as before. The interaction part a − inc is received through T w (once per
+   crossing, as in method L).
+2. All solves use rim-scaled variables J_n(k a) a_n.
+3. The margin and unmasked comparisons use a table cleaned by its own decay: for each entry, beyond order k a + 1, it is
+   set to zero from the first order at which it stops falling at least as fast as before (ratio to the previous order more
+   than twice the previous ratio), or below 1e-11. Method L's own result (margin 4) uses the table as it is.
+4. Limits unchanged. The translation check is unchanged, so its first result stands.
+
+**C1b first pass, and a fix to the cleaning rule (C1c).** The spectral radius is the same (0.470) for margins 4, 6, 8 and for no
+masks, and the iteration equals the direct solve to 3e-11. All cleaned versions differ from method L by the same 6.5e-3,
+and so does margin 4 with the cleaned table. The difference is therefore the cleaning, not the masks: the decay rule also
+cut real entries where the table dips (sizes in the result). C1c: the decay rule acts only once an entry has fallen below
+1e-7. Nothing else changes. Method L (margin 4, table as it is) is the same in all passes.
+
+### C1 results (final pass, C1c; case (d) not opened)
+| check | result | limit | verdict |
+|---|---|---|---|
+| spectral radius, margin 4 | max 0.470 (423 kHz), median 0.310, never ≥ 1 | < 1 | pass |
+| last increment | 5.7e-11 after 30 steps | < 1e-8 | pass |
+| iteration against direct solve | 2.9e-11 | 1e-6 | pass |
+| margin 6 / margin 8 against 4, signals | 7.1e-4 / 7.5e-4 | 5e-3 | pass |
+| no masks (cleaned table) against margin 4 | 7.5e-4 | 5e-3 | pass |
+| translated field on the other rim | ≤ 5.7e-3 (S3→S1, 300 kHz); the other 13 points ≤ 4.2e-3 | 5e-3 | **fails narrowly** |
+
+- The translation miss is truncation by the masks, not an error in the formula. The same check gives 9e-4 at margin 6 and
+  1.2e-4 at margin 8 at that point. The signals change by only 7e-4 between those margins. The limit is not changed, and the row stays a fail.
+- C1 took three passes. The first definition was wrong (C1b) and the first cleaning rule cut real entries (C1c). Both
+  amendments were written after seeing internal checks. No simulation was involved.
+- The registered size measure (interaction as a fraction of the total) came out at median 0.56, worst 1.003, because the
+  masked interaction is large at this 21.5 mm gap.
+- Not covered: near fields between the recesses (check 5), and walls.
