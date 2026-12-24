@@ -88,11 +88,15 @@ def coarse_nodes(F, n): x = np.linspace(math.sqrt(F[0]), math.sqrt(F[-1]), n)**2
 class Wall:
     """M (src -> rec) between the orders of the masks: apply(cols) for coefficient columns on all bins (nb, C, NMAX+1, 2, 3)."""
 
-    def __init__(self, mat, src, rec, Nt_in, Nt_out, nodes=40, tau_max=TAU_MAX, L=rw.L, sel=None, conv=True):
+    def __init__(self, mat, src, rec, Nt_in, Nt_out, nodes=40, tau_max=TAU_MAX, L=rw.L, sel=None, conv=True, drop=0., kaR=.02):
         self.mat, self.Nin, self.Nout = mat, Nt_in, Nt_out; F = mat.f; self.sel = np.arange(len(F)) if sel is None else np.asarray(sel); self.t = {}; c0 = time.process_time()
         self.Dmax = np.maximum(D_S, mat.cg*rw.CFG['tau2']); D = float(self.Dmax.max()); self.st = wf.Straight(src, rec, *L, D); self.co = wf.Corners(src, rec, *L, D)
         if conv:
-            ks = mat.k[[0, len(F)//2, -1]]; self.ch = wf.Converting(self.co, *L, list(ks), tau_max); self.t['setup'] = time.process_time()-c0; self.count = self.ch.ch.count; self._fill(nodes)
+            ks = mat.k[[0, len(F)//2, -1]]; self.ch = wf.Converting(self.co, *L, list(ks), tau_max)
+            if drop:
+                qs = np.linspace(0, len(F)-1, 7).astype(int)[1:-1]; Nr = lambda q, Nt: [int(min(Nt[q][t], math.ceil(mat.k[q][t]*kaR)+1)) for t in range(3)]
+                self.ch.prune([mat.k[q] for q in qs], [mat.table(q) for q in qs], [(Nr(q, Nt_out), Nr(q, Nt_in)) for q in qs], drop)
+            self.t['setup'] = time.process_time()-c0; self.count = self.ch.ch.count; self._fill(nodes)
         else: self.conv = None
 
     def _fill(self, nodes):

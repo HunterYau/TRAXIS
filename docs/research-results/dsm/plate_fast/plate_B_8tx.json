@@ -1,0 +1,82 @@
+{
+ "version": "plate-run-1",
+ "case": "spot B (300, 150), 8 transmitters",
+ "nodes": 160,
+ "drop": 0.001,
+ "chains": {
+  "2": 32,
+  "3": 190,
+  "4": 469,
+  "5": 334
+ },
+ "cpu_s": 442.3125,
+ "cpu_h": 0.12286458333333333,
+ "wall_clock_s": 458.5429208278656,
+ "parts_s": {
+  "python + imports": 0.734375,
+  "load tables": 0.125,
+  "load fit data": 1.671875,
+  "fits": 234.0,
+  "scattering": 0.15625,
+  "walls": 202.734375,
+  "assembly + synthesis": 2.890625
+ },
+ "wall_parts_s": {
+  "setup": 6.078125,
+  "pencil": 154.96875,
+  "fill": 3.34375,
+  "straight": 33.9375,
+  "cray": 4.015625,
+  "cconv_apply": 0.28125,
+  "apply": 38.265625
+ },
+ "fits_each": [
+  [
+   "P1+P2",
+   "B0",
+   "own mesh",
+   4,
+   79.22
+  ],
+  [
+   "P3",
+   "B2",
+   "plain",
+   2,
+   13.59
+  ],
+  [
+   "P4",
+   "B6",
+   "plain",
+   2,
+   13.42
+  ],
+  [
+   "P5",
+   "B4",
+   "own mesh",
+   2,
+   52.61
+  ],
+  [
+   "P6+P7",
+   "B3",
+   "plain",
+   4,
+   24.84
+  ],
+  [
+   "P8",
+   "B1",
+   "own mesh",
+   2,
+   50.31
+  ]
+ ],
+ "signals": 392,
+ "reciprocity": {
+  "worst": 0.0900096447665065,
+  "median": 0.07293366594631667
+ }
+}

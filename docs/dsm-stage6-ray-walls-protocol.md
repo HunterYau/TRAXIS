@@ -1860,6 +1860,72 @@ cut real entries where the table dips (sizes in the result). C1c: the decay rule
   1.2e-4 at margin 8 at that point. The signals change by only 7e-4 between those margins. The limit is not changed, and the row stays a fail.
 - C1 took three passes. The first definition was wrong (C1b) and the first cleaning rule cut real entries (C1c). Both
   amendments were written after seeing internal checks. No simulation was involved.
-- The registered size measure (interaction as a fraction of the total) came out at median 0.56, worst 1.003, because the
-  masked interaction is large at this 21.5 mm gap.
+- Size: interaction as a fraction of the total signal is median 0.56, worst 1.003. This was checked because it looked large.
+  At S3 the field arriving from S1 is 0.5–1.2 times the direct incident field (at S1 from S3 it is 0.11–0.32), so it is real.
+- Added after the run, not registered: reciprocity of the interaction part between P1, P3, P5 and P7 holds to 1.3e-3 to 2.3e-3
 - Not covered: near fields between the recesses (check 5), and walls.
+
+## Part B results (2026-12-23)
+**Target met: 0.123 CPU-h per one-defect plate, measured** (442 CPU-s, one thread, machine otherwise idle, 7.6 min on one core).
+Spot B, all 8 transmitters, 392 signals, first bounce, from program start to signals: `examples.dsm_plate_run plate`.
+Frozen fast version: 6.56 CPU-h of walls and set-up, timed with 8 input columns (2 real transmitters + 6 stand-ins), so it covered
+8 transmitters' worth of wall work but not the fits (about 2 CPU-h, estimated).
+
+| part of the new run | CPU-s |
+|---|---|
+| fits, 8 positions, voltage and charge | 234 (3 patches with their own mesh: 182; 4 plain patches: 52) |
+| converting corners (set-up 6, 160 frequencies 155, fill 3) | 164 |
+| straight edges | 34 |
+| type-keeping corners | 4 |
+| loading, scattering, assembly, synthesis | about 6 |
+
+| change | alone |
+|---|---|
+| N1 material tables stored once | 302 edge solves per bin (about 2 s) removed |
+| N2 straight edges on one shared contour | 1.81 → 0.026 s per bin, error ≤ 1.5e-6 |
+| N3 type-keeping corners | 0.41 → 0.004 s per bin, ≤ 1.1e-5 |
+| N4 all chains at once | 22–27 → 3–14 s per bin |
+| N5 late chains dropped | about 6,300 → 1,900 chains |
+| N5b weak chains dropped (0.1 % of the energy); added during B | 1,998 → 1,147 chains (S1); 449 → 227 CPU-s; worst error against the reference 5.00e-3 → 5.06e-3 |
+| N6 fits with shared bases | about 1 s per bin → 13 s (plain) or 50 s (own mesh) per position for all bins; ≤ 6e-6 in the signals |
+| N7 synthesis | 9.8 → 0.18 s per transmitter, 7e-10 |
+| N8 160 instead of 807 frequencies | with N5b, 1.6e-3 worst against every bin computed directly (S1) |
+
+One-off cost per plate material, not in the 0.123: material tables 0.73 CPU-h, plain-patch fit data 0.54 CPU-h, 1.5 GB of disk for
+the latter; and the older edge tables (about 10 min on the worker pool; CPU time was not recorded).
+
+**Registered acceptance (≤ 5e-3 worst, P1): fails narrowly.** Fits, walls and synthesis together against the old chain:
+
+| case | rows within 0.5 % | worst | median |
+|---|---|---|---|
+| S1 | 20 / 21 | 5.06e-3 (P7, 300 kHz) | 1.5e-3 |
+| S2 | 21 / 21 | 4.18e-3 | 0.8e-3 |
+| spot B | 47 / 49 | 7.10e-3 (P6, 300 kHz) | 1.4e-3 |
+| spot B, all 8 transmitters, wall term only (added check) | 381 / 392 | 1.22e-2 (P8 to P6, 300 kHz) | 1.5e-3 |
+
+10 of the last 11 misses are in the 300 kHz burst, the other at 285 kHz.
+
+**Where the misses come from.** At S1 the miss is there without any speed-up approximation: every bin computed directly differs from
+the reference by 4.73e-3. The reference samples the angle ranges of the converting chains on 5,000 points, so every range ends up to
+one step (3.1e-4 rad) short. Refining only that grid moves the reference towards the fast version (converting part, late chains left out):
+
+| case, bin | 5,000 | 20,000 | 60,000 |
+|---|---|---|---|
+| S1, 277 kHz | 1.86e-2 | 4.4e-3 | 3.0e-3 |
+| S1, 299 kHz | 2.24e-2 | 1.31e-2 | 3.4e-3 |
+| spot B from P8, 288 kHz | 1.10e-2 | – | 5.1e-3 |
+| spot B from P8, 299 kHz | 1.65e-2 | – | 3.4e-3 |
+
+So the old reference carries most of the difference. This was shown at four bins, not on complete signals. The registered verdict stays
+a fail against the reference as it was. An earlier attempt to imitate the short ranges inside the fast code did not reproduce the
+difference (4.95e-3 left), and a brute-force integral was inconclusive because of its end tapers.
+
+Reciprocity between transmitters, 0–400 µs: fast median 0.7 %, worst 1.6 %; reference 0.7 %, 1.7 %. It belongs to the method.
+
+**A5 revised.** Bounce by bounce: one more bounce reuses the converting matrices and costs one application, 38 CPU-s
+(0.011 CPU-h) per position for 8 transmitters, plus the window and table steps (not timed). Two or three extra bounces would give about
+0.15–0.16 CPU-h per plate (estimated). Building a dense matrix per position is no longer worth it.
+
+**What limits it now:** fits of patches with their own mesh (182 of 442 CPU-s) and the converting chains (155). If every defect patch used
+the plain mesh, the plate would take about 0.09 CPU-h (estimated). An H100 port is not needed for the target.
+Two-defect plate: about 0.35–0.4 CPU-h (estimated: four wall operators, twice the fits), first bounce, not measured.

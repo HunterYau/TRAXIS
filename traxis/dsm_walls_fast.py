@@ -335,6 +335,9 @@ def _tail(P2, x0, xe):
     c = np.sqrt(np.abs(P2)/math.pi); S, C = fresnel((xe-x0)*c); v = (C+1j*S)/c; return np.where(P2 > 0, v, np.conj(v))
 
 
+AIRY = True                              # False only to reproduce the reference's caustic behaviour in tests
+
+
 def pencil_group(g, k, tab, Mu, Nu, P=49, T=8., maxbytes=2.5e8):
     """Pencil matrices (K, 2 Mu + 1, 2 Nu + 1) of the chains g at wave numbers k: dsm_pencil.pencil_exp for all chains at once."""
     iv = live_ends(g, intervals(g, k)); K = len(g['D']); mu, nu = np.arange(-Mu, Mu+1), np.arange(-Nu, Nu+1); C = np.zeros((K, 2*Mu+1, 2*Nu+1), complex)
@@ -356,7 +359,7 @@ def pencil_group(g, k, tab, Mu, Nu, P=49, T=8., maxbytes=2.5e8):
             if np.abs(dx).max() < 1e-7: break
         key = np.stack([r, m, nn, np.round(x*1e9).astype(np.int64)]); _, uq = np.unique(key, axis=1, return_index=True); r, m, nn, x, muv = r[uq], m[uq], nn[uq], x[uq], muv[uq]
         gr = _rows(g, r); z = walk(gr, k, x[:, None], 2); P2 = z['th2'][:, 0]-muv*z['b2'][:, 0]; Ph = z['th'][:, 0]+nn*al(x, r)-mu[m]*be(z['b'][:, 0], r)
-        flat = np.flatnonzero(np.abs(P2) < .5*np.abs(z['th2'][:, 0]))              # near a caustic (two roots merging): Airy limit of the width
+        flat = np.flatnonzero(AIRY & (np.abs(P2) < .5*np.abs(z['th2'][:, 0])))              # near a caustic (two roots merging): Airy limit of the width
         if len(flat):
             h = 1e-4; z3 = walk(_rows(gr, flat), k, x[flat][:, None]+h, 2); p3 = (z3['th2'][:, 0]-muv[flat]*z3['b2'][:, 0]-P2[flat])/h
             P2[flat] = np.where(P2[flat] >= 0, 1., -1.)*np.maximum(np.abs(P2[flat]), 4*.795*np.nan_to_num(np.abs(p3))**(2/3))
@@ -404,6 +407,23 @@ class Converting:
                     z = np.flatnonzero((g['T'][:, 0] == i) & (g['T'][:, -1] == j))
                     if len(z): out[(i, j, n)] = pencil_group(_sub(g, z), k, tab, Nt_out[j], Nt_in[i])
         return out
+
+    def prune(self, ks, tabs, Nts, drop):
+        """Drop the weakest classes (path + wave types, all edge orders) that together hold the fraction drop of the energy, summed
+        over the reference frequencies ks with orders Nts (out, in) near k a."""
+        E = {n: np.zeros(len(g['D'])) for n, g in self.ch.groups.items()}
+        for k, tab, (No, Ni) in zip(ks, tabs, Nts):
+            C = self.coarse(k, tab, No, Ni); tot = sum(float((np.abs(c)**2).sum()) for c in C.values())
+            for (i, j, n), c in C.items():
+                g = self.ch.groups[n]; E[n][np.flatnonzero((g['T'][:, 0] == i) & (g['T'][:, -1] == j))] += (np.abs(c)**2).sum((1, 2))/tot
+        cls = {n: np.array([p*(1 << (n+1))+sum(int(t == 2) << h for h, t in enumerate(T)) for p, T in zip(g['path'], g['T'])]) for n, g in self.ch.groups.items()}
+        L = [(e, n, c) for n in E for c, e in zip(*(lambda u, inv: (u, np.bincount(inv, E[n])))(*np.unique(cls[n], return_inverse=True)))]; L.sort(); cum = np.cumsum([x[0] for x in L])
+        cut = {(n, c) for (e, n, c), y in zip(L, cum) if y <= drop*cum[-1]}
+        for n in list(self.ch.groups):
+            z = np.flatnonzero([(n, c) not in cut for c in cls[n]])
+            if len(z): self.ch.groups[n] = _sub(self.ch.groups[n], z)
+            else: del self.ch.groups[n]
+        self.ch.count = {n: len(g['D']) for n, g in self.ch.groups.items()}
 
     def phase(self, k):
         """Travel phase of every chain, {(i, j, n): (K,)}: exp(-i (k_S0 L_S0 + k_SH0 L_SH0))."""
