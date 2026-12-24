@@ -34,7 +34,7 @@ from .recon import MODEL, TRAIN, Batches, allowed_senders, loss_of, optimizer_fo
 HERE = RESULTS/'improve'; STORE = OUT/'improve'; HOURS = 8; NEW = 'improve_test'; FREEZE = HERE/'frozen.json'; STEPS_SLOWER = (.001, .002, .005, .01)
 SPLITS.setdefault(NEW, (6, 18, 18, 18, 8))                  # same mix as the Test 2 plates; made only after the freeze
 DESIGNS = dict(current=dict(model={}, feed={}), fine=dict(model=dict(temporal_stride=16, temporal_bins=125), feed={}), maps=dict(model=dict(physics_mode='both', physics_skip=True), feed=dict(maps=True)),
-               accuracy=dict(model=dict(architecture='accuracy', accuracy_version=2, accuracy_width=44, accuracy_embedding=128, heads=4, accuracy_tokens=64, accuracy_local_tokens=128, accuracy_patch=16, accuracy_record_chunk=150, accuracy_checkpoint=True, roi_count=0, physics_mode='both', attention_query_chunk=1344), feed=dict(maps=True, accuracy=True), train=dict(batch=16, max_recordings=600)))     # needs more GPU memory: 16 plates and 600 recordings per step instead of 48 and 1,200
+               accuracy=dict(model=dict(architecture='accuracy', accuracy_version=2, accuracy_width=44, accuracy_embedding=128, heads=4, accuracy_tokens=64, accuracy_local_tokens=128, accuracy_patch=16, accuracy_record_chunk=150, accuracy_checkpoint=True, roi_count=0, physics_mode='both', attention_query_chunk=1344), feed=dict(maps=True, accuracy=True), train=dict(batch=16, max_recordings=400)))     # needs more GPU memory: 16 plates and 400 recordings per step instead of 48 and 1,200
 
 
 class Budget(Guard):
@@ -42,6 +42,10 @@ class Budget(Guard):
 
     def __init__(self, task, reserve=1500.):
         super().__init__(task); self.c = dict(self.c, gpu_seconds=HOURS*3600., threads=1); self.ledger = HERE/'gpu_ledger.jsonl'; self.reserve = reserve
+
+    def check(self, force=False):
+        if self.device == 'cuda' and torch.cuda.memory_reserved() > 4.3*2**30: torch.cuda.empty_cache()      # give unused, scattered memory back
+        super().check(force)
 
 
 def bare(models=(), start=None):
@@ -119,7 +123,7 @@ def fit(name, design, seed=0, model=None, settings=None, speeds=False, reserve=1
                 net.train(); obs, maps, _ = B(rng, gen); L, _ = loss_of(net, obs, maps); opt.zero_grad(set_to_none=True); L.backward(); norm = torch.nn.utils.clip_grad_norm_(net.parameters(), 1.)
                 if not torch.isfinite(norm): raise ArithmeticError(f'training broke at step {step}')
                 opt.step(); sched.step(); step += 1; n += 1; total += L.detach()
-                if step % 10 == 0: g.check()
+                if step % (1 if design == 'accuracy' else 10) == 0: g.check(force=design == 'accuracy')
                 if step % c['validate_every'] == 0 or step == c['steps']:
                     net.eval(); t = table(judge([net], feed, V, guard=g)); v = score_of(t); row = dict(step=step, loss=float(total/n), validation_score=v, validation=t); total.zero_(); n = 0
                     if speeds: q = [score_of(table(judge([net], feed, V, (10, 35), ('all',), guard=g, slower=VS[:, k]))) for k in (1, 3)]; row['score_all_senders_10_35'] = dict(normal=score_of([r for r in t if r['senders'] == 'all' and r['count'] in (10, 35)]), **{'0.2% speed change': q[0], '1% speed change': q[1]}); v = float(np.mean([v, *q]))
@@ -136,7 +140,7 @@ def profile():
         P = Plates('train'); truth = torch.stack([truth_maps(d) for d in P.defects]); out = {}
         for name, D in DESIGNS.items():
             torch.cuda.empty_cache(); torch.cuda.reset_peak_memory_stats(); net = build_model(ModelConfig(**{**MODEL, **D['model']})).cuda(); initialize_center_bias(net); feed = Feed(bare(), **D['feed']); B = SpeedBatches(P, feed, dict(TRAIN, **D.get('train', {})), truth); opt, _ = optimizer_for(net, TRAIN); rng = np.random.default_rng(0); gen = torch.Generator('cuda').manual_seed(0); net.train(); ts = []
-            for i in range(60): torch.cuda.synchronize(); t = time.perf_counter(); obs, maps, _ = B(rng, gen); L, _ = loss_of(net, obs, maps); opt.zero_grad(); L.backward(); opt.step(); torch.cuda.synchronize(); ts.append(time.perf_counter()-t); g.check(force=True)
+            for i in range(60): g.check(force=True); torch.cuda.synchronize(); t = time.perf_counter(); obs, maps, _ = B(rng, gen); L, _ = loss_of(net, obs, maps); opt.zero_grad(); L.backward(); opt.step(); torch.cuda.synchronize(); ts.append(time.perf_counter()-t)
             out[name] = dict(ms_per_step=float(np.mean(ts[10:])*1e3), slowest_ms=float(max(ts[10:])*1e3), peak_mib=torch.cuda.max_memory_allocated()/2**20, weights=sum(p.numel() for p in net.parameters())); print(name, clean(out[name]), flush=True); del net, opt, B, feed, L, obs, maps
         save_json(HERE/'profile.json', clean(out))
         B2 = SpeedBatches(P, Feed(bare(), maps=True, lined_up=True), dict(TRAIN, speed_share=.5), truth, speeds_of('train')); rng = np.random.default_rng(0); gen = torch.Generator('cuda').manual_seed(0); torch.cuda.synchronize(); t = time.perf_counter(); [B2(rng, gen) for _ in range(40)]; torch.cuda.synchronize(); print('making a batch with maps and lining up:', round((time.perf_counter()-t)/40*1e3), 'ms; peak', round(torch.cuda.max_memory_allocated()/2**20), 'MiB')
