@@ -10,3 +10,4 @@
 {"task": "profile designs", "seconds": 21.0, "status": "Stop: only 230 MiB GPU memory free", "finished": "2026-12-23 23:20:35", "peak_rss_mib": 2415, "peak_vram_allocated_mib": 4850, "peak_vram_reserved_with_context_mib": 6610, "min_free_ram_mib": 6561, "torch": "2.15.0+cu132"}
 {"task": "profile designs", "seconds": 42.8, "status": "completed", "finished": "2026-12-23 23:21:33", "peak_rss_mib": 2499, "peak_vram_allocated_mib": 4609, "peak_vram_reserved_with_context_mib": 4378, "min_free_ram_mib": 5333, "torch": "2.15.0+cu132"}
 {"task": "fit small_current (stopped by the system for low memory after step 7500; time added by hand)", "seconds": 690.0, "status": "killed: low system memory", "finished": "2026-12-23 23:33:30"}
+{"task": "fit small_current (resumed at step 7500, stopped on the user's request before the next save; time estimated by hand)", "seconds": 60.0, "status": "stopped on request", "finished": "2026-12-23 23:35:45"}
