@@ -1984,3 +1984,64 @@ new positions. The first J that meets training grade at S1 is reported, and the 
 - Failures are reported, with where the error starts. No change follows from them.
 - Known omissions: near fields between the recesses (estimate 1e-4 at the burst centres, up to 3e-2 at 24 and 450 kHz), recess → PZT → recess
   returns, corner diffraction.
+
+## C2 results (before the freeze; (d) not opened)
+**1. Interaction, margin 6: pass, frozen.** Spectral radius ≤ 0.470 (median 0.310). The iteration equals the direct solve to 6e-11. Margin 8 against
+6 changes the signals by ≤ 1.0e-4. Translated field ≤ 8.9e-4 at all 14 points (limit 5e-3).
+
+**2. Reduction: pass.** Bounces 1–3 at S1 (150 kHz band) against the dense matrices: ≤ 6.5e-4 of the total (limit 5e-3).
+
+**3. Cross pairs S1 ↔ S3:** A0 arriving at the recess ≤ 5.1e-6, total ≤ 2.5e-2 (limit 5e-2). The registration says "scattered by the table" for A0.
+Read that way, one of 14 points misses the 1e-2 limit (1.3e-2, S3→S1, 460 kHz), because the table mixes in converted waves. The
+program's own pass mark used the arriving A0, a choice made before the result.
+
+**4. Window Π at S1: pass.** Change of the total signal (limit 0.2 %): end 410 / 440 / 520 µs 0.018 / 0.024 / 0.043 %; start −20 / −80 µs
+0.023 / 0.048 %; tapers 10 / 40 µs 0.012 / 0.018 %.
+
+**5. Bounces at S1** (fractions of the total signal, worst row)
+
+| bounce | size | wrap without Π | end 420 vs 520 µs | content before the earliest arrival |
+|---|---|---|---|---|
+| 1 | 84.6 % | 0 (no window before it) | 0 | 1.3e-3 |
+| 2 | 11.7 % | 2.4 % | 4.2e-4 | 5.7e-4 |
+| 3 | 2.9 % | 20 % | 3.3e-4 | 2.2e-4 |
+| 4 | 0.69 % | 314 % | 2.0e-4 | 1.0e-4 |
+| 5 | 0.12 % | 1,185 % | 9.6e-5 | 2.0e-5 |
+| 6 | 0.026 % | 2,263 % | 4.7e-5 | 6.6e-6 |
+
+Causality passes for every bounce (limit 5e-3). Without Π the wrapped content grows without limit, so Π is essential.
+
+**Number of bounces from the rule:** S1 6, S1 + S3 6, S2 4, spot B from P2 4.
+
+**S1 against case (b)** (21 rows; opened before, not a holdout)
+
+| bounces | worst envelope | median | worst phase | pass 1 % | training grade |
+|---|---|---|---|---|---|
+| 1 | 8.19 % | 5.90 % | 0.0123 | 0 | fail |
+| 2 | 2.86 % | 1.93 % | 0.0048 | 2 | **met** |
+| 3 | 2.84 % | 1.97 % | 0.0047 | 3 | met |
+| 6 (rule) | 2.77 % | 1.96 % | 0.0046 | 3 | met |
+
+Training grade is first met with 2 bounces. The 1 % test still fails.
+
+**P5 residual at S1** (total 0.8–3.5 % of the signal; it starts after 250 µs). Peaks at P5 in µs, with the arrival expected for A0 on four loops that
+the method leaves out (straight paths; delay taken from the main arrival, so about ±10 µs):
+
+| burst | residual peaks | S1–P1–S1 | S1–corner–S1 | S1–P2–S1 | S1–P8–S1 |
+|---|---|---|---|---|---|
+| 150 kHz | 330, 354, 388 | 299 | 336 | 360 | 394 |
+| 200 kHz | 277, 313, 330, 342, 372 | 275 | 311 | 334 | 366 |
+| 250 kHz | 279, 296, 326, 339, 351, 371 | 272 | 307 | 329 | 360 |
+| 300 kHz | 282, 296, 307, 327, 339, 352, 371, 399 | 279 | 313 | 335 | 366 |
+
+Likely causes, in order:
+1. *PZT returns* (recess → PZT → recess). P1's rim is 40 mm from S1. An earlier measurement scales to about 0.4–0.9 % of the signal peak at close
+   range and 0.2–0.4 % at 120 mm. The residual peaks at P5 are 2–3 %, so single returns look too small to explain all of it.
+2. *Corner diffraction* at (0, 0), 117 mm from S1: timing fits at 150–300 kHz. Its size was never measured.
+3. *Converting-corner approximation* near the ends of the angle ranges, largest at 300 kHz.
+4. *Mesh and table error*, 0.5 % median at S2.
+With this many candidates, matching times are not proof. Nothing was tuned.
+
+## Freeze (2026-12-23)
+Frozen by the commit that adds this section: method L2 with wall margin 4, interaction margin 6, Π −40 … 420 µs, 160 nodes, drop 1e-3, and the bounce rule. Next:
+`python -m examples.dsm_final_holdout final`, once.
