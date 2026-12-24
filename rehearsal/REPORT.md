@@ -82,8 +82,8 @@ This model was not used in any later test.
 | Defect's change explained, one-defect | 64% | 65% | 59% | 47% | 36% |
 | Defect's change explained, two-defects | 60% | 68% | 59% | 46% | 36% |
 
-- Typical first arrivals match within about 1 µs, but some recordings are more than 40 µs off, because a weak first wave is hard to pick out.
-- The artificial change is too weak: 13 to 31% below the physics simulation.
+- Typical first arrivals match within about 1 µs, but at least a quarter of the recordings are more than 40 µs off, because a weak first wave is hard to pick out.
+- The artificial change is too weak: 11 to 31% below the physics simulation.
 - Left out: one wave type turning into another, echoes between defects, damping, PZT glue and real sensor size.
 
 ![Signal maker](results/plots/signal_maker.png)
@@ -143,7 +143,7 @@ With one defect on the plate, all were found. With two, 54%. With three, 32%.
 
 ## Test 3: do the two AIs work together? Yes
 
-200 new artificial plates: 110 for training (100 damaged and 10 healthy), 30 for validation, 60 for testing. The code checks that the reconstruction models never used them. The three models stayed frozen.
+190 new artificial plates: 100 for training, 30 for validation, 60 for testing, with healthy ones in each group. The code checks that the reconstruction models never used them. The three models stayed frozen.
 
 1. **Rule:** 40 settings tried on validation plates, then frozen. The best of the first 20 was at the edge of the search, so I widened it before making labels.
 2. **Labels:** 9,600 scan states and 427,978 tested options, about 11 minutes. While one state's options were compared, everything but the new measurement stayed the same.
@@ -186,7 +186,7 @@ The adaptive AI also beats the rule (+0.054, 0.034 to 0.073) and the fixed list 
 
 ## Test 4: first look at the unseen physics-simulated plates
 
-Code, settings, models and plans were frozen first (`results/frozen.json`). Three plates are a demonstration, not proof.
+Code, settings, models and plans were frozen before Test 3's and Test 4's final runs (`results/frozen.json`). Test 2 ran earlier with the same three models. Three plates are a demonstration, not proof.
 
 ![Test 4 maps](results/plots/test4_maps.png)
 
@@ -195,7 +195,7 @@ Code, settings, models and plans were frozen first (`results/frozen.json`). Thre
 | Plate | True defects | Original models | After practice |
 |---|---|---|---|
 | **S1** (unseen) | 40 mm | Found, 6.8 mm off, diameter +2%, depth -0.06 mm, Dice 0.80 | Found, 6.8 mm off, diameter +7%, depth -0.01 mm, Dice 0.83 |
-| **S2** (unseen) | 20 mm | Missed. A faint mark about 100 mm away | Missed. A false defect about 30 mm away |
+| **S2** (unseen) | 20 mm | Missed. A faint mark about 100 mm away | Missed. A false defect about 35 mm away |
 | **S1S3** (unseen) | 40 and 20 mm | Only the 40 mm one, 9.5 mm off | Only the 40 mm one, 12.1 mm off |
 | one-defect (used before) | 40 mm | Missed, a false alarm nearby | Found, all targets met |
 | two-defects (used before) | 40 and 40 mm | Both missed | Both found, all targets met |
