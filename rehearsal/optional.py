@@ -31,7 +31,7 @@ def five(steps=4000, lr=1e-3):
             net.train(); L, _ = loss_of(net, obs, truth); opt.zero_grad(set_to_none=True); L.backward(); torch.nn.utils.clip_grad_norm_(net.parameters(), 1.); opt.step(); sched.step(); g.check()
             if step % 250 == 0: c.append(dict(step=step, loss=float(L)))
         net.eval(); res = {p['name']: verdict(judge([net], p)[0]) for p in P}; save_torch(OUT/'optional/five.pt', dict(diagnostic='MEMORIZATION of 5 plates - never use for other tests', model=net.state_dict()))
-        save_json(RESULTS/'optional_five.json', clean(dict(kind='MEMORIZATION OF ALL 5 PHYSICS-SIMULATED PLATES, P1 only, 35 recordings each', made=now(), seconds=time.time()-t0, plates=res, curve=c))); print(json.dumps({k: (v['found'], v['false_alarms'], round(v['dice'], 3), v['targets_met'], [(round(d['centre_error_mm'], 1), round(d['diameter_error_percent'], 1), round(d['depth_error_mm'], 2)) for d in v['defects']]) for k, v in res.items()}, indent=1))
+        save_json(RESULTS/'optional_five.json', clean(dict(kind='MEMORIZATION OF ALL 5 PHYSICS-SIMULATED PLATES, P1 only, 35 recordings each', made=now(), seconds=time.time()-t0, plates=res, curve=c))); print(json.dumps(clean({k: (v['found'], v['false_alarms'], round(v['dice'], 3), v['targets_met'], [(round(d['centre_error_mm'], 1), round(d['diameter_error_percent'], 1), round(d['depth_error_mm'], 2)) for d in v['defects']]) for k, v in res.items()}), indent=1))
 
 
 def seeds():

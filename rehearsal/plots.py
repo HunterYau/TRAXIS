@@ -41,7 +41,7 @@ def maps(name, cols, note, top=2.):
     for j, (t, d, M) in enumerate(cols):
         im = panel(ax[0, j], Truth(CFG, d).loss, f'{t}\ntrue', top)
         for i, (l, m) in enumerate(M): panel(ax[i+1, j], m, l, top, d)
-    f.tight_layout(rect=(0, .03, .93, 1)); c = f.colorbar(im, cax=f.add_axes([.945, .25, .012, .5])); c.set_label('missing material (mm)'); c.outline.set_visible(False); f.text(.01, .008, note, color=SOFT, fontsize=8); PLOTS.mkdir(parents=True, exist_ok=True); f.savefig(PLOTS/f'{name}.png', dpi=130, facecolor='white'); p.close(f)
+    w = f.get_figwidth(); f.tight_layout(rect=(0, .03, 1-.9/w, 1)); c = f.colorbar(im, cax=f.add_axes([1-.75/w, .25, .14/w, .5])); c.set_label('missing material (mm)'); c.outline.set_visible(False); f.text(.01, .008, note, color=SOFT, fontsize=8); PLOTS.mkdir(parents=True, exist_ok=True); f.savefig(PLOTS/f'{name}.png', dpi=130, facecolor='white'); p.close(f)
 
 
 def signals():
@@ -108,7 +108,7 @@ def test4():
 
 def stress():
     r = load('stress')['cases']; f, ax = p.subplots(1, 2, figsize=(11, 3.6), sharey=True); y = np.arange(len(r))[::-1]
-    v = [next(x['score'] for x in c['reconstruction'] if x['count'] == 35) for c in r.values()]; ax[0].barh(y, v, .55, color=BLUE); [ax[0].text(a+.005, b, f'{a:.2f}', va='center', color=INK) for a, b in zip(v, y)]; ax[0].set_yticks(y); ax[0].set_yticklabels(list(r)); ax[0].set_title('reconstruction: map score, 35 random recordings')
+    v = [next(x['score'] for x in c['reconstruction'] if x['count'] == 35) for c in r.values()]; ax[0].barh(y, v, .55, color=AQUA); [ax[0].text(a+.005, b, f'{a:.2f}', va='center', color=INK) for a, b in zip(v, y)]; ax[0].set_yticks(y); ax[0].set_yticklabels(list(r)); ax[0].set_title('reconstruction: map score, 35 random recordings')
     for m, k in (('random without reverses', -.2), ('adaptive AI', .2)): v = [c[m]['average_1_to_20'] for c in r.values()]; ax[1].barh(y+k, v, .36, color=METHOD[m][0], label=m); [ax[1].text(a+.003, b, f'{a:.2f}', va='center', color=INK, fontsize=8) for a, b in zip(v, y+k)]
     ax[1].set_title('average map score, measurements 1-20'); [a.grid(axis='y', visible=False) for a in ax]; f.legend(*ax[1].get_legend_handles_labels(), loc='lower center', ncol=2, frameon=False); done(f, 'stress', rect=(0, .07, 1, 1))
 

@@ -1,0 +1,272 @@
+{
+ "kind": "MEMORIZATION OF ALL 5 PHYSICS-SIMULATED PLATES, P1 only, 35 recordings each",
+ "made": "2026-12-23 22:00:57",
+ "seconds": 81.906419,
+ "plates": {
+  "one-defect": {
+   "found": "1 of 1",
+   "false_alarms": 0,
+   "dice": 0.993939,
+   "defects": [
+    {
+     "true": [
+      300.0,
+      150.0,
+      40.0,
+      2.0
+     ],
+     "found": [
+      300.334149,
+      149.872929,
+      40.156342,
+      1.999949
+     ],
+     "centre_error_mm": 0.357495,
+     "diameter_error_percent": 0.390854,
+     "depth_error_mm": -5.1e-05
+    }
+   ],
+   "targets_met": {
+    "found": true,
+    "no_false_alarms": true,
+    "centre": true,
+    "diameter": true,
+    "dice": true,
+    "depth": true
+   },
+   "all_met": true
+  },
+  "two-defects": {
+   "found": "2 of 2",
+   "false_alarms": 0,
+   "dice": 1.0,
+   "defects": [
+    {
+     "true": [
+      180.0,
+      300.0,
+      40.0,
+      2.0
+     ],
+     "found": [
+      180.068598,
+      300.066692,
+      39.913703,
+      1.999922
+     ],
+     "centre_error_mm": 0.095674,
+     "diameter_error_percent": -0.215743,
+     "depth_error_mm": -7.8e-05
+    },
+    {
+     "true": [
+      300.0,
+      150.0,
+      40.0,
+      2.0
+     ],
+     "found": [
+      300.304878,
+      149.62843,
+      39.913703,
+      1.999974
+     ],
+     "centre_error_mm": 0.48064,
+     "diameter_error_percent": -0.215743,
+     "depth_error_mm": -2.6e-05
+    }
+   ],
+   "targets_met": {
+    "found": true,
+    "no_false_alarms": true,
+    "centre": true,
+    "diameter": true,
+    "dice": true,
+    "depth": true
+   },
+   "all_met": true
+  },
+  "S1": {
+   "found": "1 of 1",
+   "false_alarms": 0,
+   "dice": 0.993939,
+   "defects": [
+    {
+     "true": [
+      100.0,
+      60.0,
+      40.0,
+      2.0
+     ],
+     "found": [
+      100.174134,
+      59.558547,
+      40.156342,
+      1.999841
+     ],
+     "centre_error_mm": 0.474556,
+     "diameter_error_percent": 0.390854,
+     "depth_error_mm": -0.000159
+    }
+   ],
+   "targets_met": {
+    "found": true,
+    "no_false_alarms": true,
+    "centre": true,
+    "diameter": true,
+    "dice": true,
+    "depth": true
+   },
+   "all_met": true
+  },
+  "S2": {
+   "found": "1 of 1",
+   "false_alarms": 0,
+   "dice": 1.0,
+   "defects": [
+    {
+     "true": [
+      170.0,
+      300.0,
+      20.0,
+      2.0
+     ],
+     "found": [
+      169.921875,
+      298.828125,
+      20.198762,
+      1.999837
+     ],
+     "centre_error_mm": 1.174476,
+     "diameter_error_percent": 0.993808,
+     "depth_error_mm": -0.000163
+    }
+   ],
+   "targets_met": {
+    "found": true,
+    "no_false_alarms": true,
+    "centre": true,
+    "diameter": true,
+    "dice": true,
+    "depth": true
+   },
+   "all_met": true
+  },
+  "S1S3": {
+   "found": "2 of 2",
+   "false_alarms": 0,
+   "dice": 1.0,
+   "defects": [
+    {
+     "true": [
+      100.0,
+      60.0,
+      40.0,
+      2.0
+     ],
+     "found": [
+      100.419207,
+      59.498857,
+      39.913703,
+      1.9999
+     ],
+     "centre_error_mm": 0.65336,
+     "diameter_error_percent": -0.215743,
+     "depth_error_mm": -0.0001
+    },
+    {
+     "true": [
+      145.0,
+      85.0,
+      20.0,
+      2.0
+     ],
+     "found": [
+      145.507812,
+      84.960938,
+      19.711973,
+      2.000055
+     ],
+     "centre_error_mm": 0.509313,
+     "diameter_error_percent": -1.440136,
+     "depth_error_mm": 5.5e-05
+    }
+   ],
+   "targets_met": {
+    "found": true,
+    "no_false_alarms": true,
+    "centre": true,
+    "diameter": true,
+    "dice": true,
+    "depth": true
+   },
+   "all_met": true
+  }
+ },
+ "curve": [
+  {
+   "step": 250,
+   "loss": 1.015868
+  },
+  {
+   "step": 500,
+   "loss": 0.606445
+  },
+  {
+   "step": 750,
+   "loss": 0.189878
+  },
+  {
+   "step": 1000,
+   "loss": -0.016468
+  },
+  {
+   "step": 1250,
+   "loss": -0.019827
+  },
+  {
+   "step": 1500,
+   "loss": -0.059899
+  },
+  {
+   "step": 1750,
+   "loss": -0.129461
+  },
+  {
+   "step": 2000,
+   "loss": -0.144678
+  },
+  {
+   "step": 2250,
+   "loss": -0.143174
+  },
+  {
+   "step": 2500,
+   "loss": -0.165264
+  },
+  {
+   "step": 2750,
+   "loss": -0.17331
+  },
+  {
+   "step": 3000,
+   "loss": -0.189615
+  },
+  {
+   "step": 3250,
+   "loss": -0.202638
+  },
+  {
+   "step": 3500,
+   "loss": -0.210887
+  },
+  {
+   "step": 3750,
+   "loss": -0.215855
+  },
+  {
+   "step": 4000,
+   "loss": -0.219374
+  }
+ ]
+}
