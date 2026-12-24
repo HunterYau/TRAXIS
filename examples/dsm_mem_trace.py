@@ -35,6 +35,7 @@ if __name__ == '__main__':
 
     def wapp(self, b): r = np.zeros_like(b); return r
     fm.Dress.__init__ = dress; real.__init__ = winit; real.apply = wapp
+    fm.jdump = lambda *a, **k: None                                             # do not overwrite the real timing file
     try: pt.run('two')
     except Exception as e: print('ended:', repr(e))
     rec('end of first bounces'); dj.dump('S3_memory_before.json', L)

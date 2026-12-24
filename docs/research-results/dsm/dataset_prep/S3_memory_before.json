@@ -1,0 +1,65 @@
+[
+ {
+  "stage": "after fits",
+  "rss_gb": 1.85,
+  "commit_gb": 1.95,
+  "peak_rss_gb": 2.91,
+  "peak_commit_gb": 3.0,
+  "free_gb": 4.92,
+  "solver_tables_gb": 1.33,
+  "fits_gb": 0.15
+ },
+ {
+  "stage": "interaction ready",
+  "rss_gb": 2.36,
+  "commit_gb": 2.46,
+  "peak_rss_gb": 2.91,
+  "peak_commit_gb": 3.05,
+  "free_gb": 4.38,
+  "operators_gb": 0.52
+ },
+ {
+  "stage": "wall 1 ready",
+  "rss_gb": 2.51,
+  "commit_gb": 2.61,
+  "peak_rss_gb": 2.91,
+  "peak_commit_gb": 3.05,
+  "free_gb": 4.24,
+  "wall_gb": 0.1
+ },
+ {
+  "stage": "wall 2 ready",
+  "rss_gb": 2.59,
+  "commit_gb": 2.69,
+  "peak_rss_gb": 2.91,
+  "peak_commit_gb": 3.05,
+  "free_gb": 4.16,
+  "wall_gb": 0.06
+ },
+ {
+  "stage": "wall 3 ready",
+  "rss_gb": 2.66,
+  "commit_gb": 2.76,
+  "peak_rss_gb": 2.91,
+  "peak_commit_gb": 3.05,
+  "free_gb": 4.1,
+  "wall_gb": 0.06
+ },
+ {
+  "stage": "wall 4 ready",
+  "rss_gb": 2.69,
+  "commit_gb": 2.79,
+  "peak_rss_gb": 2.91,
+  "peak_commit_gb": 3.05,
+  "free_gb": 4.07,
+  "wall_gb": 0.04
+ },
+ {
+  "stage": "end of first bounces",
+  "rss_gb": 0.14,
+  "commit_gb": 0.24,
+  "peak_rss_gb": 4.56,
+  "peak_commit_gb": 4.66,
+  "free_gb": 6.65
+ }
+]

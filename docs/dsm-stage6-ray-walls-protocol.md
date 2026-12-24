@@ -2145,3 +2145,10 @@ Worst signal over all receivers and bursts, difference to L2:
   of the early and late parts at four frequencies.
 - Observation, not a verdict: with the defect centre on an element corner (2.5 mm grid) V1 stays below 0.1 % for all four possible positions in the pattern.
 - No further variant is tried on these cases. Step 7 needs the user's decision.
+
+## S4. Faster chain ("L2f"), setting fixed 2026-12-23 on differences to L2 only, before looking at the direct runs
+Fixed: 160 coarse frequencies (L2's own), class drop 3e-3, no wall term above 440 kHz; everything else is the same arithmetic done faster
+(stored wall matrices, 15-point interval search, single-precision products, quick full-ring fits, one stored interaction matrix per bin).
+Tried and rejected against the 0.5 % limit (worst signal): 40 nodes 1.0-1.5 %; 60 nodes 0.61-1.24 %; cut at 420 kHz 1.05 %, at 400 kHz 1.34 %; reciprocity for the cross wall
+0.9-2.7 %; leaving out any wall 21-76 %.
+Finding: L2's own 160-node interpolation is not converged matrix by matrix (up to several % for the small S0 <-> SH0 part), so fewer nodes cannot be shown to be safe.
