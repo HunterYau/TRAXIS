@@ -2045,3 +2045,30 @@ With this many candidates, matching times are not proof. Nothing was tuned.
 ## Freeze (2026-12-23)
 Frozen by the commit that adds this section: method L2 with wall margin 4, interaction margin 6, Π −40 … 420 µs, 160 nodes, drop 1e-3, and the bounce rule. Next:
 `python -m examples.dsm_final_holdout final`, once.
+
+## C3 results: the one-time comparison (`full_method/C3_final_holdout.json`, method frozen at cf3a8c7)
+**Training grade is met on every case. The 1 % test fails on every case.** One run, no change afterwards.
+
+| case | type | bounces | counted | pass 1 % | 1 % test | training grade | worst env | median env | worst phase |
+|---|---|---|---|---|---|---|---|---|---|
+| (d) S1 + S3, P1 | holdout | 6 | 21 | 2 | FAIL | **MET** | 3.09 % | 2.24 % | 0.0050 |
+| (d) − (b) | holdout | 6 / 6 | 21 | 1 | FAIL | **MET** | 4.62 % | 2.69 % | 0.0064 |
+| (c) S2, P1 | regression | 4 | 21 | 19 | FAIL | **MET** | 1.13 % | 0.50 % | 0.0017 |
+| spot B, P2 | regression | 4 | 49 | 15 | FAIL | **MET** | 3.86 % | 1.32 % | 0.0065 |
+
+Before (first bounce only): (c) worst 1.39 %, median 0.49 %; spot B from P2 worst 3.8 %, median 1.5 %; (d) not computable.
+
+**Where the error starts** (worst envelope per slice, µs)
+
+| case | 0–150 | 150–200 | 200–250 | 250–300 | 300–350 | 350–400 |
+|---|---|---|---|---|---|---|
+| (d) | 0.9 % | 2.1 % | 3.5 % | 7.3 % | 6.1 % | 5.1 % |
+| (d) − (b) | 1.2 % | 1.8 % | 2.7 % | 6.2 % | 9.2 % | 11.1 % |
+| (c) | – | 0.2 % | 0.3 % | 0.8 % | 1.1 % | 1.8 % |
+| spot B, P2 | 0.3 % | 0.8 % | 2.8 % | 2.5 % | 4.4 % | 7.0 % |
+
+- The error grows with time and with frequency (worst at 270–300 kHz), as for S1 alone.
+- (d) − (b) is the smaller added signal of S3, so its margin to the 5 % limit is thin: 4.62 % (P5, 300 kHz).
+- Spot B from P2 did not improve in its worst row (P7, 300 kHz). Later bounces are not what limits it.
+- Arrival differences stay ≤ 0.0019 periods.
+- (d) is one pair of recesses at one gap (21.5 mm), one transmitter and three receivers.
