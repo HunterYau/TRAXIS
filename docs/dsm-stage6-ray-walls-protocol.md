@@ -2072,3 +2072,6 @@ Before (first bounce only): (c) worst 1.39 %, median 0.49 %; spot B from P2 wors
 - Spot B from P2 did not improve in its worst row (P7, 300 kHz). Later bounces are not what limits it.
 - Arrival differences stay ≤ 0.0019 periods.
 - (d) is one pair of recesses at one gap (21.5 mm), one transmitter and three receivers.
+
+Timing with later bounces (8 transmitters, one thread): one defect 550 CPU-s (one run); two defects 1,922 CPU-s (sum of parts timed separately;
+the all-in-one run was stopped at low system memory). Plan: `docs/dsm-dataset-build-plan.md`.
