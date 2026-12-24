@@ -1,0 +1,27 @@
+{
+ "written": "2026-12-23 20:48:44",
+ "useful_if": "with 35 recordings from all senders, on damaged artificial test plates, the models find at least 30 percentage points more defects than the average guess AND their map score is at least 0.15 higher, with a 95% interval across plates above 0",
+ "numbers": {
+  "senders": "all",
+  "recordings": 35,
+  "more_defects_found": 0.3,
+  "higher_score": 0.15
+ },
+ "average_guess": "the training plates' mean defect probability and mean material loss, the same map for every plate",
+ "counts": [
+  1,
+  3,
+  5,
+  10,
+  20,
+  35,
+  70
+ ],
+ "random_choices_of_recordings_per_plate": 3,
+ "models": [
+  "m0",
+  "m1",
+  "m2"
+ ],
+ "predicted_range": "depth +- 1.645 x predicted spread (should hold the true depth 90% of the time)"
+}
