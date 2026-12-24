@@ -55,6 +55,11 @@ def split(pulse_response, dt, f, times, cycles=5, volts=1.):
     return out[:, 0] if one else out
 
 
+def voltage_label(cfg):
+    """The one text used everywhere for the voltage."""
+    b = cfg['burst']; return f"{'real drive voltage' if b['voltage_is_real'] else 'normalized to'} {b['voltage_peak_v']:g} V peak"
+
+
 def times_of(cfg):
     r = cfg['recording']; n = int(round(r['length_s']/r['dt_s']))
     if abs(n*r['dt_s']-r['length_s']) > 1e-12: raise ValueError('length must be a whole number of steps')

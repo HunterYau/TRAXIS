@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from .core import HERE, IDS, load_config, np, stay_out_of_the_way
+from .core import HERE, IDS, load_config, np, stay_out_of_the_way, voltage_label
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
@@ -26,7 +26,7 @@ def main():
                 q.set_title(f'{a}→{b}, plate with {"1 defect" if j == 0 else "2 defects"}', loc='left', fontsize=10); q.set_xlim(0, 400); q.set_yticks([-2*step, -step, 0], ['difference', 'with defect', 'healthy']); q.set_ylim(-2.6*step, .6*step); q.grid(axis='y', visible=False)
                 bar = 10**np.floor(np.log10(step/2)); q.plot([8, 8], [-.5*step-bar/2, -.5*step+bar/2], color=INK, lw=2, solid_capstyle='butt'); q.text(13, -.5*step, f'{bar:g} mV', ha='left', va='center', fontsize=8)
         for q in ax[-1]: q.set_xlabel('time after the start of the burst (µs)')
-        fig.legend(*ax[0, 0].get_legend_handles_labels(), loc='upper right', ncols=3); fig.suptitle(f'{f//1000} kHz: receiver voltage for a 1 V, {cfg["burst"]["cycles"]}-cycle burst', x=.01, ha='left', fontsize=12); fig.tight_layout(rect=(0, 0, 1, .98)); fig.savefig(out/f'signals_{f//1000}kHz.png', dpi=110); plt.close(fig)
+        fig.legend(*ax[0, 0].get_legend_handles_labels(), loc='upper right', ncols=3); fig.suptitle(f'{f//1000} kHz: receiver voltage, {cfg["burst"]["cycles"]}-cycle burst ({voltage_label(cfg)})', x=.01, ha='left', fontsize=12); fig.tight_layout(rect=(0, 0, 1, .98)); fig.savefig(out/f'signals_{f//1000}kHz.png', dpi=110); plt.close(fig)
     # size of the change
     D = json.loads((HERE/'results/checks.json').read_text())['defect_change']; fig, ax = plt.subplots(1, 2, figsize=(11, 4), sharey=True)
     for q, p, title in zip(ax, ('one-defect', 'two-defects'), ('Plate with 1 defect', 'Plate with 2 defects')):

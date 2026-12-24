@@ -2,13 +2,14 @@
 
   python -B -m plate_recordings.save inventory     lists the runs (read only)
   python -B -m plate_recordings.save copy          copies the needed runs to E: and checks the copies
-  python -B -m plate_recordings.save build         splits, writes signals, maps and manifest.json (replaces only its own bundle folder)"""
+  python -B -m plate_recordings.save build         splits, writes signals, maps and manifest.json in a NEW folder; never overwrites a dataset
+  python -B -m plate_recordings.save build --volts 10 --name dataset-10V [--real]     the same for another voltage; --real: it is the measured drive voltage"""
+import argparse
 import json
 import shutil
-import sys
 from pathlib import Path
 
-from .core import HERE, IDS, burst, load_config, maps, np, read_run, same_physics, sha, split, stay_out_of_the_way, times_of
+from .core import HERE, IDS, burst, load_config, maps, np, read_run, same_physics, sha, split, stay_out_of_the_way, times_of, voltage_label
 
 
 def needed(cfg): return sorted({n for p in cfg['plates'] for k in ('runs', 'healthy_runs') for n in p[k].values()})
@@ -47,6 +48,7 @@ def signals(cfg, run, t): b = cfg['burst']; return {f: split(run['volt'], run['d
 def build(cfg):
     if cfg['burst']['shape'] != 'hann': raise ValueError('only the Hann burst is implemented')
     root = Path(cfg['work_root']); out, tmp = root/cfg['bundle'], root/(cfg['bundle']+'.partial'); t = times_of(cfg); freqs = cfg['burst']['frequencies_hz']; yes = bool(cfg['burst']['confirmed_by_user'])
+    if out.exists(): raise SystemExit(f'{out} already exists. Choose a new name; datasets are never overwritten.')
     if tmp.exists(): shutil.rmtree(tmp)                   # my own unfinished folder
     tmp.mkdir(parents=True); cache = {}
     def put(name, a):
@@ -59,7 +61,7 @@ def build(cfg):
             r = read_run(root/'source-copies'/name); s = signals(cfg, r, t); i = IDS.index(r['sender'])
             cache[name] = r, {(f, j): put(f'signals/{name}/{r["sender"]}-{IDS[j]}-{f//1000}kHz.npy', s[f][:, j]) for f in freqs for j in range(8) if j != i}; print('split', name, flush=True)
         return cache[name]
-    samples = []; b = cfg['burst']; note = 'the burst voltage, cycles and shape are not confirmed by the user yet'
+    samples = []; b = cfg['burst']; note = 'the burst is not confirmed by the user yet'; label = voltage_label(cfg)
     for p in cfg['plates']:
         got, first, runs = {}, None, {}
         for tx, name in p['runs'].items():
@@ -78,15 +80,21 @@ def build(cfg):
         samples.append(dict(id=f'traxis-dsm-stage3:{p["id"]}', group_id=f'traxis-sim:500mm-8pzt:{key}', geometry_id=f'traxis-sim:500mm-8pzt:{key}', split=cfg['split'], domain='traxis-simulation', domain_type='simulation', observable='voltage_v', damage_kind='material_loss',
                             material='aluminium, alloy unidentified (simulator default values, not measured)', material_properties=dict(density_kg_m3=2700., young_modulus_pa=68.9e9, poisson_ratio=.33, source='configs/materials/aluminum-plate.json'), license='project-owned',
                             source='TRAXIS Q5 full-plate pulse runs, outputs/dsm/stage3, split by plate_recordings', validation_status='numerically_verified', validation_note='Simulation only. The runs passed the simulator project\'s own acceptance checks. Nothing was compared with a real plate.',
-                            compatibility=dict(reviewed=yes, group='traxis-sim-500mm-8pzt-burst-v1', source='burst settings confirmed by the user' if yes else 'NOT REVIEWED: '+note),
-                            plate_m=plate, sensors_xy_m=[c['pzt_id_to_position_m'][k] for k in IDS], sensor_ids=IDS, dt_s=cfg['recording']['dt_s'], t0_s=0., n_time=len(t), signal_units='V at the open receiver', time_zero='start of the burst at the sender',
-                            burst=dict(shape=b['shape'], cycles=b['cycles'], voltage_peak_v=b['voltage_peak_v'], confirmed_by_user=yes), noise='none added', receivers='open circuit (no cable or oscilloscope load)', defects=first['defects'], runs=runs, records=records,
+                            compatibility=dict(reviewed=yes, group=f'traxis-sim-500mm-8pzt-hann{b["cycles"]}-{"real" if b["voltage_is_real"] else "norm"}{b["voltage_peak_v"]:g}Vpeak', source=f'burst shape and cycles confirmed by the user; {label}' if yes else 'NOT REVIEWED: '+note),
+                            plate_m=plate, sensors_xy_m=[c['pzt_id_to_position_m'][k] for k in IDS], sensor_ids=IDS, dt_s=cfg['recording']['dt_s'], t0_s=0., n_time=len(t), signal_units=f'V at the open receiver, {label}', voltage_normalization=dict(label=label, reference_peak_v=b['voltage_peak_v'], is_real_drive_voltage=b['voltage_is_real'], peak_means='height of the Hann window; the highest instantaneous voltage of a 5-cycle burst is 0.976 of it', to_rescale='multiply waveform AND baseline by (wanted peak V / reference_peak_v)'), time_zero='start of the burst at the sender',
+                            burst=dict(shape=b['shape'], cycles=b['cycles'], voltage_peak_v=b['voltage_peak_v'], voltage_label=label, confirmed_by_user=yes), noise='none added', receivers='open circuit (no cable or oscilloscope load)', defects=first['defects'], runs=runs, records=records,
                             labels={k: dict(value=put(f'maps/{p["id"]}-{k}.npy', a), valid=ok) for k, a in m.items()}))
     (tmp/'manifest.json').write_text(json.dumps(dict(schema_version=2, made_by='plate_recordings', samples=samples), indent=1), encoding='utf-8')
-    if out.exists(): shutil.rmtree(out)                   # my own earlier bundle, fully reproducible from source-copies
     tmp.rename(out); files = [f for f in out.rglob('*') if f.is_file()]
-    info = dict(folder=str(out), files=len(files), megabytes=round(sum(f.stat().st_size for f in files)/1e6, 2), manifest_sha256=sha(out/'manifest.json'), plates={s['id']: dict(present=sum(r['valid'] for r in s['records']), missing=sum(not r['valid'] for r in s['records'])) for s in samples})
-    (HERE/'results/bundle.json').write_text(json.dumps(info, indent=1)); print(json.dumps(info, indent=1))
+    info = dict(folder=str(out), voltage=label, files=len(files), megabytes=round(sum(f.stat().st_size for f in files)/1e6, 2), manifest_sha256=sha(out/'manifest.json'), plates={s['id']: dict(present=sum(r['valid'] for r in s['records']), missing=sum(not r['valid'] for r in s['records'])) for s in samples})
+    (HERE/f'results/{cfg["bundle"]}.json').write_text(json.dumps(info, indent=1)); print(json.dumps(info, indent=1))
 
 
-if __name__ == '__main__': stay_out_of_the_way(); dict(inventory=inventory, copy=copy, build=build)[sys.argv[1]](load_config())
+if __name__ == '__main__':
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('step', choices=('inventory', 'copy', 'build')); p.add_argument('--volts', type=float); p.add_argument('--name'); p.add_argument('--real', action='store_true'); a = p.parse_args(); c = load_config()
+    if (a.volts is not None or a.real) and not (a.volts and a.volts > 0 and a.name): p.error('another voltage needs --volts above 0 and a new --name')
+    if a.volts: c['burst'].update(voltage_peak_v=a.volts, voltage_is_real=a.real)
+    if a.name:
+        if Path(a.name).name != a.name or a.name in ('source-copies', '.', '..'): p.error('--name must be a plain new folder name')
+        c['bundle'] = a.name
+    stay_out_of_the_way(); dict(inventory=inventory, copy=copy, build=build)[a.step](c)

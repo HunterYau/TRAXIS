@@ -4,11 +4,13 @@
     "cycles": 5,
     "voltage_peak_v": 1.0,
     "frequencies_hz": [100000, 150000, 200000, 250000, 300000],
-    "confirmed_by_user": false,
+    "confirmed_by_user": true,
+    "confirmed_what": "2026-12-23: Hann window and 5 cycles at every frequency. 1 V peak is confirmed as a REFERENCE only; it is not the real drive voltage.",
+    "voltage_is_real": false,
     "where_from": {
       "shape": "examples/q5_phase3_strip.py burst(), used by traxis/record_time.py: sin(pi t/T)^2 * sin(2 pi f t), T = cycles/f",
       "cycles": "5: default of the same function, traxis/fem.py tone_burst and configs/scenarios-study.json",
-      "voltage_peak_v": "NOT A REAL VALUE. configs/pzt/user-hardware-plan.json has drive_voltage_v = null. 1 V is the simulator's own unit pulse. Signals scale exactly with this number.",
+      "voltage_peak_v": "Reference value chosen by the user, NOT the real drive voltage (still unknown: configs/pzt/user-hardware-plan.json has drive_voltage_v = null). Signals scale exactly with this number.",
       "frequencies_hz": "user, 2026-12-21 and 2026-12-23"
     }
   },
@@ -16,7 +18,7 @@
   "map_size": 512,
   "source_root": "C:/Users/bobty/PycharmProjects/HelloWorld/TRAXIS/.worktrees/dataset-scattering-tables/outputs/dsm/stage3",
   "work_root": "E:/TRAXIS Project Outputs/plate_recordings",
-  "bundle": "dataset-v1",
+  "bundle": "dataset-v2",
   "plates": [
     {"id": "healthy", "runs": {"P1": "healthy_P1_map", "P2": "healthy_P2_map"}, "healthy_runs": {"P1": "healthy_P1_map", "P2": "healthy_P2_map"}},
     {"id": "one-defect", "runs": {"P1": "single_P1", "P2": "single_P2"}, "healthy_runs": {"P1": "healthy_P1_map", "P2": "healthy_P2_map"}},

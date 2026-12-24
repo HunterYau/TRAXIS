@@ -446,7 +446,7 @@
   }
  },
  "reader": {
-  "manifest_sha256": "d3f2a51bd7d5edf949c3a831317dd501edf6a19d4cf3151d58dcd45277ffda4d",
+  "manifest_sha256": "a12b34cc55cbfb59101389db4bcf1154e30d3c2ca04587734dbe49d9ec48e282",
   "plates": {
    "traxis-dsm-stage3:healthy": {
     "recordings": 280,
@@ -692,7 +692,10 @@
     128
    ]
   },
-  "training_allowed": "no, on purpose: accuracy model requires reviewed physical compatibility group/source on every specimen",
-  "training_rules_pass_once_the_burst_is_confirmed": true
+  "training_allowed": true,
+  "voltage_label": [
+   "V at the open receiver, normalized to 1 V peak"
+  ],
+  "dataset": "dataset-v2"
  }
 }

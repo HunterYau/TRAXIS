@@ -1,7 +1,7 @@
 """Checks with error numbers. Read only, except for results/checks.json.
 
   python -B -m plate_recordings.check numbers
-  python -B -m plate_recordings.check reader <folder that holds a copy of reconstruction_ai>"""
+  python -B -m plate_recordings.check reader <folder that holds a copy of reconstruction_ai>     (dataset named in config.json)"""
 import json
 import subprocess
 import sys
@@ -119,9 +119,8 @@ def reader(cfg, folder):
     with torch.no_grad(): y = model(batch)
     res['untrained_small_model_accepts_a_batch'] = {k: list(v.shape) for k, v in y.items() if hasattr(v, 'shape')} if isinstance(y, dict) else str(type(y))
     try: validate_accuracy_samples(D.samples, 'target'); res['training_allowed'] = True
-    except ValueError as e: res['training_allowed'] = f'no, on purpose: {e}'
-    once = [dict(s, compatibility=dict(s['compatibility'], reviewed=True)) for s in D.samples]      # in memory only: is the missing confirmation the ONLY obstacle?
-    validate_accuracy_samples(once, 'target'); res['training_rules_pass_once_the_burst_is_confirmed'] = True
+    except ValueError as e: res['training_allowed'] = f'no: {e}'
+    res['voltage_label'] = sorted({s['signal_units'] for s in D.samples}); res['dataset'] = cfg['bundle']
     save(dict(reader=res)); print(json.dumps(res, indent=1))
 
 

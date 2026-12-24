@@ -1,6 +1,6 @@
 import unittest
 
-from plate_recordings.core import burst, maps, np, split
+from plate_recordings.core import burst, maps, np, split, voltage_label
 
 
 class Splitting(unittest.TestCase):
@@ -31,6 +31,12 @@ class Splitting(unittest.TestCase):
     def test_later_samples_do_not_change_earlier_signal(self):
         h = np.random.default_rng(2).normal(size=9000); g = h.copy(); g[5000:] = 9.; t = np.arange(0, 5000*self.dt, 2e-7)
         np.testing.assert_array_equal(split(h, self.dt, 3e5, t), split(g, self.dt, 3e5, t))
+
+
+class Voltage(unittest.TestCase):
+    def test_label_says_reference_or_real(self):
+        self.assertEqual(voltage_label(dict(burst=dict(voltage_peak_v=1., voltage_is_real=False))), 'normalized to 1 V peak')
+        self.assertEqual(voltage_label(dict(burst=dict(voltage_peak_v=12.5, voltage_is_real=True))), 'real drive voltage 12.5 V peak')
 
 
 class Maps(unittest.TestCase):

@@ -1,10 +1,13 @@
-# Plate saver: report (2026-12-23)
+# Plate saver: report (2026-12-23, dataset version 2)
+
+**Voltage: all signals are normalized to 1 V peak.** This is a reference value, not the real drive voltage.
 
 Turns finished simulator runs into recordings the reconstruction AI can read. No simulation and no GPU was used.
 
 **Words used here**
 - **PZT**: small disc that sends or receives sound waves in the plate. There are 8, P1 to P8.
 - **Pulse run**: one simulator run. One PZT gets a very short 1 V pulse, and all 8 voltages are saved.
+- **Normalized to 1 V peak**: calculated as if the burst had a height of 1 V, so it can be multiplied later by the real voltage.
 - **Burst**: the short single-frequency tone the real sender will play.
 - **Recording**: one sender, one receiver, one frequency, 400 µs. A full plate has 8 × 7 × 5 = 280.
 - **Healthy signal**: the same recording on the same plate without defects. The AI also gets the difference between the two.
@@ -17,7 +20,7 @@ Turns finished simulator runs into recordings the reconstruction AI can read. No
 
 **Most important:**
 1. **Each plate is only one quarter complete: 70 of 280 recordings.** Only senders P1 and P2 have been simulated.
-2. **The burst is not confirmed.** The real drive voltage is not written down anywhere in the project. I used 1 V as a placeholder. The AI's training rules refuse the dataset until you confirm the burst (section 3).
+2. **The voltage is a reference, not the real one.** You confirmed the shape (Hann window) and 5 cycles. The signals are normalized to 1 V peak. Real measurements must be put on the same scale before they are compared (section 3).
 
 ## 2. The 3 plates
 
@@ -50,17 +53,20 @@ Turns finished simulator runs into recordings the reconstruction AI can read. No
 |---|---|---|
 | Shape | sine under a Hann window (swells smoothly from zero and back) | `examples/q5_phase3_strip.py`, `traxis/fem.py`, used by `traxis/record_time.py` |
 | Cycles | 5 | default in the same files, and `configs/scenarios-study.json` |
-| Voltage | **1 V, a placeholder** | the simulator's unit. `configs/pzt/user-hardware-plan.json` lists the real drive voltage as unknown |
+| Voltage | **normalized to 1 V peak** | reference value chosen by you. The real drive voltage is still unknown (`configs/pzt/user-hardware-plan.json`) |
 | Frequencies | 100, 150, 200, 250, 300 kHz | your instructions |
 
 Burst length is 5 divided by the frequency: 50 µs at 100 kHz, 16.7 µs at 300 kHz.
 
-**Please confirm:**
-1. **Shape:** a sine under a Hann window, starting at time zero?
-2. **Cycles:** 5 at every frequency?
-3. **Voltage:** what voltage reaches the PZT, after any amplifier? Is it peak or peak-to-peak? "1 V" here is the height of the window. The highest voltage actually reached is 0.976 V.
+**Confirmed by you on 2026-12-23:** Hann window, 5 cycles at every frequency, and 1 V peak as a reference only.
 
-All signals grow in exact proportion to the voltage. The settings are in `config.json`, and a rebuild takes about 7 seconds.
+**What "1 V peak" means exactly:** the Hann window is 1 V high. The sine inside it is zero at the very middle, so the highest voltage actually reached is 0.976 V. If you read the real peak from an oscilloscope, divide it by 0.976 to get the window height.
+
+**How to change the voltage later.** All signals grow in exact proportion to it, so there are two ways:
+- Multiply both the signal and the healthy signal by the new voltage.
+- Or build a new dataset, for example for a real 10 V: `python -B -m plate_recordings.save build --volts 10 --real --name dataset-10V`. This takes about 7 seconds and changes every label too. Without `--real` it is labelled "normalized to 10 V peak".
+
+I tested the second way with a temporary 10 V dataset: every signal was 10 times larger (worst rounding error 5.2e-15). I removed that test dataset.
 
 ## 4. How the splitting works
 
@@ -95,7 +101,7 @@ Each panel shows the healthy signal, the signal with defects, and the difference
 ![250 kHz](plots/signals_250kHz.png)
 ![300 kHz](plots/signals_300kHz.png)
 
-For a 1 V burst, the highest point of the healthy signals is between 1.1 and 6.9 mV.
+Normalized to 1 V peak, the highest point of the healthy signals is between 1.1 and 6.9 mV.
 
 ## 6. How big is the defect's change?
 
@@ -138,20 +144,21 @@ I ran the reader from `origin/research/ai-reconstruction-v2` (commit `c138d52`) 
 - It refuses a missing recording: "cannot reveal an unavailable record".
 - Maps are 512 × 512. The defect area on the map is within 0.2% of the true area.
 - An untrained small AI model accepted a batch of all three plates.
-- The strict training rules refuse the dataset now, on purpose, because the burst is not confirmed. I tested in memory that they pass once it is.
+- The strict training rules now accept the dataset. They refused version 1, because the burst was not confirmed then.
 
 I did **not** train anything or test the large "accuracy" model.
 
 | What | Where | Size |
 |---|---|---|
-| Dataset | `E:\TRAXIS Project Outputs\plate_recordings\dataset-v1\manifest.json` | 17.0 MB, 226 files |
+| **Dataset, version 2 (use this)** | `E:\TRAXIS Project Outputs\plate_recordings\dataset-v2\manifest.json` | 17.0 MB, 226 files |
+| Version 1 (kept, unchanged; same signals, old labels) | `E:\TRAXIS Project Outputs\plate_recordings\dataset-v1\` | 17.0 MB, 226 files |
 | Copies of the runs | `E:\TRAXIS Project Outputs\plate_recordings\source-copies\` | 37.7 MB |
 | Code, plots, results | `plate_recordings/` on branch `research/plate-recordings` | under 2 MB |
 
 ## 9. Missing, uncertain or wrong
 
 - **Missing:** 210 of 280 recordings per plate. Each is listed as not available, with the reason.
-- **Uncertain:** burst voltage, cycles and shape.
+- **Unknown:** the real drive voltage. The signals are normalized to 1 V peak.
 - **Uncertain:** material values are the simulator's defaults for an unidentified aluminium alloy, not measured on your plate.
 - **Too clean:** no noise, perfect positions, no cable or oscilloscope attached to the receivers.
 - **Healthy plate:** its signal and its healthy signal are the same file, so the difference is exactly zero. A real plate never gives that. An AI could learn "exactly zero means healthy", which is useless in reality.
@@ -174,22 +181,18 @@ Each run takes about 46 minutes (the six finished ones took 45 to 48), one at a 
 
 ## 11. Instructions for the reconstruction AI session
 
-1. **Do not train until the burst is confirmed.** Then, in `plate_recordings/config.json`, set the confirmed values and `"confirmed_by_user": true`, and run this in the `plate-recordings` worktree with a Python that has numpy:
-   ```
-   python -B -m plate_recordings.save build
-   ```
-   This replaces `dataset-v1`. Do not reuse anything trained on the old version.
+1. Use `dataset-v2`. The burst is confirmed and the training rules accept it. All voltages are normalized to 1 V peak. **Before mixing with real measurements,** divide the real signals by the real burst's window height in volts (section 3).
 2. Open it:
    ```python
    from reconstruction_ai.data import Dataset
-   data = Dataset(r"E:\TRAXIS Project Outputs\plate_recordings\dataset-v1\manifest.json")
+   data = Dataset(r"E:\TRAXIS Project Outputs\plate_recordings\dataset-v2\manifest.json")
    scales = data.fit_scales()
    ```
 3. Plate names: `traxis-dsm-stage3:healthy`, `traxis-dsm-stage3:one-defect`, `traxis-dsm-stage3:two-defects`.
-4. Senders and receivers are numbered from 0, so P1 is 0 and P8 is 7. Time step 0.2 µs, 2,000 values, time zero is the start of the burst. Signals are in volts, depth in mm, positions in metres. Map row 0 is y = 0.
+4. Senders and receivers are numbered from 0, so P1 is 0 and P8 is 7. Time step 0.2 µs, 2,000 values, time zero is the start of the burst. Signals are in volts (normalized to 1 V peak), depth in mm, positions in metres. Map row 0 is y = 0.
 5. Use only recordings with `valid: true`. Never fill the missing ones with zeros.
 6. **Good use:** the "can it memorise two plates" test, with the one-defect and two-defects plates in `memorize_samples`. **Not a good use:** any accuracy claim.
 7. Use `physics_mode: "none"`. The files contain no wave speeds, so `accuracy-target.json` (which needs them) will stop with an error.
-8. When new runs finish, add them to `runs` and `healthy_runs` in `config.json` (for example `"P3": "single_P3"`), then run `save copy` and `save build`.
+8. When new runs finish, add them to `runs` and `healthy_runs` in `config.json` (for example `"P3": "single_P3"`), change `bundle` to a new name such as `dataset-v3`, then run `python -B -m plate_recordings.save copy` and `python -B -m plate_recordings.save build`. Existing datasets are never overwritten.
 
 **To repeat the checks:** `python -B -m unittest plate_recordings.tests.test_core`, `python -B -m plate_recordings.check numbers`, `python -B -m plate_recordings.plots`. All numbers are in `results/checks.json`.
