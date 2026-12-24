@@ -141,16 +141,20 @@ class Dataset:
                 raise ValueError("bad acquired trace")
             if base is not None and (base.shape != raw.shape or not np.isfinite(base).all()):
                 raise ValueError("bad matched healthy baseline")
-            signals.append((np.stack([raw, raw - base if base is not None else np.zeros_like(raw)]) / scale["rms"]).astype(np.float32))
+            signals.append(scale_channels(raw, base, r["frequency_hz"], scale).astype(np.float32))
             context.append([*(sensors[r["tx"]] / [w, h]), *(sensors[r["rx"]] / [w, h]),
                             r["frequency_hz"] / 1e6, s["dt_s"] * 1e6, s["t0_s"] * 1e3,
                             w, h, t * 1000, float(base is not None)])
-        return {"signals": torch.tensor(np.stack(signals))[None],
+        result = {"signals": torch.tensor(np.stack(signals))[None],
                 "context": torch.tensor(context, dtype=torch.float32)[None],
                 "observed": torch.ones(1, len(idx), dtype=torch.bool),
                 "thickness_mm": torch.tensor([t * 1000], dtype=torch.float32),
                 "clock_s":torch.tensor([[[s["dt_s"],s["t0_s"]] for _ in idx]],dtype=torch.float64),
                 "normalization_rms":torch.tensor([scale["rms"]],dtype=torch.float64)}
+        if "per_frequency" in scale:
+            # One number can no longer undo the scaling, so nothing may assume it can.
+            del result["normalization_rms"]
+        return result
 
     def labels(self, s, shape=None):
         labels = {}
@@ -179,8 +183,13 @@ class Dataset:
             if (((ids>0)!=(f>=.5))&iv&fv).any():raise ValueError("instance IDs contradict known footprint")
         return labels
 
-    def fit_scales(self):
+    def fit_scales(self, mode="single"):
+        """Training plates only. mode "per_frequency" adds, for every frequency, one
+        fixed scale for the full signal and one for the defect's change."""
+        if mode not in ("single", "per_frequency"):
+            raise ValueError("unknown signal scale mode")
         accum = {}
+        bands = {}
         for s in self.select("train"):
             key = (s["domain"], s["observable"])
             total, count = accum.get(key, (0., 0))
@@ -191,9 +200,42 @@ class Dataset:
                         raise ValueError("bad scale training trace")
                     total += float(a @ a)
                     count += a.size
+                    if mode == "per_frequency":
+                        band = bands.setdefault(key, {}).setdefault(float(r["frequency_hz"]), [0., 0, 0., 0])
+                        band[0] += float(a @ a); band[1] += a.size
+                        if "baseline" in r:
+                            change = a-np.asarray(self.read(r["baseline"]), dtype=np.float64)
+                            band[2] += float(change @ change); band[3] += a.size
             accum[key] = total, count
-        return [{"domain": k[0], "observable": k[1], "rms": float(np.sqrt(v[0] / v[1])) if v[0] else 1.}
-                for k, v in sorted(accum.items()) if v[1]]
+        result = [{"domain": k[0], "observable": k[1], "rms": float(np.sqrt(v[0] / v[1])) if v[0] else 1.}
+                  for k, v in sorted(accum.items()) if v[1]]
+        if mode == "per_frequency":
+            for scale in result:
+                rows = sorted(bands[scale["domain"], scale["observable"]].items())
+                if any(not b[0] or not b[2] for _, b in rows):
+                    raise ValueError("per-frequency scales need training signals and defect changes at every frequency")
+                scale["per_frequency"] = [{"frequency_hz": f, "signal_rms": float(np.sqrt(b[0]/b[1])), "change_rms": float(np.sqrt(b[2]/b[3]))} for f, b in rows]
+        return result
+
+
+def scale_factors(scale, frequency_hz):
+    """(full-signal scale, defect-change scale), fixed numbers from training plates; never from the recording itself."""
+    if "per_frequency" not in scale:
+        return scale["rms"], scale["rms"]
+    for row in scale["per_frequency"]:
+        if np.isclose(row["frequency_hz"], frequency_hz, rtol=1e-9, atol=0.):
+            pair = row["signal_rms"], row["change_rms"]
+            if not all(np.isfinite(v) and v > 0 for v in pair):
+                raise ValueError("invalid frozen scale")
+            return pair
+    raise ValueError(f"no frozen signal scale for {frequency_hz} Hz")
+
+
+def scale_channels(raw, base, frequency_hz, scale):
+    """[2, T]: scaled full signal and scaled change. Without a healthy recording the change is
+    unknown: the channel is empty and the caller must set the context's baseline flag to 0."""
+    full, change = scale_factors(scale, frequency_hz)
+    return np.stack([raw/full, (raw-base)/change if base is not None else np.zeros_like(raw)])
 
 
 def get_scale(scales, sample):

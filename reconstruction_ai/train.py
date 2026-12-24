@@ -75,6 +75,7 @@ class TrainConfig:
     footprint_loss: str = "balanced"
     separation_training: bool = True
     memorize_samples: tuple = ()
+    signal_scales: str = "single"  # or "per_frequency": separate fixed scales for full signal and change
 
     def loss_options(self):
         return LossOptions(self.center_loss,self.center_sigma_mm,self.footprint_loss,self.separation_training)
@@ -114,6 +115,7 @@ class TrainConfig:
         if not isinstance(self.validation_budgets,(tuple,list)) or any(x!="full" and (type(x) is not int or x<1) for x in self.validation_budgets):
             raise ValueError("validation_budgets must contain positive counts or full")
         self.loss_options()
+        if self.signal_scales not in ("single","per_frequency"):raise ValueError("unknown signal scale mode")
         ids=self.memorize_samples
         if self.mode=="memorization":
             if not isinstance(ids,(tuple,list)) or len(ids)!=2 or len(set(ids))!=2 or any(not isinstance(x,str) or not x for x in ids):
@@ -247,7 +249,7 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
     original = dataset.samples
     dataset.samples = train_samples
     try:
-        scales = dataset.fit_scales()
+        scales = dataset.fit_scales(config.signal_scales)
     finally:
         dataset.samples = original
     if psutil.virtual_memory().available/1024**2 < config.min_free_ram_mib:
