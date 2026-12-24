@@ -37,11 +37,17 @@ DESIGNS = dict(current=dict(model={}, feed={}), fine=dict(model=dict(temporal_st
                accuracy=dict(model=dict(architecture='accuracy', accuracy_version=2, accuracy_width=44, accuracy_embedding=128, heads=4, accuracy_tokens=64, accuracy_local_tokens=128, accuracy_patch=16, accuracy_record_chunk=150, accuracy_checkpoint=True, roi_count=0, physics_mode='both', attention_query_chunk=1344), feed=dict(maps=True, accuracy=True), train=dict(batch=16, max_recordings=400)))     # needs more GPU memory: 16 plates and 400 recordings per step instead of 48 and 1,200
 
 
+def give_back_memory():
+    """Lets Windows take back the parts of this program's memory that are not in use (mostly start-up data)."""
+    import ctypes
+    k = ctypes.windll.kernel32; k.GetCurrentProcess.restype = ctypes.c_void_p; k.SetProcessWorkingSetSize.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_size_t]; k.SetProcessWorkingSetSize(k.GetCurrentProcess(), ctypes.c_size_t(-1).value, ctypes.c_size_t(-1).value)
+
+
 class Budget(Guard):
     """Same limits as before, with this work's own 8-hour ledger. reserve = seconds kept for the final test."""
 
     def __init__(self, task, reserve=1500.):
-        super().__init__(task); self.c = dict(self.c, gpu_seconds=HOURS*3600., threads=1); self.ledger = HERE/'gpu_ledger.jsonl'; self.reserve = reserve
+        super().__init__(task); self.c = dict(self.c, gpu_seconds=HOURS*3600., threads=1, free_ram_mib=2560); self.ledger = HERE/'gpu_ledger.jsonl'; self.reserve = reserve
 
     def check(self, force=False):
         if self.device == 'cuda' and torch.cuda.memory_reserved() > 4.3*2**30: torch.cuda.empty_cache()      # give unused, scattered memory back
@@ -119,6 +125,7 @@ def fit(name, design, seed=0, model=None, settings=None, speeds=False, reserve=1
         keep = lambda: save_torch(live, dict(config=(c, vars(mc)), model=net.state_dict(), opt=opt.state_dict(), sched=sched.state_dict(), rng=rng.bit_generator.state, gen=gen.get_state(), cpu=torch.get_rng_state(), cuda=torch.cuda.get_rng_state(), step=step, best=best, curve=curve, spent=spent+time.time()-t0))
         report = lambda status: save_json(HERE/f'train_{name}.json', clean(dict(meta, model_config=vars(mc), status=status, steps_done=step, seconds=spent+time.time()-t0, best_validation_score=best, curve=curve))); total = torch.zeros((), device='cuda'); n = 0
         try:
+            give_back_memory()
             while step < c['steps']:
                 net.train(); obs, maps, _ = B(rng, gen); L, _ = loss_of(net, obs, maps); opt.zero_grad(set_to_none=True); L.backward(); norm = torch.nn.utils.clip_grad_norm_(net.parameters(), 1.)
                 if not torch.isfinite(norm): raise ArithmeticError(f'training broke at step {step}')
@@ -129,7 +136,7 @@ def fit(name, design, seed=0, model=None, settings=None, speeds=False, reserve=1
                     if speeds: q = [score_of(table(judge([net], feed, V, (10, 35), ('all',), guard=g, slower=VS[:, k]))) for k in (1, 3)]; row['score_all_senders_10_35'] = dict(normal=score_of([r for r in t if r['senders'] == 'all' and r['count'] in (10, 35)]), **{'0.2% speed change': q[0], '1% speed change': q[1]}); v = float(np.mean([v, *q]))
                     row['selection_score'] = v; curve.append(row); a = next(r for r in t if r['senders'] == 'all' and r['count'] == 35); print(step, f"loss {row['loss']:.3f} score {row['validation_score']:.3f} | all/35: found {a['found_share']:.2f} false {a['false_alarms_per_plate']:.2f} dice {a['dice']:.2f} centre {a['centre_mm']} diam {a['diameter_mm']} depth {a['depth_mm']} | {row.get('score_all_senders_10_35', '')} | {spent+time.time()-t0:.0f} s", flush=True)
                     if v > best: best = v; save_torch(best_file, dict(model={k: x.cpu() for k, x in net.state_dict().items()}, model_config=vars(mc), scale=json.dumps(scale), start=start, provenance=json.dumps(dict(meta, step=step, selection_score=v), default=plain)))
-                    keep(); report('running')
+                    keep(); report('running'); give_back_memory()
             best_file.replace(path); report('completed'); live.unlink(missing_ok=True)
         except (Stop, KeyboardInterrupt): keep(); report('paused'); raise
         except Exception as e: report(f'failed: {type(e).__name__}: {e}'); raise
