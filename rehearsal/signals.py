@@ -34,11 +34,11 @@ PAIR = torch.tensor([(a, b) for a in range(8) for b in range(a+1, 8)])         #
 _TABLE = {}
 
 
-def _table():
+def _table(top=.49):
     """k*h/2 against frequency*thickness, solved once with the project's equation. That module only searches up to f*h/cT = 0.25
     (244 kHz here); both waves stay single and well defined up to 0.5 (first A1 wave), so the same search is continued to 0.49."""
-    if not _TABLE:
-        cl, ct = Material().bulk_speeds_m_s; x = np.linspace(.004, .49, 244); out = {}
+    if top not in _TABLE:
+        cl, ct = Material().bulk_speeds_m_s; x = np.linspace(.004, top, 244 if top == .49 else 248); out = {}
         for m in MODES:
             y = []
             for fd in x:
@@ -46,23 +46,24 @@ def _table():
                 if len(i) != 1: raise ArithmeticError(f'{m}: {len(i)} roots at {fd}')
                 y.append(brentq(_determinant, g[i[0]], g[i[0]+1], args=(w, ct/cl, m), xtol=1e-13, rtol=1e-12))
             out[m] = np.array(y)/(x if m == 'S0' else np.sqrt(x))               # nearly straight, so interpolation is accurate
-        _TABLE.update(x=x, ct=ct, **out)
-    return _TABLE
+        _TABLE[top] = dict(x=x, ct=ct, **out)
+    return _TABLE[top]
 
 
 def wavenumber(mode, f_hz, h_mm):
     """rad/mm for a plate h_mm thick."""
     t = _table(); fd = np.asarray(f_hz, float)*h_mm*1e-3/t['ct']
+    if fd.max() > t['x'][-1]: t = _table(.498)                       # only plates thicker than 3.175 mm (imperfect.py); everything else keeps its exact table
     if fd.min() < t['x'][0] or fd.max() > t['x'][-1]: raise ValueError('outside the wave-speed table')
     from scipy.interpolate import CubicSpline
     return CubicSpline(t['x'], t[mode])(fd)*(fd if mode == 'S0' else np.sqrt(fd))/(h_mm/2)
 
 
 # ---------------------------------------------------------------- geometry
-def images(order=3):
+def images(order=3, shift=0.):
     """Mirror images of every sensor: positions [8, I, 2] mm and number of bounces [I]."""
     n = [(a, b) for a in range(-order, order+1) for b in range(-order, order+1) if abs(a)+abs(b) <= order]
-    flip = lambda v, a: a*PLATE+(v if a % 2 == 0 else PLATE-v); s = OPT.sensors
+    flip = lambda v, a: a*PLATE+(v if a % 2 == 0 else PLATE-v); s = OPT.sensors+shift
     return np.stack([np.column_stack([flip(s[:, 0], a), flip(s[:, 1], b)]) for a, b in n], 1), np.array([abs(a)+abs(b) for a, b in n])
 
 
@@ -73,7 +74,7 @@ def hankel(x, n_max):
     return torch.stack(h[:n_max+1], -1)
 
 
-def disc(mode, diameter, depth, n_max):
+def disc(mode, diameter, depth, n_max, H=H):
     """Scattering factors a_n [frequency, n] of a disc of thinner plate. On the rim the wave and g x slope are continuous.
 
     A0 (sideways motion w): stiffness from k^2 = rho h w^2 / stiffness, so g = (h1/h) (k0/k1)^2.
@@ -93,9 +94,9 @@ def burst_spectrum():
 class Maker:
     """Clean signals in volts for a 1 V peak burst (normalized, not a real voltage)."""
 
-    def __init__(self, fit=None, device='cuda', order=3, stretch=1.):
-        """stretch 1.01 = waves 1% slower (stress test)."""
-        self.dev = device; self.fit = fit; xy, self.bounces = images(order); self.k = {m: torch.tensor(wavenumber(m, F, H)*stretch, device=device) for m in MODES}; self.xy = torch.tensor(xy, device=device); self.spec = torch.tensor(burst_spectrum(), device=device)
+    def __init__(self, fit=None, device='cuda', order=3, stretch=1., shift=0., thickness=H):
+        """stretch 1.01 = waves 1% slower. shift [8, 2] mm: sensors beside their planned places. thickness in mm."""
+        self.dev = device; self.fit = fit; self.h = thickness; xy, self.bounces = images(order, shift); self.k = {m: torch.tensor(wavenumber(m, F, thickness)*stretch, device=device) for m in MODES}; self.xy = torch.tensor(xy, device=device); self.spec = torch.tensor(burst_spectrum(), device=device)
         self.b = torch.tensor(self.bounces, device=device)
         self.zero = int(np.flatnonzero(self.bounces == 0)[0]); d = (self.xy[PAIR[:, 1], self.zero][:, None]-self.xy[PAIR[:, 0]]).norm(dim=-1); orders = range(order+1)
         self.direct = {m: torch.stack([hankel(self.k[m][None, :, None]*d[:, None, self.b == o], 1)[..., 0].sum(-1) for o in orders]) for m in MODES}     # [bounces, 28, frequencies]
@@ -108,7 +109,7 @@ class Maker:
         for x, y, dia, dep in np.asarray(defects, float).reshape(-1, 4):
             v = torch.tensor([x, y], device=self.dev)-self.xy; r = v.norm(dim=-1); phi = torch.atan2(v[..., 1], v[..., 0])                             # [8, images]
             for m in MODES:
-                n = int(math.ceil(float(self.k[m][-1])*dia/2))+6; a = torch.tensor(disc(m, dia, dep, n), device=self.dev); a = a*torch.where(torch.arange(n+1, device=self.dev) == 0, 1., 2.)
+                n = int(math.ceil(float(self.k[m][-1])*dia/2))+6; a = torch.tensor(disc(m, dia, dep, n, self.h), device=self.dev); a = a*torch.where(torch.arange(n+1, device=self.dev) == 0, 1., 2.)
                 h = hankel(self.k[m][None, None]*r[..., None], n); ang = torch.arange(n+1, device=self.dev)*phi[..., None]; c, s = h*ang.cos()[:, :, None], h*ang.sin()[:, :, None]     # [8, images, F, n]
                 C, S = (torch.stack([q[:, self.b == o].sum(1) for o in range(int(self.b.max())+1)]) for q in (c, s)); O = len(C); tot = [0.]*O                                        # by bounces [O, 8, F, n]
                 for i in range(O):

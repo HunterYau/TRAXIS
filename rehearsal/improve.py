@@ -9,6 +9,8 @@
   python -B -m rehearsal.improve check --names a b      validation plates, normal and with changed wave speeds
   python -B -m rehearsal.improve timing --names a b     the timing test on what every trained design hands over to its map part
   python -B -m rehearsal.improve compare --names a b    which design is best (after check)
+  python -B -m rehearsal.improve imperfect --names a b  validation plates with imperfections (imperfect.py)
+  python -B -m rehearsal.improve helps --names base a b which imperfections help in training
   python -B -m rehearsal.improve freeze --names new_a   writes down the final version and the plan for the last test
   python -B -m rehearsal.improve final                  the one test on 60 new plates, beside the current models"""
 import argparse
@@ -25,7 +27,7 @@ from adaptive_ai.score import combine
 from reconstruction_ai.model import ModelConfig, build_model
 from reconstruction_ai.objectives import initialize_center_bias
 
-from . import plates as plates_module
+from . import imperfect, plates as plates_module
 from .common import CFG, DT, Guard, KHZ, OPT, OUT, RESULTS, Stop, T, clean, main, now, plain, save_json, save_torch, seed_of
 from .connect import Linked, load_models, start_map
 from .feed import Feed, judge
@@ -90,8 +92,8 @@ def make_plates():
 class SpeedBatches(Batches):
     """recon.Batches with any feed, and a share of recordings made while waves ran slower or faster than in the healthy recording."""
 
-    def __init__(self, P, feed, c, truths, slower=None):
-        super().__init__(P, feed.link, c, truths); self.feed = feed; self.changes, self.slower = (None, None) if slower is None else (slower[0].to(P.dev), slower[1])
+    def __init__(self, P, feed, c, truths, slower=None, off=None):
+        super().__init__(P, feed.link, c, truths); self.feed = feed; self.changes, self.slower = (None, None) if slower is None else (slower[0].to(P.dev), slower[1]); self.off = off; self.kinds = tuple(c.get('imperfect', ()))
 
     def __call__(self, rng, gen):
         c, P, d = self.c, self.P, self.P.dev; mode = rng.choice(list(c['senders']), p=list(c['senders'].values())); ok = allowed_senders(rng, mode); m = int(min(ok.sum(), round(np.exp(rng.uniform(0, np.log(c['most']+.49)))), c['most'])); b = min(c['batch'], max(2, c['max_recordings']//m))
@@ -101,7 +103,12 @@ class SpeedBatches(Batches):
         if self.slower is None: raw, base = P.record(r(who), src, r(gain), r(drift), r(lev), gen)
         else:                                                   # same steps as Plates.record, with another signal for the plates whose waves changed speed
             j = torch.tensor(rng.integers(0, self.slower.shape[1], b), device=d); use = torch.tensor(rng.random(b) < c['speed_share'], device=d); u = P.und[src]; G = r(gain)[torch.arange(b*m, device=d), P.tx[src], 0]*r(gain)[torch.arange(b*m, device=d), P.rx[src], 1]; h = r(drift)[torch.arange(b*m, device=d), P.tx[src], 0]*r(drift)[torch.arange(b*m, device=d), P.rx[src], 1]; H = P.H[u]; n = P.noise((b*m, 2), gen)*(WORLD['noise']*r(lev))[:, None, None]
-            new = torch.where(r(use)[:, None], self.slower[r(who), r(j), u].float(), H+P.D[r(who), u].float()); raw, base = P.volts(G[:, None]*new+n[:, 0], src), P.volts((G*h)[:, None]*H+n[:, 1], src); near = torch.where(use, self.changes[who, j], 0.)
+            new = torch.where(r(use)[:, None], self.slower[r(who), r(j), u].float(), H+P.D[r(who), u].float()); near = torch.where(use, self.changes[who, j], 0.)
+            if self.kinds: bad = torch.tensor(rng.random(b) < c['imperfect_share'], device=d); j = torch.tensor(rng.integers(0, 2, b), device=d); B = r(bad)[:, None]
+            if self.off: H, new = (torch.where(B, self.off[k][r(who), r(j), u].float(), y) for k, y in (('healthy', H), ('new', new))); near = torch.where(bad, self.off['warmer'][who, j].float(), near)
+            if 'glue' in self.kinds: v = r(imperfect.glue_values((b,), gen, d)*bad[:, None, None, None]); H, new = (imperfect.glued(y, v, P.tx[src], P.rx[src]) for y in (H, new))
+            raw, base = P.volts(G[:, None]*new+n[:, 0], src), P.volts((G*h)[:, None]*H+n[:, 1], src)
+            if 'scope' in self.kinds: lo, hi = imperfect.SIZE['scope_room']; q = imperfect.rounded(raw, base, lo+(hi-lo)*torch.rand(b*m, device=d, generator=gen)); raw, base = (torch.where(B, x, y) for x, y in zip(q, (raw, base)))
         o = pick.flatten(); x, di = self.feed.signals(raw, base, o, b, near); has = torch.rand(b, device=d, generator=gen) >= c['hide_healthy']; x = x.reshape(b, m, 2, T); x[:, :, 1] *= has[:, None, None]; mask = torch.ones(b, m, dtype=torch.bool, device=d)
         obs = dict(signals=x, context=self.link.ctx[has.long()[:, None], pick], observed=mask, thickness_mm=torch.full((b,), 3.175, device=d))
         obs.update(self.feed.observe(x, None if di is None else di.reshape(b, m), pick, mask, has, self.feed.slower))
@@ -111,13 +118,17 @@ class SpeedBatches(Batches):
 def score_of(t): return float(np.mean([r['score'] for r in t]))
 
 
-def fit(name, design, seed=0, model=None, settings=None, speeds=False, reserve=1500.):
+def fit(name, design, seed=0, model=None, settings=None, speeds=False, reserve=1500., kinds=(), init=None):
     """Same plates, noise, senders, loss and checkpoint rule as the current model; only the design and (with speeds) the changed wave speeds differ."""
-    c = {**TRAIN, 'speed_share': .5, 'speeds': speeds, 'design': design, **DESIGNS[design].get('train', {}), 'feed': dict(DESIGNS[design]['feed'], lined_up=True), **(settings or {})}; mc = ModelConfig(**{**MODEL, **DESIGNS[design]['model'], **(model or {})}); path = STORE/f'models/{name}.pt'; live = path.with_suffix('.live.pt'); best_file = path.with_suffix('.best.pt')
+    c = {**TRAIN, 'speed_share': .5, 'speeds': speeds, 'design': design, **DESIGNS[design].get('train', {}), 'feed': dict(DESIGNS[design]['feed'], lined_up=True), **(dict(imperfect=list(kinds), imperfect_share=.5) if kinds else {}), **(dict(start_from=init) if init else {}), **(settings or {})}; mc = ModelConfig(**{**MODEL, **DESIGNS[design]['model'], **(model or {})}); path = STORE/f'models/{name}.pt'; live = path.with_suffix('.live.pt'); best_file = path.with_suffix('.best.pt')
     if path.exists(): print(name, 'already trained'); return
+    if kinds and not speeds: raise ValueError('imperfect plates are trained together with speed changes')
     with Budget(f'fit {name}', reserve) as g:
-        P, V = Plates('train'), Plates('validation'); assert not set(P.ids) & set(V.ids); scale = shared_scale(None); torch.manual_seed(seed_of('model', seed)); net = build_model(mc).cuda(); initialize_center_bias(net); start = start_map(P.defects); link = Linked([net], scale, start) if mc.physics_mode == 'none' else bare(start=start); feed = Feed(link, **c['feed'])
-        B = SpeedBatches(P, feed, c, torch.stack([truth_maps(d) for d in P.defects]), speeds_of('train') if speeds else None); VS = speeds_of('validation')[1] if speeds else None; opt, sched = optimizer_for(net, c); rng = np.random.default_rng(seed_of('batches', seed)); gen = torch.Generator('cuda').manual_seed(seed_of('noise', seed)); step, best, curve, spent, t0 = 0, -1., [], 0., time.time()
+        P, V = Plates('train'), Plates('validation'); assert not set(P.ids) & set(V.ids); scale = shared_scale(None); torch.manual_seed(seed_of('model', seed)); net = build_model(mc).cuda(); initialize_center_bias(net); start = start_map(P.defects)
+        if init: net.load_state_dict(torch.load(STORE/f'models/{init}.pt', weights_only=True)['model'])
+        if kinds: [imperfect.make(s, kinds, g) for s in ('train', 'validation')]; bad_of = imperfect_source(V, kinds)
+        link = Linked([net], scale, start) if mc.physics_mode == 'none' else bare(start=start); feed = Feed(link, **c['feed'])
+        B = SpeedBatches(P, feed, c, torch.stack([truth_maps(d) for d in P.defects]), speeds_of('train') if speeds else None, imperfect.load('train', kinds)); VS = speeds_of('validation')[1] if speeds else None; opt, sched = optimizer_for(net, c); rng = np.random.default_rng(seed_of('batches', seed)); gen = torch.Generator('cuda').manual_seed(seed_of('noise', seed)); step, best, curve, spent, t0 = 0, -1., [], 0., time.time()
         meta = dict(name=name, design=design, feed=c['feed'], seed=seed, train_config=c, training_groups=P.ids, training_geometry_ids=P.ids, validation_groups=V.ids, validation_geometry_ids=V.ids, weights=sum(p.numel() for p in net.parameters()), started=now(), plates='ARTIFICIAL - NOT REALISTIC')
         if live.exists():
             z = torch.load(live, map_location='cpu', weights_only=False)
@@ -134,7 +145,10 @@ def fit(name, design, seed=0, model=None, settings=None, speeds=False, reserve=1
                 if step % (1 if design == 'accuracy' else 10) == 0: g.check(force=design == 'accuracy')
                 if step % c['validate_every'] == 0 or step == c['steps']:
                     net.eval(); t = table(judge([net], feed, V, guard=g)); v = score_of(t); row = dict(step=step, loss=float(total/n), validation_score=v, validation=t); total.zero_(); n = 0
-                    if speeds: q = [score_of(table(judge([net], feed, V, (10, 35), ('all',), guard=g, slower=VS[:, k]))) for k in (1, 3)]; row['score_all_senders_10_35'] = dict(normal=score_of([r for r in t if r['senders'] == 'all' and r['count'] in (10, 35)]), **{'0.2% speed change': q[0], '1% speed change': q[1]}); v = float(np.mean([v, *q]))
+                    if speeds:
+                        q = [score_of(table(judge([net], feed, V, (10, 35), ('all',), guard=g, slower=VS[:, k]))) for k in (1, 3)]; row['score_all_senders_10_35'] = dict(normal=score_of([r for r in t if r['senders'] == 'all' and r['count'] in (10, 35)]), **{'0.2% speed change': q[0], '1% speed change': q[1]})
+                        if kinds: q.append(score_of(table(judge([net], feed, V, (10, 35), ('all',), guard=g, source=bad_of)))); row['score_all_senders_10_35']['imperfect'] = q[-1]
+                        v = float(np.mean([v, *q]))
                     row['selection_score'] = v; curve.append(row); a = next(r for r in t if r['senders'] == 'all' and r['count'] == 35); print(step, f"loss {row['loss']:.3f} score {row['validation_score']:.3f} | all/35: found {a['found_share']:.2f} false {a['false_alarms_per_plate']:.2f} dice {a['dice']:.2f} centre {a['centre_mm']} diam {a['diameter_mm']} depth {a['depth_mm']} | {row.get('score_all_senders_10_35', '')} | {spent+time.time()-t0:.0f} s", flush=True)
                     if v > best: best = v; save_torch(best_file, dict(model={k: x.cpu() for k, x in net.state_dict().items()}, model_config=vars(mc), scale=json.dumps(scale), start=start, provenance=json.dumps(dict(meta, step=step, selection_score=v), default=plain)))
                     keep(); report('running'); give_back_memory()
@@ -154,6 +168,31 @@ def profile():
 
 
 # ---------------------------------------------------------------- checks
+def imperfect_source(P, kinds, warmer=0): z = imperfect.load(P.split, kinds); return lambda i: imperfect.fixed(P, i, kinds, z, warmer)
+
+
+def imperfect_check(names):
+    """Validation plates with all four imperfections, with each one alone, and with all four plus a 0.5% speed change."""
+    with Budget('imperfect check '+' '.join(names)) as g:
+        V = Plates('validation'); [imperfect.make('validation', k, g) for k in (('positions',), ('speeds',), imperfect.KINDS)]
+        for n in names:
+            models, link, f, prov = load([n]); F = Feed(link, **{**f, 'lined_up': True}); out, rows = {}, []
+            for case, kinds, w, counts, modes in (('normal', None, 0, (3, 10, 35, 70), ('all', 'P1', 'P1P2')), ('all four', imperfect.KINDS, 0, (3, 10, 35, 70), ('all', 'P1', 'P1P2')), ('all four, 0.5% speed change', imperfect.KINDS, 1, (10, 35), ('all',)), *((k, (k,), 0, (3, 10, 35, 70), ('all',)) for k in imperfect.KINDS)):
+                R = judge(models, F, V, counts, modes, repeats=2, guard=g, source=imperfect_source(V, kinds, w) if kinds else None); out[case] = table(R); rows += [dict(r, case=case) for r in R]
+            (STORE/f'imperfect_rows_{n}.jsonl').write_text('\n'.join(json.dumps(clean(r)) for r in rows)); save_json(HERE/f'imperfect_{n}.json', clean(dict(made=now(), model=n, plates='40 ARTIFICIAL validation plates', sizes=imperfect.SIZE, cases=out))); print(n, {k: round(score_of(t), 3) for k, t in out.items()}, flush=True)
+
+
+def helps(base, names):
+    """Rule, fixed before the results. Every model started from the same weights and saw the same number of extra steps; `base` without imperfections, the others with one or all.
+    An imperfection is kept if training with it raises the average map score on validation plates with that imperfection by at least 0.01, does not lower the score on plates with all
+    four (average not below), and does not clearly hurt normal plates (95% interval of the paired difference not completely below 0)."""
+    def per(n): by = {}; [by.setdefault(r['case'], {}).setdefault(r['plate'], []).append(float(combine(CFG, np.array(r['errors'])))) for r in map(json.loads, (STORE/f'imperfect_rows_{n}.jsonl').read_text().splitlines()) if r['defects']]; return {c: {p: float(np.mean(v)) for p, v in q.items()} for c, q in by.items()}
+    B = per(base); out = {}
+    for n in names:
+        q = per(n); d = {c: interval([q[c][p]-B[c][p] for p in sorted(B[c])]) for c in B}; kinds = json.loads(torch.load(STORE/f'models/{n}.pt', weights_only=True, mmap=True)['provenance'])['train_config'].get('imperfect', []); out[n] = dict(kinds=kinds, scores={c: float(np.mean(list(v.values()))) for c, v in q.items()}, minus_without=d)
+    save_json(HERE/'imperfect_helps.json', clean(dict(rule=helps.__doc__, without=dict(name=base, scores={c: float(np.mean(list(v.values()))) for c, v in B.items()}), trained_with=out))); print(json.dumps(clean(out), indent=1))
+
+
 def load(names, folder=None):
     """Models with the inputs they were trained with. Names of the current models (m0 ...) are found in the old folder."""
     paths = [(STORE/f'models/{n}.pt') if (STORE/f'models/{n}.pt').exists() else OUT/f'models/{n}.pt' for n in names]; models, scale, start, prov = load_models(paths); feeds = [p.get('feed', {}) for p in prov]
@@ -320,5 +359,5 @@ def final():
 
 
 if __name__ == '__main__':
-    a = argparse.ArgumentParser(); a.add_argument('step', choices=('plates', 'why', 'probe', 'lineup', 'profile', 'fit', 'check', 'timing', 'compare', 'freeze', 'final')); a.add_argument('--name'); a.add_argument('--names', nargs='+'); a.add_argument('--design', choices=tuple(DESIGNS)); a.add_argument('--steps', type=int); a.add_argument('--seed', type=int, default=0); a.add_argument('--speeds', action='store_true'); a.add_argument('--together', action='store_true'); a.add_argument('--set', nargs='*', default=[]); a.add_argument('--train', nargs='*', default=[]); v = a.parse_args(); kv = lambda x: {k: json.loads(w) for k, w in (i.split('=') for i in x)}
-    main({'plates': make_plates, 'why': why, 'probe': probe, 'lineup': lineup, 'profile': profile, 'fit': lambda: fit(v.name, v.design, v.seed, kv(v.set), {**kv(v.train), **({'steps': v.steps} if v.steps else {})}, v.speeds), 'check': lambda: check(v.names, v.together), 'timing': lambda: timing(v.names), 'compare': lambda: compare(v.names), 'freeze': lambda: freeze(v.names), 'final': final}[v.step])
+    a = argparse.ArgumentParser(); a.add_argument('step', choices=('plates', 'why', 'probe', 'lineup', 'profile', 'fit', 'check', 'timing', 'compare', 'imperfect', 'helps', 'freeze', 'final')); a.add_argument('--name'); a.add_argument('--names', nargs='+'); a.add_argument('--design', choices=tuple(DESIGNS)); a.add_argument('--steps', type=int); a.add_argument('--seed', type=int, default=0); a.add_argument('--speeds', action='store_true'); a.add_argument('--together', action='store_true'); a.add_argument('--imperfect', nargs='+', default=[], choices=imperfect.KINDS); a.add_argument('--init'); a.add_argument('--set', nargs='*', default=[]); a.add_argument('--train', nargs='*', default=[]); v = a.parse_args(); kv = lambda x: {k: json.loads(w) for k, w in (i.split('=') for i in x)}
+    main({'plates': make_plates, 'why': why, 'probe': probe, 'lineup': lineup, 'profile': profile, 'fit': lambda: fit(v.name, v.design, v.seed, kv(v.set), {**kv(v.train), **({'steps': v.steps} if v.steps else {})}, v.speeds, kinds=tuple(k for k in imperfect.KINDS if k in v.imperfect), init=v.init), 'check': lambda: check(v.names, v.together), 'timing': lambda: timing(v.names), 'compare': lambda: compare(v.names), 'imperfect': lambda: imperfect_check(v.names), 'helps': lambda: helps(v.names[0], v.names[1:]), 'freeze': lambda: freeze(v.names), 'final': final}[v.step])

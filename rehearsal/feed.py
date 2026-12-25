@@ -175,11 +175,11 @@ def maps_for(models, feed, raw, base, sets, most=1200):
     return {k: torch.stack([v[k] for v in out]) for k in KEYS}
 
 
-def judge(models, feed, P, counts=(3, 10, 35, 70), modes=('all', 'P1', 'P1P2'), repeats=1, guard=None, plates=None, slower=None, keep=None, healthy=True):
-    """Like recon.judge_split (same recordings, noise, order and scoring), for any model. slower [plates, 280 signals]: recordings made with other wave speeds."""
+def judge(models, feed, P, counts=(3, 10, 35, 70), modes=('all', 'P1', 'P1P2'), repeats=1, guard=None, plates=None, slower=None, keep=None, healthy=True, source=None):
+    """Like recon.judge_split (same recordings, noise, order and scoring), for any model. slower [plates, 280 signals]: recordings made with other wave speeds. source(i) -> volts, healthy volts: other recordings of plate i."""
     rows = []
     for i in plates if plates is not None else range(len(P)):
-        J = Judge(P.defects[i]); S = SmoothTruth(CFG, P.defects[i], P.dev); raw, base = P.fixed(i, 0, **({} if slower is None else dict(stretched=(slower[i].to(P.dev).float(), 0.)))); jobs = []
+        J = Judge(P.defects[i]); S = SmoothTruth(CFG, P.defects[i], P.dev); raw, base = source(i) if source else P.fixed(i, 0, **({} if slower is None else dict(stretched=(slower[i].to(P.dev).float(), 0.)))); jobs = []
         for mode in modes:
             for r in range(repeats): o = recording_order(P.ids[i], mode, r); jobs += [(mode, r, n, o[:n]) for n in counts if n <= len(o)]
         m = maps_for(models, feed, raw, base if healthy else None, [s for *_, s in jobs]); sm = S.score(S.sums_of_maps(m['probability'], m['loss']))
