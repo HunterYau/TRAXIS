@@ -1,0 +1,464 @@
+{
+ "made": "2026-12-24 21:47:55",
+ "kind": "PHYSICS-SIMULATED PLATES, without noise",
+ "method": "Third method: all recordings of one frequency are explained together as S0 echo + A0 echo, each with its edge bounces, using the wave speeds the lookup uses\n    (signals.Maker). Every defect gets its own strength and phase per wave type. One time shift for all S0 parts and one for all A0 parts are changed until the most is\n    explained. `shift_us` = later (+) or earlier (-) than in the artificial signals. `artificial_late_us` = how much later than the lookup's formula an echo peaks in the\n    artificial signals themselves (sensor response and size of the defect); the AI learned that part. Their sum is the timing error against the formula.",
+ "results": {
+  "100 kHz": {
+   "S0": {
+    "shift_us": 10.0,
+    "low": -10.0,
+    "high": 10.0,
+    "artificial_late_us": 2.19955,
+    "timing_error_us": 12.19955
+   },
+   "A0": {
+    "shift_us": 0.5,
+    "low": -0.50625,
+    "high": 1.25625,
+    "artificial_late_us": 2.315031,
+    "timing_error_us": 2.815031
+   },
+   "one-defect and two-defects (used to adjust the signal maker)": {
+    "S0": 10.0,
+    "A0": 1.0,
+    "explained": 0.419977
+   },
+   "S1, S1S3 and S2 (never used)": {
+    "S0": 4.25,
+    "A0": -0.5,
+    "explained": 0.398006
+   },
+   "recordings": 49,
+   "explained": 0.409519,
+   "explained_without_shift": 0.407617
+  },
+  "150 kHz": {
+   "S0": {
+    "shift_us": 2.25,
+    "low": -4.7625,
+    "high": 10.0,
+    "artificial_late_us": -1.843158,
+    "timing_error_us": 0.406842
+   },
+   "A0": {
+    "shift_us": -0.5,
+    "low": -1.0,
+    "high": 0.0,
+    "artificial_late_us": 2.531905,
+    "timing_error_us": 2.031905
+   },
+   "one-defect and two-defects (used to adjust the signal maker)": {
+    "S0": -0.25,
+    "A0": -0.5,
+    "explained": 0.496979
+   },
+   "S1, S1S3 and S2 (never used)": {
+    "S0": 3.5,
+    "A0": -0.5,
+    "explained": 0.44601
+   },
+   "recordings": 49,
+   "explained": 0.475046,
+   "explained_without_shift": 0.473738
+  },
+  "200 kHz": {
+   "S0": {
+    "shift_us": 0.25,
+    "low": -1.75,
+    "high": 2.025,
+    "artificial_late_us": 0.218579,
+    "timing_error_us": 0.468579
+   },
+   "A0": {
+    "shift_us": 0.25,
+    "low": -0.25,
+    "high": 0.5,
+    "artificial_late_us": 1.432185,
+    "timing_error_us": 1.682185
+   },
+   "one-defect and two-defects (used to adjust the signal maker)": {
+    "S0": 0.0,
+    "A0": 0.25,
+    "explained": 0.520888
+   },
+   "S1, S1S3 and S2 (never used)": {
+    "S0": 0.25,
+    "A0": 0.0,
+    "explained": 0.383416
+   },
+   "recordings": 49,
+   "explained": 0.461718,
+   "explained_without_shift": 0.461662
+  },
+  "250 kHz": {
+   "S0": {
+    "shift_us": -0.5,
+    "low": -1.50625,
+    "high": 1.7125,
+    "artificial_late_us": -0.318998,
+    "timing_error_us": -0.818998
+   },
+   "A0": {
+    "shift_us": 0.5,
+    "low": 0.25,
+    "high": 0.75,
+    "artificial_late_us": 1.691968,
+    "timing_error_us": 2.191968
+   },
+   "one-defect and two-defects (used to adjust the signal maker)": {
+    "S0": -0.25,
+    "A0": 0.5,
+    "explained": 0.444267
+   },
+   "S1, S1S3 and S2 (never used)": {
+    "S0": 10.0,
+    "A0": 0.5,
+    "explained": 0.336264
+   },
+   "recordings": 49,
+   "explained": 0.39773,
+   "explained_without_shift": 0.394344
+  },
+  "300 kHz": {
+   "S0": {
+    "shift_us": -0.75,
+    "low": -1.5,
+    "high": 0.0,
+    "artificial_late_us": -0.158585,
+    "timing_error_us": -0.908585
+   },
+   "A0": {
+    "shift_us": 0.25,
+    "low": 0.0,
+    "high": 0.5,
+    "artificial_late_us": 3.048693,
+    "timing_error_us": 3.298693
+   },
+   "one-defect and two-defects (used to adjust the signal maker)": {
+    "S0": -1.0,
+    "A0": 0.25,
+    "explained": 0.344432
+   },
+   "S1, S1S3 and S2 (never used)": {
+    "S0": 0.0,
+    "A0": 0.25,
+    "explained": 0.234058
+   },
+   "recordings": 49,
+   "explained": 0.297045,
+   "explained_without_shift": 0.29636
+  }
+ },
+ "check": {
+  "100 kHz": [
+   {
+    "hidden_us": [
+     -0.5,
+     0.25
+    ],
+    "found_us": [
+     -3.0,
+     0.25
+    ]
+   },
+   {
+    "hidden_us": [
+     4.25,
+     7.25
+    ],
+    "found_us": [
+     6.0,
+     6.0
+    ]
+   },
+   {
+    "hidden_us": [
+     -7.5,
+     -5.75
+    ],
+    "found_us": [
+     -8.25,
+     -6.0
+    ]
+   },
+   {
+    "hidden_us": [
+     5.25,
+     7.25
+    ],
+    "found_us": [
+     6.5,
+     6.0
+    ]
+   },
+   {
+    "hidden_us": [
+     -4.0,
+     -3.0
+    ],
+    "found_us": [
+     -0.75,
+     -4.0
+    ]
+   },
+   {
+    "hidden_us": [
+     6.0,
+     -1.25
+    ],
+    "found_us": [
+     5.5,
+     -1.5
+    ]
+   }
+  ],
+  "150 kHz": [
+   {
+    "hidden_us": [
+     -3.75,
+     5.25
+    ],
+    "found_us": [
+     -4.0,
+     5.25
+    ]
+   },
+   {
+    "hidden_us": [
+     -4.0,
+     -1.5
+    ],
+    "found_us": [
+     -4.0,
+     -1.5
+    ]
+   },
+   {
+    "hidden_us": [
+     2.25,
+     0.75
+    ],
+    "found_us": [
+     2.25,
+     0.75
+    ]
+   },
+   {
+    "hidden_us": [
+     -6.75,
+     -7.75
+    ],
+    "found_us": [
+     -8.75,
+     -8.0
+    ]
+   },
+   {
+    "hidden_us": [
+     6.0,
+     4.0
+    ],
+    "found_us": [
+     6.25,
+     4.25
+    ]
+   },
+   {
+    "hidden_us": [
+     5.5,
+     0.5
+    ],
+    "found_us": [
+     5.25,
+     0.5
+    ]
+   }
+  ],
+  "200 kHz": [
+   {
+    "hidden_us": [
+     5.25,
+     -2.75
+    ],
+    "found_us": [
+     4.5,
+     -2.75
+    ]
+   },
+   {
+    "hidden_us": [
+     -0.75,
+     4.75
+    ],
+    "found_us": [
+     -1.25,
+     4.5
+    ]
+   },
+   {
+    "hidden_us": [
+     -6.0,
+     -3.25
+    ],
+    "found_us": [
+     -6.75,
+     -3.25
+    ]
+   },
+   {
+    "hidden_us": [
+     -6.0,
+     -0.75
+    ],
+    "found_us": [
+     -7.0,
+     -0.75
+    ]
+   },
+   {
+    "hidden_us": [
+     7.75,
+     -6.0
+    ],
+    "found_us": [
+     10.0,
+     -6.0
+    ]
+   },
+   {
+    "hidden_us": [
+     -2.0,
+     -1.5
+    ],
+    "found_us": [
+     -3.75,
+     -1.75
+    ]
+   }
+  ],
+  "250 kHz": [
+   {
+    "hidden_us": [
+     6.5,
+     -4.75
+    ],
+    "found_us": [
+     5.0,
+     -5.25
+    ]
+   },
+   {
+    "hidden_us": [
+     0.0,
+     -3.75
+    ],
+    "found_us": [
+     0.75,
+     -3.75
+    ]
+   },
+   {
+    "hidden_us": [
+     -7.75,
+     4.0
+    ],
+    "found_us": [
+     -7.25,
+     4.25
+    ]
+   },
+   {
+    "hidden_us": [
+     -7.0,
+     -3.5
+    ],
+    "found_us": [
+     -7.0,
+     -3.5
+    ]
+   },
+   {
+    "hidden_us": [
+     0.0,
+     -0.25
+    ],
+    "found_us": [
+     0.5,
+     -0.5
+    ]
+   },
+   {
+    "hidden_us": [
+     -6.25,
+     7.75
+    ],
+    "found_us": [
+     -6.5,
+     8.0
+    ]
+   }
+  ],
+  "300 kHz": [
+   {
+    "hidden_us": [
+     4.0,
+     7.5
+    ],
+    "found_us": [
+     4.0,
+     7.5
+    ]
+   },
+   {
+    "hidden_us": [
+     -6.75,
+     3.75
+    ],
+    "found_us": [
+     -7.0,
+     3.5
+    ]
+   },
+   {
+    "hidden_us": [
+     -3.25,
+     0.75
+    ],
+    "found_us": [
+     -3.25,
+     0.5
+    ]
+   },
+   {
+    "hidden_us": [
+     7.0,
+     -3.75
+    ],
+    "found_us": [
+     6.75,
+     -3.5
+    ]
+   },
+   {
+    "hidden_us": [
+     3.75,
+     -5.5
+    ],
+    "found_us": [
+     3.75,
+     -5.75
+    ]
+   },
+   {
+    "hidden_us": [
+     -3.0,
+     7.75
+    ],
+    "found_us": [
+     -2.75,
+     7.75
+    ]
+   }
+  ]
+ }
+}

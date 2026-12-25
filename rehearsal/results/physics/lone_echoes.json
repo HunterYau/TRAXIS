@@ -1,0 +1,308 @@
+{
+ "made": "2026-12-24 21:46:58",
+ "kind": "PHYSICS-SIMULATED PLATES, without noise",
+ "method": "Second method, added after the planned one failed on ARTIFICIAL signals too (there the echo times are right by construction).\n\n    Only recordings are used where no other wave is expected within `apart` x the burst length: one or two edge bounces of the same wave type, and S0 turning into A0\n    or back at the defect. The echo's time is the highest point of the signal strength within 10 us of the expected time. Weak S0 bounces under an A0 echo are ignored.",
+ "apart": 0.6,
+ "results": {
+  "artificial": {
+   "S0": {
+    "100": {
+     "lone_recordings": 0,
+     "with_a_peak": 0,
+     "late_us": null,
+     "middle_half": [
+      null,
+      null
+     ],
+     "median_size_of_error_us": null,
+     "strength_over_noise": null,
+     "defects": 0
+    },
+    "150": {
+     "lone_recordings": 0,
+     "with_a_peak": 0,
+     "late_us": null,
+     "middle_half": [
+      null,
+      null
+     ],
+     "median_size_of_error_us": null,
+     "strength_over_noise": null,
+     "defects": 0
+    },
+    "200": {
+     "lone_recordings": 0,
+     "with_a_peak": 0,
+     "late_us": null,
+     "middle_half": [
+      null,
+      null
+     ],
+     "median_size_of_error_us": null,
+     "strength_over_noise": null,
+     "defects": 0
+    },
+    "250": {
+     "lone_recordings": 6,
+     "with_a_peak": 4,
+     "late_us": 7.782488,
+     "middle_half": [
+      5.530379,
+      8.104153
+     ],
+     "median_size_of_error_us": 7.782488,
+     "strength_over_noise": 7.174422,
+     "defects": 2
+    },
+    "300": {
+     "lone_recordings": 10,
+     "with_a_peak": 10,
+     "late_us": -1.033694,
+     "middle_half": [
+      -4.381227,
+      4.867178
+     ],
+     "median_size_of_error_us": 4.99828,
+     "strength_over_noise": 10.532938,
+     "defects": 2
+    },
+    "all": {
+     "lone_recordings": 16,
+     "with_a_peak": 14,
+     "late_us": 1.6784,
+     "middle_half": [
+      -2.561518,
+      7.914378
+     ],
+     "median_size_of_error_us": 5.268237,
+     "strength_over_noise": 8.838065,
+     "defects": 2
+    }
+   },
+   "A0": {
+    "100": {
+     "lone_recordings": 0,
+     "with_a_peak": 0,
+     "late_us": null,
+     "middle_half": [
+      null,
+      null
+     ],
+     "median_size_of_error_us": null,
+     "strength_over_noise": null,
+     "defects": 0
+    },
+    "150": {
+     "lone_recordings": 5,
+     "with_a_peak": 3,
+     "late_us": 0.937811,
+     "middle_half": [
+      -4.202546,
+      4.362929
+     ],
+     "median_size_of_error_us": 7.788046,
+     "strength_over_noise": 11.880405,
+     "defects": 1
+    },
+    "200": {
+     "lone_recordings": 24,
+     "with_a_peak": 18,
+     "late_us": 3.169808,
+     "middle_half": [
+      -6.565841,
+      5.997103
+     ],
+     "median_size_of_error_us": 6.516534,
+     "strength_over_noise": 15.031325,
+     "defects": 3
+    },
+    "250": {
+     "lone_recordings": 40,
+     "with_a_peak": 30,
+     "late_us": 3.944487,
+     "middle_half": [
+      0.983764,
+      6.251118
+     ],
+     "median_size_of_error_us": 5.714505,
+     "strength_over_noise": 14.585188,
+     "defects": 4
+    },
+    "300": {
+     "lone_recordings": 40,
+     "with_a_peak": 30,
+     "late_us": 3.882333,
+     "middle_half": [
+      -2.650112,
+      5.466417
+     ],
+     "median_size_of_error_us": 5.113975,
+     "strength_over_noise": 17.051232,
+     "defects": 4
+    },
+    "all": {
+     "lone_recordings": 109,
+     "with_a_peak": 81,
+     "late_us": 3.634582,
+     "middle_half": [
+      -3.57018,
+      6.112409
+     ],
+     "median_size_of_error_us": 5.723026,
+     "strength_over_noise": 14.87291,
+     "defects": 4
+    }
+   }
+  },
+  "physics-simulated": {
+   "S0": {
+    "100": {
+     "lone_recordings": 0,
+     "with_a_peak": 0,
+     "late_us": null,
+     "middle_half": [
+      null,
+      null
+     ],
+     "median_size_of_error_us": null,
+     "strength_over_noise": null,
+     "defects": 0
+    },
+    "150": {
+     "lone_recordings": 0,
+     "with_a_peak": 0,
+     "late_us": null,
+     "middle_half": [
+      null,
+      null
+     ],
+     "median_size_of_error_us": null,
+     "strength_over_noise": null,
+     "defects": 0
+    },
+    "200": {
+     "lone_recordings": 0,
+     "with_a_peak": 0,
+     "late_us": null,
+     "middle_half": [
+      null,
+      null
+     ],
+     "median_size_of_error_us": null,
+     "strength_over_noise": null,
+     "defects": 0
+    },
+    "250": {
+     "lone_recordings": 6,
+     "with_a_peak": 4,
+     "late_us": 9.082488,
+     "middle_half": [
+      7.306977,
+      9.354153
+     ],
+     "median_size_of_error_us": 9.082488,
+     "strength_over_noise": 7.521603,
+     "defects": 2
+    },
+    "300": {
+     "lone_recordings": 10,
+     "with_a_peak": 3,
+     "late_us": 0.897029,
+     "middle_half": [
+      -2.075311,
+      4.574402
+     ],
+     "median_size_of_error_us": 5.04765,
+     "strength_over_noise": 7.891567,
+     "defects": 2
+    },
+    "all": {
+     "lone_recordings": 16,
+     "with_a_peak": 7,
+     "late_us": 8.251775,
+     "middle_half": [
+      1.684406,
+      9.082488
+     ],
+     "median_size_of_error_us": 8.251775,
+     "strength_over_noise": 7.57848,
+     "defects": 2
+    }
+   },
+   "A0": {
+    "100": {
+     "lone_recordings": 0,
+     "with_a_peak": 0,
+     "late_us": null,
+     "middle_half": [
+      null,
+      null
+     ],
+     "median_size_of_error_us": null,
+     "strength_over_noise": null,
+     "defects": 0
+    },
+    "150": {
+     "lone_recordings": 5,
+     "with_a_peak": 3,
+     "late_us": 7.188046,
+     "middle_half": [
+      6.481212,
+      7.562929
+     ],
+     "median_size_of_error_us": 7.188046,
+     "strength_over_noise": 18.580967,
+     "defects": 1
+    },
+    "200": {
+     "lone_recordings": 24,
+     "with_a_peak": 16,
+     "late_us": 5.7977,
+     "middle_half": [
+      1.705581,
+      7.756508
+     ],
+     "median_size_of_error_us": 7.350993,
+     "strength_over_noise": 22.798722,
+     "defects": 3
+    },
+    "250": {
+     "lone_recordings": 40,
+     "with_a_peak": 29,
+     "late_us": 4.043412,
+     "middle_half": [
+      0.722368,
+      7.478229
+     ],
+     "median_size_of_error_us": 5.717902,
+     "strength_over_noise": 22.616675,
+     "defects": 4
+    },
+    "300": {
+     "lone_recordings": 40,
+     "with_a_peak": 30,
+     "late_us": 4.48159,
+     "middle_half": [
+      0.299668,
+      6.253369
+     ],
+     "median_size_of_error_us": 4.78263,
+     "strength_over_noise": 28.140631,
+     "defects": 4
+    },
+    "all": {
+     "lone_recordings": 109,
+     "with_a_peak": 78,
+     "late_us": 4.855519,
+     "middle_half": [
+      0.77247,
+      7.421796
+     ],
+     "median_size_of_error_us": 5.739736,
+     "strength_over_noise": 23.780287,
+     "defects": 4
+    }
+   }
+  }
+ }
+}

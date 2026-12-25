@@ -1,0 +1,2560 @@
+{
+ "made": "2026-12-24 22:19:20",
+ "kind": "PHYSICS-SIMULATED PLATES, demonstration",
+ "setting": {
+  "lr": 0.0001,
+  "steps": 1000,
+  "physics": 0.6,
+  "warmup": 0.1,
+  "batch": 16
+ },
+ "rule": "practice helps on a group it did not see, if its main score there (average of the plates of the group) is higher than without practice for all 3 seeds, and on average also higher than after the same number of steps on artificial plates only",
+ "groups": {
+  "one-defect and two-defects": {
+   "held_out_plates": [
+    "one-defect",
+    "two-defects"
+   ],
+   "by_recordings": {
+    "all": {
+     "score": {
+      "without": 0.691977,
+      "practised": [
+       0.607612,
+       0.528285,
+       0.617139
+      ],
+      "artificial_only": [
+       0.68179,
+       0.699174,
+       0.679805
+      ]
+     },
+     "smooth_score": {
+      "without": 0.585377,
+      "practised": [
+       0.489294,
+       0.421967,
+       0.502999
+      ],
+      "artificial_only": [
+       0.571814,
+       0.588626,
+       0.589639
+      ]
+     },
+     "found_share": {
+      "without": 1.0,
+      "practised": [
+       0.75,
+       0.65,
+       0.75
+      ],
+      "artificial_only": [
+       0.975,
+       1.0,
+       0.975
+      ]
+     },
+     "false_alarms": {
+      "without": 1.95,
+      "practised": [
+       0.05,
+       0.1,
+       0.0
+      ],
+      "artificial_only": [
+       1.65,
+       1.95,
+       1.95
+      ]
+     },
+     "dice": {
+      "without": 0.663955,
+      "practised": [
+       0.558281,
+       0.457918,
+       0.57137
+      ],
+      "artificial_only": [
+       0.661335,
+       0.665153,
+       0.663373
+      ]
+     },
+     "centre_mm": {
+      "without": 5.011444,
+      "practised": [
+       5.289509,
+       4.79148,
+       4.890494
+      ],
+      "artificial_only": [
+       4.44906,
+       4.785676,
+       4.508464
+      ]
+     },
+     "all_targets_met": {
+      "without": 0.0,
+      "practised": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "artificial_only": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "20": {
+     "score": {
+      "without": 0.507518,
+      "practised": [
+       0.424156,
+       0.425934,
+       0.410625
+      ],
+      "artificial_only": [
+       0.47488,
+       0.470576,
+       0.511597
+      ]
+     },
+     "smooth_score": {
+      "without": 0.455938,
+      "practised": [
+       0.351678,
+       0.347654,
+       0.352012
+      ],
+      "artificial_only": [
+       0.417001,
+       0.425124,
+       0.455291
+      ]
+     },
+     "found_share": {
+      "without": 0.775,
+      "practised": [
+       0.6,
+       0.6,
+       0.575
+      ],
+      "artificial_only": [
+       0.75,
+       0.75,
+       0.8
+      ]
+     },
+     "false_alarms": {
+      "without": 1.9,
+      "practised": [
+       0.95,
+       0.7,
+       0.85
+      ],
+      "artificial_only": [
+       1.85,
+       2.35,
+       1.9
+      ]
+     },
+     "dice": {
+      "without": 0.44592,
+      "practised": [
+       0.352988,
+       0.331466,
+       0.332971
+      ],
+      "artificial_only": [
+       0.400346,
+       0.402468,
+       0.443993
+      ]
+     },
+     "centre_mm": {
+      "without": 9.131646,
+      "practised": [
+       9.334763,
+       11.429996,
+       11.076265
+      ],
+      "artificial_only": [
+       10.040894,
+       9.962149,
+       9.301859
+      ]
+     },
+     "all_targets_met": {
+      "without": 0.0,
+      "practised": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "artificial_only": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "10": {
+     "score": {
+      "without": 0.384393,
+      "practised": [
+       0.364043,
+       0.37428,
+       0.374466
+      ],
+      "artificial_only": [
+       0.387155,
+       0.381526,
+       0.387743
+      ]
+     },
+     "smooth_score": {
+      "without": 0.382187,
+      "practised": [
+       0.337938,
+       0.332493,
+       0.356709
+      ],
+      "artificial_only": [
+       0.378315,
+       0.378514,
+       0.384285
+      ]
+     },
+     "found_share": {
+      "without": 0.55,
+      "practised": [
+       0.45,
+       0.475,
+       0.45
+      ],
+      "artificial_only": [
+       0.55,
+       0.55,
+       0.55
+      ]
+     },
+     "false_alarms": {
+      "without": 1.85,
+      "practised": [
+       1.3,
+       1.3,
+       1.15
+      ],
+      "artificial_only": [
+       1.8,
+       2.0,
+       1.85
+      ]
+     },
+     "dice": {
+      "without": 0.349566,
+      "practised": [
+       0.338073,
+       0.333625,
+       0.356412
+      ],
+      "artificial_only": [
+       0.352426,
+       0.344975,
+       0.354571
+      ]
+     },
+     "centre_mm": {
+      "without": 9.223325,
+      "practised": [
+       7.388442,
+       7.146567,
+       7.052475
+      ],
+      "artificial_only": [
+       9.151298,
+       9.723945,
+       9.059604
+      ]
+     },
+     "all_targets_met": {
+      "without": 0.0,
+      "practised": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "artificial_only": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "5": {
+     "score": {
+      "without": 0.26108,
+      "practised": [
+       0.304927,
+       0.332045,
+       0.320779
+      ],
+      "artificial_only": [
+       0.305581,
+       0.283564,
+       0.291285
+      ]
+     },
+     "smooth_score": {
+      "without": 0.281337,
+      "practised": [
+       0.25214,
+       0.262309,
+       0.251949
+      ],
+      "artificial_only": [
+       0.256266,
+       0.27049,
+       0.280388
+      ]
+     },
+     "found_share": {
+      "without": 0.35,
+      "practised": [
+       0.4,
+       0.45,
+       0.425
+      ],
+      "artificial_only": [
+       0.475,
+       0.425,
+       0.425
+      ]
+     },
+     "false_alarms": {
+      "without": 1.35,
+      "practised": [
+       0.95,
+       0.9,
+       0.75
+      ],
+      "artificial_only": [
+       1.25,
+       1.5,
+       1.25
+      ]
+     },
+     "dice": {
+      "without": 0.234861,
+      "practised": [
+       0.233109,
+       0.242955,
+       0.233161
+      ],
+      "artificial_only": [
+       0.223465,
+       0.226901,
+       0.242609
+      ]
+     },
+     "centre_mm": {
+      "without": 12.715316,
+      "practised": [
+       10.413584,
+       9.992771,
+       11.053345
+      ],
+      "artificial_only": [
+       13.685559,
+       13.939129,
+       13.936504
+      ]
+     },
+     "all_targets_met": {
+      "without": 0.0,
+      "practised": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "artificial_only": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "helps": false,
+   "each_plate": {
+    "one-defect": {
+     "new version without practice": {
+      "recordings": 70,
+      "tries": 10,
+      "score": 0.746074,
+      "smooth_score": 0.724336,
+      "found_share": 1.0,
+      "found_by_place": {
+       "300,150": 1.0
+      },
+      "false_alarms": 1.1,
+      "dice": 0.790255,
+      "centre_mm": 3.694166,
+      "diameter_percent": -8.013882,
+      "depth_error_mm": -0.341768,
+      "all_targets_met": 0.0
+     },
+     "practised_without_one_defect_two_defects_s0": {
+      "recordings": 70,
+      "tries": 10,
+      "score": 0.817902,
+      "smooth_score": 0.727567,
+      "found_share": 1.0,
+      "found_by_place": {
+       "300,150": 1.0
+      },
+      "false_alarms": 0.1,
+      "dice": 0.83403,
+      "centre_mm": 3.298397,
+      "diameter_percent": -12.794295,
+      "depth_error_mm": -0.247467,
+      "all_targets_met": 0.0
+     },
+     "practised_without_one_defect_two_defects_s1": {
+      "recordings": 70,
+      "tries": 10,
+      "score": 0.802575,
+      "smooth_score": 0.684404,
+      "found_share": 1.0,
+      "found_by_place": {
+       "300,150": 1.0
+      },
+      "false_alarms": 0.1,
+      "dice": 0.790765,
+      "centre_mm": 3.584839,
+      "diameter_percent": -16.439997,
+      "depth_error_mm": -0.2317,
+      "all_targets_met": 0.0
+     },
+     "practised_without_one_defect_two_defects_s2": {
+      "recordings": 70,
+      "tries": 10,
+      "score": 0.830358,
+      "smooth_score": 0.74704,
+      "found_share": 1.0,
+      "found_by_place": {
+       "300,150": 1.0
+      },
+      "false_alarms": 0.0,
+      "dice": 0.848476,
+      "centre_mm": 3.024218,
+      "diameter_percent": -11.558662,
+      "depth_error_mm": -0.247967,
+      "all_targets_met": 0.0
+     },
+     "artificial_only_s0": {
+      "recordings": 70,
+      "tries": 10,
+      "score": 0.745625,
+      "smooth_score": 0.717318,
+      "found_share": 1.0,
+      "found_by_place": {
+       "300,150": 1.0
+      },
+      "false_alarms": 1.1,
+      "dice": 0.792073,
+      "centre_mm": 3.626842,
+      "diameter_percent": -8.678785,
+      "depth_error_mm": -0.34203,
+      "all_targets_met": 0.0
+     },
+     "artificial_only_s1": {
+      "recordings": 70,
+      "tries": 10,
+      "score": 0.753384,
+      "smooth_score": 0.732351,
+      "found_share": 1.0,
+      "found_by_place": {
+       "300,150": 1.0
+      },
+      "false_alarms": 1.2,
+      "dice": 0.793106,
+      "centre_mm": 3.455487,
+      "diameter_percent": -7.49628,
+      "depth_error_mm": -0.325084,
+      "all_targets_met": 0.0
+     },
+     "artificial_only_s2": {
+      "recordings": 70,
+      "tries": 10,
+      "score": 0.739319,
+      "smooth_score": 0.731284,
+      "found_share": 1.0,
+      "found_by_place": {
+       "300,150": 1.0
+      },
+      "false_alarms": 1.2,
+      "dice": 0.782805,
+      "centre_mm": 3.492487,
+      "diameter_percent": -6.185597,
+      "depth_error_mm": -0.369011,
+      "all_targets_met": 0.0
+     }
+    },
+    "two-defects": {
+     "new version without practice": {
+      "recordings": 70,
+      "tries": 10,
+      "score": 0.63788,
+      "smooth_score": 0.446418,
+      "found_share": 1.0,
+      "found_by_place": {
+       "180,300": 1.0,
+       "300,150": 1.0
+      },
+      "false_alarms": 2.8,
+      "dice": 0.537654,
+      "centre_mm": 6.328723,
+      "diameter_percent": -31.02595,
+      "depth_error_mm": -0.21663,
+      "all_targets_met": 0.0
+     },
+     "practised_without_one_defect_two_defects_s0": {
+      "recordings": 70,
+      "tries": 10,
+      "score": 0.397322,
+      "smooth_score": 0.251022,
+      "found_share": 0.5,
+      "found_by_place": {
+       "300,150": 1.0
+      },
+      "false_alarms": 0.0,
+      "dice": 0.282532,
+      "centre_mm": 7.280622,
+      "diameter_percent": -42.85749,
+      "depth_error_mm": -0.083836,
+      "all_targets_met": 0.0
+     },
+     "practised_without_one_defect_two_defects_s1": {
+      "recordings": 70,
+      "tries": 10,
+      "score": 0.253995,
+      "smooth_score": 0.159531,
+      "found_share": 0.3,
+      "found_by_place": {
+       "300,150": 0.6
+      },
+      "false_alarms": 0.1,
+      "dice": 0.125071,
+      "centre_mm": 5.998121,
+      "diameter_percent": -53.97241,
+      "depth_error_mm": -0.093237,
+      "all_targets_met": 0.0
+     },
+     "practised_without_one_defect_two_defects_s2": {
+      "recordings": 70,
+      "tries": 10,
+      "score": 0.403919,
+      "smooth_score": 0.258958,
+      "found_share": 0.5,
+      "found_by_place": {
+       "300,150": 1.0
+      },
+      "false_alarms": 0.0,
+      "dice": 0.294264,
+      "centre_mm": 6.75677,
+      "diameter_percent": -41.463973,
+      "depth_error_mm": -0.082152,
+      "all_targets_met": 0.0
+     },
+     "artificial_only_s0": {
+      "recordings": 70,
+      "tries": 10,
+      "score": 0.617955,
+      "smooth_score": 0.426311,
+      "found_share": 0.95,
+      "found_by_place": {
+       "180,300": 0.9,
+       "300,150": 1.0
+      },
+      "false_alarms": 2.2,
+      "dice": 0.530596,
+      "centre_mm": 5.271278,
+      "diameter_percent": -32.366079,
+      "depth_error_mm": -0.22333,
+      "all_targets_met": 0.0
+     },
+     "artificial_only_s1": {
+      "recordings": 70,
+      "tries": 10,
+      "score": 0.644964,
+      "smooth_score": 0.444901,
+      "found_share": 1.0,
+      "found_by_place": {
+       "180,300": 1.0,
+       "300,150": 1.0
+      },
+      "false_alarms": 2.7,
+      "dice": 0.537201,
+      "centre_mm": 6.115865,
+      "diameter_percent": -31.734854,
+      "depth_error_mm": -0.196245,
+      "all_targets_met": 0.0
+     },
+     "artificial_only_s2": {
+      "recordings": 70,
+      "tries": 10,
+      "score": 0.620292,
+      "smooth_score": 0.447995,
+      "found_share": 0.95,
+      "found_by_place": {
+       "180,300": 0.9,
+       "300,150": 1.0
+      },
+      "false_alarms": 2.7,
+      "dice": 0.543941,
+      "centre_mm": 5.524441,
+      "diameter_percent": -29.876724,
+      "depth_error_mm": -0.228096,
+      "all_targets_met": 0.0
+     }
+    }
+   }
+  },
+  "S1 and S1S3": {
+   "held_out_plates": [
+    "S1",
+    "S1S3"
+   ],
+   "by_recordings": {
+    "all": {
+     "score": {
+      "without": 0.350903,
+      "practised": [
+       0.072118,
+       0.070086,
+       0.05634
+      ],
+      "artificial_only": [
+       0.363661,
+       0.340213,
+       0.403631
+      ]
+     },
+     "smooth_score": {
+      "without": 0.22355,
+      "practised": [
+       0.078307,
+       0.077766,
+       0.079255
+      ],
+      "artificial_only": [
+       0.229928,
+       0.214944,
+       0.258063
+      ]
+     },
+     "found_share": {
+      "without": 0.575,
+      "practised": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "artificial_only": [
+       0.6,
+       0.575,
+       0.65
+      ]
+     },
+     "false_alarms": {
+      "without": 0.35,
+      "practised": [
+       0.2,
+       0.25,
+       0.65
+      ],
+      "artificial_only": [
+       0.4,
+       0.65,
+       0.25
+      ]
+     },
+     "dice": {
+      "without": 0.197552,
+      "practised": [
+       0.0,
+       0.0,
+       0.001835
+      ],
+      "artificial_only": [
+       0.207172,
+       0.183066,
+       0.240959
+      ]
+     },
+     "centre_mm": {
+      "without": 18.047374,
+      "practised": [
+       null,
+       null,
+       null
+      ],
+      "artificial_only": [
+       19.014157,
+       18.803638,
+       18.321033
+      ]
+     },
+     "all_targets_met": {
+      "without": 0.0,
+      "practised": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "artificial_only": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "20": {
+     "score": {
+      "without": 0.365087,
+      "practised": [
+       0.045758,
+       0.047109,
+       0.046774
+      ],
+      "artificial_only": [
+       0.324281,
+       0.341662,
+       0.42532
+      ]
+     },
+     "smooth_score": {
+      "without": 0.24152,
+      "practised": [
+       0.069237,
+       0.074333,
+       0.079346
+      ],
+      "artificial_only": [
+       0.231486,
+       0.228323,
+       0.291446
+      ]
+     },
+     "found_share": {
+      "without": 0.575,
+      "practised": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "artificial_only": [
+       0.5,
+       0.55,
+       0.675
+      ]
+     },
+     "false_alarms": {
+      "without": 0.75,
+      "practised": [
+       1.3,
+       1.2,
+       1.3
+      ],
+      "artificial_only": [
+       0.75,
+       0.8,
+       0.7
+      ]
+     },
+     "dice": {
+      "without": 0.222061,
+      "practised": [
+       0.008922,
+       0.012772,
+       0.016588
+      ],
+      "artificial_only": [
+       0.200478,
+       0.194317,
+       0.279321
+      ]
+     },
+     "centre_mm": {
+      "without": 17.871832,
+      "practised": [
+       null,
+       null,
+       null
+      ],
+      "artificial_only": [
+       18.227995,
+       19.031817,
+       17.441682
+      ]
+     },
+     "all_targets_met": {
+      "without": 0.0,
+      "practised": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "artificial_only": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "10": {
+     "score": {
+      "without": 0.486238,
+      "practised": [
+       0.062121,
+       0.066674,
+       0.146619
+      ],
+      "artificial_only": [
+       0.473028,
+       0.48587,
+       0.49176
+      ]
+     },
+     "smooth_score": {
+      "without": 0.409819,
+      "practised": [
+       0.094472,
+       0.10057,
+       0.112522
+      ],
+      "artificial_only": [
+       0.403544,
+       0.416666,
+       0.429488
+      ]
+     },
+     "found_share": {
+      "without": 0.675,
+      "practised": [
+       0.025,
+       0.025,
+       0.175
+      ],
+      "artificial_only": [
+       0.65,
+       0.675,
+       0.675
+      ]
+     },
+     "false_alarms": {
+      "without": 0.7,
+      "practised": [
+       1.5,
+       1.25,
+       1.05
+      ],
+      "artificial_only": [
+       0.85,
+       0.8,
+       0.85
+      ]
+     },
+     "dice": {
+      "without": 0.40046,
+      "practised": [
+       0.030905,
+       0.034284,
+       0.057413
+      ],
+      "artificial_only": [
+       0.395757,
+       0.392437,
+       0.41123
+      ]
+     },
+     "centre_mm": {
+      "without": 14.195373,
+      "practised": [
+       15.793652,
+       20.438711,
+       16.821837
+      ],
+      "artificial_only": [
+       13.795078,
+       14.090806,
+       14.102634
+      ]
+     },
+     "all_targets_met": {
+      "without": 0.0,
+      "practised": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "artificial_only": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "5": {
+     "score": {
+      "without": 0.420865,
+      "practised": [
+       0.087107,
+       0.065861,
+       0.065763
+      ],
+      "artificial_only": [
+       0.39761,
+       0.422013,
+       0.425568
+      ]
+     },
+     "smooth_score": {
+      "without": 0.415246,
+      "practised": [
+       0.089454,
+       0.082117,
+       0.07879
+      ],
+      "artificial_only": [
+       0.395079,
+       0.421509,
+       0.423972
+      ]
+     },
+     "found_share": {
+      "without": 0.55,
+      "practised": [
+       0.1,
+       0.05,
+       0.05
+      ],
+      "artificial_only": [
+       0.525,
+       0.55,
+       0.55
+      ]
+     },
+     "false_alarms": {
+      "without": 0.65,
+      "practised": [
+       2.35,
+       1.95,
+       2.1
+      ],
+      "artificial_only": [
+       0.8,
+       0.7,
+       0.5
+      ]
+     },
+     "dice": {
+      "without": 0.347361,
+      "practised": [
+       0.0267,
+       0.018436,
+       0.019316
+      ],
+      "artificial_only": [
+       0.322441,
+       0.3553,
+       0.356009
+      ]
+     },
+     "centre_mm": {
+      "without": 15.52232,
+      "practised": [
+       19.465355,
+       21.503543,
+       19.915599
+      ],
+      "artificial_only": [
+       15.648563,
+       14.826755,
+       15.901598
+      ]
+     },
+     "all_targets_met": {
+      "without": 0.0,
+      "practised": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "artificial_only": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "helps": false,
+   "each_plate": {
+    "S1": {
+     "new version without practice": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.496026,
+      "smooth_score": 0.278971,
+      "found_share": 0.9,
+      "found_by_place": {
+       "100,60": 0.9
+      },
+      "false_alarms": 0.4,
+      "dice": 0.262181,
+      "centre_mm": 20.263516,
+      "diameter_percent": -35.647241,
+      "depth_error_mm": -0.099583,
+      "all_targets_met": 0.0
+     },
+     "practised_without_S1_S1S3_s0": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.06423,
+      "smooth_score": 0.078745,
+      "found_share": 0.0,
+      "found_by_place": {},
+      "false_alarms": 0.4,
+      "dice": 0.0,
+      "centre_mm": null,
+      "diameter_percent": null,
+      "depth_error_mm": null,
+      "all_targets_met": 0.0
+     },
+     "practised_without_S1_S1S3_s1": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.068164,
+      "smooth_score": 0.078642,
+      "found_share": 0.0,
+      "found_by_place": {},
+      "false_alarms": 0.3,
+      "dice": 0.0,
+      "centre_mm": null,
+      "diameter_percent": null,
+      "depth_error_mm": null,
+      "all_targets_met": 0.0
+     },
+     "practised_without_S1_S1S3_s2": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.049983,
+      "smooth_score": 0.087011,
+      "found_share": 0.0,
+      "found_by_place": {},
+      "false_alarms": 0.8,
+      "dice": 0.00367,
+      "centre_mm": null,
+      "diameter_percent": null,
+      "depth_error_mm": null,
+      "all_targets_met": 0.0
+     },
+     "artificial_only_s0": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.44425,
+      "smooth_score": 0.259144,
+      "found_share": 0.8,
+      "found_by_place": {
+       "100,60": 0.8
+      },
+      "false_alarms": 0.6,
+      "dice": 0.227294,
+      "centre_mm": 21.554666,
+      "diameter_percent": -35.345245,
+      "depth_error_mm": -0.095647,
+      "all_targets_met": 0.0
+     },
+     "artificial_only_s1": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.482506,
+      "smooth_score": 0.2723,
+      "found_share": 0.9,
+      "found_by_place": {
+       "100,60": 0.9
+      },
+      "false_alarms": 0.8,
+      "dice": 0.242889,
+      "centre_mm": 21.699684,
+      "diameter_percent": -31.625165,
+      "depth_error_mm": -0.096187,
+      "all_targets_met": 0.0
+     },
+     "artificial_only_s2": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.519946,
+      "smooth_score": 0.314462,
+      "found_share": 0.9,
+      "found_by_place": {
+       "100,60": 0.9
+      },
+      "false_alarms": 0.2,
+      "dice": 0.281192,
+      "centre_mm": 21.352113,
+      "diameter_percent": -27.203748,
+      "depth_error_mm": -0.101971,
+      "all_targets_met": 0.0
+     }
+    },
+    "S1S3": {
+     "new version without practice": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.205781,
+      "smooth_score": 0.168129,
+      "found_share": 0.25,
+      "found_by_place": {
+       "100,60": 0.5
+      },
+      "false_alarms": 0.3,
+      "dice": 0.132924,
+      "centre_mm": 15.831233,
+      "diameter_percent": -56.565289,
+      "depth_error_mm": -0.097473,
+      "all_targets_met": 0.0
+     },
+     "practised_without_S1_S1S3_s0": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.080006,
+      "smooth_score": 0.077869,
+      "found_share": 0.0,
+      "found_by_place": {},
+      "false_alarms": 0.0,
+      "dice": 0.0,
+      "centre_mm": null,
+      "diameter_percent": null,
+      "depth_error_mm": null,
+      "all_targets_met": 0.0
+     },
+     "practised_without_S1_S1S3_s1": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.072007,
+      "smooth_score": 0.07689,
+      "found_share": 0.0,
+      "found_by_place": {},
+      "false_alarms": 0.2,
+      "dice": 0.0,
+      "centre_mm": null,
+      "diameter_percent": null,
+      "depth_error_mm": null,
+      "all_targets_met": 0.0
+     },
+     "practised_without_S1_S1S3_s2": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.062696,
+      "smooth_score": 0.0715,
+      "found_share": 0.0,
+      "found_by_place": {},
+      "false_alarms": 0.5,
+      "dice": 0.0,
+      "centre_mm": null,
+      "diameter_percent": null,
+      "depth_error_mm": null,
+      "all_targets_met": 0.0
+     },
+     "artificial_only_s0": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.283073,
+      "smooth_score": 0.200711,
+      "found_share": 0.4,
+      "found_by_place": {
+       "100,60": 0.8
+      },
+      "false_alarms": 0.2,
+      "dice": 0.18705,
+      "centre_mm": 16.473649,
+      "diameter_percent": -52.887163,
+      "depth_error_mm": -0.093835,
+      "all_targets_met": 0.0
+     },
+     "artificial_only_s1": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.197921,
+      "smooth_score": 0.157588,
+      "found_share": 0.25,
+      "found_by_place": {
+       "100,60": 0.5
+      },
+      "false_alarms": 0.5,
+      "dice": 0.123242,
+      "centre_mm": 15.907592,
+      "diameter_percent": -59.609548,
+      "depth_error_mm": -0.092426,
+      "all_targets_met": 0.0
+     },
+     "artificial_only_s2": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.287316,
+      "smooth_score": 0.201663,
+      "found_share": 0.4,
+      "found_by_place": {
+       "100,60": 0.8
+      },
+      "false_alarms": 0.3,
+      "dice": 0.200726,
+      "centre_mm": 15.289954,
+      "diameter_percent": -53.218279,
+      "depth_error_mm": -0.099799,
+      "all_targets_met": 0.0
+     }
+    }
+   }
+  },
+  "S2": {
+   "held_out_plates": [
+    "S2"
+   ],
+   "by_recordings": {
+    "all": {
+     "score": {
+      "without": 0.703361,
+      "practised": [
+       0.73976,
+       0.74526,
+       0.731494
+      ],
+      "artificial_only": [
+       0.710646,
+       0.692497,
+       0.658744
+      ]
+     },
+     "smooth_score": {
+      "without": 0.756857,
+      "practised": [
+       0.783561,
+       0.8125,
+       0.807277
+      ],
+      "artificial_only": [
+       0.764824,
+       0.751297,
+       0.724365
+      ]
+     },
+     "found_share": {
+      "without": 0.9,
+      "practised": [
+       0.9,
+       0.9,
+       0.9
+      ],
+      "artificial_only": [
+       0.9,
+       0.9,
+       0.9
+      ]
+     },
+     "false_alarms": {
+      "without": 0.8,
+      "practised": [
+       0.3,
+       0.2,
+       0.2
+      ],
+      "artificial_only": [
+       0.5,
+       0.9,
+       0.9
+      ]
+     },
+     "dice": {
+      "without": 0.615435,
+      "practised": [
+       0.630998,
+       0.65249,
+       0.635753
+      ],
+      "artificial_only": [
+       0.625211,
+       0.597426,
+       0.564294
+      ]
+     },
+     "centre_mm": {
+      "without": 2.571438,
+      "practised": [
+       3.645577,
+       4.509197,
+       4.408278
+      ],
+      "artificial_only": [
+       2.815212,
+       2.640427,
+       3.206791
+      ]
+     },
+     "all_targets_met": {
+      "without": 0.0,
+      "practised": [
+       0.1,
+       0.0,
+       0.0
+      ],
+      "artificial_only": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "20": {
+     "score": {
+      "without": 0.603546,
+      "practised": [
+       0.566061,
+       0.668011,
+       0.6522
+      ],
+      "artificial_only": [
+       0.59859,
+       0.600266,
+       0.510149
+      ]
+     },
+     "smooth_score": {
+      "without": 0.618319,
+      "practised": [
+       0.599192,
+       0.689531,
+       0.676066
+      ],
+      "artificial_only": [
+       0.611866,
+       0.626027,
+       0.568441
+      ]
+     },
+     "found_share": {
+      "without": 0.9,
+      "practised": [
+       0.8,
+       0.9,
+       0.9
+      ],
+      "artificial_only": [
+       0.9,
+       0.9,
+       0.8
+      ]
+     },
+     "false_alarms": {
+      "without": 0.6,
+      "practised": [
+       0.5,
+       0.4,
+       0.4
+      ],
+      "artificial_only": [
+       0.6,
+       0.8,
+       1.0
+      ]
+     },
+     "dice": {
+      "without": 0.416578,
+      "practised": [
+       0.382751,
+       0.486997,
+       0.457211
+      ],
+      "artificial_only": [
+       0.410718,
+       0.424181,
+       0.353375
+      ]
+     },
+     "centre_mm": {
+      "without": 6.884406,
+      "practised": [
+       7.54986,
+       5.778934,
+       5.755124
+      ],
+      "artificial_only": [
+       7.051491,
+       6.719348,
+       7.09862
+      ]
+     },
+     "all_targets_met": {
+      "without": 0.0,
+      "practised": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "artificial_only": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "10": {
+     "score": {
+      "without": 0.244363,
+      "practised": [
+       0.214843,
+       0.293702,
+       0.233349
+      ],
+      "artificial_only": [
+       0.254035,
+       0.243809,
+       0.237221
+      ]
+     },
+     "smooth_score": {
+      "without": 0.311428,
+      "practised": [
+       0.29116,
+       0.352688,
+       0.345309
+      ],
+      "artificial_only": [
+       0.316604,
+       0.305068,
+       0.303545
+      ]
+     },
+     "found_share": {
+      "without": 0.4,
+      "practised": [
+       0.3,
+       0.4,
+       0.3
+      ],
+      "artificial_only": [
+       0.4,
+       0.4,
+       0.4
+      ]
+     },
+     "false_alarms": {
+      "without": 1.3,
+      "practised": [
+       1.0,
+       1.2,
+       1.0
+      ],
+      "artificial_only": [
+       1.0,
+       1.4,
+       1.4
+      ]
+     },
+     "dice": {
+      "without": 0.130781,
+      "practised": [
+       0.126224,
+       0.198579,
+       0.149543
+      ],
+      "artificial_only": [
+       0.12678,
+       0.128935,
+       0.12521
+      ]
+     },
+     "centre_mm": {
+      "without": 9.85839,
+      "practised": [
+       11.669999,
+       7.022936,
+       8.857856
+      ],
+      "artificial_only": [
+       9.384281,
+       8.912549,
+       10.275444
+      ]
+     },
+     "all_targets_met": {
+      "without": 0.0,
+      "practised": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "artificial_only": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "5": {
+     "score": {
+      "without": 0.215568,
+      "practised": [
+       0.268819,
+       0.266293,
+       0.277685
+      ],
+      "artificial_only": [
+       0.209254,
+       0.220324,
+       0.210754
+      ]
+     },
+     "smooth_score": {
+      "without": 0.319256,
+      "practised": [
+       0.334342,
+       0.381661,
+       0.379641
+      ],
+      "artificial_only": [
+       0.315219,
+       0.310912,
+       0.299538
+      ]
+     },
+     "found_share": {
+      "without": 0.4,
+      "practised": [
+       0.4,
+       0.4,
+       0.4
+      ],
+      "artificial_only": [
+       0.4,
+       0.4,
+       0.4
+      ]
+     },
+     "false_alarms": {
+      "without": 1.2,
+      "practised": [
+       0.6,
+       0.9,
+       0.7
+      ],
+      "artificial_only": [
+       1.2,
+       1.0,
+       1.0
+      ]
+     },
+     "dice": {
+      "without": 0.116313,
+      "practised": [
+       0.14337,
+       0.159179,
+       0.168989
+      ],
+      "artificial_only": [
+       0.108333,
+       0.11851,
+       0.099793
+      ]
+     },
+     "centre_mm": {
+      "without": 13.456894,
+      "practised": [
+       10.697386,
+       10.513475,
+       10.476427
+      ],
+      "artificial_only": [
+       14.339173,
+       12.84375,
+       14.890352
+      ]
+     },
+     "all_targets_met": {
+      "without": 0.0,
+      "practised": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "artificial_only": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "helps": true,
+   "each_plate": {
+    "S2": {
+     "new version without practice": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.703361,
+      "smooth_score": 0.756857,
+      "found_share": 0.9,
+      "found_by_place": {
+       "170,300": 0.9
+      },
+      "false_alarms": 0.8,
+      "dice": 0.615435,
+      "centre_mm": 2.571438,
+      "diameter_percent": 15.631503,
+      "depth_error_mm": -0.187388,
+      "all_targets_met": 0.0
+     },
+     "practised_without_S2_s0": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.73976,
+      "smooth_score": 0.783561,
+      "found_share": 0.9,
+      "found_by_place": {
+       "170,300": 0.9
+      },
+      "false_alarms": 0.3,
+      "dice": 0.630998,
+      "centre_mm": 3.645577,
+      "diameter_percent": 18.066094,
+      "depth_error_mm": -0.058982,
+      "all_targets_met": 0.1
+     },
+     "practised_without_S2_s1": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.74526,
+      "smooth_score": 0.8125,
+      "found_share": 0.9,
+      "found_by_place": {
+       "170,300": 0.9
+      },
+      "false_alarms": 0.2,
+      "dice": 0.65249,
+      "centre_mm": 4.509197,
+      "diameter_percent": 25.538281,
+      "depth_error_mm": -0.046921,
+      "all_targets_met": 0.0
+     },
+     "practised_without_S2_s2": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.731494,
+      "smooth_score": 0.807277,
+      "found_share": 0.9,
+      "found_by_place": {
+       "170,300": 0.9
+      },
+      "false_alarms": 0.2,
+      "dice": 0.635753,
+      "centre_mm": 4.408278,
+      "diameter_percent": 30.241048,
+      "depth_error_mm": -0.053749,
+      "all_targets_met": 0.0
+     },
+     "artificial_only_s0": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.710646,
+      "smooth_score": 0.764824,
+      "found_share": 0.9,
+      "found_by_place": {
+       "170,300": 0.9
+      },
+      "false_alarms": 0.5,
+      "dice": 0.625211,
+      "centre_mm": 2.815212,
+      "diameter_percent": 14.248995,
+      "depth_error_mm": -0.193038,
+      "all_targets_met": 0.0
+     },
+     "artificial_only_s1": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.692497,
+      "smooth_score": 0.751297,
+      "found_share": 0.9,
+      "found_by_place": {
+       "170,300": 0.9
+      },
+      "false_alarms": 0.9,
+      "dice": 0.597426,
+      "centre_mm": 2.640427,
+      "diameter_percent": 17.141067,
+      "depth_error_mm": -0.190406,
+      "all_targets_met": 0.0
+     },
+     "artificial_only_s2": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.658744,
+      "smooth_score": 0.724365,
+      "found_share": 0.9,
+      "found_by_place": {
+       "170,300": 0.9
+      },
+      "false_alarms": 0.9,
+      "dice": 0.564294,
+      "centre_mm": 3.206791,
+      "diameter_percent": 22.751329,
+      "depth_error_mm": -0.21904,
+      "all_targets_met": 0.0
+     }
+    }
+   }
+  }
+ },
+ "plates_seen_in_practice": {
+  "one-defect and two-defects": {
+   "score": [
+    0.979996,
+    0.979209,
+    0.9802,
+    0.973639,
+    0.974482,
+    0.974887
+   ],
+   "found_share": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "all_targets_met": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "S1 and S1S3": {
+   "score": [
+    0.975087,
+    0.974695,
+    0.974034,
+    0.803455,
+    0.803984,
+    0.801523
+   ],
+   "found_share": [
+    1.0,
+    1.0,
+    1.0,
+    0.75,
+    0.75,
+    0.75
+   ],
+   "all_targets_met": [
+    1.0,
+    1.0,
+    0.95,
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "S2": {
+   "score": [
+    0.975211,
+    0.974224,
+    0.975144,
+    0.974284,
+    0.969437,
+    0.974014
+   ],
+   "found_share": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "all_targets_met": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "artificial_validation_score": {
+  "new version without practice": [
+   0.683603,
+   0.844581
+  ],
+  "practised_without_one_defect_two_defects_s0": [
+   0.684315,
+   0.833428
+  ],
+  "practised_without_one_defect_two_defects_s1": [
+   0.690152,
+   0.838082
+  ],
+  "practised_without_one_defect_two_defects_s2": [
+   0.683286,
+   0.837608
+  ],
+  "practised_without_S1_S1S3_s0": [
+   0.665632,
+   0.837491
+  ],
+  "practised_without_S1_S1S3_s1": [
+   0.665476,
+   0.83455
+  ],
+  "practised_without_S1_S1S3_s2": [
+   0.665093,
+   0.833621
+  ],
+  "practised_without_S2_s0": [
+   0.656644,
+   0.823809
+  ],
+  "practised_without_S2_s1": [
+   0.666897,
+   0.823857
+  ],
+  "practised_without_S2_s2": [
+   0.654467,
+   0.826463
+  ],
+  "artificial_only_s0": [
+   0.671408,
+   0.829838
+  ],
+  "artificial_only_s1": [
+   0.674193,
+   0.816837
+  ],
+  "artificial_only_s2": [
+   0.686232,
+   0.824178
+  ]
+ },
+ "seconds": {
+  "new version without practice": 6.455172,
+  "practised_without_one_defect_two_defects_s0": 138.170773,
+  "practised_without_one_defect_two_defects_s1": 134.598115,
+  "practised_without_one_defect_two_defects_s2": 133.176383,
+  "practised_without_S1_S1S3_s0": 136.67534,
+  "practised_without_S1_S1S3_s1": 142.005502,
+  "practised_without_S1_S1S3_s2": 144.201945,
+  "practised_without_S2_s0": 137.167181,
+  "practised_without_S2_s1": 138.283738,
+  "practised_without_S2_s2": 137.282323,
+  "artificial_only_s0": 198.160702,
+  "artificial_only_s1": 197.080717,
+  "artificial_only_s2": 198.103003
+ },
+ "losses": {
+  "new version without practice": [],
+  "practised_without_one_defect_two_defects_s0": [
+   [
+    0,
+    true,
+    1.16928
+   ],
+   [
+    100,
+    true,
+    0.274948
+   ],
+   [
+    200,
+    false,
+    0.327037
+   ],
+   [
+    300,
+    true,
+    0.009563
+   ],
+   [
+    400,
+    true,
+    -0.051274
+   ],
+   [
+    500,
+    true,
+    0.438441
+   ],
+   [
+    600,
+    true,
+    -0.085499
+   ],
+   [
+    700,
+    true,
+    0.770707
+   ],
+   [
+    800,
+    false,
+    0.859321
+   ],
+   [
+    900,
+    true,
+    -0.111756
+   ],
+   [
+    999,
+    true,
+    -0.098715
+   ]
+  ],
+  "practised_without_one_defect_two_defects_s1": [
+   [
+    0,
+    false,
+    0.176891
+   ],
+   [
+    100,
+    true,
+    0.379214
+   ],
+   [
+    200,
+    true,
+    0.185665
+   ],
+   [
+    300,
+    false,
+    1.295135
+   ],
+   [
+    400,
+    true,
+    0.245389
+   ],
+   [
+    500,
+    false,
+    1.0102
+   ],
+   [
+    600,
+    false,
+    0.723183
+   ],
+   [
+    700,
+    true,
+    -0.061691
+   ],
+   [
+    800,
+    true,
+    0.590191
+   ],
+   [
+    900,
+    true,
+    -0.076612
+   ],
+   [
+    999,
+    true,
+    -0.098434
+   ]
+  ],
+  "practised_without_one_defect_two_defects_s2": [
+   [
+    0,
+    true,
+    1.171501
+   ],
+   [
+    100,
+    false,
+    0.452152
+   ],
+   [
+    200,
+    true,
+    0.027053
+   ],
+   [
+    300,
+    true,
+    -0.032897
+   ],
+   [
+    400,
+    true,
+    0.447353
+   ],
+   [
+    500,
+    true,
+    -0.008222
+   ],
+   [
+    600,
+    true,
+    0.000226
+   ],
+   [
+    700,
+    true,
+    -0.060603
+   ],
+   [
+    800,
+    false,
+    0.286928
+   ],
+   [
+    900,
+    true,
+    -0.046709
+   ],
+   [
+    999,
+    false,
+    1.07884
+   ]
+  ],
+  "practised_without_S1_S1S3_s0": [
+   [
+    0,
+    true,
+    1.268133
+   ],
+   [
+    100,
+    true,
+    0.017538
+   ],
+   [
+    200,
+    false,
+    0.554929
+   ],
+   [
+    300,
+    true,
+    -0.075444
+   ],
+   [
+    400,
+    false,
+    0.226544
+   ],
+   [
+    500,
+    true,
+    0.411452
+   ],
+   [
+    600,
+    true,
+    -0.047586
+   ],
+   [
+    700,
+    false,
+    0.232047
+   ],
+   [
+    800,
+    false,
+    0.134339
+   ],
+   [
+    900,
+    true,
+    -0.073949
+   ],
+   [
+    999,
+    false,
+    0.418718
+   ]
+  ],
+  "practised_without_S1_S1S3_s1": [
+   [
+    0,
+    false,
+    0.17689
+   ],
+   [
+    100,
+    true,
+    0.403309
+   ],
+   [
+    200,
+    true,
+    0.107001
+   ],
+   [
+    300,
+    false,
+    0.647322
+   ],
+   [
+    400,
+    true,
+    -0.03281
+   ],
+   [
+    500,
+    true,
+    0.071783
+   ],
+   [
+    600,
+    true,
+    -0.012273
+   ],
+   [
+    700,
+    true,
+    0.935014
+   ],
+   [
+    800,
+    false,
+    0.565813
+   ],
+   [
+    900,
+    false,
+    0.154985
+   ],
+   [
+    999,
+    true,
+    0.484761
+   ]
+  ],
+  "practised_without_S1_S1S3_s2": [
+   [
+    0,
+    true,
+    0.999814
+   ],
+   [
+    100,
+    false,
+    0.328
+   ],
+   [
+    200,
+    true,
+    -0.010917
+   ],
+   [
+    300,
+    false,
+    0.334471
+   ],
+   [
+    400,
+    true,
+    -0.026775
+   ],
+   [
+    500,
+    true,
+    -0.109108
+   ],
+   [
+    600,
+    false,
+    0.125595
+   ],
+   [
+    700,
+    false,
+    0.320525
+   ],
+   [
+    800,
+    false,
+    0.350744
+   ],
+   [
+    900,
+    true,
+    -0.077681
+   ],
+   [
+    999,
+    false,
+    0.440195
+   ]
+  ],
+  "practised_without_S2_s0": [
+   [
+    0,
+    true,
+    1.349963
+   ],
+   [
+    100,
+    false,
+    0.665988
+   ],
+   [
+    200,
+    true,
+    0.746619
+   ],
+   [
+    300,
+    false,
+    1.129171
+   ],
+   [
+    400,
+    true,
+    1.092035
+   ],
+   [
+    500,
+    true,
+    0.987643
+   ],
+   [
+    600,
+    true,
+    0.998031
+   ],
+   [
+    700,
+    true,
+    0.621662
+   ],
+   [
+    800,
+    true,
+    0.36785
+   ],
+   [
+    900,
+    false,
+    0.355053
+   ],
+   [
+    999,
+    true,
+    0.003965
+   ]
+  ],
+  "practised_without_S2_s1": [
+   [
+    0,
+    false,
+    0.176891
+   ],
+   [
+    100,
+    true,
+    1.118715
+   ],
+   [
+    200,
+    false,
+    0.093421
+   ],
+   [
+    300,
+    true,
+    0.306321
+   ],
+   [
+    400,
+    true,
+    0.049667
+   ],
+   [
+    500,
+    true,
+    -0.10989
+   ],
+   [
+    600,
+    true,
+    0.430067
+   ],
+   [
+    700,
+    true,
+    0.487697
+   ],
+   [
+    800,
+    true,
+    0.95106
+   ],
+   [
+    900,
+    true,
+    -0.114274
+   ],
+   [
+    999,
+    false,
+    0.230634
+   ]
+  ],
+  "practised_without_S2_s2": [
+   [
+    0,
+    true,
+    1.110874
+   ],
+   [
+    100,
+    false,
+    0.29541
+   ],
+   [
+    200,
+    false,
+    1.130117
+   ],
+   [
+    300,
+    false,
+    0.455748
+   ],
+   [
+    400,
+    true,
+    -0.001961
+   ],
+   [
+    500,
+    true,
+    0.225188
+   ],
+   [
+    600,
+    true,
+    0.633617
+   ],
+   [
+    700,
+    false,
+    0.087868
+   ],
+   [
+    800,
+    false,
+    0.408059
+   ],
+   [
+    900,
+    true,
+    0.466511
+   ],
+   [
+    999,
+    true,
+    0.685836
+   ]
+  ],
+  "artificial_only_s0": [
+   [
+    0,
+    false,
+    0.48565
+   ],
+   [
+    100,
+    false,
+    0.672122
+   ],
+   [
+    200,
+    false,
+    0.846249
+   ],
+   [
+    300,
+    false,
+    0.204785
+   ],
+   [
+    400,
+    false,
+    1.267117
+   ],
+   [
+    500,
+    false,
+    0.316197
+   ],
+   [
+    600,
+    false,
+    0.287687
+   ],
+   [
+    700,
+    false,
+    0.202439
+   ],
+   [
+    800,
+    false,
+    0.221753
+   ],
+   [
+    900,
+    false,
+    0.104642
+   ],
+   [
+    999,
+    false,
+    1.065472
+   ]
+  ],
+  "artificial_only_s1": [
+   [
+    0,
+    false,
+    1.063293
+   ],
+   [
+    100,
+    false,
+    1.093754
+   ],
+   [
+    200,
+    false,
+    0.579321
+   ],
+   [
+    300,
+    false,
+    0.686002
+   ],
+   [
+    400,
+    false,
+    0.603468
+   ],
+   [
+    500,
+    false,
+    1.080029
+   ],
+   [
+    600,
+    false,
+    -0.036553
+   ],
+   [
+    700,
+    false,
+    0.23676
+   ],
+   [
+    800,
+    false,
+    0.501815
+   ],
+   [
+    900,
+    false,
+    1.084876
+   ],
+   [
+    999,
+    false,
+    0.557345
+   ]
+  ],
+  "artificial_only_s2": [
+   [
+    0,
+    false,
+    0.097567
+   ],
+   [
+    100,
+    false,
+    0.370821
+   ],
+   [
+    200,
+    false,
+    1.053483
+   ],
+   [
+    300,
+    false,
+    0.325225
+   ],
+   [
+    400,
+    false,
+    0.828805
+   ],
+   [
+    500,
+    false,
+    0.506142
+   ],
+   [
+    600,
+    false,
+    0.02267
+   ],
+   [
+    700,
+    false,
+    0.956447
+   ],
+   [
+    800,
+    false,
+    0.277474
+   ],
+   [
+    900,
+    false,
+    0.902439
+   ],
+   [
+    999,
+    false,
+    0.597197
+   ]
+  ]
+ }
+}

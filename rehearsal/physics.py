@@ -4,8 +4,11 @@ and one-defect and two-defects were used to adjust the artificial signal maker.
   python -B -m rehearsal.physics plan        writes down settings and rules before any result
   python -B -m rehearsal.physics show        old and new version on all 5 plates, without more training
   python -B -m rehearsal.physics echoes      do echoes arrive when the lookup expects them?
+  python -B -m rehearsal.physics lone        the same with only the recordings in which an echo should stand alone
+  python -B -m rehearsal.physics matched     the same by fitting S0 and A0 echoes to all recordings together
   python -B -m rehearsal.physics practice    copies practise on two groups of plates, and are tested on the third
   python -B -m rehearsal.physics summary     does practice help on the group a copy didn't see?
+  python -B -m rehearsal.physics tables      small per-plate result files
   python -B -m rehearsal.physics plots"""
 import gc
 import json
@@ -92,7 +95,7 @@ def brief(rows):
     return out
 
 
-def write_rows(name, rows): HERE.mkdir(parents=True, exist_ok=True); (HERE/f'{name}_rows.jsonl').write_text('\n'.join(json.dumps(clean(r)) for r in rows)+'\n')
+def write_rows(name, rows): STORE.mkdir(parents=True, exist_ok=True); (STORE/f'{name}_rows.jsonl').write_text('\n'.join(json.dumps(clean(r)) for r in rows)+'\n')
 
 
 def plan():
@@ -131,10 +134,10 @@ def assert_same(a, b):
 
 
 def echoes():
-    e = entries(saver_config(), CFG['setup']['plate_mm'][2]/1000); v = {m: torch.tensor([e['wave_speeds']['modes'][m][str(k*1000)]['group_m_s'] for k in KHZ], dtype=torch.float64) for m in ('S0', 'A0')}; wait = torch.tensor([e['physics']['packet_delay_s'][str(k*1000)] for k in KHZ], dtype=torch.float64); S = torch.tensor(OPT.sensors, dtype=torch.float64); lag = torch.arange(-LAG, LAG+.1, .2, dtype=torch.float64); inside = lag.abs() <= NEAR
+    e = entries(saver_config(), CFG['setup']['plate_mm'][2]/1000); v = {m: torch.tensor([e['wave_speeds']['modes'][m][str(k*1000)]['group_m_s'] for k in KHZ], dtype=torch.float64) for m in ('S0', 'A0')}; wait = torch.tensor([e['physics']['packet_delay_s'][str(k*1000)] for k in KHZ], dtype=torch.float64); S = torch.tensor(OPT.sensors, dtype=torch.float64); lag = torch.arange(-LAG, LAG+.1, .2, dtype=torch.float64); v, wait, S, lag = {m: x.cuda() for m, x in v.items()}, wait.cuda(), S.cuda(), lag.cuda(); inside = lag.abs() <= NEAR
     from .signals import Maker, load_fit
     with Budget('A2 echo times') as g:
-        X = PhysicsPlates(Plates('validation')); E = echoes_of(X); M = Maker(load_fit()); out = dict(made=now(), kind='PHYSICS-SIMULATED PLATES, without noise', method=json.loads((HERE/'plan.json').read_text())['echoes'], defects={n: list(map(float, d)) for n, d, *_ in E}, results={}, curves={}); rng = np.random.default_rng(0); wrong = torch.tensor(rng.uniform(30, 470, (400, 2)))
+        X = PhysicsPlates(Plates('validation')); E = echoes_of(X); M = Maker(load_fit()); out = dict(made=now(), kind='PHYSICS-SIMULATED PLATES, without noise', method=json.loads((HERE/'plan.json').read_text())['echoes'], defects={n: list(map(float, d)) for n, d, *_ in E}, results={}, curves={}); rng = np.random.default_rng(0); wrong = torch.tensor(rng.uniform(30, 470, (400, 2)), device='cuda'); torch.set_default_device('cuda')
         def arrival(o, places, mode): o = torch.tensor(o); f = torch.tensor(OPT.freq)[o]; p = places.reshape(-1, 2); far = (S[:, None]-p[None]).norm(dim=-1); return ((far[torch.tensor(OPT.tx)[o]]+far[torch.tensor(OPT.rx)[o]]).T/1e3/v[mode][f]+wait[f])*1e6       # [places, R] us
         def stack(env, t):
             """env [R, T], t [..., R] -> average strength against lag [..., L]; times outside the recording are left out."""
@@ -142,7 +145,7 @@ def echoes():
         average = lambda y, ok: y.sum(-2)/ok.sum(-2).clamp_min(1)
         peak = lambda c: lag[inside][c[..., inside].argmax(-1)]
         for source in ('physics-simulated', 'artificial'):
-            envs = [(n, torch.tensor(d[:2]), o, analytic(y if source == 'physics-simulated' else M.change([d])[torch.tensor(OPT.und[o], device='cuda')].float()).abs().double().cpu()) for n, d, o, y in E]
+            envs = [(n, torch.tensor(d[:2]), o, analytic(y if source == 'physics-simulated' else M.change([d])[torch.tensor(OPT.und[o], device='cuda')].float()).abs().double()) for n, d, o, y in E]
             envs = [(n, d, o, y/y.square().mean(1, keepdim=True).sqrt()) for n, d, o, y in envs]
             for part in ('all', '40 mm wide', '20 mm wide'):
                 use = [q for q, (_, d, *_ ) in zip(envs, E) if part == 'all' or f'{d[2]:.0f} mm wide' == part]
@@ -157,6 +160,82 @@ def echoes():
         out['lags_us'] = lag[::2].tolist(); save_json(HERE/'echoes.json', clean(out))
         for s, q in out['results'].items():
             for part, r in q.items(): print('==', s, part); [print(k, {a: (round(b, 2) if isinstance(b, float) else b) for a, b in w.items()}) for k, w in r.items()]
+
+
+def lone(apart=.6):
+    """Second method, added after the planned one failed on ARTIFICIAL signals too (there the echo times are right by construction).
+
+    Only recordings are used where no other wave is expected within `apart` x the burst length: one or two edge bounces of the same wave type, and S0 turning into A0
+    or back at the defect. The echo's time is the highest point of the signal strength within 10 us of the expected time. Weak S0 bounces under an A0 echo are ignored."""
+    e = entries(saver_config(), CFG['setup']['plate_mm'][2]/1000); v = {m: np.array([e['wave_speeds']['modes'][m][str(k*1000)]['group_m_s'] for k in KHZ])/1e3 for m in ('S0', 'A0')}; wait = 2.5e3/np.array(KHZ)     # mm/us, us
+    from .signals import Maker, images, load_fit
+    xy, bounce = images(2)
+    with Budget('A2 echo times, lone echoes') as g:
+        X = PhysicsPlates(Plates('validation')); M = Maker(load_fit()); rows = []; noise = WORLD['noise']*X.like.unit.cpu().numpy()
+        for n, d, o, y in echoes_of(X):
+            far = np.hypot(*(xy-np.array(d[:2])).transpose(2, 0, 1))                                  # [8, images] sensor (or its mirror image) to the defect
+            for source, z in (('physics-simulated', y), ('artificial', M.change([d])[torch.tensor(OPT.und[o], device='cuda')].float())):
+                env = analytic(z).abs().double().cpu().numpy()
+                for r, q in enumerate(o):
+                    k = OPT.freq[q]; A, B = far[OPT.tx[q]], far[OPT.rx[q]]; zero = int(np.flatnonzero(bounce == 0)[0]); path = (A[:, None]+B[None])[(bounce[:, None]+bounce[None] <= 2) & ~((bounce[:, None] == 0) & (bounce[None] == 0))]; a, b = A[zero], B[zero]
+                    for m in ('S0', 'A0'):
+                        t = (a+b)/v[m][k]+wait[k]; mixed = np.array([a/v['S0'][k]+b/v['A0'][k], a/v['A0'][k]+b/v['S0'][k]])+wait[k]; others = np.r_[path/v[m][k]+wait[k], mixed, *([(a+b)/v['A0'][k]+wait[k]] if m == 'S0' else [])]; gap = np.abs(others-t).min(); i = np.arange(max(0, int((t-10)*5)), min(T, int((t+10)*5)+1))
+                        if t+10 > 400 or len(i) < 90: continue
+                        j = i[env[r, i].argmax()]; rows.append(dict(source=source, defect=n, diameter=d[2], recording=OPT.name(q), khz=KHZ[k], mode=m, expected_us=t, gap_us=gap, alone=bool(gap >= apart*5e3/KHZ[k]), late_us=j/5-t, real_peak=bool(i[0] < j < i[-1]), over_noise=float(env[r, j]/noise[k])))
+            g.check()
+        out = dict(made=now(), kind='PHYSICS-SIMULATED PLATES, without noise', method=lone.__doc__, apart=apart, results={})
+        for source in ('artificial', 'physics-simulated'):
+            for m in ('S0', 'A0'):
+                for k in (*KHZ, 'all'):
+                    R = [r for r in rows if r['source'] == source and r['mode'] == m and r['alone'] and k in (r['khz'], 'all')]; P = [r['late_us'] for r in R if r['real_peak']]; w = np.quantile(P, [.25, .5, .75]) if P else [None]*3; out['results'].setdefault(source, {}).setdefault(m, {})[str(k)] = dict(lone_recordings=len(R), with_a_peak=len(P), late_us=w[1], middle_half=[w[0], w[2]], median_size_of_error_us=float(np.median(np.abs(P))) if P else None, strength_over_noise=float(np.median([r['over_noise'] for r in R])) if R else None, defects=len({r['defect'] for r in R}))
+                    print(source, m, k, clean(out['results'][source][m][str(k)]))
+        write_rows('lone_echoes', rows); save_json(HERE/'lone_echoes.json', clean(out))
+
+
+def matched(step=.25, most=10., boots=200):
+    """Third method: all recordings of one frequency are explained together as S0 echo + A0 echo, each with its edge bounces, using the wave speeds the lookup uses
+    (signals.Maker). Every defect gets its own strength and phase per wave type. One time shift for all S0 parts and one for all A0 parts are changed until the most is
+    explained. `shift_us` = later (+) or earlier (-) than in the artificial signals. `artificial_late_us` = how much later than the lookup's formula an echo peaks in the
+    artificial signals themselves (sensor response and size of the defect); the AI learned that part. Their sum is the timing error against the formula."""
+    from .signals import F as HZ, Maker, load_fit
+    e = entries(saver_config(), CFG['setup']['plate_mm'][2]/1000); v = {m: [e['wave_speeds']['modes'][m][str(k*1000)]['group_m_s'] for k in KHZ] for m in ('S0', 'A0')}
+    with Budget('A2 echo times, matched echoes') as g:
+        X = PhysicsPlates(Plates('validation')); M = Maker(load_fit()); E = echoes_of(X); tau = torch.arange(-most, most+step/2, step, dtype=torch.float64, device='cuda'); n = len(tau); w = 2*torch.pi*torch.tensor(HZ, dtype=torch.float64, device='cuda'); turns = torch.polar(torch.ones((), dtype=torch.float64, device='cuda'), -w[None]*tau[:, None]*1e-6); basis = []; alone = {}
+        for name, d, o, y in E:
+            parts = M.scatter([d]); u = torch.tensor(OPT.und[o], device='cuda'); q = {}
+            for m in ('S0', 'A0'):
+                full = M.field({m: parts[m], ({'S0': 'A0', 'A0': 'S0'}[m]): 0.}, M.fit, True); q[m] = torch.stack([torch.stack([M.time(full*t*h)[u] for h in (1, -1j)]) for t in turns])        # [shift, 2, R, T]
+                one = analytic(M.time(M.field({m: parts[m][:1], ({'S0': 'A0', 'A0': 'S0'}[m]): 0.}, M.fit, True))[u].float()).abs(); far = np.hypot(*(OPT.sensors-np.array(d[:2])).T); k = OPT.freq[o]; t = (far[OPT.tx[o]]+far[OPT.rx[o]])/np.array(v[m])[k]*1e3+2.5e3/np.array(KHZ)[k]; peak = one.argmax(1).cpu().numpy()*DT*1e6
+                for a, b, z in zip(k, t, peak): alone.setdefault((m, int(a)), []).append(float(z-b)) if 0 < b < 390 else None
+            basis.append(q); g.check()
+        def solve(signals, k, use, boot=0):
+            """Best shifts [S0, A0], explained share there and without shifts, and a bootstrap range over recordings."""
+            G, B, C = [], [], []
+            for i in use:
+                j = torch.tensor(np.flatnonzero(OPT.freq[E[i][2]] == k), device='cuda'); y = signals[i][j].double(); s = y.square().mean(1, keepdim=True).sqrt(); y = y/s; A = torch.cat([basis[i][m][:, :, j]/s for m in ('S0', 'A0')]).flatten(0, 1); G.append(torch.einsum('art,brt->rab', A, A)); B.append(torch.einsum('art,rt->ra', A, y)); C.append(y.square().sum(1))
+            at = torch.cartesian_prod(torch.arange(n, device='cuda'), torch.arange(n, device='cuda')); col = torch.stack([2*at[:, 0], 2*at[:, 0]+1, 2*n+2*at[:, 1], 2*n+2*at[:, 1]+1], 1); ii, jj = col[:, :, None].expand(-1, 4, 4), col[:, None].expand(-1, 4, 4)
+            def share(weights):
+                top, all_ = 0., 0.
+                for Gi, Bi, Ci, wi in zip(G, B, C, weights): H = torch.einsum('r,rab->ab', wi, Gi); b = (wi@Bi)[col]; K = H[ii, jj]; K = K+1e-9*K.diagonal(dim1=1, dim2=2).mean(1)[:, None, None]*torch.eye(4, dtype=K.dtype, device='cuda'); top = top+(b*torch.linalg.solve(K, b)).sum(1); all_ = all_+wi@Ci
+                return top/all_
+            f = share([torch.ones(len(c), dtype=torch.float64, device='cuda') for c in C]); i = int(f.argmax()); zero = int(((tau[at]).abs().sum(1)).argmin()); P = []
+            for r in range(boot): z = np.random.default_rng([k, r]); P.append(tau[at[int(share([torch.tensor(np.bincount(z.integers(0, len(c), len(c)), minlength=len(c)), dtype=torch.float64, device='cuda') for c in C]).argmax())]].tolist())
+            return tau[at[i]].tolist(), float(f[i]), float(f[zero]), (np.quantile(P, [.025, .975], axis=0).T.tolist() if P else None), at[i], f
+        real = [y for *_, y in E]; out = dict(made=now(), kind='PHYSICS-SIMULATED PLATES, without noise', method=matched.__doc__, results={}, check={}); every = range(5); rng = np.random.default_rng(1)
+        for k, khz in enumerate(KHZ):
+            best, a, b, ci, ij, _ = solve(real, k, every, boots); r = {}
+            for h, m in enumerate(('S0', 'A0')): r[m] = dict(shift_us=best[h], low=ci[h][0], high=ci[h][1], artificial_late_us=float(np.median(alone[m, k])), timing_error_us=best[h]+float(np.median(alone[m, k])))
+            for part, use in (('one-defect and two-defects (used to adjust the signal maker)', (0, 1)), ('S1, S1S3 and S2 (never used)', (2, 3, 4))): t = solve(real, k, use); r[part] = dict(S0=t[0][0], A0=t[0][1], explained=t[1])
+            out['results'][f'{khz} kHz'] = dict(r, recordings=sum(int((OPT.freq[q[2]] == k).sum()) for q in E), explained=a, explained_without_shift=b); print(khz, clean(out['results'][f'{khz} kHz']), flush=True)
+            # Check: artificial echoes with known shifts, plus everything the fit could not explain in the physics-simulated signals.
+            tests = []
+            for c in range(6):
+                want = rng.integers(8, n-8, 2); fake = []
+                for i in every:
+                    j = torch.tensor(np.flatnonzero(OPT.freq[E[i][2]] == k), device='cuda'); y = real[i][j].double(); s = y.square().mean(1, keepdim=True).sqrt(); A = lambda p: torch.cat([basis[i]['S0'][p[0]][:, j], basis[i]['A0'][p[1]][:, j]])/s; Z = A([int(q) for q in ij]); x = torch.linalg.lstsq(Z.flatten(1).T, (y/s).flatten()[:, None]).solution[:, 0]; left = y/s-torch.einsum('a,art->rt', x, Z); full = real[i].clone().double(); full[j] = (left+torch.einsum('a,art->rt', x, A(want)))*s; fake.append(full)
+                got = solve(fake, k, every)[0]; tests.append(dict(hidden_us=tau[torch.tensor(want, device='cuda')].tolist(), found_us=got))
+            out['check'][f'{khz} kHz'] = tests; q = np.array([[t['found_us'][h]-t['hidden_us'][h] for h in (0, 1)] for t in tests]); print('   check, largest error S0, A0:', np.abs(q).max(0), 'middle', np.median(np.abs(q), 0), flush=True); g.check()
+        save_json(HERE/'matched_echoes.json', clean(out))
 
 
 # ---------------------------------------------------------------- 3. a little practice
@@ -211,12 +290,27 @@ def summary():
     print(clean(out['artificial_validation_score'])); save_json(HERE/'practice.json', clean(out))
 
 
+def tables():
+    """Small per-plate result files for Git: averages over the noise draws or repeats."""
+    import csv
+    from .improve import HERE as IMPROVE, STORE as IMPROVED
+    def write(path, rows, keys):
+        by = {}; [by.setdefault(tuple(r.get(k) for k in keys), []).append(r) for r in rows]; mean = lambda v: round(float(np.mean(v)), 4) if len(v) else ''
+        with path.open('w', newline='') as f:
+            w = csv.writer(f, lineterminator='\n'); w.writerow([*keys, 'defects', 'tries', 'score', 'found', 'false_alarms', 'dice', 'centre_error_mm', 'diameter_error_percent', 'depth_error_mm', 'all_targets_met'])
+            for k, R in by.items(): M = [d for r in R for d in r['matched']]; n = R[0]['defects']; w.writerow([*['' if x is None else x for x in k], n, len(R), mean([r['score'] if 'score' in r else combine(CFG, np.array(r['errors'], float)) for r in R]) if n else '', mean([len(r['matched'])/n for r in R]) if n else '', mean([r['facts'][2] for r in R]), mean([1-r['errors'][1] for r in R]) if n else '', mean([np.hypot(d['found'][0]-d['true'][0], d['found'][1]-d['true'][1]) for d in M]), mean([100*abs(d['found'][2]/d['true'][2]-1) for d in M]), mean([abs(d['found'][3]-d['true'][3]) for d in M]), mean([float(r['met']) for r in R])])
+        print(path.name, len(by), 'rows', path.stat().st_size//1024, 'KB')
+    get = lambda f: [json.loads(l) for l in f.read_text().splitlines()]
+    write(HERE/'without_training_per_plate.csv', [dict(r, noise='no' if r['draw'] is None else 'yes') for r in get(STORE/'show_rows.jsonl')], ('version', 'plate', 'count', 'noise')); write(HERE/'practice_per_plate.csv', get(STORE/'practice_rows.jsonl'), ('version', 'held_out', 'plate', 'count'))
+    write(IMPROVE/'final_per_plate.csv', [dict(r, version=v, case=r.get('case', 'normal')) for v, f in (('current (3 models)', 'current_(3_models)'), ('current (1 model)', 'current_(1_model)'), ('new', 'new')) for r in get(IMPROVED/f'final_rows_{f}.jsonl') if r['count'] in (10, 35, 70)], ('version', 'plate', 'case', 'senders', 'count'))
+
+
 # ---------------------------------------------------------------- plots
 def plots():
     from . import plots as q
     p, BLUE, ORANGE, AQUA, SOFT = q.p, q.BLUE, q.ORANGE, q.AQUA, q.SOFT; J = lambda n: json.loads((HERE/f'{n}.json').read_text()); K = torch.load(STORE/'show_maps.pt', weights_only=True); D = {n: v for n, v in zip(ORDER, PhysicsPlates(Plates('validation', 'cpu')).defects)}
     held = {n: torch.load(STORE/f'maps/{r}.pt', weights_only=True)[n]['loss'].float() for r, g, s in runs() if g and s == 0 for n in GROUPS[g]}
-    q.maps('physics_maps', [(n, D[n], [('old version', K['old'][n]['loss'].float()), ('new version', K['new'][n]['loss'].float()), ('new, practised on the other groups', held[n])]) for n in ORDER], 'Physics-simulated plates, all available recordings, first noise draw. Orange circles: true defects. Demonstration, not a clean final test.')
+    q.maps('physics_maps', [(n, D[n], [('old version', K['old'][n]['loss'].float()), ('new version', K['new'][n]['loss'].float()), ('new, after practice', held[n])]) for n in ORDER], 'Physics-simulated plates, all available recordings, first noise draw. Practice: on the other groups of plates. Orange circles: true defects. Demonstration, not a clean final test.')
     E = J('echoes'); f, ax = p.subplots(2, 5, figsize=(12.5, 4.6), sharex=True, sharey='row')
     for r, m in enumerate(('S0', 'A0')):
         for c, k in enumerate(KHZ):
@@ -233,4 +327,4 @@ def plots():
     ax[0].set_yticks(range(3), ['no practice', 'artificial plates only', 'other physics-simulated plates']); q.done(f, 'physics_practice', 'All available recordings. Dots: 3 seeds. Lines: average.', (0, .06, 1, 1))
 
 
-if __name__ == '__main__': main({'plan': plan, 'show': show, 'echoes': echoes, 'practice': practice, 'summary': summary, 'plots': plots}[sys.argv[1]])
+if __name__ == '__main__': main({'plan': plan, 'show': show, 'echoes': echoes, 'lone': lone, 'matched': matched, 'practice': practice, 'summary': summary, 'tables': tables, 'plots': plots}[sys.argv[1]])

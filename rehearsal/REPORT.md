@@ -23,6 +23,8 @@ Words used in this report:
 
 **Update: the reconstruction AI was improved after these tests** ([Later work 2](#later-work-2-improving-the-reconstruction-ai)). On 60 new artificial plates it finds 87% of the defects instead of 46%, with centers 2.2 mm off instead of 9.1 mm, and it keeps working when waves run up to 1% slower or faster. Tests 1 to 4 below still describe the old version.
 
+**On the 5 physics-simulated plates the new version is better on three and worse on two** ([Later work 3](#later-work-3-the-new-version-on-physics-simulated-plates)). Echoes arrive when expected, but much of the signal is missing from the artificial plates. A little practice did not help on plates the AI had not seen.
+
 ## Step 0: preparation
 
 - **Dataset:** `dataset-v3` did not exist, so I built all 5 plates in my own folder. Recording counts, senders, positions, sizes, depths, 2,000 points and 5 MHz all match your list.
@@ -480,10 +482,80 @@ On the 60 new plates with all four imperfections, the new version scores 0.79 (c
 
 ### Before you use this on the real dataset
 
-- **The artificial plates favor this design.** Their waves travel in exactly the way the lookup assumes: straight paths with known speeds. The gain may be smaller on physics-simulated plates and on real metal. The new version has not been tried on either.
+- **The artificial plates favor this design.** Their waves travel in exactly the way the lookup assumes: straight paths with known speeds. The gain may be smaller on physics-simulated plates (see Later work 3) and on real metal, where it has not been tried.
 - **One training run only.** I did not repeat it with other random seeds.
 - **The adaptive AI can't use the new version yet.** The link between them must first be extended, because the new version needs the time steps too.
 - **[MOVE_TO_MAIN.md](MOVE_TO_MAIN.md) lists what must move into the main training program first.** The most important points are lining up, the arrival times, the training settings, and the same steps during evaluation. Nothing has been moved.
+
+## Later work 3: the new version on physics-simulated plates
+
+**Result: mixed. The new version finds defects in three plates where the old one found nothing, but it does worse on S1 and S1S3. A little practice on physics-simulated plates did not help in general.** This is a demonstration, not a clean final test: S1, S2 and S1S3 were already looked at in Test 4, and one-defect and two-defects were used to adjust the artificial signal maker.
+
+### Old and new version, without more training
+
+All available recordings, with the usual noise and the correct wave speeds. Average of 10 noise draws:
+
+| Plate | Old: score | Old: result | New: score | New: result |
+|---|---|---|---|---|
+| one-defect | 0.05 | Missed | **0.75** | Found, 3.7 mm off, 1.1 false alarms |
+| two-defects | 0.08 | Both missed | **0.64** | Both found, 6.3 mm off, 2.8 false alarms |
+| S2 | 0.06 | Missed | **0.70** | Found in 9 of 10 draws, 2.6 mm off, 0.8 false alarms |
+| S1 | **0.86** | Found, 7.0 mm off | 0.50 | Found in 9 of 10 draws, but 20 mm off and much too small |
+| S1S3 | **0.52** | Large defect found, 9.2 mm off. Small one missed. | 0.21 | Large defect found in 5 of 10 draws, 16 mm off. Small one missed. |
+
+- **Neither version meets all targets on any plate.** An average guess scores 0.08.
+- **S1 and S1S3 are the hard case:** their large defect is only 63 mm from P1 and close to the plate edge. The old version handled that better. I don't know why.
+- **Lining up is not the cause.** Nothing had to be lined up here, and the program estimated a speed change of at most 0.1%. With lining up switched off, the scores hardly change (S1: 0.59, S1S3: 0.23).
+- **Fewer recordings:** with 10 recordings, one-defect still scores 0.55, but two-defects and S2 drop to about 0.2.
+
+![Maps](results/plots/physics_maps.png)
+
+The maps show the first noise draw, as planned. For S2 that is the one draw of 10 in which the defect was missed.
+
+### Do echoes arrive when the lookup expects them? Yes, as far as it can be measured
+
+Timing error in µs, all 5 defects, 49 recordings per frequency, without noise:
+
+| Frequency | A0, against the artificial signals | A0, against the lookup's formula | S0, against the artificial signals | S0, against the lookup's formula |
+|---|---|---|---|---|
+| 100 kHz | +0.5 (-0.5 to 1.3) | +2.8 | not measurable | - |
+| 150 kHz | -0.5 (-1.0 to 0.0) | +2.0 | not measurable | - |
+| 200 kHz | +0.3 (-0.3 to 0.5) | +1.7 | +0.3 (-1.8 to 2.0) | +0.5 |
+| 250 kHz | +0.5 (0.3 to 0.8) | +2.2 | -0.5 (-1.5 to 1.7) | -0.8 |
+| 300 kHz | +0.3 (0.0 to 0.5) | +3.3 | -0.8 (-1.5 to 0.0) | -0.9 |
+
+- **The first column matters most.** The AI learned from artificial signals, where A0 echoes also peak 1.4 to 3.0 µs later than the formula says, because of the sensors and the size of the defects.
+- **So wrong arrival times are not the main problem.** The difference is in the rest of the signal:
+  - **S0 and A0 echoes together explain only 30 to 48% of the defect's signal.** The rest is something the artificial plates don't have.
+  - **S0 echoes are only a little more than half as strong** as in the artificial signals at 200 to 300 kHz, compared with the whole defect signal.
+  - **There is extra signal between the S0 and the A0 echo.** That would fit S0 waves turning into A0 waves at the defect, which the signal maker leaves out. I did not prove this.
+
+![Echo times](results/plots/physics_echoes.png)
+
+**I had to change the method.** The planned one (shift all recordings by the expected time and average them) could not even find the echoes in the artificial signals, where the times are right by design. A second one, using only echoes that stand alone, was also too rough. The third fits S0 and A0 echoes to all recordings together. I checked it by hiding known shifts in signals that included the real unexplained part. For A0 it was at most 0.5 µs off from 150 kHz up, and 1.3 µs at 100 kHz. For S0 it was at most 2.3 µs off at 200 kHz, 1.5 µs at 250 kHz and 0.3 µs at 300 kHz. The results of all three methods are saved.
+
+### Does a little practice help? No, not in general
+
+Copies of the new version took 1,000 extra steps, 60% of them on the physics-simulated plates of two groups. They were then tested on the third group. The settings came from Test 4 and were the same for all groups. As a control, other copies took 1,000 extra steps on artificial plates only.
+
+Map score on the group the copy did **not** see, all recordings, 3 seeds:
+
+| Group not seen | No practice | Artificial plates only | After practice | Helps? |
+|---|---|---|---|---|
+| one-defect and two-defects | 0.69 | 0.68 to 0.70 | 0.53 to 0.62 | **No, worse** |
+| S1 and S1S3 | 0.35 | 0.34 to 0.40 | 0.06 to 0.07 | **No, much worse:** nothing is found any more |
+| S2 | 0.70 | 0.66 to 0.71 | 0.73 to 0.75 | A little, see below |
+
+- **The gain on S2 proves little.** It is small, it is gone with 10 recordings, and S2's defect is only 10 mm from a defect in two-defects, which was practiced on. The copy may just remember that place.
+- **The copies learned the practiced plates almost perfectly** (0.97 to 0.98, nearly all targets met; only S1S3's small defect was missed when S2 was held out). So the recordings hold enough information. Four or five plates are just far too few to learn a general rule from.
+- **Not everything got worse:** one-defect improved when it was held out (0.75 to 0.80-0.83, with fewer false alarms), but two-defects then lost one of its two defects, and sometimes both.
+- **The copies did not forget the artificial plates:** their score there dropped by at most 0.03.
+
+![Practice](results/plots/physics_practice.png)
+
+**What this means:** the new design carries over better than the old one to defects farther from the sender, but the artificial plates are not realistic enough. Practice needs many physics-simulated plates with defects at different places, also close to the PZTs and edges.
+
+**Skipped:** nothing. **GPU time:** 0.5 of 10 hours. Part B (connecting the adaptive AI) has not been started.
 
 ## Resources
 
@@ -507,6 +579,8 @@ Later work 2 (all runs, also stopped ones, are in `results/improve/gpu_ledger.js
 | Lowest free system RAM while my jobs ran | 1.7 GB | 1 GB |
 
 **One limit was broken:** four short memory tests of the accuracy model on 2026-12-23 (about 20 seconds each) left only about 0.2 GB of GPU memory free instead of 1 GB. Three of them ran out of memory, and my own check stopped the fourth. After that I made the batches smaller.
+
+Later work 3 (`results/physics/gpu_ledger.jsonl`): 0.5 of 10 GPU hours, 2.3 GB RAM, about 5.8 GB GPU memory, and at least 4.0 GB RAM and 1 GB GPU memory left free.
 
 ## Optional work
 

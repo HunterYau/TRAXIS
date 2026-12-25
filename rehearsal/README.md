@@ -76,6 +76,7 @@ $W rehearsal.plots
 | `feed.py` | lines up the healthy recording and calculates arrival times |
 | `imperfect.py` | the four imperfections, each with its own switch |
 | `improve_plots.py` | which defects are still missed, and the plots of later work 2 |
+| `physics.py` | later work 3: the new version on the 5 physics-simulated plates |
 | `MOVE_TO_MAIN.md` | what must move into the main training program before the real dataset |
 
 ## Swapping in the real dataset
@@ -135,6 +136,14 @@ bash rehearsal/when_free.sh rehearsal.improve_plots missed && bash rehearsal/whe
 ```
 
 The saved settings of every run are in `results/improve/train_*.json`.
+
+## The new version on physics-simulated plates (later work 3)
+
+```bash
+for s in plan show echoes lone matched practice summary tables plots; do bash rehearsal/when_free.sh rehearsal.physics $s; done     # about 35 minutes
+```
+
+`matched` is the echo-time test that counts. `echoes` and `lone` are the two earlier methods that were too rough. Per-plate results are in `results/physics/*.csv`, and those of the 60-plate final test are in `results/improve/final_per_plate.csv`.
 
 ## File names of Test 4
 

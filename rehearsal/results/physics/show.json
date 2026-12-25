@@ -1,0 +1,1722 @@
+{
+ "made": "2026-12-24 21:45:38",
+ "kind": "PHYSICS-SIMULATED PLATES, demonstration",
+ "versions": {
+  "old": {
+   "models": [
+    "m0",
+    "m1",
+    "m2"
+   ],
+   "with_noise": {
+    "one-defect": {
+     "all": {
+      "recordings": 70,
+      "tries": 10,
+      "score": 0.054926,
+      "smooth_score": 0.127793,
+      "found_share": 0.0,
+      "found_by_place": {},
+      "false_alarms": 0.8,
+      "dice": 0.0,
+      "centre_mm": null,
+      "diameter_percent": null,
+      "depth_error_mm": null,
+      "all_targets_met": 0.0
+     },
+     "20": {
+      "recordings": 20,
+      "tries": 10,
+      "score": 0.178579,
+      "smooth_score": 0.270274,
+      "found_share": 0.2,
+      "found_by_place": {
+       "300,150": 0.2
+      },
+      "false_alarms": 0.6,
+      "dice": 0.090786,
+      "centre_mm": 13.290117,
+      "diameter_percent": -37.306182,
+      "depth_error_mm": -0.227394,
+      "all_targets_met": 0.0
+     },
+     "10": {
+      "recordings": 10,
+      "tries": 10,
+      "score": 0.328489,
+      "smooth_score": 0.337851,
+      "found_share": 0.4,
+      "found_by_place": {
+       "300,150": 0.4
+      },
+      "false_alarms": 0.3,
+      "dice": 0.285113,
+      "centre_mm": 9.736109,
+      "diameter_percent": 9.536791,
+      "depth_error_mm": -0.258686,
+      "all_targets_met": 0.0
+     },
+     "5": {
+      "recordings": 5,
+      "tries": 10,
+      "score": 0.171825,
+      "smooth_score": 0.231405,
+      "found_share": 0.2,
+      "found_by_place": {
+       "300,150": 0.2
+      },
+      "false_alarms": 0.6,
+      "dice": 0.136368,
+      "centre_mm": 14.069307,
+      "diameter_percent": 16.439835,
+      "depth_error_mm": -0.352021,
+      "all_targets_met": 0.0
+     }
+    },
+    "two-defects": {
+     "all": {
+      "recordings": 70,
+      "tries": 10,
+      "score": 0.080567,
+      "smooth_score": 0.041915,
+      "found_share": 0.0,
+      "found_by_place": {},
+      "false_alarms": 0.0,
+      "dice": 0.0,
+      "centre_mm": null,
+      "diameter_percent": null,
+      "depth_error_mm": null,
+      "all_targets_met": 0.0
+     },
+     "20": {
+      "recordings": 20,
+      "tries": 10,
+      "score": 0.078657,
+      "smooth_score": 0.095553,
+      "found_share": 0.0,
+      "found_by_place": {},
+      "false_alarms": 0.2,
+      "dice": 0.005333,
+      "centre_mm": null,
+      "diameter_percent": null,
+      "depth_error_mm": null,
+      "all_targets_met": 0.0
+     },
+     "10": {
+      "recordings": 10,
+      "tries": 10,
+      "score": 0.132844,
+      "smooth_score": 0.110546,
+      "found_share": 0.1,
+      "found_by_place": {
+       "300,150": 0.2
+      },
+      "false_alarms": 0.4,
+      "dice": 0.083126,
+      "centre_mm": 11.416151,
+      "diameter_percent": -24.45957,
+      "depth_error_mm": -0.2072,
+      "all_targets_met": 0.0
+     },
+     "5": {
+      "recordings": 5,
+      "tries": 10,
+      "score": 0.071198,
+      "smooth_score": 0.066026,
+      "found_share": 0.0,
+      "found_by_place": {},
+      "false_alarms": 0.3,
+      "dice": 0.0,
+      "centre_mm": null,
+      "diameter_percent": null,
+      "depth_error_mm": null,
+      "all_targets_met": 0.0
+     }
+    },
+    "S1": {
+     "all": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.857758,
+      "smooth_score": 0.810094,
+      "found_share": 1.0,
+      "found_by_place": {
+       "100,60": 1.0
+      },
+      "false_alarms": 0.0,
+      "dice": 0.799033,
+      "centre_mm": 6.993625,
+      "diameter_percent": 2.00076,
+      "depth_error_mm": -0.066969,
+      "all_targets_met": 0.0
+     },
+     "20": {
+      "recordings": 20,
+      "tries": 10,
+      "score": 0.808081,
+      "smooth_score": 0.722925,
+      "found_share": 1.0,
+      "found_by_place": {
+       "100,60": 1.0
+      },
+      "false_alarms": 0.0,
+      "dice": 0.712969,
+      "centre_mm": 8.971016,
+      "diameter_percent": 1.270393,
+      "depth_error_mm": -0.071569,
+      "all_targets_met": 0.1
+     },
+     "10": {
+      "recordings": 10,
+      "tries": 10,
+      "score": 0.717111,
+      "smooth_score": 0.616569,
+      "found_share": 0.9,
+      "found_by_place": {
+       "100,60": 0.9
+      },
+      "false_alarms": 0.0,
+      "dice": 0.59954,
+      "centre_mm": 9.864734,
+      "diameter_percent": 3.252947,
+      "depth_error_mm": -0.076494,
+      "all_targets_met": 0.0
+     },
+     "5": {
+      "recordings": 5,
+      "tries": 10,
+      "score": 0.390304,
+      "smooth_score": 0.453097,
+      "found_share": 0.5,
+      "found_by_place": {
+       "100,60": 0.5
+      },
+      "false_alarms": 0.7,
+      "dice": 0.315278,
+      "centre_mm": 12.400058,
+      "diameter_percent": 0.504591,
+      "depth_error_mm": -0.070563,
+      "all_targets_met": 0.1
+     }
+    },
+    "S1S3": {
+     "all": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.524837,
+      "smooth_score": 0.557598,
+      "found_share": 0.5,
+      "found_by_place": {
+       "100,60": 1.0
+      },
+      "false_alarms": 0.0,
+      "dice": 0.672016,
+      "centre_mm": 9.166204,
+      "diameter_percent": 7.397449,
+      "depth_error_mm": -0.058637,
+      "all_targets_met": 0.0
+     },
+     "20": {
+      "recordings": 20,
+      "tries": 10,
+      "score": 0.4729,
+      "smooth_score": 0.511649,
+      "found_share": 0.45,
+      "found_by_place": {
+       "100,60": 0.9
+      },
+      "false_alarms": 0.1,
+      "dice": 0.586612,
+      "centre_mm": 9.868429,
+      "diameter_percent": 2.946766,
+      "depth_error_mm": -0.058384,
+      "all_targets_met": 0.0
+     },
+     "10": {
+      "recordings": 10,
+      "tries": 10,
+      "score": 0.479881,
+      "smooth_score": 0.499398,
+      "found_share": 0.45,
+      "found_by_place": {
+       "100,60": 0.9
+      },
+      "false_alarms": 0.1,
+      "dice": 0.615202,
+      "centre_mm": 6.928318,
+      "diameter_percent": 5.710144,
+      "depth_error_mm": -0.0633,
+      "all_targets_met": 0.0
+     },
+     "5": {
+      "recordings": 5,
+      "tries": 10,
+      "score": 0.343525,
+      "smooth_score": 0.421412,
+      "found_share": 0.35,
+      "found_by_place": {
+       "100,60": 0.7
+      },
+      "false_alarms": 0.3,
+      "dice": 0.401893,
+      "centre_mm": 14.344668,
+      "diameter_percent": 12.232866,
+      "depth_error_mm": -0.089088,
+      "all_targets_met": 0.0
+     }
+    },
+    "S2": {
+     "all": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.064111,
+      "smooth_score": 0.098173,
+      "found_share": 0.0,
+      "found_by_place": {},
+      "false_alarms": 0.4,
+      "dice": 0.0,
+      "centre_mm": null,
+      "diameter_percent": null,
+      "depth_error_mm": null,
+      "all_targets_met": 0.0
+     },
+     "20": {
+      "recordings": 20,
+      "tries": 10,
+      "score": 0.140858,
+      "smooth_score": 0.15636,
+      "found_share": 0.1,
+      "found_by_place": {
+       "170,300": 0.1
+      },
+      "false_alarms": 0.2,
+      "dice": 0.073077,
+      "centre_mm": 4.015833,
+      "diameter_percent": 22.706041,
+      "depth_error_mm": -0.150986,
+      "all_targets_met": 0.0
+     },
+     "10": {
+      "recordings": 10,
+      "tries": 10,
+      "score": 0.060075,
+      "smooth_score": 0.141963,
+      "found_share": 0.0,
+      "found_by_place": {},
+      "false_alarms": 0.6,
+      "dice": 0.0,
+      "centre_mm": null,
+      "diameter_percent": null,
+      "depth_error_mm": null,
+      "all_targets_met": 0.0
+     },
+     "5": {
+      "recordings": 5,
+      "tries": 10,
+      "score": 0.068486,
+      "smooth_score": 0.173248,
+      "found_share": 0.0,
+      "found_by_place": {},
+      "false_alarms": 0.5,
+      "dice": 0.02605,
+      "centre_mm": null,
+      "diameter_percent": null,
+      "depth_error_mm": null,
+      "all_targets_met": 0.0
+     }
+    }
+   },
+   "without_noise": {
+    "one-defect": {
+     "all": {
+      "recordings": 70,
+      "tries": 1,
+      "score": 0.044494,
+      "smooth_score": 0.120625,
+      "found_share": 0.0,
+      "found_by_place": {},
+      "false_alarms": 1.0,
+      "dice": 0.0,
+      "centre_mm": null,
+      "diameter_percent": null,
+      "depth_error_mm": null,
+      "all_targets_met": 0.0
+     }
+    },
+    "two-defects": {
+     "all": {
+      "recordings": 70,
+      "tries": 1,
+      "score": 0.080224,
+      "smooth_score": 0.037422,
+      "found_share": 0.0,
+      "found_by_place": {},
+      "false_alarms": 0.0,
+      "dice": 0.0,
+      "centre_mm": null,
+      "diameter_percent": null,
+      "depth_error_mm": null,
+      "all_targets_met": 0.0
+     }
+    },
+    "S1": {
+     "all": {
+      "recordings": 35,
+      "tries": 1,
+      "score": 0.862629,
+      "smooth_score": 0.815176,
+      "found_share": 1.0,
+      "found_by_place": {
+       "100,60": 1.0
+      },
+      "false_alarms": 0.0,
+      "dice": 0.802395,
+      "centre_mm": 6.778245,
+      "diameter_percent": 1.593183,
+      "depth_error_mm": -0.06468,
+      "all_targets_met": 0.0
+     }
+    },
+    "S1S3": {
+     "all": {
+      "recordings": 35,
+      "tries": 1,
+      "score": 0.52484,
+      "smooth_score": 0.557114,
+      "found_share": 0.5,
+      "found_by_place": {
+       "100,60": 1.0
+      },
+      "false_alarms": 0.0,
+      "dice": 0.673469,
+      "centre_mm": 9.462028,
+      "diameter_percent": 6.836347,
+      "depth_error_mm": -0.058742,
+      "all_targets_met": 0.0
+     }
+    },
+    "S2": {
+     "all": {
+      "recordings": 35,
+      "tries": 1,
+      "score": 0.080035,
+      "smooth_score": 0.066999,
+      "found_share": 0.0,
+      "found_by_place": {},
+      "false_alarms": 0.0,
+      "dice": 0.0,
+      "centre_mm": null,
+      "diameter_percent": null,
+      "depth_error_mm": null,
+      "all_targets_met": 0.0
+     }
+    }
+   },
+   "first_draw_all_recordings": {
+    "one-defect": {
+     "found": "0 of 1",
+     "false_alarms": 1,
+     "dice": 0.0,
+     "defects": [],
+     "targets_met": {
+      "found": false,
+      "no_false_alarms": false,
+      "centre": false,
+      "diameter": false,
+      "dice": false,
+      "depth": false
+     },
+     "all_met": false
+    },
+    "two-defects": {
+     "found": "0 of 2",
+     "false_alarms": 0,
+     "dice": 0.0,
+     "defects": [],
+     "targets_met": {
+      "found": false,
+      "no_false_alarms": true,
+      "centre": false,
+      "diameter": false,
+      "dice": false,
+      "depth": false
+     },
+     "all_met": false
+    },
+    "S1": {
+     "found": "1 of 1",
+     "false_alarms": 0,
+     "dice": 0.802395,
+     "defects": [
+      {
+       "true": [
+        100.0,
+        60.0,
+        40.0,
+        2.0
+       ],
+       "found": [
+        106.778493,
+        58.70864,
+        40.637273,
+        1.933209
+       ],
+       "centre_error_mm": 6.900404,
+       "diameter_error_percent": 1.593183,
+       "depth_error_mm": -0.066791
+      }
+     ],
+     "targets_met": {
+      "found": true,
+      "no_false_alarms": true,
+      "centre": false,
+      "diameter": true,
+      "dice": true,
+      "depth": true
+     },
+     "all_met": false
+    },
+    "S1S3": {
+     "found": "1 of 2",
+     "false_alarms": 0,
+     "dice": 0.680412,
+     "defects": [
+      {
+       "true": [
+        100.0,
+        60.0,
+        40.0,
+        2.0
+       ],
+       "found": [
+        107.67663,
+        56.173573,
+        42.277472,
+        1.94288
+       ],
+       "centre_error_mm": 8.577424,
+       "diameter_error_percent": 5.693679,
+       "depth_error_mm": -0.05712
+      }
+     ],
+     "targets_met": {
+      "found": false,
+      "no_false_alarms": true,
+      "centre": false,
+      "diameter": false,
+      "dice": false,
+      "depth": false
+     },
+     "all_met": false
+    },
+    "S2": {
+     "found": "0 of 1",
+     "false_alarms": 0,
+     "dice": 0.0,
+     "defects": [],
+     "targets_met": {
+      "found": false,
+      "no_false_alarms": true,
+      "centre": false,
+      "diameter": false,
+      "dice": false,
+      "depth": false
+     },
+     "all_met": false
+    }
+   }
+  },
+  "new": {
+   "models": [
+    "best_arrivals"
+   ],
+   "with_noise": {
+    "one-defect": {
+     "all": {
+      "recordings": 70,
+      "tries": 10,
+      "score": 0.746074,
+      "smooth_score": 0.724336,
+      "found_share": 1.0,
+      "found_by_place": {
+       "300,150": 1.0
+      },
+      "false_alarms": 1.1,
+      "dice": 0.790255,
+      "centre_mm": 3.694166,
+      "diameter_percent": -8.013882,
+      "depth_error_mm": -0.341768,
+      "all_targets_met": 0.0
+     },
+     "20": {
+      "recordings": 20,
+      "tries": 10,
+      "score": 0.671366,
+      "smooth_score": 0.645398,
+      "found_share": 1.0,
+      "found_by_place": {
+       "300,150": 1.0
+      },
+      "false_alarms": 1.2,
+      "dice": 0.607176,
+      "centre_mm": 8.779921,
+      "diameter_percent": -1.988411,
+      "depth_error_mm": -0.301549,
+      "all_targets_met": 0.0
+     },
+     "10": {
+      "recordings": 10,
+      "tries": 10,
+      "score": 0.548268,
+      "smooth_score": 0.540536,
+      "found_share": 0.8,
+      "found_by_place": {
+       "300,150": 0.8
+      },
+      "false_alarms": 1.8,
+      "dice": 0.48967,
+      "centre_mm": 8.280234,
+      "diameter_percent": -6.491528,
+      "depth_error_mm": -0.291417,
+      "all_targets_met": 0.0
+     },
+     "5": {
+      "recordings": 5,
+      "tries": 10,
+      "score": 0.365324,
+      "smooth_score": 0.402817,
+      "found_share": 0.5,
+      "found_by_place": {
+       "300,150": 0.5
+      },
+      "false_alarms": 0.9,
+      "dice": 0.345811,
+      "centre_mm": 12.403446,
+      "diameter_percent": -4.185497,
+      "depth_error_mm": -0.285304,
+      "all_targets_met": 0.0
+     }
+    },
+    "two-defects": {
+     "all": {
+      "recordings": 70,
+      "tries": 10,
+      "score": 0.63788,
+      "smooth_score": 0.446417,
+      "found_share": 1.0,
+      "found_by_place": {
+       "180,300": 1.0,
+       "300,150": 1.0
+      },
+      "false_alarms": 2.8,
+      "dice": 0.537654,
+      "centre_mm": 6.328723,
+      "diameter_percent": -31.02595,
+      "depth_error_mm": -0.21663,
+      "all_targets_met": 0.0
+     },
+     "20": {
+      "recordings": 20,
+      "tries": 10,
+      "score": 0.343671,
+      "smooth_score": 0.266476,
+      "found_share": 0.55,
+      "found_by_place": {
+       "180,300": 0.4,
+       "300,150": 0.7
+      },
+      "false_alarms": 2.6,
+      "dice": 0.284663,
+      "centre_mm": 9.483371,
+      "diameter_percent": -28.551247,
+      "depth_error_mm": -0.277624,
+      "all_targets_met": 0.0
+     },
+     "10": {
+      "recordings": 10,
+      "tries": 10,
+      "score": 0.220517,
+      "smooth_score": 0.223838,
+      "found_share": 0.3,
+      "found_by_place": {
+       "300,150": 0.4,
+       "180,300": 0.2
+      },
+      "false_alarms": 1.9,
+      "dice": 0.209461,
+      "centre_mm": 10.166415,
+      "diameter_percent": -5.059602,
+      "depth_error_mm": -0.347843,
+      "all_targets_met": 0.0
+     },
+     "5": {
+      "recordings": 5,
+      "tries": 10,
+      "score": 0.156837,
+      "smooth_score": 0.159857,
+      "found_share": 0.2,
+      "found_by_place": {
+       "300,150": 0.4
+      },
+      "false_alarms": 1.8,
+      "dice": 0.123911,
+      "centre_mm": 13.027186,
+      "diameter_percent": -0.757216,
+      "depth_error_mm": -0.265421,
+      "all_targets_met": 0.0
+     }
+    },
+    "S1": {
+     "all": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.496026,
+      "smooth_score": 0.278974,
+      "found_share": 0.9,
+      "found_by_place": {
+       "100,60": 0.9
+      },
+      "false_alarms": 0.4,
+      "dice": 0.262181,
+      "centre_mm": 20.263516,
+      "diameter_percent": -35.647241,
+      "depth_error_mm": -0.099583,
+      "all_targets_met": 0.0
+     },
+     "20": {
+      "recordings": 20,
+      "tries": 10,
+      "score": 0.450443,
+      "smooth_score": 0.261435,
+      "found_share": 0.8,
+      "found_by_place": {
+       "100,60": 0.8
+      },
+      "false_alarms": 1.1,
+      "dice": 0.228116,
+      "centre_mm": 19.31721,
+      "diameter_percent": -31.847817,
+      "depth_error_mm": -0.096188,
+      "all_targets_met": 0.0
+     },
+     "10": {
+      "recordings": 10,
+      "tries": 10,
+      "score": 0.602675,
+      "smooth_score": 0.471446,
+      "found_share": 0.9,
+      "found_by_place": {
+       "100,60": 0.9
+      },
+      "false_alarms": 0.7,
+      "dice": 0.431711,
+      "centre_mm": 14.046765,
+      "diameter_percent": -20.559787,
+      "depth_error_mm": -0.081633,
+      "all_targets_met": 0.0
+     },
+     "5": {
+      "recordings": 5,
+      "tries": 10,
+      "score": 0.513641,
+      "smooth_score": 0.497722,
+      "found_share": 0.7,
+      "found_by_place": {
+       "100,60": 0.7
+      },
+      "false_alarms": 0.8,
+      "dice": 0.388066,
+      "centre_mm": 13.143404,
+      "diameter_percent": -6.638921,
+      "depth_error_mm": -0.089212,
+      "all_targets_met": 0.0
+     }
+    },
+    "S1S3": {
+     "all": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.205781,
+      "smooth_score": 0.16813,
+      "found_share": 0.25,
+      "found_by_place": {
+       "100,60": 0.5
+      },
+      "false_alarms": 0.3,
+      "dice": 0.132924,
+      "centre_mm": 15.831233,
+      "diameter_percent": -56.565289,
+      "depth_error_mm": -0.097473,
+      "all_targets_met": 0.0
+     },
+     "20": {
+      "recordings": 20,
+      "tries": 10,
+      "score": 0.279731,
+      "smooth_score": 0.221603,
+      "found_share": 0.35,
+      "found_by_place": {
+       "100,60": 0.7
+      },
+      "false_alarms": 0.4,
+      "dice": 0.216006,
+      "centre_mm": 16.426453,
+      "diameter_percent": -35.894439,
+      "depth_error_mm": -0.088753,
+      "all_targets_met": 0.0
+     },
+     "10": {
+      "recordings": 10,
+      "tries": 10,
+      "score": 0.369801,
+      "smooth_score": 0.348192,
+      "found_share": 0.45,
+      "found_by_place": {
+       "100,60": 0.9
+      },
+      "false_alarms": 0.7,
+      "dice": 0.369209,
+      "centre_mm": 14.343981,
+      "diameter_percent": -17.448317,
+      "depth_error_mm": -0.084361,
+      "all_targets_met": 0.0
+     },
+     "5": {
+      "recordings": 5,
+      "tries": 10,
+      "score": 0.328089,
+      "smooth_score": 0.33277,
+      "found_share": 0.4,
+      "found_by_place": {
+       "100,60": 0.8
+      },
+      "false_alarms": 0.5,
+      "dice": 0.306657,
+      "centre_mm": 17.901235,
+      "diameter_percent": -8.752339,
+      "depth_error_mm": -0.107616,
+      "all_targets_met": 0.0
+     }
+    },
+    "S2": {
+     "all": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.703362,
+      "smooth_score": 0.756857,
+      "found_share": 0.9,
+      "found_by_place": {
+       "170,300": 0.9
+      },
+      "false_alarms": 0.8,
+      "dice": 0.615435,
+      "centre_mm": 2.571438,
+      "diameter_percent": 15.631502,
+      "depth_error_mm": -0.187388,
+      "all_targets_met": 0.0
+     },
+     "20": {
+      "recordings": 20,
+      "tries": 10,
+      "score": 0.603546,
+      "smooth_score": 0.618319,
+      "found_share": 0.9,
+      "found_by_place": {
+       "170,300": 0.9
+      },
+      "false_alarms": 0.6,
+      "dice": 0.416578,
+      "centre_mm": 6.884406,
+      "diameter_percent": 25.313809,
+      "depth_error_mm": -0.19944,
+      "all_targets_met": 0.0
+     },
+     "10": {
+      "recordings": 10,
+      "tries": 10,
+      "score": 0.244363,
+      "smooth_score": 0.311427,
+      "found_share": 0.4,
+      "found_by_place": {
+       "170,300": 0.4
+      },
+      "false_alarms": 1.3,
+      "dice": 0.130781,
+      "centre_mm": 9.85839,
+      "diameter_percent": 48.315164,
+      "depth_error_mm": -0.242548,
+      "all_targets_met": 0.0
+     },
+     "5": {
+      "recordings": 5,
+      "tries": 10,
+      "score": 0.215568,
+      "smooth_score": 0.319256,
+      "found_share": 0.4,
+      "found_by_place": {
+       "170,300": 0.4
+      },
+      "false_alarms": 1.2,
+      "dice": 0.116312,
+      "centre_mm": 13.456894,
+      "diameter_percent": 97.418562,
+      "depth_error_mm": -0.306409,
+      "all_targets_met": 0.0
+     }
+    }
+   },
+   "without_noise": {
+    "one-defect": {
+     "all": {
+      "recordings": 70,
+      "tries": 1,
+      "score": 0.756932,
+      "smooth_score": 0.737626,
+      "found_share": 1.0,
+      "found_by_place": {
+       "300,150": 1.0
+      },
+      "false_alarms": 1.0,
+      "dice": 0.822086,
+      "centre_mm": 3.627232,
+      "diameter_percent": -7.805689,
+      "depth_error_mm": -0.33676,
+      "all_targets_met": 0.0
+     }
+    },
+    "two-defects": {
+     "all": {
+      "recordings": 70,
+      "tries": 1,
+      "score": 0.632643,
+      "smooth_score": 0.450279,
+      "found_share": 1.0,
+      "found_by_place": {
+       "180,300": 1.0,
+       "300,150": 1.0
+      },
+      "false_alarms": 3.0,
+      "dice": 0.529617,
+      "centre_mm": 6.565371,
+      "diameter_percent": -31.697686,
+      "depth_error_mm": -0.214186,
+      "all_targets_met": 0.0
+     }
+    },
+    "S1": {
+     "all": {
+      "recordings": 35,
+      "tries": 1,
+      "score": 0.542679,
+      "smooth_score": 0.270279,
+      "found_share": 1.0,
+      "found_by_place": {
+       "100,60": 1.0
+      },
+      "false_alarms": 0.0,
+      "dice": 0.241379,
+      "centre_mm": 22.032892,
+      "diameter_percent": -35.74683,
+      "depth_error_mm": -0.09921,
+      "all_targets_met": 0.0
+     }
+    },
+    "S1S3": {
+     "all": {
+      "recordings": 35,
+      "tries": 1,
+      "score": 0.071075,
+      "smooth_score": 0.145436,
+      "found_share": 0.0,
+      "found_by_place": {},
+      "false_alarms": 1.0,
+      "dice": 0.111111,
+      "centre_mm": null,
+      "diameter_percent": null,
+      "depth_error_mm": null,
+      "all_targets_met": 0.0
+     }
+    },
+    "S2": {
+     "all": {
+      "recordings": 35,
+      "tries": 1,
+      "score": 0.837586,
+      "smooth_score": 0.886873,
+      "found_share": 1.0,
+      "found_by_place": {
+       "170,300": 1.0
+      },
+      "false_alarms": 0.0,
+      "dice": 0.823529,
+      "centre_mm": 1.380208,
+      "diameter_percent": 20.710688,
+      "depth_error_mm": -0.197719,
+      "all_targets_met": 0.0
+     }
+    }
+   },
+   "first_draw_all_recordings": {
+    "one-defect": {
+     "found": "1 of 1",
+     "false_alarms": 2,
+     "dice": 0.826347,
+     "defects": [
+      {
+       "true": [
+        300.0,
+        150.0,
+        40.0,
+        2.0
+       ],
+       "found": [
+        300.219392,
+        146.216824,
+        37.659671,
+        1.641318
+       ],
+       "centre_error_mm": 3.789532,
+       "diameter_error_percent": -5.850822,
+       "depth_error_mm": -0.358682
+      }
+     ],
+     "targets_met": {
+      "found": true,
+      "no_false_alarms": false,
+      "centre": false,
+      "diameter": true,
+      "dice": true,
+      "depth": false
+     },
+     "all_met": false
+    },
+    "two-defects": {
+     "found": "2 of 2",
+     "false_alarms": 2,
+     "dice": 0.586081,
+     "defects": [
+      {
+       "true": [
+        180.0,
+        300.0,
+        40.0,
+        2.0
+       ],
+       "found": [
+        177.734375,
+        293.866132,
+        26.811182,
+        1.740343
+       ],
+       "centre_error_mm": 6.538914,
+       "diameter_error_percent": -32.972046,
+       "depth_error_mm": -0.259657
+      },
+      {
+       "true": [
+        300.0,
+        150.0,
+        40.0,
+        2.0
+       ],
+       "found": [
+        298.737282,
+        144.213299,
+        28.903426,
+        1.835208
+       ],
+       "centre_error_mm": 5.922868,
+       "diameter_error_percent": -27.741435,
+       "depth_error_mm": -0.164792
+      }
+     ],
+     "targets_met": {
+      "found": true,
+      "no_false_alarms": false,
+      "centre": false,
+      "diameter": false,
+      "dice": false,
+      "depth": false
+     },
+     "all_met": false
+    },
+    "S1": {
+     "found": "1 of 1",
+     "false_alarms": 0,
+     "dice": 0.293103,
+     "defects": [
+      {
+       "true": [
+        100.0,
+        60.0,
+        40.0,
+        2.0
+       ],
+       "found": [
+        118.566176,
+        52.849265,
+        25.701268,
+        1.902228
+       ],
+       "centre_error_mm": 19.895626,
+       "diameter_error_percent": -35.74683,
+       "depth_error_mm": -0.097772
+      }
+     ],
+     "targets_met": {
+      "found": true,
+      "no_false_alarms": true,
+      "centre": false,
+      "diameter": false,
+      "dice": false,
+      "depth": true
+     },
+     "all_met": false
+    },
+    "S1S3": {
+     "found": "0 of 2",
+     "false_alarms": 1,
+     "dice": 0.093458,
+     "defects": [],
+     "targets_met": {
+      "found": false,
+      "no_false_alarms": false,
+      "centre": false,
+      "diameter": false,
+      "dice": false,
+      "depth": false
+     },
+     "all_met": false
+    },
+    "S2": {
+     "found": "0 of 1",
+     "false_alarms": 2,
+     "dice": 0.0,
+     "defects": [],
+     "targets_met": {
+      "found": false,
+      "no_false_alarms": false,
+      "centre": false,
+      "diameter": false,
+      "dice": false,
+      "depth": false
+     },
+     "all_met": false
+    }
+   },
+   "estimated_speed_change_percent_true_is_0": {
+    "one-defect": [
+     0.053064,
+     0.053518,
+     0.054004
+    ],
+    "two-defects": [
+     0.102576,
+     0.103147,
+     0.104031
+    ],
+    "S1": [
+     -0.036958,
+     -0.036546,
+     -0.035996
+    ],
+    "S1S3": [
+     -0.044775,
+     -0.044173,
+     -0.043981
+    ],
+    "S2": [
+     0.003336,
+     0.003529,
+     0.003828
+    ]
+   }
+  },
+  "new, lining up switched off": {
+   "models": [
+    "best_arrivals"
+   ],
+   "with_noise": {
+    "one-defect": {
+     "all": {
+      "recordings": 70,
+      "tries": 10,
+      "score": 0.740073,
+      "smooth_score": 0.743207,
+      "found_share": 1.0,
+      "found_by_place": {
+       "300,150": 1.0
+      },
+      "false_alarms": 1.2,
+      "dice": 0.791161,
+      "centre_mm": 3.53865,
+      "diameter_percent": -5.224926,
+      "depth_error_mm": -0.380922,
+      "all_targets_met": 0.0
+     },
+     "20": {
+      "recordings": 20,
+      "tries": 10,
+      "score": 0.670543,
+      "smooth_score": 0.646933,
+      "found_share": 1.0,
+      "found_by_place": {
+       "300,150": 1.0
+      },
+      "false_alarms": 1.2,
+      "dice": 0.611248,
+      "centre_mm": 8.671029,
+      "diameter_percent": -2.081145,
+      "depth_error_mm": -0.30451,
+      "all_targets_met": 0.0
+     },
+     "10": {
+      "recordings": 10,
+      "tries": 10,
+      "score": 0.588943,
+      "smooth_score": 0.543884,
+      "found_share": 0.9,
+      "found_by_place": {
+       "300,150": 0.9
+      },
+      "false_alarms": 1.7,
+      "dice": 0.485451,
+      "centre_mm": 9.818828,
+      "diameter_percent": -5.939906,
+      "depth_error_mm": -0.302643,
+      "all_targets_met": 0.0
+     },
+     "5": {
+      "recordings": 5,
+      "tries": 10,
+      "score": 0.444065,
+      "smooth_score": 0.405369,
+      "found_share": 0.7,
+      "found_by_place": {
+       "300,150": 0.7
+      },
+      "false_alarms": 1.2,
+      "dice": 0.349826,
+      "centre_mm": 12.227288,
+      "diameter_percent": -1.315057,
+      "depth_error_mm": -0.304743,
+      "all_targets_met": 0.0
+     }
+    },
+    "two-defects": {
+     "all": {
+      "recordings": 70,
+      "tries": 10,
+      "score": 0.632493,
+      "smooth_score": 0.48669,
+      "found_share": 1.0,
+      "found_by_place": {
+       "180,300": 1.0,
+       "300,150": 1.0
+      },
+      "false_alarms": 2.4,
+      "dice": 0.602232,
+      "centre_mm": 6.089705,
+      "diameter_percent": -25.983177,
+      "depth_error_mm": -0.331489,
+      "all_targets_met": 0.0
+     },
+     "20": {
+      "recordings": 20,
+      "tries": 10,
+      "score": 0.30327,
+      "smooth_score": 0.245794,
+      "found_share": 0.5,
+      "found_by_place": {
+       "300,150": 0.8,
+       "180,300": 0.2
+      },
+      "false_alarms": 2.6,
+      "dice": 0.241608,
+      "centre_mm": 10.437678,
+      "diameter_percent": -34.168265,
+      "depth_error_mm": -0.287572,
+      "all_targets_met": 0.0
+     },
+     "10": {
+      "recordings": 10,
+      "tries": 10,
+      "score": 0.21149,
+      "smooth_score": 0.228288,
+      "found_share": 0.25,
+      "found_by_place": {
+       "300,150": 0.4,
+       "180,300": 0.1
+      },
+      "false_alarms": 1.8,
+      "dice": 0.221171,
+      "centre_mm": 7.1226,
+      "diameter_percent": -4.238669,
+      "depth_error_mm": -0.290256,
+      "all_targets_met": 0.0
+     },
+     "5": {
+      "recordings": 5,
+      "tries": 10,
+      "score": 0.177313,
+      "smooth_score": 0.14952,
+      "found_share": 0.25,
+      "found_by_place": {
+       "300,150": 0.5
+      },
+      "false_alarms": 1.6,
+      "dice": 0.135539,
+      "centre_mm": 10.858622,
+      "diameter_percent": -15.010776,
+      "depth_error_mm": -0.298583,
+      "all_targets_met": 0.0
+     }
+    },
+    "S1": {
+     "all": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.586784,
+      "smooth_score": 0.352232,
+      "found_share": 1.0,
+      "found_by_place": {
+       "100,60": 1.0
+      },
+      "false_alarms": 0.0,
+      "dice": 0.328626,
+      "centre_mm": 20.144901,
+      "diameter_percent": -27.009467,
+      "depth_error_mm": -0.097611,
+      "all_targets_met": 0.0
+     },
+     "20": {
+      "recordings": 20,
+      "tries": 10,
+      "score": 0.464388,
+      "smooth_score": 0.277679,
+      "found_share": 0.8,
+      "found_by_place": {
+       "100,60": 0.8
+      },
+      "false_alarms": 0.8,
+      "dice": 0.240273,
+      "centre_mm": 19.19637,
+      "diameter_percent": -31.22456,
+      "depth_error_mm": -0.095213,
+      "all_targets_met": 0.0
+     },
+     "10": {
+      "recordings": 10,
+      "tries": 10,
+      "score": 0.597855,
+      "smooth_score": 0.476356,
+      "found_share": 0.9,
+      "found_by_place": {
+       "100,60": 0.9
+      },
+      "false_alarms": 0.8,
+      "dice": 0.431657,
+      "centre_mm": 14.182423,
+      "diameter_percent": -20.465818,
+      "depth_error_mm": -0.081914,
+      "all_targets_met": 0.0
+     },
+     "5": {
+      "recordings": 5,
+      "tries": 10,
+      "score": 0.524468,
+      "smooth_score": 0.510199,
+      "found_share": 0.7,
+      "found_by_place": {
+       "100,60": 0.7
+      },
+      "false_alarms": 0.8,
+      "dice": 0.407848,
+      "centre_mm": 11.949767,
+      "diameter_percent": -5.968929,
+      "depth_error_mm": -0.09113,
+      "all_targets_met": 0.0
+     }
+    },
+    "S1S3": {
+     "all": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.233969,
+      "smooth_score": 0.178343,
+      "found_share": 0.3,
+      "found_by_place": {
+       "100,60": 0.6
+      },
+      "false_alarms": 0.2,
+      "dice": 0.143483,
+      "centre_mm": 15.442527,
+      "diameter_percent": -56.055699,
+      "depth_error_mm": -0.102536,
+      "all_targets_met": 0.0
+     },
+     "20": {
+      "recordings": 20,
+      "tries": 10,
+      "score": 0.280714,
+      "smooth_score": 0.222454,
+      "found_share": 0.35,
+      "found_by_place": {
+       "100,60": 0.7
+      },
+      "false_alarms": 0.2,
+      "dice": 0.208673,
+      "centre_mm": 15.245905,
+      "diameter_percent": -39.010002,
+      "depth_error_mm": -0.089624,
+      "all_targets_met": 0.0
+     },
+     "10": {
+      "recordings": 10,
+      "tries": 10,
+      "score": 0.374499,
+      "smooth_score": 0.356557,
+      "found_share": 0.45,
+      "found_by_place": {
+       "100,60": 0.9
+      },
+      "false_alarms": 0.7,
+      "dice": 0.385207,
+      "centre_mm": 13.745329,
+      "diameter_percent": -18.530578,
+      "depth_error_mm": -0.084918,
+      "all_targets_met": 0.0
+     },
+     "5": {
+      "recordings": 5,
+      "tries": 10,
+      "score": 0.315845,
+      "smooth_score": 0.337983,
+      "found_share": 0.35,
+      "found_by_place": {
+       "100,60": 0.7
+      },
+      "false_alarms": 0.6,
+      "dice": 0.325406,
+      "centre_mm": 15.763779,
+      "diameter_percent": -1.689488,
+      "depth_error_mm": -0.104221,
+      "all_targets_met": 0.0
+     }
+    },
+    "S2": {
+     "all": {
+      "recordings": 35,
+      "tries": 10,
+      "score": 0.690559,
+      "smooth_score": 0.739726,
+      "found_share": 0.9,
+      "found_by_place": {
+       "170,300": 0.9
+      },
+      "false_alarms": 0.9,
+      "dice": 0.598918,
+      "centre_mm": 2.863607,
+      "diameter_percent": 12.759136,
+      "depth_error_mm": -0.189792,
+      "all_targets_met": 0.0
+     },
+     "20": {
+      "recordings": 20,
+      "tries": 10,
+      "score": 0.532696,
+      "smooth_score": 0.579602,
+      "found_share": 0.8,
+      "found_by_place": {
+       "170,300": 0.8
+      },
+      "false_alarms": 0.7,
+      "dice": 0.371524,
+      "centre_mm": 7.11527,
+      "diameter_percent": 31.682341,
+      "depth_error_mm": -0.216843,
+      "all_targets_met": 0.0
+     },
+     "10": {
+      "recordings": 10,
+      "tries": 10,
+      "score": 0.237413,
+      "smooth_score": 0.306627,
+      "found_share": 0.4,
+      "found_by_place": {
+       "170,300": 0.4
+      },
+      "false_alarms": 1.3,
+      "dice": 0.125401,
+      "centre_mm": 10.82363,
+      "diameter_percent": 51.705201,
+      "depth_error_mm": -0.247664,
+      "all_targets_met": 0.0
+     },
+     "5": {
+      "recordings": 5,
+      "tries": 10,
+      "score": 0.267886,
+      "smooth_score": 0.353152,
+      "found_share": 0.5,
+      "found_by_place": {
+       "170,300": 0.5
+      },
+      "false_alarms": 1.2,
+      "dice": 0.158119,
+      "centre_mm": 12.683657,
+      "diameter_percent": 93.466249,
+      "depth_error_mm": -0.304406,
+      "all_targets_met": 0.0
+     }
+    }
+   },
+   "without_noise": {
+    "one-defect": {
+     "all": {
+      "recordings": 70,
+      "tries": 1,
+      "score": 0.735757,
+      "smooth_score": 0.739435,
+      "found_share": 1.0,
+      "found_by_place": {
+       "300,150": 1.0
+      },
+      "false_alarms": 1.0,
+      "dice": 0.779661,
+      "centre_mm": 3.854403,
+      "diameter_percent": -5.208158,
+      "depth_error_mm": -0.387053,
+      "all_targets_met": 0.0
+     }
+    },
+    "two-defects": {
+     "all": {
+      "recordings": 70,
+      "tries": 1,
+      "score": 0.633115,
+      "smooth_score": 0.48308,
+      "found_share": 1.0,
+      "found_by_place": {
+       "180,300": 1.0,
+       "300,150": 1.0
+      },
+      "false_alarms": 2.0,
+      "dice": 0.608997,
+      "centre_mm": 6.571154,
+      "diameter_percent": -26.15329,
+      "depth_error_mm": -0.325315,
+      "all_targets_met": 0.0
+     }
+    },
+    "S1": {
+     "all": {
+      "recordings": 35,
+      "tries": 1,
+      "score": 0.584932,
+      "smooth_score": 0.333617,
+      "found_share": 1.0,
+      "found_by_place": {
+       "100,60": 1.0
+      },
+      "false_alarms": 0.0,
+      "dice": 0.325581,
+      "centre_mm": 20.833454,
+      "diameter_percent": -24.455295,
+      "depth_error_mm": -0.096233,
+      "all_targets_met": 0.0
+     }
+    },
+    "S1S3": {
+     "all": {
+      "recordings": 35,
+      "tries": 1,
+      "score": 0.073548,
+      "smooth_score": 0.144864,
+      "found_share": 0.0,
+      "found_by_place": {},
+      "false_alarms": 1.0,
+      "dice": 0.12844,
+      "centre_mm": null,
+      "diameter_percent": null,
+      "depth_error_mm": null,
+      "all_targets_met": 0.0
+     }
+    },
+    "S2": {
+     "all": {
+      "recordings": 35,
+      "tries": 1,
+      "score": 0.836832,
+      "smooth_score": 0.886628,
+      "found_share": 1.0,
+      "found_by_place": {
+       "170,300": 1.0
+      },
+      "false_alarms": 0.0,
+      "dice": 0.823529,
+      "centre_mm": 1.380208,
+      "diameter_percent": 20.710688,
+      "depth_error_mm": -0.201725,
+      "all_targets_met": 0.0
+     }
+    }
+   },
+   "first_draw_all_recordings": {
+    "one-defect": {
+     "found": "1 of 1",
+     "false_alarms": 2,
+     "dice": 0.717949,
+     "defects": [
+      {
+       "true": [
+        300.0,
+        150.0,
+        40.0,
+        2.0
+       ],
+       "found": [
+        301.015625,
+        146.380208,
+        38.172071,
+        1.60204
+       ],
+       "centre_error_mm": 3.759573,
+       "diameter_error_percent": -4.569822,
+       "depth_error_mm": -0.39796
+      }
+     ],
+     "targets_met": {
+      "found": true,
+      "no_false_alarms": false,
+      "centre": false,
+      "diameter": true,
+      "dice": false,
+      "depth": false
+     },
+     "all_met": false
+    },
+    "two-defects": {
+     "found": "2 of 2",
+     "false_alarms": 2,
+     "dice": 0.628763,
+     "defects": [
+      {
+       "true": [
+        180.0,
+        300.0,
+        40.0,
+        2.0
+       ],
+       "found": [
+        179.478237,
+        296.316964,
+        32.984439,
+        1.542169
+       ],
+       "centre_error_mm": 3.71981,
+       "diameter_error_percent": -17.538901,
+       "depth_error_mm": -0.457831
+      },
+      {
+       "true": [
+        300.0,
+        150.0,
+        40.0,
+        2.0
+       ],
+       "found": [
+        296.289062,
+        143.457031,
+        27.876939,
+        1.794699
+       ],
+       "centre_error_mm": 7.522067,
+       "diameter_error_percent": -30.307652,
+       "depth_error_mm": -0.205301
+      }
+     ],
+     "targets_met": {
+      "found": true,
+      "no_false_alarms": false,
+      "centre": false,
+      "diameter": false,
+      "dice": false,
+      "depth": false
+     },
+     "all_met": false
+    },
+    "S1": {
+     "found": "1 of 1",
+     "false_alarms": 0,
+     "dice": 0.336,
+     "defects": [
+      {
+       "true": [
+        100.0,
+        60.0,
+        40.0,
+        2.0
+       ],
+       "found": [
+        118.504724,
+        53.18859,
+        28.903426,
+        1.90371
+       ],
+       "centre_error_mm": 19.718522,
+       "diameter_error_percent": -27.741435,
+       "depth_error_mm": -0.09629
+      }
+     ],
+     "targets_met": {
+      "found": true,
+      "no_false_alarms": true,
+      "centre": false,
+      "diameter": false,
+      "dice": false,
+      "depth": true
+     },
+     "all_met": false
+    },
+    "S1S3": {
+     "found": "0 of 2",
+     "false_alarms": 1,
+     "dice": 0.111111,
+     "defects": [],
+     "targets_met": {
+      "found": false,
+      "no_false_alarms": false,
+      "centre": false,
+      "diameter": false,
+      "dice": false,
+      "depth": false
+     },
+     "all_met": false
+    },
+    "S2": {
+     "found": "0 of 1",
+     "false_alarms": 2,
+     "dice": 0.0,
+     "defects": [],
+     "targets_met": {
+      "found": false,
+      "no_false_alarms": false,
+      "centre": false,
+      "diameter": false,
+      "dice": false,
+      "depth": false
+     },
+     "all_met": false
+    }
+   }
+  }
+ },
+ "average_guess_score": {
+  "one-defect": 0.080785,
+  "two-defects": 0.08064,
+  "S1": 0.081297,
+  "S1S3": 0.081189,
+  "S2": 0.080255
+ }
+}
