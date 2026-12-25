@@ -186,7 +186,8 @@ def check(folder, settings, fast=False):
             if len(o) != n: note.append(f'{len(o)} of {n} recordings of its senders')
             if len(d):
                 go = np.min([np.maximum(far(q)[TX[o]], 0)+np.maximum(far(q)[RX[o]], 0) for q in d], 0)/1e3/5400.-10e-6; t = np.arange(T)*DT; early = np.sqrt((x[:, :T]**2*(t[None] < go[:, None])).sum(1)/np.maximum((x[:, :T]**2).sum(1), 1e-30))
-                if early.max() > .02: bad.append(f'{early.max():.1%} of a defect signal comes before the first possible moment')
+                # right labels of physics-simulated plates: at most 0.3%, wrong ones up to 80%; the artificial signal maker is not exact here
+                if early.max() > (.02 if S.info['label'].startswith('PHYSICS') else .5): bad.append(f'{early.max():.1%} of a defect signal comes before the first possible moment')
                 pos = {int(v): k for k, v in enumerate(o)}; both = [(k, pos[r]) for v, k in pos.items() for r in [int(OPT.reverse[v])] if r in pos and v < r]
                 if both: a, b = map(list, zip(*both)); e = float(np.median(np.sqrt(((x[a]-x[b])**2).sum(1)/np.maximum((x[a]**2).sum(1), 1e-30)))); rows.append(e); note += [f'forward and backward differ by {e:.0%}'] if e > .1 else []
             u = unit[FREQ[o]][:, None]; T_ = lambda v: torch.tensor(np.asarray(v[:, :T]*u, np.float32)); r = C(T_(h+x), T_(h), torch.tensor(o)); bad += tell(r, o)[:5]

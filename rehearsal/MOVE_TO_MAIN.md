@@ -1,8 +1,29 @@
 # What must move into the main training program before training on the real dataset
 
-Nothing on this list has been moved. The improved model was trained with the rehearsal's own code (`rehearsal/improve.py`, `feed.py`, `imperfect.py`). If you train with `reconstruction_ai/train.py` today, you get the old behavior, even with the new model settings.
+**Status: done.** Everything on this list is now in [`reconstruction_ai/large`](../reconstruction_ai/large). The commands are in its [guide](../reconstruction_ai/large/GUIDE.md). The table says where each point went; the original list follows below for the record.
+
+The old commands `reconstruction_ai/train.py` and `evaluate.py` still work for the old models. For the improved design they now stop with a pointer to the new commands, because they have no lining up and no arrival times.
+
+| Point | Now in `reconstruction_ai/large` |
+|---|---|
+| Line up the healthy recording | `prepare.py`: `LineUp`. New method that keeps 95-98% of the defect signal; the rehearsal's method is still there as `two_waves`. Also estimates a trigger offset. |
+| Arrival times, use of the measured speed change | `prepare.py`: `Prepare` |
+| Settings for the new design | `settings.json`, frozen by the trial |
+| Prediction and evaluation | `prepare.py`: `maps_of`; `score.py`: `judge` |
+| Link to the adaptive AI | `adaptive.py`: `Link`, `Scans` |
+| Training settings (section 2) | `fit.py` and `settings.json` |
+| Speed changes, wrong assumed speeds, noise, sensor strength and drift (section 3) | `examples.py`: `Effects` (group C and `every_example`). It changes finished recordings, so no new simulations are needed. |
+| PZT positions, glue, scope rounding (section 3) | `examples.py`, group C, off until the trial says that it helps. A position error is a small time shift, not a real move. |
+| Checks (section 4) | `large/tests/test_large.py`, `rehearsal/large_checks.py`, `rehearsal/large_options.py` |
+| Wave speeds per plate (section 5) | `store.py` saves them with every plate |
+
+Not done, because it needs real metal: the points marked **(metal)**.
 
 "Real dataset" here means the coming physics-simulated plates. Points marked **(metal)** matter only for experimental plates.
+
+---
+
+# The original list
 
 ## 1. Needed, or the improved model can't be trained or gives wrong maps
 

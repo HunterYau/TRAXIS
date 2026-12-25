@@ -23,6 +23,6 @@
               "senders": {"all": 0.4, "few": 0.2, "P1": 0.2, "P1P2": 0.2}, "turned_plates": true, "check_every": 1500, "checking_plates": 60, "plates_on_gpu": 400, "new_plates_per_step": 2, "seed": 0},
  "trial": {"steps": 6000, "checking_share": 0.25, "small_mm": 22, "shallow_mm": 1.0, "clearly_worse": 0.02, "useful": 0.005},
  "split": {"reconstruction_training": 0.70, "reconstruction_checking": 0.07, "adaptive_training": 0.13, "adaptive_checking": 0.04, "final_test": 0.06, "same_place_mm": 2.0},
- "adaptive": {"passes": 8, "noise_versions": 4, "hidden_healthy_scan": 0.1, "measurements": 30, "tested_random": 32, "tested_promising": 16,
+ "adaptive": {"passes": 8, "noise_versions": 4, "hidden_healthy_scan": 0.1, "measurements": 30, "tested_random": 32, "tested_promising": 16, "line_up_again_until": 8,
               "rule": {"look_mm": 250.0, "focus": 4.0, "novelty": 16.0, "novelty_power": 2.0}, "strengths": [0, 0.3, 0.5, 1]}
 }

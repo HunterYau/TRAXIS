@@ -8,7 +8,8 @@
 It only accepts plates that the reconstruction AI never saw, by name and by defect places.
 
 Speed: for one map with one more recording, the past recordings stay as they are. So every recording is read once, its share of the maps is kept, and thousands of
-"what if" maps are joined from these shares. Lining up uses the recordings that were already taken, because a future recording is not known yet."""
+"what if" maps are joined from these shares. They keep the lining up of the recordings that were already taken. Only while there are few recordings (settings: line_up_again_until)
+a new one also changes the lining up noticeably, so there every map is calculated completely."""
 import copy
 import json
 from pathlib import Path
@@ -117,9 +118,9 @@ class Scans:
         """OFFLINE, knows the truth: change of the smooth score of scan i for each option. A broken recording changes nothing."""
         score = lambda m: truth.score(truth.sums_of_maps(m['probability'], m['loss'])); now_ = score({q: v[i:i+1] for q, v in self.maps().items()})[0]; h = self.good[i]; good = [int(o) for o in options if not int(self.t.reason[self.at[i], int(o)])]; out = torch.full((len(options),), float(now_), device=self.t.link.d)
         if good:
-            rows = torch.full((len(good) if not h else 1,), i, device=self.t.link.d)
-            if h: _, _, (obs, _, _) = self.inputs(rows, [h+good], (self.line[0][i:i+1], self.line[1][i:i+1])); m = self.t.link.one_more(self.t.link.shares(obs), len(h))
-            else: _, _, (obs, _, _) = self.inputs(rows, [[o] for o in good]); m = draw_maps(self.t.link.models, obs)
+            again = len(h) < self.t.link.settings['adaptive']['line_up_again_until']; rows = torch.full((len(good) if again else 1,), i, device=self.t.link.d)
+            if not again: _, _, (obs, _, _) = self.inputs(rows, [h+good], (self.line[0][i:i+1], self.line[1][i:i+1])); m = self.t.link.one_more(self.t.link.shares(obs), len(h))
+            else: _, _, (obs, _, _) = self.inputs(rows, [h+[o] for o in good]); m = draw_maps(self.t.link.models, obs)
             out[torch.tensor([j for j, o in enumerate(options) if int(o) in set(good)], device=out.device)] = score(m).to(out.dtype)
         return out-now_, now_
 

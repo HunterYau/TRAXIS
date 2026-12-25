@@ -2,7 +2,8 @@
 
   python -B -m rehearsal.large_options examples     are the shares and sizes of groups C, D and E as asked?
   python -B -m rehearsal.large_options bad          bad-reading check: false alarms and what it finds
-  python -B -m rehearsal.large_options speed        time and GPU memory per training step"""
+  python -B -m rehearsal.large_options speed        time and GPU memory per training step
+  python -B -m rehearsal.large_options link         adaptive AI: do kept (cached) and normal maps match?"""
 import json
 import sys
 import time
@@ -69,4 +70,34 @@ def speed(steps=25):
     out.update(plates=len(S)); save_json(RESULTS/f'speed_{len(S)}_plates.json', out)
 
 
-if __name__ == '__main__': main({'examples': examples, 'bad': bad, 'speed': speed}[sys.argv[1]])
+def link(plates=6):
+    """With the rehearsal's trained arrival model. Three ways to get the map after one more recording: from kept shares, calculated normally with the same lining up, and calculated
+    normally with lining up estimated again including the new recording (that is what really happens after the measurement)."""
+    from reconstruction_ai.large.adaptive import Bench, Link, Scans
+    from reconstruction_ai.large.fit import save_model, start_map
+    from reconstruction_ai.large.prepare import draw_maps
+    from reconstruction_ai.large.score import smooth_truth
+    from .improve import load
+    from .large_checks import SCALE
+    path = SETS+'../link-check/best_arrivals_new_format.pt'; s = load_settings()
+    with Guard(s, 'check the adaptive link') as g:
+        S = Store(SETS+'made-up-300'); save_model(path, load(['best_arrivals'])[0][0], SCALE(), s, start_map([p['defects'] for p in S.plates[:100]]), dict(name='best_arrivals', training_groups=[], validation_groups=[], training_geometry_ids=[], validation_geometry_ids=[])); L = Link([path]); full = [i for i, p in enumerate(S.plates) if len(p['options']) == 280 and p['defects']][:plates]; P = Pool(S, full, plates); out = {}; rng = np.random.default_rng(0)
+        for case in ('normal', 'one broken recording'):
+            for healthy in (True, False):
+                B = Bench(L, P, range(plates), 'link', healthy); r = {}
+                if case != 'normal': o = torch.arange(0, 280, 9, device='cuda'); fx = Effects(s, P.unit); gen = torch.Generator('cuda').manual_seed(0); B.raw[0, o] = fx.broken(B.raw[0, o], torch.zeros_like(o), gen); B.reason = torch.stack([Check(s['bad_readings'], P.unit)(B.raw[i], B.base[i] if healthy else None, torch.arange(280, device='cuda')) for i in range(plates)])
+                for past in (1, 5, 10, 29):
+                    z = Scans(B, range(plates)); order = np.stack([rng.permutation(280) for _ in range(plates)]); [z.acquire(order[:, k]) for k in range(past)]; z.maps(); d, e, gain, t_fast, t_slow = [], [], [], 0., 0.
+                    for i in range(plates):
+                        o = [int(v) for v in order[i, past:past+16] if not int(B.reason[i, v])]; H = z.good[i]; at = torch.tensor([i], device='cuda'); truth = smooth_truth(B.defects[i]); torch.cuda.synchronize(); t = time.time(); a, now_ = z.what_if(i, o, truth); torch.cuda.synchronize(); t_fast += time.time()-t
+                        if H: _, _, (obs, _, _) = z.inputs(at, [H+o], (z.line[0][i:i+1], z.line[1][i:i+1])); fast = L.one_more(L.shares(obs), len(H))
+                        for j, q in enumerate(o):
+                            given = (z.line[0][i:i+1], z.line[1][i:i+1]) if H else None; _, _, (one, _, _) = z.inputs(at, [H+[q]], given); m = draw_maps(L.models, one); again = m
+                            if H: d.append(max(float((m[k][0]-fast[k][j]).abs().max()) for k in m)); _, _, (one, _, _) = z.inputs(at, [H+[q]]); again = draw_maps(L.models, one)
+                            e.append(float(truth.score(truth.sums_of_maps(again['probability'], again['loss']))[0]-now_)); gain.append(float(a[j]))
+                    r[past] = dict(kept_against_normal_largest_map_difference=max(d) if d else None, gain_median_size=float(np.median(np.abs(e))), gain_error_median=float(np.median(np.abs(np.array(e)-gain))), gain_correlation=float(np.corrcoef(e, gain)[0, 1])); g.check()
+                out[f"{case}, {'with' if healthy else 'without'} healthy scan"] = r; print(case, healthy, json.dumps(r), flush=True)
+    save_json(RESULTS/'check_adaptive_link.json', dict(kind='ARTIFICIAL - NOT REALISTIC', plates=plates, results=out))
+
+
+if __name__ == '__main__': main({'link': link, 'examples': examples, 'bad': bad, 'speed': speed}[sys.argv[1]])

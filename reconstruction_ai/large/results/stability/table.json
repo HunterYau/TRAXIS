@@ -1,0 +1,144 @@
+{
+ "kind": "ARTIFICIAL - NOT REALISTIC; far too short for good maps",
+ "rows": {
+  "nothing": {
+   "status": "completed",
+   "steps": 240,
+   "seconds": 61,
+   "ms_per_step": 254.166667,
+   "losses": [
+    1.533029,
+    1.392002,
+    1.332666
+   ],
+   "scores": [
+    0.080265,
+    0.080304,
+    0.080365
+   ],
+   "by_case": {
+    "normal": 0.080365
+   }
+  },
+  "A": {
+   "status": "completed",
+   "steps": 240,
+   "seconds": 62,
+   "ms_per_step": 258.333333,
+   "losses": [
+    1.562129,
+    1.388192,
+    1.303128
+   ],
+   "scores": [
+    0.080275,
+    0.08023,
+    0.080453
+   ],
+   "by_case": {
+    "normal": 0.080453
+   }
+  },
+  "B": {
+   "status": "completed",
+   "steps": 240,
+   "seconds": 69,
+   "ms_per_step": 287.5,
+   "losses": [
+    1.554881,
+    1.400753,
+    1.324962
+   ],
+   "scores": [
+    0.080305,
+    0.080259,
+    0.080814
+   ],
+   "by_case": {
+    "normal": 0.080814
+   }
+  },
+  "C": {
+   "status": "completed",
+   "steps": 240,
+   "seconds": 85,
+   "ms_per_step": 354.166667,
+   "losses": [
+    1.545261,
+    1.395182,
+    1.330301
+   ],
+   "scores": [
+    0.080248,
+    0.080291,
+    0.080511
+   ],
+   "by_case": {
+    "normal": 0.08051,
+    "real life": 0.080511
+   }
+  },
+  "D": {
+   "status": "completed",
+   "steps": 240,
+   "seconds": 84,
+   "ms_per_step": 350.0,
+   "losses": [
+    1.559055,
+    1.404163,
+    1.331585
+   ],
+   "scores": [
+    0.080189,
+    0.080184,
+    0.080262
+   ],
+   "by_case": {
+    "normal": 0.080276,
+    "one broken recording": 0.080264,
+    "one missing PZT": 0.080247
+   }
+  },
+  "E": {
+   "status": "completed",
+   "steps": 240,
+   "seconds": 60,
+   "ms_per_step": 250.0,
+   "losses": [
+    1.550731,
+    1.385604,
+    1.320321
+   ],
+   "scores": [
+    0.080258,
+    0.080312,
+    0.080467
+   ],
+   "by_case": {
+    "normal": 0.080467
+   }
+  },
+  "ABCDE": {
+   "status": "completed",
+   "steps": 240,
+   "seconds": 86,
+   "ms_per_step": 358.333333,
+   "losses": [
+    1.545923,
+    1.390915,
+    1.337927
+   ],
+   "scores": [
+    0.080254,
+    0.080263,
+    0.080352
+   ],
+   "by_case": {
+    "normal": 0.080367,
+    "real life": 0.080355,
+    "one broken recording": 0.080358,
+    "one missing PZT": 0.080326
+   }
+  }
+ }
+}
