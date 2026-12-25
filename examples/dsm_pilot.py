@@ -34,13 +34,22 @@ def _one(name):
 
 
 def everything(workers=4):
-    ram.wait(PLATE_GB, 'pilot'); w = ram.workers(PLATE_GB, int(workers)); print(f'{w} workers (asked {workers}), free {ram.free_gb():.2f} GB', flush=True); t = time.time(); R = []; low = 99.
-    with mp.get_context('spawn').Pool(w, _init) as P:
-        A = [P.apply_async(_one, (n,)) for n in ORDER]; left = list(A)
-        while left:
-            low = min(low, ram.free_gb()); time.sleep(.5)
-            for a in [a for a in left if a.ready()]: left.remove(a); r = a.get(); R.append(r); print(r['plate'], 'ACCEPTED' if r['accepted'] else 'REJECTED', r['problems'], f'{r["wall_s"]:.0f} s, {r["cpu_s"]:.0f} CPU-s, {r["peak_ram_gb"]} GB, bounces {r.get("bounces")}, walls {r.get("walls")}', r.get('checks'), flush=True)
-    out = dict(workers=w, asked=int(workers), wall_s=time.time()-t, cpu_s=sum(r['cpu_s'] for r in R), lowest_free_ram_gb=low, plates=R); dj.dump('G3_pilot.json', out); print(f'{len(R)} plates in {out["wall_s"]:.0f} s with {w} workers, {out["cpu_s"]:.0f} CPU-s, lowest free RAM {low:.2f} GB', flush=True)
+    """As many workers as the 3 GB rule allows. If less than 3 GB is free for 3 s, the own workers are ended and the unfinished plates start again later."""
+    from concurrent.futures import ProcessPoolExecutor
+    from concurrent.futures.process import BrokenProcessPool
+
+    from examples import dsm_table_build as tb
+    tb.watch(); t = time.time(); R = {}; low = 99.; W = []; again = 0
+    while len(R) < len(ORDER):
+        ram.wait(PLATE_GB, 'pilot'); w = ram.workers(PLATE_GB, int(workers)); W.append(w); print(f'{time.strftime("%H:%M:%S")} {w} workers (asked {workers}), free {ram.free_gb():.2f} GB', flush=True)
+        try:
+            with ProcessPoolExecutor(w, mp_context=mp.get_context('spawn'), initializer=_init) as P:
+                left = {P.submit(_one, n): n for n in ORDER if n not in R}
+                while left:
+                    low = min(low, ram.free_gb()); time.sleep(.5)
+                    for a in [a for a in left if a.done()]: r = a.result(); left.pop(a); R[r['plate']] = r; print(r['plate'], 'ACCEPTED' if r['accepted'] else 'REJECTED', r['problems'], f'{r["wall_s"]:.0f} s, {r["cpu_s"]:.0f} CPU-s, {r["peak_ram_gb"]} GB, bounces {r.get("bounces")}, walls {r.get("walls")}', r.get('checks'), flush=True)
+        except BrokenProcessPool: again += 1; print('workers ended for memory; unfinished plates start again', flush=True); time.sleep(10)
+    out = dict(workers=W, asked=int(workers), restarts=again, wall_s=time.time()-t, cpu_s=sum(r['cpu_s'] for r in R.values()), lowest_free_ram_gb=low, plates=[R[n] for n in ORDER]); dj.dump('G3_pilot.json', out); print(f'{len(R)} plates in {out["wall_s"]:.0f} s with {W} workers, {out["cpu_s"]:.0f} CPU-s, lowest free RAM {low:.2f} GB', flush=True)
 
 
 def _diff(a, b, dt):
