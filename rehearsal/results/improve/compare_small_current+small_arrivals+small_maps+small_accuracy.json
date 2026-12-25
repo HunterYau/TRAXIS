@@ -1,0 +1,63 @@
+{
+ "rule": "Which design is best on validation plates? Rule, fixed before the results: highest map score. Designs whose paired 95% interval against the best one includes 0\n    are \"about equally good\"; among them the one with most defects found within 3 mm wins.",
+ "best_score": "small_arrivals",
+ "defects_found_by_all": 88,
+ "designs": {
+  "small_current": {
+   "score": 0.287388,
+   "minus_best": {
+    "difference": -0.2946,
+    "low": -0.3204,
+    "high": -0.2709,
+    "t_low": -0.3208,
+    "t_high": -0.2684,
+    "plates": 36,
+    "plates_better": 0
+   },
+   "found_share": 0.25968,
+   "found_within_3_mm": 0.014731,
+   "median_centre_error_mm": 10.531526,
+   "median_centre_error_same_defects_mm": 7.596146
+  },
+  "small_arrivals": {
+   "score": 0.582003,
+   "minus_best": null,
+   "found_share": 0.613215,
+   "found_within_3_mm": 0.30766,
+   "median_centre_error_mm": 2.99019,
+   "median_centre_error_same_defects_mm": 1.837722
+  },
+  "small_maps": {
+   "score": 0.3037,
+   "minus_best": {
+    "difference": -0.2783,
+    "low": -0.3036,
+    "high": -0.2535,
+    "t_low": -0.3044,
+    "t_high": -0.2522,
+    "plates": 36,
+    "plates_better": 0
+   },
+   "found_share": 0.285774,
+   "found_within_3_mm": 0.017256,
+   "median_centre_error_mm": 10.895237,
+   "median_centre_error_same_defects_mm": 6.145045
+  },
+  "small_accuracy": {
+   "score": 0.114974,
+   "minus_best": {
+    "difference": -0.467,
+    "low": -0.505,
+    "high": -0.4302,
+    "t_low": -0.5063,
+    "t_high": -0.4277,
+    "plates": 36,
+    "plates_better": 0
+   },
+   "found_share": 0.073232,
+   "found_within_3_mm": 0.004209,
+   "median_centre_error_mm": 15.43592,
+   "median_centre_error_same_defects_mm": 15.047814
+  }
+ }
+}

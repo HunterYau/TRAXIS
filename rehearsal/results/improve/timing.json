@@ -1,0 +1,60 @@
+{
+ "small_current": {
+  "list of 256 numbers | 1 echo": {
+   "median_error_us": 7.263317,
+   "worst_tenth_us": 47.644531,
+   "median_error_as_path_mm": 21.789951
+  },
+  "list of 256 numbers | 2 echoes": {
+   "median_error_us": 8.464165,
+   "worst_tenth_us": 44.960659,
+   "median_error_as_path_mm": 25.392494
+  }
+ },
+ "small_arrivals": {
+  "list of 256 numbers | 1 echo": {
+   "median_error_us": 5.987717,
+   "worst_tenth_us": 46.68108,
+   "median_error_as_path_mm": 17.96315
+  },
+  "list of 256 numbers | 2 echoes": {
+   "median_error_us": 7.958344,
+   "worst_tenth_us": 45.971218,
+   "median_error_as_path_mm": 23.875031
+  },
+  "time steps used for the lookup | 1 echo": {
+   "median_error_us": 1.434509,
+   "worst_tenth_us": 18.412518,
+   "median_error_as_path_mm": 4.303528
+  },
+  "time steps used for the lookup | 2 echoes": {
+   "median_error_us": 2.061729,
+   "worst_tenth_us": 25.334761,
+   "median_error_as_path_mm": 6.185188
+  }
+ },
+ "small_maps": {
+  "list of 256 numbers | 1 echo": {
+   "median_error_us": 4.853592,
+   "worst_tenth_us": 47.209881,
+   "median_error_as_path_mm": 14.560776
+  },
+  "list of 256 numbers | 2 echoes": {
+   "median_error_us": 8.039978,
+   "worst_tenth_us": 47.379787,
+   "median_error_as_path_mm": 24.119934
+  }
+ },
+ "small_accuracy": {
+  "64 time steps | 1 echo": {
+   "median_error_us": 51.875351,
+   "worst_tenth_us": 98.933342,
+   "median_error_as_path_mm": 155.626053
+  },
+  "64 time steps | 2 echoes": {
+   "median_error_us": 36.128365,
+   "worst_tenth_us": 80.088165,
+   "median_error_as_path_mm": 108.385094
+  }
+ }
+}
