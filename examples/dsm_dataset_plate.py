@@ -14,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
-from examples import dsm_causal_band5 as c5, dsm_dataset_json as dj, dsm_fits_quick as fq, dsm_fits_thin as ft, dsm_plate_fast as pf, dsm_plate_lean as pl, dsm_plate_run as pr, dsm_stage6 as s6, dsm_wall_lean as wl, dsm_wall_matrix as wm
+from examples import dsm_causal_band5 as c5, dsm_dataset_json as dj, dsm_fits_quick as fq, dsm_fits_thin as ft, dsm_plate_fast as pf, dsm_plate_lean as pl, dsm_plate_run as pr, dsm_stage6 as s6, dsm_symmetry as sy, dsm_wall_lean as wl, dsm_wall_matrix as wm
 
 OUT = Path('outputs/dsm/dataset'); NODES, DROP, FMAX = 160, 3e-3, 440e3; KEEP = 54; L_MM = 500.; RPZT = 3.5; C_S0 = 5400.; PRE = 5e-3; T_END = 400e-6
 SIZES = tuple((D, d) for D in (20, 30, 40) for d in (.75, 1.5, 2.)); RIM_EDGE, RIM_PZT, RIM_RIM = 40., 40., 20.; ALL = pl.ALL; WALL_A = .020          # all walls are stored at the 40 mm order limits
@@ -59,8 +59,9 @@ class Healthy:
 class Bench:
     """Everything that is shared by the plates of one process."""
 
-    def __init__(self, store=None):
+    def __init__(self, store=None, fits=None):
         from examples import dsm_assemble as da
+        self.fit_dir = Path(fits or OUT/'fits')
         self.mat = pf.Material(); self.runs = {s: da.load_run(ft.BIG/f'thin_{s}') for s in ('P1', 'P2')}; self.healthy = Healthy(self.runs); self.CW = pr.cw_table(self.mat.f, self.healthy.dt); self.store = Path(store or OUT/'walls40'); self.maps = None
         self.limits = wall_limits(self.mat)
 
@@ -71,7 +72,7 @@ class Bench:
 
     def fits(self, c, clock, No=None):
         """{(m, charge): (nb, 2, NMAX+1, 2, 3)} of one position, 8 PZTs; stored, reusable for any recess there. No: orders read (default all)."""
-        c = ft.check_centre(c); p = OUT/f'fits/x{c[0]:g}_y{c[1]:g}.npy'; keys = [(m, q) for m in ALL for q in (False, True)]
+        c = ft.check_centre(c); p = self.fit_dir/f'x{c[0]:g}_y{c[1]:g}.npy'; keys = [(m, q) for m in ALL for q in (False, True)]
         if not p.exists():
             if self.maps is None: self.maps = {s: ft.Map(s) for s in ('P1', 'P2')}; self.tab = ft.Tables(); self.E = {s: fq.kernels(self.runs[s], ft.F, self.maps[s].shape[1]) for s in self.maps}
             Y = None; clock('fits: set-up'); ph = ft.phase(c)
@@ -85,9 +86,16 @@ class Bench:
         C = np.load(p) if No is None else np.array(np.load(p, mmap_mode='r')[:, :, :, :No]); clock('fits: load'); return dict(zip(keys, C))
 
     def wall(self, P, s, r, info):
-        self.order_limits(max(P[s]['diameter'], P[r]['diameter'])); x, y = ((P[q]['x'], P[q]['y']) for q in (s, r)); p = wall_path(self.store, x, y, self.limits); info[f'{s}-{r}'] = 'stored' if p.exists() else 'built'
+        self.order_limits(max(P[s]['diameter'], P[r]['diameter'])); j, x, y = wall_class(*((P[q]['x'], P[q]['y']) for q in (s, r))); p = wall_path(self.store, x, y, self.limits); info[f'{s}-{r}'] = ('stored' if p.exists() else 'built')+(f', image {j}' if j else '')
         if not p.exists(): build_wall(self.mat, self.limits, p, x, y)
-        return wm.WallM.load(p)
+        W = wm.WallM.load(p); return sy.wall_image(W, j) if j else W
+
+
+def wall_class(x, y):
+    """(j, x0, y0): the wall x -> y is the image g_j of the stored wall x0 -> y0. One stored wall per symmetry class: x0 lies between P1, P2 and the plate centre."""
+    c = []
+    for i in range(8): u, v = (tuple(float(q) for q in s6.g_apply(i, p)) for p in (x, y)); c.append((not u[1] <= u[0] <= L_MM/2, v, u, i))
+    _, v, u, _ = min(c); j = next(i for i in range(8) if np.allclose(s6.g_apply(i, u), x) and np.allclose(s6.g_apply(i, v), y)); return j, u, v
 
 
 def wall_limits(mat): return pf.mask(mat.k, WALL_A, np.full(len(mat.k), pf.NM-1))[1]

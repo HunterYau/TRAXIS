@@ -2370,7 +2370,7 @@ before the first possible arrival (limit 0.5 %), in 1-3 of 392 signals. The limi
 | Z | 0.66 / 0.28 % | diameter 59 % | 213 |
 
 Only S3's depth wrong in S1+S3 (reported only): 38 %, ratio 17. **S1 and S1+S3 count only under amendment H1a: the generator refused these true plates.**
-**H2: PASS**, 5 of 5 copies, worst difference 0.0034 % (limit 0.5 %); labels and numbering correct; without renumbering the difference is 530 % or more (`H2_copies.json`).
+**H2: PASS**, 5 of 5 copies, worst difference 0.0034 % (limit 0.5 %); labels and numbering correct; without renumbering the difference is 529 % or more (`H2_copies.json`).
 **H3: the blind arrival check FAILS on 4 of 6 direct runs** (B from P1, S1, S1+S3, Z; `H3_blind_on_direct.json`) and is **retired as unreliable**, by the rule. Direct and generated signals behave alike in it.
 Its failures in the pilot stay on record. Control: 7 pairs for each B run, 3 otherwise (the registration said 14 for B; the two transmitters were judged separately).
 **Mirrored walls** (`dsm_symmetry.wall_image`, not yet used by the generator): 20 pairs against independently built walls: 18 within 3e-6, 2 at 1.3e-3 and 1.6e-3. The first version had the sign of the wrong wave type.
@@ -2389,3 +2389,11 @@ Done: items 1, 2, 3 of the user's list, and item 4 (40 mm walls in the generator
 5. Item 6: final plan and time. Draft: `python -m examples.dsm_first500 plan` -> `F500_plan.json` (plan only). Walls and fits need about 60 GB: use E:, C: had 13.7 GB free.
    Measured: 21 walls in 1201 s with 8 workers (391 CPU-s each; about 230 alone), 17 fits in 141 s with 3 workers, 31 plates in 583 s with 1-3 workers.
 6. Science log: add H0-H3. Not done yet. The full dataset and the first 500 are not started.
+
+### Early signal at S1: the wrap-round explanation is WRONG (2026-12-25)
+The blip sits at 20-60 us and comes almost only from bounce 1. With the input of bounce 1 passed through the time window (`dsm_first_bounce_window`, diagnosis only), S1 keeps 0.614 % (was 0.616 %) and the same 3 signals
+over the limit; B is unchanged too. So late waves wrapping round are not the cause. Cleaning the fits in time was tried as well; that test is invalid (high orders blow up). The cause stays open. Method and limit are unchanged.
+
+### H4. Mirrored and rotated walls in the generator (registered before the run)
+The generator now stores one wall per symmetry class (first centre between P1, P2 and the plate centre) and mirrors or rotates it (`wall_class`, `wall_image`). Test: B, B_swapped, Z, Z_op4, S2, S2_mirrored, S1S3_swapped,
+S1S3_op5 against their label-test signals, whose walls were built at their own positions. **Pass:** worst difference <= 0.1 % in all 392 signals, 0-400 us, for every plate. If it fails, walls are built at every position.
