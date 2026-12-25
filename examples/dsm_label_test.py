@@ -37,8 +37,22 @@ def run():
     dj.dump('H1_plates.json', dict(timing=T, not_accepted=bad, plates={n: r.get('result') for n, r in out.items()})); print(json.dumps(T, indent=1, default=float)); print('not accepted', bad)
 
 
+def _refused(n):
+    B = dp.Bench(); r = dp.make(B, n, plates()[n], OUT/'refused', save=False, rim_pzt=39.5); Y = {k: v.astype(np.float32) for k, v in r['signals'].items()}
+    dp.write(OUT/f'refused/{n}.npz', n, r['defects'], dict(signals=Y, J=r['bounces']), B.healthy.dt, dict(REFUSED=r['problems'])); return n, r['problems']
+
+
+def refused():
+    """Amendment H1a: signals of the plates that the generator refuses, for the label test only (folder `refused`, marked in the file)."""
+    import multiprocessing as mp
+    from examples import dsm_ram as ram
+    N = [n for n in plates() if not (OUT/f'{n}.npz').exists()]; w = max(1, ram.workers(1.45, 3)); print(len(N), 'plates', w, 'workers', flush=True)
+    with mp.get_context('spawn').Pool(w, maxtasksperchild=1) as P: [print(*r, flush=True) for r in P.imap_unordered(_refused, N, chunksize=1)]
+    print('refused done')
+
+
 def load(n):
-    f = np.load(OUT/f'{n}.npz'); return {(a, r, fc): f['y'][i, j].astype(float) for i, (a, r) in enumerate(zip(f['transmitter'].tolist(), f['receiver'].tolist())) for j, fc in enumerate(f['burst_hz'].tolist())}, json.loads(str(f['meta']))
+    p = OUT/f'{n}.npz'; f = np.load(p if p.exists() else OUT/f'refused/{n}.npz'); return {(a, r, fc): f['y'][i, j].astype(float) for i, (a, r) in enumerate(zip(f['transmitter'].tolist(), f['receiver'].tolist())) for j, fc in enumerate(f['burst_hz'].tolist())}, json.loads(str(f['meta']))
 
 
 def direct(c, tx):
@@ -61,15 +75,15 @@ def judge():
         for w in WRONG: Y, m = load(f'{c}_{w}'); assert m['defects'] == plates()[f'{c}_{w}']; v[w] = verdict(Y, c, tx, D, dt, w)
         if c == 'S1S3': v['depthS3 (report only)'] = verdict(load('S1S3_depthS3')[0], c, tx, D, dt, 'depthS3')
         t = v['true']; r = dict(true_training=t['training_grade'], wrong={w: dict(training=x['training_grade'], median_ratio=x['median_envelope']/t['median_envelope'], clearly_worse=bool(not x['training_grade'] and x['median_envelope'] >= 3*t['median_envelope'])) for w, x in v.items() if w != 'true'})
-        r['passed'] = bool(r['true_training'] and all(x['clearly_worse'] for w, x in r['wrong'].items() if 'report' not in w)); out[f'{c} from {tx}'] = dict(verdicts=v, **r)
+        r['refused_by_generator'] = [n for n in (c, *(f'{c}_{w}' for w in WRONG)) if not (OUT/f'{n}.npz').exists()]; r['passed'] = bool(r['true_training'] and all(x['clearly_worse'] for w, x in r['wrong'].items() if 'report' not in w)); out[f'{c} from {tx}'] = dict(verdicts=v, **r)
         print(f'{c} from {tx}', 'PASS' if r['passed'] else 'FAIL', f"| true: worst {t['worst_envelope']:.2%} median {t['median_envelope']:.2%} phase {t['worst_phase']:.4f} training {t['training_grade']} 1% {t['one_percent_test']} |", {w: (f"{v[w]['median_envelope']:.0%}", f"x{x['median_ratio']:.0f}", x['clearly_worse']) for w, x in r['wrong'].items()}, flush=True)
-    dj.dump('H1_labels.json', dict(commit=dp.git('rev-parse', 'HEAD'), cases=out, passed=all(x['passed'] for x in out.values()))); print('H1', 'PASS' if all(x['passed'] for x in out.values()) else 'FAIL')
+    dj.dump('H1_labels.json', dict(commit=dp.git('rev-parse', 'HEAD'), cases=out, passed_all_comparisons=all(x['passed'] for x in out.values()), true_plate_refused=[c for c, x in out.items() if c.split()[0] in x['refused_by_generator']])); print('H1 all comparisons', 'PASS' if all(x['passed'] for x in out.values()) else 'FAIL', '| true plate refused by the generator:', [c for c, x in out.items() if c.split()[0] in x['refused_by_generator']])
 
 
 def copies():
     out = {}; t = np.load(OUT/'B.npz')['t']; W = t <= dp.T_END; e = lambda a, b: max(float(np.linalg.norm((a[k]-b[k])[W])/np.linalg.norm(b[k][W])) for k in b)
     for c, j in COPIES:
-        n = f'{c}_op{j}'; p = sy.copy_file(OUT/f'{c}.npz', OUT/f'{c}_copy{j}.npz', j); Y, m = load(p.stem); G, g = load(n); X, _ = load(c); worst = e(Y, G); med = float(np.median([np.linalg.norm((Y[k]-G[k])[W])/np.linalg.norm(G[k][W]) for k in G]))
+        n = f'{c}_op{j}'; src = OUT/f'{c}.npz'; p = sy.copy_file(src if src.exists() else OUT/f'refused/{c}.npz', OUT/f'{c}_copy{j}.npz', j); Y, m = load(p.stem); G, g = load(n); X, _ = load(c); worst = e(Y, G); med = float(np.median([np.linalg.norm((Y[k]-G[k])[W])/np.linalg.norm(G[k][W]) for k in G]))
         out[n] = dict(worst=worst, median=med, labels_equal=m['defects'] == g['defects'] == sy.defects(TRUE[c], j), keys_equal=set(Y) == set(G) and len(Y) == 392, control_sensors_not_renumbered=e(X, G)); r = out[n]
         r['passed'] = bool(worst <= 5e-3 and r['labels_equal'] and r['keys_equal'] and r['control_sensors_not_renumbered'] > 5e-2); print(n, json.dumps(r), flush=True)
     dj.dump('H2_copies.json', dict(limit=5e-3, copies=out, passed=all(r['passed'] for r in out.values()))); print('H2', 'PASS' if all(r['passed'] for r in out.values()) else 'FAIL')
@@ -87,4 +101,4 @@ def blind():
     dj.dump('H3_blind_on_direct.json', dict(cases=out, passed_on_direct=all(r['direct']['own'] for r in out.values()))); print('own positions best on every direct run:', all(r['direct']['own'] for r in out.values()))
 
 
-if __name__ == '__main__': dict(run=run, judge=judge, copies=copies, blind=blind)[sys.argv[1]]()
+if __name__ == '__main__': dict(run=run, judge=judge, copies=copies, blind=blind, refused=refused)[sys.argv[1]]()

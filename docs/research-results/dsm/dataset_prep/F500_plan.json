@@ -1,0 +1,9293 @@
+{
+ "seed": 20261224,
+ "note": "plan only, nothing generated",
+ "checks": {
+  "plates": 500,
+  "different_plates": 500,
+  "one": 250,
+  "repeat": 50,
+  "pair": 200,
+  "positions": 250,
+  "positions_in_two_splits": 0,
+  "nearest_neighbour_mm": {
+   "min": 7.0710678118654755,
+   "median": 7.905694150420948,
+   "max": 10.606601717798213
+  },
+  "test_to_nearest_train_mm": {
+   "min": 7.0710678118654755,
+   "median": 7.905694150420948
+  },
+  "sizes_one_recess": {
+   "20x0.75": 34,
+   "20x1.5": 33,
+   "20x2": 33,
+   "30x0.75": 33,
+   "30x1.5": 34,
+   "30x2": 33,
+   "40x0.75": 32,
+   "40x1.5": 34,
+   "40x2": 34
+  },
+  "sizes_pairs": {
+   "20x0.75": 44,
+   "20x1.5": 43,
+   "20x2": 46,
+   "30x0.75": 45,
+   "30x1.5": 44,
+   "30x2": 45,
+   "40x0.75": 45,
+   "40x1.5": 43,
+   "40x2": 45
+  },
+  "sizes_by_split": {
+   "train": {
+    "20x0.75": 62,
+    "20x1.5": 61,
+    "20x2": 63,
+    "30x0.75": 62,
+    "30x1.5": 63,
+    "30x2": 63,
+    "40x0.75": 62,
+    "40x1.5": 62,
+    "40x2": 62
+   },
+   "validation": {
+    "20x0.75": 7,
+    "20x1.5": 6,
+    "20x2": 6,
+    "30x0.75": 7,
+    "30x1.5": 6,
+    "30x2": 5,
+    "40x0.75": 6,
+    "40x1.5": 6,
+    "40x2": 7
+   },
+   "test": {
+    "20x0.75": 9,
+    "20x1.5": 9,
+    "20x2": 10,
+    "30x0.75": 9,
+    "30x1.5": 9,
+    "30x2": 10,
+    "40x0.75": 9,
+    "40x1.5": 9,
+    "40x2": 10
+   }
+  },
+  "positions_for_small_sizes_only": 33,
+  "pair_distance_mm": {
+   "min": 70.40063920164361,
+   "median": 191.08239814950628,
+   "max": 330.70001511944326,
+   "under_100": 19
+  },
+  "walls": {
+   "own": 344,
+   "own_up_to_symmetry": 250,
+   "cross": 200
+  }
+ },
+ "plates": [
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 10,
+   "defects": [
+    {
+     "x": 95.0,
+     "y": 50.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F001"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 248,
+   "defects": [
+    {
+     "x": 80.0,
+     "y": 77.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F002"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 81,
+   "defects": [
+    {
+     "x": 157.5,
+     "y": 50.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F003"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 186,
+   "defects": [
+    {
+     "x": 220.0,
+     "y": 85.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F004"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 223,
+   "defects": [
+    {
+     "x": 115.0,
+     "y": 52.5,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F005"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 73,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 95.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F006"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 8,
+   "defects": [
+    {
+     "x": 147.5,
+     "y": 50.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F007"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 153,
+   "defects": [
+    {
+     "x": 92.5,
+     "y": 57.5,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F008"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 82,
+   "defects": [
+    {
+     "x": 177.5,
+     "y": 50.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F009"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 4,
+   "defects": [
+    {
+     "x": 195.0,
+     "y": 50.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F010"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 125,
+   "defects": [
+    {
+     "x": 122.5,
+     "y": 50.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F011"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 161,
+   "defects": [
+    {
+     "x": 137.5,
+     "y": 52.5,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F012"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 119,
+   "defects": [
+    {
+     "x": 210.0,
+     "y": 77.5,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F013"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 203,
+   "defects": [
+    {
+     "x": 175.0,
+     "y": 57.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F014"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 24,
+   "defects": [
+    {
+     "x": 167.5,
+     "y": 57.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F015"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 233,
+   "defects": [
+    {
+     "x": 197.5,
+     "y": 72.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F016"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 249,
+   "defects": [
+    {
+     "x": 87.5,
+     "y": 75.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F017"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 166,
+   "defects": [
+    {
+     "x": 155.0,
+     "y": 57.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F018"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 115,
+   "defects": [
+    {
+     "x": 195.0,
+     "y": 60.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F019"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 154,
+   "defects": [
+    {
+     "x": 95.0,
+     "y": 70.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F020"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 158,
+   "defects": [
+    {
+     "x": 127.5,
+     "y": 57.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F021"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 16,
+   "defects": [
+    {
+     "x": 85.0,
+     "y": 82.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F022"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 151,
+   "defects": [
+    {
+     "x": 240.0,
+     "y": 100.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F023"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 130,
+   "defects": [
+    {
+     "x": 107.5,
+     "y": 55.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F024"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 94,
+   "defects": [
+    {
+     "x": 222.5,
+     "y": 92.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F025"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 34,
+   "defects": [
+    {
+     "x": 180.0,
+     "y": 127.5,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F026"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 169,
+   "defects": [
+    {
+     "x": 170.0,
+     "y": 112.5,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F027"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 200,
+   "defects": [
+    {
+     "x": 155.0,
+     "y": 110.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F028"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 76,
+   "defects": [
+    {
+     "x": 112.5,
+     "y": 72.5,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F029"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 79,
+   "defects": [
+    {
+     "x": 210.0,
+     "y": 167.5,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F030"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 173,
+   "defects": [
+    {
+     "x": 180.0,
+     "y": 70.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F031"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 148,
+   "defects": [
+    {
+     "x": 222.5,
+     "y": 207.5,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F032"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 236,
+   "defects": [
+    {
+     "x": 215.0,
+     "y": 155.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F033"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 204,
+   "defects": [
+    {
+     "x": 175.0,
+     "y": 90.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F034"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 44,
+   "defects": [
+    {
+     "x": 242.5,
+     "y": 130.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F035"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 23,
+   "defects": [
+    {
+     "x": 170.0,
+     "y": 137.5,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F036"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 208,
+   "defects": [
+    {
+     "x": 190.0,
+     "y": 127.5,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F037"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 209,
+   "defects": [
+    {
+     "x": 190.0,
+     "y": 182.5,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F038"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 14,
+   "defects": [
+    {
+     "x": 230.0,
+     "y": 212.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F039"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 163,
+   "defects": [
+    {
+     "x": 147.5,
+     "y": 120.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F040"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 138,
+   "defects": [
+    {
+     "x": 157.5,
+     "y": 127.5,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F041"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 181,
+   "defects": [
+    {
+     "x": 210.0,
+     "y": 107.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F042"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 160,
+   "defects": [
+    {
+     "x": 132.5,
+     "y": 112.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F043"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 68,
+   "defects": [
+    {
+     "x": 200.0,
+     "y": 80.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F044"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 3,
+   "defects": [
+    {
+     "x": 170.0,
+     "y": 167.5,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F045"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 72,
+   "defects": [
+    {
+     "x": 237.5,
+     "y": 152.5,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F046"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 32,
+   "defects": [
+    {
+     "x": 102.5,
+     "y": 97.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F047"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 164,
+   "defects": [
+    {
+     "x": 150.0,
+     "y": 102.5,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F048"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 117,
+   "defects": [
+    {
+     "x": 195.0,
+     "y": 120.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F049"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 145,
+   "defects": [
+    {
+     "x": 195.0,
+     "y": 152.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F050"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 242,
+   "defects": [
+    {
+     "x": 230.0,
+     "y": 115.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F051"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 183,
+   "defects": [
+    {
+     "x": 212.5,
+     "y": 97.5,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F052"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 199,
+   "defects": [
+    {
+     "x": 137.5,
+     "y": 97.5,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F053"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 75,
+   "defects": [
+    {
+     "x": 97.5,
+     "y": 85.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F054"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 136,
+   "defects": [
+    {
+     "x": 155.0,
+     "y": 140.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F055"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 135,
+   "defects": [
+    {
+     "x": 142.5,
+     "y": 127.5,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F056"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 88,
+   "defects": [
+    {
+     "x": 237.5,
+     "y": 120.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F057"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 59,
+   "defects": [
+    {
+     "x": 127.5,
+     "y": 120.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F058"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 230,
+   "defects": [
+    {
+     "x": 172.5,
+     "y": 160.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F059"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 121,
+   "defects": [
+    {
+     "x": 212.5,
+     "y": 115.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F060"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 85,
+   "defects": [
+    {
+     "x": 220.0,
+     "y": 132.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F061"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 246,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 205.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F062"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 243,
+   "defects": [
+    {
+     "x": 230.0,
+     "y": 157.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F063"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 86,
+   "defects": [
+    {
+     "x": 220.0,
+     "y": 147.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F064"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 245,
+   "defects": [
+    {
+     "x": 240.0,
+     "y": 162.5,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F065"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 215,
+   "defects": [
+    {
+     "x": 230.0,
+     "y": 222.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F066"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 62,
+   "defects": [
+    {
+     "x": 215.0,
+     "y": 182.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F067"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 150,
+   "defects": [
+    {
+     "x": 237.5,
+     "y": 220.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F068"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 132,
+   "defects": [
+    {
+     "x": 122.5,
+     "y": 77.5,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F069"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 26,
+   "defects": [
+    {
+     "x": 187.5,
+     "y": 147.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F070"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 212,
+   "defects": [
+    {
+     "x": 207.5,
+     "y": 182.5,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F071"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 188,
+   "defects": [
+    {
+     "x": 225.0,
+     "y": 180.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F072"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 100,
+   "defects": [
+    {
+     "x": 142.5,
+     "y": 67.5,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F073"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 9,
+   "defects": [
+    {
+     "x": 210.0,
+     "y": 140.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F074"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 232,
+   "defects": [
+    {
+     "x": 187.5,
+     "y": 170.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F075"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 180,
+   "defects": [
+    {
+     "x": 202.5,
+     "y": 137.5,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F076"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 149,
+   "defects": [
+    {
+     "x": 227.5,
+     "y": 100.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F077"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 80,
+   "defects": [
+    {
+     "x": 240.0,
+     "y": 212.5,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F078"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 133,
+   "defects": [
+    {
+     "x": 125.0,
+     "y": 67.5,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F079"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 12,
+   "defects": [
+    {
+     "x": 200.0,
+     "y": 197.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F080"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 220,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 192.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F081"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 5,
+   "defects": [
+    {
+     "x": 235.0,
+     "y": 177.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F082"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 218,
+   "defects": [
+    {
+     "x": 240.0,
+     "y": 197.5,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F083"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 35,
+   "defects": [
+    {
+     "x": 190.0,
+     "y": 95.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F084"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 15,
+   "defects": [
+    {
+     "x": 152.5,
+     "y": 82.5,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F085"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 31,
+   "defects": [
+    {
+     "x": 182.5,
+     "y": 180.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F086"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 6,
+   "defects": [
+    {
+     "x": 177.5,
+     "y": 107.5,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F087"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 112,
+   "defects": [
+    {
+     "x": 165.0,
+     "y": 97.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F088"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 217,
+   "defects": [
+    {
+     "x": 240.0,
+     "y": 110.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F089"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 48,
+   "defects": [
+    {
+     "x": 167.5,
+     "y": 87.5,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F090"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 244,
+   "defects": [
+    {
+     "x": 240.0,
+     "y": 145.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F091"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 116,
+   "defects": [
+    {
+     "x": 195.0,
+     "y": 105.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F092"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 113,
+   "defects": [
+    {
+     "x": 177.5,
+     "y": 117.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F093"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 134,
+   "defects": [
+    {
+     "x": 127.5,
+     "y": 85.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F094"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 190,
+   "defects": [
+    {
+     "x": 240.0,
+     "y": 170.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F095"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 96,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 235.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F096"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 216,
+   "defects": [
+    {
+     "x": 232.5,
+     "y": 185.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F097"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 157,
+   "defects": [
+    {
+     "x": 125.0,
+     "y": 95.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F098"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 234,
+   "defects": [
+    {
+     "x": 202.5,
+     "y": 145.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F099"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 182,
+   "defects": [
+    {
+     "x": 212.5,
+     "y": 147.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F100"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 124,
+   "defects": [
+    {
+     "x": 107.5,
+     "y": 90.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F101"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 141,
+   "defects": [
+    {
+     "x": 172.5,
+     "y": 65.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F102"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 17,
+   "defects": [
+    {
+     "x": 162.5,
+     "y": 137.5,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F103"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 219,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 105.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F104"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 128,
+   "defects": [
+    {
+     "x": 237.5,
+     "y": 137.5,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F105"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 211,
+   "defects": [
+    {
+     "x": 200.0,
+     "y": 160.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F106"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 140,
+   "defects": [
+    {
+     "x": 162.5,
+     "y": 80.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F107"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 19,
+   "defects": [
+    {
+     "x": 202.5,
+     "y": 167.5,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F108"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 139,
+   "defects": [
+    {
+     "x": 162.5,
+     "y": 65.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F109"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 55,
+   "defects": [
+    {
+     "x": 150.0,
+     "y": 132.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F110"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 64,
+   "defects": [
+    {
+     "x": 120.0,
+     "y": 102.5,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F111"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 191,
+   "defects": [
+    {
+     "x": 240.0,
+     "y": 227.5,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F112"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 118,
+   "defects": [
+    {
+     "x": 202.5,
+     "y": 90.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F113"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 120,
+   "defects": [
+    {
+     "x": 207.5,
+     "y": 160.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F114"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 102,
+   "defects": [
+    {
+     "x": 162.5,
+     "y": 112.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F115"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 78,
+   "defects": [
+    {
+     "x": 205.0,
+     "y": 100.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F116"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 50,
+   "defects": [
+    {
+     "x": 135.0,
+     "y": 90.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F117"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 89,
+   "defects": [
+    {
+     "x": 107.5,
+     "y": 105.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F118"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 61,
+   "defects": [
+    {
+     "x": 232.5,
+     "y": 107.5,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F119"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 237,
+   "defects": [
+    {
+     "x": 217.5,
+     "y": 165.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F120"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 38,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 225.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F121"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 184,
+   "defects": [
+    {
+     "x": 217.5,
+     "y": 122.5,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F122"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 43,
+   "defects": [
+    {
+     "x": 157.5,
+     "y": 100.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F123"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 56,
+   "defects": [
+    {
+     "x": 167.5,
+     "y": 72.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F124"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 114,
+   "defects": [
+    {
+     "x": 177.5,
+     "y": 155.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F125"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 198,
+   "defects": [
+    {
+     "x": 135.0,
+     "y": 125.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F126"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 131,
+   "defects": [
+    {
+     "x": 110.0,
+     "y": 62.5,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F127"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 42,
+   "defects": [
+    {
+     "x": 137.5,
+     "y": 75.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F128"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 47,
+   "defects": [
+    {
+     "x": 217.5,
+     "y": 105.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F129"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 22,
+   "defects": [
+    {
+     "x": 140.0,
+     "y": 105.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F130"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 227,
+   "defects": [
+    {
+     "x": 142.5,
+     "y": 85.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F131"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 172,
+   "defects": [
+    {
+     "x": 177.5,
+     "y": 165.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F132"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 40,
+   "defects": [
+    {
+     "x": 227.5,
+     "y": 140.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F133"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 110,
+   "defects": [
+    {
+     "x": 157.5,
+     "y": 155.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F134"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 240,
+   "defects": [
+    {
+     "x": 225.0,
+     "y": 127.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F135"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 0,
+   "defects": [
+    {
+     "x": 117.5,
+     "y": 90.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F136"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 231,
+   "defects": [
+    {
+     "x": 175.0,
+     "y": 100.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F137"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 187,
+   "defects": [
+    {
+     "x": 220.0,
+     "y": 112.5,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F138"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 226,
+   "defects": [
+    {
+     "x": 132.5,
+     "y": 67.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F139"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 129,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 175.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F140"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 194,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 137.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F141"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 228,
+   "defects": [
+    {
+     "x": 162.5,
+     "y": 120.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F142"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 210,
+   "defects": [
+    {
+     "x": 195.0,
+     "y": 112.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F143"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 238,
+   "defects": [
+    {
+     "x": 217.5,
+     "y": 175.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F144"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 193,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 122.5,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F145"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 27,
+   "defects": [
+    {
+     "x": 222.5,
+     "y": 157.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F146"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 39,
+   "defects": [
+    {
+     "x": 130.0,
+     "y": 75.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F147"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 170,
+   "defects": [
+    {
+     "x": 170.0,
+     "y": 145.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F148"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 196,
+   "defects": [
+    {
+     "x": 115.0,
+     "y": 82.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F149"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 57,
+   "defects": [
+    {
+     "x": 185.0,
+     "y": 62.5,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F150"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 147,
+   "defects": [
+    {
+     "x": 222.5,
+     "y": 217.5,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F151"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 241,
+   "defects": [
+    {
+     "x": 225.0,
+     "y": 197.5,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F152"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 107,
+   "defects": [
+    {
+     "x": 225.0,
+     "y": 187.5,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F153"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 77,
+   "defects": [
+    {
+     "x": 140.0,
+     "y": 117.5,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F154"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 37,
+   "defects": [
+    {
+     "x": 197.5,
+     "y": 97.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F155"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 18,
+   "defects": [
+    {
+     "x": 182.5,
+     "y": 80.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F156"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 111,
+   "defects": [
+    {
+     "x": 160.0,
+     "y": 90.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F157"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 152,
+   "defects": [
+    {
+     "x": 240.0,
+     "y": 190.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F158"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 176,
+   "defects": [
+    {
+     "x": 192.5,
+     "y": 162.5,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F159"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 52,
+   "defects": [
+    {
+     "x": 185.0,
+     "y": 162.5,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F160"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 53,
+   "defects": [
+    {
+     "x": 197.5,
+     "y": 130.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F161"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 108,
+   "defects": [
+    {
+     "x": 232.5,
+     "y": 165.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F162"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 67,
+   "defects": [
+    {
+     "x": 187.5,
+     "y": 110.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F163"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 51,
+   "defects": [
+    {
+     "x": 167.5,
+     "y": 152.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F164"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 192,
+   "defects": [
+    {
+     "x": 245.0,
+     "y": 155.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F165"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 179,
+   "defects": [
+    {
+     "x": 202.5,
+     "y": 190.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F166"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 46,
+   "defects": [
+    {
+     "x": 152.5,
+     "y": 65.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F167"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 90,
+   "defects": [
+    {
+     "x": 145.0,
+     "y": 95.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F168"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 33,
+   "defects": [
+    {
+     "x": 105.0,
+     "y": 70.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F169"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 29,
+   "defects": [
+    {
+     "x": 225.0,
+     "y": 165.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F170"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 95,
+   "defects": [
+    {
+     "x": 240.0,
+     "y": 237.5,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F171"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 178,
+   "defects": [
+    {
+     "x": 202.5,
+     "y": 122.5,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F172"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 30,
+   "defects": [
+    {
+     "x": 155.0,
+     "y": 117.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F173"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 71,
+   "defects": [
+    {
+     "x": 232.5,
+     "y": 195.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F174"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 104,
+   "defects": [
+    {
+     "x": 195.0,
+     "y": 172.5,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F175"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 155,
+   "defects": [
+    {
+     "x": 100.0,
+     "y": 77.5,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F176"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 99,
+   "defects": [
+    {
+     "x": 142.5,
+     "y": 140.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F177"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 109,
+   "defects": [
+    {
+     "x": 125.0,
+     "y": 110.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F178"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 66,
+   "defects": [
+    {
+     "x": 170.0,
+     "y": 122.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F179"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 65,
+   "defects": [
+    {
+     "x": 135.0,
+     "y": 60.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F180"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 106,
+   "defects": [
+    {
+     "x": 207.5,
+     "y": 205.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F181"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 93,
+   "defects": [
+    {
+     "x": 210.0,
+     "y": 192.5,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F182"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 235,
+   "defects": [
+    {
+     "x": 215.0,
+     "y": 200.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F183"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 69,
+   "defects": [
+    {
+     "x": 210.0,
+     "y": 125.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F184"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 92,
+   "defects": [
+    {
+     "x": 195.0,
+     "y": 142.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F185"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 224,
+   "defects": [
+    {
+     "x": 115.0,
+     "y": 110.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F186"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 143,
+   "defects": [
+    {
+     "x": 185.0,
+     "y": 87.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F187"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 126,
+   "defects": [
+    {
+     "x": 147.5,
+     "y": 75.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F188"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 167,
+   "defects": [
+    {
+     "x": 160.0,
+     "y": 147.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F189"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 97,
+   "defects": [
+    {
+     "x": 100.0,
+     "y": 62.5,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F190"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 142,
+   "defects": [
+    {
+     "x": 172.5,
+     "y": 130.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F191"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 58,
+   "defects": [
+    {
+     "x": 197.5,
+     "y": 180.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F192"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 25,
+   "defects": [
+    {
+     "x": 225.0,
+     "y": 120.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F193"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 83,
+   "defects": [
+    {
+     "x": 180.0,
+     "y": 140.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F194"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 144,
+   "defects": [
+    {
+     "x": 185.0,
+     "y": 102.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F195"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 103,
+   "defects": [
+    {
+     "x": 190.0,
+     "y": 70.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F196"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 177,
+   "defects": [
+    {
+     "x": 195.0,
+     "y": 87.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F197"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 205,
+   "defects": [
+    {
+     "x": 177.5,
+     "y": 147.5,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F198"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 214,
+   "defects": [
+    {
+     "x": 217.5,
+     "y": 140.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F199"
+  },
+  {
+   "kind": "one",
+   "split": "train",
+   "position": 222,
+   "defects": [
+    {
+     "x": 95.0,
+     "y": 92.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F200"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 107,
+   "defects": [
+    {
+     "x": 225.0,
+     "y": 187.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F201"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 76,
+   "defects": [
+    {
+     "x": 112.5,
+     "y": 72.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F202"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 100,
+   "defects": [
+    {
+     "x": 142.5,
+     "y": 67.5,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F203"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 56,
+   "defects": [
+    {
+     "x": 167.5,
+     "y": 72.5,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F204"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 68,
+   "defects": [
+    {
+     "x": 200.0,
+     "y": 80.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F205"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 96,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 235.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F206"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 37,
+   "defects": [
+    {
+     "x": 197.5,
+     "y": 97.5,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F207"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 241,
+   "defects": [
+    {
+     "x": 225.0,
+     "y": 197.5,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F208"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 193,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 122.5,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F209"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 102,
+   "defects": [
+    {
+     "x": 162.5,
+     "y": 112.5,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F210"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 230,
+   "defects": [
+    {
+     "x": 172.5,
+     "y": 160.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F211"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 3,
+   "defects": [
+    {
+     "x": 170.0,
+     "y": 167.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F212"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 219,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 105.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F213"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 245,
+   "defects": [
+    {
+     "x": 240.0,
+     "y": 162.5,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F214"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 62,
+   "defects": [
+    {
+     "x": 215.0,
+     "y": 182.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F215"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 51,
+   "defects": [
+    {
+     "x": 167.5,
+     "y": 152.5,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F216"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 167,
+   "defects": [
+    {
+     "x": 160.0,
+     "y": 147.5,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F217"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 152,
+   "defects": [
+    {
+     "x": 240.0,
+     "y": 190.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F218"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 205,
+   "defects": [
+    {
+     "x": 177.5,
+     "y": 147.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F219"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 180,
+   "defects": [
+    {
+     "x": 202.5,
+     "y": 137.5,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F220"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 50,
+   "defects": [
+    {
+     "x": 135.0,
+     "y": 90.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F221"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 118,
+   "defects": [
+    {
+     "x": 202.5,
+     "y": 90.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F222"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 6,
+   "defects": [
+    {
+     "x": 177.5,
+     "y": 107.5,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F223"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 164,
+   "defects": [
+    {
+     "x": 150.0,
+     "y": 102.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F224"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 88,
+   "defects": [
+    {
+     "x": 237.5,
+     "y": 120.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F225"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 40,
+   "defects": [
+    {
+     "x": 227.5,
+     "y": 140.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F226"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 52,
+   "defects": [
+    {
+     "x": 185.0,
+     "y": 162.5,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F227"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 178,
+   "defects": [
+    {
+     "x": 202.5,
+     "y": 122.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F228"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 244,
+   "defects": [
+    {
+     "x": 240.0,
+     "y": 145.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F229"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 181,
+   "defects": [
+    {
+     "x": 210.0,
+     "y": 107.5,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F230"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 93,
+   "defects": [
+    {
+     "x": 210.0,
+     "y": 192.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F231"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 232,
+   "defects": [
+    {
+     "x": 187.5,
+     "y": 170.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F232"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 0,
+   "defects": [
+    {
+     "x": 117.5,
+     "y": 90.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F233"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 26,
+   "defects": [
+    {
+     "x": 187.5,
+     "y": 147.5,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F234"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 198,
+   "defects": [
+    {
+     "x": 135.0,
+     "y": 125.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F235"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 176,
+   "defects": [
+    {
+     "x": 192.5,
+     "y": 162.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F236"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 210,
+   "defects": [
+    {
+     "x": 195.0,
+     "y": 112.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F237"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 188,
+   "defects": [
+    {
+     "x": 225.0,
+     "y": 180.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F238"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 222,
+   "defects": [
+    {
+     "x": 95.0,
+     "y": 92.5,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F239"
+  },
+  {
+   "kind": "repeat",
+   "split": "train",
+   "position": 97,
+   "defects": [
+    {
+     "x": 100.0,
+     "y": 62.5,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F240"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    32,
+    110
+   ],
+   "image": 0,
+   "use": 1,
+   "defects": [
+    {
+     "x": 102.5,
+     "y": 97.5,
+     "diameter": 20,
+     "depth": 1.5
+    },
+    {
+     "x": 157.5,
+     "y": 155.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F241"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    32,
+    110
+   ],
+   "image": 0,
+   "use": 2,
+   "defects": [
+    {
+     "x": 102.5,
+     "y": 97.5,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 157.5,
+     "y": 155.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F242"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    182,
+    145
+   ],
+   "image": 1,
+   "use": 1,
+   "defects": [
+    {
+     "x": 212.5,
+     "y": 147.5,
+     "diameter": 30,
+     "depth": 2.0
+    },
+    {
+     "x": 152.5,
+     "y": 195.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F243"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    182,
+    145
+   ],
+   "image": 1,
+   "use": 2,
+   "defects": [
+    {
+     "x": 212.5,
+     "y": 147.5,
+     "diameter": 30,
+     "depth": 0.75
+    },
+    {
+     "x": 152.5,
+     "y": 195.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F244"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    30,
+    219
+   ],
+   "image": 2,
+   "use": 1,
+   "defects": [
+    {
+     "x": 155.0,
+     "y": 117.5,
+     "diameter": 30,
+     "depth": 1.5
+    },
+    {
+     "x": 252.5,
+     "y": 105.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F245"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    30,
+    219
+   ],
+   "image": 2,
+   "use": 2,
+   "defects": [
+    {
+     "x": 155.0,
+     "y": 117.5,
+     "diameter": 20,
+     "depth": 0.75
+    },
+    {
+     "x": 252.5,
+     "y": 105.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F246"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    244,
+    104
+   ],
+   "image": 1,
+   "use": 1,
+   "defects": [
+    {
+     "x": 240.0,
+     "y": 145.0,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 172.5,
+     "y": 195.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F247"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    244,
+    104
+   ],
+   "image": 1,
+   "use": 2,
+   "defects": [
+    {
+     "x": 240.0,
+     "y": 145.0,
+     "diameter": 30,
+     "depth": 0.75
+    },
+    {
+     "x": 172.5,
+     "y": 195.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F248"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    205,
+    128
+   ],
+   "image": 2,
+   "use": 1,
+   "defects": [
+    {
+     "x": 177.5,
+     "y": 147.5,
+     "diameter": 20,
+     "depth": 1.5
+    },
+    {
+     "x": 262.5,
+     "y": 137.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F249"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    205,
+    128
+   ],
+   "image": 2,
+   "use": 2,
+   "defects": [
+    {
+     "x": 177.5,
+     "y": 147.5,
+     "diameter": 20,
+     "depth": 0.75
+    },
+    {
+     "x": 262.5,
+     "y": 137.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F250"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    35,
+    196
+   ],
+   "image": 0,
+   "use": 1,
+   "defects": [
+    {
+     "x": 190.0,
+     "y": 95.0,
+     "diameter": 40,
+     "depth": 1.5
+    },
+    {
+     "x": 115.0,
+     "y": 82.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F251"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    35,
+    196
+   ],
+   "image": 0,
+   "use": 2,
+   "defects": [
+    {
+     "x": 190.0,
+     "y": 95.0,
+     "diameter": 30,
+     "depth": 2.0
+    },
+    {
+     "x": 115.0,
+     "y": 82.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F252"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    217,
+    103
+   ],
+   "image": 2,
+   "use": 1,
+   "defects": [
+    {
+     "x": 240.0,
+     "y": 110.0,
+     "diameter": 20,
+     "depth": 2.0
+    },
+    {
+     "x": 310.0,
+     "y": 70.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F253"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    217,
+    103
+   ],
+   "image": 2,
+   "use": 2,
+   "defects": [
+    {
+     "x": 240.0,
+     "y": 110.0,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 310.0,
+     "y": 70.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F254"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    71,
+    26
+   ],
+   "image": 2,
+   "use": 1,
+   "defects": [
+    {
+     "x": 232.5,
+     "y": 195.0,
+     "diameter": 20,
+     "depth": 2.0
+    },
+    {
+     "x": 312.5,
+     "y": 147.5,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F255"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    71,
+    26
+   ],
+   "image": 2,
+   "use": 2,
+   "defects": [
+    {
+     "x": 232.5,
+     "y": 195.0,
+     "diameter": 20,
+     "depth": 0.75
+    },
+    {
+     "x": 312.5,
+     "y": 147.5,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F256"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    243,
+    180
+   ],
+   "image": 2,
+   "use": 1,
+   "defects": [
+    {
+     "x": 230.0,
+     "y": 157.5,
+     "diameter": 30,
+     "depth": 2.0
+    },
+    {
+     "x": 297.5,
+     "y": 137.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F257"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    243,
+    180
+   ],
+   "image": 2,
+   "use": 2,
+   "defects": [
+    {
+     "x": 230.0,
+     "y": 157.5,
+     "diameter": 40,
+     "depth": 1.5
+    },
+    {
+     "x": 297.5,
+     "y": 137.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F258"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    42,
+    47
+   ],
+   "image": 0,
+   "use": 1,
+   "defects": [
+    {
+     "x": 137.5,
+     "y": 75.0,
+     "diameter": 30,
+     "depth": 2.0
+    },
+    {
+     "x": 217.5,
+     "y": 105.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F259"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    42,
+    47
+   ],
+   "image": 0,
+   "use": 2,
+   "defects": [
+    {
+     "x": 137.5,
+     "y": 75.0,
+     "diameter": 30,
+     "depth": 0.75
+    },
+    {
+     "x": 217.5,
+     "y": 105.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F260"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    240,
+    235
+   ],
+   "image": 0,
+   "use": 1,
+   "defects": [
+    {
+     "x": 225.0,
+     "y": 127.5,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 215.0,
+     "y": 200.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F261"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    240,
+    235
+   ],
+   "image": 0,
+   "use": 2,
+   "defects": [
+    {
+     "x": 225.0,
+     "y": 127.5,
+     "diameter": 20,
+     "depth": 1.5
+    },
+    {
+     "x": 215.0,
+     "y": 200.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F262"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    238,
+    220
+   ],
+   "image": 6,
+   "use": 1,
+   "defects": [
+    {
+     "x": 217.5,
+     "y": 175.0,
+     "diameter": 20,
+     "depth": 0.75
+    },
+    {
+     "x": 192.5,
+     "y": 252.5,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F263"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    238,
+    220
+   ],
+   "image": 6,
+   "use": 2,
+   "defects": [
+    {
+     "x": 217.5,
+     "y": 175.0,
+     "diameter": 20,
+     "depth": 2.0
+    },
+    {
+     "x": 192.5,
+     "y": 252.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F264"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    5,
+    234
+   ],
+   "image": 1,
+   "use": 1,
+   "defects": [
+    {
+     "x": 235.0,
+     "y": 177.5,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 145.0,
+     "y": 202.5,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F265"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    5,
+    234
+   ],
+   "image": 1,
+   "use": 2,
+   "defects": [
+    {
+     "x": 235.0,
+     "y": 177.5,
+     "diameter": 20,
+     "depth": 1.5
+    },
+    {
+     "x": 145.0,
+     "y": 202.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F266"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    157,
+    48
+   ],
+   "image": 1,
+   "use": 1,
+   "defects": [
+    {
+     "x": 125.0,
+     "y": 95.0,
+     "diameter": 30,
+     "depth": 1.5
+    },
+    {
+     "x": 87.5,
+     "y": 167.5,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F267"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    157,
+    48
+   ],
+   "image": 1,
+   "use": 2,
+   "defects": [
+    {
+     "x": 125.0,
+     "y": 95.0,
+     "diameter": 20,
+     "depth": 2.0
+    },
+    {
+     "x": 87.5,
+     "y": 167.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F268"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    100,
+    227
+   ],
+   "image": 1,
+   "use": 1,
+   "defects": [
+    {
+     "x": 142.5,
+     "y": 67.5,
+     "diameter": 40,
+     "depth": 0.75
+    },
+    {
+     "x": 85.0,
+     "y": 142.5,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F269"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    100,
+    227
+   ],
+   "image": 1,
+   "use": 2,
+   "defects": [
+    {
+     "x": 142.5,
+     "y": 67.5,
+     "diameter": 30,
+     "depth": 2.0
+    },
+    {
+     "x": 85.0,
+     "y": 142.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F270"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    211,
+    169
+   ],
+   "image": 1,
+   "use": 1,
+   "defects": [
+    {
+     "x": 200.0,
+     "y": 160.0,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 112.5,
+     "y": 170.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F271"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    211,
+    169
+   ],
+   "image": 1,
+   "use": 2,
+   "defects": [
+    {
+     "x": 200.0,
+     "y": 160.0,
+     "diameter": 20,
+     "depth": 0.75
+    },
+    {
+     "x": 112.5,
+     "y": 170.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F272"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    80,
+    83
+   ],
+   "image": 6,
+   "use": 1,
+   "defects": [
+    {
+     "x": 240.0,
+     "y": 212.5,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 140.0,
+     "y": 320.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F273"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    80,
+    83
+   ],
+   "image": 6,
+   "use": 2,
+   "defects": [
+    {
+     "x": 240.0,
+     "y": 212.5,
+     "diameter": 20,
+     "depth": 2.0
+    },
+    {
+     "x": 140.0,
+     "y": 320.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F274"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    218,
+    50
+   ],
+   "image": 0,
+   "use": 1,
+   "defects": [
+    {
+     "x": 240.0,
+     "y": 197.5,
+     "diameter": 30,
+     "depth": 1.5
+    },
+    {
+     "x": 135.0,
+     "y": 90.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F275"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    218,
+    50
+   ],
+   "image": 0,
+   "use": 2,
+   "defects": [
+    {
+     "x": 240.0,
+     "y": 197.5,
+     "diameter": 20,
+     "depth": 1.5
+    },
+    {
+     "x": 135.0,
+     "y": 90.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F276"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    65,
+    112
+   ],
+   "image": 6,
+   "use": 1,
+   "defects": [
+    {
+     "x": 135.0,
+     "y": 60.0,
+     "diameter": 20,
+     "depth": 0.75
+    },
+    {
+     "x": 97.5,
+     "y": 335.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F277"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    65,
+    112
+   ],
+   "image": 6,
+   "use": 2,
+   "defects": [
+    {
+     "x": 135.0,
+     "y": 60.0,
+     "diameter": 40,
+     "depth": 1.5
+    },
+    {
+     "x": 97.5,
+     "y": 335.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F278"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    22,
+    187
+   ],
+   "image": 6,
+   "use": 1,
+   "defects": [
+    {
+     "x": 140.0,
+     "y": 105.0,
+     "diameter": 20,
+     "depth": 2.0
+    },
+    {
+     "x": 112.5,
+     "y": 280.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F279"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    22,
+    187
+   ],
+   "image": 6,
+   "use": 2,
+   "defects": [
+    {
+     "x": 140.0,
+     "y": 105.0,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 112.5,
+     "y": 280.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F280"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    95,
+    109
+   ],
+   "image": 7,
+   "use": 1,
+   "defects": [
+    {
+     "x": 240.0,
+     "y": 237.5,
+     "diameter": 30,
+     "depth": 1.5
+    },
+    {
+     "x": 390.0,
+     "y": 375.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F281"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    95,
+    109
+   ],
+   "image": 7,
+   "use": 2,
+   "defects": [
+    {
+     "x": 240.0,
+     "y": 237.5,
+     "diameter": 20,
+     "depth": 0.75
+    },
+    {
+     "x": 390.0,
+     "y": 375.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F282"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    181,
+    62
+   ],
+   "image": 7,
+   "use": 1,
+   "defects": [
+    {
+     "x": 210.0,
+     "y": 107.5,
+     "diameter": 20,
+     "depth": 1.5
+    },
+    {
+     "x": 317.5,
+     "y": 285.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F283"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    181,
+    62
+   ],
+   "image": 7,
+   "use": 2,
+   "defects": [
+    {
+     "x": 210.0,
+     "y": 107.5,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 317.5,
+     "y": 285.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F284"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    188,
+    113
+   ],
+   "image": 7,
+   "use": 1,
+   "defects": [
+    {
+     "x": 225.0,
+     "y": 180.0,
+     "diameter": 30,
+     "depth": 1.5
+    },
+    {
+     "x": 382.5,
+     "y": 322.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F285"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    188,
+    113
+   ],
+   "image": 7,
+   "use": 2,
+   "defects": [
+    {
+     "x": 225.0,
+     "y": 180.0,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 382.5,
+     "y": 322.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F286"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    37,
+    132
+   ],
+   "image": 6,
+   "use": 1,
+   "defects": [
+    {
+     "x": 197.5,
+     "y": 97.5,
+     "diameter": 20,
+     "depth": 0.75
+    },
+    {
+     "x": 77.5,
+     "y": 377.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F287"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    37,
+    132
+   ],
+   "image": 6,
+   "use": 2,
+   "defects": [
+    {
+     "x": 197.5,
+     "y": 97.5,
+     "diameter": 40,
+     "depth": 0.75
+    },
+    {
+     "x": 77.5,
+     "y": 377.5,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F288"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    9,
+    204
+   ],
+   "image": 6,
+   "use": 1,
+   "defects": [
+    {
+     "x": 210.0,
+     "y": 140.0,
+     "diameter": 40,
+     "depth": 1.5
+    },
+    {
+     "x": 90.0,
+     "y": 325.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F289"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    9,
+    204
+   ],
+   "image": 6,
+   "use": 2,
+   "defects": [
+    {
+     "x": 210.0,
+     "y": 140.0,
+     "diameter": 30,
+     "depth": 2.0
+    },
+    {
+     "x": 90.0,
+     "y": 325.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F290"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    25,
+    14
+   ],
+   "image": 6,
+   "use": 1,
+   "defects": [
+    {
+     "x": 225.0,
+     "y": 120.0,
+     "diameter": 30,
+     "depth": 2.0
+    },
+    {
+     "x": 212.5,
+     "y": 270.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F291"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    25,
+    14
+   ],
+   "image": 6,
+   "use": 2,
+   "defects": [
+    {
+     "x": 225.0,
+     "y": 120.0,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 212.5,
+     "y": 270.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F292"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    117,
+    3
+   ],
+   "image": 5,
+   "use": 1,
+   "defects": [
+    {
+     "x": 195.0,
+     "y": 120.0,
+     "diameter": 20,
+     "depth": 1.5
+    },
+    {
+     "x": 332.5,
+     "y": 170.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F293"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    117,
+    3
+   ],
+   "image": 5,
+   "use": 2,
+   "defects": [
+    {
+     "x": 195.0,
+     "y": 120.0,
+     "diameter": 40,
+     "depth": 1.5
+    },
+    {
+     "x": 332.5,
+     "y": 170.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F294"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    129,
+    66
+   ],
+   "image": 6,
+   "use": 1,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 175.0,
+     "diameter": 40,
+     "depth": 1.5
+    },
+    {
+     "x": 122.5,
+     "y": 330.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F295"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    129,
+    66
+   ],
+   "image": 6,
+   "use": 2,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 175.0,
+     "diameter": 40,
+     "depth": 0.75
+    },
+    {
+     "x": 122.5,
+     "y": 330.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F296"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    224,
+    77
+   ],
+   "image": 6,
+   "use": 1,
+   "defects": [
+    {
+     "x": 115.0,
+     "y": 110.0,
+     "diameter": 30,
+     "depth": 0.75
+    },
+    {
+     "x": 117.5,
+     "y": 360.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F297"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    224,
+    77
+   ],
+   "image": 6,
+   "use": 2,
+   "defects": [
+    {
+     "x": 115.0,
+     "y": 110.0,
+     "diameter": 20,
+     "depth": 1.5
+    },
+    {
+     "x": 117.5,
+     "y": 360.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F298"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    193,
+    29
+   ],
+   "image": 3,
+   "use": 1,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 122.5,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 225.0,
+     "y": 335.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F299"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    193,
+    29
+   ],
+   "image": 3,
+   "use": 2,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 122.5,
+     "diameter": 20,
+     "depth": 0.75
+    },
+    {
+     "x": 225.0,
+     "y": 335.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F300"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    18,
+    118
+   ],
+   "image": 3,
+   "use": 1,
+   "defects": [
+    {
+     "x": 182.5,
+     "y": 80.0,
+     "diameter": 20,
+     "depth": 2.0
+    },
+    {
+     "x": 202.5,
+     "y": 410.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F301"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    18,
+    118
+   ],
+   "image": 3,
+   "use": 2,
+   "defects": [
+    {
+     "x": 182.5,
+     "y": 80.0,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 202.5,
+     "y": 410.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F302"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    67,
+    152
+   ],
+   "image": 7,
+   "use": 1,
+   "defects": [
+    {
+     "x": 187.5,
+     "y": 110.0,
+     "diameter": 30,
+     "depth": 1.5
+    },
+    {
+     "x": 310.0,
+     "y": 260.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F303"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    67,
+    152
+   ],
+   "image": 7,
+   "use": 2,
+   "defects": [
+    {
+     "x": 187.5,
+     "y": 110.0,
+     "diameter": 40,
+     "depth": 0.75
+    },
+    {
+     "x": 310.0,
+     "y": 260.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F304"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    134,
+    147
+   ],
+   "image": 5,
+   "use": 1,
+   "defects": [
+    {
+     "x": 127.5,
+     "y": 85.0,
+     "diameter": 30,
+     "depth": 0.75
+    },
+    {
+     "x": 282.5,
+     "y": 222.5,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F305"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    134,
+    147
+   ],
+   "image": 5,
+   "use": 2,
+   "defects": [
+    {
+     "x": 127.5,
+     "y": 85.0,
+     "diameter": 30,
+     "depth": 2.0
+    },
+    {
+     "x": 282.5,
+     "y": 222.5,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F306"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    163,
+    144
+   ],
+   "image": 3,
+   "use": 1,
+   "defects": [
+    {
+     "x": 147.5,
+     "y": 120.0,
+     "diameter": 40,
+     "depth": 1.5
+    },
+    {
+     "x": 185.0,
+     "y": 397.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F307"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    163,
+    144
+   ],
+   "image": 3,
+   "use": 2,
+   "defects": [
+    {
+     "x": 147.5,
+     "y": 120.0,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 185.0,
+     "y": 397.5,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F308"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    236,
+    176
+   ],
+   "image": 3,
+   "use": 1,
+   "defects": [
+    {
+     "x": 215.0,
+     "y": 155.0,
+     "diameter": 30,
+     "depth": 0.75
+    },
+    {
+     "x": 192.5,
+     "y": 337.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F309"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    236,
+    176
+   ],
+   "image": 3,
+   "use": 2,
+   "defects": [
+    {
+     "x": 215.0,
+     "y": 155.0,
+     "diameter": 30,
+     "depth": 2.0
+    },
+    {
+     "x": 192.5,
+     "y": 337.5,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F310"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    160,
+    167
+   ],
+   "image": 7,
+   "use": 1,
+   "defects": [
+    {
+     "x": 132.5,
+     "y": 112.5,
+     "diameter": 20,
+     "depth": 2.0
+    },
+    {
+     "x": 352.5,
+     "y": 340.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F311"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    160,
+    167
+   ],
+   "image": 7,
+   "use": 2,
+   "defects": [
+    {
+     "x": 132.5,
+     "y": 112.5,
+     "diameter": 20,
+     "depth": 1.5
+    },
+    {
+     "x": 352.5,
+     "y": 340.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F312"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    172,
+    192
+   ],
+   "image": 5,
+   "use": 1,
+   "defects": [
+    {
+     "x": 177.5,
+     "y": 165.0,
+     "diameter": 20,
+     "depth": 2.0
+    },
+    {
+     "x": 345.0,
+     "y": 245.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F313"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    172,
+    192
+   ],
+   "image": 5,
+   "use": 2,
+   "defects": [
+    {
+     "x": 177.5,
+     "y": 165.0,
+     "diameter": 40,
+     "depth": 0.75
+    },
+    {
+     "x": 345.0,
+     "y": 245.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F314"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    114,
+    0
+   ],
+   "image": 4,
+   "use": 1,
+   "defects": [
+    {
+     "x": 177.5,
+     "y": 155.0,
+     "diameter": 40,
+     "depth": 1.5
+    },
+    {
+     "x": 382.5,
+     "y": 410.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F315"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    114,
+    0
+   ],
+   "image": 4,
+   "use": 2,
+   "defects": [
+    {
+     "x": 177.5,
+     "y": 155.0,
+     "diameter": 30,
+     "depth": 1.5
+    },
+    {
+     "x": 382.5,
+     "y": 410.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F316"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    58,
+    242
+   ],
+   "image": 5,
+   "use": 1,
+   "defects": [
+    {
+     "x": 197.5,
+     "y": 180.0,
+     "diameter": 20,
+     "depth": 1.5
+    },
+    {
+     "x": 385.0,
+     "y": 230.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F317"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    58,
+    242
+   ],
+   "image": 5,
+   "use": 2,
+   "defects": [
+    {
+     "x": 197.5,
+     "y": 180.0,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 385.0,
+     "y": 230.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F318"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    88,
+    140
+   ],
+   "image": 5,
+   "use": 1,
+   "defects": [
+    {
+     "x": 237.5,
+     "y": 120.0,
+     "diameter": 20,
+     "depth": 1.5
+    },
+    {
+     "x": 420.0,
+     "y": 162.5,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F319"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    88,
+    140
+   ],
+   "image": 5,
+   "use": 2,
+   "defects": [
+    {
+     "x": 237.5,
+     "y": 120.0,
+     "diameter": 30,
+     "depth": 0.75
+    },
+    {
+     "x": 420.0,
+     "y": 162.5,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F320"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    199,
+    183
+   ],
+   "image": 3,
+   "use": 1,
+   "defects": [
+    {
+     "x": 137.5,
+     "y": 97.5,
+     "diameter": 30,
+     "depth": 1.5
+    },
+    {
+     "x": 212.5,
+     "y": 402.5,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F321"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    199,
+    183
+   ],
+   "image": 3,
+   "use": 2,
+   "defects": [
+    {
+     "x": 137.5,
+     "y": 97.5,
+     "diameter": 20,
+     "depth": 1.5
+    },
+    {
+     "x": 212.5,
+     "y": 402.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F322"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    38,
+    198
+   ],
+   "image": 1,
+   "use": 1,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 225.0,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 125.0,
+     "y": 135.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F323"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    38,
+    198
+   ],
+   "image": 1,
+   "use": 2,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 225.0,
+     "diameter": 30,
+     "depth": 2.0
+    },
+    {
+     "x": 125.0,
+     "y": 135.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F324"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    121,
+    76
+   ],
+   "image": 5,
+   "use": 1,
+   "defects": [
+    {
+     "x": 212.5,
+     "y": 115.0,
+     "diameter": 20,
+     "depth": 0.75
+    },
+    {
+     "x": 427.5,
+     "y": 112.5,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F325"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    121,
+    76
+   ],
+   "image": 5,
+   "use": 2,
+   "defects": [
+    {
+     "x": 212.5,
+     "y": 115.0,
+     "diameter": 30,
+     "depth": 0.75
+    },
+    {
+     "x": 427.5,
+     "y": 112.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F326"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    12,
+    139
+   ],
+   "image": 2,
+   "use": 1,
+   "defects": [
+    {
+     "x": 200.0,
+     "y": 197.5,
+     "diameter": 20,
+     "depth": 2.0
+    },
+    {
+     "x": 337.5,
+     "y": 65.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F327"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    12,
+    139
+   ],
+   "image": 2,
+   "use": 2,
+   "defects": [
+    {
+     "x": 200.0,
+     "y": 197.5,
+     "diameter": 40,
+     "depth": 1.5
+    },
+    {
+     "x": 337.5,
+     "y": 65.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F328"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    90,
+    246
+   ],
+   "image": 6,
+   "use": 1,
+   "defects": [
+    {
+     "x": 145.0,
+     "y": 95.0,
+     "diameter": 40,
+     "depth": 0.75
+    },
+    {
+     "x": 205.0,
+     "y": 252.5,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F329"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    90,
+    246
+   ],
+   "image": 6,
+   "use": 2,
+   "defects": [
+    {
+     "x": 145.0,
+     "y": 95.0,
+     "diameter": 30,
+     "depth": 0.75
+    },
+    {
+     "x": 205.0,
+     "y": 252.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F330"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    208,
+    232
+   ],
+   "image": 5,
+   "use": 1,
+   "defects": [
+    {
+     "x": 190.0,
+     "y": 127.5,
+     "diameter": 40,
+     "depth": 0.75
+    },
+    {
+     "x": 330.0,
+     "y": 187.5,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F331"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    208,
+    232
+   ],
+   "image": 5,
+   "use": 2,
+   "defects": [
+    {
+     "x": 190.0,
+     "y": 127.5,
+     "diameter": 20,
+     "depth": 2.0
+    },
+    {
+     "x": 330.0,
+     "y": 187.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F332"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    155,
+    214
+   ],
+   "image": 5,
+   "use": 1,
+   "defects": [
+    {
+     "x": 100.0,
+     "y": 77.5,
+     "diameter": 20,
+     "depth": 1.5
+    },
+    {
+     "x": 360.0,
+     "y": 217.5,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F333"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    155,
+    214
+   ],
+   "image": 5,
+   "use": 2,
+   "defects": [
+    {
+     "x": 100.0,
+     "y": 77.5,
+     "diameter": 20,
+     "depth": 0.75
+    },
+    {
+     "x": 360.0,
+     "y": 217.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F334"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    200,
+    148
+   ],
+   "image": 6,
+   "use": 1,
+   "defects": [
+    {
+     "x": 155.0,
+     "y": 110.0,
+     "diameter": 30,
+     "depth": 2.0
+    },
+    {
+     "x": 207.5,
+     "y": 277.5,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F335"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    200,
+    148
+   ],
+   "image": 6,
+   "use": 2,
+   "defects": [
+    {
+     "x": 155.0,
+     "y": 110.0,
+     "diameter": 30,
+     "depth": 1.5
+    },
+    {
+     "x": 207.5,
+     "y": 277.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F336"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    216,
+    228
+   ],
+   "image": 3,
+   "use": 1,
+   "defects": [
+    {
+     "x": 232.5,
+     "y": 185.0,
+     "diameter": 20,
+     "depth": 2.0
+    },
+    {
+     "x": 162.5,
+     "y": 380.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F337"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    216,
+    228
+   ],
+   "image": 3,
+   "use": 2,
+   "defects": [
+    {
+     "x": 232.5,
+     "y": 185.0,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 162.5,
+     "y": 380.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F338"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    19,
+    33
+   ],
+   "image": 6,
+   "use": 1,
+   "defects": [
+    {
+     "x": 202.5,
+     "y": 167.5,
+     "diameter": 40,
+     "depth": 1.5
+    },
+    {
+     "x": 70.0,
+     "y": 395.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F339"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    19,
+    33
+   ],
+   "image": 6,
+   "use": 2,
+   "defects": [
+    {
+     "x": 202.5,
+     "y": 167.5,
+     "diameter": 20,
+     "depth": 1.5
+    },
+    {
+     "x": 70.0,
+     "y": 395.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F340"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    170,
+    194
+   ],
+   "image": 5,
+   "use": 1,
+   "defects": [
+    {
+     "x": 170.0,
+     "y": 145.0,
+     "diameter": 30,
+     "depth": 0.75
+    },
+    {
+     "x": 362.5,
+     "y": 247.5,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F341"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    170,
+    194
+   ],
+   "image": 5,
+   "use": 2,
+   "defects": [
+    {
+     "x": 170.0,
+     "y": 145.0,
+     "diameter": 30,
+     "depth": 1.5
+    },
+    {
+     "x": 362.5,
+     "y": 247.5,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F342"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    135,
+    46
+   ],
+   "image": 6,
+   "use": 1,
+   "defects": [
+    {
+     "x": 142.5,
+     "y": 127.5,
+     "diameter": 30,
+     "depth": 2.0
+    },
+    {
+     "x": 65.0,
+     "y": 347.5,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F343"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    135,
+    46
+   ],
+   "image": 6,
+   "use": 2,
+   "defects": [
+    {
+     "x": 142.5,
+     "y": 127.5,
+     "diameter": 40,
+     "depth": 1.5
+    },
+    {
+     "x": 65.0,
+     "y": 347.5,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F344"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    31,
+    131
+   ],
+   "image": 4,
+   "use": 1,
+   "defects": [
+    {
+     "x": 182.5,
+     "y": 180.0,
+     "diameter": 20,
+     "depth": 2.0
+    },
+    {
+     "x": 390.0,
+     "y": 437.5,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F345"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    31,
+    131
+   ],
+   "image": 4,
+   "use": 2,
+   "defects": [
+    {
+     "x": 182.5,
+     "y": 180.0,
+     "diameter": 40,
+     "depth": 0.75
+    },
+    {
+     "x": 390.0,
+     "y": 437.5,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F346"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    210,
+    245
+   ],
+   "image": 5,
+   "use": 1,
+   "defects": [
+    {
+     "x": 195.0,
+     "y": 112.5,
+     "diameter": 20,
+     "depth": 1.5
+    },
+    {
+     "x": 337.5,
+     "y": 240.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F347"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    210,
+    245
+   ],
+   "image": 5,
+   "use": 2,
+   "defects": [
+    {
+     "x": 195.0,
+     "y": 112.5,
+     "diameter": 30,
+     "depth": 0.75
+    },
+    {
+     "x": 337.5,
+     "y": 240.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F348"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    142,
+    190
+   ],
+   "image": 3,
+   "use": 1,
+   "defects": [
+    {
+     "x": 172.5,
+     "y": 130.0,
+     "diameter": 40,
+     "depth": 1.5
+    },
+    {
+     "x": 240.0,
+     "y": 330.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F349"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    142,
+    190
+   ],
+   "image": 3,
+   "use": 2,
+   "defects": [
+    {
+     "x": 172.5,
+     "y": 130.0,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 240.0,
+     "y": 330.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F350"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    92,
+    78
+   ],
+   "image": 4,
+   "use": 1,
+   "defects": [
+    {
+     "x": 195.0,
+     "y": 142.5,
+     "diameter": 40,
+     "depth": 0.75
+    },
+    {
+     "x": 295.0,
+     "y": 400.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F351"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    92,
+    78
+   ],
+   "image": 4,
+   "use": 2,
+   "defects": [
+    {
+     "x": 195.0,
+     "y": 142.5,
+     "diameter": 20,
+     "depth": 1.5
+    },
+    {
+     "x": 295.0,
+     "y": 400.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F352"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    40,
+    57
+   ],
+   "image": 7,
+   "use": 1,
+   "defects": [
+    {
+     "x": 227.5,
+     "y": 140.0,
+     "diameter": 30,
+     "depth": 2.0
+    },
+    {
+     "x": 437.5,
+     "y": 315.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F353"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    40,
+    57
+   ],
+   "image": 7,
+   "use": 2,
+   "defects": [
+    {
+     "x": 227.5,
+     "y": 140.0,
+     "diameter": 40,
+     "depth": 1.5
+    },
+    {
+     "x": 437.5,
+     "y": 315.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F354"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    141,
+    237
+   ],
+   "image": 1,
+   "use": 1,
+   "defects": [
+    {
+     "x": 172.5,
+     "y": 65.0,
+     "diameter": 30,
+     "depth": 0.75
+    },
+    {
+     "x": 165.0,
+     "y": 217.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F355"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    141,
+    237
+   ],
+   "image": 1,
+   "use": 2,
+   "defects": [
+    {
+     "x": 172.5,
+     "y": 65.0,
+     "diameter": 20,
+     "depth": 2.0
+    },
+    {
+     "x": 165.0,
+     "y": 217.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F356"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    230,
+    99
+   ],
+   "image": 7,
+   "use": 1,
+   "defects": [
+    {
+     "x": 172.5,
+     "y": 160.0,
+     "diameter": 40,
+     "depth": 0.75
+    },
+    {
+     "x": 360.0,
+     "y": 357.5,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F357"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    230,
+    99
+   ],
+   "image": 7,
+   "use": 2,
+   "defects": [
+    {
+     "x": 172.5,
+     "y": 160.0,
+     "diameter": 20,
+     "depth": 1.5
+    },
+    {
+     "x": 360.0,
+     "y": 357.5,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F358"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    173,
+    59
+   ],
+   "image": 5,
+   "use": 1,
+   "defects": [
+    {
+     "x": 180.0,
+     "y": 70.0,
+     "diameter": 20,
+     "depth": 0.75
+    },
+    {
+     "x": 380.0,
+     "y": 127.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F359"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    173,
+    59
+   ],
+   "image": 5,
+   "use": 2,
+   "defects": [
+    {
+     "x": 180.0,
+     "y": 70.0,
+     "diameter": 30,
+     "depth": 2.0
+    },
+    {
+     "x": 380.0,
+     "y": 127.5,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F360"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    133,
+    120
+   ],
+   "image": 4,
+   "use": 1,
+   "defects": [
+    {
+     "x": 125.0,
+     "y": 67.5,
+     "diameter": 30,
+     "depth": 1.5
+    },
+    {
+     "x": 292.5,
+     "y": 340.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F361"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    133,
+    120
+   ],
+   "image": 4,
+   "use": 2,
+   "defects": [
+    {
+     "x": 125.0,
+     "y": 67.5,
+     "diameter": 20,
+     "depth": 2.0
+    },
+    {
+     "x": 292.5,
+     "y": 340.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F362"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    44,
+    43
+   ],
+   "image": 2,
+   "use": 1,
+   "defects": [
+    {
+     "x": 242.5,
+     "y": 130.0,
+     "diameter": 30,
+     "depth": 1.5
+    },
+    {
+     "x": 342.5,
+     "y": 100.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F363"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    44,
+    43
+   ],
+   "image": 2,
+   "use": 2,
+   "defects": [
+    {
+     "x": 242.5,
+     "y": 130.0,
+     "diameter": 20,
+     "depth": 0.75
+    },
+    {
+     "x": 342.5,
+     "y": 100.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F364"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    86,
+    126
+   ],
+   "image": 3,
+   "use": 1,
+   "defects": [
+    {
+     "x": 220.0,
+     "y": 147.5,
+     "diameter": 40,
+     "depth": 0.75
+    },
+    {
+     "x": 147.5,
+     "y": 425.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F365"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    86,
+    126
+   ],
+   "image": 3,
+   "use": 2,
+   "defects": [
+    {
+     "x": 220.0,
+     "y": 147.5,
+     "diameter": 30,
+     "depth": 2.0
+    },
+    {
+     "x": 147.5,
+     "y": 425.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F366"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    64,
+    17
+   ],
+   "image": 3,
+   "use": 1,
+   "defects": [
+    {
+     "x": 120.0,
+     "y": 102.5,
+     "diameter": 20,
+     "depth": 0.75
+    },
+    {
+     "x": 162.5,
+     "y": 362.5,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F367"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    64,
+    17
+   ],
+   "image": 3,
+   "use": 2,
+   "defects": [
+    {
+     "x": 120.0,
+     "y": 102.5,
+     "diameter": 30,
+     "depth": 1.5
+    },
+    {
+     "x": 162.5,
+     "y": 362.5,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F368"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    178,
+    177
+   ],
+   "image": 2,
+   "use": 1,
+   "defects": [
+    {
+     "x": 202.5,
+     "y": 122.5,
+     "diameter": 20,
+     "depth": 1.5
+    },
+    {
+     "x": 305.0,
+     "y": 87.5,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F369"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    178,
+    177
+   ],
+   "image": 2,
+   "use": 2,
+   "defects": [
+    {
+     "x": 202.5,
+     "y": 122.5,
+     "diameter": 30,
+     "depth": 0.75
+    },
+    {
+     "x": 305.0,
+     "y": 87.5,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F370"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    179,
+    108
+   ],
+   "image": 5,
+   "use": 1,
+   "defects": [
+    {
+     "x": 202.5,
+     "y": 190.0,
+     "diameter": 30,
+     "depth": 2.0
+    },
+    {
+     "x": 335.0,
+     "y": 232.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F371"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    179,
+    108
+   ],
+   "image": 5,
+   "use": 2,
+   "defects": [
+    {
+     "x": 202.5,
+     "y": 190.0,
+     "diameter": 20,
+     "depth": 1.5
+    },
+    {
+     "x": 335.0,
+     "y": 232.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F372"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    136,
+    231
+   ],
+   "image": 4,
+   "use": 1,
+   "defects": [
+    {
+     "x": 155.0,
+     "y": 140.0,
+     "diameter": 30,
+     "depth": 2.0
+    },
+    {
+     "x": 325.0,
+     "y": 400.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F373"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    136,
+    231
+   ],
+   "image": 4,
+   "use": 2,
+   "defects": [
+    {
+     "x": 155.0,
+     "y": 140.0,
+     "diameter": 20,
+     "depth": 2.0
+    },
+    {
+     "x": 325.0,
+     "y": 400.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F374"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    23,
+    61
+   ],
+   "image": 5,
+   "use": 1,
+   "defects": [
+    {
+     "x": 170.0,
+     "y": 137.5,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 392.5,
+     "y": 232.5,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F375"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    23,
+    61
+   ],
+   "image": 5,
+   "use": 2,
+   "defects": [
+    {
+     "x": 170.0,
+     "y": 137.5,
+     "diameter": 30,
+     "depth": 2.0
+    },
+    {
+     "x": 392.5,
+     "y": 232.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F376"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    124,
+    215
+   ],
+   "image": 5,
+   "use": 1,
+   "defects": [
+    {
+     "x": 107.5,
+     "y": 90.0,
+     "diameter": 30,
+     "depth": 1.5
+    },
+    {
+     "x": 277.5,
+     "y": 230.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F377"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    124,
+    215
+   ],
+   "image": 5,
+   "use": 2,
+   "defects": [
+    {
+     "x": 107.5,
+     "y": 90.0,
+     "diameter": 20,
+     "depth": 0.75
+    },
+    {
+     "x": 277.5,
+     "y": 230.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F378"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    34,
+    143
+   ],
+   "image": 4,
+   "use": 1,
+   "defects": [
+    {
+     "x": 180.0,
+     "y": 127.5,
+     "diameter": 30,
+     "depth": 0.75
+    },
+    {
+     "x": 315.0,
+     "y": 412.5,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F379"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    34,
+    143
+   ],
+   "image": 4,
+   "use": 2,
+   "defects": [
+    {
+     "x": 180.0,
+     "y": 127.5,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 315.0,
+     "y": 412.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F380"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    102,
+    184
+   ],
+   "image": 1,
+   "use": 1,
+   "defects": [
+    {
+     "x": 162.5,
+     "y": 112.5,
+     "diameter": 30,
+     "depth": 1.5
+    },
+    {
+     "x": 122.5,
+     "y": 217.5,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F381"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    102,
+    184
+   ],
+   "image": 1,
+   "use": 2,
+   "defects": [
+    {
+     "x": 162.5,
+     "y": 112.5,
+     "diameter": 30,
+     "depth": 0.75
+    },
+    {
+     "x": 122.5,
+     "y": 217.5,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F382"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    85,
+    149
+   ],
+   "image": 1,
+   "use": 1,
+   "defects": [
+    {
+     "x": 220.0,
+     "y": 132.5,
+     "diameter": 40,
+     "depth": 1.5
+    },
+    {
+     "x": 100.0,
+     "y": 227.5,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F383"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    85,
+    149
+   ],
+   "image": 1,
+   "use": 2,
+   "defects": [
+    {
+     "x": 220.0,
+     "y": 132.5,
+     "diameter": 40,
+     "depth": 0.75
+    },
+    {
+     "x": 100.0,
+     "y": 227.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F384"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    52,
+    106
+   ],
+   "image": 3,
+   "use": 1,
+   "defects": [
+    {
+     "x": 185.0,
+     "y": 162.5,
+     "diameter": 20,
+     "depth": 0.75
+    },
+    {
+     "x": 207.5,
+     "y": 295.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F385"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    52,
+    106
+   ],
+   "image": 3,
+   "use": 2,
+   "defects": [
+    {
+     "x": 185.0,
+     "y": 162.5,
+     "diameter": 20,
+     "depth": 1.5
+    },
+    {
+     "x": 207.5,
+     "y": 295.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F386"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    164,
+    107
+   ],
+   "image": 6,
+   "use": 1,
+   "defects": [
+    {
+     "x": 150.0,
+     "y": 102.5,
+     "diameter": 40,
+     "depth": 1.5
+    },
+    {
+     "x": 187.5,
+     "y": 275.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F387"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    164,
+    107
+   ],
+   "image": 6,
+   "use": 2,
+   "defects": [
+    {
+     "x": 150.0,
+     "y": 102.5,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 187.5,
+     "y": 275.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F388"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    96,
+    55
+   ],
+   "image": 7,
+   "use": 1,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 235.0,
+     "diameter": 30,
+     "depth": 2.0
+    },
+    {
+     "x": 367.5,
+     "y": 350.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F389"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    96,
+    55
+   ],
+   "image": 7,
+   "use": 2,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 235.0,
+     "diameter": 40,
+     "depth": 0.75
+    },
+    {
+     "x": 367.5,
+     "y": 350.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F390"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    6,
+    69
+   ],
+   "image": 1,
+   "use": 1,
+   "defects": [
+    {
+     "x": 177.5,
+     "y": 107.5,
+     "diameter": 40,
+     "depth": 1.5
+    },
+    {
+     "x": 125.0,
+     "y": 210.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F391"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    6,
+    69
+   ],
+   "image": 1,
+   "use": 2,
+   "defects": [
+    {
+     "x": 177.5,
+     "y": 107.5,
+     "diameter": 20,
+     "depth": 1.5
+    },
+    {
+     "x": 125.0,
+     "y": 210.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F392"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    89,
+    191
+   ],
+   "image": 5,
+   "use": 1,
+   "defects": [
+    {
+     "x": 107.5,
+     "y": 105.0,
+     "diameter": 30,
+     "depth": 1.5
+    },
+    {
+     "x": 272.5,
+     "y": 240.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F393"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    89,
+    191
+   ],
+   "image": 5,
+   "use": 2,
+   "defects": [
+    {
+     "x": 107.5,
+     "y": 105.0,
+     "diameter": 20,
+     "depth": 0.75
+    },
+    {
+     "x": 272.5,
+     "y": 240.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F394"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    75,
+    15
+   ],
+   "image": 2,
+   "use": 1,
+   "defects": [
+    {
+     "x": 97.5,
+     "y": 85.0,
+     "diameter": 20,
+     "depth": 2.0
+    },
+    {
+     "x": 347.5,
+     "y": 82.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F395"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    75,
+    15
+   ],
+   "image": 2,
+   "use": 2,
+   "defects": [
+    {
+     "x": 97.5,
+     "y": 85.0,
+     "diameter": 20,
+     "depth": 1.5
+    },
+    {
+     "x": 347.5,
+     "y": 82.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F396"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    97,
+    72
+   ],
+   "image": 5,
+   "use": 1,
+   "defects": [
+    {
+     "x": 100.0,
+     "y": 62.5,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 347.5,
+     "y": 237.5,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F397"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    97,
+    72
+   ],
+   "image": 5,
+   "use": 2,
+   "defects": [
+    {
+     "x": 100.0,
+     "y": 62.5,
+     "diameter": 40,
+     "depth": 1.5
+    },
+    {
+     "x": 347.5,
+     "y": 237.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F398"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    39,
+    138
+   ],
+   "image": 3,
+   "use": 1,
+   "defects": [
+    {
+     "x": 130.0,
+     "y": 75.0,
+     "diameter": 20,
+     "depth": 2.0
+    },
+    {
+     "x": 157.5,
+     "y": 372.5,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F399"
+  },
+  {
+   "kind": "pair",
+   "split": "train",
+   "position": [
+    39,
+    138
+   ],
+   "image": 3,
+   "use": 2,
+   "defects": [
+    {
+     "x": 130.0,
+     "y": 75.0,
+     "diameter": 30,
+     "depth": 2.0
+    },
+    {
+     "x": 157.5,
+     "y": 372.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F400"
+  },
+  {
+   "kind": "one",
+   "split": "validation",
+   "position": 174,
+   "defects": [
+    {
+     "x": 185.0,
+     "y": 52.5,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F401"
+  },
+  {
+   "kind": "one",
+   "split": "validation",
+   "position": 28,
+   "defects": [
+    {
+     "x": 235.0,
+     "y": 92.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F402"
+  },
+  {
+   "kind": "one",
+   "split": "validation",
+   "position": 195,
+   "defects": [
+    {
+     "x": 102.5,
+     "y": 50.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F403"
+  },
+  {
+   "kind": "one",
+   "split": "validation",
+   "position": 63,
+   "defects": [
+    {
+     "x": 130.0,
+     "y": 50.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F404"
+  },
+  {
+   "kind": "one",
+   "split": "validation",
+   "position": 98,
+   "defects": [
+    {
+     "x": 107.5,
+     "y": 80.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F405"
+  },
+  {
+   "kind": "one",
+   "split": "validation",
+   "position": 229,
+   "defects": [
+    {
+     "x": 167.5,
+     "y": 105.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F406"
+  },
+  {
+   "kind": "one",
+   "split": "validation",
+   "position": 162,
+   "defects": [
+    {
+     "x": 145.0,
+     "y": 60.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F407"
+  },
+  {
+   "kind": "one",
+   "split": "validation",
+   "position": 225,
+   "defects": [
+    {
+     "x": 120.0,
+     "y": 117.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F408"
+  },
+  {
+   "kind": "one",
+   "split": "validation",
+   "position": 54,
+   "defects": [
+    {
+     "x": 232.5,
+     "y": 230.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F409"
+  },
+  {
+   "kind": "one",
+   "split": "validation",
+   "position": 101,
+   "defects": [
+    {
+     "x": 147.5,
+     "y": 110.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F410"
+  },
+  {
+   "kind": "one",
+   "split": "validation",
+   "position": 159,
+   "defects": [
+    {
+     "x": 130.0,
+     "y": 102.5,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F411"
+  },
+  {
+   "kind": "one",
+   "split": "validation",
+   "position": 21,
+   "defects": [
+    {
+     "x": 202.5,
+     "y": 110.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F412"
+  },
+  {
+   "kind": "one",
+   "split": "validation",
+   "position": 221,
+   "defects": [
+    {
+     "x": 90.0,
+     "y": 87.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F413"
+  },
+  {
+   "kind": "one",
+   "split": "validation",
+   "position": 197,
+   "defects": [
+    {
+     "x": 135.0,
+     "y": 82.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F414"
+  },
+  {
+   "kind": "one",
+   "split": "validation",
+   "position": 207,
+   "defects": [
+    {
+     "x": 190.0,
+     "y": 77.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F415"
+  },
+  {
+   "kind": "one",
+   "split": "validation",
+   "position": 123,
+   "defects": [
+    {
+     "x": 235.0,
+     "y": 205.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F416"
+  },
+  {
+   "kind": "one",
+   "split": "validation",
+   "position": 175,
+   "defects": [
+    {
+     "x": 185.0,
+     "y": 120.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F417"
+  },
+  {
+   "kind": "one",
+   "split": "validation",
+   "position": 213,
+   "defects": [
+    {
+     "x": 212.5,
+     "y": 132.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F418"
+  },
+  {
+   "kind": "one",
+   "split": "validation",
+   "position": 206,
+   "defects": [
+    {
+     "x": 185.0,
+     "y": 155.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F419"
+  },
+  {
+   "kind": "one",
+   "split": "validation",
+   "position": 171,
+   "defects": [
+    {
+     "x": 172.5,
+     "y": 80.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F420"
+  },
+  {
+   "kind": "repeat",
+   "split": "validation",
+   "position": 213,
+   "defects": [
+    {
+     "x": 212.5,
+     "y": 132.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F421"
+  },
+  {
+   "kind": "repeat",
+   "split": "validation",
+   "position": 229,
+   "defects": [
+    {
+     "x": 167.5,
+     "y": 105.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F422"
+  },
+  {
+   "kind": "repeat",
+   "split": "validation",
+   "position": 207,
+   "defects": [
+    {
+     "x": 190.0,
+     "y": 77.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F423"
+  },
+  {
+   "kind": "repeat",
+   "split": "validation",
+   "position": 101,
+   "defects": [
+    {
+     "x": 147.5,
+     "y": 110.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F424"
+  },
+  {
+   "kind": "pair",
+   "split": "validation",
+   "position": [
+    21,
+    98
+   ],
+   "image": 0,
+   "use": 1,
+   "defects": [
+    {
+     "x": 202.5,
+     "y": 110.0,
+     "diameter": 30,
+     "depth": 1.5
+    },
+    {
+     "x": 107.5,
+     "y": 80.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F425"
+  },
+  {
+   "kind": "pair",
+   "split": "validation",
+   "position": [
+    21,
+    98
+   ],
+   "image": 0,
+   "use": 2,
+   "defects": [
+    {
+     "x": 202.5,
+     "y": 110.0,
+     "diameter": 30,
+     "depth": 0.75
+    },
+    {
+     "x": 107.5,
+     "y": 80.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F426"
+  },
+  {
+   "kind": "pair",
+   "split": "validation",
+   "position": [
+    229,
+    123
+   ],
+   "image": 1,
+   "use": 1,
+   "defects": [
+    {
+     "x": 167.5,
+     "y": 105.0,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 205.0,
+     "y": 235.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F427"
+  },
+  {
+   "kind": "pair",
+   "split": "validation",
+   "position": [
+    229,
+    123
+   ],
+   "image": 1,
+   "use": 2,
+   "defects": [
+    {
+     "x": 167.5,
+     "y": 105.0,
+     "diameter": 30,
+     "depth": 2.0
+    },
+    {
+     "x": 205.0,
+     "y": 235.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F428"
+  },
+  {
+   "kind": "pair",
+   "split": "validation",
+   "position": [
+    175,
+    162
+   ],
+   "image": 1,
+   "use": 1,
+   "defects": [
+    {
+     "x": 185.0,
+     "y": 120.0,
+     "diameter": 20,
+     "depth": 2.0
+    },
+    {
+     "x": 60.0,
+     "y": 145.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F429"
+  },
+  {
+   "kind": "pair",
+   "split": "validation",
+   "position": [
+    175,
+    162
+   ],
+   "image": 1,
+   "use": 2,
+   "defects": [
+    {
+     "x": 185.0,
+     "y": 120.0,
+     "diameter": 40,
+     "depth": 1.5
+    },
+    {
+     "x": 60.0,
+     "y": 145.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F430"
+  },
+  {
+   "kind": "pair",
+   "split": "validation",
+   "position": [
+    225,
+    101
+   ],
+   "image": 3,
+   "use": 1,
+   "defects": [
+    {
+     "x": 120.0,
+     "y": 117.5,
+     "diameter": 20,
+     "depth": 0.75
+    },
+    {
+     "x": 147.5,
+     "y": 390.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F431"
+  },
+  {
+   "kind": "pair",
+   "split": "validation",
+   "position": [
+    225,
+    101
+   ],
+   "image": 3,
+   "use": 2,
+   "defects": [
+    {
+     "x": 120.0,
+     "y": 117.5,
+     "diameter": 30,
+     "depth": 2.0
+    },
+    {
+     "x": 147.5,
+     "y": 390.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F432"
+  },
+  {
+   "kind": "pair",
+   "split": "validation",
+   "position": [
+    171,
+    197
+   ],
+   "image": 5,
+   "use": 1,
+   "defects": [
+    {
+     "x": 172.5,
+     "y": 80.0,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 417.5,
+     "y": 135.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F433"
+  },
+  {
+   "kind": "pair",
+   "split": "validation",
+   "position": [
+    171,
+    197
+   ],
+   "image": 5,
+   "use": 2,
+   "defects": [
+    {
+     "x": 172.5,
+     "y": 80.0,
+     "diameter": 30,
+     "depth": 0.75
+    },
+    {
+     "x": 417.5,
+     "y": 135.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F434"
+  },
+  {
+   "kind": "pair",
+   "split": "validation",
+   "position": [
+    54,
+    207
+   ],
+   "image": 5,
+   "use": 1,
+   "defects": [
+    {
+     "x": 232.5,
+     "y": 230.0,
+     "diameter": 40,
+     "depth": 1.5
+    },
+    {
+     "x": 422.5,
+     "y": 190.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F435"
+  },
+  {
+   "kind": "pair",
+   "split": "validation",
+   "position": [
+    54,
+    207
+   ],
+   "image": 5,
+   "use": 2,
+   "defects": [
+    {
+     "x": 232.5,
+     "y": 230.0,
+     "diameter": 20,
+     "depth": 2.0
+    },
+    {
+     "x": 422.5,
+     "y": 190.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F436"
+  },
+  {
+   "kind": "pair",
+   "split": "validation",
+   "position": [
+    213,
+    221
+   ],
+   "image": 6,
+   "use": 1,
+   "defects": [
+    {
+     "x": 212.5,
+     "y": 132.5,
+     "diameter": 30,
+     "depth": 2.0
+    },
+    {
+     "x": 87.5,
+     "y": 410.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F437"
+  },
+  {
+   "kind": "pair",
+   "split": "validation",
+   "position": [
+    213,
+    221
+   ],
+   "image": 6,
+   "use": 2,
+   "defects": [
+    {
+     "x": 212.5,
+     "y": 132.5,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 87.5,
+     "y": 410.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F438"
+  },
+  {
+   "kind": "pair",
+   "split": "validation",
+   "position": [
+    159,
+    206
+   ],
+   "image": 5,
+   "use": 1,
+   "defects": [
+    {
+     "x": 130.0,
+     "y": 102.5,
+     "diameter": 20,
+     "depth": 2.0
+    },
+    {
+     "x": 345.0,
+     "y": 185.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F439"
+  },
+  {
+   "kind": "pair",
+   "split": "validation",
+   "position": [
+    159,
+    206
+   ],
+   "image": 5,
+   "use": 2,
+   "defects": [
+    {
+     "x": 130.0,
+     "y": 102.5,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 345.0,
+     "y": 185.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F440"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 36,
+   "defects": [
+    {
+     "x": 202.5,
+     "y": 65.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F441"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 49,
+   "defects": [
+    {
+     "x": 87.5,
+     "y": 65.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F442"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 201,
+   "defects": [
+    {
+     "x": 165.0,
+     "y": 50.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F443"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 11,
+   "defects": [
+    {
+     "x": 212.5,
+     "y": 87.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F444"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 137,
+   "defects": [
+    {
+     "x": 157.5,
+     "y": 72.5,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F445"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 1,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 245.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F446"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 146,
+   "defects": [
+    {
+     "x": 205.0,
+     "y": 175.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F447"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 165,
+   "defects": [
+    {
+     "x": 152.5,
+     "y": 92.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F448"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 45,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 165.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F449"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 189,
+   "defects": [
+    {
+     "x": 227.5,
+     "y": 150.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F450"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 70,
+   "defects": [
+    {
+     "x": 215.0,
+     "y": 212.5,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F451"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 239,
+   "defects": [
+    {
+     "x": 225.0,
+     "y": 107.5,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F452"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 185,
+   "defects": [
+    {
+     "x": 217.5,
+     "y": 190.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F453"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 87,
+   "defects": [
+    {
+     "x": 227.5,
+     "y": 172.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F454"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 60,
+   "defects": [
+    {
+     "x": 205.0,
+     "y": 152.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F455"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 168,
+   "defects": [
+    {
+     "x": 165.0,
+     "y": 160.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F456"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 91,
+   "defects": [
+    {
+     "x": 180.0,
+     "y": 172.5,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F457"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 2,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 112.5,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F458"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 20,
+   "defects": [
+    {
+     "x": 117.5,
+     "y": 65.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F459"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 105,
+   "defects": [
+    {
+     "x": 192.5,
+     "y": 190.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F460"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 7,
+   "defects": [
+    {
+     "x": 135.0,
+     "y": 132.5,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F461"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 156,
+   "defects": [
+    {
+     "x": 112.5,
+     "y": 97.5,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F462"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 202,
+   "defects": [
+    {
+     "x": 165.0,
+     "y": 130.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F463"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 122,
+   "defects": [
+    {
+     "x": 232.5,
+     "y": 130.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F464"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 41,
+   "defects": [
+    {
+     "x": 150.0,
+     "y": 147.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F465"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 247,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 215.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F466"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 74,
+   "defects": [
+    {
+     "x": 242.5,
+     "y": 182.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F467"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 127,
+   "defects": [
+    {
+     "x": 187.5,
+     "y": 137.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F468"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 84,
+   "defects": [
+    {
+     "x": 182.5,
+     "y": 95.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F469"
+  },
+  {
+   "kind": "one",
+   "split": "test",
+   "position": 13,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 147.5,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F470"
+  },
+  {
+   "kind": "repeat",
+   "split": "test",
+   "position": 60,
+   "defects": [
+    {
+     "x": 205.0,
+     "y": 152.5,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F471"
+  },
+  {
+   "kind": "repeat",
+   "split": "test",
+   "position": 122,
+   "defects": [
+    {
+     "x": 232.5,
+     "y": 130.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F472"
+  },
+  {
+   "kind": "repeat",
+   "split": "test",
+   "position": 137,
+   "defects": [
+    {
+     "x": 157.5,
+     "y": 72.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F473"
+  },
+  {
+   "kind": "repeat",
+   "split": "test",
+   "position": 247,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 215.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F474"
+  },
+  {
+   "kind": "repeat",
+   "split": "test",
+   "position": 189,
+   "defects": [
+    {
+     "x": 227.5,
+     "y": 150.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F475"
+  },
+  {
+   "kind": "repeat",
+   "split": "test",
+   "position": 41,
+   "defects": [
+    {
+     "x": 150.0,
+     "y": 147.5,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F476"
+  },
+  {
+   "kind": "pair",
+   "split": "test",
+   "position": [
+    20,
+    7
+   ],
+   "image": 1,
+   "use": 1,
+   "defects": [
+    {
+     "x": 117.5,
+     "y": 65.0,
+     "diameter": 20,
+     "depth": 0.75
+    },
+    {
+     "x": 132.5,
+     "y": 135.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F477"
+  },
+  {
+   "kind": "pair",
+   "split": "test",
+   "position": [
+    20,
+    7
+   ],
+   "image": 1,
+   "use": 2,
+   "defects": [
+    {
+     "x": 117.5,
+     "y": 65.0,
+     "diameter": 40,
+     "depth": 0.75
+    },
+    {
+     "x": 132.5,
+     "y": 135.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F478"
+  },
+  {
+   "kind": "pair",
+   "split": "test",
+   "position": [
+    60,
+    202
+   ],
+   "image": 1,
+   "use": 1,
+   "defects": [
+    {
+     "x": 205.0,
+     "y": 152.5,
+     "diameter": 20,
+     "depth": 2.0
+    },
+    {
+     "x": 130.0,
+     "y": 165.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F479"
+  },
+  {
+   "kind": "pair",
+   "split": "test",
+   "position": [
+    60,
+    202
+   ],
+   "image": 1,
+   "use": 2,
+   "defects": [
+    {
+     "x": 205.0,
+     "y": 152.5,
+     "diameter": 40,
+     "depth": 1.5
+    },
+    {
+     "x": 130.0,
+     "y": 165.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F480"
+  },
+  {
+   "kind": "pair",
+   "split": "test",
+   "position": [
+    189,
+    165
+   ],
+   "image": 2,
+   "use": 1,
+   "defects": [
+    {
+     "x": 227.5,
+     "y": 150.0,
+     "diameter": 30,
+     "depth": 0.75
+    },
+    {
+     "x": 347.5,
+     "y": 92.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F481"
+  },
+  {
+   "kind": "pair",
+   "split": "test",
+   "position": [
+    189,
+    165
+   ],
+   "image": 2,
+   "use": 2,
+   "defects": [
+    {
+     "x": 227.5,
+     "y": 150.0,
+     "diameter": 20,
+     "depth": 2.0
+    },
+    {
+     "x": 347.5,
+     "y": 92.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F482"
+  },
+  {
+   "kind": "pair",
+   "split": "test",
+   "position": [
+    2,
+    74
+   ],
+   "image": 4,
+   "use": 1,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 112.5,
+     "diameter": 40,
+     "depth": 0.75
+    },
+    {
+     "x": 257.5,
+     "y": 317.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F483"
+  },
+  {
+   "kind": "pair",
+   "split": "test",
+   "position": [
+    2,
+    74
+   ],
+   "image": 4,
+   "use": 2,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 112.5,
+     "diameter": 40,
+     "depth": 1.5
+    },
+    {
+     "x": 257.5,
+     "y": 317.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F484"
+  },
+  {
+   "kind": "pair",
+   "split": "test",
+   "position": [
+    13,
+    45
+   ],
+   "image": 7,
+   "use": 1,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 147.5,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 335.0,
+     "y": 252.5,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F485"
+  },
+  {
+   "kind": "pair",
+   "split": "test",
+   "position": [
+    13,
+    45
+   ],
+   "image": 7,
+   "use": 2,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 147.5,
+     "diameter": 30,
+     "depth": 1.5
+    },
+    {
+     "x": 335.0,
+     "y": 252.5,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F486"
+  },
+  {
+   "kind": "pair",
+   "split": "test",
+   "position": [
+    91,
+    105
+   ],
+   "image": 2,
+   "use": 1,
+   "defects": [
+    {
+     "x": 180.0,
+     "y": 172.5,
+     "diameter": 30,
+     "depth": 2.0
+    },
+    {
+     "x": 307.5,
+     "y": 190.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F487"
+  },
+  {
+   "kind": "pair",
+   "split": "test",
+   "position": [
+    91,
+    105
+   ],
+   "image": 2,
+   "use": 2,
+   "defects": [
+    {
+     "x": 180.0,
+     "y": 172.5,
+     "diameter": 20,
+     "depth": 1.5
+    },
+    {
+     "x": 307.5,
+     "y": 190.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F488"
+  },
+  {
+   "kind": "pair",
+   "split": "test",
+   "position": [
+    41,
+    84
+   ],
+   "image": 3,
+   "use": 1,
+   "defects": [
+    {
+     "x": 150.0,
+     "y": 147.5,
+     "diameter": 30,
+     "depth": 0.75
+    },
+    {
+     "x": 182.5,
+     "y": 405.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F489"
+  },
+  {
+   "kind": "pair",
+   "split": "test",
+   "position": [
+    41,
+    84
+   ],
+   "image": 3,
+   "use": 2,
+   "defects": [
+    {
+     "x": 150.0,
+     "y": 147.5,
+     "diameter": 20,
+     "depth": 0.75
+    },
+    {
+     "x": 182.5,
+     "y": 405.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F490"
+  },
+  {
+   "kind": "pair",
+   "split": "test",
+   "position": [
+    70,
+    156
+   ],
+   "image": 7,
+   "use": 1,
+   "defects": [
+    {
+     "x": 215.0,
+     "y": 212.5,
+     "diameter": 20,
+     "depth": 1.5
+    },
+    {
+     "x": 402.5,
+     "y": 387.5,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F491"
+  },
+  {
+   "kind": "pair",
+   "split": "test",
+   "position": [
+    70,
+    156
+   ],
+   "image": 7,
+   "use": 2,
+   "defects": [
+    {
+     "x": 215.0,
+     "y": 212.5,
+     "diameter": 40,
+     "depth": 0.75
+    },
+    {
+     "x": 402.5,
+     "y": 387.5,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F492"
+  },
+  {
+   "kind": "pair",
+   "split": "test",
+   "position": [
+    168,
+    87
+   ],
+   "image": 3,
+   "use": 1,
+   "defects": [
+    {
+     "x": 165.0,
+     "y": 160.0,
+     "diameter": 20,
+     "depth": 2.0
+    },
+    {
+     "x": 227.5,
+     "y": 327.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F493"
+  },
+  {
+   "kind": "pair",
+   "split": "test",
+   "position": [
+    168,
+    87
+   ],
+   "image": 3,
+   "use": 2,
+   "defects": [
+    {
+     "x": 165.0,
+     "y": 160.0,
+     "diameter": 30,
+     "depth": 0.75
+    },
+    {
+     "x": 227.5,
+     "y": 327.5,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F494"
+  },
+  {
+   "kind": "pair",
+   "split": "test",
+   "position": [
+    137,
+    146
+   ],
+   "image": 3,
+   "use": 1,
+   "defects": [
+    {
+     "x": 157.5,
+     "y": 72.5,
+     "diameter": 20,
+     "depth": 0.75
+    },
+    {
+     "x": 205.0,
+     "y": 325.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F495"
+  },
+  {
+   "kind": "pair",
+   "split": "test",
+   "position": [
+    137,
+    146
+   ],
+   "image": 3,
+   "use": 2,
+   "defects": [
+    {
+     "x": 157.5,
+     "y": 72.5,
+     "diameter": 40,
+     "depth": 0.75
+    },
+    {
+     "x": 205.0,
+     "y": 325.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F496"
+  },
+  {
+   "kind": "pair",
+   "split": "test",
+   "position": [
+    1,
+    239
+   ],
+   "image": 6,
+   "use": 1,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 245.0,
+     "diameter": 30,
+     "depth": 1.5
+    },
+    {
+     "x": 107.5,
+     "y": 275.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F497"
+  },
+  {
+   "kind": "pair",
+   "split": "test",
+   "position": [
+    1,
+    239
+   ],
+   "image": 6,
+   "use": 2,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 245.0,
+     "diameter": 20,
+     "depth": 2.0
+    },
+    {
+     "x": 107.5,
+     "y": 275.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F498"
+  },
+  {
+   "kind": "pair",
+   "split": "test",
+   "position": [
+    247,
+    127
+   ],
+   "image": 1,
+   "use": 1,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 215.0,
+     "diameter": 20,
+     "depth": 1.5
+    },
+    {
+     "x": 137.5,
+     "y": 187.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F499"
+  },
+  {
+   "kind": "pair",
+   "split": "test",
+   "position": [
+    247,
+    127
+   ],
+   "image": 1,
+   "use": 2,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 215.0,
+     "diameter": 20,
+     "depth": 2.0
+    },
+    {
+     "x": 137.5,
+     "y": 187.5,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F500"
+  }
+ ]
+}

@@ -1,0 +1,1916 @@
+{
+ "timing": {
+  "walls": {
+   "wall_s": 1201.3302607536316,
+   "cpu_s": 8210.515625,
+   "lowest_free_gb": 3.07110595703125,
+   "ended": 0,
+   "most_workers": 8,
+   "failed": [],
+   "built": 21,
+   "needed": 27
+  },
+  "fits": {
+   "wall_s": 140.57097482681274,
+   "cpu_s": 293.640625,
+   "lowest_free_gb": 2.884166717529297,
+   "ended": 1,
+   "most_workers": 3,
+   "failed": [],
+   "built": 17,
+   "needed": 19
+  },
+  "plates": {
+   "wall_s": 582.6062934398651,
+   "cpu_s": 1127.703125,
+   "lowest_free_gb": 3.687957763671875,
+   "ended": 0,
+   "most_workers": 3,
+   "failed": []
+  }
+ },
+ "not_accepted": {
+  "S1": [
+   "causality: 6.16e-03 of the signal before the first possible arrival at ('P7', 'P5', 100000.0) (limit 0.005); 3 signals"
+  ],
+  "S1S3": [
+   "causality: 7.40e-03 of the signal before the first possible arrival at ('P7', 'P5', 100000.0) (limit 0.005); 3 signals"
+  ],
+  "S1_swapped": [
+   "causality: 6.16e-03 of the signal before the first possible arrival at ('P3', 'P5', 100000.0) (limit 0.005); 3 signals"
+  ],
+  "S1_mirrored": [
+   "causality: 6.16e-03 of the signal before the first possible arrival at ('P5', 'P7', 100000.0) (limit 0.005); 3 signals"
+  ],
+  "S1_diameter": [
+   "causality: 5.29e-03 of the signal before the first possible arrival at ('P5', 'P7', 300000.0) (limit 0.005); 1 signals"
+  ],
+  "S1_depth": [
+   "causality: 5.61e-03 of the signal before the first possible arrival at ('P7', 'P5', 100000.0) (limit 0.005); 2 signals"
+  ],
+  "S1S3_swapped": [
+   "causality: 7.40e-03 of the signal before the first possible arrival at ('P3', 'P5', 100000.0) (limit 0.005); 3 signals"
+  ],
+  "S1S3_mirrored": [
+   "causality: 7.40e-03 of the signal before the first possible arrival at ('P5', 'P7', 100000.0) (limit 0.005); 3 signals"
+  ],
+  "S1S3_depth": [
+   "causality: 8.22e-03 of the signal before the first possible arrival at ('P5', 'P4', 100000.0) (limit 0.005); 2 signals"
+  ],
+  "S1S3_diameter": [
+   "causality: 6.27e-03 of the signal before the first possible arrival at ('P3', 'P5', 100000.0) (limit 0.005); 2 signals"
+  ],
+  "S1S3_depthS3": [
+   "causality: 6.89e-03 of the signal before the first possible arrival at ('P5', 'P4', 100000.0) (limit 0.005); 3 signals"
+  ],
+  "S1S3_op2": [
+   "causality: 7.40e-03 of the signal before the first possible arrival at ('P5', 'P7', 100000.0) (limit 0.005); 3 signals"
+  ],
+  "S1S3_op5": [
+   "causality: 7.40e-03 of the signal before the first possible arrival at ('P1', 'P7', 100000.0) (limit 0.005); 3 signals"
+  ]
+ },
+ "plates": {
+  "B": {
+   "plate": "B",
+   "defects": [
+    {
+     "x": 300.0,
+     "y": 150.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "bounces": 4,
+   "change": [
+    0.46375582453677144,
+    0.028521304127023306,
+    0.0036695849998156925,
+    0.00021201599229558296
+   ],
+   "interaction_radius": 0.0,
+   "walls": {
+    "D1-D1": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.0014860800001770258,
+    "pre_arrival_at": [
+     "P7",
+     "P6",
+     300000.0
+    ],
+    "largest": 0.002424443606287241,
+    "reciprocity_worst": 0.01568199331159735,
+    "reciprocity_median": 0.007484723404170699
+   },
+   "file": {
+    "path": "outputs\\dsm\\dataset\\label_test\\B.npz",
+    "bytes": 2852072,
+    "sha256": "60b2f60f509e3d34380abc7585e81e5244388b728740d493a93c00c1b45660a0"
+   },
+   "accepted": true,
+   "problems": [],
+   "cpu_s": 27.46875,
+   "wall_s": 28.027100801467896,
+   "parts_s": {
+    "fits: load": 0.03125,
+    "interaction set-up": 0.046875,
+    "walls": 0.09375,
+    "first order": 0.421875,
+    "walls: use": 0.875,
+    "spectra": 0.859375,
+    "signals": 20.765625,
+    "time window": 1.828125,
+    "interaction": 0.0625,
+    "checks": 0.109375,
+    "reciprocity (report only)": 2.34375,
+    "write": 0.03125
+   },
+   "peak_ram_gb": 0.701,
+   "peak_commit_gb": 0.714
+  },
+  "S1": {
+   "plate": "S1",
+   "defects": [
+    {
+     "x": 100.0,
+     "y": 60.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "bounces": 6,
+   "change": [
+    1.9886093288200044,
+    0.2916305782755925,
+    0.04779905576459955,
+    0.008632928197631385,
+    0.002048613210575997,
+    0.0005356714722070267
+   ],
+   "interaction_radius": 0.0,
+   "walls": {
+    "D1-D1": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.006162779405713081,
+    "pre_arrival_at": [
+     "P7",
+     "P5",
+     100000.0
+    ],
+    "largest": 0.0022535899188369513,
+    "reciprocity_worst": 0.040781249461692266,
+    "reciprocity_median": 0.01403508596125553
+   },
+   "accepted": false,
+   "problems": [
+    "causality: 6.16e-03 of the signal before the first possible arrival at ('P7', 'P5', 100000.0) (limit 0.005); 3 signals"
+   ],
+   "cpu_s": 38.015625,
+   "wall_s": 38.946077823638916,
+   "parts_s": {
+    "fits: load": 0.09375,
+    "interaction set-up": 0.046875,
+    "walls": 0.0625,
+    "first order": 0.4375,
+    "walls: use": 1.25,
+    "spectra": 1.125,
+    "signals": 29.609375,
+    "time window": 2.890625,
+    "interaction": 0.109375,
+    "checks": 0.109375,
+    "reciprocity (report only)": 2.28125
+   },
+   "peak_ram_gb": 0.699,
+   "peak_commit_gb": 0.712
+  },
+  "S2": {
+   "plate": "S2",
+   "defects": [
+    {
+     "x": 170.0,
+     "y": 300.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "bounces": 4,
+   "change": [
+    0.17800412326256837,
+    0.010051758117137106,
+    0.0004572331584630667,
+    2.3442833463723266e-05
+   ],
+   "interaction_radius": 0.0,
+   "walls": {
+    "D1-D1": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.001278694486245513,
+    "pre_arrival_at": [
+     "P4",
+     "P2",
+     300000.0
+    ],
+    "largest": 0.0012561455368995667,
+    "reciprocity_worst": 0.010682168420884522,
+    "reciprocity_median": 0.005367838454428918
+   },
+   "file": {
+    "path": "outputs\\dsm\\dataset\\label_test\\S2.npz",
+    "bytes": 2852080,
+    "sha256": "5c3a8fa480e43908c12d6931456bcdc3a7bba8d1ce46b2c91c89a7580fcff280"
+   },
+   "accepted": true,
+   "problems": [],
+   "cpu_s": 25.71875,
+   "wall_s": 26.47248601913452,
+   "parts_s": {
+    "fits: load": 0.046875,
+    "interaction set-up": 0.03125,
+    "walls": 0.078125,
+    "first order": 0.28125,
+    "walls: use": 0.8125,
+    "spectra": 0.4375,
+    "signals": 20.046875,
+    "time window": 1.59375,
+    "interaction": 0.015625,
+    "checks": 0.125,
+    "reciprocity (report only)": 2.234375,
+    "write": 0.015625
+   },
+   "peak_ram_gb": 0.684,
+   "peak_commit_gb": 0.697
+  },
+  "Z": {
+   "plate": "Z",
+   "defects": [
+    {
+     "x": 82.5,
+     "y": 182.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "bounces": 4,
+   "change": [
+    0.492798916410911,
+    0.010028166512022846,
+    0.0002798728020448585,
+    0.00012390806638481113
+   ],
+   "interaction_radius": 0.0,
+   "walls": {
+    "D1-D1": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.0019219066016376019,
+    "pre_arrival_at": [
+     "P5",
+     "P7",
+     100000.0
+    ],
+    "largest": 0.002975284354761243,
+    "reciprocity_worst": 0.0074328526897988745,
+    "reciprocity_median": 0.0029518247652860034
+   },
+   "file": {
+    "path": "outputs\\dsm\\dataset\\label_test\\Z.npz",
+    "bytes": 2852084,
+    "sha256": "139dea0904325ae43f1b967f82413fb7d7809c466554cbf3b83298a658106ab9"
+   },
+   "accepted": true,
+   "problems": [],
+   "cpu_s": 26.0,
+   "wall_s": 26.621105194091797,
+   "parts_s": {
+    "fits: load": 0.03125,
+    "interaction set-up": 0.03125,
+    "walls": 0.0625,
+    "first order": 0.359375,
+    "walls: use": 0.75,
+    "spectra": 0.609375,
+    "signals": 19.953125,
+    "time window": 1.75,
+    "interaction": 0.046875,
+    "checks": 0.09375,
+    "reciprocity (report only)": 2.3125,
+    "write": 0.0
+   },
+   "peak_ram_gb": 0.691,
+   "peak_commit_gb": 0.705
+  },
+  "S1S3": {
+   "plate": "S1S3",
+   "defects": [
+    {
+     "x": 100.0,
+     "y": 60.0,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 145.0,
+     "y": 85.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "bounces": 6,
+   "change": [
+    1.7271741773106477,
+    0.3749665140807342,
+    0.04569429450706923,
+    0.008915434775957727,
+    0.0019791283375152945,
+    0.0008672452156561185
+   ],
+   "interaction_radius": 0.4695547015884718,
+   "walls": {
+    "D1-D1": "stored",
+    "D1-D2": "stored",
+    "D2-D1": "stored",
+    "D2-D2": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.00739547424018383,
+    "pre_arrival_at": [
+     "P7",
+     "P5",
+     100000.0
+    ],
+    "largest": 0.002044540597125888,
+    "reciprocity_worst": 0.04816247671301736,
+    "reciprocity_median": 0.014620316392292065
+   },
+   "accepted": false,
+   "problems": [
+    "causality: 7.40e-03 of the signal before the first possible arrival at ('P7', 'P5', 100000.0) (limit 0.005); 3 signals"
+   ],
+   "cpu_s": 57.765625,
+   "wall_s": 59.22450542449951,
+   "parts_s": {
+    "fits: load": 0.0625,
+    "interaction set-up": 8.671875,
+    "walls": 0.265625,
+    "spectra": 5.5625,
+    "first order": 0.0,
+    "walls: use": 4.609375,
+    "signals": 28.640625,
+    "time window": 5.890625,
+    "interaction": 1.5625,
+    "checks": 0.203125,
+    "reciprocity (report only)": 2.296875
+   },
+   "peak_ram_gb": 1.337,
+   "peak_commit_gb": 1.35
+  },
+  "B_swapped": {
+   "plate": "B_swapped",
+   "defects": [
+    {
+     "x": 150.0,
+     "y": 300.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "bounces": 4,
+   "change": [
+    0.46375579289320146,
+    0.0285212945154939,
+    0.0036695847647064948,
+    0.00021201489093005259
+   ],
+   "interaction_radius": 0.0,
+   "walls": {
+    "D1-D1": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.0014860907103866339,
+    "pre_arrival_at": [
+     "P3",
+     "P4",
+     300000.0
+    ],
+    "largest": 0.002424443606287241,
+    "reciprocity_worst": 0.015711002055385472,
+    "reciprocity_median": 0.0074871074292282005
+   },
+   "file": {
+    "path": "outputs\\dsm\\dataset\\label_test\\B_swapped.npz",
+    "bytes": 2852112,
+    "sha256": "dbe7c8d01109d139e4054f3cf9ac22491402a24c62f94842c76238a52d467972"
+   },
+   "accepted": true,
+   "problems": [],
+   "cpu_s": 25.90625,
+   "wall_s": 26.910435914993286,
+   "parts_s": {
+    "fits: load": 0.0625,
+    "interaction set-up": 0.046875,
+    "walls": 0.078125,
+    "first order": 0.4375,
+    "walls: use": 0.765625,
+    "spectra": 0.75,
+    "signals": 19.734375,
+    "time window": 1.703125,
+    "interaction": 0.046875,
+    "checks": 0.09375,
+    "reciprocity (report only)": 2.1875,
+    "write": 0.0
+   },
+   "peak_ram_gb": 0.701,
+   "peak_commit_gb": 0.714
+  },
+  "B_mirrored": {
+   "plate": "B_mirrored",
+   "defects": [
+    {
+     "x": 200.0,
+     "y": 150.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "bounces": 4,
+   "change": [
+    0.46375580506608904,
+    0.02852129114021755,
+    0.0036695850560305786,
+    0.00021201531394613203
+   ],
+   "interaction_radius": 0.0,
+   "walls": {
+    "D1-D1": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.0014860950177535415,
+    "pre_arrival_at": [
+     "P5",
+     "P6",
+     300000.0
+    ],
+    "largest": 0.002424443606287241,
+    "reciprocity_worst": 0.01571104455830875,
+    "reciprocity_median": 0.007484605896657875
+   },
+   "file": {
+    "path": "outputs\\dsm\\dataset\\label_test\\B_mirrored.npz",
+    "bytes": 2852108,
+    "sha256": "63beccfc4dc67b284606ebfd0af08eb787bc1de2a22ed7767164b75f439c12aa"
+   },
+   "accepted": true,
+   "problems": [],
+   "cpu_s": 25.96875,
+   "wall_s": 26.955159902572632,
+   "parts_s": {
+    "fits: load": 0.0625,
+    "interaction set-up": 0.0625,
+    "walls": 0.0625,
+    "first order": 0.421875,
+    "walls: use": 0.625,
+    "spectra": 0.71875,
+    "signals": 19.828125,
+    "time window": 1.703125,
+    "interaction": 0.078125,
+    "checks": 0.109375,
+    "reciprocity (report only)": 2.265625,
+    "write": 0.03125
+   },
+   "peak_ram_gb": 0.699,
+   "peak_commit_gb": 0.713
+  },
+  "B_diameter": {
+   "plate": "B_diameter",
+   "defects": [
+    {
+     "x": 300.0,
+     "y": 150.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "bounces": 4,
+   "change": [
+    0.3129252891251016,
+    0.029195013072863086,
+    0.0028713936889533313,
+    0.00017074352843032584
+   ],
+   "interaction_radius": 0.0,
+   "walls": {
+    "D1-D1": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.0013401408214122057,
+    "pre_arrival_at": [
+     "P6",
+     "P1",
+     100000.0
+    ],
+    "largest": 0.0017116395756602287,
+    "reciprocity_worst": 0.016066058830745578,
+    "reciprocity_median": 0.006412339964431713
+   },
+   "file": {
+    "path": "outputs\\dsm\\dataset\\label_test\\B_diameter.npz",
+    "bytes": 2852116,
+    "sha256": "3d911036ed52fad6bd7d531fff437ca2900f29539365916e851581e7e1e2321b"
+   },
+   "accepted": true,
+   "problems": [],
+   "cpu_s": 25.65625,
+   "wall_s": 26.987385988235474,
+   "parts_s": {
+    "fits: load": 0.046875,
+    "interaction set-up": 0.046875,
+    "walls": 0.0625,
+    "first order": 0.3125,
+    "walls: use": 0.703125,
+    "spectra": 0.5625,
+    "signals": 19.734375,
+    "time window": 1.671875,
+    "interaction": 0.046875,
+    "checks": 0.109375,
+    "reciprocity (report only)": 2.34375,
+    "write": 0.015625
+   },
+   "peak_ram_gb": 0.691,
+   "peak_commit_gb": 0.706
+  },
+  "B_depth": {
+   "plate": "B_depth",
+   "defects": [
+    {
+     "x": 300.0,
+     "y": 150.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "bounces": 4,
+   "change": [
+    0.3501175687970779,
+    0.01360581237238092,
+    0.0010824729853167489,
+    6.481760014455929e-05
+   ],
+   "interaction_radius": 0.0,
+   "walls": {
+    "D1-D1": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.0019413577392697334,
+    "pre_arrival_at": [
+     "P5",
+     "P7",
+     100000.0
+    ],
+    "largest": 0.002030598698183894,
+    "reciprocity_worst": 0.011585497469175325,
+    "reciprocity_median": 0.00488372440203636
+   },
+   "file": {
+    "path": "outputs\\dsm\\dataset\\label_test\\B_depth.npz",
+    "bytes": 2852096,
+    "sha256": "200a25104ca0238be279b469e10d907d4f37a7cf63b969f984d26d802d1e7890"
+   },
+   "accepted": true,
+   "problems": [],
+   "cpu_s": 26.453125,
+   "wall_s": 27.177217960357666,
+   "parts_s": {
+    "fits: load": 0.0625,
+    "interaction set-up": 0.046875,
+    "walls": 0.078125,
+    "first order": 0.4375,
+    "walls: use": 0.71875,
+    "spectra": 0.765625,
+    "signals": 20.15625,
+    "time window": 1.671875,
+    "interaction": 0.0625,
+    "checks": 0.109375,
+    "reciprocity (report only)": 2.328125,
+    "write": 0.015625
+   },
+   "peak_ram_gb": 0.7,
+   "peak_commit_gb": 0.713
+  },
+  "S1_swapped": {
+   "plate": "S1_swapped",
+   "defects": [
+    {
+     "x": 60.0,
+     "y": 100.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "bounces": 6,
+   "change": [
+    1.9886087999572704,
+    0.2916304354692363,
+    0.04779916636915326,
+    0.0086329578821444,
+    0.002048623432991336,
+    0.0005356718038704882
+   ],
+   "interaction_radius": 0.0,
+   "walls": {
+    "D1-D1": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.006163655314594507,
+    "pre_arrival_at": [
+     "P3",
+     "P5",
+     100000.0
+    ],
+    "largest": 0.002253590151667595,
+    "reciprocity_worst": 0.04086122589064219,
+    "reciprocity_median": 0.014042280636692814
+   },
+   "accepted": false,
+   "problems": [
+    "causality: 6.16e-03 of the signal before the first possible arrival at ('P3', 'P5', 100000.0) (limit 0.005); 3 signals"
+   ],
+   "cpu_s": 37.265625,
+   "wall_s": 38.39505052566528,
+   "parts_s": {
+    "fits: load": 0.046875,
+    "interaction set-up": 0.046875,
+    "walls": 0.078125,
+    "first order": 0.421875,
+    "walls: use": 1.0625,
+    "spectra": 1.15625,
+    "signals": 29.21875,
+    "time window": 2.734375,
+    "interaction": 0.09375,
+    "checks": 0.125,
+    "reciprocity (report only)": 2.28125
+   },
+   "peak_ram_gb": 0.699,
+   "peak_commit_gb": 0.713
+  },
+  "S1_mirrored": {
+   "plate": "S1_mirrored",
+   "defects": [
+    {
+     "x": 400.0,
+     "y": 60.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "bounces": 6,
+   "change": [
+    1.9886095851353918,
+    0.2916305360751459,
+    0.04779905593587094,
+    0.00863292938980588,
+    0.0020486123745285575,
+    0.0005356715024802566
+   ],
+   "interaction_radius": 0.0,
+   "walls": {
+    "D1-D1": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.006163415033370256,
+    "pre_arrival_at": [
+     "P5",
+     "P7",
+     100000.0
+    ],
+    "largest": 0.002253590151667595,
+    "reciprocity_worst": 0.04086108446721405,
+    "reciprocity_median": 0.014019027357780937
+   },
+   "accepted": false,
+   "problems": [
+    "causality: 6.16e-03 of the signal before the first possible arrival at ('P5', 'P7', 100000.0) (limit 0.005); 3 signals"
+   ],
+   "cpu_s": 37.4375,
+   "wall_s": 38.80729937553406,
+   "parts_s": {
+    "fits: load": 0.03125,
+    "interaction set-up": 0.0625,
+    "walls": 0.046875,
+    "first order": 0.453125,
+    "walls: use": 1.109375,
+    "spectra": 1.171875,
+    "signals": 29.171875,
+    "time window": 2.8125,
+    "interaction": 0.109375,
+    "checks": 0.109375,
+    "reciprocity (report only)": 2.359375
+   },
+   "peak_ram_gb": 0.701,
+   "peak_commit_gb": 0.714
+  },
+  "S1_diameter": {
+   "plate": "S1_diameter",
+   "defects": [
+    {
+     "x": 100.0,
+     "y": 60.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "bounces": 5,
+   "change": [
+    1.0507272095991838,
+    0.2297034339694122,
+    0.02658712530687133,
+    0.004768200578698434,
+    0.0010132276584258121
+   ],
+   "interaction_radius": 0.0,
+   "walls": {
+    "D1-D1": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.005285653285682201,
+    "pre_arrival_at": [
+     "P5",
+     "P7",
+     300000.0
+    ],
+    "largest": 0.0019986708648502827,
+    "reciprocity_worst": 0.04213746825038004,
+    "reciprocity_median": 0.010776321448466838
+   },
+   "accepted": false,
+   "problems": [
+    "causality: 5.29e-03 of the signal before the first possible arrival at ('P5', 'P7', 300000.0) (limit 0.005); 1 signals"
+   ],
+   "cpu_s": 31.984375,
+   "wall_s": 32.72388172149658,
+   "parts_s": {
+    "fits: load": 0.046875,
+    "interaction set-up": 0.0625,
+    "walls": 0.078125,
+    "first order": 0.328125,
+    "walls: use": 0.90625,
+    "spectra": 0.78125,
+    "signals": 24.859375,
+    "time window": 2.28125,
+    "interaction": 0.0625,
+    "checks": 0.15625,
+    "reciprocity (report only)": 2.421875
+   },
+   "peak_ram_gb": 0.692,
+   "peak_commit_gb": 0.705
+  },
+  "S1_depth": {
+   "plate": "S1_depth",
+   "defects": [
+    {
+     "x": 100.0,
+     "y": 60.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "bounces": 5,
+   "change": [
+    2.0935186006060076,
+    0.21819404528391306,
+    0.01761979506844997,
+    0.0028141281867051136,
+    0.00046904377536864493
+   ],
+   "interaction_radius": 0.0,
+   "walls": {
+    "D1-D1": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.0056098029017448425,
+    "pre_arrival_at": [
+     "P7",
+     "P5",
+     100000.0
+    ],
+    "largest": 0.002229673322290182,
+    "reciprocity_worst": 0.02019332028082266,
+    "reciprocity_median": 0.008571295100404684
+   },
+   "accepted": false,
+   "problems": [
+    "causality: 5.61e-03 of the signal before the first possible arrival at ('P7', 'P5', 100000.0) (limit 0.005); 2 signals"
+   ],
+   "cpu_s": 32.015625,
+   "wall_s": 32.60093069076538,
+   "parts_s": {
+    "fits: load": 0.046875,
+    "interaction set-up": 0.015625,
+    "walls": 0.078125,
+    "first order": 0.4375,
+    "walls: use": 0.9375,
+    "spectra": 0.90625,
+    "signals": 24.65625,
+    "time window": 2.3125,
+    "interaction": 0.078125,
+    "checks": 0.109375,
+    "reciprocity (report only)": 2.4375
+   },
+   "peak_ram_gb": 0.7,
+   "peak_commit_gb": 0.714
+  },
+  "S2_swapped": {
+   "plate": "S2_swapped",
+   "defects": [
+    {
+     "x": 300.0,
+     "y": 170.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "bounces": 4,
+   "change": [
+    0.17800407543866434,
+    0.010051760085784744,
+    0.0004572545250494846,
+    2.3442004668720902e-05
+   ],
+   "interaction_radius": 0.0,
+   "walls": {
+    "D1-D1": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.0012787763262167573,
+    "pre_arrival_at": [
+     "P6",
+     "P8",
+     300000.0
+    ],
+    "largest": 0.001256145304068923,
+    "reciprocity_worst": 0.010680626541493378,
+    "reciprocity_median": 0.005371357045905972
+   },
+   "file": {
+    "path": "outputs\\dsm\\dataset\\label_test\\S2_swapped.npz",
+    "bytes": 2852112,
+    "sha256": "292311d15955c317f92c73d29a69070e1dde915c7ea92f79adcf0c0570495859"
+   },
+   "accepted": true,
+   "problems": [],
+   "cpu_s": 26.125,
+   "wall_s": 26.791873693466187,
+   "parts_s": {
+    "fits: load": 0.046875,
+    "interaction set-up": 0.046875,
+    "walls": 0.109375,
+    "first order": 0.25,
+    "walls: use": 0.765625,
+    "spectra": 0.484375,
+    "signals": 20.28125,
+    "time window": 1.71875,
+    "interaction": 0.03125,
+    "checks": 0.125,
+    "reciprocity (report only)": 2.25,
+    "write": 0.015625
+   },
+   "peak_ram_gb": 0.685,
+   "peak_commit_gb": 0.698
+  },
+  "S2_mirrored": {
+   "plate": "S2_mirrored",
+   "defects": [
+    {
+     "x": 330.0,
+     "y": 300.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "bounces": 4,
+   "change": [
+    0.17800405522088247,
+    0.010051752670628647,
+    0.0004572325542844509,
+    2.3442781465879305e-05
+   ],
+   "interaction_radius": 0.0,
+   "walls": {
+    "D1-D1": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.0012787351151928306,
+    "pre_arrival_at": [
+     "P8",
+     "P2",
+     300000.0
+    ],
+    "largest": 0.0012561450712382793,
+    "reciprocity_worst": 0.01068057008271078,
+    "reciprocity_median": 0.005371355937112998
+   },
+   "file": {
+    "path": "outputs\\dsm\\dataset\\label_test\\S2_mirrored.npz",
+    "bytes": 2852116,
+    "sha256": "ac5e7dc27ff5ea6e788d3139495f5d3d9d0c65c4a9e7b5a07ff3232b961f7f4a"
+   },
+   "accepted": true,
+   "problems": [],
+   "cpu_s": 25.953125,
+   "wall_s": 26.727187395095825,
+   "parts_s": {
+    "fits: load": 0.03125,
+    "interaction set-up": 0.078125,
+    "walls": 0.078125,
+    "first order": 0.234375,
+    "walls: use": 0.6875,
+    "spectra": 0.515625,
+    "signals": 20.09375,
+    "time window": 1.75,
+    "interaction": 0.046875,
+    "checks": 0.125,
+    "reciprocity (report only)": 2.296875,
+    "write": 0.015625
+   },
+   "peak_ram_gb": 0.683,
+   "peak_commit_gb": 0.697
+  },
+  "S2_diameter": {
+   "plate": "S2_diameter",
+   "defects": [
+    {
+     "x": 170.0,
+     "y": 300.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "bounces": 4,
+   "change": [
+    0.34712077395712015,
+    0.025605280577326667,
+    0.0023423205255734447,
+    0.0001202247412609452
+   ],
+   "interaction_radius": 0.0,
+   "walls": {
+    "D1-D1": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.001543792779557407,
+    "pre_arrival_at": [
+     "P5",
+     "P3",
+     100000.0
+    ],
+    "largest": 0.0021525609772652388,
+    "reciprocity_worst": 0.01530865017253596,
+    "reciprocity_median": 0.005517747581463257
+   },
+   "file": {
+    "path": "outputs\\dsm\\dataset\\label_test\\S2_diameter.npz",
+    "bytes": 2852112,
+    "sha256": "2cbbc57d0d7268d263be642c737e52c30cfec88204b7b68b2514c742ecff41a3"
+   },
+   "accepted": true,
+   "problems": [],
+   "cpu_s": 26.65625,
+   "wall_s": 27.169291257858276,
+   "parts_s": {
+    "fits: load": 0.046875,
+    "interaction set-up": 0.046875,
+    "walls": 0.078125,
+    "first order": 0.34375,
+    "walls: use": 0.765625,
+    "spectra": 0.671875,
+    "signals": 20.453125,
+    "time window": 1.703125,
+    "interaction": 0.046875,
+    "checks": 0.125,
+    "reciprocity (report only)": 2.375,
+    "write": 0.0
+   },
+   "peak_ram_gb": 0.694,
+   "peak_commit_gb": 0.707
+  },
+  "S2_depth": {
+   "plate": "S2_depth",
+   "defects": [
+    {
+     "x": 170.0,
+     "y": 300.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "bounces": 4,
+   "change": [
+    0.3611147142897013,
+    0.006815724597153813,
+    0.00026398135234864293,
+    2.910860498028404e-05
+   ],
+   "interaction_radius": 0.0,
+   "walls": {
+    "D1-D1": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.0010618517408147454,
+    "pre_arrival_at": [
+     "P1",
+     "P3",
+     100000.0
+    ],
+    "largest": 0.002220507012680173,
+    "reciprocity_worst": 0.00839473672983687,
+    "reciprocity_median": 0.003478033851788495
+   },
+   "file": {
+    "path": "outputs\\dsm\\dataset\\label_test\\S2_depth.npz",
+    "bytes": 2852100,
+    "sha256": "d994f79b0fdf4438a4c058de0e371c0b1efeb442b4ba8ded3f1f1bfc2c25ac3b"
+   },
+   "accepted": true,
+   "problems": [],
+   "cpu_s": 26.0625,
+   "wall_s": 26.70707416534424,
+   "parts_s": {
+    "fits: load": 0.046875,
+    "interaction set-up": 0.03125,
+    "walls": 0.0625,
+    "first order": 0.25,
+    "walls: use": 0.734375,
+    "spectra": 0.46875,
+    "signals": 20.15625,
+    "time window": 1.671875,
+    "interaction": 0.03125,
+    "checks": 0.140625,
+    "reciprocity (report only)": 2.453125,
+    "write": 0.015625
+   },
+   "peak_ram_gb": 0.685,
+   "peak_commit_gb": 0.698
+  },
+  "S1S3_swapped": {
+   "plate": "S1S3_swapped",
+   "defects": [
+    {
+     "x": 60.0,
+     "y": 100.0,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 85.0,
+     "y": 145.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "bounces": 6,
+   "change": [
+    1.7271738880800591,
+    0.37496773255444354,
+    0.0456938640759953,
+    0.008915432423531933,
+    0.001979147176159238,
+    0.000867233927470176
+   ],
+   "interaction_radius": 0.469554701588472,
+   "walls": {
+    "D1-D1": "stored",
+    "D1-D2": "stored",
+    "D2-D1": "stored",
+    "D2-D2": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.007398211397230625,
+    "pre_arrival_at": [
+     "P3",
+     "P5",
+     100000.0
+    ],
+    "largest": 0.0020445408299565315,
+    "reciprocity_worst": 0.04791818943424294,
+    "reciprocity_median": 0.014597002649067943
+   },
+   "accepted": false,
+   "problems": [
+    "causality: 7.40e-03 of the signal before the first possible arrival at ('P3', 'P5', 100000.0) (limit 0.005); 3 signals"
+   ],
+   "cpu_s": 58.875,
+   "wall_s": 60.431713342666626,
+   "parts_s": {
+    "fits: load": 0.09375,
+    "interaction set-up": 8.9375,
+    "walls": 0.28125,
+    "spectra": 5.65625,
+    "first order": 0.0,
+    "walls: use": 4.765625,
+    "signals": 29.21875,
+    "time window": 5.8125,
+    "interaction": 1.625,
+    "checks": 0.171875,
+    "reciprocity (report only)": 2.3125
+   },
+   "peak_ram_gb": 1.335,
+   "peak_commit_gb": 1.349
+  },
+  "S1S3_mirrored": {
+   "plate": "S1S3_mirrored",
+   "defects": [
+    {
+     "x": 400.0,
+     "y": 60.0,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 355.0,
+     "y": 85.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "bounces": 6,
+   "change": [
+    1.727174129153327,
+    0.3749664741046197,
+    0.04569431559036713,
+    0.008915434857933611,
+    0.0019791291361442066,
+    0.0008672463581622581
+   ],
+   "interaction_radius": 0.46955470158847284,
+   "walls": {
+    "D1-D1": "stored",
+    "D1-D2": "stored",
+    "D2-D1": "stored",
+    "D2-D2": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.0073953792452812195,
+    "pre_arrival_at": [
+     "P5",
+     "P7",
+     100000.0
+    ],
+    "largest": 0.002044540597125888,
+    "reciprocity_worst": 0.04791789154151158,
+    "reciprocity_median": 0.014581172732079265
+   },
+   "accepted": false,
+   "problems": [
+    "causality: 7.40e-03 of the signal before the first possible arrival at ('P5', 'P7', 100000.0) (limit 0.005); 3 signals"
+   ],
+   "cpu_s": 60.390625,
+   "wall_s": 61.86954069137573,
+   "parts_s": {
+    "fits: load": 0.125,
+    "interaction set-up": 9.203125,
+    "walls": 0.25,
+    "spectra": 5.859375,
+    "first order": 0.0,
+    "walls: use": 4.578125,
+    "signals": 29.671875,
+    "time window": 5.859375,
+    "interaction": 1.59375,
+    "checks": 0.1875,
+    "reciprocity (report only)": 3.0625
+   },
+   "peak_ram_gb": 1.33,
+   "peak_commit_gb": 1.35
+  },
+  "S1S3_depth": {
+   "plate": "S1S3_depth",
+   "defects": [
+    {
+     "x": 100.0,
+     "y": 60.0,
+     "diameter": 40,
+     "depth": 1.5
+    },
+    {
+     "x": 145.0,
+     "y": 85.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "bounces": 5,
+   "change": [
+    1.717028118175938,
+    0.22434087926469679,
+    0.023815827894126788,
+    0.004677340565417359,
+    0.0009918526899149445
+   ],
+   "interaction_radius": 0.3627229081313022,
+   "walls": {
+    "D1-D1": "stored",
+    "D1-D2": "stored",
+    "D2-D1": "stored",
+    "D2-D2": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.008217938244342804,
+    "pre_arrival_at": [
+     "P5",
+     "P4",
+     100000.0
+    ],
+    "largest": 0.002865306567400694,
+    "reciprocity_worst": 0.02903445226672597,
+    "reciprocity_median": 0.008663713757315339
+   },
+   "accepted": false,
+   "problems": [
+    "causality: 8.22e-03 of the signal before the first possible arrival at ('P5', 'P4', 100000.0) (limit 0.005); 2 signals"
+   ],
+   "cpu_s": 52.046875,
+   "wall_s": 52.919692277908325,
+   "parts_s": {
+    "fits: load": 0.109375,
+    "interaction set-up": 9.328125,
+    "walls": 0.390625,
+    "spectra": 5.59375,
+    "first order": 0.0,
+    "walls: use": 3.828125,
+    "signals": 24.625,
+    "time window": 4.53125,
+    "interaction": 1.171875,
+    "checks": 0.171875,
+    "reciprocity (report only)": 2.296875
+   },
+   "peak_ram_gb": 1.33,
+   "peak_commit_gb": 1.342
+  },
+  "S1S3_diameter": {
+   "plate": "S1S3_diameter",
+   "defects": [
+    {
+     "x": 100.0,
+     "y": 60.0,
+     "diameter": 30,
+     "depth": 2.0
+    },
+    {
+     "x": 145.0,
+     "y": 85.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "bounces": 6,
+   "change": [
+    0.9897472348873303,
+    0.3776467789195563,
+    0.07455015908444168,
+    0.009992119649699815,
+    0.0015575070610212704,
+    0.0004240269681299981
+   ],
+   "interaction_radius": 0.43467154019686877,
+   "walls": {
+    "D1-D1": "stored",
+    "D1-D2": "stored",
+    "D2-D1": "stored",
+    "D2-D2": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.006270321551710367,
+    "pre_arrival_at": [
+     "P3",
+     "P5",
+     100000.0
+    ],
+    "largest": 0.0021068581845611334,
+    "reciprocity_worst": 0.03885182844876654,
+    "reciprocity_median": 0.01145505650690744
+   },
+   "accepted": false,
+   "problems": [
+    "causality: 6.27e-03 of the signal before the first possible arrival at ('P3', 'P5', 100000.0) (limit 0.005); 2 signals"
+   ],
+   "cpu_s": 55.78125,
+   "wall_s": 56.51162147521973,
+   "parts_s": {
+    "fits: load": 0.109375,
+    "interaction set-up": 6.96875,
+    "walls": 0.296875,
+    "spectra": 4.765625,
+    "first order": 0.0,
+    "walls: use": 4.484375,
+    "signals": 30.03125,
+    "time window": 5.734375,
+    "interaction": 1.15625,
+    "checks": 0.140625,
+    "reciprocity (report only)": 2.09375
+   },
+   "peak_ram_gb": 1.233,
+   "peak_commit_gb": 1.244
+  },
+  "Z_swapped": {
+   "plate": "Z_swapped",
+   "defects": [
+    {
+     "x": 182.5,
+     "y": 82.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "bounces": 4,
+   "change": [
+    0.49279924239361506,
+    0.010028221611111826,
+    0.00027987431684325736,
+    0.00012390788573913257
+   ],
+   "interaction_radius": 0.0,
+   "walls": {
+    "D1-D1": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.0019220245303586125,
+    "pre_arrival_at": [
+     "P5",
+     "P3",
+     100000.0
+    ],
+    "largest": 0.002975284121930599,
+    "reciprocity_worst": 0.007437687546703845,
+    "reciprocity_median": 0.0029549105665203235
+   },
+   "file": {
+    "path": "outputs\\dsm\\dataset\\label_test\\Z_swapped.npz",
+    "bytes": 2852112,
+    "sha256": "77d88bdc8036f49e82d44da5a195c65300f33eacbcd0149d304bce4566429ee3"
+   },
+   "accepted": true,
+   "problems": [],
+   "cpu_s": 27.625,
+   "wall_s": 28.155145406723022,
+   "parts_s": {
+    "fits: load": 0.0625,
+    "interaction set-up": 0.03125,
+    "walls": 0.078125,
+    "first order": 0.328125,
+    "walls: use": 0.734375,
+    "spectra": 0.609375,
+    "signals": 20.84375,
+    "time window": 1.75,
+    "interaction": 0.015625,
+    "checks": 0.15625,
+    "reciprocity (report only)": 2.984375,
+    "write": 0.03125
+   },
+   "peak_ram_gb": 0.693,
+   "peak_commit_gb": 0.704
+  },
+  "Z_mirrored": {
+   "plate": "Z_mirrored",
+   "defects": [
+    {
+     "x": 417.5,
+     "y": 182.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "bounces": 4,
+   "change": [
+    0.4927992354104937,
+    0.010028212914266948,
+    0.0002798745752377881,
+    0.0001239078129863863
+   ],
+   "interaction_radius": 0.0,
+   "walls": {
+    "D1-D1": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.0019217922817915678,
+    "pre_arrival_at": [
+     "P7",
+     "P5",
+     100000.0
+    ],
+    "largest": 0.0029752845875918865,
+    "reciprocity_worst": 0.007432727662906567,
+    "reciprocity_median": 0.0029542213073301526
+   },
+   "file": {
+    "path": "outputs\\dsm\\dataset\\label_test\\Z_mirrored.npz",
+    "bytes": 2852124,
+    "sha256": "c3c993dbd36ed81e530d2bab8a226d48534ec3e1b13091737844055066a48c6d"
+   },
+   "accepted": true,
+   "problems": [],
+   "cpu_s": 27.5,
+   "wall_s": 28.257874727249146,
+   "parts_s": {
+    "fits: load": 0.046875,
+    "interaction set-up": 0.03125,
+    "walls": 0.0625,
+    "first order": 0.34375,
+    "walls: use": 0.71875,
+    "spectra": 0.5625,
+    "signals": 21.25,
+    "time window": 1.75,
+    "interaction": 0.03125,
+    "checks": 0.140625,
+    "reciprocity (report only)": 2.546875,
+    "write": 0.015625
+   },
+   "peak_ram_gb": 0.692,
+   "peak_commit_gb": 0.705
+  },
+  "Z_diameter": {
+   "plate": "Z_diameter",
+   "defects": [
+    {
+     "x": 82.5,
+     "y": 182.5,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "bounces": 4,
+   "change": [
+    0.7712985583428102,
+    0.01589357644628793,
+    0.0003813059372607187,
+    0.00017554357856756466
+   ],
+   "interaction_radius": 0.0,
+   "walls": {
+    "D1-D1": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.0018703590612858534,
+    "pre_arrival_at": [
+     "P7",
+     "P5",
+     100000.0
+    ],
+    "largest": 0.00401943689212203,
+    "reciprocity_worst": 0.007247929102049442,
+    "reciprocity_median": 0.0029320004107963003
+   },
+   "file": {
+    "path": "outputs\\dsm\\dataset\\label_test\\Z_diameter.npz",
+    "bytes": 2852112,
+    "sha256": "8ce04ba2547bd015794fd0aab96fe8e184fe80862c3c9d91409c7f03548eba37"
+   },
+   "accepted": true,
+   "problems": [],
+   "cpu_s": 27.328125,
+   "wall_s": 27.852606534957886,
+   "parts_s": {
+    "fits: load": 0.0625,
+    "interaction set-up": 0.0625,
+    "walls": 0.0625,
+    "first order": 0.515625,
+    "walls: use": 0.734375,
+    "spectra": 0.765625,
+    "signals": 20.953125,
+    "time window": 1.71875,
+    "interaction": 0.0625,
+    "checks": 0.078125,
+    "reciprocity (report only)": 2.296875,
+    "write": 0.015625
+   },
+   "peak_ram_gb": 0.7,
+   "peak_commit_gb": 0.713
+  },
+  "Z_depth": {
+   "plate": "Z_depth",
+   "defects": [
+    {
+     "x": 82.5,
+     "y": 182.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "bounces": 4,
+   "change": [
+    0.8685890549366627,
+    0.027989570203107106,
+    0.0016337537648877041,
+    0.00017275437726576478
+   ],
+   "interaction_radius": 0.0,
+   "walls": {
+    "D1-D1": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.0021289209835231304,
+    "pre_arrival_at": [
+     "P3",
+     "P5",
+     100000.0
+    ],
+    "largest": 0.002978002652525902,
+    "reciprocity_worst": 0.009810636958570209,
+    "reciprocity_median": 0.0041710433923857065
+   },
+   "file": {
+    "path": "outputs\\dsm\\dataset\\label_test\\Z_depth.npz",
+    "bytes": 2852100,
+    "sha256": "809652568d90ec64fbd09cf230b60931e53309ec721b6ccba9c34b80dad51ed9"
+   },
+   "accepted": true,
+   "problems": [],
+   "cpu_s": 25.078125,
+   "wall_s": 25.611100673675537,
+   "parts_s": {
+    "fits: load": 0.046875,
+    "interaction set-up": 0.078125,
+    "walls": 0.078125,
+    "first order": 0.359375,
+    "walls: use": 0.75,
+    "spectra": 0.5625,
+    "signals": 19.3125,
+    "time window": 1.703125,
+    "interaction": 0.015625,
+    "checks": 0.09375,
+    "reciprocity (report only)": 2.046875,
+    "write": 0.03125
+   },
+   "peak_ram_gb": 0.693,
+   "peak_commit_gb": 0.706
+  },
+  "S1S3_depthS3": {
+   "plate": "S1S3_depthS3",
+   "defects": [
+    {
+     "x": 100.0,
+     "y": 60.0,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 145.0,
+     "y": 85.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "bounces": 6,
+   "change": [
+    1.5340280452467336,
+    0.254079370983208,
+    0.04620803060916725,
+    0.006967328167837668,
+    0.0018512982250593537,
+    0.0011628046158418778
+   ],
+   "interaction_radius": 0.398667367966486,
+   "walls": {
+    "D1-D1": "stored",
+    "D1-D2": "stored",
+    "D2-D1": "stored",
+    "D2-D2": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.006886078976094723,
+    "pre_arrival_at": [
+     "P5",
+     "P4",
+     100000.0
+    ],
+    "largest": 0.0025658218655735254,
+    "reciprocity_worst": 0.05028267343590484,
+    "reciprocity_median": 0.012383537029328404
+   },
+   "accepted": false,
+   "problems": [
+    "causality: 6.89e-03 of the signal before the first possible arrival at ('P5', 'P4', 100000.0) (limit 0.005); 3 signals"
+   ],
+   "cpu_s": 59.03125,
+   "wall_s": 60.403278827667236,
+   "parts_s": {
+    "fits: load": 0.09375,
+    "interaction set-up": 7.875,
+    "walls": 0.25,
+    "spectra": 5.71875,
+    "first order": 0.0,
+    "walls: use": 4.734375,
+    "signals": 29.5625,
+    "time window": 5.921875,
+    "interaction": 1.625,
+    "checks": 0.203125,
+    "reciprocity (report only)": 3.046875
+   },
+   "peak_ram_gb": 1.338,
+   "peak_commit_gb": 1.351
+  },
+  "S1S3_op2": {
+   "plate": "S1S3_op2",
+   "defects": [
+    {
+     "x": 400.0,
+     "y": 60.0,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 355.0,
+     "y": 85.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "bounces": 6,
+   "change": [
+    1.727174129153327,
+    0.3749664741046197,
+    0.04569431559036713,
+    0.008915434857933611,
+    0.0019791291361442066,
+    0.0008672463581622581
+   ],
+   "interaction_radius": 0.46955470158847284,
+   "walls": {
+    "D1-D1": "stored",
+    "D1-D2": "stored",
+    "D2-D1": "stored",
+    "D2-D2": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.0073953792452812195,
+    "pre_arrival_at": [
+     "P5",
+     "P7",
+     100000.0
+    ],
+    "largest": 0.002044540597125888,
+    "reciprocity_worst": 0.04791789154151158,
+    "reciprocity_median": 0.014581172732079265
+   },
+   "accepted": false,
+   "problems": [
+    "causality: 7.40e-03 of the signal before the first possible arrival at ('P5', 'P7', 100000.0) (limit 0.005); 3 signals"
+   ],
+   "cpu_s": 61.359375,
+   "wall_s": 62.8503201007843,
+   "parts_s": {
+    "fits: load": 0.078125,
+    "interaction set-up": 8.515625,
+    "walls": 0.3125,
+    "spectra": 6.265625,
+    "first order": 0.015625,
+    "walls: use": 4.921875,
+    "signals": 30.265625,
+    "time window": 5.75,
+    "interaction": 1.703125,
+    "checks": 0.265625,
+    "reciprocity (report only)": 3.265625
+   },
+   "peak_ram_gb": 1.339,
+   "peak_commit_gb": 1.351
+  },
+  "S2_op1": {
+   "plate": "S2_op1",
+   "defects": [
+    {
+     "x": 300.0,
+     "y": 170.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "bounces": 4,
+   "change": [
+    0.17800407543866434,
+    0.010051760085784744,
+    0.0004572545250494846,
+    2.3442004668720902e-05
+   ],
+   "interaction_radius": 0.0,
+   "walls": {
+    "D1-D1": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.0012787763262167573,
+    "pre_arrival_at": [
+     "P6",
+     "P8",
+     300000.0
+    ],
+    "largest": 0.001256145304068923,
+    "reciprocity_worst": 0.010680626541493378,
+    "reciprocity_median": 0.005371357045905972
+   },
+   "file": {
+    "path": "outputs\\dsm\\dataset\\label_test\\S2_op1.npz",
+    "bytes": 2852096,
+    "sha256": "3eb8ba49f7e01ae232e61c0dcf7eddfec8ed554d99b482ee03766eccb3eed593"
+   },
+   "accepted": true,
+   "problems": [],
+   "cpu_s": 29.359375,
+   "wall_s": 29.81071138381958,
+   "parts_s": {
+    "fits: load": 0.046875,
+    "interaction set-up": 0.03125,
+    "walls": 0.0625,
+    "first order": 0.34375,
+    "walls: use": 0.90625,
+    "spectra": 0.65625,
+    "signals": 23.015625,
+    "time window": 1.84375,
+    "interaction": 0.046875,
+    "checks": 0.09375,
+    "reciprocity (report only)": 2.265625,
+    "write": 0.046875
+   },
+   "peak_ram_gb": 0.683,
+   "peak_commit_gb": 0.697
+  },
+  "S1S3_op5": {
+   "plate": "S1S3_op5",
+   "defects": [
+    {
+     "x": 440.0,
+     "y": 100.0,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 415.0,
+     "y": 145.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "bounces": 6,
+   "change": [
+    1.7271740218214517,
+    0.37496769600576896,
+    0.04569383970667166,
+    0.00891543383718041,
+    0.0019791471128064544,
+    0.0008672329997751781
+   ],
+   "interaction_radius": 0.4695547015884718,
+   "walls": {
+    "D1-D1": "stored",
+    "D1-D2": "stored",
+    "D2-D1": "stored",
+    "D2-D2": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.0073986235074698925,
+    "pre_arrival_at": [
+     "P1",
+     "P7",
+     100000.0
+    ],
+    "largest": 0.002044541062787175,
+    "reciprocity_worst": 0.048162861385279095,
+    "reciprocity_median": 0.014614337996932958
+   },
+   "accepted": false,
+   "problems": [
+    "causality: 7.40e-03 of the signal before the first possible arrival at ('P1', 'P7', 100000.0) (limit 0.005); 3 signals"
+   ],
+   "cpu_s": 64.015625,
+   "wall_s": 65.14059638977051,
+   "parts_s": {
+    "fits: load": 0.171875,
+    "interaction set-up": 9.625,
+    "walls": 0.421875,
+    "spectra": 6.25,
+    "first order": 0.0,
+    "walls: use": 4.875,
+    "signals": 31.828125,
+    "time window": 6.15625,
+    "interaction": 1.703125,
+    "checks": 0.1875,
+    "reciprocity (report only)": 2.796875
+   },
+   "peak_ram_gb": 1.34,
+   "peak_commit_gb": 1.352
+  },
+  "Z_op4": {
+   "plate": "Z_op4",
+   "defects": [
+    {
+     "x": 417.5,
+     "y": 317.5,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "bounces": 4,
+   "change": [
+    0.49279884258557816,
+    0.010028153989009555,
+    0.00027987335319564237,
+    0.00012390781109493138
+   ],
+   "interaction_radius": 0.0,
+   "walls": {
+    "D1-D1": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.0019218801753595471,
+    "pre_arrival_at": [
+     "P1",
+     "P3",
+     100000.0
+    ],
+    "largest": 0.0029752852860838175,
+    "reciprocity_worst": 0.007437873463203505,
+    "reciprocity_median": 0.002954820372316403
+   },
+   "file": {
+    "path": "outputs\\dsm\\dataset\\label_test\\Z_op4.npz",
+    "bytes": 2852100,
+    "sha256": "ee22fb28a31d7e28a30feba231e5fc9ee55f7426b255d421e214e40f19ea0383"
+   },
+   "accepted": true,
+   "problems": [],
+   "cpu_s": 27.578125,
+   "wall_s": 28.284218311309814,
+   "parts_s": {
+    "fits: load": 0.0625,
+    "interaction set-up": 0.03125,
+    "walls": 0.078125,
+    "first order": 0.359375,
+    "walls: use": 0.78125,
+    "spectra": 0.625,
+    "signals": 21.3125,
+    "time window": 1.84375,
+    "interaction": 0.046875,
+    "checks": 0.109375,
+    "reciprocity (report only)": 2.3125,
+    "write": 0.015625
+   },
+   "peak_ram_gb": 0.692,
+   "peak_commit_gb": 0.705
+  },
+  "B_op3": {
+   "plate": "B_op3",
+   "defects": [
+    {
+     "x": 300.0,
+     "y": 350.0,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "bounces": 4,
+   "change": [
+    0.463755800316701,
+    0.02852130389154535,
+    0.00366958727919073,
+    0.0002120153803353334
+   ],
+   "interaction_radius": 0.0,
+   "walls": {
+    "D1-D1": "stored"
+   },
+   "checks": {
+    "pre_arrival_worst": 0.0014860954834148288,
+    "pre_arrival_at": [
+     "P1",
+     "P2",
+     300000.0
+    ],
+    "largest": 0.0024244440719485283,
+    "reciprocity_worst": 0.01571106238982417,
+    "reciprocity_median": 0.0074871555200756515
+   },
+   "file": {
+    "path": "outputs\\dsm\\dataset\\label_test\\B_op3.npz",
+    "bytes": 2852096,
+    "sha256": "c61f138bb8e8824d2a1b1c726ebaae0500c784fb543ea90ff18d9e18b7945582"
+   },
+   "accepted": true,
+   "problems": [],
+   "cpu_s": 26.1875,
+   "wall_s": 26.748751878738403,
+   "parts_s": {
+    "fits: load": 0.015625,
+    "interaction set-up": 0.046875,
+    "walls": 0.078125,
+    "first order": 0.5625,
+    "walls: use": 0.84375,
+    "spectra": 0.78125,
+    "signals": 19.96875,
+    "time window": 1.6875,
+    "interaction": 0.046875,
+    "checks": 0.109375,
+    "reciprocity (report only)": 2.046875,
+    "write": 0.0
+   },
+   "peak_ram_gb": 0.701,
+   "peak_commit_gb": 0.714
+  }
+ }
+}

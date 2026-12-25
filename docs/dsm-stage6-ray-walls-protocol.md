@@ -2350,3 +2350,10 @@ Known weakness: the generator itself uses this symmetry for the healthy plate, s
 The unchanged arrival check (200 kHz, 2 % onset, spread about the median offset) on the direct simulations, with the pairs these have (14 for B, 3 otherwise). Candidates: the 10 pilot position sets and the 5 true cases.
 **Rule:** if the own positions are not the best match on every one of the 6 direct runs, the check is retired as unreliable; its pilot failure stays on record. If they are, the 4 failed plates are examined further.
 The generated plates are run through the same pairs for comparison only. Limit of the control: few pairs.
+
+### H1a. Amendment (2026-12-24, written after generation and BEFORE any comparison with a direct run)
+**Result of the generation:** 18 of 31 plates accepted. The generator **refused** 13, all with a recess at S1 (100, 60) or an image of it, among them the true plates S1 and S1+S3: 0.53-0.82 % of a signal
+before the first possible arrival (limit 0.5 %), in 1-3 of 392 signals. The limit is not changed, and none of these plates is data.
+- H1 cannot be judged for S1 and S1+S3 from generated files, as registered. Their signals are therefore saved separately (`refused/`, marked in the file) and compared under the same rules, for this test only.
+- The result states for each comparison whether the generator had refused the true plate. B (2 runs), S2 and Z stand as registered; S1 and S1+S3 count only under this amendment.
+- H2 uses the refused files of S1+S3 and of its images in the same way.
