@@ -1,0 +1,92 @@
+"""Trains the reconstruction AI. Stops safely at any time: run the same command again and it continues where it stopped, with exactly the same random numbers."""
+import json
+import math
+from pathlib import Path
+import time
+
+import numpy as np
+import torch
+
+from reconstruction_ai.model import ModelConfig, build_model, masked_loss
+from reconstruction_ai.objectives import LossOptions, initialize_center_bias
+
+from .core import KHZ, RESULTS, Stop, clean, digest, give_back_memory, now, plain, save_json, save_torch, seed_of
+from .examples import Batches, Effects, difficulty, fixed_scan
+from .prepare import Prepare
+from .score import judge, missed_types, repeats, table
+from .store import Pool, Store, used_plates
+
+LOSS = LossOptions('gaussian_focal', 4., 'unbalanced', False)
+
+
+def loss_of(model, obs, maps):
+    valid = torch.ones_like(maps[:, :1], dtype=torch.bool); return masked_loss(model(obs), dict(footprint=(maps[:, :1], valid), depth_mm=(maps[:, 1:2], valid), center=(maps[:, 2:3], valid)), obs['thickness_mm'], options=LOSS, prepared=dict(center_heatmap=maps[:, 2:3]))
+
+
+def model_settings(s): a, b = s['switches']['A'], s['switches']['B']; return ModelConfig(**{**s['model'], 'arrival_mixed': b, 'arrival_dropout': s['A']['lookup_dropout'] if a else 0.})
+
+
+def optimizer_for(net, s):
+    """AdamW; short warm-up, then slowly down to 1%."""
+    c = s['training']; n = c['steps']; o = torch.optim.AdamW(net.parameters(), c['lr'], weight_decay=s['A']['weight_decay'] if s['switches']['A'] else c['weight_decay']); w = max(1, int(c['warmup']*n)); return o, torch.optim.lr_scheduler.LambdaLR(o, lambda i: min((i+1)/w, .01+.99*.5*(1+math.cos(math.pi*max(0, i-w)/max(1, n-w)))))
+
+
+def fit_scale(pool, settings, most=100):
+    """Signal strength and strength of the change per frequency, from normal recordings of TRAINING plates only. Frozen with the model."""
+    fx = Effects(settings, pool.unit); s = torch.zeros(5, 3, dtype=torch.float64, device=pool.d)
+    for i in range(0, len(pool), max(1, len(pool)//most)): raw, base, have, *_ = fixed_scan(pool, i, fx, draw='scale'); f = fx.freq[have]; s[:, 0].index_add_(0, f, raw[have].double().square().mean(1)); s[:, 1].index_add_(0, f, (raw-base)[have].double().square().mean(1)); s[:, 2].index_add_(0, f, torch.ones_like(f, dtype=torch.float64))
+    s = s.cpu(); return dict(domain='traxis-simulation', observable='voltage_v', rms=float((s[:, 0]/s[:, 2]).mean().sqrt()), per_frequency=[dict(frequency_hz=k*1e3, signal_rms=float((s[i, 0]/s[i, 2]).sqrt()), change_rms=float((s[i, 1]/s[i, 2]).sqrt())) for i, k in enumerate(KHZ)], fitted_on=f'{len(pool)} training plates')
+
+
+def start_map(all_defects, size=128):
+    """The map before any measurement: the average training plate (needed by the adaptive AI)."""
+    from adaptive_ai.score import Truth
+    from .core import CFG
+    p = torch.zeros(size, size, dtype=torch.float64); l, q = p.clone(), p.clone()
+    for d in all_defects: t = Truth(CFG, d); m = torch.tensor(t.mask, dtype=torch.float64); z = torch.tensor(np.where(t.mask, t.loss/np.maximum(t.cover, 1e-9), 0.)); p += m; l += z; q += z*z
+    n = len(all_defects); p, l, q = p/n, l/n, q/n; return dict(probability=p.float(), loss=l.float(), depth=torch.where(p > 0, l/p.clamp_min(1e-12), 0.).float(), variance=(q-l*l).clamp_min(0).float())
+
+
+def load_model(path, settings=None, device='cuda'):
+    """-> frozen model, Prepare with the model's own scales and settings, the whole file."""
+    z = torch.load(path, map_location='cpu', weights_only=True); net = build_model(ModelConfig(**z['model_config'])).to(device); net.load_state_dict(z['model']); s = json.loads(z['settings']); return net.eval().requires_grad_(False), Prepare(json.loads(z['scale']), settings or s, z['model_config']['arrival_mixed'], device), dict(z, settings=s, provenance=json.loads(z['provenance']))
+
+
+def save_model(path, net, scale, settings, start, meta):
+    save_torch(path, dict(model={k: x.cpu() for k, x in net.state_dict().items()}, model_config=vars(net.config), scale=json.dumps(scale), start=start, settings=json.dumps(settings), provenance=json.dumps(meta, default=plain)))
+
+
+def train(dataset, settings, name, folder, guard, parts=None, limit_steps=None, results=None):
+    """parts: (training plates, checking plates) as plate numbers; default: the two reconstruction parts. limit_steps: stop early on purpose (tests)."""
+    S = Store(dataset); c = settings['training']; path = Path(folder)/f'{name}.pt'; live, best_file = path.with_suffix('.live.pt'), path.with_suffix('.best.pt'); report_file = Path(results or RESULTS)/f'train_{name}.json'; limits = settings['trial']; a, b = parts or (S.part('reconstruction_training'), S.part('reconstruction_checking'))
+    if path.exists(): print(name, 'is trained already'); return path
+    if not a or not b: raise SystemExit('no training or checking plates; run check and split first')
+    layouts = S.info; assert not set(a) & set(b); stamp = digest(settings, used_plates(S, a), used_plates(S, b), layouts); on = settings['switches']
+    P = Pool(S, a, c['plates_on_gpu'], seed=c['seed']); order = np.random.default_rng(seed_of('checking plates')).permutation(b).tolist(); V = Pool(S, sorted(order[:c['checking_plates']]), c['checking_plates']); scale = fit_scale(P, settings); torch.manual_seed(seed_of('model', c['seed'])); mc = model_settings(settings); net = build_model(mc).cuda(); initialize_center_bias(net); opt, sched = optimizer_for(net, settings); start = start_map([S.plates[i]['defects'] for i in a]); prep = Prepare(scale, settings, mc.arrival_mixed)
+    rng = np.random.default_rng(seed_of('batches', c['seed'])); gen = torch.Generator('cuda').manual_seed(seed_of('noise', c['seed'])); step, best, curve, spent, t0 = 0, -1., [], 0., time.time()
+    ids = lambda q: used_plates(S, q); meta = dict(name=name, dataset=str(dataset), plates_kind=S.info['label'], switches=on, settings_stamp=stamp, training_groups=ids(a), training_geometry_ids=ids(a), validation_groups=ids(b), validation_geometry_ids=ids(b), weights=sum(p.numel() for p in net.parameters()), started=now())
+    if live.exists():
+        z = torch.load(live, map_location='cpu', weights_only=False)
+        if z['stamp'] != stamp: raise SystemExit(f'{live} was made with other settings or plates: use a new name')
+        net.load_state_dict(z['model']); opt.load_state_dict(z['opt']); sched.load_state_dict(z['sched']); P.resume(z['pool']); rng.bit_generator.state = z['rng']; gen.set_state(z['gen']); torch.set_rng_state(z['cpu']); torch.cuda.set_rng_state(z['cuda']); scale, step, best, curve, spent = z['scale'], z['step'], z['best'], z['curve'], z['spent']; prep = Prepare(scale, settings, mc.arrival_mixed); print('continuing at step', step, flush=True); del z
+    B = Batches(P, prep, settings); total = torch.zeros((), device='cuda'); n = 0; end = min(c['steps'], limit_steps or c['steps'])
+    keep = lambda: save_torch(live, dict(stamp=stamp, model=net.state_dict(), opt=opt.state_dict(), sched=sched.state_dict(), pool=P.state(), rng=rng.bit_generator.state, gen=gen.get_state(), cpu=torch.get_rng_state(), cuda=torch.cuda.get_rng_state(), scale=scale, step=step, best=best, curve=curve, spent=spent+time.time()-t0))
+    report = lambda status: save_json(report_file, dict(meta, settings=settings, model_config=vars(mc), status=status, steps_done=step, seconds=round(spent+time.time()-t0), best_checking_score=best, curve=curve))
+    cases = ('normal',)+(('real life',) if on['C'] else ())+(('one broken recording', 'one missing PZT') if on['D'] else ())
+    try:
+        give_back_memory()
+        while step < end:
+            net.train(); obs, maps = B(rng, gen, step/c['steps']); L, _ = loss_of(net, obs, maps); opt.zero_grad(set_to_none=True); L.backward(); norm = torch.nn.utils.clip_grad_norm_(net.parameters(), 1.)
+            if not torch.isfinite(norm): raise ArithmeticError(f'training broke at step {step}')
+            opt.step(); sched.step(); step += 1; n += 1; total += L.detach(); P.exchange(c['new_plates_per_step'])
+            if step % 10 == 0: guard.check()
+            if step % c['check_every'] == 0 or step == c['steps']:
+                net.eval(); rows = judge([net], prep, V, settings, cases[:1], guard=guard); more = judge([net], prep, V, settings, cases[1:], (10, 35), ('all',), guard=guard) if cases[1:] else []; t = table(rows+more, limits); by = {k: float(np.mean([r['score'] for r in t if r['case'] == k])) for k in cases if any(r['case'] == k and r['score'] is not None for r in t)}; v = float(np.mean(list(by.values())))
+                miss = missed_types(rows, limits); row = dict(step=step, loss=float(total/n), checking_score=v, by_case=by, missed_types=miss, difficulty=difficulty(settings, step/c['steps']), table=t); total.zero_(); n = 0; curve.append(row); q = next((r for r in t if r['case'] == 'normal' and r['senders'] == 'all' and r['count'] == 35), t[0]); print(step, f"loss {row['loss']:.3f} score {v:.3f} {({k: round(x, 3) for k, x in by.items()})} | 35 recordings: found {q['found']:.2f}, false alarms {q['false_alarms']:.2f}, Dice {q['dice']:.2f} | {spent+time.time()-t0:.0f} s", flush=True)
+                if on['E']: P.show_more(repeats([(i, S.plates[i]['defects']) for i in a], miss, limits, settings['E']['most_repeats_of_missed_types']))
+                if v > best: best = v; save_model(best_file, net, scale, settings, start, dict(meta, step=step, checking_score=v))
+                keep(); report('running'); give_back_memory()
+        if step < c['steps']: keep(); report('stopped on purpose'); return None
+        best_file.replace(path); report('completed'); live.unlink(missing_ok=True); return path
+    except (Stop, KeyboardInterrupt): keep(); report('paused'); raise
+    except Exception as e: report(f'failed: {type(e).__name__}: {e}'); raise

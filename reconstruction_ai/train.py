@@ -175,6 +175,8 @@ def load_checkpoint(path, device="cpu",*,allow_diagnostic=False):
     # Optimizer/RNG/provenance stay on CPU for inference and transfer; only the
     # model is moved. Optimizer.load_state_dict handles device placement on resume.
     obj = torch.load(path, map_location="cpu", weights_only=True)
+    if obj["model_config"].get("arrival_lookup"):
+        raise ValueError("this model uses the arrival-time lookup: train, check and use it with python -m reconstruction_ai.large (see reconstruction_ai/large/GUIDE.md)")
     if obj.get("provenance",{}).get("diagnostic") and not allow_diagnostic:
         raise ValueError("diagnostic memorization checkpoint: trained and checked on the same plates, so it cannot be evaluated, transferred or used as a normal model")
     model = build_model(ModelConfig(**obj["model_config"])).to(device)
@@ -198,6 +200,8 @@ def train(manifest, output, model_config=ModelConfig(), config=TrainConfig(), in
     the group. Source pretraining is a separate stage. Target fine-tuning never
     mixes abundant magnet examples into the scarce depth updates.
     """
+    if model_config.arrival_lookup:
+        raise ValueError("arrival-lookup models are trained with python -m reconstruction_ai.large (see reconstruction_ai/large/GUIDE.md); this command has no lining up and no arrival times")
     start = time.perf_counter()
     dataset = Dataset(manifest,cache_mib=config.host_cache_mib)
     train_samples = [s for s in dataset.select("train") if compatible(s, config.stage,config.pretrain_kinds)]

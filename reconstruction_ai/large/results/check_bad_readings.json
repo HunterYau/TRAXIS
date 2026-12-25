@@ -1,0 +1,86 @@
+{
+ "made-up-300": {
+  "kind": "ARTIFICIAL - NOT REALISTIC",
+  "recordings": 71120,
+  "wrong_warnings": {
+   "normal": 0,
+   "real life": 154,
+   "normal, no healthy scan": 0,
+   "real life, no healthy scan": 6
+  },
+  "found": {
+   "dead": 1.0,
+   "clipped": 0.999944,
+   "very noisy": 1.0,
+   "stops early": 0.993926,
+   "wrong strength": 0.002137,
+   "swapped wires": 0.002137,
+   "loose contact": 0.201012
+  },
+  "found_without_healthy_scan": {
+   "dead": 1.0,
+   "clipped": 0.999944,
+   "very noisy": 1.0,
+   "stops early": 0.913442,
+   "wrong strength": 0.001125,
+   "swapped wires": 0.0,
+   "loose contact": 0.218841
+  }
+ },
+ "five-plates": {
+  "kind": "PHYSICS-SIMULATED",
+  "recordings": 1960,
+  "wrong_warnings": {
+   "normal": 0,
+   "real life": 0,
+   "normal, no healthy scan": 0,
+   "real life, no healthy scan": 0
+  },
+  "found": {
+   "dead": 1.0,
+   "clipped": 1.0,
+   "very noisy": 1.0,
+   "stops early": 1.0,
+   "wrong strength": 0.0,
+   "swapped wires": 0.0,
+   "loose contact": 0.208163
+  },
+  "found_without_healthy_scan": {
+   "dead": 1.0,
+   "clipped": 1.0,
+   "very noisy": 1.0,
+   "stops early": 0.983673,
+   "wrong strength": 0.004082,
+   "swapped wires": 0.0,
+   "loose contact": 0.208163
+  }
+ },
+ "pilot": {
+  "kind": "PHYSICS-SIMULATED",
+  "recordings": 22400,
+  "wrong_warnings": {
+   "normal": 0,
+   "real life": 4,
+   "normal, no healthy scan": 0,
+   "real life, no healthy scan": 4
+  },
+  "found": {
+   "dead": 1.0,
+   "clipped": 1.0,
+   "very noisy": 1.0,
+   "stops early": 1.0,
+   "wrong strength": 0.0,
+   "swapped wires": 0.0,
+   "loose contact": 0.236429
+  },
+  "found_without_healthy_scan": {
+   "dead": 1.0,
+   "clipped": 1.0,
+   "very noisy": 1.0,
+   "stops early": 0.975536,
+   "wrong strength": 0.000357,
+   "swapped wires": 0.0,
+   "loose contact": 0.234821
+  }
+ }
+}

@@ -28,6 +28,8 @@ class ModelConfig:
     physics_skip: bool = False
     arrival_lookup: bool = False
     arrival_grid: int = 64
+    arrival_mixed: bool = False      # also look up waves that change type at the defect (S0 then A0, A0 then S0)
+    arrival_dropout: float = 0.
     accuracy_width: int = 44
     accuracy_embedding: int = 128
     accuracy_tokens: int = 64
@@ -71,6 +73,8 @@ class ModelConfig:
             raise ValueError("physics_skip needs physics maps and the baseline architecture")
         if self.arrival_lookup and (self.architecture!="baseline" or self.arrival_grid not in (32,64,128) or self.arrival_grid>self.output_size):
             raise ValueError("arrival_lookup needs the baseline architecture and a grid of 32, 64 or 128 cells")
+        if type(self.arrival_mixed) is not bool or not 0 <= self.arrival_dropout < 1 or ((self.arrival_mixed or self.arrival_dropout) and not self.arrival_lookup):
+            raise ValueError("arrival_mixed and arrival_dropout belong to arrival_lookup")
         if self.spatial_grid not in (8,16,32) or self.spatial_grid > self.output_size:
             raise ValueError("spatial grid must be 8,16,32 and no larger than output")
         if any(type(v) is not int or not 0 <= v <= 4 for v in (self.decoder_blocks,self.task_blocks)):
@@ -174,7 +178,7 @@ class Reconstructor(nn.Module):
         widths = [b.main[0].out_channels for b in self.decoder if isinstance(b, Residual2D)][:len(sizes)]
         if config.arrival_lookup:
             from .arrivals import ArrivalLookup
-            self.arrivals = ArrivalLookup(w, w, e, grid=config.arrival_grid)
+            self.arrivals = ArrivalLookup(w, w, e, grid=config.arrival_grid, mixed=config.arrival_mixed, dropout=config.arrival_dropout)
             self.arrival_levels = nn.ModuleList([nn.Conv2d(w, c, 1) for c in (w*4, *widths)])
         if config.physics_skip:
             # The path above averages the maps down to spatial_grid cells. Here every decoder
@@ -194,19 +198,30 @@ class Reconstructor(nn.Module):
         if not torch.isfinite(x).all() or not torch.isfinite(c).all():
             raise ValueError("acquired data must be finite")
         b, m, _, t = x.shape
-        if self.config.arrival_lookup:
-            wave = x.reshape(b*m, 2, t)
-            first = self.encoder.temporal[0](wave)
-            encoded = self.encoder.finish(wave, first)
-        else:
-            encoded = self.encoder(x.reshape(b*m, 2, t))
-        tokens = self.dropout(self.norm(encoded.reshape(b, m, -1) + self.geometry(c)))
+        first, tokens = self.read_recordings(x, c)
+        found = None
         if self.config.arrival_lookup:
             echo = obs.get("echo_samples")
             if echo is None or echo.shape[:2] != (b, m) or not torch.isfinite(echo).all():
-                raise ValueError("arrival lookup requires finite S0 and A0 echo positions for every recording")
+                raise ValueError("arrival lookup requires finite echo positions for every recording (reconstruction_ai.large.prepare makes them)")
             row = mask.flatten().nonzero()[:, 0]
             found = self.arrivals(first[row], tokens.flatten(0, 1)[row], echo.flatten(0, 1)[row], c.flatten(0, 1)[row], row//m, b)
+        return self.draw(tokens, mask, found, obs.get("physics_maps"), h)
+
+    def read_recordings(self, x, c):
+        """The part that sees one recording at a time: x [B, M, 2, T], c [B, M, 11] -> time steps [B*M, ...] (arrival lookup only) and tokens [B, M, E]."""
+        b, m, _, t = x.shape
+        wave, first = x.reshape(b*m, 2, t), None
+        if self.config.arrival_lookup:
+            first = self.encoder.temporal[0](wave)
+            encoded = self.encoder.finish(wave, first)
+        else:
+            encoded = self.encoder(wave)
+        return first, self.dropout(self.norm(encoded.reshape(b, m, -1) + self.geometry(c)))
+
+    def draw(self, tokens, mask, found, maps, h):
+        """The part that joins the recordings of a plate and draws its maps. found: finished arrival maps; h: thickness [B, 1, 1, 1] in mm."""
+        b = len(tokens)
         tokens = torch.cat([tokens, self.null.expand(b, -1, -1)], 1)
         valid = torch.cat([mask, ~mask.any(1, keepdim=True)], 1)
         q = self.query(self.grid).expand(b, -1, -1)
@@ -218,7 +233,6 @@ class Reconstructor(nn.Module):
         n = self.config.spatial_grid
         z = self.project(latent.transpose(1, 2).reshape(b, -1, n, n))
         if self.config.physics_mode != "none":
-            maps = obs.get("physics_maps")
             if maps is None or maps.shape != (b,4,self.config.output_size,self.config.output_size) or not torch.isfinite(maps).all():
                 raise ValueError("physics model requires finite acquired-only four-channel maps")
             z = z + self.physics_encoder(maps)
