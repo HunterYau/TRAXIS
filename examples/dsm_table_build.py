@@ -30,7 +30,31 @@ def _dt(*a):
 def dt_in_child(*a):
     """axisym_harmonic.stable_dt (the only GPU step of a table) in a short process, so that no GPU memory stays reserved during the build."""
     import multiprocessing as mp
-    with mp.get_context('spawn').Pool(1) as P: return P.apply(_dt, a)
+    with mp.get_context('spawn').Pool(1) as P:
+        try: return P.apply_async(_dt, a).get(300)
+        except mp.TimeoutError: raise LowMemory('time step')
+
+
+def watch(seconds=3):
+    """Constant check: less than 3 GB free for `seconds` in a row -> this build's own worker processes are ended (the order in progress is repeated later)."""
+    import threading
+
+    import psutil
+
+    from examples import dsm_ram as ram
+
+    def go():
+        low = 0
+        while True:
+            time.sleep(1); low = low+1 if ram.free_gb() < ram.RESERVE_GB else 0
+            if low >= seconds:
+                k = [c for c in psutil.Process().children(recursive=True) if 'python' in c.name().lower()]
+                if k: print(f'{time.strftime("%H:%M:%S")} free RAM {ram.free_gb():.2f} GB: ending {len(k)} own workers', flush=True)
+                for c in k:
+                    try: c.kill()
+                    except psutil.Error: pass
+                low = 0
+    threading.Thread(target=go, daemon=True).start()
 
 
 def build(D, d, workers=3, worker_gb=.6, main_gb=1.):
@@ -49,11 +73,13 @@ def build(D, d, workers=3, worker_gb=.6, main_gb=1.):
         if ram.free_gb() < ram.RESERVE_GB or PAUSE.exists() or more: raise LowMemory(n)
         r = run_order(self, n); now[1] += 1; return r
     ft.FDShape.run_order = guarded
+    from concurrent.futures.process import BrokenProcessPool
+    watch()
     while True:
         while PAUSE.exists(): time.sleep(5)                                              # set while a plate run builds its mesh
         ram.wait(main_gb+worker_gb, f'table {D} x {d}'); w = max(1, ram.workers(worker_gb, workers, main_gb)); print(f'{time.strftime("%H:%M:%S")} {w} workers, free {ram.free_gb():.2f} GB', flush=True)
         try: r = shape_task(D, d, w, orders=None, label=LABEL, freqs=rw.grid_freqs('g1800')); break
-        except LowMemory as e: print(f'{time.strftime("%H:%M:%S")} workers closed before order {e} (memory short, pause, or room for one more): free {ram.free_gb():.2f} GB', flush=True); import gc; gc.collect(); time.sleep(8)
+        except (LowMemory, BrokenProcessPool) as e: print(f'{time.strftime("%H:%M:%S")} workers closed before order {e} (memory short, pause, or room for one more): free {ram.free_gb():.2f} GB', flush=True); import gc; gc.collect(); time.sleep(8)
     print('table done', r, f'{time.time()-t0:.0f} s', flush=True); return r
 
 
