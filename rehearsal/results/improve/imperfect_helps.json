@@ -1,0 +1,415 @@
+{
+ "rule": "Rule, fixed before the results. Every model started from the same weights and saw the same number of extra steps; `base` without imperfections, the others with one or all.\n    An imperfection is kept if training with it raises the average map score on validation plates with that imperfection by at least 0.01, does not lower the score on plates with all\n    four (average not below), and does not clearly hurt normal plates (95% interval of the paired difference not completely below 0).",
+ "without": {
+  "name": "more_none",
+  "scores": {
+   "normal": 0.586232,
+   "all four": 0.497326,
+   "all four, 0.5% speed change": 0.475608,
+   "positions": 0.609898,
+   "speeds": 0.548483,
+   "glue": 0.612873,
+   "scope": 0.619088
+  }
+ },
+ "trained_with": {
+  "more_positions": {
+   "kinds": [
+    "positions"
+   ],
+   "scores": {
+    "normal": 0.586566,
+    "all four": 0.503421,
+    "all four, 0.5% speed change": 0.485303,
+    "positions": 0.613932,
+    "speeds": 0.553031,
+    "glue": 0.618809,
+    "scope": 0.621702
+   },
+   "minus_without": {
+    "normal": {
+     "difference": 0.0003,
+     "low": -0.0051,
+     "high": 0.006,
+     "t_low": -0.0055,
+     "t_high": 0.0062,
+     "plates": 36,
+     "plates_better": 18
+    },
+    "all four": {
+     "difference": 0.0061,
+     "low": -0.0005,
+     "high": 0.0129,
+     "t_low": -0.0011,
+     "t_high": 0.0133,
+     "plates": 36,
+     "plates_better": 24
+    },
+    "all four, 0.5% speed change": {
+     "difference": 0.0097,
+     "low": -0.01,
+     "high": 0.029,
+     "t_low": -0.0109,
+     "t_high": 0.0303,
+     "plates": 36,
+     "plates_better": 21
+    },
+    "positions": {
+     "difference": 0.004,
+     "low": -0.0048,
+     "high": 0.0129,
+     "t_low": -0.0052,
+     "t_high": 0.0132,
+     "plates": 36,
+     "plates_better": 24
+    },
+    "speeds": {
+     "difference": 0.0045,
+     "low": -0.0095,
+     "high": 0.0179,
+     "t_low": -0.0097,
+     "t_high": 0.0188,
+     "plates": 36,
+     "plates_better": 22
+    },
+    "glue": {
+     "difference": 0.0059,
+     "low": -0.0024,
+     "high": 0.0158,
+     "t_low": -0.0036,
+     "t_high": 0.0154,
+     "plates": 36,
+     "plates_better": 21
+    },
+    "scope": {
+     "difference": 0.0026,
+     "low": -0.0062,
+     "high": 0.0113,
+     "t_low": -0.0065,
+     "t_high": 0.0117,
+     "plates": 36,
+     "plates_better": 22
+    }
+   }
+  },
+  "more_speeds": {
+   "kinds": [
+    "speeds"
+   ],
+   "scores": {
+    "normal": 0.589502,
+    "all four": 0.521789,
+    "all four, 0.5% speed change": 0.513676,
+    "positions": 0.613846,
+    "speeds": 0.567085,
+    "glue": 0.622313,
+    "scope": 0.623317
+   },
+   "minus_without": {
+    "normal": {
+     "difference": 0.0033,
+     "low": -0.0029,
+     "high": 0.0099,
+     "t_low": -0.0034,
+     "t_high": 0.0099,
+     "plates": 36,
+     "plates_better": 21
+    },
+    "all four": {
+     "difference": 0.0245,
+     "low": 0.0129,
+     "high": 0.0372,
+     "t_low": 0.0116,
+     "t_high": 0.0374,
+     "plates": 36,
+     "plates_better": 31
+    },
+    "all four, 0.5% speed change": {
+     "difference": 0.0381,
+     "low": 0.0106,
+     "high": 0.0704,
+     "t_low": 0.0064,
+     "t_high": 0.0697,
+     "plates": 36,
+     "plates_better": 24
+    },
+    "positions": {
+     "difference": 0.0039,
+     "low": -0.0035,
+     "high": 0.0115,
+     "t_low": -0.0039,
+     "t_high": 0.0118,
+     "plates": 36,
+     "plates_better": 19
+    },
+    "speeds": {
+     "difference": 0.0186,
+     "low": 0.0033,
+     "high": 0.0326,
+     "t_low": 0.0034,
+     "t_high": 0.0338,
+     "plates": 36,
+     "plates_better": 29
+    },
+    "glue": {
+     "difference": 0.0094,
+     "low": 0.001,
+     "high": 0.0198,
+     "t_low": -0.0004,
+     "t_high": 0.0192,
+     "plates": 36,
+     "plates_better": 22
+    },
+    "scope": {
+     "difference": 0.0042,
+     "low": -0.0031,
+     "high": 0.0117,
+     "t_low": -0.0035,
+     "t_high": 0.012,
+     "plates": 36,
+     "plates_better": 23
+    }
+   }
+  },
+  "more_glue": {
+   "kinds": [
+    "glue"
+   ],
+   "scores": {
+    "normal": 0.588791,
+    "all four": 0.500907,
+    "all four, 0.5% speed change": 0.483945,
+    "positions": 0.609588,
+    "speeds": 0.554543,
+    "glue": 0.615365,
+    "scope": 0.615759
+   },
+   "minus_without": {
+    "normal": {
+     "difference": 0.0026,
+     "low": -0.003,
+     "high": 0.008,
+     "t_low": -0.0033,
+     "t_high": 0.0084,
+     "plates": 36,
+     "plates_better": 19
+    },
+    "all four": {
+     "difference": 0.0036,
+     "low": -0.0014,
+     "high": 0.0087,
+     "t_low": -0.0017,
+     "t_high": 0.0089,
+     "plates": 36,
+     "plates_better": 20
+    },
+    "all four, 0.5% speed change": {
+     "difference": 0.0083,
+     "low": -0.0046,
+     "high": 0.022,
+     "t_low": -0.0056,
+     "t_high": 0.0223,
+     "plates": 36,
+     "plates_better": 19
+    },
+    "positions": {
+     "difference": -0.0003,
+     "low": -0.0085,
+     "high": 0.0076,
+     "t_low": -0.0087,
+     "t_high": 0.0081,
+     "plates": 36,
+     "plates_better": 18
+    },
+    "speeds": {
+     "difference": 0.0061,
+     "low": -0.0019,
+     "high": 0.0141,
+     "t_low": -0.0023,
+     "t_high": 0.0144,
+     "plates": 36,
+     "plates_better": 23
+    },
+    "glue": {
+     "difference": 0.0025,
+     "low": -0.0067,
+     "high": 0.0131,
+     "t_low": -0.0078,
+     "t_high": 0.0128,
+     "plates": 36,
+     "plates_better": 21
+    },
+    "scope": {
+     "difference": -0.0033,
+     "low": -0.0134,
+     "high": 0.0059,
+     "t_low": -0.0135,
+     "t_high": 0.0068,
+     "plates": 36,
+     "plates_better": 20
+    }
+   }
+  },
+  "more_scope": {
+   "kinds": [
+    "scope"
+   ],
+   "scores": {
+    "normal": 0.585242,
+    "all four": 0.49302,
+    "all four, 0.5% speed change": 0.468707,
+    "positions": 0.610415,
+    "speeds": 0.550627,
+    "glue": 0.606388,
+    "scope": 0.61483
+   },
+   "minus_without": {
+    "normal": {
+     "difference": -0.001,
+     "low": -0.0069,
+     "high": 0.0051,
+     "t_low": -0.0073,
+     "t_high": 0.0054,
+     "plates": 36,
+     "plates_better": 18
+    },
+    "all four": {
+     "difference": -0.0043,
+     "low": -0.0097,
+     "high": 0.0007,
+     "t_low": -0.0097,
+     "t_high": 0.0011,
+     "plates": 36,
+     "plates_better": 13
+    },
+    "all four, 0.5% speed change": {
+     "difference": -0.0069,
+     "low": -0.0203,
+     "high": 0.0084,
+     "t_low": -0.022,
+     "t_high": 0.0082,
+     "plates": 36,
+     "plates_better": 12
+    },
+    "positions": {
+     "difference": 0.0005,
+     "low": -0.0059,
+     "high": 0.0067,
+     "t_low": -0.006,
+     "t_high": 0.0071,
+     "plates": 36,
+     "plates_better": 22
+    },
+    "speeds": {
+     "difference": 0.0021,
+     "low": -0.0054,
+     "high": 0.0096,
+     "t_low": -0.0056,
+     "t_high": 0.0099,
+     "plates": 36,
+     "plates_better": 21
+    },
+    "glue": {
+     "difference": -0.0065,
+     "low": -0.0142,
+     "high": 0.0009,
+     "t_low": -0.0144,
+     "t_high": 0.0014,
+     "plates": 36,
+     "plates_better": 16
+    },
+    "scope": {
+     "difference": -0.0043,
+     "low": -0.0147,
+     "high": 0.0049,
+     "t_low": -0.0146,
+     "t_high": 0.0061,
+     "plates": 36,
+     "plates_better": 19
+    }
+   }
+  },
+  "more_all": {
+   "kinds": [
+    "positions",
+    "speeds",
+    "glue",
+    "scope"
+   ],
+   "scores": {
+    "normal": 0.57993,
+    "all four": 0.519887,
+    "all four, 0.5% speed change": 0.514359,
+    "positions": 0.613215,
+    "speeds": 0.56611,
+    "glue": 0.613186,
+    "scope": 0.62079
+   },
+   "minus_without": {
+    "normal": {
+     "difference": -0.0063,
+     "low": -0.0138,
+     "high": 0.0014,
+     "t_low": -0.0144,
+     "t_high": 0.0018,
+     "plates": 36,
+     "plates_better": 14
+    },
+    "all four": {
+     "difference": 0.0226,
+     "low": 0.0096,
+     "high": 0.0363,
+     "t_low": 0.0083,
+     "t_high": 0.0368,
+     "plates": 36,
+     "plates_better": 26
+    },
+    "all four, 0.5% speed change": {
+     "difference": 0.0388,
+     "low": 0.0114,
+     "high": 0.0691,
+     "t_low": 0.0086,
+     "t_high": 0.0689,
+     "plates": 36,
+     "plates_better": 26
+    },
+    "positions": {
+     "difference": 0.0033,
+     "low": -0.0067,
+     "high": 0.0141,
+     "t_low": -0.0074,
+     "t_high": 0.014,
+     "plates": 36,
+     "plates_better": 20
+    },
+    "speeds": {
+     "difference": 0.0176,
+     "low": 0.0032,
+     "high": 0.0317,
+     "t_low": 0.0028,
+     "t_high": 0.0325,
+     "plates": 36,
+     "plates_better": 22
+    },
+    "glue": {
+     "difference": 0.0003,
+     "low": -0.0072,
+     "high": 0.0079,
+     "t_low": -0.0076,
+     "t_high": 0.0082,
+     "plates": 36,
+     "plates_better": 20
+    },
+    "scope": {
+     "difference": 0.0017,
+     "low": -0.0087,
+     "high": 0.0114,
+     "t_low": -0.0087,
+     "t_high": 0.0121,
+     "plates": 36,
+     "plates_better": 19
+    }
+   }
+  }
+ }
+}

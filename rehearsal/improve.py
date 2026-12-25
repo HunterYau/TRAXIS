@@ -12,7 +12,7 @@
   python -B -m rehearsal.improve imperfect --names a b  validation plates with imperfections (imperfect.py)
   python -B -m rehearsal.improve helps --names base a b which imperfections help in training
   python -B -m rehearsal.improve freeze --names new_a   writes down the final version and the plan for the last test
-  python -B -m rehearsal.improve final                  the one test on 60 new plates, beside the current models"""
+  python -B -m rehearsal.improve final                  the one test on 60 new plates, beside the current models (--dry a: tries the code on 4 validation plates)"""
 import argparse
 import hashlib
 import json
@@ -333,31 +333,42 @@ def code(): root = HERE.parents[2]; return digest(sorted(p for d in ('rehearsal'
 def freeze(names):
     if FREEZE.exists(): raise SystemExit('already frozen')
     cur = models_used(); files = lambda n: [(STORE/f'models/{k}.pt') if (STORE/f'models/{k}.pt').exists() else OUT/f'models/{k}.pt' for k in n]
-    save_json(FREEZE, dict(frozen=now(), new=names, current=cur, new_hash=digest(files(names)), current_hash=digest(files(cur)), code=code(), plates=f'60 new ARTIFICIAL plates (split {NEW}, mix {SPLITS[NEW]}), made after this file', main_result='map score with 35 recordings from all senders on the damaged plates, new version minus current 3 models together, paired 95% interval', also='all counts and senders, defects found, targets, sizes, wave-speed changes of 0.1, 0.2, 0.5 and 1% with the same recordings; the first current model alone for a one-against-one comparison', repeats=3)); print(FREEZE.read_text())
+    save_json(FREEZE, dict(frozen=now(), new=names, current=cur, new_hash=digest(files(names)), current_hash=digest(files(cur)), code=code(), plates=f'60 new ARTIFICIAL plates (split {NEW}, mix {SPLITS[NEW]}), made after this file', main_result='map score with 35 recordings from all senders on the damaged plates, new version minus current 3 models together, paired 95% interval', also='all counts and senders, defects found, targets, sizes, wave-speed changes of 0.1, 0.2, 0.5 and 1% with the same recordings; the same plates with all four imperfections (imperfect.py), without and with a 0.5% speed change; the first current model alone for a one-against-one comparison', repeats=3)); print(FREEZE.read_text())
 
 
-def final():
-    z = json.loads(FREEZE.read_text()); files = lambda n: [(STORE/f'models/{k}.pt') if (STORE/f'models/{k}.pt').exists() else OUT/f'models/{k}.pt' for k in n]
-    if (HERE/'final.json').exists(): raise SystemExit('the new plates were already used once')
-    if (z['code'], z['new_hash'], z['current_hash']) != (code(), digest(files(z['new'])), digest(files(z['current']))): raise SystemExit('something changed after the freeze')
+def final(dry=None):
+    """dry = model names: only tries this code on 4 validation plates. Nothing is saved and the new plates are not made."""
+    files = lambda n: [(STORE/f'models/{k}.pt') if (STORE/f'models/{k}.pt').exists() else OUT/f'models/{k}.pt' for k in n]; split, reps = ('validation', 1) if dry else (NEW, 3)
+    if dry: z = dict(new=dry, current=models_used(), plates='4 validation plates, only to try the code')
+    else:
+        z = json.loads(FREEZE.read_text())
+        if (HERE/'final.json').exists(): raise SystemExit('the new plates were already used once')
+        if (z['code'], z['new_hash'], z['current_hash']) != (code(), digest(files(z['new'])), digest(files(z['current']))): raise SystemExit('something changed after the freeze')
     from .signals import Maker, load_fit
     from .test2 import by_size, pairs, uncertainty
-    with Budget('final test on new plates', 0.) as g:
+    with Budget('final test, dry run' if dry else 'final test on new plates', 0.) as g:
         f = OUT/f'artificial/{NEW}.pt'
-        if not f.exists(): save_torch(f, plates_module.make(NEW, Maker(load_fit()), g))
-        make_slower(NEW, g); P = Plates(NEW); key = lambda d: json.dumps(np.round(d, 2).tolist()); old = {key(d) for s in SPLITS if s != NEW for d in Plates(s, 'cpu').defects if len(d)}
-        if any(key(d) in old for d in P.defects if len(d)): raise SystemExit('a new plate repeats an old layout')
-        VS = speeds_of(NEW)[1]; out = dict(made=now(), plates=z['plates'], kind='ARTIFICIAL - NOT REALISTIC', versions={}); sc, saved = {}, {}
+        if not dry and not f.exists(): save_torch(f, plates_module.make(NEW, Maker(load_fit()), g))
+        make_slower(split, g); imperfect.make(split, imperfect.KINDS, g); P = Plates(split); some = [i for i, d in enumerate(P.defects) if len(d)][:4] if dry else None
+        if not dry:
+            key = lambda d: json.dumps(np.round(d, 2).tolist()); old = {key(d) for s in SPLITS if s != NEW for d in Plates(s, 'cpu').defects if len(d)}
+            if any(key(d) in old for d in P.defects if len(d)): raise SystemExit('a new plate repeats an old layout')
+        VS = speeds_of(split)[1]; out = dict(made=now(), plates=z['plates'], kind='ARTIFICIAL - NOT REALISTIC', versions={}); sc, saved = {}, {}
         for name, group in {'current (3 models)': z['current'], 'current (1 model)': z['current'][:1], 'new': z['new'], **({'new (1 model)': z['new'][:1]} if len(z['new']) > 1 else {})}.items():
-            models, link, fd, prov = load(group)
-            if any(set(P.ids) & set(p['training_groups']+p['validation_groups']) for p in prov): raise SystemExit('a model knows a test plate')
-            keep = {}; F = Feed(link, **fd); rows = judge(models, F, P, (1, 3, 5, 10, 20, 35, 70), repeats=3, guard=g, keep=keep); sp = {f'{100*s:g}%': judge(models, F, P, (10, 35), ('all',), 3, g, slower=VS[:, k]) for k, s in enumerate(STEPS_SLOWER)}; saved[name] = keep; (STORE/f"final_rows_{name.replace(' ', '_')}.jsonl").write_text('\n'.join(json.dumps(clean(r)) for r in rows+[dict(r, speed=s) for s, q in sp.items() for r in q]))
+            models, link, fd, prov = load(group); t0 = time.time()
+            if not dry and any(set(P.ids) & set(p['training_groups']+p['validation_groups']) for p in prov): raise SystemExit('a model knows a test plate')
+            keep = {}; F = Feed(link, **fd); go = lambda counts, modes=('all', 'P1', 'P1P2'), **k: judge(models, F, P, counts, modes, reps, g, plates=some, **k); rows = go((1, 3, 5, 10, 20, 35, 70), keep=keep)
+            extra = {f'{100*s:g}% speed change': go((10, 35), ('all',), slower=VS[:, k]) for k, s in enumerate(STEPS_SLOWER)} | {'imperfect': go((10, 35), source=imperfect_source(P, imperfect.KINDS)), 'imperfect, 0.5% speed change': go((10, 35), ('all',), source=imperfect_source(P, imperfect.KINDS, 1))}
+            saved[name] = keep
+            if not dry: (STORE/f"final_rows_{name.replace(' ', '_')}.jsonl").write_text('\n'.join(json.dumps(clean(r)) for r in rows+[dict(r, case=s) for s, q in extra.items() for r in q]))
             def per(R, v, mode='all', n=35): by = {}; [by.setdefault(r['plate'], []).append(v(r)) for r in R if r['defects'] and r['senders'] == mode and r['count'] == n]; return {p: float(np.mean(q)) for p, q in by.items()}
-            val = dict(score=lambda r: float(combine(CFG, np.array(r['errors']))), found=lambda r: len(r['matched'])/r['defects'], dice=lambda r: 1-r['errors'][1]); sc[name] = {k: per(rows, v) for k, v in val.items()} | {f'score {s}': per(q, val['score']) for s, q in sp.items()} | {f'score {m}': per(rows, val['score'], m) for m in ('P1', 'P1P2')}
-            out['versions'][name] = dict(models=group, results=table(rows), by_defects={k: table([r for r in rows if r['defects'] == k and r['senders'] == 'all']) for k in (1, 2, 3)}, by_size=by_size(rows, P), uncertainty=uncertainty(rows), hard_pairs=pairs(rows, P), speed_changes={s: table(q) for s, q in sp.items()}); print(name, json.dumps(brief([r for r in out['versions'][name]['results'] if r['count'] in (10, 35, 70)])), {s: round(np.mean(list(sc[name][f'score {s}'].values())), 3) for s in sp}, flush=True)
-        diff = lambda a, b: {k: interval([sc[a][k][p]-sc[b][k][p] for p in sorted(sc[a][k])]) for k in sc[a]}; out['new_minus_current'] = diff('new', 'current (3 models)'); out['new_minus_current_one_model'] = diff('new (1 model)' if 'new (1 model)' in sc else 'new', 'current (1 model)'); save_torch(STORE/'final_maps.pt', saved); save_json(HERE/'final.json', clean(out)); print(json.dumps(clean(dict(against_3=out['new_minus_current'], one_against_one=out['new_minus_current_one_model'])), indent=1))
+            val = dict(score=lambda r: float(combine(CFG, np.array(r['errors']))), found=lambda r: len(r['matched'])/r['defects'], within_3_mm=lambda r: sum(np.hypot(m['found'][0]-m['true'][0], m['found'][1]-m['true'][1]) <= 3 for m in r['matched'])/r['defects'], dice=lambda r: 1-r['errors'][1]); sc[name] = {k: per(rows, v) for k, v in val.items()} | {f'score {s}': per(q, val['score']) for s, q in extra.items()} | {f'found {s}': per(q, val['found']) for s, q in extra.items()} | {f'score {m}': per(rows, val['score'], m) for m in ('P1', 'P1P2')}
+            out['versions'][name] = dict(models=group, averages={k: float(np.mean(list(v.values()))) for k, v in sc[name].items()}, results=table(rows), by_defects={k: table([r for r in rows if r['defects'] == k and r['senders'] == 'all']) for k in (1, 2, 3) if any(r['defects'] == k for r in rows)}, by_size=by_size(rows, P), uncertainty=uncertainty(rows), hard_pairs=pairs(rows, P), other_cases={s: table(q) for s, q in extra.items()}); print(name, f'{time.time()-t0:.0f} s', json.dumps(brief([r for r in out['versions'][name]['results'] if r['count'] in (10, 35, 70)])), {k: round(v, 3) for k, v in out['versions'][name]['averages'].items()}, flush=True)
+        diff = lambda a, b: {k: interval([sc[a][k][p]-sc[b][k][p] for p in sorted(sc[a][k])]) for k in sc[a]}; out['new_minus_current'] = diff('new', 'current (3 models)'); out['new_minus_current_one_model'] = diff('new (1 model)' if 'new (1 model)' in sc else 'new', 'current (1 model)')
+        if not dry: save_torch(STORE/'final_maps.pt', saved); save_json(HERE/'final.json', clean(out))
+        json.dumps(clean(out)); print(json.dumps(clean(dict(against_3=out['new_minus_current'], one_against_one=out['new_minus_current_one_model'])), indent=1))
 
 
 if __name__ == '__main__':
-    a = argparse.ArgumentParser(); a.add_argument('step', choices=('plates', 'why', 'probe', 'lineup', 'profile', 'fit', 'check', 'timing', 'compare', 'imperfect', 'helps', 'freeze', 'final')); a.add_argument('--name'); a.add_argument('--names', nargs='+'); a.add_argument('--design', choices=tuple(DESIGNS)); a.add_argument('--steps', type=int); a.add_argument('--seed', type=int, default=0); a.add_argument('--speeds', action='store_true'); a.add_argument('--together', action='store_true'); a.add_argument('--imperfect', nargs='+', default=[], choices=imperfect.KINDS); a.add_argument('--init'); a.add_argument('--set', nargs='*', default=[]); a.add_argument('--train', nargs='*', default=[]); v = a.parse_args(); kv = lambda x: {k: json.loads(w) for k, w in (i.split('=') for i in x)}
-    main({'plates': make_plates, 'why': why, 'probe': probe, 'lineup': lineup, 'profile': profile, 'fit': lambda: fit(v.name, v.design, v.seed, kv(v.set), {**kv(v.train), **({'steps': v.steps} if v.steps else {})}, v.speeds, kinds=tuple(k for k in imperfect.KINDS if k in v.imperfect), init=v.init), 'check': lambda: check(v.names, v.together), 'timing': lambda: timing(v.names), 'compare': lambda: compare(v.names), 'imperfect': lambda: imperfect_check(v.names), 'helps': lambda: helps(v.names[0], v.names[1:]), 'freeze': lambda: freeze(v.names), 'final': final}[v.step])
+    a = argparse.ArgumentParser(); a.add_argument('step', choices=('plates', 'why', 'probe', 'lineup', 'profile', 'fit', 'check', 'timing', 'compare', 'imperfect', 'helps', 'freeze', 'final')); a.add_argument('--name'); a.add_argument('--names', nargs='+'); a.add_argument('--design', choices=tuple(DESIGNS)); a.add_argument('--steps', type=int); a.add_argument('--seed', type=int, default=0); a.add_argument('--speeds', action='store_true'); a.add_argument('--together', action='store_true'); a.add_argument('--imperfect', nargs='+', default=[], choices=imperfect.KINDS); a.add_argument('--init'); a.add_argument('--dry', nargs='+'); a.add_argument('--set', nargs='*', default=[]); a.add_argument('--train', nargs='*', default=[]); v = a.parse_args(); kv = lambda x: {k: json.loads(w) for k, w in (i.split('=') for i in x)}
+    main({'plates': make_plates, 'why': why, 'probe': probe, 'lineup': lineup, 'profile': profile, 'fit': lambda: fit(v.name, v.design, v.seed, kv(v.set), {**kv(v.train), **({'steps': v.steps} if v.steps else {})}, v.speeds, kinds=tuple(k for k in imperfect.KINDS if k in v.imperfect), init=v.init), 'check': lambda: check(v.names, v.together), 'timing': lambda: timing(v.names), 'compare': lambda: compare(v.names), 'imperfect': lambda: imperfect_check(v.names), 'helps': lambda: helps(v.names[0], v.names[1:]), 'freeze': lambda: freeze(v.names), 'final': lambda: final(v.dry)}[v.step])
