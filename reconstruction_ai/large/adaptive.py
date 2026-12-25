@@ -36,7 +36,7 @@ from .core import CFG, FREQ, OPT, RESULTS, THICK, digest, now, read_json, save_j
 from .examples import Effects, fixed_scan
 from .fit import load_model
 from .prepare import KEYS, draw_maps
-from .score import MODES, Judge, senders_for
+from .score import MODES, Judge, is_new, senders_for
 from .store import Pool, Store, same_places, sha
 
 
@@ -272,5 +272,7 @@ def compare(u, part, name='selector', repeats=5, final=False, modes=('all', 'P1P
     for mode in modes:
         R = {m: [r for k in range(repeats if m == 'random' else 1) for q in G for r in run(bench, q, p, u.c['measurements'], mode, k, u.g, m)] for m, p in policies(u, name).items()}; one = lambda rows: {i: np.mean([np.mean(r['score']) for r in rows if r['plate'] == i]) for i in {r['plate'] for r in rows}}; at = lambda rows, k: float(np.mean([r['score'][min(k, len(r['score']))-1] for r in rows])); out[mode] = {m: dict(average=mean_score(r), after={k: at(r, k) for k in (5, 10, 20, 30)}) for m, r in R.items()}
         if 'adaptive AI' in R: a, b = one(R['adaptive AI']), one(R['fixed list']); out[mode]['adaptive AI minus fixed list'] = interval(np.array([a[i]-b[i] for i in sorted(a)]))
+        shapes, within = u.S.new_shapes(); new = {bench.ids[i] for i in range(len(idx)) if any(is_new(d, shapes, within) for d in bench.defects[i])}
+        if new: out[mode]['known_and_new_shapes'] = {name: dict(plates=sum(q in new for q in bench.ids) if want else sum(q not in new for q in bench.ids), **{m: mean_score(q) for m, r in R.items() if (q := [v for v in r if (v['plate'] in new) == want])}) for name, want in (('known shapes only', False), ('with a new shape', True))}
         out[mode]['warnings'] = sorted({w for r in R.values() for q in r for w in q['warnings']})[:20]
     return dict(part=part, plates=len(idx), kind=u.S.info['label'], senders=out, made=now())

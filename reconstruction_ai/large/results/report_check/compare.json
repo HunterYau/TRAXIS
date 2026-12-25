@@ -1,0 +1,52 @@
+{
+ "part": "final_test",
+ "plates": 76,
+ "kind": "ARTIFICIAL - NOT REALISTIC",
+ "senders": {
+  "all": {
+   "random": {
+    "average": 0.46261,
+    "after": {
+     "5": 0.476287,
+     "10": 0.676832,
+     "20": 0.676832,
+     "30": 0.676832
+    }
+   },
+   "fixed list": {
+    "average": 0.491633,
+    "after": {
+     "5": 0.541031,
+     "10": 0.66323,
+     "20": 0.66323,
+     "30": 0.66323
+    }
+   },
+   "uncertainty rule": {
+    "average": 0.460288,
+    "after": {
+     "5": 0.451177,
+     "10": 0.707484,
+     "20": 0.707484,
+     "30": 0.707484
+    }
+   },
+   "known_and_new_shapes": {
+    "known shapes only": {
+     "plates": 10,
+     "random": 0.506766,
+     "fixed list": 0.545661,
+     "uncertainty rule": 0.428566
+    },
+    "with a new shape": {
+     "plates": 66,
+     "random": 0.45592,
+     "fixed list": 0.483447,
+     "uncertainty rule": 0.465094
+    }
+   },
+   "warnings": []
+  }
+ },
+ "made": "2026-12-25 12:34:13"
+}

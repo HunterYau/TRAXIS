@@ -1,6 +1,7 @@
 """Makes training and checking examples from finished plates on the GPU: every example gets new noise, senders, recordings and one of the 8 turned or mirrored positions.
 
-Groups C (real-life effects) and D (robustness) change finished recordings, so no new simulations are needed. What can't be made this way: real PZT positions
+Temperature, trigger and small timing differences are in every example. Groups C (other real-life effects) and D (robustness) can be switched on. All of them change finished
+recordings, so no new simulations are needed, and all are applied to the new and the healthy recording BEFORE these are lined up and subtracted. What can't be made this way: real PZT positions
 (a small time shift stands in), and damping by its own law (the fading by time stands in)."""
 import math
 
@@ -12,7 +13,7 @@ from adaptive_ai.world import coverage
 
 from .bad import Check
 from .core import DT, FREQ, KHZ, OPT, PLATE, T, seed_of
-from .prepare import stretch
+from .prepare import MID, stretch
 
 SYM = [(k, f, np.argsort(p)) for k, f, p in symmetries(OPT)]; KNOTS = (50e3, 150e3, 250e3, 350e3, 450e3); PAD = 2304
 BROKEN = ('dead', 'clipped', 'very noisy', 'stops early', 'wrong strength', 'swapped wires', 'loose contact')
@@ -30,19 +31,19 @@ def truth_maps(defects, device='cuda', size=128):
 def turn(maps, k, flip): m = torch.rot90(maps, k, (-2, -1)); return m.flip(-1) if flip else m
 
 
-# ---------------------------------------------------------------- C: real-life effects
+# ---------------------------------------------------------------- always on: temperature, trigger, timing; C: other real-life effects
 class Effects:
     def __init__(self, settings, unit, device='cuda'):
-        self.every = settings['every_example']; self.c = settings['C']; self.d = device; self.unit = unit; self.freq, self.tx, self.rx = (torch.tensor(v, device=device) for v in (FREQ, OPT.tx, OPT.rx)); f = torch.fft.rfftfreq(T, DT, device=device); b = ((f > 40e3) & (f < 450e3)).float(); self.band = b/(b.sum()/len(f)).sqrt()
+        self.every = settings['every_example']; self.c = settings['C']; self.always = settings['always_on']; self.d = device; self.unit = unit; self.freq, self.tx, self.rx = (torch.tensor(v, device=device) for v in (FREQ, OPT.tx, OPT.rx)); f = torch.fft.rfftfreq(T, DT, device=device); b = ((f > 40e3) & (f < 450e3)).float(); self.band = b/(b.sum()/len(f)).sqrt()
 
     def noise(self, shape, gen): return torch.fft.irfft(torch.fft.rfft(torch.randn(*shape, T, device=self.d, generator=gen))*self.band, T)
 
-    def draw(self, b, gen, on=None):
-        """Random sizes for b scans. on [B]: which of them get group C; the others only get normal noise and small sensor differences."""
-        d, e, s, t = self.d, self.every, self.c['same_in_both_scans'], self.c['different_between_scans']; on = torch.zeros(b, dtype=torch.bool, device=d) if on is None else on; U = lambda *n: 2*torch.rand(b, *n, device=d, generator=gen)-1; N = lambda *n: torch.randn(b, *n, device=d, generator=gen); w = on[:, None, None]; z = N(2, 8, 2); lo, hi = e['noise_range']
+    def draw(self, b, gen, on=None, always=True):
+        """Random sizes for b scans. on [B]: which of them get group C. always False: also without temperature, trigger and timing, so only noise and small sensor differences are left."""
+        d, e, s, t, a = self.d, self.every, self.c['same_in_both_scans'], self.c['different_between_scans'], self.always; on = torch.zeros(b, dtype=torch.bool, device=d) if on is None else on; U = lambda *n: 2*torch.rand(b, *n, device=d, generator=gen)-1; N = lambda *n: torch.randn(b, *n, device=d, generator=gen); w = on[:, None, None]; z = N(2, 8, 2); lo, hi = e['noise_range']
         x = dict(on=on, level=lo+(hi-lo)*torch.rand(b, device=d, generator=gen), gain=1+torch.where(w, U(8, 2)*s['sensor_strength'], z[:, 0]*e['sensor_strength_sd']), drift=1+z[:, 1]*torch.where(w, t['sensor_drift'], e['sensor_drift_sd']))
-        low, high = s['fading_at_the_end']; fade = torch.rand(b, device=d, generator=gen)*(math.log(high)-math.log(low))+math.log(low); size = torch.exp(math.log(5e-4)+(math.log(t['temperature'])-math.log(5e-4))*torch.rand(b, device=d, generator=gen)) if t['temperature'] > 5e-4 else torch.zeros(b, device=d)
-        x.update({k: v*on.reshape(-1, *[1]*(v.dim()-1)) for k, v in dict(stretch=U()*s['time_stretch'], speed_error=U()*s['assumed_speed_error'], fade=fade, warmer=torch.sign(U())*size, late=U()*t['trigger_us']*1e-6, delay=U(8)*s['sensor_time_us']*1e-6, curve=N(9, len(KNOTS), 2)*torch.tensor([s['by_frequency_strength'], s['by_frequency_delay_us']*1e-6], device=d)).items()}); lo, hi = s['scope_room']; x['room'] = lo+(hi-lo)*torch.rand(b, device=d, generator=gen); return x
+        low, high = s['fading_at_the_end']; fade = torch.rand(b, device=d, generator=gen)*(math.log(high)-math.log(low))+math.log(low); size = torch.exp(math.log(5e-4)+(math.log(a['temperature'])-math.log(5e-4))*torch.rand(b, device=d, generator=gen)) if a['temperature'] > 5e-4 else torch.zeros(b, device=d)
+        x.update({k: v*on.reshape(-1, *[1]*(v.dim()-1)) for k, v in dict(stretch=U()*s['time_stretch'], speed_error=U()*s['assumed_speed_error'], fade=fade, delay=U(8)*s['sensor_time_us']*1e-6, curve=N(9, len(KNOTS), 2)*torch.tensor([s['by_frequency_strength'], s['by_frequency_delay_us']*1e-6], device=d)).items()}); x.update({k: v*float(always) for k, v in dict(warmer=torch.sign(U())*size, late=U()*a['trigger_us']*1e-6, timing=torch.full((b,), a['recording_timing_us']*1e-6, device=d)).items()}); x['moved'] = bool(always); lo, hi = s['scope_room']; x['room'] = lo+(hi-lo)*torch.rand(b, device=d, generator=gen); return x
 
     def through(self, y, x, own, tx, rx):
         """PZT, solder, cable and scope: strength and delay that change smoothly with frequency (curve 8 belongs to cable and scope), and the time shift of each PZT."""
@@ -52,10 +53,9 @@ class Effects:
     @torch.no_grad()
     def record(self, H, D, option, own, x, gen):
         """Clean healthy signal H and defect part D [R, N >= T] in units of `unit`, recording number [R], scan [R] -> new and healthy recording in volts [R, T]."""
-        tx, rx, f = self.tx[option], self.rx[option], self.freq[option]; new = (H+D)[:, :T]; old = H[:, :T]; on = x['on'][own].nonzero()[:, 0]
-        if len(on):
-            o, q = own[on], option[on]; s, e = x['stretch'][o], x['warmer'][o]; g = torch.exp(x['fade'][o][:, None]*torch.arange(T, device=self.d)/T); args = x, o, tx[on], rx[on]
-            new, old = new.clone(), old.clone(); old[on] = self.through(stretch(H[on], f[on], s, 0*s, T), *args)*g; new[on] = self.through(stretch((H+D)[on], f[on], (1+s)*(1+e)-1, x['late'][o], T), *args)*g
+        tx, rx, f = self.tx[option], self.rx[option], self.freq[option]; new = (H+D)[:, :T]; old = H[:, :T]; on = x['on'][own].nonzero()[:, 0]; own_shift = torch.randn(len(option), 2, device=self.d, generator=gen)*x['timing'][own][:, None]
+        if x['moved'] or len(on): s = x['stretch'][own]; old = stretch(H, f, s, own_shift[:, 1], T); e = x['warmer'][own]; new = stretch(H+D, f, s+e*(1+s), x['late'][own]+own_shift[:, 0], T)
+        if len(on): o = own[on]; g = torch.exp(x['fade'][o][:, None]*torch.arange(T, device=self.d)/T); new[on], old[on] = (self.through(y[on], x, o, tx[on], rx[on])*g for y in (new, old))
         n = self.noise((len(option), 2), gen)*(self.every['noise']*x['level'][own])[:, None, None]; G = x['gain'][own, tx, 0]*x['gain'][own, rx, 1]; h = x['drift'][own, tx, 0]*x['drift'][own, rx, 1]; raw, base = G[:, None]*new+n[:, 0], (G*h)[:, None]*old+n[:, 1]
         bits = self.c['same_in_both_scans']['scope_bits']
         if len(on) and bits: k = 2**(bits-1); step = base[on].abs().amax(1, keepdim=True)*x['room'][own[on]][:, None]/k; raw[on], base[on] = ((y[on]/step).round().clamp(-k, k-1)*step for y in (raw, base))
@@ -99,9 +99,13 @@ class Batches:
         if on['D']:
             lo, hi = D['broken_recordings']; count = some(D['broken_examples'])*torch.randint(lo, hi+1, (b,), device=d, generator=gen); count = torch.minimum(count, (mask.sum(1)-1).clamp_min(0)); hurt = mask & (R(m).masked_fill(~mask, 2.).argsort(1).argsort(1) < count[:, None]); h = hurt.flatten().nonzero()[:, 0]
             if len(h): raw[h] = self.fx.broken(raw[h], torch.randint(len(BROKEN), (len(h),), device=d, generator=gen), gen); trust = ~hurt | (self.check(raw, base, o).reshape(b, m) == 0)          # those the check finds don't count for lining up, as in real use
-        g, ph = self.fx.assumed(self.prep, p.group[who], p.phase[who], x); has = R() >= every['hidden_healthy_scan']; obs, slower, late = self.prep(raw.reshape(b, m, T), base.reshape(b, m, T), pick, mask, g, ph, has, (x['warmer'], x['late']), trust=trust); blocked = torch.zeros(b, m, dtype=torch.bool, device=d)
-        if on['D']:
-            blocked = some(D['blocked_recordings'], m) & mask; n = blocked.sum(); lo, hi = D['blocked_us']; t = torch.arange(T, device=d)*DT*1e6; L = lo+(hi-lo)*torch.rand(int(n), D['blocked_sections'][1], 1, device=d, generator=gen); a = torch.rand(L.shape, device=d, generator=gen)*(T*DT*1e6-L); used = torch.arange(L.shape[1], device=d)[None, :, None] < torch.randint(D['blocked_sections'][0], L.shape[1]+1, (int(n), 1, 1), device=d, generator=gen); q = obs['signals']; q[blocked] = q[blocked]*~((t >= a) & (t < a+L) & used).any(1)[:, None]
+        g, ph = self.fx.assumed(self.prep, p.group[who], p.phase[who], x); has = R() >= every['hidden_healthy_scan']; raw, base = raw.reshape(b, m, T), base.reshape(b, m, T); blocked = torch.zeros(b, m, dtype=torch.bool, device=d)
+        if on['D']:                                                  # the same sections are missing in the new and the healthy recording, so lining up can't see them either
+            blocked = some(D['blocked_recordings'], m) & mask; n = int(blocked.sum()); lo, hi = D['blocked_us']; t = torch.arange(T, device=d)*DT; L = 1e-6*(lo+(hi-lo)*torch.rand(n, D['blocked_sections'][1], 1, device=d, generator=gen)); a = torch.rand(L.shape, device=d, generator=gen)*(T*DT-L); used = torch.arange(L.shape[1], device=d)[None, :, None] < torch.randint(D['blocked_sections'][0], L.shape[1]+1, (n, 1, 1), device=d, generator=gen)
+            hide = lambda a, z: ((t >= a) & (t < z) & used).any(1); cut = hide(a, a+L); raw[blocked] = raw[blocked]*~cut; base[blocked] = base[blocked]*~cut
+        obs, slower, late = self.prep(raw, base, pick, mask, g, ph, has, (x['warmer'], x['late']), trust=trust)
+        if blocked.any():                                            # lining up moves the gap of the healthy recording a little; what has no partner there stays hidden
+            i = blocked.nonzero()[:, 0]; mid = MID.to(d)[self.fx.freq[pick[blocked]]][:, None, None]; new = lambda v: mid+(v-mid)*(1+slower[i])[:, None, None]+late[i][:, None, None]; q = obs['signals']; q[blocked] = q[blocked]*~(cut | hide(new(a)-2*DT, new(a+L)+2*DT))[:, None]
         self.last = dict(C=C, lost=lost.any(1), hurt=hurt, blocked=blocked, healthy=healthy, mask=mask, slower=slower, late=late, x=x, has=has, who=who, pick=pick)
         return obs, turn(p.truth[who]*~healthy[:, None, None, None], k, flip)
 
@@ -111,8 +115,18 @@ CASES = ('normal', 'real life', 'one broken recording', 'one missing PZT')
 
 
 def fixed_scan(pool, i, fx, case='normal', draw=0):
-    """All 280 recordings of plate i in volts: the same numbers every time for the same plate, draw and case. -> raw, base, available [280], speeds the AI is told, sizes"""
-    gen = torch.Generator(pool.d).manual_seed(seed_of('fixed recordings', pool.ids[i], draw)); o = torch.arange(280, device=pool.d); w = torch.full((280,), i, device=pool.d); x = fx.draw(1, gen, torch.full((1,), case == 'real life', device=pool.d)); raw, base = fx.record(pool.healthy(w, o), pool.change(w, o), o, 0*o, x, gen); have = pool.available[i].clone(); rng = np.random.default_rng(seed_of('fixed trouble', pool.ids[i], draw))
+    """All 280 recordings of plate i in volts: the same numbers every time for the same plate, draw and case. 'noise only': without temperature, trigger and timing.
+    -> raw, base, available [280], sizes, random numbers"""
+    gen = torch.Generator(pool.d).manual_seed(seed_of('fixed recordings', pool.ids[i], draw)); o = torch.arange(280, device=pool.d); w = torch.full((280,), i, device=pool.d); x = fx.draw(1, gen, torch.full((1,), case == 'real life', device=pool.d), case != 'noise only'); raw, base = fx.record(pool.healthy(w, o), pool.change(w, o), o, 0*o, x, gen); have = pool.available[i].clone(); rng = np.random.default_rng(seed_of('fixed trouble', pool.ids[i], draw))
     if case == 'one missing PZT':                              # never the only sender
         tx = [k for k in range(8) if not (have & (fx.tx != k) & (fx.rx != k)).any()]; z = int(rng.choice([k for k in range(8) if k not in tx])); have &= (fx.tx != z) & (fx.rx != z)
     return raw, base, have, x, rng, gen
+
+
+HEALTHY_CASES = ('noise only', 'normal', 'real life')            # normal = with temperature, trigger and timing, which are always on
+
+
+def healthy_scan(pool, which, k, fx, case):
+    """Scan number k of the simulated HEALTHY plate, all recordings. which: 'checking' or 'final_test'. Its random numbers come from its own name, so no training example and no scan of the
+    other list has them. The three cases of a scan share their noise. The plate itself is always the same simulated one. -> raw, base, available, speeds [2, 5] twice"""
+    gen = torch.Generator(pool.d).manual_seed(seed_of('healthy scan', which, k)); j = k % len(pool.keys); i = int((pool.key == j).nonzero()[0, 0]) if (pool.key == j).any() else 0; o = torch.arange(280, device=pool.d); H = pool.H[j]; x = fx.draw(1, gen, torch.full((1,), case == 'real life', device=pool.d), case != 'noise only'); raw, base = fx.record(H, 0*H, o, 0*o, x, gen); return raw, base, H.any(1), pool.group[i:i+1], pool.phase[i:i+1], x

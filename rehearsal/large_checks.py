@@ -1,7 +1,8 @@
 """Checks of the main program for large datasets (reconstruction_ai/large) on ARTIFICIAL PLATES - NOT REALISTIC. Nothing is trained for real here.
 
   python -B -m rehearsal.large_checks same_maps      main program against the rehearsal code
-  python -B -m rehearsal.large_checks lineup         lining up: is the change found, and does the defect signal survive?"""
+  python -B -m rehearsal.large_checks lineup         lining up: is the change found, and does the defect signal survive?
+  python -B -m rehearsal.large_checks kept           defect signal kept with 1, 3, 10 and 35 recordings, with the effects of the training examples (artificial and physics-simulated plates)"""
 import json
 import sys
 
@@ -84,4 +85,36 @@ def lineup():
         for r in rows: print(' '.join(f'{v:.4f}' if isinstance(v, float) else str(v) for v in r.values()))
 
 
-if __name__ == '__main__': main(dict(same_maps=same_maps, lineup=lineup)[sys.argv[1]])
+SETS = 'E:/TRAXIS Project Outputs/two-ai-rehearsal/large/test-datasets/'; COUNTS = (1, 3, 10, 35)
+
+
+def summary(v): v = np.array(v); return dict(median=float(np.median(v)), worst_tenth=float(np.quantile(v, .1)), worst=float(v.min()), share_above_90_percent=float((v >= .9).mean()), cases=len(v))
+
+
+def kept():
+    """How much of the defect signal is left after lining up and subtracting. Every scan is made twice with the same random numbers: with noise for estimating the two numbers, and clean for measuring.
+    kept 1 = all of it. wrong_part: size of everything else that is left over, compared with the defect signal."""
+    from reconstruction_ai.large.core import switched
+    from reconstruction_ai.large.examples import Effects, seed_of
+    from reconstruction_ai.large.store import Pool, Store
+    out = dict(plates='physics-simulated: the 10 pilot plates; artificial: NOT REALISTIC. Temperature is made here with the same formula that lining up uses.', results=[]); s0 = load_settings()
+    with Guard(s0, 'defect signal kept') as g:
+        for name, n, draws in (('pilot', 10, 12), ('made-up-300', 60, 2)):
+            S = Store(SETS+name); P = Pool(S, [i for i in range(len(S)) if S.plates[i]['defects']][:n], n)
+            for timing in (0., .02):
+                for case in ('normal', 'real life'):
+                    s = load_settings(**{'always_on.recording_timing_us': timing}); L = LineUp(s['lining_up']); rows = {c: ([], [], []) for c in COUNTS}
+                    clean = load_settings(**{'always_on.recording_timing_us': timing, 'every_example.noise': 0., 'C.same_in_both_scans.scope_bits': 0}); fx, fc = Effects(s, P.unit), Effects(clean, P.unit); o = torch.arange(280, device='cuda')
+                    for i in range(len(P)):
+                        for d in range(draws):
+                            def make(e, defect):
+                                gen = torch.Generator('cuda').manual_seed(seed_of('kept', P.ids[i], d)); x = e.draw(1, gen, torch.full((1,), case == 'real life', device='cuda')); w = 0*o+i; x = dict(x, drift=1+0*x['drift']) if e is fc else x; return *e.record(P.healthy(w, o), P.change(w, o)*defect, o, 0*o, x, gen), x
+                            raw, base, x = make(fx, 1); a, h, _ = make(fc, 1); b, _, _ = make(fc, 0); part = a-b; order = np.random.default_rng(seed_of('kept', P.ids[i], d)).permutation(np.flatnonzero(P.available[i].cpu().numpy()))
+                            for c in COUNTS:
+                                q = torch.tensor(order[:c], device='cuda'); f = fx.freq[q]; e, late_ = L.estimate(raw[q][None], base[q][None], f[None], torch.ones(1, c, dtype=torch.bool, device='cuda'), (P.group/P.phase)[i:i+1]); y = a[q]-L(a[q], h[q], f, e.expand(c), late_.expand(c), (P.group/P.phase)[i][:, f]); z = part[q]; k = float((y*z).sum()/z.square().sum()); rows[c][0].append(k); rows[c][1].append(float((y-z).norm()/z.norm())); rows[c][2].append(float((late_-x['late']).abs())*1e6)
+                        g.check()
+                    for c in COUNTS: r = dict(kind=S.info['label'], recording_timing_us=timing, effects='temperature, trigger' + (' and timing' if timing else '') + (', and all of group C' if case == 'real life' else ''), recordings=c, defect_signal_kept=summary(rows[c][0]), wrong_part_median=float(np.median(rows[c][1])), trigger_error_us_median=float(np.median(rows[c][2]))); out['results'].append(r); print(r['kind'][:10], timing, case, c, ' '.join(f'{v:.2f}' for v in r['defect_signal_kept'].values()), f"wrong {r['wrong_part_median']:.2f} trigger {r['trigger_error_us_median']:.3f}", flush=True)
+    save_json(RESULTS/'defect_signal_kept.json', out)
+
+
+if __name__ == '__main__': main(dict(same_maps=same_maps, lineup=lineup, kept=kept)[sys.argv[1]])

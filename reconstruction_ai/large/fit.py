@@ -13,7 +13,7 @@ from reconstruction_ai.objectives import LossOptions, initialize_center_bias
 from .core import KHZ, RESULTS, Stop, clean, digest, give_back_memory, now, plain, save_json, save_torch, seed_of
 from .examples import Batches, Effects, difficulty, fixed_scan
 from .prepare import Prepare
-from .score import judge, missed_types, repeats, table
+from .score import healthy_table, judge, judge_healthy, missed_types, repeats, table
 from .store import Pool, Store, used_plates
 
 LOSS = LossOptions('gaussian_focal', 4., 'unbalanced', False)
@@ -32,9 +32,9 @@ def optimizer_for(net, s):
 
 
 def fit_scale(pool, settings, most=100):
-    """Signal strength and strength of the change per frequency, from normal recordings of TRAINING plates only. Frozen with the model."""
+    """Signal strength and strength of the change per frequency, from recordings of TRAINING plates only, without temperature and trigger differences (lining up removes these). Frozen with the model."""
     fx = Effects(settings, pool.unit); s = torch.zeros(5, 3, dtype=torch.float64, device=pool.d)
-    for i in range(0, len(pool), max(1, len(pool)//most)): raw, base, have, *_ = fixed_scan(pool, i, fx, draw='scale'); f = fx.freq[have]; s[:, 0].index_add_(0, f, raw[have].double().square().mean(1)); s[:, 1].index_add_(0, f, (raw-base)[have].double().square().mean(1)); s[:, 2].index_add_(0, f, torch.ones_like(f, dtype=torch.float64))
+    for i in range(0, len(pool), max(1, len(pool)//most)): raw, base, have, *_ = fixed_scan(pool, i, fx, 'noise only', 'scale'); f = fx.freq[have]; s[:, 0].index_add_(0, f, raw[have].double().square().mean(1)); s[:, 1].index_add_(0, f, (raw-base)[have].double().square().mean(1)); s[:, 2].index_add_(0, f, torch.ones_like(f, dtype=torch.float64))
     s = s.cpu(); return dict(domain='traxis-simulation', observable='voltage_v', rms=float((s[:, 0]/s[:, 2]).mean().sqrt()), per_frequency=[dict(frequency_hz=k*1e3, signal_rms=float((s[i, 0]/s[i, 2]).sqrt()), change_rms=float((s[i, 1]/s[i, 2]).sqrt())) for i, k in enumerate(KHZ)], fitted_on=f'{len(pool)} training plates')
 
 
@@ -82,7 +82,7 @@ def train(dataset, settings, name, folder, guard, parts=None, limit_steps=None, 
             if step % 10 == 0: guard.check()
             if step % c['check_every'] == 0 or step == c['steps']:
                 net.eval(); rows = judge([net], prep, V, settings, cases[:1], guard=guard); more = judge([net], prep, V, settings, cases[1:], (10, 35), ('all',), guard=guard) if cases[1:] else []; t = table(rows+more, limits); by = {k: float(np.mean([r['score'] for r in t if r['case'] == k])) for k in cases if any(r['case'] == k and r['score'] is not None for r in t)}; v = float(np.mean(list(by.values())))
-                miss = missed_types(rows, limits); row = dict(step=step, loss=float(total/n), checking_score=v, by_case=by, missed_types=miss, difficulty=difficulty(settings, step/c['steps']), table=t); total.zero_(); n = 0; curve.append(row); q = next((r for r in t if r['case'] == 'normal' and r['senders'] == 'all' and r['count'] == 35), t[0]); print(step, f"loss {row['loss']:.3f} score {v:.3f} {({k: round(x, 3) for k, x in by.items()})} | 35 recordings: found {q['found']:.2f}, false alarms {q['false_alarms']:.2f}, Dice {q['dice']:.2f} | {spent+time.time()-t0:.0f} s", flush=True)
+                miss = missed_types(rows, limits); H = healthy_table(judge_healthy([net], prep, V, settings, 'checking', (10, 35), guard)); row = dict(step=step, loss=float(total/n), checking_score=v, by_case=by, missed_types=miss, difficulty=difficulty(settings, step/c['steps']), table=t, healthy_scans=H); total.zero_(); n = 0; curve.append(row); q = next((r for r in t if r['case'] == 'normal' and r['senders'] == 'all' and r['count'] == 35), t[0]); print(step, f"loss {row['loss']:.3f} score {v:.3f} {({k: round(x, 3) for k, x in by.items()})} | 35 recordings: found {q['found']:.2f}, false alarms {q['false_alarms']:.2f}, Dice {q['dice']:.2f}; healthy scans with a false defect {({r['case']: round(r['share'], 2) for r in H if r['count'] == 35})} | {spent+time.time()-t0:.0f} s", flush=True)
                 if on['E']: P.show_more(repeats([(i, S.plates[i]['defects']) for i in a], miss, limits, settings['E']['most_repeats_of_missed_types']))
                 if v > best: best = v; save_model(best_file, net, scale, settings, start, dict(meta, step=step, checking_score=v))
                 keep(); report('running'); give_back_memory()

@@ -7,10 +7,15 @@ from adaptive_ai.score import SmoothTruth, TERMS, Truth, combine, find_defects, 
 
 from .bad import Check
 from .core import CFG, OPT, seed_of
-from .examples import BROKEN, CASES, Effects, fixed_scan
+from .examples import BROKEN, CASES, HEALTHY_CASES, Effects, fixed_scan, healthy_scan
 from .prepare import maps_of
 
 MODES = {'all': np.ones(280, bool), 'P1': OPT.tx == 0, 'P1P2': OPT.tx <= 1}; COUNTS = (3, 10, 35, 70)
+
+
+def is_new(d, shapes, within):
+    """Does this defect [x, y, diameter, depth] have one of the shapes that only the final test may see?"""
+    return any(abs(d[2]-a) <= within[0] and abs(d[3]-b) <= within[1] for a, b in shapes)
 
 
 class Judge:
@@ -19,8 +24,10 @@ class Judge:
     def __init__(self, defects): self.truth = Truth(CFG, defects)
 
     def __call__(self, maps, i=0):
-        p, l, d, v = (maps[k][i].float().cpu().numpy().astype(float) for k in ('probability', 'loss', 'depth', 'variance')); e, f, ok = strict(CFG, p, l, d, self.truth); n = len(self.truth.defects); seen = {b for _, b in match(CFG, find_defects(CFG, p, d), self.truth)}; errors = [e[t] for t in TERMS]
-        return dict(errors=errors, facts=[f[t] for t in FACTS], met=bool(ok and (not n or 1-e['outline'] >= .8)), score=float(combine(CFG, np.array(errors))), found=[b in seen for b in range(n)])
+        p, l, d, v = (maps[k][i].float().cpu().numpy().astype(float) for k in ('probability', 'loss', 'depth', 'variance')); e, f, ok = strict(CFG, p, l, d, self.truth); n = len(self.truth.defects); F = find_defects(CFG, p, d); T = self.truth.defects; each = [None]*n
+        for a, b in match(CFG, F, self.truth): each[b] = [float(np.hypot(F[a]['x']-T[b][0], F[a]['y']-T[b][1])), abs(F[a]['diameter']-T[b][2]), abs(F[a]['depth']-T[b][3])]
+        errors = [e[t] for t in TERMS]
+        return dict(errors=errors, facts=[f[t] for t in FACTS], met=bool(ok and (not n or 1-e['outline'] >= .8)), score=float(combine(CFG, np.array(errors))), found=[v is not None for v in each], each=each)
 
 
 def senders_for(mode, have):
@@ -47,6 +54,44 @@ def judge(models, prep, pool, settings, cases=('normal',), counts=COUNTS, modes=
                 rows += [dict(plate=name, case=case, senders=mode, count=n, draw=r, defects=pool.defects[i].tolist(), skipped=0 if use is None else int((~use)[torch.tensor(s)].sum()), **J(m, h)) for h, (mode, n, s) in enumerate(jobs)]
         if guard: guard.check()
     return rows
+
+
+def judge_healthy(models, prep, pool, settings, which, counts=COUNTS, guard=None):
+    """How often does the AI draw a defect that isn't there? Scans of the simulated healthy plate with new noise and effects. which: 'checking' or 'final_test'."""
+    fx = Effects(settings, pool.unit); check = Check(settings['bad_readings'], pool.usual_rms); J = Judge([]); rows = []
+    for k in range(settings['healthy_scans'][which]):
+        name = f'healthy {which} {k}'
+        for case in HEALTHY_CASES:
+            raw, base, have, g, ph, x = healthy_scan(pool, which, k, fx, case); g, ph = fx.assumed(prep, g, ph, x); o = order_of(name, 'all', have.cpu().numpy()); C = [n for n in counts if n <= len(o)]; use = check(raw, base, torch.arange(280, device=pool.d)) == 0; m = maps_of(models, prep, raw, base, g[0], ph[0], [o[:n] for n in C], use)
+            rows += [dict(plate=name, case=case, count=n, false_defects=int(J(m, h)['facts'][2]), highest_probability=float(m['probability'][h].max())) for h, n in enumerate(C)]
+        if guard: guard.check()
+    return rows
+
+
+def healthy_table(rows):
+    """Per case and number of recordings: share of healthy scans with a drawn defect. at_most: the true share is not higher than this (95% sure), as far as these scans can tell."""
+    from scipy.stats import beta
+    out = []
+    for case in HEALTHY_CASES:
+        for n in sorted({r['count'] for r in rows}):
+            R = [r for r in rows if r['case'] == case and r['count'] == n]; k = sum(r['false_defects'] > 0 for r in R)
+            if R: out.append(dict(case=case, count=n, scans=len(R), scans_with_false_defect=k, share=k/len(R), at_most=1. if k == len(R) else float(beta.ppf(.95, k+1, len(R)-k)), false_defects_per_scan=float(np.mean([r['false_defects'] for r in R])), highest_probability=float(np.median([r['highest_probability'] for r in R]))))
+    return out
+
+
+def shape_table(rows, shapes, within, limits):
+    """Known and new defect shapes apart. plates: the usual table for plates with only known shapes and for plates with a new one. defects: every single defect counted by its own shape."""
+    new = lambda d: is_new(d, shapes, within); part = lambda r: 'with a new shape' if any(map(new, r['defects'])) else 'known shapes only'; D = [dict(r, shapes=part(r)) for r in rows if r['defects']]; out = dict(new_shapes_mm=[list(s) for s in shapes], plates=table(D, limits, ('shapes', 'case', 'senders', 'count')), defects=[], by_shape=[])
+    def line(E, **key): got = [e for _, e in E if e is not None]; mean = lambda k: float(np.mean([e[k] for e in got])) if got else None; return dict(key, defects_times_scans=len(E), found=len(got)/len(E), centre_mm=mean(0), diameter_mm=mean(1), depth_mm=mean(2))
+    for key in sorted({(r['case'], r['senders'], r['count']) for r in D}, key=str):
+        every = [(d, e) for r in D if (r['case'], r['senders'], r['count']) == key for d, e in zip(r['defects'], r['each'])]
+        for name, want in (('known', False), ('new', True)):
+            E = [q for q in every if new(q[0]) == want]
+            if E: out['defects'].append(line(E, shapes=name, **dict(zip(('case', 'senders', 'count'), key))))
+        if key == ('normal', 'all', 35):
+            size = lambda d: (round(d[2], 1), round(d[3], 2)); S = sorted({size(d) for d, _ in every})
+            if len(S) <= 30: out['by_shape'] = [line([q for q in every if size(q[0]) == s], diameter_true_mm=s[0], depth_true_mm=s[1], new=new((0, 0, *s))) for s in S]
+    return out
 
 
 def average(rows, value):

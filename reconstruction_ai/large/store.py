@@ -18,6 +18,7 @@ import torch
 
 from .core import DT, FREQ, KHZ, OPT, PARTS, PLATE, RX, T, THICK, TX, WHERE, frozen_file, read_json, save_json, seed_of
 from .examples import SYM, truth_maps
+from .score import is_new
 
 LONG = 2100                 # samples kept when the simulation is long enough: 20 us more than the AI uses, so faster waves don't leave a silent end
 
@@ -82,7 +83,13 @@ class Store:
         """Numbers of the plates of one part. The final test opens only for the final test itself, after everything is frozen."""
         if name not in PARTS: raise ValueError(f'unknown part {name}')
         if name == 'final_test' and not final: raise PermissionError('the final test plates stay closed until the final test')
-        s = self.split(); return [i for i, p in enumerate(self.plates) if s.get(p['id']) == name]
+        s = self.split(); out = [i for i, p in enumerate(self.plates) if s.get(p['id']) == name]; shapes, within = self.new_shapes()
+        if name != 'final_test' and any(has_new(self.plates[i], shapes, within) for i in out): raise ValueError(f'{name} holds a defect shape that only the final test may see')
+        return out
+
+    def new_shapes(self):
+        """([[diameter, depth], ...], tolerances): the shapes kept for the final test when the dataset was split."""
+        n = (read_json(self.folder/'split.json').get('new_shapes') if (self.folder/'split.json').exists() else None) or {}; return n.get('shapes', []), n.get('within_mm', [1., .1])
 
 
 # ---------------------------------------------------------------- converting
@@ -200,48 +207,84 @@ def check(folder, settings, fast=False):
 
 # ---------------------------------------------------------------- splitting by defect layout
 def same_places(plates, limit):
-    """Plates whose defects sit at the same places, also when one plate is turned or mirrored, belong together. Size and depth don't matter. -> group number per plate"""
-    top = list(range(len(plates))); by = {}
+    """Plates that share ANY defect position belong together, whatever the number, sizes and depths of their defects. Turned and mirrored positions count as the same, and so do positions up to
+    `limit` mm apart in x and y. Chains count too: if a plate with two defects shares one position with plate A and the other with plate B, all three belong together. Healthy plates are one group.
+    -> group number per plate"""
+    from scipy.spatial import cKDTree
+    top = list(range(len(plates)))
     def root(i):
         while top[i] != i: top[i] = top[top[i]]; i = top[i]
         return i
-    for i, p in enumerate(plates): by.setdefault(len(p['defects']), []).append(i)
-    for n, ids in by.items():
-        if n == 0:
-            for i in ids: top[root(i)] = root(ids[0])
-            continue
-        c = np.array([[q[:2] for q in plates[i]['defects']] for i in ids])-PLATE/2; V = []
-        for k in range(4):
-            for flip in (1, -1):
-                z = c.copy()
-                for _ in range(k): z = np.stack([z[..., 1], -z[..., 0]], -1)
-                V += [(z*[flip, 1])[:, list(o)] for o in itertools.permutations(range(n))]
-        V = np.stack(V, 1).astype(np.float32)                                            # [plates, versions, n, 2]
-        for a in range(len(ids)):
-            near = (np.abs(V[a+1:]-c[a].astype(np.float32)).max((2, 3)) <= limit).any(1).nonzero()[0]
-            for b in near: top[root(ids[a+1+b])] = root(ids[a])
+    healthy = [i for i, p in enumerate(plates) if not p['defects']]; at = [(i, q[0], q[1]) for i, p in enumerate(plates) for q in p['defects']]
+    for i in healthy: top[root(i)] = root(healthy[0])
+    if at:
+        z = np.sort(np.abs(np.array([v[1:] for v in at], float)-PLATE/2), 1)            # all 8 turned and mirrored positions fold onto one point of one eighth of the plate; distances to the nearest copy stay right
+        for a, b in sorted(cKDTree(z).query_pairs(limit+1e-6, p=np.inf)): top[root(at[a][0])] = root(at[b][0])
     return [root(i) for i in range(len(plates))]
 
 
-def split(folder, settings):
-    """Gives every good plate one of the five parts. Plates that already have a part keep it, so new plates can be added later."""
+def hand_out(groups, shares, kind, have, name):
+    """Gives whole groups of plates to parts, largest first, so that every kind of plate (for example: number of defects) gets close to the wanted shares. have {(kind, part): plates already there}
+    -> [(group, part)]"""
+    n = lambda ps: {k: sum(kind(p) == k for p in ps) for k in {kind(p) for p in ps}}; total = {}; have = dict(have)
+    for ps in groups:
+        for k, v in n(ps).items(): total[k] = total.get(k, 0)+v
+    for (k, _), v in have.items(): total[k] = total.get(k, 0)+v
+    out = []
+    for ps in sorted(groups, key=lambda ps: (-len(ps), seed_of(name, sorted(p['id'] for p in ps)))):
+        c = n(ps); q = max(shares, key=lambda q: (sum(v*(shares[q]*total[k]-have.get((k, q), 0))/total[k] for k, v in c.items()), shares[q])); out.append((ps, q))
+        for k, v in c.items(): have[k, q] = have.get((k, q), 0)+v
+    return out
+
+
+def has_new(plate, shapes, within): return any(is_new(d, shapes, within) for d in plate['defects'])
+
+
+def pick_shapes(plates, count):
+    """Chooses `count` shapes for the final test only. Every diameter and every depth stays in the training with other partners, the smallest shallow shape too (it is the hardest and most
+    needed). Shapes in the middle are preferred to those at the edge, because the AI should not have to go beyond everything it knows."""
+    S = sorted({(round(d[2], 1), round(d[3], 2)) for p in plates for d in p['defects']}); a, b = sorted({s[0] for s in S}), sorted({s[1] for s in S})
+    if len(S) > 30: raise SystemExit(f'{len(S)} different defect shapes: name the ones to keep in split.new_shapes.shapes, with a wide enough within_mm')
+    if len(S) < count+3: raise SystemExit(f'only {len(S)} defect shapes: too few to keep {count} for the final test (split.new_shapes.count=0 switches this off)')
+    def cost(c):
+        left = [s for s in S if s not in c]; lost = len(a)-len({s[0] for s in left})+len(b)-len({s[1] for s in left}); again = 2*len(c)-len({s[0] for s in c})-len({s[1] for s in c}); edge = sum((s[0] in (a[0], a[-1]))+(s[1] in (b[0], b[-1])) == 2 for s in c); return lost, (a[0], b[0]) in c, again, edge, seed_of('new shapes', [list(s) for s in c])
+    return [list(s) for s in min(itertools.combinations(S, count), key=cost)]
+
+
+def split(folder, settings, preview=False):
+    """Gives every good plate one of the five parts. Plates that already have a part keep it, so new plates can be added later. preview: only shows the result.
+
+    New shapes: plates that hold one of them never get into another part than the final test. Where all plates with the same defect places have a new shape, they go to the final test. Where some
+    of them have only known shapes, those keep their usual part and the plates with the new shape are set aside, so as few plates as possible are lost for the training."""
     S = Store(folder); c = settings['split']; f = S.folder/'check.json'
     if not f.exists() or read_json(f)['plates'] != len(S): raise SystemExit('check the dataset first (all plates)')
-    bad = read_json(f)['problems']; good = [p for p in S.plates if p['id'] not in bad]; group = same_places(good, c['same_place_mm']); old = S.split(); by = {}; parts = {}; conflicts = []
-    for p, g in zip(good, group): by.setdefault(g, []).append(p)
-    kind = lambda ps: (len(ps[0]['defects']), min(len(p['senders']) for p in ps)); total, have = {}, {}
-    for ps in by.values(): total[kind(ps)] = total.get(kind(ps), 0)+len(ps)
-    def give(ps, part): parts.update({p['id']: part for p in ps}); have[kind(ps), part] = have.get((kind(ps), part), 0)+len(ps)
+    bad = read_json(f)['problems']; good = [p for p in S.plates if p['id'] not in bad]; group = same_places(good, c['same_place_mm']); old = S.split(); by = {}; parts = {}; conflicts = []; want = c['new_shapes']; shapes, within = S.new_shapes()
+    if not old: within = want['within_mm']; shapes = [list(map(float, s)) for s in want['shapes']] or (pick_shapes(good, want['count']) if want['count'] else [])
+    elif bool(shapes) != bool(want['shapes'] or want['count']) or (want['shapes'] and sorted(map(tuple, want['shapes'])) != sorted(map(tuple, shapes))): raise SystemExit(f"this dataset was split with these shapes for the final test only: {shapes or 'none'}. Parts are given once, so split.new_shapes can't be changed now")
+    new_one = {p['id']: has_new(p, shapes, within) for p in good}; whole = {}
+    for p, g in zip(good, group): whole.setdefault(g, []).append(p)
+    final, aside = [], []
+    for g, ps in whole.items():
+        known = [p for p in ps if not new_one[p['id']]]
+        if known: by[g] = known
+        else: final += ps
+    kind = lambda p: (len(p['defects']), len(p['senders'])); have = {}
+    def give(ps, part):
+        for p in ps: parts[p['id']] = part; have[kind(p), part] = have.get((kind(p), part), 0)+1
     new = []
-    for ps in by.values():
-        was = {old[p['id']] for p in ps if p['id'] in old}
+    for g, ps in by.items():
+        was = {old[p['id']] for p in whole[g] if p['id'] in old}
         if len(was) == 1: give(ps, was.pop())
         elif len(was) > 1:                                  # a new plate joins two old groups: the old plates keep their parts, the new ones are left out
             conflicts += [p['id'] for p in ps if p['id'] not in old]; [give([p], old[p['id']]) for p in ps if p['id'] in old]
         else: new.append(ps)
-    for ps in sorted(new, key=lambda ps: (-len(ps), seed_of('split', sorted(p['id'] for p in ps)))): k = kind(ps); give(ps, max(PARTS, key=lambda q: (c[q]*total[k]-have.get((k, q), 0), c[q])))
-    count = {q: dict(plates=sum(v == q for v in parts.values()), by_number_of_defects={str(n): sum(parts.get(p['id']) == q and len(p['defects']) == n for p in good) for n in sorted({len(p['defects']) for p in good})}) for q in PARTS}
-    save_json(S.folder/'split.json', dict(parts=parts, groups=len(by), rule=f"defects at the same places (within {c['same_place_mm']} mm, also turned or mirrored) stay together", left_out=conflicts, count=count)); return dict(groups=len(by), count=count, left_out=conflicts, not_used_because_of_problems=len(bad))
+    for ps, part in hand_out(new, {q: c[q] for q in PARTS}, kind, have, 'split'): give(ps, part)
+    for g, ps in whole.items():                              # plates with a new shape: with their known neighbours if those are in the final test, otherwise set aside
+        if g in by: to = {parts.get(p['id']) for p in by[g]}; [(final if to == {'final_test'} or p['id'] in old else aside).append(p) for p in ps if new_one[p['id']]]
+    parts.update({p['id']: 'final_test' for p in final}); aside = [p['id'] for p in aside]; each = [dict(diameter_mm=a, depth_mm=b, plates_in_final_test=sum(has_new(p, [[a, b]], within) for p in final)) for a, b in shapes]
+    count = {q: dict(plates=sum(v == q for v in parts.values()), by_number_of_defects={str(n): sum(parts.get(p['id']) == q and len(p['defects']) == n for p in good) for n in sorted({len(p['defects']) for p in good})}) for q in PARTS}; count['final_test'].update(only_known_shapes=count['final_test']['plates']-len(final), with_a_new_shape=len(final)); told = dict(groups=len(whole), group_sizes={str(k): int(v) for k, v in zip(*np.unique([len(v) for v in whole.values()], return_counts=True))}, count=count, new_shapes=each, plates_with_new_shapes_set_aside=len(aside), left_out=conflicts, not_used_because_of_problems=len(bad))
+    if preview: return dict(told, preview='nothing was saved')
+    save_json(S.folder/'split.json', dict(parts=parts, groups=len(whole), new_shapes=dict(shapes=shapes, within_mm=within), set_aside=aside, rule=f"plates that share any defect position (within {c['same_place_mm']} mm, also turned or mirrored) stay together, whatever their number of defects", left_out=conflicts, count=count)); return told
 
 
 # ---------------------------------------------------------------- plates on the GPU

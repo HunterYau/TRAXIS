@@ -19,7 +19,7 @@ def options():
     def add(name, text): q = s.add_parser(name, help=text, description=text); q.add_argument('dataset', help='dataset folder'); q.add_argument('--folder', help='where models and labels go (default: DATASET-work)'); q.add_argument('--results', help='where small result files go (default: reconstruction_ai/large/results)'); q.add_argument('--set', nargs='*', default=[], metavar='NAME=VALUE', help='change settings, for tests: training.steps=100'); return q
     q = add('convert', 'adds finished simulations to a dataset'); q.add_argument('--plates', help="folder with the simulator's plate files (.npz)"); q.add_argument('--healthy', nargs='+', default=HEALTHY, help='folders of the healthy runs with P1 and P2 sending'); q.add_argument('--tag', help='short name of this delivery, part of the plate names'); q.add_argument('--manifest', help='or: manifest.json of plate_recordings')
     q = add('check', 'checks every plate'); q.add_argument('--fast', action='store_true', help='without checksums')
-    add('split', 'divides the plates by defect places into five parts; old plates keep their part')
+    q = add('split', 'divides the plates by defect places into five parts; old plates keep their part'); q.add_argument('--preview', action='store_true', help='only show the result, save nothing')
     add('trial', 'at most 8 short trainings on the first 100-200 plates, then freezes the settings')
     q = add('train', 'the one long training of the reconstruction AI, with the frozen settings'); q.add_argument('--name', default='reconstruction'); q.add_argument('--stop-after', type=int, help='stop at this step on purpose (test)'); q.add_argument('--on', help='switch on exactly these groups instead of using the frozen settings, for example ABC (test)')
     q = add('adaptive', 'the adaptive AI: prepare, labels, train, compare'); q.add_argument('step', choices=('prepare', 'labels', 'train', 'compare')); q.add_argument('--models', nargs='+', help='reconstruction models (default: FOLDER/reconstruction.pt)'); q.add_argument('--limit', type=int, help='stop after so many label files (test)'); q.add_argument('--epochs', type=int)
@@ -39,18 +39,19 @@ def go(a):
         if a.plates and not a.tag: raise SystemExit('--tag is needed, for example --tag first')
         return show(store.convert_plates(a.dataset, a.plates, a.healthy, a.tag) if a.plates else store.convert_manifest(a.dataset, a.manifest))
     if a.command == 'check': return show(store.check(a.dataset, s, a.fast))
-    if a.command == 'split': return show(store.split(a.dataset, s))
+    if a.command == 'split': return show(store.split(a.dataset, s, a.preview))
     if a.command == 'trial':
         from .trial import trial
         with work('trial') as g: return trial(a.dataset, s, folder, g, results_folder=a.results, steps=s['trial']['steps'])
     models = [Path(m) for m in getattr(a, 'models', None) or [folder/'reconstruction.pt']]
     if a.command == 'train':
-        from .core import switched
+        from .core import need_always_on, switched
         from .fit import train
         if a.on is None:
             if not frozen_file(folder).exists(): raise SystemExit('no frozen settings: run the trial first')
             s = read_json(frozen_file(folder))['settings']
             for q in a.set: k, v = q.split('=', 1); way = k.split('.'); d = s; [d := d[w] for w in way[:-1]]; d[way[-1]] = value(v)
+            need_always_on(s)
         else: s = switched(s, a.on.upper())
         with work(f'train {a.name}', s) as g: return print('finished model:', train(a.dataset, s, a.name, folder, g, limit_steps=a.stop_after, results=a.results))
     from . import adaptive as ad
@@ -66,8 +67,8 @@ def go(a):
         seen = folder/'final_test.json'
         if seen.exists(): raise SystemExit(f'the final test was already done: {seen}')
         if not (u.folder/'selector.pt').exists(): raise SystemExit('train the adaptive AI first, so the final test plates are opened only once')
-        from .score import judge, table
-        P = u.pool('final_test', final=True); save_json(folder/'final_test_opened.json', dict(opened=now(), plates=P.ids)); rows = judge(u.link.models, u.link.prep, P, used, ('normal', 'real life', 'one broken recording', 'one missing PZT'), draws=2, guard=g); r = dict(kind=u.S.info['label'], maps=table(rows, used['trial']), per_plate=rows, adaptive=ad.compare(u, 'final_test', final=True)); save_json(seen, r); save_json(u.results/'final_test.json', r); show(dict(maps=r['maps'], adaptive=r['adaptive']))
+        from .score import healthy_table, judge, judge_healthy, shape_table, table
+        P = u.pool('final_test', final=True); save_json(folder/'final_test_opened.json', dict(opened=now(), plates=P.ids)); rows = judge(u.link.models, u.link.prep, P, used, ('normal', 'real life', 'one broken recording', 'one missing PZT'), draws=2, guard=g); healthy = judge_healthy(u.link.models, u.link.prep, P, used, 'final_test', guard=g); r = dict(kind=u.S.info['label'], maps=table(rows, used['trial']), known_and_new_shapes=shape_table(rows, *u.S.new_shapes(), used['trial']), healthy_scans=healthy_table(healthy), per_plate=rows, per_healthy_scan=healthy, adaptive=ad.compare(u, 'final_test', final=True)); save_json(seen, r); save_json(u.results/'final_test.json', r); show({k: r[k] for k in ('known_and_new_shapes', 'healthy_scans', 'adaptive')})
 
 
 if __name__ == '__main__':

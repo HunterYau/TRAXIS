@@ -1,15 +1,18 @@
 {
  "folder": "E:/TRAXIS Project Outputs/two-ai-rehearsal/large",
- "limits": {"gpu_hours": 8, "threads": 1, "rss_mib": 2500, "free_ram_mib": 1536, "vram_mib": 6656, "free_vram_mib": 1024, "other_gpu_mib": 1500},
+ "limits": {"gpu_hours": 12, "threads": 1, "rss_mib": 2500, "free_ram_mib": 1536, "vram_mib": 6656, "free_vram_mib": 1024, "other_gpu_mib": 1500},
 
  "switches": {"A": false, "B": false, "C": false, "D": false, "E": false},
 
  "A": {"what": "against overfitting", "lookup_dropout": 0.15, "weight_decay": 0.05},
  "B": {"what": "also look up S0 then A0, and A0 then S0"},
- "C": {"what": "real-life effects", "share_of_examples": 0.6,
+ "always_on": {"what": "in every example and every check, also when nothing is switched on. temperature: largest change of the wave speeds between the scans; trigger_us: largest shift of a whole scan; recording_timing_us: random shift (standard deviation) of every single recording, separately in both scans",
+               "temperature": 0.012, "trigger_us": 0.1, "recording_timing_us": 0.02},
+
+ "C": {"what": "the other real-life effects", "share_of_examples": 0.6,
        "same_in_both_scans": {"time_stretch": 0.03, "assumed_speed_error": 0.01, "fading_at_the_end": [0.5, 2.0], "sensor_strength": 0.20, "sensor_time_us": 0.5,
                               "by_frequency_strength": 0.10, "by_frequency_delay_us": 0.2, "scope_bits": 8, "scope_room": [1.1, 2.5]},
-       "different_between_scans": {"temperature": 0.012, "trigger_us": 0.1, "sensor_drift": 0.005}},
+       "different_between_scans": {"sensor_drift": 0.005}},
  "D": {"what": "robustness", "blocked_recordings": 0.30, "blocked_sections": [1, 2], "blocked_us": [10, 40], "missing_pzt": 0.10, "missing_frequency": 0.10,
        "broken_examples": 0.10, "broken_recordings": [1, 2]},
  "E": {"what": "changes during training", "start_difficulty": 0.1, "full_difficulty_at": 0.4, "most_repeats_of_missed_types": 3.0},
@@ -22,7 +25,9 @@
  "training": {"steps": 45000, "batch": 48, "recordings_per_step": 1200, "lr": 0.001, "warmup": 0.05, "weight_decay": 0.01, "fewest": 1, "most": 70,
               "senders": {"all": 0.4, "few": 0.2, "P1": 0.2, "P1P2": 0.2}, "turned_plates": true, "check_every": 1500, "checking_plates": 60, "plates_on_gpu": 400, "new_plates_per_step": 2, "seed": 0},
  "trial": {"steps": 6000, "checking_share": 0.25, "small_mm": 22, "shallow_mm": 1.0, "clearly_worse": 0.02, "useful": 0.005},
- "split": {"reconstruction_training": 0.70, "reconstruction_checking": 0.07, "adaptive_training": 0.13, "adaptive_checking": 0.04, "final_test": 0.06, "same_place_mm": 2.0},
+ "split": {"reconstruction_training": 0.70, "reconstruction_checking": 0.07, "adaptive_training": 0.13, "adaptive_checking": 0.04, "final_test": 0.06, "same_place_mm": 2.0,
+           "new_shapes": {"what": "defect shapes (diameter + depth in mm) that only the final test sees. count: how many the program picks, 0 = off; shapes: or name them, for example [[20, 1.5], [40, 2.0]]", "count": 3, "shapes": [], "within_mm": [1.0, 0.1]}},
+ "healthy_scans": {"what": "scans of the simulated healthy plate, for false alarms", "checking": 50, "final_test": 50},
  "adaptive": {"passes": 8, "noise_versions": 4, "hidden_healthy_scan": 0.1, "measurements": 30, "tested_random": 32, "tested_promising": 16, "line_up_again_until": 8,
               "rule": {"look_mm": 250.0, "focus": 4.0, "novelty": 16.0, "novelty_power": 2.0}, "strengths": [0, 0.3, 0.5, 1]}
 }

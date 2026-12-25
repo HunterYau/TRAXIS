@@ -666,6 +666,76 @@ All tests of the new program (15), the rehearsal (45), the adaptive AI (64) and 
 - **No repeat with other random numbers** for the longer training.
 - **False alarms on undamaged plates are not measured.** The dataset contains only plates with defects. 10% of the training examples are undamaged, but the checks have none. Suggestion: give the dataset a few healthy plates; the format allows it.
 
+## Later work 5: last changes before the real dataset
+
+No real training was started. Only finished models were used, plus a unit test with a few training steps. Files: `reconstruction_ai/large/results/`.
+
+### Split leak: found and fixed
+
+Plates were only compared when they had the same number of defects. The planned plates with two defects reuse positions of plates with one, so both could land in different parts. Now plates that share **any** position (within 2 mm, also turned or mirrored) stay together, including chains.
+
+Split of the simulator session's plan of 500 plates (`F500_plan.json`, commit 00f5527; the plates don't exist yet):
+
+| | Old rule | New rule |
+|---|---|---|
+| Groups | 350 | 150 |
+| Plates that share a position with another part | **265 of 500** | **0** |
+| Of these in the final test | 22 of 30 | 0 of 28 |
+
+Group sizes now: 43 groups of 1 plate, 7 of 2, 60 of 4, 37 of 5, 3 of 6. Parts (plates): 356 reconstruction training, 33 reconstruction checking, 65 adaptive training, 18 adaptive checking, 28 final test. The plan's own split (400/40/60) has no shared position either. Its test positions are 7 to 10 mm from the nearest training position, so it tests new places between known ones. Earlier artificial results are not affected in their conclusions, but the chain test of Later work 4 used the old rule.
+
+### New shapes only for the final test
+
+| Shapes kept | Reconstruction training | Final test: known / new shapes | Set aside |
+|---|---|---|---|
+| 0 | 356 plates | 28 / 0 | 0 |
+| 3 | 197 | 17 / 36 | 182 |
+| 4 | 157 | 14 / 62 | 214 |
+
+The loss is large because 218 of the 500 plates hold at least one of 3 shapes. Better: 30-50 extra plates with shapes outside the 9.
+
+### Healthy scan missing, or from another plate
+
+ARTIFICIAL PLATES, 35 recordings, 30 damaged plates and 20 healthy scans, two finished models (3,000 steps with all options / rehearsal model without group C):
+
+| Healthy scan | Left after subtracting, against the defect signal | Defects found | False defects per damaged plate | Healthy scans with a false defect |
+|---|---|---|---|---|
+| Same plate | 0.2 x | 93% / 97% | 0.03 / 0.03 | 0% / 0% |
+| None | - | 0% / 47% | 0 / 0.23 | 0% / 0% |
+| Other plate, only strength | 0.9 x | 30% / 62% | 1.0 / 0.9 | 10% / 0% |
+| Other plate, only position | 2.7 x | 20% / 42% | 0.7 / 1.5 | 0% / 35% |
+| Other plate, only glue | 2.0 x | 7% / 30% | 0.2 / 1.6 | 0% / 35% |
+| Other plate, all | 3.1 x | 0% / 7% | 0.03 / 2.2 | 0% / 45% |
+| Other plate, all, a quarter of the size | 1.0 x | 40% / 72% | 1.0 / 0.8 | 5% / 5% |
+
+On the 10 physics-simulated pilot plates the leftover signal is about the same (0.16 x for the same plate, 2.9 x for another one). The bad-reading check warned about nothing in any case. Moved PZTs are imitated by a time shift; other thickness or metal is not included and would come on top.
+
+**What would have to change**
+- *No healthy scan:* 15% of the examples have none today, and the checks never look at it. It needs its own check, a larger share or a model of its own, and more training. The temperature can't be estimated without a healthy scan either.
+- *Another plate:* training examples whose healthy scan has its own strength, timing, glue and position errors; lining up that also estimates strength and delay for every PZT and frequency (checked so that it doesn't remove the defect); really moved PZTs and other thicknesses from the simulator; a warning when too much is left after subtracting. Until then: always scan the same plate, with the same glued PZTs, before and after the damage.
+
+### Defect signal kept after lining up
+
+With temperature, trigger and the new 0.02 us timing differences. Middle value, and in brackets the worst tenth of the scans:
+
+| Recordings | 1 | 3 | 10 | 35 |
+|---|---|---|---|---|
+| Physics-simulated (10 pilot plates, 12 scans each) | 96% (69%) | 98% (86%) | 98% (94%) | 98% (95%) |
+| Artificial (60 plates, 2 scans each) | 96% (71%) | 97% (87%) | 98% (90%) | 98% (92%) |
+
+Group C changes this by at most 2 points. The timing differences don't remove defect signal, but they can't be corrected: what is wrongly left over grows from 12% to 17% of the defect signal (physics-simulated, 35 recordings). The temperature is made with the same formula that lining up uses; the independent check in Later work 4 gave 97%.
+
+### Other changes
+
+- **All effects come before lining up and subtracting.** One exception was found and fixed: hidden sections (group D) were blanked afterwards. They are now removed from both recordings first. At their edges a small wrong signal remains (usually 1.7% of what is left after subtracting, above 12% in 1 of 20).
+- **Temperature and trigger are in every example and check**, also in the third that is free of C and D. The check "normal plates" therefore includes them.
+- **50 + 50 healthy scans:** 0 of 50 with a false defect for the 3,000-step model, with and without real-life effects, on artificial signals. The same kind of scan with a defect added was recognised in all 12 plates tried. It is always the same simulated plate, which the AI also sees in training.
+- **GPU limit** is 12 hours. This work used about 0.2 hours.
+
+**Tests:** 26 for the main program and 45 of the rehearsal pass. The stop-and-continue test failed once because its limit was tighter than GPU rounding: two runs without any stop also differ by 1.1e-3. Its limit is now 3e-3.
+
+**Not done:** the whole command chain was not repeated, because it contains short trainings. The new final-test reports were tried with a finished model on artificial plates instead. The trial's new rules were tested with invented scores. Tests of `adaptive_ai/` and the older reconstruction code were not repeated, because nothing there changed.
+
 ## Resources
 
 Tests 1 to 4:
@@ -725,6 +795,7 @@ Skipped, with no code written, so there is no command: a summary of the reconstr
 | New `reconstruction_ai/large/` | The main program for the large dataset, with tests, guide and small result files | Later work 4 |
 | `reconstruction_ai/model.py`, `arrivals.py` | Mixed arrivals and dropout as options (off by default); the forward step split in two so the adaptive AI can keep parts of it | Later work 4 |
 | `reconstruction_ai/train.py` | Refuses arrival-lookup models and points to the new commands | Later work 4 |
+| `reconstruction_ai/large/` | Split by any shared position, new shapes, healthy scans, always-on effects, trial rule for C | Later work 5 |
 
 `adaptive_ai/` was not changed. The simulator's worktree was only read.
 

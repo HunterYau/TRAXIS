@@ -4,27 +4,27 @@
   "recordings": 71120,
   "wrong_warnings": {
    "normal": 0,
-   "real life": 154,
+   "real life": 145,
    "normal, no healthy scan": 0,
-   "real life, no healthy scan": 6
+   "real life, no healthy scan": 3
   },
   "found": {
    "dead": 1.0,
-   "clipped": 0.999944,
+   "clipped": 1.0,
    "very noisy": 1.0,
-   "stops early": 0.993926,
+   "stops early": 0.993532,
    "wrong strength": 0.002137,
    "swapped wires": 0.002137,
-   "loose contact": 0.201012
+   "loose contact": 0.194376
   },
   "found_without_healthy_scan": {
    "dead": 1.0,
-   "clipped": 0.999944,
+   "clipped": 1.0,
    "very noisy": 1.0,
-   "stops early": 0.913442,
-   "wrong strength": 0.001125,
+   "stops early": 0.912936,
+   "wrong strength": 0.001237,
    "swapped wires": 0.0,
-   "loose contact": 0.218841
+   "loose contact": 0.20973
   }
  },
  "five-plates": {
@@ -43,16 +43,16 @@
    "stops early": 1.0,
    "wrong strength": 0.0,
    "swapped wires": 0.0,
-   "loose contact": 0.208163
+   "loose contact": 0.2
   },
   "found_without_healthy_scan": {
    "dead": 1.0,
    "clipped": 1.0,
    "very noisy": 1.0,
-   "stops early": 0.983673,
-   "wrong strength": 0.004082,
+   "stops early": 0.987755,
+   "wrong strength": 0.0,
    "swapped wires": 0.0,
-   "loose contact": 0.208163
+   "loose contact": 0.2
   }
  },
  "pilot": {
@@ -60,9 +60,9 @@
   "recordings": 22400,
   "wrong_warnings": {
    "normal": 0,
-   "real life": 4,
+   "real life": 6,
    "normal, no healthy scan": 0,
-   "real life, no healthy scan": 4
+   "real life, no healthy scan": 6
   },
   "found": {
    "dead": 1.0,
@@ -71,16 +71,16 @@
    "stops early": 1.0,
    "wrong strength": 0.0,
    "swapped wires": 0.0,
-   "loose contact": 0.236429
+   "loose contact": 0.233393
   },
   "found_without_healthy_scan": {
    "dead": 1.0,
    "clipped": 1.0,
    "very noisy": 1.0,
-   "stops early": 0.975536,
-   "wrong strength": 0.000357,
+   "stops early": 0.975,
+   "wrong strength": 0.000179,
    "swapped wires": 0.0,
-   "loose contact": 0.234821
+   "loose contact": 0.231964
   }
  }
 }

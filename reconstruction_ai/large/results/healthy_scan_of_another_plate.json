@@ -1,0 +1,416 @@
+{
+ "kind": "ARTIFICIAL - NOT REALISTIC",
+ "about": "Another plate = its own PZTs, so its own strength, glue and position errors, and its own timing. Finished recordings can't show a really moved PZT: a time shift per PZT stands in (0.5 us is about\n1.5 mm for A0 and 2.7 mm for S0). Another thickness or metal is NOT included; it would come on top. Sizes \"as group C\" are those of settings.json, \"careful\" is a quarter of them.",
+ "what_is_left": [
+  {
+   "plates": "PHYSICS-SIMULATED",
+   "healthy_scan": "same plate",
+   "share_of_healthy_signal": 0.050949,
+   "times_the_defect_signal": 0.158802
+  },
+  {
+   "plates": "PHYSICS-SIMULATED",
+   "healthy_scan": "other plate, only strength",
+   "share_of_healthy_signal": 0.213152,
+   "times_the_defect_signal": 0.627917
+  },
+  {
+   "plates": "PHYSICS-SIMULATED",
+   "healthy_scan": "other plate, only position",
+   "share_of_healthy_signal": 0.76955,
+   "times_the_defect_signal": 2.309129
+  },
+  {
+   "plates": "PHYSICS-SIMULATED",
+   "healthy_scan": "other plate, only glue",
+   "share_of_healthy_signal": 0.495405,
+   "times_the_defect_signal": 1.61382
+  },
+  {
+   "plates": "PHYSICS-SIMULATED",
+   "healthy_scan": "other plate, all",
+   "share_of_healthy_signal": 0.8708,
+   "times_the_defect_signal": 2.921131
+  },
+  {
+   "plates": "PHYSICS-SIMULATED",
+   "healthy_scan": "other plate, all, careful (a quarter)",
+   "share_of_healthy_signal": 0.263853,
+   "times_the_defect_signal": 0.899923
+  },
+  {
+   "plates": "ARTIFICIAL - NOT REALISTIC",
+   "healthy_scan": "same plate",
+   "share_of_healthy_signal": 0.051808,
+   "times_the_defect_signal": 0.191655
+  },
+  {
+   "plates": "ARTIFICIAL - NOT REALISTIC",
+   "healthy_scan": "other plate, only strength",
+   "share_of_healthy_signal": 0.225682,
+   "times_the_defect_signal": 0.886886
+  },
+  {
+   "plates": "ARTIFICIAL - NOT REALISTIC",
+   "healthy_scan": "other plate, only position",
+   "share_of_healthy_signal": 0.682719,
+   "times_the_defect_signal": 2.740096
+  },
+  {
+   "plates": "ARTIFICIAL - NOT REALISTIC",
+   "healthy_scan": "other plate, only glue",
+   "share_of_healthy_signal": 0.50321,
+   "times_the_defect_signal": 1.950656
+  },
+  {
+   "plates": "ARTIFICIAL - NOT REALISTIC",
+   "healthy_scan": "other plate, all",
+   "share_of_healthy_signal": 0.83762,
+   "times_the_defect_signal": 3.138187
+  },
+  {
+   "plates": "ARTIFICIAL - NOT REALISTIC",
+   "healthy_scan": "other plate, all, careful (a quarter)",
+   "share_of_healthy_signal": 0.23714,
+   "times_the_defect_signal": 0.979326
+  }
+ ],
+ "maps": [
+  {
+   "model": "trained with groups A-E, 3000 steps",
+   "healthy_scan": "same plate",
+   "recordings": 10,
+   "defects_found": 0.7,
+   "map_score": 0.581511,
+   "false_defects_per_damaged_plate": 0.466667,
+   "healthy_scans_with_a_false_defect": 0.0,
+   "recordings_skipped_by_the_check": 0.0,
+   "damaged_plates": 30,
+   "healthy_scans": 20
+  },
+  {
+   "model": "trained with groups A-E, 3000 steps",
+   "healthy_scan": "same plate",
+   "recordings": 35,
+   "defects_found": 0.925,
+   "map_score": 0.818533,
+   "false_defects_per_damaged_plate": 0.033333,
+   "healthy_scans_with_a_false_defect": 0.0,
+   "recordings_skipped_by_the_check": 0.0,
+   "damaged_plates": 30,
+   "healthy_scans": 20
+  },
+  {
+   "model": "trained with groups A-E, 3000 steps",
+   "healthy_scan": "no healthy scan",
+   "recordings": 10,
+   "defects_found": 0.0,
+   "map_score": 0.080074,
+   "false_defects_per_damaged_plate": 0.0,
+   "healthy_scans_with_a_false_defect": 0.0,
+   "recordings_skipped_by_the_check": 0.0,
+   "damaged_plates": 30,
+   "healthy_scans": 20
+  },
+  {
+   "model": "trained with groups A-E, 3000 steps",
+   "healthy_scan": "no healthy scan",
+   "recordings": 35,
+   "defects_found": 0.0,
+   "map_score": 0.080043,
+   "false_defects_per_damaged_plate": 0.0,
+   "healthy_scans_with_a_false_defect": 0.0,
+   "recordings_skipped_by_the_check": 0.0,
+   "damaged_plates": 30,
+   "healthy_scans": 20
+  },
+  {
+   "model": "trained with groups A-E, 3000 steps",
+   "healthy_scan": "other plate, only strength",
+   "recordings": 10,
+   "defects_found": 0.05,
+   "map_score": 0.08039,
+   "false_defects_per_damaged_plate": 0.966667,
+   "healthy_scans_with_a_false_defect": 0.05,
+   "recordings_skipped_by_the_check": 0.0,
+   "damaged_plates": 30,
+   "healthy_scans": 20
+  },
+  {
+   "model": "trained with groups A-E, 3000 steps",
+   "healthy_scan": "other plate, only strength",
+   "recordings": 35,
+   "defects_found": 0.3,
+   "map_score": 0.250421,
+   "false_defects_per_damaged_plate": 1.033333,
+   "healthy_scans_with_a_false_defect": 0.1,
+   "recordings_skipped_by_the_check": 0.0,
+   "damaged_plates": 30,
+   "healthy_scans": 20
+  },
+  {
+   "model": "trained with groups A-E, 3000 steps",
+   "healthy_scan": "other plate, only position",
+   "recordings": 10,
+   "defects_found": 0.075,
+   "map_score": 0.119465,
+   "false_defects_per_damaged_plate": 0.3,
+   "healthy_scans_with_a_false_defect": 0.0,
+   "recordings_skipped_by_the_check": 0.0,
+   "damaged_plates": 30,
+   "healthy_scans": 20
+  },
+  {
+   "model": "trained with groups A-E, 3000 steps",
+   "healthy_scan": "other plate, only position",
+   "recordings": 35,
+   "defects_found": 0.2,
+   "map_score": 0.204444,
+   "false_defects_per_damaged_plate": 0.666667,
+   "healthy_scans_with_a_false_defect": 0.0,
+   "recordings_skipped_by_the_check": 0.0,
+   "damaged_plates": 30,
+   "healthy_scans": 20
+  },
+  {
+   "model": "trained with groups A-E, 3000 steps",
+   "healthy_scan": "other plate, only glue",
+   "recordings": 10,
+   "defects_found": 0.025,
+   "map_score": 0.089743,
+   "false_defects_per_damaged_plate": 0.233333,
+   "healthy_scans_with_a_false_defect": 0.0,
+   "recordings_skipped_by_the_check": 0.0,
+   "damaged_plates": 30,
+   "healthy_scans": 20
+  },
+  {
+   "model": "trained with groups A-E, 3000 steps",
+   "healthy_scan": "other plate, only glue",
+   "recordings": 35,
+   "defects_found": 0.075,
+   "map_score": 0.118583,
+   "false_defects_per_damaged_plate": 0.166667,
+   "healthy_scans_with_a_false_defect": 0.0,
+   "recordings_skipped_by_the_check": 0.0,
+   "damaged_plates": 30,
+   "healthy_scans": 20
+  },
+  {
+   "model": "trained with groups A-E, 3000 steps",
+   "healthy_scan": "other plate, all",
+   "recordings": 10,
+   "defects_found": 0.0,
+   "map_score": 0.078746,
+   "false_defects_per_damaged_plate": 0.033333,
+   "healthy_scans_with_a_false_defect": 0.0,
+   "recordings_skipped_by_the_check": 0.0,
+   "damaged_plates": 30,
+   "healthy_scans": 20
+  },
+  {
+   "model": "trained with groups A-E, 3000 steps",
+   "healthy_scan": "other plate, all",
+   "recordings": 35,
+   "defects_found": 0.0,
+   "map_score": 0.07875,
+   "false_defects_per_damaged_plate": 0.033333,
+   "healthy_scans_with_a_false_defect": 0.0,
+   "recordings_skipped_by_the_check": 0.0,
+   "damaged_plates": 30,
+   "healthy_scans": 20
+  },
+  {
+   "model": "trained with groups A-E, 3000 steps",
+   "healthy_scan": "other plate, all, careful (a quarter)",
+   "recordings": 10,
+   "defects_found": 0.075,
+   "map_score": 0.116556,
+   "false_defects_per_damaged_plate": 0.7,
+   "healthy_scans_with_a_false_defect": 0.0,
+   "recordings_skipped_by_the_check": 0.0,
+   "damaged_plates": 30,
+   "healthy_scans": 20
+  },
+  {
+   "model": "trained with groups A-E, 3000 steps",
+   "healthy_scan": "other plate, all, careful (a quarter)",
+   "recordings": 35,
+   "defects_found": 0.4,
+   "map_score": 0.338061,
+   "false_defects_per_damaged_plate": 0.966667,
+   "healthy_scans_with_a_false_defect": 0.05,
+   "recordings_skipped_by_the_check": 0.0,
+   "damaged_plates": 30,
+   "healthy_scans": 20
+  },
+  {
+   "model": "rehearsal, about 25 minutes of training, without group C",
+   "healthy_scan": "same plate",
+   "recordings": 10,
+   "defects_found": 0.85,
+   "map_score": 0.705808,
+   "false_defects_per_damaged_plate": 0.433333,
+   "healthy_scans_with_a_false_defect": 0.0,
+   "recordings_skipped_by_the_check": 0.0,
+   "damaged_plates": 30,
+   "healthy_scans": 20
+  },
+  {
+   "model": "rehearsal, about 25 minutes of training, without group C",
+   "healthy_scan": "same plate",
+   "recordings": 35,
+   "defects_found": 0.975,
+   "map_score": 0.876837,
+   "false_defects_per_damaged_plate": 0.033333,
+   "healthy_scans_with_a_false_defect": 0.0,
+   "recordings_skipped_by_the_check": 0.0,
+   "damaged_plates": 30,
+   "healthy_scans": 20
+  },
+  {
+   "model": "rehearsal, about 25 minutes of training, without group C",
+   "healthy_scan": "no healthy scan",
+   "recordings": 10,
+   "defects_found": 0.075,
+   "map_score": 0.127501,
+   "false_defects_per_damaged_plate": 0.2,
+   "healthy_scans_with_a_false_defect": 0.05,
+   "recordings_skipped_by_the_check": 0.0,
+   "damaged_plates": 30,
+   "healthy_scans": 20
+  },
+  {
+   "model": "rehearsal, about 25 minutes of training, without group C",
+   "healthy_scan": "no healthy scan",
+   "recordings": 35,
+   "defects_found": 0.475,
+   "map_score": 0.354673,
+   "false_defects_per_damaged_plate": 0.233333,
+   "healthy_scans_with_a_false_defect": 0.0,
+   "recordings_skipped_by_the_check": 0.0,
+   "damaged_plates": 30,
+   "healthy_scans": 20
+  },
+  {
+   "model": "rehearsal, about 25 minutes of training, without group C",
+   "healthy_scan": "other plate, only strength",
+   "recordings": 10,
+   "defects_found": 0.25,
+   "map_score": 0.195612,
+   "false_defects_per_damaged_plate": 1.033333,
+   "healthy_scans_with_a_false_defect": 0.2,
+   "recordings_skipped_by_the_check": 0.0,
+   "damaged_plates": 30,
+   "healthy_scans": 20
+  },
+  {
+   "model": "rehearsal, about 25 minutes of training, without group C",
+   "healthy_scan": "other plate, only strength",
+   "recordings": 35,
+   "defects_found": 0.625,
+   "map_score": 0.442965,
+   "false_defects_per_damaged_plate": 0.9,
+   "healthy_scans_with_a_false_defect": 0.0,
+   "recordings_skipped_by_the_check": 0.0,
+   "damaged_plates": 30,
+   "healthy_scans": 20
+  },
+  {
+   "model": "rehearsal, about 25 minutes of training, without group C",
+   "healthy_scan": "other plate, only position",
+   "recordings": 10,
+   "defects_found": 0.25,
+   "map_score": 0.200135,
+   "false_defects_per_damaged_plate": 2.166667,
+   "healthy_scans_with_a_false_defect": 0.5,
+   "recordings_skipped_by_the_check": 0.0,
+   "damaged_plates": 30,
+   "healthy_scans": 20
+  },
+  {
+   "model": "rehearsal, about 25 minutes of training, without group C",
+   "healthy_scan": "other plate, only position",
+   "recordings": 35,
+   "defects_found": 0.425,
+   "map_score": 0.313714,
+   "false_defects_per_damaged_plate": 1.466667,
+   "healthy_scans_with_a_false_defect": 0.35,
+   "recordings_skipped_by_the_check": 0.0,
+   "damaged_plates": 30,
+   "healthy_scans": 20
+  },
+  {
+   "model": "rehearsal, about 25 minutes of training, without group C",
+   "healthy_scan": "other plate, only glue",
+   "recordings": 10,
+   "defects_found": 0.15,
+   "map_score": 0.120023,
+   "false_defects_per_damaged_plate": 1.833333,
+   "healthy_scans_with_a_false_defect": 0.8,
+   "recordings_skipped_by_the_check": 0.0,
+   "damaged_plates": 30,
+   "healthy_scans": 20
+  },
+  {
+   "model": "rehearsal, about 25 minutes of training, without group C",
+   "healthy_scan": "other plate, only glue",
+   "recordings": 35,
+   "defects_found": 0.3,
+   "map_score": 0.203956,
+   "false_defects_per_damaged_plate": 1.566667,
+   "healthy_scans_with_a_false_defect": 0.35,
+   "recordings_skipped_by_the_check": 0.0,
+   "damaged_plates": 30,
+   "healthy_scans": 20
+  },
+  {
+   "model": "rehearsal, about 25 minutes of training, without group C",
+   "healthy_scan": "other plate, all",
+   "recordings": 10,
+   "defects_found": 0.025,
+   "map_score": 0.048099,
+   "false_defects_per_damaged_plate": 2.166667,
+   "healthy_scans_with_a_false_defect": 0.65,
+   "recordings_skipped_by_the_check": 0.0,
+   "damaged_plates": 30,
+   "healthy_scans": 20
+  },
+  {
+   "model": "rehearsal, about 25 minutes of training, without group C",
+   "healthy_scan": "other plate, all",
+   "recordings": 35,
+   "defects_found": 0.075,
+   "map_score": 0.087484,
+   "false_defects_per_damaged_plate": 2.166667,
+   "healthy_scans_with_a_false_defect": 0.45,
+   "recordings_skipped_by_the_check": 0.0,
+   "damaged_plates": 30,
+   "healthy_scans": 20
+  },
+  {
+   "model": "rehearsal, about 25 minutes of training, without group C",
+   "healthy_scan": "other plate, all, careful (a quarter)",
+   "recordings": 10,
+   "defects_found": 0.35,
+   "map_score": 0.292437,
+   "false_defects_per_damaged_plate": 1.366667,
+   "healthy_scans_with_a_false_defect": 0.15,
+   "recordings_skipped_by_the_check": 0.0,
+   "damaged_plates": 30,
+   "healthy_scans": 20
+  },
+  {
+   "model": "rehearsal, about 25 minutes of training, without group C",
+   "healthy_scan": "other plate, all, careful (a quarter)",
+   "recordings": 35,
+   "defects_found": 0.725,
+   "map_score": 0.593241,
+   "false_defects_per_damaged_plate": 0.833333,
+   "healthy_scans_with_a_false_defect": 0.05,
+   "recordings_skipped_by_the_check": 0.0,
+   "damaged_plates": 30,
+   "healthy_scans": 20
+  }
+ ]
+}

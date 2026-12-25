@@ -41,8 +41,16 @@ def load_settings(path=None, **changes):
     if e['free_of_C_and_D'] < 1/3: raise ValueError('at least a third of the examples must stay free of C and D')
     if max(c['share_of_examples'], d['blocked_recordings'], d['missing_pzt'], d['missing_frequency'], d['broken_examples']) > room+1e-9: raise ValueError(f'a share in C or D is larger than the {room:.0%} of examples that may have them')
     if not 1 <= s['E']['most_repeats_of_missed_types'] <= 3: raise ValueError('a defect type may be shown at most 3 times as often')
+    a, l = s['always_on'], s['lining_up']
+    if a['temperature'] > l['largest_change'] or a['trigger_us']+3*a['recording_timing_us'] > l['largest_trigger_us']: raise ValueError('temperature, trigger or timing is larger than lining_up can correct')
     if s['lining_up']['method'] not in ('stretch', 'two_waves'): raise ValueError('lining_up.method: stretch or two_waves')
     return s
+
+
+def need_always_on(settings):
+    """The trial and the final training always use temperature and trigger differences."""
+    a = settings.get('always_on', {})
+    if not (a.get('temperature', 0) > 0 and a.get('trigger_us', 0) > 0): raise SystemExit('temperature and trigger must be on (always_on in settings.json); frozen settings from an older version need a new trial')
 
 
 def switched(settings, on):

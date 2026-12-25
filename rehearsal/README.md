@@ -159,7 +159,10 @@ $W rehearsal.made_up "$D/made-up-300" --plates 300 --seed 2; $W rehearsal.made_u
 $W reconstruction_ai.large convert "$D/five-plates" --manifest "E:/TRAXIS Project Outputs/two-ai-rehearsal/physics-simulated/five-plates-v2/manifest.json"
 $W reconstruction_ai.large convert "$D/pilot" --plates ../dataset-scattering-tables/outputs/dsm/dataset/pilot --tag pilot
 
-for s in examples bad link speed "speed 2000"; do $W rehearsal.large_options $s; done
+for s in examples bad gaps link speed "speed 2000"; do $W rehearsal.large_options $s; done
+$W rehearsal.large_checks kept; $W rehearsal.other_plate            # Later work 5
+$W rehearsal.made_up "$D/made-up-nine-shapes" --plates 300 --seed 3 --nine-shapes
+$W rehearsal.planned_split PLAN.json "where the plan is from"
 $W rehearsal.large_chain stable 240                                            # a short training per option
 bash rehearsal/large_chain.sh                                                  # the whole chain, about 12 minutes
 $W reconstruction_ai.large train "$D/made-up-2000" --on ABCDE --name long_all --folder "$L/stability" --results reconstruction_ai/large/results/stability --set training.steps=3000 training.check_every=500

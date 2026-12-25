@@ -3,6 +3,7 @@
   python -B -m rehearsal.large_options examples     are the shares and sizes of groups C, D and E as asked?
   python -B -m rehearsal.large_options bad          bad-reading check: false alarms and what it finds
   python -B -m rehearsal.large_options speed        time and GPU memory per training step
+  python -B -m rehearsal.large_options gaps         hidden sections (group D): do their edges leave a wrong signal after lining up?
   python -B -m rehearsal.large_options link         adaptive AI: do kept (cached) and normal maps match?"""
 import json
 import sys
@@ -100,4 +101,15 @@ def link(plates=6):
     save_json(RESULTS/'check_adaptive_link.json', dict(kind='ARTIFICIAL - NOT REALISTIC', plates=plates, results=out))
 
 
-if __name__ == '__main__': main({'link': link, 'examples': examples, 'bad': bad, 'speed': speed}[sys.argv[1]])
+def gaps(batches=40):
+    """The same examples with and without hidden sections: what else changes in the difference between the scans, outside the hidden sections?"""
+    with Guard(load_settings(), 'edges of hidden sections') as g:
+        P = Pool(Store(SETS+'made-up-300'), range(60), 60); s, s0 = switched(load_settings(), 'CD'), switched(load_settings(**{'D.blocked_recordings': 0.}), 'CD'); prep = Prepare(fit_scale(P, s, 20), s, False); e, moved = [], []
+        for k in range(batches):
+            (a, z), (c, y) = ((B(np.random.default_rng(k), torch.Generator('cuda').manual_seed(k))[0]['signals'], B.last) for B in (Batches(P, prep, s), Batches(P, prep, s0))); q = z['blocked'] & z['has'][:, None] & ~z['hurt']; moved += ((z['late']-y['late']).abs()*1e6).tolist()
+            if q.any(): u, v = a[q][:, 1], c[q][:, 1]; e += (((u-v)*(u != 0)).norm(dim=1)/v.norm(dim=1)).tolist()
+            g.check()
+    r = dict(kind='ARTIFICIAL - NOT REALISTIC', recordings=len(e), wrong_signal_against_all_that_is_left_after_subtracting=dict(median=float(np.median(e)), worst_twentieth=float(np.quantile(e, .95))), trigger_estimate_moved_us=dict(median=float(np.median(moved)), largest=max(moved))); save_json(RESULTS/'check_hidden_sections.json', r); print(json.dumps(r, indent=1))
+
+
+if __name__ == '__main__': main({'gaps': gaps, 'link': link, 'examples': examples, 'bad': bad, 'speed': speed}[sys.argv[1]])

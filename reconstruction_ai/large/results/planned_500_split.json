@@ -1,0 +1,318 @@
+{
+ "plan": "docs/research-results/dsm/dataset_prep/F500_plan.json, research/dataset-scattering-tables at 00f5527",
+ "plates": 500,
+ "limit_mm": 2.0,
+ "results": [
+  {
+   "rule": "before: only plates with the same number of defects",
+   "shapes_only_for_the_final_test": 0,
+   "groups": 350,
+   "group_sizes": {
+    "1": 200,
+    "2": 150
+   },
+   "group_contents": {
+    "1 with one defect + 0 with two": 200,
+    "2 with one defect + 0 with two": 50,
+    "0 with one defect + 2 with two": 100
+   },
+   "parts": {
+    "reconstruction_training": {
+     "plates": 350,
+     "by_number_of_defects": {
+      "1": 210,
+      "2": 140
+     }
+    },
+    "reconstruction_checking": {
+     "plates": 35,
+     "by_number_of_defects": {
+      "1": 21,
+      "2": 14
+     }
+    },
+    "adaptive_training": {
+     "plates": 65,
+     "by_number_of_defects": {
+      "1": 39,
+      "2": 26
+     }
+    },
+    "adaptive_checking": {
+     "plates": 20,
+     "by_number_of_defects": {
+      "1": 12,
+      "2": 8
+     }
+    },
+    "final_test": {
+     "plates": 30,
+     "by_number_of_defects": {
+      "1": 18,
+      "2": 12
+     },
+     "only_known_shapes": 30,
+     "with_a_new_shape": 0
+    }
+   },
+   "new_shapes": [],
+   "set_aside": 0,
+   "left_out": 0,
+   "leak": {
+    "plates_sharing_a_position_with_another_part": 265,
+    "of_them_in_the_final_test": 22,
+    "final_test_plates": 30
+   }
+  },
+  {
+   "rule": "now: any shared position",
+   "shapes_only_for_the_final_test": 0,
+   "groups": 150,
+   "group_sizes": {
+    "1": 43,
+    "2": 7,
+    "4": 60,
+    "5": 37,
+    "6": 3
+   },
+   "group_contents": {
+    "1 with one defect + 0 with two": 43,
+    "2 with one defect + 2 with two": 60,
+    "3 with one defect + 2 with two": 37,
+    "4 with one defect + 2 with two": 3,
+    "2 with one defect + 0 with two": 7
+   },
+   "parts": {
+    "reconstruction_training": {
+     "plates": 356,
+     "by_number_of_defects": {
+      "1": 210,
+      "2": 146
+     }
+    },
+    "reconstruction_checking": {
+     "plates": 33,
+     "by_number_of_defects": {
+      "1": 21,
+      "2": 12
+     }
+    },
+    "adaptive_training": {
+     "plates": 65,
+     "by_number_of_defects": {
+      "1": 39,
+      "2": 26
+     }
+    },
+    "adaptive_checking": {
+     "plates": 18,
+     "by_number_of_defects": {
+      "1": 12,
+      "2": 6
+     }
+    },
+    "final_test": {
+     "plates": 28,
+     "by_number_of_defects": {
+      "1": 18,
+      "2": 10
+     },
+     "only_known_shapes": 28,
+     "with_a_new_shape": 0
+    }
+   },
+   "new_shapes": [],
+   "set_aside": 0,
+   "left_out": 0,
+   "leak": {
+    "plates_sharing_a_position_with_another_part": 0,
+    "of_them_in_the_final_test": 0,
+    "final_test_plates": 28
+   }
+  },
+  {
+   "rule": "now: any shared position",
+   "shapes_only_for_the_final_test": 3,
+   "groups": 150,
+   "group_sizes": {
+    "1": 43,
+    "2": 7,
+    "4": 60,
+    "5": 37,
+    "6": 3
+   },
+   "group_contents": {
+    "1 with one defect + 0 with two": 43,
+    "2 with one defect + 2 with two": 60,
+    "3 with one defect + 2 with two": 37,
+    "4 with one defect + 2 with two": 3,
+    "2 with one defect + 0 with two": 7
+   },
+   "parts": {
+    "reconstruction_training": {
+     "plates": 197,
+     "by_number_of_defects": {
+      "1": 140,
+      "2": 57
+     }
+    },
+    "reconstruction_checking": {
+     "plates": 20,
+     "by_number_of_defects": {
+      "1": 14,
+      "2": 6
+     }
+    },
+    "adaptive_training": {
+     "plates": 37,
+     "by_number_of_defects": {
+      "1": 26,
+      "2": 11
+     }
+    },
+    "adaptive_checking": {
+     "plates": 11,
+     "by_number_of_defects": {
+      "1": 8,
+      "2": 3
+     }
+    },
+    "final_test": {
+     "plates": 53,
+     "by_number_of_defects": {
+      "1": 39,
+      "2": 14
+     },
+     "only_known_shapes": 17,
+     "with_a_new_shape": 36
+    }
+   },
+   "new_shapes": [
+    {
+     "diameter_mm": 20,
+     "depth_mm": 2.0,
+     "plates_in_final_test": 15
+    },
+    {
+     "diameter_mm": 30,
+     "depth_mm": 0.75,
+     "plates_in_final_test": 12
+    },
+    {
+     "diameter_mm": 40,
+     "depth_mm": 1.5,
+     "plates_in_final_test": 10
+    }
+   ],
+   "set_aside": 182,
+   "left_out": 0,
+   "leak": {
+    "plates_sharing_a_position_with_another_part": 0,
+    "of_them_in_the_final_test": 0,
+    "final_test_plates": 53
+   }
+  },
+  {
+   "rule": "now: any shared position",
+   "shapes_only_for_the_final_test": 4,
+   "groups": 150,
+   "group_sizes": {
+    "1": 43,
+    "2": 7,
+    "4": 60,
+    "5": 37,
+    "6": 3
+   },
+   "group_contents": {
+    "1 with one defect + 0 with two": 43,
+    "2 with one defect + 2 with two": 60,
+    "3 with one defect + 2 with two": 37,
+    "4 with one defect + 2 with two": 3,
+    "2 with one defect + 0 with two": 7
+   },
+   "parts": {
+    "reconstruction_training": {
+     "plates": 157,
+     "by_number_of_defects": {
+      "1": 117,
+      "2": 40
+     }
+    },
+    "reconstruction_checking": {
+     "plates": 16,
+     "by_number_of_defects": {
+      "1": 12,
+      "2": 4
+     }
+    },
+    "adaptive_training": {
+     "plates": 29,
+     "by_number_of_defects": {
+      "1": 22,
+      "2": 7
+     }
+    },
+    "adaptive_checking": {
+     "plates": 8,
+     "by_number_of_defects": {
+      "1": 6,
+      "2": 2
+     }
+    },
+    "final_test": {
+     "plates": 76,
+     "by_number_of_defects": {
+      "1": 54,
+      "2": 22
+     },
+     "only_known_shapes": 14,
+     "with_a_new_shape": 62
+    }
+   },
+   "new_shapes": [
+    {
+     "diameter_mm": 20,
+     "depth_mm": 1.5,
+     "plates_in_final_test": 17
+    },
+    {
+     "diameter_mm": 30,
+     "depth_mm": 0.75,
+     "plates_in_final_test": 19
+    },
+    {
+     "diameter_mm": 30,
+     "depth_mm": 2.0,
+     "plates_in_final_test": 16
+    },
+    {
+     "diameter_mm": 40,
+     "depth_mm": 1.5,
+     "plates_in_final_test": 14
+    }
+   ],
+   "set_aside": 214,
+   "left_out": 0,
+   "leak": {
+    "plates_sharing_a_position_with_another_part": 0,
+    "of_them_in_the_final_test": 0,
+    "final_test_plates": 76
+   }
+  }
+ ],
+ "the plan's own split": {
+  "train": 400,
+  "validation": 40,
+  "test": 60,
+  "leak": {
+   "plates_sharing_a_position_with_another_part": 0,
+   "of_them_in_the_final_test": 0,
+   "final_test_plates": 60
+  }
+ },
+ "distance of the plan's test positions to the nearest training position, mm": {
+  "smallest": 7.071068,
+  "median": 7.905694,
+  "largest": 10.0
+ }
+}

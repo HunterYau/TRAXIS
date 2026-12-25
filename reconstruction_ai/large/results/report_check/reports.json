@@ -1,0 +1,470 @@
+{
+ "kind": "ARTIFICIAL - NOT REALISTIC",
+ "about": "only a check that the reports work: finished 3000-step model, artificial plates; the real final test is still closed",
+ "known_and_new_shapes": {
+  "new_shapes_mm": [
+   [
+    20.0,
+    1.5
+   ],
+   [
+    30.0,
+    0.75
+   ],
+   [
+    40.0,
+    2.0
+   ]
+  ],
+  "plates": [
+   {
+    "shapes": "known shapes only",
+    "case": "normal",
+    "senders": "all",
+    "count": 10,
+    "plates": 10,
+    "score": 0.787452,
+    "found": 1.0,
+    "found_small_shallow": 1.0,
+    "false_alarms": 0.0,
+    "false_alarms_healthy": null,
+    "dice": 0.668121,
+    "centre_mm": 3.954115,
+    "diameter_mm": 7.804555,
+    "depth_mm": 0.134337,
+    "targets": 0.0,
+    "skipped": 0.0
+   },
+   {
+    "shapes": "known shapes only",
+    "case": "normal",
+    "senders": "all",
+    "count": 35,
+    "plates": 10,
+    "score": 0.764607,
+    "found": 0.909091,
+    "found_small_shallow": 0.5,
+    "false_alarms": 0.1,
+    "false_alarms_healthy": null,
+    "dice": 0.704153,
+    "centre_mm": 2.744681,
+    "diameter_mm": 4.674881,
+    "depth_mm": 0.140716,
+    "targets": 0.2,
+    "skipped": 0.0
+   },
+   {
+    "shapes": "known shapes only",
+    "case": "real life",
+    "senders": "all",
+    "count": 10,
+    "plates": 10,
+    "score": 0.728742,
+    "found": 0.909091,
+    "found_small_shallow": 1.0,
+    "false_alarms": 0.0,
+    "false_alarms_healthy": null,
+    "dice": 0.626218,
+    "centre_mm": 7.526327,
+    "diameter_mm": 8.120645,
+    "depth_mm": 0.120244,
+    "targets": 0.0,
+    "skipped": 0.0
+   },
+   {
+    "shapes": "known shapes only",
+    "case": "real life",
+    "senders": "all",
+    "count": 35,
+    "plates": 10,
+    "score": 0.822523,
+    "found": 1.0,
+    "found_small_shallow": 1.0,
+    "false_alarms": 0.1,
+    "false_alarms_healthy": null,
+    "dice": 0.735123,
+    "centre_mm": 4.101096,
+    "diameter_mm": 4.462823,
+    "depth_mm": 0.12658,
+    "targets": 0.2,
+    "skipped": 0.1
+   },
+   {
+    "shapes": "with a new shape",
+    "case": "normal",
+    "senders": "all",
+    "count": 10,
+    "plates": 66,
+    "score": 0.667927,
+    "found": 0.793103,
+    "found_small_shallow": 0.0,
+    "false_alarms": 0.227273,
+    "false_alarms_healthy": null,
+    "dice": 0.594766,
+    "centre_mm": 6.466271,
+    "diameter_mm": 6.3702,
+    "depth_mm": 0.147354,
+    "targets": 0.060606,
+    "skipped": 0.0
+   },
+   {
+    "shapes": "with a new shape",
+    "case": "normal",
+    "senders": "all",
+    "count": 35,
+    "plates": 66,
+    "score": 0.793917,
+    "found": 0.873563,
+    "found_small_shallow": 0.0,
+    "false_alarms": 0.075758,
+    "false_alarms_healthy": null,
+    "dice": 0.755182,
+    "centre_mm": 3.244065,
+    "diameter_mm": 4.560039,
+    "depth_mm": 0.116648,
+    "targets": 0.19697,
+    "skipped": 0.0
+   },
+   {
+    "shapes": "with a new shape",
+    "case": "real life",
+    "senders": "all",
+    "count": 10,
+    "plates": 66,
+    "score": 0.588573,
+    "found": 0.689655,
+    "found_small_shallow": 0.0,
+    "false_alarms": 0.409091,
+    "false_alarms_healthy": null,
+    "dice": 0.516844,
+    "centre_mm": 7.765955,
+    "diameter_mm": 6.897803,
+    "depth_mm": 0.145646,
+    "targets": 0.030303,
+    "skipped": 0.015152
+   },
+   {
+    "shapes": "with a new shape",
+    "case": "real life",
+    "senders": "all",
+    "count": 35,
+    "plates": 66,
+    "score": 0.760985,
+    "found": 0.827586,
+    "found_small_shallow": 0.0,
+    "false_alarms": 0.075758,
+    "false_alarms_healthy": null,
+    "dice": 0.710726,
+    "centre_mm": 4.289241,
+    "diameter_mm": 4.67805,
+    "depth_mm": 0.113796,
+    "targets": 0.166667,
+    "skipped": 0.19697
+   }
+  ],
+  "defects": [
+   {
+    "shapes": "known",
+    "case": "normal",
+    "senders": "all",
+    "count": 10,
+    "defects_times_scans": 32,
+    "found": 0.75,
+    "centre_mm": 4.665565,
+    "diameter_mm": 7.890173,
+    "depth_mm": 0.178613
+   },
+   {
+    "shapes": "new",
+    "case": "normal",
+    "senders": "all",
+    "count": 10,
+    "defects_times_scans": 66,
+    "found": 0.848485,
+    "centre_mm": 6.911178,
+    "diameter_mm": 5.872856,
+    "depth_mm": 0.13738
+   },
+   {
+    "shapes": "known",
+    "case": "normal",
+    "senders": "all",
+    "count": 35,
+    "defects_times_scans": 32,
+    "found": 0.8125,
+    "centre_mm": 3.691368,
+    "diameter_mm": 6.449853,
+    "depth_mm": 0.162332
+   },
+   {
+    "shapes": "new",
+    "case": "normal",
+    "senders": "all",
+    "count": 35,
+    "defects_times_scans": 66,
+    "found": 0.909091,
+    "centre_mm": 3.247285,
+    "diameter_mm": 4.057665,
+    "depth_mm": 0.108076
+   },
+   {
+    "shapes": "known",
+    "case": "real life",
+    "senders": "all",
+    "count": 10,
+    "defects_times_scans": 32,
+    "found": 0.625,
+    "centre_mm": 6.606372,
+    "diameter_mm": 9.398414,
+    "depth_mm": 0.154792
+   },
+   {
+    "shapes": "new",
+    "case": "real life",
+    "senders": "all",
+    "count": 10,
+    "defects_times_scans": 66,
+    "found": 0.757576,
+    "centre_mm": 8.169165,
+    "diameter_mm": 6.250821,
+    "depth_mm": 0.139072
+   },
+   {
+    "shapes": "known",
+    "case": "real life",
+    "senders": "all",
+    "count": 35,
+    "defects_times_scans": 32,
+    "found": 0.75,
+    "centre_mm": 3.769771,
+    "diameter_mm": 6.113611,
+    "depth_mm": 0.150781
+   },
+   {
+    "shapes": "new",
+    "case": "real life",
+    "senders": "all",
+    "count": 35,
+    "defects_times_scans": 66,
+    "found": 0.893939,
+    "centre_mm": 4.410845,
+    "diameter_mm": 4.20918,
+    "depth_mm": 0.107904
+   }
+  ],
+  "by_shape": [
+   {
+    "diameter_true_mm": 20.0,
+    "depth_true_mm": 0.75,
+    "new": false,
+    "defects_times_scans": 6,
+    "found": 0.166667,
+    "centre_mm": 1.727358,
+    "diameter_mm": 4.142138,
+    "depth_mm": 0.051173
+   },
+   {
+    "diameter_true_mm": 20.0,
+    "depth_true_mm": 1.5,
+    "new": true,
+    "defects_times_scans": 23,
+    "found": 0.913043,
+    "centre_mm": 3.07934,
+    "diameter_mm": 5.733138,
+    "depth_mm": 0.129011
+   },
+   {
+    "diameter_true_mm": 20.0,
+    "depth_true_mm": 2.0,
+    "new": false,
+    "defects_times_scans": 7,
+    "found": 1.0,
+    "centre_mm": 5.440762,
+    "diameter_mm": 10.828382,
+    "depth_mm": 0.20992
+   },
+   {
+    "diameter_true_mm": 30.0,
+    "depth_true_mm": 0.75,
+    "new": true,
+    "defects_times_scans": 25,
+    "found": 0.84,
+    "centre_mm": 4.120236,
+    "diameter_mm": 3.642113,
+    "depth_mm": 0.065434
+   },
+   {
+    "diameter_true_mm": 30.0,
+    "depth_true_mm": 1.5,
+    "new": false,
+    "defects_times_scans": 5,
+    "found": 1.0,
+    "centre_mm": 2.460518,
+    "diameter_mm": 2.233452,
+    "depth_mm": 0.137177
+   },
+   {
+    "diameter_true_mm": 30.0,
+    "depth_true_mm": 2.0,
+    "new": false,
+    "defects_times_scans": 7,
+    "found": 1.0,
+    "centre_mm": 2.194464,
+    "diameter_mm": 5.676972,
+    "depth_mm": 0.142532
+   },
+   {
+    "diameter_true_mm": 40.0,
+    "depth_true_mm": 0.75,
+    "new": false,
+    "defects_times_scans": 3,
+    "found": 0.666667,
+    "centre_mm": 2.649844,
+    "diameter_mm": 3.236997,
+    "depth_mm": 0.066176
+   },
+   {
+    "diameter_true_mm": 40.0,
+    "depth_true_mm": 1.5,
+    "new": false,
+    "defects_times_scans": 4,
+    "found": 1.0,
+    "centre_mm": 5.799841,
+    "diameter_mm": 7.593824,
+    "depth_mm": 0.221011
+   },
+   {
+    "diameter_true_mm": 40.0,
+    "depth_true_mm": 2.0,
+    "new": true,
+    "defects_times_scans": 18,
+    "found": 1.0,
+    "centre_mm": 2.424777,
+    "diameter_mm": 2.587756,
+    "depth_mm": 0.133401
+   }
+  ]
+ },
+ "healthy_scans": [
+  {
+   "case": "noise only",
+   "count": 3,
+   "scans": 50,
+   "scans_with_false_defect": 0,
+   "share": 0.0,
+   "at_most": 0.058155,
+   "false_defects_per_scan": 0.0,
+   "highest_probability": 1.1e-05
+  },
+  {
+   "case": "noise only",
+   "count": 10,
+   "scans": 50,
+   "scans_with_false_defect": 0,
+   "share": 0.0,
+   "at_most": 0.058155,
+   "false_defects_per_scan": 0.0,
+   "highest_probability": 2e-06
+  },
+  {
+   "case": "noise only",
+   "count": 35,
+   "scans": 50,
+   "scans_with_false_defect": 0,
+   "share": 0.0,
+   "at_most": 0.058155,
+   "false_defects_per_scan": 0.0,
+   "highest_probability": 0.0
+  },
+  {
+   "case": "noise only",
+   "count": 70,
+   "scans": 50,
+   "scans_with_false_defect": 0,
+   "share": 0.0,
+   "at_most": 0.058155,
+   "false_defects_per_scan": 0.0,
+   "highest_probability": 0.0
+  },
+  {
+   "case": "normal",
+   "count": 3,
+   "scans": 50,
+   "scans_with_false_defect": 0,
+   "share": 0.0,
+   "at_most": 0.058155,
+   "false_defects_per_scan": 0.0,
+   "highest_probability": 2.4e-05
+  },
+  {
+   "case": "normal",
+   "count": 10,
+   "scans": 50,
+   "scans_with_false_defect": 0,
+   "share": 0.0,
+   "at_most": 0.058155,
+   "false_defects_per_scan": 0.0,
+   "highest_probability": 5e-06
+  },
+  {
+   "case": "normal",
+   "count": 35,
+   "scans": 50,
+   "scans_with_false_defect": 0,
+   "share": 0.0,
+   "at_most": 0.058155,
+   "false_defects_per_scan": 0.0,
+   "highest_probability": 0.0
+  },
+  {
+   "case": "normal",
+   "count": 70,
+   "scans": 50,
+   "scans_with_false_defect": 0,
+   "share": 0.0,
+   "at_most": 0.058155,
+   "false_defects_per_scan": 0.0,
+   "highest_probability": 0.0
+  },
+  {
+   "case": "real life",
+   "count": 3,
+   "scans": 50,
+   "scans_with_false_defect": 0,
+   "share": 0.0,
+   "at_most": 0.058155,
+   "false_defects_per_scan": 0.0,
+   "highest_probability": 3.7e-05
+  },
+  {
+   "case": "real life",
+   "count": 10,
+   "scans": 50,
+   "scans_with_false_defect": 0,
+   "share": 0.0,
+   "at_most": 0.058155,
+   "false_defects_per_scan": 0.0,
+   "highest_probability": 1e-05
+  },
+  {
+   "case": "real life",
+   "count": 35,
+   "scans": 50,
+   "scans_with_false_defect": 0,
+   "share": 0.0,
+   "at_most": 0.058155,
+   "false_defects_per_scan": 0.0,
+   "highest_probability": 1e-06
+  },
+  {
+   "case": "real life",
+   "count": 70,
+   "scans": 50,
+   "scans_with_false_defect": 0,
+   "share": 0.0,
+   "at_most": 0.058155,
+   "false_defects_per_scan": 0.0,
+   "highest_probability": 0.0
+  }
+ ]
+}
