@@ -2317,5 +2317,5 @@ Worst waveform difference to the run from scratch; limit 0.1 %; transmitter P1; 
 The zeros of one hole -> two holes are expected: a self wall depends on its own position, order limits and radius only.
 **Time (CPU-s for walls).** One hole -> two holes: S1 + S3 needs 304 instead of 598, saves 294 (49 %) when both one-hole walls are already stored.
 Across diameters: one self wall at the 40 mm limits costs 185-206, against 112-117 (20 mm), 153 (30 mm), 181 (40 mm) with own limits. All three diameters at one position: about 196 instead of 449, saves 56 %.
-For a position used with **one** diameter it is slower: +75 % at 20 mm, +27 % at 30 mm, and the file is 76 instead of 31 or 51 MB. It pays only where a position is used with several diameters.
+For a position used with **one** diameter it is slower: +76 % at 20 mm, +27 % at 30 mm, and the file is 76 instead of 31 or 51 MB. It pays only where a position is used with several diameters.
 Not tested: transmitters other than P1, and other positions.
