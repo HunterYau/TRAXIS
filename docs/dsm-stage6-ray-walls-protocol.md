@@ -2357,3 +2357,35 @@ before the first possible arrival (limit 0.5 %), in 1-3 of 392 signals. The limi
 - H1 cannot be judged for S1 and S1+S3 from generated files, as registered. Their signals are therefore saved separately (`refused/`, marked in the file) and compared under the same rules, for this test only.
 - The result states for each comparison whether the generator had refused the true plate. B (2 runs), S2 and Z stand as registered; S1 and S1+S3 count only under this amendment.
 - H2 uses the refused files of S1+S3 and of its images in the same way.
+
+### H results (2026-12-25, judged once, commit 65fc1ee)
+**H1: all 6 comparisons PASS** (`H1_labels.json`). True labels at training grade in all six; the 1 % test is met only at Z. Median envelope error, true label against the best wrong label:
+| Direct run | true: worst / median | best wrong label (median) | ratio |
+|---|---|---|---|
+| B from P1 | 2.29 / 0.96 % | depth 49 % | 51 |
+| B from P2 | 3.86 / 1.32 % | depth 49 % | 37 |
+| S1 (refused, H1a) | 2.78 / 1.97 % | diameter 54 % | 27 |
+| S2 | 1.13 / 0.50 % | depth 63 % | 127 |
+| S1+S3 (refused, H1a) | 3.09 / 2.23 % | diameter 49 % | 22 |
+| Z | 0.66 / 0.28 % | diameter 59 % | 213 |
+
+Only S3's depth wrong in S1+S3 (reported only): 38 %, ratio 17. **S1 and S1+S3 count only under amendment H1a: the generator refused these true plates.**
+**H2: PASS**, 5 of 5 copies, worst difference 0.0034 % (limit 0.5 %); labels and numbering correct; without renumbering the difference is 530 % or more (`H2_copies.json`).
+**H3: the blind arrival check FAILS on 4 of 6 direct runs** (B from P1, S1, S1+S3, Z; `H3_blind_on_direct.json`) and is **retired as unreliable**, by the rule. Direct and generated signals behave alike in it.
+Its failures in the pilot stay on record. Control: 7 pairs for each B run, 3 otherwise (the registration said 14 for B; the two transmitters were judged separately).
+**Mirrored walls** (`dsm_symmetry.wall_image`, not yet used by the generator): 20 pairs against independently built walls: 18 within 3e-6, 2 at 1.3e-3 and 1.6e-3. The first version had the sign of the wrong wave type.
+
+### Open: why the generator refuses S1 (halted by the user, 2026-12-25; diagnosis unfinished)
+`python -m examples.dsm_pre_arrival_check` (stopped after S1 and A3; B not run). S1, P7 -> P5, 100 kHz: 0.61 % before the arrival with walls, 0.02 % without walls; almost all of it lies more than 100 us before the
+arrival. The direct run has none (P1 pairs, 1e-14 or less), the generator 0.01-0.06 % there. **Likely, not proven:** late wall echoes wrapping round the 1800 us period to the start of the record.
+The limit (0.5 %) stays. It matters for the 500 plates: positions near a corner PZT may be refused.
+
+### HOW TO RESUME (state of 2026-12-25)
+Done: items 1, 2, 3 of the user's list, and item 4 (40 mm walls in the generator; memory 0.5 GB per wall, 1.3 GB per fit, 0.7 GB per one-recess plate, 1.35 GB per two-recess plate). Nothing is running.
+1. Finish the diagnosis above; then estimate how many of the 500 planned plates would be refused.
+2. Use `wall_image` in `Bench.wall` (build one wall per symmetry class), and test it at signal level (limit 0.1 %) before use.
+3. In `dsm_dataset_run.NEED`, split plates into one recess (0.75 GB) and two recesses (1.4 GB). Free RAM fell to 2.88 GB once during the fits; the guard ended one own job.
+4. Item 5: refresh the backup bundle on E: (last one ends at e414e2e). NOT done yet.
+5. Item 6: final plan and time. Draft: `python -m examples.dsm_first500 plan` -> `F500_plan.json` (plan only). Walls and fits need about 60 GB: use E:, C: had 13.7 GB free.
+   Measured: 21 walls in 1201 s with 8 workers (391 CPU-s each; about 230 alone), 17 fits in 141 s with 3 workers, 31 plates in 583 s with 1-3 workers.
+6. Science log: add H0-H3. Not done yet. The full dataset and the first 500 are not started.

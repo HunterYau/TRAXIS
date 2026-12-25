@@ -1,0 +1,46 @@
+{
+ "limit": 0.005,
+ "copies": {
+  "S1S3_op2": {
+   "worst": 3.053267186828207e-06,
+   "median": 5.599526258095577e-07,
+   "labels_equal": true,
+   "keys_equal": true,
+   "control_sensors_not_renumbered": 7.713963633044262,
+   "passed": true
+  },
+  "S1S3_op5": {
+   "worst": 3.366063297864101e-05,
+   "median": 4.3727213305555864e-06,
+   "labels_equal": true,
+   "keys_equal": true,
+   "control_sensors_not_renumbered": 7.70661242406355,
+   "passed": true
+  },
+  "S2_op1": {
+   "worst": 9.182647407579724e-06,
+   "median": 1.3857039503513652e-06,
+   "labels_equal": true,
+   "keys_equal": true,
+   "control_sensors_not_renumbered": 6.697308126980047,
+   "passed": true
+  },
+  "Z_op4": {
+   "worst": 3.4564356117400325e-06,
+   "median": 7.361092572206433e-07,
+   "labels_equal": true,
+   "keys_equal": true,
+   "control_sensors_not_renumbered": 23.475656754512865,
+   "passed": true
+  },
+  "B_op3": {
+   "worst": 1.97444980912707e-06,
+   "median": 4.859240163629521e-07,
+   "labels_equal": true,
+   "keys_equal": true,
+   "control_sensors_not_renumbered": 5.289313426228353,
+   "passed": true
+  }
+ },
+ "passed": true
+}

@@ -1,0 +1,165 @@
+{
+ "cases": {
+  "B from P1": {
+   "direct": {
+    "best": "T1",
+    "own": false,
+    "own_spread_us": 19.608093316542337,
+    "best_spread_us": 14.494646137678343,
+    "onset_us": [
+     82.4,
+     127.5,
+     104.3,
+     148.9,
+     166.1,
+     199.5,
+     116.3
+    ]
+   },
+   "generator": {
+    "best": "A2",
+    "own": false,
+    "own_spread_us": 19.85713375931291,
+    "best_spread_us": 14.246884386135342,
+    "onset_us": [
+     82.4,
+     127.5,
+     104.3,
+     149.2,
+     166.1,
+     199.5,
+     116.3
+    ]
+   }
+  },
+  "B from P2": {
+   "direct": {
+    "best": "B",
+    "own": true,
+    "own_spread_us": 2.922383650914799,
+    "best_spread_us": 2.922383650914799,
+    "onset_us": [
+     82.4,
+     71.7,
+     75.0,
+     103.1,
+     110.3,
+     125.0,
+     87.2
+    ]
+   },
+   "generator": {
+    "best": "B",
+    "own": true,
+    "own_spread_us": 2.922383650914799,
+    "best_spread_us": 2.922383650914799,
+    "onset_us": [
+     82.4,
+     71.7,
+     75.0,
+     103.1,
+     110.3,
+     125.0,
+     87.2
+    ]
+   }
+  },
+  "S1 from P1": {
+   "direct": {
+    "best": "T4",
+    "own": false,
+    "own_spread_us": 0.9824938581758964,
+    "best_spread_us": 0.1668978653035345,
+    "onset_us": [
+     94.9,
+     128.8,
+     108.8
+    ]
+   },
+   "generator": {
+    "best": "T4",
+    "own": false,
+    "own_spread_us": 0.9824938581758964,
+    "best_spread_us": 0.1668978653035345,
+    "onset_us": [
+     94.9,
+     128.8,
+     108.8
+    ]
+   }
+  },
+  "S2 from P1": {
+   "direct": {
+    "best": "S2",
+    "own": true,
+    "own_spread_us": 0.08328663668538086,
+    "best_spread_us": 0.08328663668538086,
+    "onset_us": [
+     145.2,
+     134.5,
+     115.8
+    ]
+   },
+   "generator": {
+    "best": "S2",
+    "own": true,
+    "own_spread_us": 0.08328663668538086,
+    "best_spread_us": 0.08328663668538086,
+    "onset_us": [
+     145.2,
+     134.5,
+     116.1
+    ]
+   }
+  },
+  "S1S3 from P1": {
+   "direct": {
+    "best": "T4",
+    "own": false,
+    "own_spread_us": 2.5891031044969575,
+    "best_spread_us": 0.16689786530352094,
+    "onset_us": [
+     95.1,
+     131.2,
+     109.1
+    ]
+   },
+   "generator": {
+    "best": "T4",
+    "own": false,
+    "own_spread_us": 2.5891031044969575,
+    "best_spread_us": 0.16689786530352094,
+    "onset_us": [
+     95.1,
+     131.2,
+     109.1
+    ]
+   }
+  },
+  "Z from P1": {
+   "direct": {
+    "best": "A3",
+    "own": false,
+    "own_spread_us": 17.51987145178285,
+    "best_spread_us": 1.0422008298920853,
+    "onset_us": [
+     160.4,
+     154.9,
+     101.4
+    ]
+   },
+   "generator": {
+    "best": "A3",
+    "own": false,
+    "own_spread_us": 17.51987145178285,
+    "best_spread_us": 1.0422008298920853,
+    "onset_us": [
+     160.4,
+     154.9,
+     101.4
+    ]
+   }
+  }
+ },
+ "passed_on_direct": false
+}

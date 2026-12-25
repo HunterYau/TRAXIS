@@ -1,0 +1,564 @@
+{
+ "commit": "65fc1ee7fc0042bf561128f483018a9fa08145dd",
+ "cases": {
+  "B from P1": {
+   "verdicts": {
+    "true": {
+     "one_percent_test": false,
+     "training_grade": true,
+     "counted": 48,
+     "passed": 25,
+     "worst_envelope": 0.022929590121291064,
+     "median_envelope": 0.009639345433284398,
+     "worst_phase": 0.0037823191581209453
+    },
+    "sensors": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 48,
+     "passed": 0,
+     "worst_envelope": 3.596903880777745,
+     "median_envelope": 0.8405593175380287,
+     "worst_phase": 0.403283545839078
+    },
+    "swapped": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 48,
+     "passed": 4,
+     "worst_envelope": 2.1198117866919333,
+     "median_envelope": 0.8697146147897521,
+     "worst_phase": 0.4033643501022835
+    },
+    "mirrored": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 48,
+     "passed": 1,
+     "worst_envelope": 4.77461948257012,
+     "median_envelope": 0.72555286459199,
+     "worst_phase": 0.3270381563287091
+    },
+    "diameter": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 48,
+     "passed": 0,
+     "worst_envelope": 1.1541602263422972,
+     "median_envelope": 0.5644608294026872,
+     "worst_phase": 0.41055714168467244
+    },
+    "depth": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 48,
+     "passed": 0,
+     "worst_envelope": 1.7652674042997116,
+     "median_envelope": 0.4884636809363341,
+     "worst_phase": 0.367048954549966
+    }
+   },
+   "true_training": true,
+   "wrong": {
+    "sensors": {
+     "training": false,
+     "median_ratio": 87.20087098814824,
+     "clearly_worse": true
+    },
+    "swapped": {
+     "training": false,
+     "median_ratio": 90.22548479138958,
+     "clearly_worse": true
+    },
+    "mirrored": {
+     "training": false,
+     "median_ratio": 75.26993089039797,
+     "clearly_worse": true
+    },
+    "diameter": {
+     "training": false,
+     "median_ratio": 58.55800409990695,
+     "clearly_worse": true
+    },
+    "depth": {
+     "training": false,
+     "median_ratio": 50.673947138535176,
+     "clearly_worse": true
+    }
+   },
+   "refused_by_generator": [],
+   "passed": true
+  },
+  "B from P2": {
+   "verdicts": {
+    "true": {
+     "one_percent_test": false,
+     "training_grade": true,
+     "counted": 49,
+     "passed": 15,
+     "worst_envelope": 0.03864726174208044,
+     "median_envelope": 0.013214400283478377,
+     "worst_phase": 0.006531806660294642
+    },
+    "sensors": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 49,
+     "passed": 0,
+     "worst_envelope": 2.3989718741944164,
+     "median_envelope": 0.868440100292844,
+     "worst_phase": 0.3817886476655598
+    },
+    "swapped": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 49,
+     "passed": 2,
+     "worst_envelope": 1.8968008013195103,
+     "median_envelope": 0.7731425786465993,
+     "worst_phase": 0.4092183530774392
+    },
+    "mirrored": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 49,
+     "passed": 3,
+     "worst_envelope": 3.3501645350274325,
+     "median_envelope": 0.7596516090921035,
+     "worst_phase": 0.3627608705169735
+    },
+    "diameter": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 49,
+     "passed": 0,
+     "worst_envelope": 0.8200236243225699,
+     "median_envelope": 0.5584411962565083,
+     "worst_phase": 0.4211293767651938
+    },
+    "depth": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 49,
+     "passed": 0,
+     "worst_envelope": 0.8106385770431663,
+     "median_envelope": 0.49250464116488624,
+     "worst_phase": 0.39643503481631837
+    }
+   },
+   "true_training": true,
+   "wrong": {
+    "sensors": {
+     "training": false,
+     "median_ratio": 65.7192215812194,
+     "clearly_worse": true
+    },
+    "swapped": {
+     "training": false,
+     "median_ratio": 58.507579766085904,
+     "clearly_worse": true
+    },
+    "mirrored": {
+     "training": false,
+     "median_ratio": 57.48665038109041,
+     "clearly_worse": true
+    },
+    "diameter": {
+     "training": false,
+     "median_ratio": 42.26004845295272,
+     "clearly_worse": true
+    },
+    "depth": {
+     "training": false,
+     "median_ratio": 37.27029835630543,
+     "clearly_worse": true
+    }
+   },
+   "refused_by_generator": [],
+   "passed": true
+  },
+  "S1 from P1": {
+   "verdicts": {
+    "true": {
+     "one_percent_test": false,
+     "training_grade": true,
+     "counted": 21,
+     "passed": 3,
+     "worst_envelope": 0.027754971635105753,
+     "median_envelope": 0.019655580052123704,
+     "worst_phase": 0.0046035465457235645
+    },
+    "sensors": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 21,
+     "passed": 0,
+     "worst_envelope": 1.1209496327314243,
+     "median_envelope": 0.7498343006611596,
+     "worst_phase": 0.34472578362355766
+    },
+    "swapped": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 21,
+     "passed": 1,
+     "worst_envelope": 2.546788005724039,
+     "median_envelope": 0.7580354323991377,
+     "worst_phase": 0.3660261400671133
+    },
+    "mirrored": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 21,
+     "passed": 1,
+     "worst_envelope": 0.9136027540705222,
+     "median_envelope": 0.7817452042396703,
+     "worst_phase": 0.3510439239820349
+    },
+    "diameter": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 21,
+     "passed": 0,
+     "worst_envelope": 0.7393142890085518,
+     "median_envelope": 0.5387433238276714,
+     "worst_phase": 0.3999958274113571
+    },
+    "depth": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 21,
+     "passed": 0,
+     "worst_envelope": 0.7015950284631347,
+     "median_envelope": 0.5494851990406328,
+     "worst_phase": 0.34947482757437215
+    }
+   },
+   "true_training": true,
+   "wrong": {
+    "sensors": {
+     "training": false,
+     "median_ratio": 38.14867323542269,
+     "clearly_worse": true
+    },
+    "swapped": {
+     "training": false,
+     "median_ratio": 38.56591514414428,
+     "clearly_worse": true
+    },
+    "mirrored": {
+     "training": false,
+     "median_ratio": 39.77217676438941,
+     "clearly_worse": true
+    },
+    "diameter": {
+     "training": false,
+     "median_ratio": 27.409179601874047,
+     "clearly_worse": true
+    },
+    "depth": {
+     "training": false,
+     "median_ratio": 27.955684725837596,
+     "clearly_worse": true
+    }
+   },
+   "refused_by_generator": [
+    "S1",
+    "S1_swapped",
+    "S1_mirrored",
+    "S1_diameter",
+    "S1_depth"
+   ],
+   "passed": true
+  },
+  "S2 from P1": {
+   "verdicts": {
+    "true": {
+     "one_percent_test": false,
+     "training_grade": true,
+     "counted": 21,
+     "passed": 19,
+     "worst_envelope": 0.011320246126483214,
+     "median_envelope": 0.004996265634029746,
+     "worst_phase": 0.0017229835812446576
+    },
+    "sensors": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 21,
+     "passed": 0,
+     "worst_envelope": 1.2409492951285637,
+     "median_envelope": 0.7786753205464773,
+     "worst_phase": 0.408452715127749
+    },
+    "swapped": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 21,
+     "passed": 7,
+     "worst_envelope": 1.375594441929192,
+     "median_envelope": 0.7761151076296222,
+     "worst_phase": 0.31746563403839134
+    },
+    "mirrored": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 21,
+     "passed": 7,
+     "worst_envelope": 1.1799020461322978,
+     "median_envelope": 0.8148807581747953,
+     "worst_phase": 0.3550946791188431
+    },
+    "diameter": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 21,
+     "passed": 0,
+     "worst_envelope": 1.4156160635385275,
+     "median_envelope": 0.7378704271698326,
+     "worst_phase": 0.38517839009077653
+    },
+    "depth": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 21,
+     "passed": 0,
+     "worst_envelope": 0.9759296953275574,
+     "median_envelope": 0.6329273608089903,
+     "worst_phase": 0.27753655448124254
+    }
+   },
+   "true_training": true,
+   "wrong": {
+    "sensors": {
+     "training": false,
+     "median_ratio": 155.85146539104957,
+     "clearly_worse": true
+    },
+    "swapped": {
+     "training": false,
+     "median_ratio": 155.33904009095795,
+     "clearly_worse": true
+    },
+    "mirrored": {
+     "training": false,
+     "median_ratio": 163.09796513312122,
+     "clearly_worse": true
+    },
+    "diameter": {
+     "training": false,
+     "median_ratio": 147.68438694375465,
+     "clearly_worse": true
+    },
+    "depth": {
+     "training": false,
+     "median_ratio": 126.68008612234287,
+     "clearly_worse": true
+    }
+   },
+   "refused_by_generator": [],
+   "passed": true
+  },
+  "S1S3 from P1": {
+   "verdicts": {
+    "true": {
+     "one_percent_test": false,
+     "training_grade": true,
+     "counted": 21,
+     "passed": 2,
+     "worst_envelope": 0.03089803658810954,
+     "median_envelope": 0.022310564351458197,
+     "worst_phase": 0.0050114481212680615
+    },
+    "sensors": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 21,
+     "passed": 0,
+     "worst_envelope": 1.5867917581815272,
+     "median_envelope": 0.7511976822108356,
+     "worst_phase": 0.35569927222942666
+    },
+    "swapped": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 21,
+     "passed": 1,
+     "worst_envelope": 3.0825221296687557,
+     "median_envelope": 0.7758190049396939,
+     "worst_phase": 0.30173371540376365
+    },
+    "mirrored": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 21,
+     "passed": 1,
+     "worst_envelope": 0.8439179606009117,
+     "median_envelope": 0.8057574238938461,
+     "worst_phase": 0.375380132986798
+    },
+    "diameter": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 21,
+     "passed": 0,
+     "worst_envelope": 0.8766382779985367,
+     "median_envelope": 0.49311982479824273,
+     "worst_phase": 0.36831687921244277
+    },
+    "depth": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 21,
+     "passed": 0,
+     "worst_envelope": 0.9598013510717653,
+     "median_envelope": 0.5956530397328923,
+     "worst_phase": 0.3554801418860896
+    },
+    "depthS3 (report only)": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 21,
+     "passed": 0,
+     "worst_envelope": 0.734603750082582,
+     "median_envelope": 0.3773203893168714,
+     "worst_phase": 0.11295826330446858
+    }
+   },
+   "true_training": true,
+   "wrong": {
+    "sensors": {
+     "training": false,
+     "median_ratio": 33.67004394766634,
+     "clearly_worse": true
+    },
+    "swapped": {
+     "training": false,
+     "median_ratio": 34.773616333420414,
+     "clearly_worse": true
+    },
+    "mirrored": {
+     "training": false,
+     "median_ratio": 36.11551062540391,
+     "clearly_worse": true
+    },
+    "diameter": {
+     "training": false,
+     "median_ratio": 22.102525827232732,
+     "clearly_worse": true
+    },
+    "depth": {
+     "training": false,
+     "median_ratio": 26.698250673966523,
+     "clearly_worse": true
+    },
+    "depthS3 (report only)": {
+     "training": false,
+     "median_ratio": 16.912184890213684,
+     "clearly_worse": true
+    }
+   },
+   "refused_by_generator": [
+    "S1S3",
+    "S1S3_swapped",
+    "S1S3_mirrored",
+    "S1S3_diameter",
+    "S1S3_depth"
+   ],
+   "passed": true
+  },
+  "Z from P1": {
+   "verdicts": {
+    "true": {
+     "one_percent_test": true,
+     "training_grade": true,
+     "counted": 20,
+     "passed": 20,
+     "worst_envelope": 0.006646381330962242,
+     "median_envelope": 0.00275381278043527,
+     "worst_phase": 0.0008456773241159708
+    },
+    "sensors": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 20,
+     "passed": 0,
+     "worst_envelope": 6.007588932253481,
+     "median_envelope": 1.0753064931000358,
+     "worst_phase": 0.4200014615573833
+    },
+    "swapped": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 20,
+     "passed": 7,
+     "worst_envelope": 2.5167566510294637,
+     "median_envelope": 0.9030908982151764,
+     "worst_phase": 0.31625504518248326
+    },
+    "mirrored": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 20,
+     "passed": 6,
+     "worst_envelope": 3.796397121787786,
+     "median_envelope": 0.9145609408616469,
+     "worst_phase": 0.29219216460006253
+    },
+    "diameter": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 20,
+     "passed": 0,
+     "worst_envelope": 0.9471315716457976,
+     "median_envelope": 0.5857392304870518,
+     "worst_phase": 0.3182220627307109
+    },
+    "depth": {
+     "one_percent_test": false,
+     "training_grade": false,
+     "counted": 20,
+     "passed": 0,
+     "worst_envelope": 2.3494991055501973,
+     "median_envelope": 0.8040464213673412,
+     "worst_phase": 0.34404450261223946
+    }
+   },
+   "true_training": true,
+   "wrong": {
+    "sensors": {
+     "training": false,
+     "median_ratio": 390.4791570217319,
+     "clearly_worse": true
+    },
+    "swapped": {
+     "training": false,
+     "median_ratio": 327.9420099402811,
+     "clearly_worse": true
+    },
+    "mirrored": {
+     "training": false,
+     "median_ratio": 332.10715970208065,
+     "clearly_worse": true
+    },
+    "diameter": {
+     "training": false,
+     "median_ratio": 212.70118094029232,
+     "clearly_worse": true
+    },
+    "depth": {
+     "training": false,
+     "median_ratio": 291.97570258943057,
+     "clearly_worse": true
+    }
+   },
+   "refused_by_generator": [],
+   "passed": true
+  }
+ },
+ "passed_all_comparisons": true,
+ "true_plate_refused": [
+  "S1 from P1",
+  "S1S3 from P1"
+ ]
+}
