@@ -1,0 +1,52 @@
+{
+ "written": "2026-12-24 21:45:28",
+ "kind": "PHYSICS-SIMULATED PLATES. Demonstration: S1, S2 and S1S3 were already looked at in Test 4; one-defect and two-defects were used to adjust the artificial signal maker",
+ "versions": {
+  "old": [
+   "m0",
+   "m1",
+   "m2"
+  ],
+  "new": [
+   "best_arrivals"
+  ]
+ },
+ "noise": "same noise, sensor strengths and drift as the artificial plates; 10 draws; also once without noise",
+ "counts": [
+  "all available",
+  20,
+  10,
+  5
+ ],
+ "main": "map score with all available recordings, average over the noise draws",
+ "echoes": "echo of one defect = recording minus healthy recording; the second defect of two-defects = two-defects minus one-defect, the small one of S1S3 = S1S3 minus S1. The strength over time of all recordings of one frequency is shifted by the expected arrival (straight path sender - defect centre - receiver, known group speed, middle of the burst) and averaged. Timing error = highest point within 12 us. Clear = higher than at 95% of random places on the plate. The same is done with artificial signals of the same defects.",
+ "practice": {
+  "lr": 0.0001,
+  "steps": 1000,
+  "physics": 0.6,
+  "warmup": 0.1,
+  "batch": 16,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "start": "the frozen new version",
+  "groups": {
+   "one-defect and two-defects": [
+    "one-defect",
+    "two-defects"
+   ],
+   "S1 and S1S3": [
+    "S1",
+    "S1S3"
+   ],
+   "S2": [
+    "S2"
+   ]
+  },
+  "control": "the same number of extra steps on artificial plates only",
+  "settings_from": "Test 4 (chosen there without S plates); not tuned again, same for all three groups"
+ },
+ "helps": "practice helps on a group it did not see, if its main score there (average of the plates of the group) is higher than without practice for all 3 seeds, and on average also higher than after the same number of steps on artificial plates only"
+}
