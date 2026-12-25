@@ -56,5 +56,27 @@
    "worst_tenth_us": 80.088165,
    "median_error_as_path_mm": 108.385094
   }
+ },
+ "best_arrivals": {
+  "list of 256 numbers | 1 echo": {
+   "median_error_us": 7.065933,
+   "worst_tenth_us": 48.380161,
+   "median_error_as_path_mm": 21.1978
+  },
+  "list of 256 numbers | 2 echoes": {
+   "median_error_us": 9.028107,
+   "worst_tenth_us": 48.168617,
+   "median_error_as_path_mm": 27.08432
+  },
+  "time steps used for the lookup | 1 echo": {
+   "median_error_us": 1.391998,
+   "worst_tenth_us": 14.564024,
+   "median_error_as_path_mm": 4.175995
+  },
+  "time steps used for the lookup | 2 echoes": {
+   "median_error_us": 2.124039,
+   "worst_tenth_us": 23.311142,
+   "median_error_as_path_mm": 6.372116
+  }
  }
 }
