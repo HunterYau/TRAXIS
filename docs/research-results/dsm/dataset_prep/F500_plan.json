@@ -83,9 +83,9 @@
    "under_100": 19
   },
   "walls": {
-   "own": 344,
-   "own_up_to_symmetry": 250,
-   "cross": 200
+   "stored": 450,
+   "own": 250,
+   "fits": 344
   }
  },
  "plates": [
@@ -9289,5 +9289,20 @@
    ],
    "plate": "F500"
   }
- ]
+ ],
+ "estimate": {
+  "basis": "28-plate sample, up to 8 / 3 / 4 workers",
+  "hours": {
+   "walls": 6.268424281568239,
+   "fits": 0.6442626526431431,
+   "one_recess_plates": 0.8030303030303031,
+   "two_recess_plates": 0.8333333333333334
+  },
+  "total_h": 8.54905057057502,
+  "disk_gb": {
+   "walls": 34.379999999999995,
+   "fits": 27.0728,
+   "plates": 1.43
+  }
+ }
 }

@@ -1,0 +1,958 @@
+{
+ "timing": {
+  "walls": {
+   "wall_s": 1654.864010334015,
+   "cpu_s": 11854.09375,
+   "lowest_free_gb": 3.8322067260742188,
+   "ended": 0,
+   "most_workers": 8,
+   "failed": [],
+   "built": 33,
+   "needed": 33
+  },
+  "fits": {
+   "wall_s": 188.783940076828,
+   "cpu_s": 408.34375,
+   "lowest_free_gb": 4.9129486083984375,
+   "ended": 0,
+   "most_workers": 3,
+   "failed": [],
+   "built": 28,
+   "needed": 28
+  },
+  "plates": {
+   "wall_s": 302.24482560157776,
+   "cpu_s": 1023.25,
+   "lowest_free_gb": 4.718006134033203,
+   "ended": 0,
+   "most_workers": 4,
+   "failed": []
+  }
+ },
+ "plates": {
+  "F442": {
+   "group": "near",
+   "defects": [
+    {
+     "x": 87.5,
+     "y": 65.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "error": null,
+   "cpu_s": 36.125,
+   "peak_gb": 0.682891845703125,
+   "accepted": true,
+   "problems": [],
+   "checks": {
+    "pre_arrival_worst": 0.004242694471031427,
+    "pre_arrival_at": [
+     "P5",
+     "P7",
+     300000.0
+    ],
+    "largest": 0.0015576493460685015,
+    "reciprocity_worst": 0.0323599578729581,
+    "reciprocity_median": 0.01006338929185329
+   },
+   "bounces": 5,
+   "walls": {
+    "D1-D1": "stored"
+   }
+  },
+  "F017": {
+   "group": "near",
+   "defects": [
+    {
+     "x": 87.5,
+     "y": 75.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "error": null,
+   "cpu_s": 36.8125,
+   "peak_gb": 0.6910591125488281,
+   "accepted": true,
+   "problems": [],
+   "checks": {
+    "pre_arrival_worst": 0.004145599901676178,
+    "pre_arrival_at": [
+     "P6",
+     "P3",
+     300000.0
+    ],
+    "largest": 0.002528364770114422,
+    "reciprocity_worst": 0.03108101033660995,
+    "reciprocity_median": 0.010192820512867828
+   },
+   "bounces": 5,
+   "walls": {
+    "D1-D1": "stored"
+   }
+  },
+  "F190": {
+   "group": "near",
+   "defects": [
+    {
+     "x": 100.0,
+     "y": 62.5,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "error": null,
+   "cpu_s": 36.96875,
+   "peak_gb": 0.7003097534179688,
+   "accepted": true,
+   "problems": [],
+   "checks": {
+    "pre_arrival_worst": 0.0026123004499822855,
+    "pre_arrival_at": [
+     "P8",
+     "P3",
+     300000.0
+    ],
+    "largest": 0.0035208924673497677,
+    "reciprocity_worst": 0.010828041681650812,
+    "reciprocity_median": 0.003936971646232862
+   },
+   "bounces": 5,
+   "walls": {
+    "D1-D1": "stored"
+   }
+  },
+  "F002": {
+   "group": "near",
+   "defects": [
+    {
+     "x": 80.0,
+     "y": 77.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "error": null,
+   "cpu_s": 36.484375,
+   "peak_gb": 0.684051513671875,
+   "accepted": true,
+   "problems": [],
+   "checks": {
+    "pre_arrival_worst": 0.002411665627732873,
+    "pre_arrival_at": [
+     "P4",
+     "P5",
+     100000.0
+    ],
+    "largest": 0.0034518837928771973,
+    "reciprocity_worst": 0.02054357557668051,
+    "reciprocity_median": 0.0054900310889184015
+   },
+   "bounces": 5,
+   "walls": {
+    "D1-D1": "stored"
+   }
+  },
+  "F008": {
+   "group": "near",
+   "defects": [
+    {
+     "x": 92.5,
+     "y": 57.5,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "error": null,
+   "cpu_s": 29.734375,
+   "peak_gb": 0.6836967468261719,
+   "accepted": true,
+   "problems": [],
+   "checks": {
+    "pre_arrival_worst": 0.0022789689246565104,
+    "pre_arrival_at": [
+     "P7",
+     "P5",
+     100000.0
+    ],
+    "largest": 0.0013901782222092152,
+    "reciprocity_worst": 0.010526909009470876,
+    "reciprocity_median": 0.0033661702528244
+   },
+   "bounces": 4,
+   "walls": {
+    "D1-D1": "stored"
+   }
+  },
+  "F001": {
+   "group": "near",
+   "defects": [
+    {
+     "x": 95.0,
+     "y": 50.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "error": null,
+   "cpu_s": 42.203125,
+   "peak_gb": 0.6852989196777344,
+   "accepted": true,
+   "problems": [],
+   "checks": {
+    "pre_arrival_worst": 0.004457124974578619,
+    "pre_arrival_at": [
+     "P6",
+     "P5",
+     100000.0
+    ],
+    "largest": 0.002119797747582197,
+    "reciprocity_worst": 0.03487946062949137,
+    "reciprocity_median": 0.00932293975900294
+   },
+   "bounces": 6,
+   "walls": {
+    "D1-D1": "stored"
+   }
+  },
+  "F022": {
+   "group": "near",
+   "defects": [
+    {
+     "x": 85.0,
+     "y": 82.5,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "error": null,
+   "cpu_s": 37.140625,
+   "peak_gb": 0.6905975341796875,
+   "accepted": true,
+   "problems": [],
+   "checks": {
+    "pre_arrival_worst": 0.0025363664608448744,
+    "pre_arrival_at": [
+     "P4",
+     "P5",
+     100000.0
+    ],
+    "largest": 0.0034491659607738256,
+    "reciprocity_worst": 0.023983821039723963,
+    "reciprocity_median": 0.007029315326640272
+   },
+   "bounces": 5,
+   "walls": {
+    "D1-D1": "stored"
+   }
+  },
+  "F020": {
+   "group": "near",
+   "defects": [
+    {
+     "x": 95.0,
+     "y": 70.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "error": null,
+   "cpu_s": 37.25,
+   "peak_gb": 0.6916313171386719,
+   "accepted": true,
+   "problems": [],
+   "checks": {
+    "pre_arrival_worst": 0.0038649083580821753,
+    "pre_arrival_at": [
+     "P3",
+     "P5",
+     100000.0
+    ],
+    "largest": 0.002371373353525996,
+    "reciprocity_worst": 0.011325518323120667,
+    "reciprocity_median": 0.003876047702387497
+   },
+   "bounces": 5,
+   "walls": {
+    "D1-D1": "stored"
+   }
+  },
+  "F403": {
+   "group": "near",
+   "defects": [
+    {
+     "x": 102.5,
+     "y": 50.0,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "error": null,
+   "cpu_s": 36.265625,
+   "peak_gb": 0.6851310729980469,
+   "accepted": true,
+   "problems": [],
+   "checks": {
+    "pre_arrival_worst": 0.0028813343960791826,
+    "pre_arrival_at": [
+     "P4",
+     "P5",
+     100000.0
+    ],
+    "largest": 0.0025801013689488173,
+    "reciprocity_worst": 0.033386622959794054,
+    "reciprocity_median": 0.008357997643594548
+   },
+   "bounces": 5,
+   "walls": {
+    "D1-D1": "stored"
+   }
+  },
+  "F413": {
+   "group": "near",
+   "defects": [
+    {
+     "x": 90.0,
+     "y": 87.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "error": null,
+   "cpu_s": 36.78125,
+   "peak_gb": 0.6936454772949219,
+   "accepted": false,
+   "problems": [
+    "causality: 5.50e-03 of the signal before the first possible arrival at ('P5', 'P3', 300000.0) (limit 0.005); 1 signals"
+   ],
+   "checks": {
+    "pre_arrival_worst": 0.005497951526194811,
+    "pre_arrival_at": [
+     "P5",
+     "P3",
+     300000.0
+    ],
+    "largest": 0.0024844768922775984,
+    "reciprocity_worst": 0.034057286895168154,
+    "reciprocity_median": 0.010395964443947232
+   },
+   "bounces": 5,
+   "walls": {
+    "D1-D1": "stored"
+   }
+  },
+  "F462": {
+   "group": "random",
+   "defects": [
+    {
+     "x": 112.5,
+     "y": 97.5,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "error": null,
+   "cpu_s": 37.078125,
+   "peak_gb": 0.7005958557128906,
+   "accepted": true,
+   "problems": [],
+   "checks": {
+    "pre_arrival_worst": 0.0039141178131103516,
+    "pre_arrival_at": [
+     "P4",
+     "P5",
+     100000.0
+    ],
+    "largest": 0.0027781613171100616,
+    "reciprocity_worst": 0.02879699698077586,
+    "reciprocity_median": 0.010270234043002384
+   },
+   "bounces": 5,
+   "walls": {
+    "D1-D1": "stored"
+   }
+  },
+  "F406": {
+   "group": "random",
+   "defects": [
+    {
+     "x": 167.5,
+     "y": 105.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "error": null,
+   "cpu_s": 30.953125,
+   "peak_gb": 0.7011222839355469,
+   "accepted": true,
+   "problems": [],
+   "checks": {
+    "pre_arrival_worst": 0.0034270307514816523,
+    "pre_arrival_at": [
+     "P4",
+     "P5",
+     100000.0
+    ],
+    "largest": 0.003928845282644033,
+    "reciprocity_worst": 0.009248550963528484,
+    "reciprocity_median": 0.0033118621652537144
+   },
+   "bounces": 4,
+   "walls": {
+    "D1-D1": "stored"
+   }
+  },
+  "F080": {
+   "group": "random",
+   "defects": [
+    {
+     "x": 200.0,
+     "y": 197.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "error": null,
+   "cpu_s": 29.921875,
+   "peak_gb": 0.6935081481933594,
+   "accepted": true,
+   "problems": [],
+   "checks": {
+    "pre_arrival_worst": 0.0012487135827541351,
+    "pre_arrival_at": [
+     "P1",
+     "P7",
+     300000.0
+    ],
+    "largest": 0.003499421989545226,
+    "reciprocity_worst": 0.01659644043622666,
+    "reciprocity_median": 0.005569640294546407
+   },
+   "bounces": 4,
+   "walls": {
+    "D1-D1": "stored"
+   }
+  },
+  "F141": {
+   "group": "random",
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 137.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "error": null,
+   "cpu_s": 29.484375,
+   "peak_gb": 0.6856460571289062,
+   "accepted": true,
+   "problems": [],
+   "checks": {
+    "pre_arrival_worst": 0.0008380439248867333,
+    "pre_arrival_at": [
+     "P8",
+     "P7",
+     100000.0
+    ],
+    "largest": 0.003044290468096733,
+    "reciprocity_worst": 0.007447417852528959,
+    "reciprocity_median": 0.003647578760825187
+   },
+   "bounces": 4,
+   "walls": {
+    "D1-D1": "stored"
+   }
+  },
+  "F077": {
+   "group": "random",
+   "defects": [
+    {
+     "x": 227.5,
+     "y": 100.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "error": null,
+   "cpu_s": 29.8125,
+   "peak_gb": 0.68505859375,
+   "accepted": true,
+   "problems": [],
+   "checks": {
+    "pre_arrival_worst": 0.001496420823968947,
+    "pre_arrival_at": [
+     "P5",
+     "P4",
+     100000.0
+    ],
+    "largest": 0.0026881832163780928,
+    "reciprocity_worst": 0.008564208351593553,
+    "reciprocity_median": 0.003614037187405097
+   },
+   "bounces": 4,
+   "walls": {
+    "D1-D1": "stored"
+   }
+  },
+  "F454": {
+   "group": "random",
+   "defects": [
+    {
+     "x": 227.5,
+     "y": 172.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "error": null,
+   "cpu_s": 29.921875,
+   "peak_gb": 0.6843147277832031,
+   "accepted": true,
+   "problems": [],
+   "checks": {
+    "pre_arrival_worst": 0.0016605755081400275,
+    "pre_arrival_at": [
+     "P7",
+     "P5",
+     100000.0
+    ],
+    "largest": 0.0019945455715060234,
+    "reciprocity_worst": 0.007989215657461662,
+    "reciprocity_median": 0.0033505487437805975
+   },
+   "bounces": 4,
+   "walls": {
+    "D1-D1": "stored"
+   }
+  },
+  "F120": {
+   "group": "random",
+   "defects": [
+    {
+     "x": 217.5,
+     "y": 165.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "error": null,
+   "cpu_s": 30.71875,
+   "peak_gb": 0.7006721496582031,
+   "accepted": true,
+   "problems": [],
+   "checks": {
+    "pre_arrival_worst": 0.0017871075542643666,
+    "pre_arrival_at": [
+     "P7",
+     "P1",
+     100000.0
+    ],
+    "largest": 0.0017810699064284563,
+    "reciprocity_worst": 0.013127394435295616,
+    "reciprocity_median": 0.0050131656155666775
+   },
+   "bounces": 4,
+   "walls": {
+    "D1-D1": "stored"
+   }
+  },
+  "F129": {
+   "group": "random",
+   "defects": [
+    {
+     "x": 217.5,
+     "y": 105.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "error": null,
+   "cpu_s": 30.15625,
+   "peak_gb": 0.6909103393554688,
+   "accepted": true,
+   "problems": [],
+   "checks": {
+    "pre_arrival_worst": 0.000905859109479934,
+    "pre_arrival_at": [
+     "P2",
+     "P5",
+     300000.0
+    ],
+    "largest": 0.0022659343667328358,
+    "reciprocity_worst": 0.006797632780172813,
+    "reciprocity_median": 0.002646656319059277
+   },
+   "bounces": 4,
+   "walls": {
+    "D1-D1": "stored"
+   }
+  },
+  "F015": {
+   "group": "random",
+   "defects": [
+    {
+     "x": 167.5,
+     "y": 57.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "error": null,
+   "cpu_s": 36.296875,
+   "peak_gb": 0.6908111572265625,
+   "accepted": true,
+   "problems": [],
+   "checks": {
+    "pre_arrival_worst": 0.0034452369436621666,
+    "pre_arrival_at": [
+     "P6",
+     "P3",
+     300000.0
+    ],
+    "largest": 0.0021100707817822695,
+    "reciprocity_worst": 0.015287248035611246,
+    "reciprocity_median": 0.005309282013603665
+   },
+   "bounces": 5,
+   "walls": {
+    "D1-D1": "stored"
+   }
+  },
+  "F060": {
+   "group": "random",
+   "defects": [
+    {
+     "x": 212.5,
+     "y": 115.0,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "error": null,
+   "cpu_s": 30.890625,
+   "peak_gb": 0.7002754211425781,
+   "accepted": true,
+   "problems": [],
+   "checks": {
+    "pre_arrival_worst": 0.0023715891875326633,
+    "pre_arrival_at": [
+     "P3",
+     "P5",
+     100000.0
+    ],
+    "largest": 0.003301881952211261,
+    "reciprocity_worst": 0.007179377340808881,
+    "reciprocity_median": 0.002501387902233885
+   },
+   "bounces": 4,
+   "walls": {
+    "D1-D1": "stored"
+   }
+  },
+  "F165": {
+   "group": "random",
+   "defects": [
+    {
+     "x": 245.0,
+     "y": 155.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "error": null,
+   "cpu_s": 28.359375,
+   "peak_gb": 0.6848258972167969,
+   "accepted": true,
+   "problems": [],
+   "checks": {
+    "pre_arrival_worst": 0.0017053809715434909,
+    "pre_arrival_at": [
+     "P7",
+     "P5",
+     100000.0
+    ],
+    "largest": 0.0029308032244443893,
+    "reciprocity_worst": 0.009625661633673068,
+    "reciprocity_median": 0.003486948521412412
+   },
+   "bounces": 4,
+   "walls": {
+    "D1-D1": "stored"
+   }
+  },
+  "F123": {
+   "group": "random",
+   "defects": [
+    {
+     "x": 157.5,
+     "y": 100.0,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "error": null,
+   "cpu_s": 28.21875,
+   "peak_gb": 0.6860694885253906,
+   "accepted": true,
+   "problems": [],
+   "checks": {
+    "pre_arrival_worst": 0.0011296599404886365,
+    "pre_arrival_at": [
+     "P6",
+     "P5",
+     100000.0
+    ],
+    "largest": 0.0035747336223721504,
+    "reciprocity_worst": 0.013617640582885376,
+    "reciprocity_median": 0.003754383986463125
+   },
+   "bounces": 4,
+   "walls": {
+    "D1-D1": "stored"
+   }
+  },
+  "F383": {
+   "group": "pair",
+   "defects": [
+    {
+     "x": 220.0,
+     "y": 132.5,
+     "diameter": 40,
+     "depth": 1.5
+    },
+    {
+     "x": 100.0,
+     "y": 227.5,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "error": null,
+   "cpu_s": 56.875,
+   "peak_gb": 1.4223213195800781,
+   "accepted": true,
+   "problems": [],
+   "checks": {
+    "pre_arrival_worst": 0.0023066499270498753,
+    "pre_arrival_at": [
+     "P6",
+     "P5",
+     100000.0
+    ],
+    "largest": 0.0029196899849921465,
+    "reciprocity_worst": 0.02516808294107738,
+    "reciprocity_median": 0.009518601867438834
+   },
+   "bounces": 5,
+   "walls": {
+    "D1-D1": "stored",
+    "D1-D2": "stored",
+    "D2-D1": "stored, image 1",
+    "D2-D2": "stored, image 1"
+   }
+  },
+  "F384": {
+   "group": "pair",
+   "defects": [
+    {
+     "x": 220.0,
+     "y": 132.5,
+     "diameter": 40,
+     "depth": 0.75
+    },
+    {
+     "x": 100.0,
+     "y": 227.5,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "error": null,
+   "cpu_s": 54.125,
+   "peak_gb": 1.37158203125,
+   "accepted": true,
+   "problems": [],
+   "checks": {
+    "pre_arrival_worst": 0.0017598038539290428,
+    "pre_arrival_at": [
+     "P4",
+     "P3",
+     100000.0
+    ],
+    "largest": 0.004456670023500919,
+    "reciprocity_worst": 0.014422061298853317,
+    "reciprocity_median": 0.005314206954357818
+   },
+   "bounces": 5,
+   "walls": {
+    "D1-D1": "stored",
+    "D1-D2": "stored",
+    "D2-D1": "stored, image 1",
+    "D2-D2": "stored, image 1"
+   }
+  },
+  "F295": {
+   "group": "pair",
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 175.0,
+     "diameter": 40,
+     "depth": 1.5
+    },
+    {
+     "x": 122.5,
+     "y": 330.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "error": null,
+   "cpu_s": 43.8125,
+   "peak_gb": 1.3724479675292969,
+   "accepted": true,
+   "problems": [],
+   "checks": {
+    "pre_arrival_worst": 0.001809746609069407,
+    "pre_arrival_at": [
+     "P3",
+     "P4",
+     100000.0
+    ],
+    "largest": 0.0026324435602873564,
+    "reciprocity_worst": 0.013040001611137022,
+    "reciprocity_median": 0.005992474860557753
+   },
+   "bounces": 4,
+   "walls": {
+    "D1-D1": "stored",
+    "D1-D2": "stored",
+    "D2-D1": "stored, image 6",
+    "D2-D2": "stored, image 6"
+   }
+  },
+  "F296": {
+   "group": "pair",
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 175.0,
+     "diameter": 40,
+     "depth": 0.75
+    },
+    {
+     "x": 122.5,
+     "y": 330.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "error": null,
+   "cpu_s": 42.8125,
+   "peak_gb": 1.3717079162597656,
+   "accepted": true,
+   "problems": [],
+   "checks": {
+    "pre_arrival_worst": 0.003770908573642373,
+    "pre_arrival_at": [
+     "P5",
+     "P3",
+     100000.0
+    ],
+    "largest": 0.005589163396507502,
+    "reciprocity_worst": 0.01765984209925299,
+    "reciprocity_median": 0.005198918967155758
+   },
+   "bounces": 4,
+   "walls": {
+    "D1-D1": "stored",
+    "D1-D2": "stored",
+    "D2-D1": "stored, image 6",
+    "D2-D2": "stored, image 6"
+   }
+  },
+  "F291": {
+   "group": "pair",
+   "defects": [
+    {
+     "x": 225.0,
+     "y": 120.0,
+     "diameter": 30,
+     "depth": 2.0
+    },
+    {
+     "x": 212.5,
+     "y": 270.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "error": null,
+   "cpu_s": 40.140625,
+   "peak_gb": 1.2691802978515625,
+   "accepted": true,
+   "problems": [],
+   "checks": {
+    "pre_arrival_worst": 0.001425937283784151,
+    "pre_arrival_at": [
+     "P5",
+     "P6",
+     100000.0
+    ],
+    "largest": 0.003066515550017357,
+    "reciprocity_worst": 0.018326545258262664,
+    "reciprocity_median": 0.005576935423457822
+   },
+   "bounces": 4,
+   "walls": {
+    "D1-D1": "stored",
+    "D1-D2": "stored",
+    "D2-D1": "stored, image 6",
+    "D2-D2": "stored, image 6"
+   }
+  },
+  "F292": {
+   "group": "pair",
+   "defects": [
+    {
+     "x": 225.0,
+     "y": 120.0,
+     "diameter": 40,
+     "depth": 2.0
+    },
+    {
+     "x": 212.5,
+     "y": 270.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "error": null,
+   "cpu_s": 47.90625,
+   "peak_gb": 1.3767013549804688,
+   "accepted": true,
+   "problems": [],
+   "checks": {
+    "pre_arrival_worst": 0.002399242017418146,
+    "pre_arrival_at": [
+     "P5",
+     "P6",
+     300000.0
+    ],
+    "largest": 0.0031826889608055353,
+    "reciprocity_worst": 0.02869230952505787,
+    "reciprocity_median": 0.008511486146893909
+   },
+   "bounces": 5,
+   "walls": {
+    "D1-D1": "stored",
+    "D1-D2": "stored",
+    "D2-D1": "stored, image 6",
+    "D2-D2": "stored, image 6"
+   }
+  }
+ }
+}
