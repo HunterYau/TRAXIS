@@ -1,6 +1,6 @@
 # Can the two TRAXIS AIs learn and work together? A rehearsal
 
-2026-12-23. Everything here comes from simulations. **Whether TRAXIS can reconstruct experimental plates (real metal) is still unknown.**
+2026-12-23, extended on 2026-12-24. Everything here comes from simulations. **Whether TRAXIS can reconstruct experimental plates (real metal) is still unknown.**
 
 Words used in this report:
 - **Physics-simulated plates:** the 5 existing TRAXIS simulations.
@@ -20,6 +20,8 @@ Words used in this report:
 - **Small shallow defects are almost always missed** (6% found).
 - **First look at the unseen physics-simulated plates:** S1's defect was found, S2's was missed, and only the larger of S1S3's two was found.
 - **Biggest weakness:** if waves run 1% slower than in the healthy recording, the maps become useless. Fix this before using real metal, because temperature changes wave speed.
+
+**Update: the reconstruction AI was improved after these tests** ([Later work 2](#later-work-2-improving-the-reconstruction-ai)). On 60 new artificial plates it finds 87% of the defects instead of 46%, with centers 2.2 mm off instead of 9.1 mm, and it keeps working when waves run up to 1% slower or faster. Tests 1 to 4 below still describe the old version.
 
 ## Step 0: preparation
 
@@ -354,7 +356,138 @@ Speeds in m/s for 3.175 mm aluminum with the simulator's default material values
 
 To turn the maps on, use `reconstruction_ai/configs/traxis-physics-maps.json`. Commands are in the README.
 
+## Later work 2: improving the reconstruction AI
+
+**Result: on 60 new artificial plates, the new version finds 87% of the defects. The current version finds 46%.** Found defects are 2.2 mm off instead of 9.1 mm, and a small wave-speed change no longer ruins the maps. Only artificial plates were used. S1, S2 and S1S3 were not used, and the adaptive AI was not retrained.
+
+### The final test (60 new plates, once, after freezing)
+
+35 recordings, all senders. "Current" is the 3 models of Test 2 together. The new version is a single model.
+
+| | Current | New | Target |
+|---|---|---|---|
+| Map score | 0.486 | **0.827** | - |
+| Defects found | 46% | **87%** | 100% |
+| False alarms per damaged plate | 0.26 | 0.15 | 0 |
+| Center error of found defects | 9.1 mm | **2.2 mm** | 3 mm |
+| Found defects with center within 3 mm | 12% | 74% | 100% |
+| Diameter error | 24% | 12% | 10% |
+| Dice | 0.42 | **0.82** | 0.80 |
+| Depth error | 0.10 mm | 0.08 mm | 0.2 mm |
+| **Damaged plates that meet all targets** | **2%** | **27%** (40% with 70 recordings) | 100% |
+
+- **Main number, chosen before the test:** +0.341 map score (95% interval 0.286 to 0.399), better on all 54 damaged plates. Against one current model alone it is +0.362.
+- **Few recordings:** with 10 recordings the new version (0.645) already beats the current one with 70 (0.519). With 1 recording both are useless.
+- **P1 only:** 67% found instead of 35%. **P1 and P2:** 73% instead of 39%.
+- No false alarms on the 6 healthy plates, for either version. This was checked without speed changes or imperfections.
+
+![Final test](results/plots/improve_final.png)
+![Maps](results/plots/improve_maps.png)
+
+### Why did it find only 64% on its own training plates?
+
+1. **Mainly: arrival times got lost inside the model.** It squeezes every recording into 256 numbers. Just before that step, a small test network could read an echo's arrival time with an error of 1.5 µs. After it, the error was 8 µs, or about 24 mm of travel. That fits the position errors of about 9 mm.
+2. **Weak echoes next to strong ones were missed:** it found 90% of the strongest defects on each plate, but none of those with less than a quarter of that strength.
+3. **It was not only too little training or too small a model.** Longer training helped (35-39% after 8,000 steps, 65% after 45,000). A larger model added only 3 points.
+
+**The new version finds 98.5% on its own training plates**, so this problem is solved. The gap is now between training plates (98.5%) and new plates (87%). More varied training plates may therefore help now; this was not tested.
+
+### Which design was best?
+
+The new design keeps the time steps of every recording. For each spot on the map it looks up the moments when S0 and A0 echoes from that spot would arrive, using the known wave speeds, and combines this over all recordings. It adds only 4% to the model's size.
+
+Each design got about 25 minutes of training, always with the healthy recording lined up first. 40 validation plates, average over 3 to 70 recordings:
+
+| Design | Score | Found | Found within 3 mm | Arrival-time error inside the model, 1 / 2 echoes |
+|---|---|---|---|---|
+| **Arrival-time lookup** | **0.58** | **61%** | **31%** | **1.4 / 2.1 µs** |
+| Physics maps | 0.30 | 29% | 2% | 4.9 / 8.0 µs |
+| Current design | 0.29 | 26% | 1% | 7.3 / 8.5 µs |
+| Accuracy model with travel-time attention | 0.11 | 7% | 0% | 51.9 / 36.1 µs |
+
+- **The lookup won clearly**, so the "about equally good" rule was not needed. After full training its timing error is still 1.4 / 2.1 µs.
+- **The physics maps did not help clearly:** +0.02 over the current design.
+- **The accuracy model was still learning when its time ran out.** It needs almost 4 times as long per step as the current design, and fitted into the memory limit only with fewer plates per step (16 instead of 48) and at most 400 recordings. This result doesn't show that it is a bad design.
+
+![Designs](results/plots/improve_designs.png)
+
+### Wave-speed changes
+
+**Lining up:** the program estimates one speed change per scan, using the known S0 and A0 speeds. It then changes the healthy recording to match and subtracts it. Half of the training examples also had speed changes of up to 1.2%.
+
+Map score on the 60 new plates, 35 recordings:
+
+| Speed change | none | 0.1% | 0.2% | 0.5% | 1% |
+|---|---|---|---|---|---|
+| Current | 0.49 | 0.11 | 0.07 | 0.05 | 0.05 |
+| **New** | **0.83** | **0.82** | **0.80** | **0.76** | **0.71** |
+| New: defects found | 87% | 85% | 84% | 80% | 73% |
+
+- **Both parts are needed.** Lining up alone helped the current model with small changes (0.14 to 0.41 at 0.1%, validation plates), but at 1% it only reached 0.15.
+- **It is not perfect.** At about 1%, lining up also removes about a sixth of the defect's own signal (measured on training plates).
+
+![Speed changes and imperfections](results/plots/improve_robust.png)
+
+### Imperfections of a real setup
+
+Each has its own switch, and is the same in the healthy and the new recording. **Only the 1.5 mm comes from you. I chose the other sizes; they are not measured:** thickness ±3%, wave speed ±1%, glue about 10% in strength and 0.2 µs in time per PZT, and 8-bit scope rounding.
+
+All runs started from the same model and got 3,000 extra steps. The rule was fixed before the results: keep an imperfection if it adds at least 0.01 on plates that have it and doesn't hurt normal ones.
+
+| Trained with | On plates with it | On plates with all four | On normal plates | Kept |
+|---|---|---|---|---|
+| **Thickness and wave speed** | **+0.019** | **+0.025** | +0.003 | **Yes** |
+| PZT positions | +0.004 | +0.006 | 0.000 | No |
+| Glue | +0.003 | +0.004 | +0.003 | No |
+| Scope rounding | -0.004 | -0.004 | -0.001 | No |
+| All four | - | +0.023 | -0.006 | No, not better than thickness and wave speed alone |
+
+On the 60 new plates with all four imperfections, the new version scores 0.79 (current: 0.39). With a 0.5% speed change on top it scores 0.69 (current: 0.05).
+
+![Imperfections](results/plots/improve_imperfections.png)
+
+### Which defects are still missed?
+
+60 new plates, 35 recordings:
+
+| Defects | Found: current | Found: new |
+|---|---|---|
+| Less than 25% as strong as the strongest one on the plate (only 3 defects) | 0% | **0%** |
+| 25 to 50% as strong (13 defects) | 8% | **56%** |
+| 10-20 mm wide and at most 1.25 mm deep (13 defects) | 13% | **54%** |
+| 0.5-1 mm deep (32 defects) | 25% | **66%** |
+| On plates with 3 defects (54 defects) | 31% | 81% |
+| Single defects (18 defects) | 98% | 100% |
+
+- **Weak echoes in the shadow of a stronger defect** remain the main problem.
+- **The model is a little too sure about depth.** The true depth lies inside its 90% range in 84% of the cases. The 3 current models together reach 91%. This matters for the adaptive AI, which uses that uncertainty.
+
+![Missed defects](results/plots/improve_missed.png)
+
+### Problems and how they were solved
+
+| Problem | Solution |
+|---|---|
+| My first way of lining up fitted every recording separately and also removed the defect's signal | One speed change for the whole scan, with known wave speeds |
+| After lining up, the designs still used the healthy plate's arrival times | They now use the measured speed change |
+| The current design's first small run had started without lining up | Set aside and started again. The old curve is saved as `train_small_current_stopped_not_lined_up.json`. |
+| The accuracy model ran out of GPU memory | Fewer plates per step, as described above. Precision was not lowered. |
+| Low system memory stopped one job, and others paused | Nothing was lost. My programs now give back unused memory and pause earlier. |
+
+**Tests:** all 16 new tests pass. The reconstruction AI passes 147 of its 149 tests and skips 2, as before. Three of them again pass only when run alone, because of their own small memory limit.
+
+**Skipped:** training the new version with 50 and 100 plates. It needs about 2.3 hours each, and only 1.7 of the 8 GPU hours were left. Shorter runs would not have been the frozen version.
+
+### Before you use this on the real dataset
+
+- **The artificial plates favor this design.** Their waves travel in exactly the way the lookup assumes: straight paths with known speeds. The gain may be smaller on physics-simulated plates and on real metal. The new version has not been tried on either.
+- **One training run only.** I did not repeat it with other random seeds.
+- **The adaptive AI can't use the new version yet.** The link between them must first be extended, because the new version needs the time steps too.
+- **[MOVE_TO_MAIN.md](MOVE_TO_MAIN.md) lists what must move into the main training program first.** The most important points are lining up, the arrival times, the training settings, and the same steps during evaluation. Nothing has been moved.
+
 ## Resources
+
+Tests 1 to 4:
 
 | | Used | Limit |
 |---|---|---|
@@ -362,6 +495,18 @@ To turn the maps on, use `reconstruction_ai/configs/traxis-physics-maps.json`. C
 | My peak RAM, one job | 2.2 GB | 2.5 GB |
 | Peak GPU memory | 4.6 GB | 6.5 GB |
 | Lowest free system RAM while my jobs ran | 1.6 GB | 1 GB (your later rule) |
+
+Later work 2 (all runs, also stopped ones, are in `results/improve/gpu_ledger.jsonl`):
+
+| | Used | Limit |
+|---|---|---|
+| GPU time | 6.3 hours, of which 2.5 for the full training | 8 hours |
+| My peak RAM, one job | 2.4 GB | 2.5 GB |
+| Peak GPU memory | 6.5 GB in short tests of the accuracy model, about 5.1 GB in the training runs | 6.5 GB |
+| Lowest free GPU memory | **0.2 GB, for a few seconds** | 1 GB |
+| Lowest free system RAM while my jobs ran | 1.7 GB | 1 GB |
+
+**One limit was broken:** four short memory tests of the accuracy model on 2026-12-23 (about 20 seconds each) left only about 0.2 GB of GPU memory free instead of 1 GB. Three of them ran out of memory, and my own check stopped the fourth. After that I made the batches smaller.
 
 ## Optional work
 
@@ -391,6 +536,7 @@ Skipped, with no code written, so there is no command: a summary of the reconstr
 | `plate_recordings/speeds.py`, `save.py`, `config.json`, `tests/test_speeds.py`, `results/` | Wave speeds, new dataset version | Later work 1 |
 | `traxis/lamb_exact.py` | Copied unchanged | Later work 1 |
 | `reconstruction_ai/physics.py`, `accuracy_context.py`, `data.py`, `configs/traxis-physics-maps.json` | One burst delay per frequency, scale fix, settings with physics maps on | Later work 1 |
+| `reconstruction_ai/model.py`, new `reconstruction_ai/arrivals.py` | The arrival-time lookup, as an option. The defaults are unchanged. | Later work 2 |
 
 `adaptive_ai/` was not changed. The simulator's worktree was only read.
 

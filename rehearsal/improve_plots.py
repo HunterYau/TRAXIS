@@ -62,7 +62,7 @@ def plots():
     # 3 and 4: the final test
     F = J('final'); V = [('current (3 models)', 'current (3 models)', ORANGE), ('new', 'new version', BLUE)]; f, ax = p.subplots(1, 3, figsize=(10, 3.1))
     for a, k, title, m in ((ax[0], 'score', 'Map score', 1), (ax[1], 'found_share', 'Defects found (%)', 100), (ax[2], 'centre_mm', 'Center error of found defects (mm)', 1)):
-        for n, l, c in V: r = [r for r in F['versions'][n]['results'] if r['senders'] == 'all' and r[k] is not None]; q.lines(a, [x['count'] for x in r], [m*x[k] for x in r], c, l)
+        for n, l, c in V: r = sorted((r for r in F['versions'][n]['results'] if r['senders'] == 'all' and r[k] is not None), key=lambda r: r['count']); q.lines(a, [x['count'] for x in r], [m*x[k] for x in r], c, l)
         a.set_title(title, loc='left'); a.set_xscale('log'); a.set_xticks([1, 3, 10, 35, 70], ['1', '3', '10', '35', '70']); a.minorticks_off(); a.set_xlabel('Recordings'); a.set_ylim(0)
     ax[2].axhline(3, color=SOFT, lw=1, ls='--'); ax[2].text(1, 3.15, 'target: 3 mm', color=SOFT, fontsize=8); ax[0].legend(frameon=False, loc='upper left'); q.done(f, 'improve_final', NOTE+'60 new test plates, all senders.', (0, .05, 1, 1))
     f, ax = p.subplots(1, 2, figsize=(9, 3.1), sharey=True); X = ['none', '0.1%', '0.2%', '0.5%', '1%']
@@ -73,7 +73,7 @@ def plots():
     for a, k, title, names in ((ax[0], 'strength_relative_to_strongest', 'Echo strength, compared with\nthe strongest defect on the plate', ['under\n25%', '25 to\n50%', '50 to\n75%', '75 to\n100%', 'strong-\nest']), (ax[1], 'defects_on_plate', 'Defects on the plate', ['1', '2', '3']), (ax[2], 'diameter_mm', 'Diameter (mm)', ['10-20', '20-30', '30-40']), (ax[3], 'depth_mm', 'Depth (mm)', ['0.5-1', '1-1.5', '1.5-2'])):
         for j, (n, l, c) in enumerate(V): v = [100*(r['found'] or 0) for r in M[n][k].values()]; a.bar(np.arange(len(v))+(j-.5)*.39, v, .36, color=c, label=l)
         a.set_xticks(range(len(names)), [f"{t}\n(n={r['defects']})" for t, r in zip(names, M['new'][k].values())], fontsize=8); a.set_title(title, loc='left'); a.grid(axis='x', visible=False); a.tick_params(length=0)
-    ax[0].set_ylabel('Found (%)'); ax[0].set_ylim(0, 100); ax[0].legend(frameon=False, loc='upper left', fontsize=8); q.done(f, 'improve_missed', NOTE+'60 new test plates, 35 recordings, all senders. n = number of defects.', (0, .05, 1, 1))
+    ax[0].set_ylabel('Found (%)'); ax[0].set_ylim(0, 100); f.legend(*ax[0].get_legend_handles_labels(), loc='lower right', ncol=2, frameon=False, fontsize=8.5); q.done(f, 'improve_missed', NOTE+'60 new test plates, 35 recordings, all senders. n = number of defects.', (0, .05, 1, 1))
     # 6: maps, evenly spread from the worst to the best damaged plate of the new version
     from adaptive_ai.score import combine
     from .common import CFG

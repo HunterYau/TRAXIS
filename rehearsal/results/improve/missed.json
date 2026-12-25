@@ -1,0 +1,319 @@
+{
+ "plates": "60 new ARTIFICIAL test plates, 35 recordings, all senders",
+ "versions": {
+  "current (3 models)": {
+   "all": {
+    "0 to 1": {
+     "defects": 108,
+     "found": 0.459877,
+     "within_3_mm": 0.055556
+    }
+   },
+   "strength_relative_to_strongest": {
+    "0 to 0.25": {
+     "defects": 3,
+     "found": 0.0,
+     "within_3_mm": 0.0
+    },
+    "0.25 to 0.5": {
+     "defects": 13,
+     "found": 0.076923,
+     "within_3_mm": 0.025641
+    },
+    "0.5 to 0.75": {
+     "defects": 25,
+     "found": 0.24,
+     "within_3_mm": 0.013333
+    },
+    "0.75 to 0.9999": {
+     "defects": 13,
+     "found": 0.487179,
+     "within_3_mm": 0.051282
+    },
+    "0.9999 to 1.1": {
+     "defects": 54,
+     "found": 0.67284,
+     "within_3_mm": 0.08642
+    }
+   },
+   "strength_over_noise": {
+    "0 to 1": {
+     "defects": 0,
+     "found": null,
+     "within_3_mm": null
+    },
+    "1 to 2": {
+     "defects": 3,
+     "found": 0.0,
+     "within_3_mm": 0.0
+    },
+    "2 to 4": {
+     "defects": 9,
+     "found": 0.0,
+     "within_3_mm": 0.0
+    },
+    "4 to 8": {
+     "defects": 63,
+     "found": 0.455026,
+     "within_3_mm": 0.068783
+    },
+    "8 to 1000": {
+     "defects": 33,
+     "found": 0.636364,
+     "within_3_mm": 0.050505
+    }
+   },
+   "defects_on_plate": {
+    "1 to 2": {
+     "defects": 18,
+     "found": 0.981481,
+     "within_3_mm": 0.185185
+    },
+    "2 to 3": {
+     "defects": 36,
+     "found": 0.425926,
+     "within_3_mm": 0.018519
+    },
+    "3 to 4": {
+     "defects": 54,
+     "found": 0.308642,
+     "within_3_mm": 0.037037
+    }
+   },
+   "diameter_mm": {
+    "10 to 20": {
+     "defects": 34,
+     "found": 0.294118,
+     "within_3_mm": 0.04902
+    },
+    "20 to 30": {
+     "defects": 42,
+     "found": 0.492063,
+     "within_3_mm": 0.063492
+    },
+    "30 to 40.1": {
+     "defects": 32,
+     "found": 0.59375,
+     "within_3_mm": 0.052083
+    }
+   },
+   "depth_mm": {
+    "0.5 to 1": {
+     "defects": 32,
+     "found": 0.25,
+     "within_3_mm": 0.03125
+    },
+    "1 to 1.5": {
+     "defects": 27,
+     "found": 0.45679,
+     "within_3_mm": 0.061728
+    },
+    "1.5 to 2.1": {
+     "defects": 49,
+     "found": 0.598639,
+     "within_3_mm": 0.068027
+    }
+   },
+   "distance_to_nearest_PZT_mm": {
+    "0 to 60": {
+     "defects": 18,
+     "found": 0.37037,
+     "within_3_mm": 0.018519
+    },
+    "60 to 100": {
+     "defects": 41,
+     "found": 0.544715,
+     "within_3_mm": 0.065041
+    },
+    "100 to 150": {
+     "defects": 37,
+     "found": 0.414414,
+     "within_3_mm": 0.063063
+    },
+    "150 to 400": {
+     "defects": 12,
+     "found": 0.444444,
+     "within_3_mm": 0.055556
+    }
+   }
+  },
+  "new": {
+   "all": {
+    "0 to 1": {
+     "defects": 108,
+     "found": 0.87037,
+     "within_3_mm": 0.641975
+    }
+   },
+   "strength_relative_to_strongest": {
+    "0 to 0.25": {
+     "defects": 3,
+     "found": 0.0,
+     "within_3_mm": 0.0
+    },
+    "0.25 to 0.5": {
+     "defects": 13,
+     "found": 0.564103,
+     "within_3_mm": 0.384615
+    },
+    "0.5 to 0.75": {
+     "defects": 25,
+     "found": 0.88,
+     "within_3_mm": 0.64
+    },
+    "0.75 to 0.9999": {
+     "defects": 13,
+     "found": 0.974359,
+     "within_3_mm": 0.666667
+    },
+    "0.9999 to 1.1": {
+     "defects": 54,
+     "found": 0.962963,
+     "within_3_mm": 0.734568
+    }
+   },
+   "strength_over_noise": {
+    "0 to 1": {
+     "defects": 0,
+     "found": null,
+     "within_3_mm": null
+    },
+    "1 to 2": {
+     "defects": 3,
+     "found": 0.0,
+     "within_3_mm": 0.0
+    },
+    "2 to 4": {
+     "defects": 9,
+     "found": 0.555556,
+     "within_3_mm": 0.333333
+    },
+    "4 to 8": {
+     "defects": 63,
+     "found": 0.920635,
+     "within_3_mm": 0.703704
+    },
+    "8 to 1000": {
+     "defects": 33,
+     "found": 0.939394,
+     "within_3_mm": 0.666667
+    }
+   },
+   "defects_on_plate": {
+    "1 to 2": {
+     "defects": 18,
+     "found": 1.0,
+     "within_3_mm": 0.925926
+    },
+    "2 to 3": {
+     "defects": 36,
+     "found": 0.898148,
+     "within_3_mm": 0.657407
+    },
+    "3 to 4": {
+     "defects": 54,
+     "found": 0.808642,
+     "within_3_mm": 0.537037
+    }
+   },
+   "diameter_mm": {
+    "10 to 20": {
+     "defects": 34,
+     "found": 0.77451,
+     "within_3_mm": 0.588235
+    },
+    "20 to 30": {
+     "defects": 42,
+     "found": 0.888889,
+     "within_3_mm": 0.634921
+    },
+    "30 to 40.1": {
+     "defects": 32,
+     "found": 0.947917,
+     "within_3_mm": 0.708333
+    }
+   },
+   "depth_mm": {
+    "0.5 to 1": {
+     "defects": 32,
+     "found": 0.65625,
+     "within_3_mm": 0.375
+    },
+    "1 to 1.5": {
+     "defects": 27,
+     "found": 0.938272,
+     "within_3_mm": 0.654321
+    },
+    "1.5 to 2.1": {
+     "defects": 49,
+     "found": 0.972789,
+     "within_3_mm": 0.809524
+    }
+   },
+   "distance_to_nearest_PZT_mm": {
+    "0 to 60": {
+     "defects": 18,
+     "found": 0.87037,
+     "within_3_mm": 0.537037
+    },
+    "60 to 100": {
+     "defects": 41,
+     "found": 0.886179,
+     "within_3_mm": 0.658537
+    },
+    "100 to 150": {
+     "defects": 37,
+     "found": 0.81982,
+     "within_3_mm": 0.63964
+    },
+    "150 to 400": {
+     "defects": 12,
+     "found": 0.972222,
+     "within_3_mm": 0.75
+    }
+   }
+  }
+ },
+ "new_on_its_own_training_plates": [
+  {
+   "senders": "all",
+   "count": 35,
+   "plates": 270,
+   "found_share": 0.985185,
+   "false_alarms_per_plate": 0.040741,
+   "false_alarms_healthy": 0.0,
+   "dice": 0.892517,
+   "centre_mm": 1.6596,
+   "diameter_mm": 1.592348,
+   "diameter_percent": 8.88852,
+   "depth_mm": 0.054615,
+   "score": 0.917196,
+   "smooth_score": 0.929696,
+   "loss_map_error_mm": 0.001291,
+   "all_targets_met": 0.455556,
+   "share_centre_ok": 0.87782,
+   "share_diameter_ok": 0.716165,
+   "share_depth_ok": 0.962406
+  },
+  {
+   "senders": "all",
+   "count": 70,
+   "plates": 270,
+   "found_share": 0.998148,
+   "false_alarms_per_plate": 0.007407,
+   "false_alarms_healthy": 0.0,
+   "dice": 0.919667,
+   "centre_mm": 1.27255,
+   "diameter_mm": 1.29513,
+   "diameter_percent": 7.188636,
+   "depth_mm": 0.044511,
+   "score": 0.939741,
+   "smooth_score": 0.944141,
+   "loss_map_error_mm": 0.001044,
+   "all_targets_met": 0.585185,
+   "share_centre_ok": 0.949907,
+   "share_diameter_ok": 0.795918,
+   "share_depth_ok": 0.977737
+  }
+ ]
+}
