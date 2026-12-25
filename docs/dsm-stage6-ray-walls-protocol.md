@@ -2452,3 +2452,16 @@ within 1e-5 (relative, whole record) of the stored sample signals; and no file o
 **J2.** The full run refuses to start when setup, check or test is missing, or was passed with another data folder, computer or code; `check` finds a changed byte, a missing file and too little RAM.
 **J3 (another processor, emulated here).** The same test with the arithmetic libraries limited to older processor types (OpenBLAS `Haswell`, `Sandybridge`; numpy without AVX2/FMA). Same limit 1e-5. If it fails, `test` would refuse computers of that type, and that is reported.
 **J4.** I2 (killed run, refusal, damaged files, low memory) repeated with the changed runner in the clone.
+
+### J results (2026-12-25)
+**J1: PASS.** Clone of bb799e1 from GitHub and a copy of the package, in two folders with spaces on another drive (hard disk). Setup 1 min, check 230 s (241 files, 33.4 GB), test 193 s. F123, F442, F296: bit-identical to the stored signals (limit 1e-5),
+F123 with wall and fit built there. Every file opened, listed, removed or loaded by Python was recorded in all 12 processes of setup (after the packages were in place), check and test: outside the two folders only Windows (with its virus scanner) and
+the Python 3.12 installation. No other program was started. The package download itself was not recorded. File existence checks are not recorded by this method.
+**J2: PASS.** The run refused before setup, before check and before test, and after a change of data folder, computer, packages, manifest or code. `check` found a missing file, one changed byte, and too little RAM (5.0 GB free, 5.2 needed).
+**J3: PASS.** With OpenBLAS `Sandybridge` and numpy without its AVX2 level: worst difference 9.2e-7 (F123, wall and fit rebuilt), 9.7e-11 for the two plates from stored walls and fits. `Haswell` is the type used here anyway. Processors with AVX-512 could not be emulated:
+`test` decides on the new computer.
+**Found on the way:** the healthy records were read with their node list only if the unsorted map (11.8 GB each) existed; the package leaves that file out, so the condition was changed. `check` first read all files and then found too little RAM; quick checks now come first.
+**Speed against workers** (part of a wall, this computer, 8 + 4 cores): 1 worker 108 per hour, 4: 323, 8: 410, 12: 419. Memory speed is the limit, not the number of cores.
+**J4: PASS** in the clone: killed run, low memory, damaged fit and plate, refusal. The refusal test failed at first by its own condition "stopped with plates still to do": the wall of F413 is not in the package (accepted plates only), was built first, and F413
+ended last. Refusal, stop and continuing were right. Repeated unchanged with that wall present: pass.
+**Time of the full run** (estimate from the sample and the speed measurement; other processors differ): 4 cores 10-14 h, 8 cores 8-10 h, 16 cores 5-8 h. The run has NOT been started.

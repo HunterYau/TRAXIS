@@ -5,7 +5,7 @@ Windows 10 or 11 (64 bit), CPU only. Everything is read from and written to two 
 **Before you start**
 - Install [Git](https://git-scm.com/download/win) and [Python 3.12, 64 bit](https://www.python.org/downloads/release/python-31210/) (keep "py launcher" ticked).
 - Copy the data package (`dataset-510-package`, 33 GB) from the external drive to a fast internal disk with **110 GB** free (SSD, NTFS). It also runs from the external drive if that has the space, but slower.
-- At least 5.2 GB of RAM must be free, so a computer with **8 GB** is the minimum and 16 GB is recommended.
+- RAM: at least **5.2 GB must be free**. A computer with 8 GB is usually too small; 16 GB is enough for 8 workers if other programs are closed (8.1 GB free), 16 workers need 12.5 GB free (24 GB or more).
 - Clone into a short path such as `C:\TRAXIS`. Spaces are fine.
 
 ## Commands, in this order (PowerShell)
