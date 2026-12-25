@@ -14,7 +14,7 @@ $data = "E:\TRAXIS Project Outputs\two-ai-rehearsal\large\plates"
 
 - Every command begins with `& $py -B -m reconstruction_ai.large`.
 - A command that needs the GPU does not start while another heavy GPU job runs, and pauses with "PAUSED" when memory gets low. Start it again later.
-- `limits.gpu_hours` in `settings.json` is the total for all commands together. It is 8 for the current task and **must be raised before the real run**. The time table is in step 10.
+- `limits.gpu_hours` in `settings.json` is the total for all commands together. It is 8 now, and about 1 hour is used. **The real run needs about 9 hours, so decide on a higher limit first** (see the times below).
 
 ## The commands in order
 
@@ -30,6 +30,18 @@ $data = "E:\TRAXIS Project Outputs\two-ai-rehearsal\large\plates"
 | 8 | `adaptive $data labels` | Tests on the adaptive training plates how much each next measurement would help. |
 | 9 | `adaptive $data train`, then `adaptive $data compare` | Trains the adaptive AI and compares it with random, the fixed list and the rule on the checking plates. |
 | 10 | `final-test $data` | Both AIs on the final test plates. **Works only once.** |
+
+**Expected GPU time** on this computer, when nothing else uses the GPU:
+
+| Step | Time |
+|---|---|
+| 2-3 check and split 2,000 plates | 2 minutes, no GPU |
+| 4 trial | about 3.5 hours |
+| 6 train | about 3.5 hours |
+| 7-9 adaptive AI | about 2 hours (rough estimate) |
+| 10 final test | a few minutes |
+
+Every step uses up to 2.5 GB RAM and about 5 GB GPU memory.
 
 Models and labels go to `$data-work`, small result files to `reconstruction_ai/large/results`.
 

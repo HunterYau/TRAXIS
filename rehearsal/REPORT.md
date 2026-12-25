@@ -1,6 +1,6 @@
 # Can the two TRAXIS AIs learn and work together? A rehearsal
 
-2026-12-23, extended on 2026-12-24. Everything here comes from simulations. **Whether TRAXIS can reconstruct experimental plates (real metal) is still unknown.**
+2026-12-23, extended on 2026-12-24 and 2026-12-25. Everything here comes from simulations. **Whether TRAXIS can reconstruct experimental plates (real metal) is still unknown.**
 
 Words used in this report:
 - **Physics-simulated plates:** the 5 existing TRAXIS simulations.
@@ -24,6 +24,8 @@ Words used in this report:
 **Update: the reconstruction AI was improved after these tests** ([Later work 2](#later-work-2-improving-the-reconstruction-ai)). On 60 new artificial plates it finds 87% of the defects instead of 46%, with centers 2.2 mm off instead of 9.1 mm, and it keeps working when waves run up to 1% slower or faster. Tests 1 to 4 below still describe the old version.
 
 **On the 5 physics-simulated plates the new version is better on three and worse on two** ([Later work 3](#later-work-3-the-new-version-on-physics-simulated-plates)). Echoes arrive when expected, but much of the signal is missing from the artificial plates. A little practice did not help on plates the AI had not seen.
+
+**The main program for 1,000-2,000 physics-simulated plates is ready** ([Later work 4](#later-work-4-ready-for-1000-2000-physics-simulated-plates)). Each AI needs only one long training later. So far it was tried only with short trainings on artificial plates.
 
 ## Step 0: preparation
 
@@ -484,8 +486,8 @@ On the 60 new plates with all four imperfections, the new version scores 0.79 (c
 
 - **The artificial plates favor this design.** Their waves travel in exactly the way the lookup assumes: straight paths with known speeds. The gain may be smaller on physics-simulated plates (see Later work 3) and on real metal, where it has not been tried.
 - **One training run only.** I did not repeat it with other random seeds.
-- **The adaptive AI can't use the new version yet.** The link between them must first be extended, because the new version needs the time steps too.
-- **[MOVE_TO_MAIN.md](MOVE_TO_MAIN.md) lists what must move into the main training program first.** The most important points are lining up, the arrival times, the training settings, and the same steps during evaluation. Nothing has been moved.
+- **The adaptive AI couldn't use the new version at that time.** Later work 4 adds the link.
+- **[MOVE_TO_MAIN.md](MOVE_TO_MAIN.md) lists what must move into the main training program first.** The most important points are lining up, the arrival times, the training settings, and the same steps during evaluation. All of it was moved in Later work 4.
 
 ## Later work 3: the new version on physics-simulated plates
 
@@ -557,6 +559,113 @@ Map score on the group the copy did **not** see, all recordings, 3 seeds:
 
 **Skipped:** nothing. **GPU time:** 0.5 of 10 hours. Part B (connecting the adaptive AI) has not been started.
 
+## Later work 4: ready for 1,000-2,000 physics-simulated plates
+
+**Everything is built and tested, so each AI needs only one long training later.** The new program is in [`reconstruction_ai/large`](../reconstruction_ai/large), and the commands are in its [guide](../reconstruction_ai/large/GUIDE.md). All training here used artificial plates (NOT REALISTIC) and was far too short to say how good the AIs will be. It shows only that everything runs and stays stable.
+
+### What was built and how it was checked
+
+| Item | Check | Result |
+|---|---|---|
+| 1. Main program | Same maps as the rehearsal code, 8 artificial plates, 9 sets of recordings, with and without healthy scan and speed change | Largest difference anywhere 0.007. The rehearsal code against itself, in other groupings: 0.019 (rounding). |
+| 2. Options A to E | Share of examples per effect; short training of each option | Shares as you asked. All trainings stable. |
+| 3. Lining up | Metal 0.2% and 1% slower, trigger 0.1 us late | Keeps 95-98% of the defect signal |
+| 4. Bad-reading check | 47,740 normal recordings, all kinds of broken ones | 0 wrong warnings, finds 99-100% of flat, cut-off and noisy recordings |
+| 5. Adaptive AI | Cached against normal maps; whole chain | Match. The chain ran once from the check to the final test. |
+| 6. Dataset | Your 5 plates, the simulator's 10 pilot plates, 2,000 made-up plates | All converted, checked and split |
+| 7. and 8. Trial and final commands | Part of the chain, with very short trainings | Work. A training stopped halfway continues with exactly the same examples. |
+
+### Longer training with everything on
+
+One training of 3,000 steps (14 minutes) with A, B, C, D and E switched on, on 1,398 of the 2,000 made-up plates. The scores are from 60 checking plates it did not train on. This is 1/15 of the later full training.
+
+| Step | Difficulty (E) | Loss | Normal | Real life | One broken recording | One missing PZT |
+|---|---|---|---|---|---|---|
+| 500 | 47% | 1.38 | 0.34 | 0.36 | 0.37 | 0.37 |
+| 1,000 | 85% | 1.14 | 0.44 | 0.47 | 0.50 | 0.48 |
+| 1,500 | 100% | 1.07 | 0.48 | 0.53 | 0.55 | 0.54 |
+| 2,000 | 100% | 1.01 | 0.50 | 0.53 | 0.56 | 0.57 |
+| 3,000 | 100% | 0.95 | 0.52 | 0.54 | 0.58 | 0.59 |
+
+**It is stable and still improving at the end.** Don't compare the columns: "normal" also counts the hard scans with only 3 recordings, the others only 10 and 35. With 35 recordings from all senders, it finds 70% of the defects on normal plates, 64% with real-life effects, 70% with one broken recording and 72% with one PZT missing (that case leaves out plates with too few recordings).
+
+### Lining up
+
+The old method assumed that S0 and A0 change by the same share. That is not quite right for metal that gets slower. It removed 21-45% of the defect signal at changes of 0.2% to 1%. **The new method stretches the whole recording and repairs the burst**, which is exact when all wave speeds change by the same share. In real metal they change by slightly different shares, which I could not test.
+
+| Artificial plates, 35 recordings | Defect signal kept |
+|---|---|
+| Old method | 55-79% (worst plate 28%) |
+| New method, also estimating the trigger offset | 97% (worst plate 92%) |
+
+- **Trigger offset:** estimated to within 0.02-0.03 us when it is really 0.1 us.
+- **With only one recording** the worst plate keeps about 60%, with or without the trigger estimate. One recording is not enough to separate the two effects reliably.
+- **Without lining up,** the wrong signal is 2 to 5 times as strong as the defect signal.
+
+### Bad-reading check
+
+| Kind | Found (physics-simulated, 15 plates) |
+|---|---|
+| Flat, clipped, very noisy, stops early | 100% |
+| Loose contact | 21-24% |
+| Swapped wires, wrong strength | 0% |
+
+The last three look like normal signals. Finding them would mean comparing with the healthy recording, and that could also remove real defects. Group D trains the AI for them instead. With real-life effects, 0.03% of the recordings of physics-simulated plates get a wrong warning (4 of 12,180), and 0.4% on artificial plates.
+
+### Speed with 2,000 plates
+
+| | |
+|---|---|
+| Convert a plate file of the simulator | 0.3 s |
+| Check with checksums / split | 97 s / 5 s |
+| Training step | 0.21-0.24 s, up to 0.35 s when the computer is busy |
+| Disk space | 1.6 GB for 2,000 made-up plates, about 2.2 GB if all have 8 senders |
+
+Expected times for the real run, from these measurements (this computer, alone on the GPU):
+
+| | GPU time |
+|---|---|
+| Trial, 8 trainings of 6,000 steps | about 3.5 hours |
+| Final training, 45,000 steps | about 3.5 hours |
+| Adaptive AI: prepare, labels, train, compare | about 2 hours, a rough estimate from the tiny chain |
+
+Together that is about 9 hours, more than the 8-hour limit in `settings.json`. **Decide on a higher limit before the real run.**
+
+### How I read some of your points
+
+- **3% time stretch, "slightly wrong assumed speeds":** the recordings are stretched by up to 3%. The AI is told the stretched speeds, but up to 1% wrong.
+- **Fading "from half to double":** the strength at 400 us is between half and double, growing smoothly from the start.
+- **Sensor position 0.5 us:** a time shift per PZT. A real move would change every path differently and needs new simulations.
+- **Temperature** belongs to group C, up to 1.2%.
+- **Trial:** 8 trainings are: nothing, nothing again with other random numbers, A, B, C, D, the helpful ones together, and the best with E. The second one shows what is only chance.
+- **The new version is trained from the start**, not from the rehearsal's model.
+
+### Bugs found and fixed
+
+1. The rehearsal's lining up removed part of the defect signal (above).
+2. The bad-reading check called healthy recordings "silent" when their quiet end was below one step of the oscilloscope.
+3. It also called a healthy recording "silent" because the defect's echo was still visible in the new one. Now only a healthy recording that breaks off in the middle of a wave counts.
+4. The fast calculation for the adaptive AI ignored that an early recording also improves the lining up. For the first 8 recordings it now calculates everything completely.
+5. The old commands `train.py` and `evaluate.py` would have accepted the improved design without lining up. They now stop with a pointer to the new commands.
+
+### What I noticed in the simulator's finished files (nothing was changed)
+
+- **The plate files hold no healthy signals.** They must come from the two healthy runs `thin_P1` and `thin_P2` in `E:\TRAXIS Project Outputs\dsm-thin-maps`. **Don't delete those.** Suggestion: save the healthy signals once next to the plates.
+- **New plates use a band filter ("h5b"), your older 5 plates don't.** The converter filters the healthy signals the same way and refuses to mix both kinds. The filter matches the simulator's own code, and the healthy signals agree with older healthy runs on another mesh to 0.07%.
+- **Only 9 defect shapes so far:** 20, 30 or 40 mm wide and 0.75, 1.5 or 2.0 mm deep, with centres on a 2.5 mm grid. The AI could learn these few sizes instead of measuring. Suggestion: draw diameter and depth from continuous ranges, also below 20 mm.
+- **The files' own notes** say that the blind label check failed on 4 of 10 pilot plates and that the accuracy at untested positions is not verified. The other session seems to be working on this. I would wait for that before making 1,000 plates.
+
+### Tests
+
+All tests of the new program (15), the rehearsal (45), the adaptive AI (64) and the plate saver (16) pass. Of the 149 reconstruction tests, 144 pass, 2 are skipped, and 3 pass only when run alone, because they reach their own small memory limit. That was already so before.
+
+### Skipped, and why
+
+- **No training on physics-simulated plates,** as you asked. Only converting, checking and the bad-reading check used them.
+- **The trial's decision means nothing yet.** With 120 steps per training, no group could help. It "chose" nothing, as it should.
+- **No repeat with other random numbers** for the longer training.
+- **False alarms on undamaged plates are not measured.** The dataset contains only plates with defects. 10% of the training examples are undamaged, but the checks have none. Suggestion: give the dataset a few healthy plates; the format allows it.
+
 ## Resources
 
 Tests 1 to 4:
@@ -581,6 +690,8 @@ Later work 2 (all runs, also stopped ones, are in `results/improve/gpu_ledger.js
 **One limit was broken:** four short memory tests of the accuracy model on 2026-12-23 (about 20 seconds each) left only about 0.2 GB of GPU memory free instead of 1 GB. Three of them ran out of memory, and my own check stopped the fourth. After that I made the batches smaller.
 
 Later work 3 (`results/physics/gpu_ledger.jsonl`): 0.5 of 10 GPU hours, 2.3 GB RAM, about 5.8 GB GPU memory, and at least 4.0 GB RAM and 1 GB GPU memory left free.
+
+Later work 4 (`reconstruction_ai/large/results/`, three `gpu_ledger.jsonl` files): 0.9 of 8 GPU hours, plus about 0.3 hours that are not in the ledgers (stopped runs, making most of the 2,000 made-up plates, tests). Peak 2.3 GB RAM and 4.7 GB GPU memory; at least 3.3 GB RAM was left free. The system stopped the chain once because the simulator session needed memory; it continued from the last finished step.
 
 ## Optional work
 
@@ -611,6 +722,9 @@ Skipped, with no code written, so there is no command: a summary of the reconstr
 | `traxis/lamb_exact.py` | Copied unchanged | Later work 1 |
 | `reconstruction_ai/physics.py`, `accuracy_context.py`, `data.py`, `configs/traxis-physics-maps.json` | One burst delay per frequency, scale fix, settings with physics maps on | Later work 1 |
 | `reconstruction_ai/model.py`, new `reconstruction_ai/arrivals.py` | The arrival-time lookup, as an option. The defaults are unchanged. | Later work 2 |
+| New `reconstruction_ai/large/` | The main program for the large dataset, with tests, guide and small result files | Later work 4 |
+| `reconstruction_ai/model.py`, `arrivals.py` | Mixed arrivals and dropout as options (off by default); the forward step split in two so the adaptive AI can keep parts of it | Later work 4 |
+| `reconstruction_ai/train.py` | Refuses arrival-lookup models and points to the new commands | Later work 4 |
 
 `adaptive_ai/` was not changed. The simulator's worktree was only read.
 

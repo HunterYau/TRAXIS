@@ -145,6 +145,26 @@ for s in plan show echoes lone matched practice summary tables plots; do bash re
 
 `matched` is the echo-time test that counts. `echoes` and `lone` are the two earlier methods that were too rough. Per-plate results are in `results/physics/*.csv`, and those of the 60-plate final test are in `results/improve/final_per_plate.csv`.
 
+## The main program for the large dataset (later work 4)
+
+The program and its guide are in `reconstruction_ai/large`. These are the checks on artificial plates:
+
+```bash
+export NEED_MB=4000; W="bash rehearsal/when_free.sh"; L="E:/TRAXIS Project Outputs/two-ai-rehearsal/large"; D="$L/test-datasets"
+$W unittest reconstruction_ai.large.tests.test_large
+$W rehearsal.large_checks same_maps; $W rehearsal.large_checks lineup          # against the rehearsal code; lining up
+
+# test datasets: 300 and 2,000 made-up plates, your 5 plates, the simulator's pilot plates (its files are only read)
+$W rehearsal.made_up "$D/made-up-300" --plates 300 --seed 2; $W rehearsal.made_up "$D/made-up-2000" --plates 2000 --seed 1
+$W reconstruction_ai.large convert "$D/five-plates" --manifest "E:/TRAXIS Project Outputs/two-ai-rehearsal/physics-simulated/five-plates-v2/manifest.json"
+$W reconstruction_ai.large convert "$D/pilot" --plates ../dataset-scattering-tables/outputs/dsm/dataset/pilot --tag pilot
+
+for s in examples bad link speed "speed 2000"; do $W rehearsal.large_options $s; done
+$W rehearsal.large_chain stable 240                                            # a short training per option
+bash rehearsal/large_chain.sh                                                  # the whole chain, about 12 minutes
+$W reconstruction_ai.large train "$D/made-up-2000" --on ABCDE --name long_all --folder "$L/stability" --results reconstruction_ai/large/results/stability --set training.steps=3000 training.check_every=500
+```
+
 ## File names of Test 4
 
 In the version used for the final tests, `final` and `stress` in `test4.py` used the variable `name` twice, so they saved under `adaptive AI` instead of `test4` and `stress`. The files were renamed by hand. This is fixed now: the inner variable is called `method`. Because the code changed after the freeze, `test4.py` refuses to repeat the final tests, which is intended.
