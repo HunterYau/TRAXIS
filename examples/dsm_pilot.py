@@ -69,7 +69,8 @@ def cold(name):
 def onset(y, t, frac=.02):
     """First time the burst's envelope exceeds frac of its largest value in 0-400 us, minus half the burst length."""
     from scipy.signal import hilbert
-    e = np.abs(hilbert(y, axis=-1)); return t[np.argmax(e > frac*e[..., t <= dp.T_END].max(-1, keepdims=True), axis=-1)]
+    w = np.cos(np.pi/2*np.clip((t-dp.T_END)/(t[-1]-dp.T_END), 0, 1))**2                 # signal at the record end must not wrap to t = 0 (first run failed on this)
+    e = np.abs(hilbert(y*w, N=4*len(t), axis=-1))[..., :len(t)]; return t[np.argmax(e > frac*e[..., t <= dp.T_END].max(-1, keepdims=True), axis=-1)]
 
 
 def labels():

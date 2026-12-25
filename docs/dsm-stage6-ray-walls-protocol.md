@@ -2258,3 +2258,9 @@ labelled positions; the best match must be the file's own positions. Depths: the
 2. **One hole to two holes.** The stored A -> A and B -> B walls are reused; only A -> B and B -> A are built.
 Each against a run from scratch (walls built for that case with its own limits, same method L2f) on S2 (20 mm), S1 + S3 (40 and 20 mm) and (d) - (b); 30 mm at spot Z. All bursts 100-300 kHz,
 0-400 us. **Limit 0.1 % waveform difference in every signal.** Reported: pass or fail and the time saved for each. If one fails, that case keeps the walls built from scratch. No full dataset.
+
+### G3 blind label check: first run FAILED, cause in the check; correction written before the second run (2026-12-24)
+First run (`G3_labels_first_run_failed.json`): T1's positions were the best match for every plate, so 7 of 10 plates failed, and T1-T3 matched only by accident.
+Cause: the envelope (Hilbert transform) treats the record as periodic. Signal still present at 450 us therefore appeared at t = 0 (0.5-1.0 of the peak), and the first arrival was read as 0.2 us for most pairs.
+The data are quiet there: raw samples before 20 us are <= 0.31 % of the peak. Correction: cos^2 taper from 400 us to the record end and zero padding to 4 x the length, only inside `onset`.
+Threshold (2 %), score and pass rule (best match = the file's own positions) are unchanged.
