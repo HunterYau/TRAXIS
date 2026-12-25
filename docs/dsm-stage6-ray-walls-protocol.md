@@ -2293,3 +2293,29 @@ label to true position rests on the direct simulations only (S1, S2, S1+S3, B, Z
 All signals of T2 and T3 are bit-identical with stored walls and with walls built from nothing (`G3_cold_T2.json`, `G3_cold_T3.json`); 37 instead of 581 CPU-s per plate (16 times less).
 The third run ("own order limits", difference 0.0) adds **no** evidence: the order limits do not depend on depth at 20, 30 or 40 mm (0 of 2421 entries differ), so it built the same walls again.
 Memory: a plate needs up to 2.33 GB, not the 1.55 GB assumed; the requirement is now 2.35 GB.
+
+### G3 recompute check: PASS, 10 of 10 files identical (`G3_recompute.json`)
+Each plate computed again from only the labels in its file: all 392 float32 signals identical, 15-46 CPU-s per plate. Labels and signals belong together; an error made both times would not be seen.
+
+### G3 pilot result (2026-12-24, `G3_pilot.json`)
+10 of 10 plates accepted, none rejected: all converged (3-5 bounces), finite, pre-arrival signal at most 0.34 % (limit 0.5 %), reciprocity at most 3.5 %. All 9 sizes are included.
+2042 s with 2 workers, 3934 CPU-s, lowest free RAM 3.75 GB. **The time for 4 workers could not be measured:** at 2.3 GB per plate only 2 fit beside the 3 GB reserve.
+From nothing: one recess 143-238 CPU-s, two recesses 651-937 CPU-s. With stored walls: two recesses 34-38 CPU-s.
+Failed and kept as failed: blind arrival check (4 of 10 plates), extra image test (10 of 10, no shown power).
+**The pilot shows that generation works, not that untested positions are accurate.**
+
+### G4 result: wall reuse PASSES in both kinds (judged once, 1519d94, `G4_wall_reuse.json`)
+Worst waveform difference to the run from scratch; limit 0.1 %; transmitter P1; 21 signals per case (3 receivers x 7 bursts), 49 at Z; same number of bounces everywhere.
+| Case | across diameters | one hole -> two holes | both |
+|---|---|---|---|
+| S2, 20 mm | 0.0055 % | | |
+| Z, 30 mm | 0.0074 % | | |
+| S1, 40 mm | 0 (own limits = 40 mm limits: no evidence) | | |
+| S1 + S3 | 0.0085 % | 0 | 0.0084 % |
+| (d) - (b) | 0.0156 % | 0 | 0.0155 % |
+
+The zeros of one hole -> two holes are expected: a self wall depends on its own position, order limits and radius only.
+**Time (CPU-s for walls).** One hole -> two holes: S1 + S3 needs 304 instead of 598, saves 294 (49 %) when both one-hole walls are already stored.
+Across diameters: one self wall at the 40 mm limits costs 185-206, against 112-117 (20 mm), 153 (30 mm), 181 (40 mm) with own limits. All three diameters at one position: about 196 instead of 449, saves 56 %.
+For a position used with **one** diameter it is slower: +75 % at 20 mm, +27 % at 30 mm, and the file is 76 instead of 31 or 51 MB. It pays only where a position is used with several diameters.
+Not tested: transmitters other than P1, and other positions.
