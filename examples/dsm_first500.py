@@ -1,9 +1,11 @@
 """Plan of the first 500 plates (user, 2026-12-24): 250 one-recess positions spread over one eighth of the plate, 50 repeats with another size, 100 pairs from these positions used twice.
 
-  python -m examples.dsm_first500 plan      writes the plan and its checks. Generates NO plate.
+  python -m examples.dsm_first500 plan               writes the plan and its checks. Generates NO plate.
+  python -m examples.dsm_first500 sample [workers]   28 plates of the plan for time, memory and refusals; own folder, not dataset plates
 """
 import json
 import sys
+from pathlib import Path
 
 import numpy as np
 
@@ -82,4 +84,16 @@ def write():
     X, P = plan(); c = check(X, P); dj.dump('F500_plan.json', dict(seed=SEED, note='plan only, nothing generated', checks=c, plates=P)); print(json.dumps(c, indent=1))
 
 
-if __name__ == '__main__': dict(plan=write)[sys.argv[1]]()
+BIG = Path('E:/TRAXIS Project Outputs/dataset-scattering-tables/first500')
+
+
+def sample(workers=8):
+    from examples import dsm_dataset_run as dr
+    P = json.loads((dj.RES/'F500_plan.json').read_text())['plates']; one = [p for p in P if p['kind'] == 'one']; one.sort(key=lambda p: np.hypot(p['defects'][0]['x']-40, p['defects'][0]['y']-40)-p['defects'][0]['diameter']/2); g = np.random.default_rng(7)
+    near = one[:10]; rest = [one[10+int(i)] for i in g.choice(len(one)-10, 12, replace=False)]; pairs = [p for p in P if p['kind'] == 'pair' and p['use'] == 1]; k = [pairs[int(i)]['plate'] for i in g.choice(len(pairs), 3, replace=False)]; i = {p['plate']: n for n, p in enumerate(P)}
+    A = [('near', p) for p in near]+[('random', p) for p in rest]+[('pair', P[i[n]+u]) for n in k for u in (0, 1)]; out, T = dr.run({p['plate']: p['defects'] for _, p in A}, BIG/'sample', BIG/'walls', BIG/'fits', workers=(int(workers), 3, 4))
+    R = {p['plate']: dict(group=a, defects=p['defects'], error=out[p['plate']].get('error'), cpu_s=out[p['plate']].get('cpu_s'), peak_gb=out[p['plate']].get('peak_gb'), **{x: (out[p['plate']].get('result') or {}).get(x) for x in ('accepted', 'problems', 'checks', 'bounces', 'walls')}) for a, p in A}
+    dj.dump('F500_sample.json', dict(timing=T, plates=R)); print(json.dumps(T, indent=1, default=float)); [print(n, x['group'], x['accepted'], x['error'] or x['problems'], round((x['checks'] or {}).get('pre_arrival_worst', 0)*100, 3), '%', flush=True) for n, x in R.items()]; print('sample done')
+
+
+if __name__ == '__main__': dict(plan=write, sample=sample)[sys.argv[1]]()

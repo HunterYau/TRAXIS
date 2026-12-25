@@ -2397,3 +2397,8 @@ over the limit; B is unchanged too. So late waves wrapping round are not the cau
 ### H4. Mirrored and rotated walls in the generator (registered before the run)
 The generator now stores one wall per symmetry class (first centre between P1, P2 and the plate centre) and mirrors or rotates it (`wall_class`, `wall_image`). Test: B, B_swapped, Z, Z_op4, S2, S2_mirrored, S1S3_swapped,
 S1S3_op5 against their label-test signals, whose walls were built at their own positions. **Pass:** worst difference <= 0.1 % in all 392 signals, 0-400 us, for every plate. If it fails, walls are built at every position.
+
+**H4 result: PASS** (2026-12-25, a9acf7f), 8 of 8 plates, worst 0.0033 % (S1S3_swapped), median below 0.001 % (`H4_wall_image_*.json`). The generator keeps one wall per symmetry class.
+
+### Sample of the first 500 (registered before the run; not dataset plates unless the user approves the 500)
+28 plates of `F500_plan.json`: the 10 one-recess plates whose rim is nearest to P1, 12 random other one-recess plates, 3 pairs in both uses. Measured: time per stage, memory, refused plates. No limit changes; refused plates are logged.
