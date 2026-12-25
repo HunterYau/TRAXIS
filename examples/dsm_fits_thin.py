@@ -83,6 +83,17 @@ class Tables:
                         for n, i in enumerate(e): out[i][q][:, k[:, 0], k[:, 1], k[:, 2]] = c[2*n:2*n+2]
         return out
 
+    def solve_one(self, p, Y):
+        """As solve() for patches of one position type p, already in one array per parity (2 x patches, nb, 3 r): same products, half the memory."""
+        m = len(Y[0])//2; out = [np.zeros((len(F), 2, ff.NM, 2, 3), np.complex64) for _ in range(m)]
+        for a in range(0, len(F), 50):
+            z = np.load(OUT/f'P{p}_{a//50:02d}.npz')
+            for q in range(a, min(a+50, len(F))):
+                for s in (0, 1):
+                    k = z[f'k{q}_{s}']; y = Y[s][:, q]; c = np.concatenate([y.real, y.imag])@z[f'{q}_{s}'].T; c = 1j*c[:len(y)]-c[len(y):]
+                    for i in range(m): out[i][q][:, k[:, 0], k[:, 1], k[:, 2]] = c[2*i:2*i+2]
+        return out
+
 
 # ------------------------------------------------------------------------------------------------------------ maps
 def recut(tx, block_gb=.8):

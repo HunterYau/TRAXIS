@@ -2319,3 +2319,34 @@ The zeros of one hole -> two holes are expected: a self wall depends on its own 
 Across diameters: one self wall at the 40 mm limits costs 185-206, against 112-117 (20 mm), 153 (30 mm), 181 (40 mm) with own limits. All three diameters at one position: about 196 instead of 449, saves 56 %.
 For a position used with **one** diameter it is slower: +76 % at 20 mm, +27 % at 30 mm, and the file is 76 instead of 31 or 51 MB. It pays only where a position is used with several diameters.
 Not tested: transmitters other than P1, and other positions.
+
+## H. Label tests before the dataset (user, 2026-12-24). Registered before any of these plates was generated
+**Generator used:** the final one, with walls stored at the 40 mm order limits for every recess (H0). CPU only. No full dataset.
+
+### H0. Changes to the generator (made before the tests)
+- One wall per pair of centres, at the 40 mm order limits. These limits do not depend on any table (0 differences with and without the table limits), and they cover every diameter up to 40 mm at any depth.
+  A recess above 40 mm, or one that needs higher orders, is refused.
+- Memory: the fits no longer hold their spectra twice (1.99 -> 1.29 GB); a plate with stored walls needs 1.42 GB. Both bit-identical to before (A2 fits, T6 signals). Walls are built in processes of their own: 0.46 GB each.
+- `dsm_dataset_run`: stages walls, fits, plates; 3 GB of RAM stays free at all times.
+
+### H1. Decisive test: true and wrong labels against the direct simulations
+Plates are made **from labels only** by the plate generator and read back from their files (every 54th sample). On the saved L2 signals, thinning did not change any frozen verdict (5 cases).
+- Direct runs: B from P1 and from P2 (7 receivers), S1, S2, S1+S3 and Z from P1 (3 receivers): 6 comparisons, 7 bursts, 0-400 us, frozen judging code and limits.
+- **Known beforehand:** the same method was compared with these runs before, so agreement with true labels is expected. New here: the whole generator from label to file, and the wrong labels.
+- Wrong labels, one at a time: x and y swapped; mirrored (500 - x); wrong diameter (40 -> 30, 20 -> 30, 30 -> 40; for S1+S3 only S1, otherwise the 20 mm gap is broken); wrong depth (2 -> 1.5, 0.75 -> 1.5 mm; both recesses);
+  sensors renumbered (every signal labelled P_k is taken from P_(k+1)).
+- **Pass per comparison:** the true label meets training grade (envelope <= 5 %, phase <= 0.01 periods in every counted signal), and **each** of the five wrong labels fails training grade **and** has a median envelope error at least
+  3 times that of the true label. H1 passes only if all 6 comparisons pass. The 1 % test is reported.
+- Known weakness: some signals cannot change under a wrong label. Swapping x and y leaves P1 -> P5 unchanged, and mirroring turns P1 -> P3 into P3 -> P1, which is the same by reciprocity. The median over all signals still has to move.
+- Reported without a limit: only S3's depth wrong in S1+S3.
+- S1 is 39.75 mm from P1, under the dataset limit of 40 mm. These test plates use 39.5 mm; the dataset limit stays 40 mm.
+
+### H2. Symmetry copies
+Copies: S1+S3 mirrored left-right and rotated by 90 degrees, S2 mirrored on the diagonal, Z rotated by 180 degrees, B mirrored top-bottom. Each against a plate generated at the copied position (its own walls and fits).
+**Pass:** worst waveform difference <= 0.5 % over all 392 signals, 0-400 us; copied labels equal the planned ones; all 56 pairs present once. Control: the same comparison without renumbering the sensors must differ by more than 5 %.
+Known weakness: the generator itself uses this symmetry for the healthy plate, so the copies test the walls, the labels and the numbering, not the symmetry of a real plate.
+
+### H3. The pilot's failed blind check
+The unchanged arrival check (200 kHz, 2 % onset, spread about the median offset) on the direct simulations, with the pairs these have (14 for B, 3 otherwise). Candidates: the 10 pilot position sets and the 5 true cases.
+**Rule:** if the own positions are not the best match on every one of the 6 direct runs, the check is retired as unreliable; its pilot failure stays on record. If they are, the 4 failed plates are examined further.
+The generated plates are run through the same pairs for comparison only. Limit of the control: few pairs.

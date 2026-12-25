@@ -17,13 +17,13 @@ import numpy as np
 from examples import dsm_causal_band5 as c5, dsm_dataset_json as dj, dsm_fits_quick as fq, dsm_fits_thin as ft, dsm_plate_fast as pf, dsm_plate_lean as pl, dsm_plate_run as pr, dsm_stage6 as s6, dsm_wall_lean as wl, dsm_wall_matrix as wm
 
 OUT = Path('outputs/dsm/dataset'); NODES, DROP, FMAX = 160, 3e-3, 440e3; KEEP = 54; L_MM = 500.; RPZT = 3.5; C_S0 = 5400.; PRE = 5e-3; T_END = 400e-6
-SIZES = tuple((D, d) for D in (20, 30, 40) for d in (.75, 1.5, 2.)); RIM_EDGE, RIM_PZT, RIM_RIM = 40., 40., 20.; ALL = pl.ALL
+SIZES = tuple((D, d) for D in (20, 30, 40) for d in (.75, 1.5, 2.)); RIM_EDGE, RIM_PZT, RIM_RIM = 40., 40., 20.; ALL = pl.ALL; WALL_A = .020          # all walls are stored at the 40 mm order limits
 
 
 class BadPlate(ValueError): pass
 
 
-def check_plate(D):
+def check_plate(D, rim_pzt=RIM_PZT):
     """D: [dict(x, y, diameter, depth)] in mm. Grid, sizes and distances (rim to plate edge, rim to PZT edge, rim to rim)."""
     if len(D) not in (1, 2): raise BadPlate('one or two defects')
     for q in D:
@@ -31,7 +31,7 @@ def check_plate(D):
         if (q['diameter'], q['depth']) not in SIZES: raise BadPlate(f'no table for {q["diameter"]} x {q["depth"]} mm')
         e = min(q['x'], q['y'], L_MM-q['x'], L_MM-q['y'])-a; p = min(np.hypot(q['x']-x, q['y']-y) for x, y in s6.PZT8.values())-a-RPZT
         if e < RIM_EDGE-1e-9: raise BadPlate(f'rim {e:.2f} mm from a plate edge (limit {RIM_EDGE:g})')
-        if p < RIM_PZT-1e-9: raise BadPlate(f'rim {p:.2f} mm from a PZT (limit {RIM_PZT:g})')
+        if p < rim_pzt-1e-9: raise BadPlate(f'rim {p:.2f} mm from a PZT (limit {rim_pzt:g})')
     if len(D) == 2:
         g = np.hypot(D[0]['x']-D[1]['x'], D[0]['y']-D[1]['y'])-(D[0]['diameter']+D[1]['diameter'])/2
         if g < RIM_RIM-1e-9: raise BadPlate(f'rims {g:.2f} mm apart (limit {RIM_RIM:g})')
@@ -61,28 +61,45 @@ class Bench:
 
     def __init__(self, store=None):
         from examples import dsm_assemble as da
-        self.mat = pf.Material(); self.runs = {s: da.load_run(ft.BIG/f'thin_{s}') for s in ('P1', 'P2')}; self.healthy = Healthy(self.runs); self.CW = pr.cw_table(self.mat.f, self.healthy.dt); self.store = Path(store or OUT/'walls'); self.nt = {}; self.maps = None
+        self.mat = pf.Material(); self.runs = {s: da.load_run(ft.BIG/f'thin_{s}') for s in ('P1', 'P2')}; self.healthy = Healthy(self.runs); self.CW = pr.cw_table(self.mat.f, self.healthy.dt); self.store = Path(store or OUT/'walls40'); self.maps = None
+        self.limits = wall_limits(self.mat)
 
     def order_limits(self, D):
-        """Order limits of the stored walls: the largest of the three depths, so that a stored wall depends on positions and diameters only."""
-        if D not in self.nt: self.nt[D] = pf.mask(self.mat.k, D/2e3, np.max([table(D, d)[1] for d in (.75, 1.5, 2.)], 0))[1]
-        return self.nt[D]
+        """Order limits of the stored walls: those of a 40 mm recess, without any table limit. They cover every diameter up to 40 mm at any depth (checked per plate in `wall`)."""
+        if D > 2e3*WALL_A+1e-9: raise BadPlate(f'{D} mm recess: the stored walls cover diameters up to {2e3*WALL_A:g} mm')
+        return self.limits
 
-    def fits(self, c, clock):
-        """{(m, charge): (nb, 2, NMAX+1, 2, 3)} of one position, 8 PZTs; stored, reusable for any recess there."""
+    def fits(self, c, clock, No=None):
+        """{(m, charge): (nb, 2, NMAX+1, 2, 3)} of one position, 8 PZTs; stored, reusable for any recess there. No: orders read (default all)."""
         c = ft.check_centre(c); p = OUT/f'fits/x{c[0]:g}_y{c[1]:g}.npy'; keys = [(m, q) for m in ALL for q in (False, True)]
         if not p.exists():
             if self.maps is None: self.maps = {s: ft.Map(s) for s in ('P1', 'P2')}; self.tab = ft.Tables(); self.E = {s: fq.kernels(self.runs[s], ft.F, self.maps[s].shape[1]) for s in self.maps}
-            X = []; clock('fits: set-up'); ph = ft.phase(c)
-            for m in ALL: s, j = s6.source_of(m); y = self.maps[s].patch(c, j); clock('fits: read map'); X += ft.project(self.tab, self.E[s], y, ph); del y; clock('fits: spectra')
-            C = np.stack(self.tab.solve(X)); p.parent.mkdir(parents=True, exist_ok=True); t = p.with_suffix(f'.{os.getpid()}.npy'); np.save(t, C); os.replace(t, p); clock('fits: solve')
-        C = np.load(p); clock('fits: load'); return dict(zip(keys, C))
+            Y = None; clock('fits: set-up'); ph = ft.phase(c)
+            for i, m in enumerate(ALL):                                                              # spectra go straight into the array of the solve: no second copy
+                s, j = s6.source_of(m); y = self.maps[s].patch(c, j); clock('fits: read map')
+                for l, (_, x) in enumerate(ft.project(self.tab, self.E[s], y, ph)):
+                    if Y is None: Y = [np.empty((4*len(ALL), *v.shape[1:]), v.dtype) for v in x]
+                    for e in (0, 1): Y[e][4*i+2*l:4*i+2*l+2] = x[e]
+                del x, y; clock('fits: spectra')
+            C = np.stack(self.tab.solve_one(ph, Y)); del Y; p.parent.mkdir(parents=True, exist_ok=True); t = p.with_suffix(f'.{os.getpid()}.npy'); np.save(t, C); os.replace(t, p); clock('fits: solve')
+        C = np.load(p) if No is None else np.array(np.load(p, mmap_mode='r')[:, :, :, :No]); clock('fits: load'); return dict(zip(keys, C))
 
     def wall(self, P, s, r, info):
-        a, b = P[s], P[r]; Ni, No = self.order_limits(a['diameter']), self.order_limits(b['diameter']); x, y = (np.array([q['x'], q['y']])/1e3 for q in (a, b)); kaR = max(a['diameter'], b['diameter'])/2e3
-        p = self.store/f'{wm.key(x, y, Ni, No, NODES, DROP, kaR, extra=f"L2f-{FMAX}")}.npz'; info[f'{s}-{r}'] = 'stored' if p.exists() else 'built'
-        if not p.exists(): wl.build(self.mat, x, y, Ni, No, NODES, DROP, kaR, FMAX, {}).save(p.with_name(f'{p.stem}.{os.getpid()}.npz')); os.replace(p.with_name(f'{p.stem}.{os.getpid()}.npz'), p)
+        self.order_limits(max(P[s]['diameter'], P[r]['diameter'])); x, y = ((P[q]['x'], P[q]['y']) for q in (s, r)); p = wall_path(self.store, x, y, self.limits); info[f'{s}-{r}'] = 'stored' if p.exists() else 'built'
+        if not p.exists(): build_wall(self.mat, self.limits, p, x, y)
         return wm.WallM.load(p)
+
+
+def wall_limits(mat): return pf.mask(mat.k, WALL_A, np.full(len(mat.k), pf.NM-1))[1]
+
+
+def wall_path(store, x, y, limits):
+    """File of the 40 mm wall from centre x to centre y (mm)."""
+    return Path(store)/f'{wm.key(np.array(x)/1e3, np.array(y)/1e3, limits, limits, NODES, DROP, WALL_A, extra=f"L2f-{FMAX}")}.npz'
+
+
+def build_wall(mat, limits, p, x, y):
+    t = p.with_name(f'{p.stem}.{os.getpid()}.npz'); wl.build(mat, np.array(x)/1e3, np.array(y)/1e3, limits, limits, NODES, DROP, WALL_A, FMAX, {}).save(t); os.replace(t, p)
 
 
 # ------------------------------------------------------------------------------------------------------------ checks
@@ -116,12 +133,16 @@ def reciprocity(res, f, dt, n):
 def git(*a): return subprocess.run(['git', *a], capture_output=True, text=True).stdout.strip()
 
 
-def make(bench, name, D, folder=None, save=True):
-    """One plate. Returns the log record; the file <name>.npz exists only if every check passed."""
+def make(bench, name, D, folder=None, save=True, rim_pzt=RIM_PZT):
+    """One plate. Returns the log record; the file <name>.npz exists only if every check passed. rim_pzt: other values only for the label test (S1 is 39.75 mm from P1)."""
     folder = Path(folder or OUT/'pilot'); folder.mkdir(parents=True, exist_ok=True); ck = pl.Clock(); t0 = time.time(); c0 = time.process_time(); D = [{k: float(q[k]) for k in ('x', 'y', 'diameter', 'depth')} for q in D]; D = [dict(q, diameter=int(q['diameter'])) for q in D]; rec = dict(plate=name, defects=D); info = {}
     try:
-        check_plate(D); P = {f'D{i+1}': q for i, q in enumerate(D)}; S = {}; fit = {}
-        for s, q in P.items(): T, n = table(q['diameter'], q['depth']); S[s] = dict(pos=np.array([q['x'], q['y']])/1e3, a=q['diameter']/2e3, T=T, nT=n); fit.update({(s, *k): v for k, v in bench.fits((q['x'], q['y']), ck).items()})
+        check_plate(D, rim_pzt); P = {f'D{i+1}': q for i, q in enumerate(D)}; S = {}; fit = {}
+        for s, q in P.items(): T, n = table(q['diameter'], q['depth']); S[s] = dict(pos=np.array([q['x'], q['y']])/1e3, a=q['diameter']/2e3, T=T, nT=n)
+        No = int(max(v['nT'].max() for v in S.values()))+1
+        for s, q in P.items(): fit.update({(s, *k): v for k, v in bench.fits((q['x'], q['y']), ck, No).items()})
+        for s, v in S.items():
+            if (pf.mask(bench.mat.k, v['a'], v['nT'])[1] > bench.limits).any(): raise BadPlate(f'{s}: needs orders that the stored walls do not hold')
         R1 = bench.runs['P1']; r = pl.plate(S, fit, R1['volt'], R1['ids'], bench.healthy.dt, lambda s, q, a, b: bench.wall(P, s, q, info), bench.CW, bench.mat, clock=ck, healthy=bench.healthy); bad, m = checks(D, r, bench.healthy.dt); ck('checks')
         if save and m: m.update(reciprocity(r, bench.mat.f, bench.healthy.dt, len(R1['volt']))); ck('reciprocity (report only)')
         rec.update(bounces=r['J'], change=[float(x) for x in r['change']], interaction_radius=float(r['radius']), walls=info, checks=m)
