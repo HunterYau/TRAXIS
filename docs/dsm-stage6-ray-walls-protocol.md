@@ -2288,3 +2288,8 @@ the same image misses by 276 mm (S1), 141 mm (S2) and 228-274 mm (S1+S3). It the
 `python -m examples.dsm_pilot recompute`: for each saved file read **only its labels**, compute the plate again from them with the stored walls, and compare with the saved signals.
 **Pass:** all 56 x 7 float32 signals identical, in all 10 files. This shows that labels and signals belong together; it cannot find an error that the generator makes both times. The link from
 label to true position rests on the direct simulations only (S1, S2, S1+S3, B, Z; transmitter P1, and P2 for B).
+
+### G3 stored walls against a run from nothing: PASS, identical (T2, T3; 2026-12-24)
+All signals of T2 and T3 are bit-identical with stored walls and with walls built from nothing (`G3_cold_T2.json`, `G3_cold_T3.json`); 37 instead of 581 CPU-s per plate (16 times less).
+The third run ("own order limits", difference 0.0) adds **no** evidence: the order limits do not depend on depth at 20, 30 or 40 mm (0 of 2421 entries differ), so it built the same walls again.
+Memory: a plate needs up to 2.33 GB, not the 1.55 GB assumed; the requirement is now 2.35 GB.

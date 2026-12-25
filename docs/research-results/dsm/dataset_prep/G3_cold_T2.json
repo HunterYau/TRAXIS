@@ -1,0 +1,24 @@
+{
+ "plate": "T2",
+ "walls_warm": {
+  "D1-D1": "stored",
+  "D1-D2": "stored",
+  "D2-D1": "stored",
+  "D2-D2": "stored"
+ },
+ "walls_cold": {
+  "D1-D1": "built",
+  "D1-D2": "built",
+  "D2-D1": "built",
+  "D2-D2": "built"
+ },
+ "identical": true,
+ "worst_difference": 0.0,
+ "own_limits_worst": 0.0,
+ "file_matches_labels": true,
+ "cpu_s": {
+  "warm": 37.3125,
+  "cold": 580.96875,
+  "own": 576.453125
+ }
+}

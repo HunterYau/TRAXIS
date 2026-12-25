@@ -18,7 +18,7 @@ from examples import dsm_dataset_json as dj, dsm_dataset_plate as dp, dsm_ram as
 q = lambda D, d, x, y: dict(x=x, y=y, diameter=D, depth=d); U, V = (152.5, 330.), (340., 187.5)
 PLATES = dict(A1=[q(20, .75, 80., 422.5)], A2=[q(30, 1.5, 135., 55.)], A3=[q(40, .75, 397.5, 262.5)], A4=[q(20, 1.5, 217.5, 312.5)], T1=[q(30, .75, *U), q(20, 2., *V)], T2=[q(30, 2., *U), q(20, .75, *V)],
               T3=[q(30, 1.5, *U), q(20, 1.5, *V)], T4=[q(40, 1.5, 235., 180.), q(20, 1.5, 265., 220.)], T5=[q(40, 2., 125., 205.), q(30, 2., 355., 375.)], T6=[q(40, .75, 305., 110.), q(40, 2., 115., 360.)])
-ORDER = ('T1', 'T4', 'T5', 'T6', 'A1', 'A2', 'A3', 'A4', 'T2', 'T3'); PLATE_GB = 1.55                  # T1 first: T2 and T3 use its walls
+ORDER = ('T1', 'T4', 'T5', 'T6', 'A1', 'A2', 'A3', 'A4', 'T2', 'T3'); PLATE_GB = 2.35                  # T1 first: T2 and T3 use its walls
 _B = None
 for _p in PLATES.values(): dp.check_plate(_p)
 assert {(x['diameter'], x['depth']) for p in PLATES.values() for x in p} == set(dp.SIZES)

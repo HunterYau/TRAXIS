@@ -29,7 +29,7 @@ def _build(a):
 
 def build(workers=4):
     for D, d in dp.SIZES: dp.table(D, d)
-    ram.wait(1.55, 'wall reuse'); OUT.mkdir(parents=True, exist_ok=True); w = max(1, ram.workers(1.3, int(workers))); t = time.time(); print(w, 'workers', flush=True)
+    ram.wait(1.7, 'wall reuse'); OUT.mkdir(parents=True, exist_ok=True); w = max(1, ram.workers(1.7, int(workers))); t = time.time(); print(w, 'workers', flush=True)
     with mp.get_context('spawn').Pool(w, maxtasksperchild=1) as P: R = []; [(R.append(r), print(*r, flush=True)) for r in P.imap_unordered(_build, [(p, k) for p in PAIRS for k in ('scratch', 'at40')], chunksize=1)]
     json.dump({f'{p}_{k}': dict(cpu_s=c, mb=m) for p, k, c, m in R}, open(OUT/'times.json', 'w'), indent=1); print(f'{time.time()-t:.0f} s')
 
@@ -45,7 +45,7 @@ def case_inputs(case):
 
 def judge():
     if dp.git('status', '--porcelain', '--', 'examples', 'traxis'): raise SystemExit('commit first')
-    ram.wait(1.55, 'wall reuse'); L = lambda p, k: dp.wm.WallM.load(OUT/f'{p}_{k}.npz'); tm = json.load(open(OUT/'times.json')); Y = {}; J = {}; use = {}
+    ram.wait(2.35, 'wall reuse'); L = lambda p, k: dp.wm.WallM.load(OUT/f'{p}_{k}.npz'); tm = json.load(open(OUT/'times.json')); Y = {}; J = {}; use = {}
     how = dict(scratch=lambda s, r: 'scratch', diameters=lambda s, r: 'at40')
     for c in ('S2', 'S1', 'S1S3', 'Z'):
         S, fit, volt, ids, dt, CW, mat = case_inputs(c); W = (np.arange(len(volt))+1)*dt <= dp.T_END
