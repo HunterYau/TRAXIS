@@ -161,8 +161,9 @@ $W reconstruction_ai.large convert "$D/pilot" --plates ../dataset-scattering-tab
 
 for s in examples bad gaps link speed "speed 2000"; do $W rehearsal.large_options $s; done
 $W rehearsal.large_checks kept                                               # Later work 5
-for s in left warning maps; do $W rehearsal.other_plate $s; done             # Later work 6: healthy scan of another plate
+for s in "left pilot" "left unseen" "left artificial" "needed ai" "needed ideal" "needed now" warning maps; do $W rehearsal.other_plate $s; done             # Later work 6 and 7: healthy scan of another plate
 $W reconstruction_ai.large compare-healthy "$D/made-up-2000"                   # only prints the proposal
+$W reconstruction_ai.large convert "$D/first500-sample" --plates "E:/TRAXIS Project Outputs/dataset-scattering-tables/first500/sample" --tag sample          # only read; the plates called unseen
 $W rehearsal.made_up "$D/made-up-nine-shapes" --plates 300 --seed 3 --nine-shapes
 $W rehearsal.planned_split PLAN.json "where the plan is from"
 $W rehearsal.large_chain stable 240                                            # a short training per option

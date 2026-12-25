@@ -14,7 +14,7 @@ $data = "E:\TRAXIS Project Outputs\two-ai-rehearsal\large\plates"
 
 - Every command begins with `& $py -B -m reconstruction_ai.large`.
 - A command that needs the GPU does not start while another heavy GPU job runs, and pauses with "PAUSED" when memory gets low. Start it again later.
-- `limits.gpu_hours` in `settings.json` is the total for all commands together. It is 12 now, and about 0.7 hours are counted. Everything below together needs about 11.5 hours more, so **12 is slightly too low** if you run all of it.
+- `limits.gpu_hours` in `settings.json` is the total for all commands together. It is 14 now, and about 0.9 hours are counted. Everything below together needs about 12 hours more.
 
 ## The commands in order
 
@@ -37,9 +37,9 @@ $data = "E:\TRAXIS Project Outputs\two-ai-rehearsal\large\plates"
 | Step | Time |
 |---|---|
 | 2-3 check and split 2,000 plates | 2 minutes, no GPU |
-| 3b compare-healthy | about 1.3 hours |
-| 4 trial | about 4 hours |
-| 6 train | about 3.7 hours |
+| 3b compare-healthy | about 1.4 hours |
+| 4 trial | about 4.3 hours |
+| 6 train | about 4 hours |
 | 7-9 adaptive AI | about 2.5 hours (rough estimate) |
 | 10 final test | a few minutes |
 
@@ -77,7 +77,7 @@ Models and labels go to `$data-work`, small result files to `reconstruction_ai/l
 | **Always on** | Temperature (wave speeds up to 1.2% different), trigger up to 0.1 us for the whole scan, and a random shift of about 0.02 us for every single recording, separately in both scans. In all examples and checks. Sizes: `always_on` in `settings.json` |
 | **A** Overfitting | Dropout in the arrival-time lookup, stronger weight decay |
 | **B** Mixed arrivals | The lookup also reads S0 going there and A0 coming back, and the other way round |
-| **C** Real life | Every plate has its own: time stretch up to 3% with speeds that are up to 1% wrong, fading between half and double at 400 us, sensor strength up to 20%, sensor delay, sensor position up to 1.5 mm, solder and cable by frequency. Same in both scans: the scope. Different between the scans: 0.5% sensor drift. Without C, two plates still differ by a quarter of this (`size_without_C`) |
+| **C** Real life | **All real plates share** (simulation against reality, the same in both scans): time stretch up to 3% with speeds that are up to 1% wrong, fading between half and double at 400 us, cable and scope. **Between two real plates:** PZT position +-0.2 mm in x and y, time stretch +-0.5%, strength +-20%, delay +-0.1 us, small frequency curves per PZT. Between two scans: 0.5% sensor drift. Without C everything is a quarter as large (`size_without_C`) |
 | **D** Robustness | 1-2 blocked sections of 10-40 us in 30% of the recordings, one PZT missing, one frequency missing and 1-2 broken recordings in 10% of the examples each |
 | **E** During training | Starts mostly normal and reaches full difficulty at 40% of the training; shows defect types it misses up to 3 times as often |
 
@@ -94,18 +94,22 @@ All of this is applied to the recordings before lining up and subtracting. Hidde
 
 | Mode | Meaning |
 |---|---|
-| `other plate` (normal) | The healthy scan comes from another plate with its own PZTs. The program estimates strength, delay and frequency curves of every PZT from the first 30 us of the direct arrivals, over all paths together, and lines up both scans. 15% of the examples have no healthy scan. |
+| `other plate` (normal) | The healthy scan comes from another plate with its own PZTs. The program estimates strength, delay, frequency curves and the x and y shift of every PZT, and one wave speed per plate, from the direct S0 and A0 arrivals of all paths together. 15% of the examples have no healthy scan. |
 | `none` | A model of its own that never gets a healthy scan. |
 | `same plate` | Best case for comparison only. Not possible in the experiment. |
 
 - A model only works in the mode it was trained for. Models from before this change were trained for the same plate.
-- **PZT position is the weak point.** A wrong position moves the direct wave, the echo and the edge reflections by different times. One delay per PZT can't repair that, so place the PZTs as exactly as you can.
+- **The ranges are estimates.** `C.all_real_plates`, `C.between_two_plates` and `C.stress_test` in `settings.json` hold them. The correction takes its expectations from `between_two_plates`. Change them before the first training; after that, a trained model belongs to its ranges.
+- "Between two plates" means the difference between the two plates, not the error of each one. If each plate may be 0.2 mm off, write 0.4.
+- **The stress test** (1.5 mm, 3%, two plates that share nothing) is an extra check in `compare-healthy` and `final-test`. No training and no decision uses it. The correction can't handle it, and the program warns.
+- **PZT position is the weak point.** A shifted PZT also changes the edge reflections, and those can't be corrected. So place the PZTs as exactly as you can.
+- **Positions measured by hand:** a file per plate, `{"P1": [40.1, 39.9], "P2": [250.0, 40.2]}`, in mm from the lower left corner; PZTs may be missing. `sensors.read_places` reads it, and `maps_of`, `Prepare` and the adaptive AI's `Bench` take `places=[new plate, healthy plate]`. `other_plate.measured_error_mm` says how exact the ruler is (0.05 mm). There is no command for real recordings yet, so this is only for programs.
 - With fewer than 10 recordings the correction is unreliable.
 - When a defect sits on a straight line between two PZTs, no moment before its echo exists there. The estimate therefore uses all paths and gives less weight to those that don't fit.
 
 **Warning: too much is left after subtracting**
 - The limit is measured on the training plates: 99% of their scans stay below it. It is saved with the model and appears as `warned` in the tables and as a warning in the adaptive AI.
-- It finds a healthy scan with mixed-up recordings from about 10 recordings on. It often **misses** PZTs that are numbered wrongly by one, and most problems with 3 recordings. No warning does not mean that the healthy scan fits.
+- It finds mixed-up recordings and the stress test (90-100%). It often **misses** PZTs that are numbered wrongly by one (15-45%) and differences that are twice as large as expected (5-10%). No warning does not mean that the healthy scan fits.
 
 **The report per hole** (`holes` in the result files) shows holes found, false holes per scan, and the errors of position, width and depth. It has three lines: all holes, small and shallow ones (up to 22 mm wide and up to 1 mm deep), and the others. Errors count only holes that were found. False alarms on healthy scans have their own table.
 

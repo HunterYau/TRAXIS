@@ -1,6 +1,6 @@
 {
  "folder": "E:/TRAXIS Project Outputs/two-ai-rehearsal/large",
- "limits": {"gpu_hours": 12, "threads": 1, "rss_mib": 2500, "free_ram_mib": 1536, "vram_mib": 6656, "free_vram_mib": 1024, "other_gpu_mib": 1500},
+ "limits": {"gpu_hours": 14, "threads": 1, "rss_mib": 2500, "free_ram_mib": 1536, "vram_mib": 6656, "free_vram_mib": 1024, "other_gpu_mib": 1500},
 
  "switches": {"A": false, "B": false, "C": false, "D": false, "E": false},
 
@@ -11,9 +11,11 @@
  "always_on": {"what": "in every example and every check, also when nothing is switched on. temperature: largest change of the wave speeds between the scans; trigger_us: largest shift of a whole scan; recording_timing_us: random shift (standard deviation) of every single recording, separately in both scans",
                "temperature": 0.012, "trigger_us": 0.1, "recording_timing_us": 0.02},
 
- "C": {"what": "the other real-life effects. of_each_plate: every plate has its own numbers; the healthy scan has the same ones only with mode same plate. Without C they are size_without_C times as large, never zero", "share_of_examples": 0.6,
-       "of_each_plate": {"size_without_C": 0.25, "position_mm": 1.5, "time_stretch": 0.03, "assumed_speed_error": 0.01, "fading_at_the_end": [0.5, 2.0], "sensor_strength": 0.20, "sensor_time_us": 0.5,
-                              "by_frequency_strength": 0.10, "by_frequency_delay_us": 0.2, "scope_bits": 8, "scope_room": [1.1, 2.5]},
+ "C": {"what": "the other real-life effects. A plate has the numbers of all_real_plates (the same for both scans) plus, for the tested plate, those of between_two_plates. Without C both are size_without_C times as large, never zero. All ranges are estimates: change them when real plates were measured", "share_of_examples": 0.6, "size_without_C": 0.25,
+       "all_real_plates": {"what": "simulation against reality, the same for all real plates", "time_stretch": 0.03, "assumed_speed_error": 0.01, "fading_at_the_end": [0.5, 2.0], "by_frequency_strength": 0.10, "by_frequency_delay_us": 0.2, "scope_bits": 8, "scope_room": [1.1, 2.5]},
+       "between_two_plates": {"what": "difference between two real plates of one order, glued with a jig in the same way. position_mm: x and y each. by_frequency: standard deviation per PZT; everything else: largest value, plus or minus", "position_mm": 0.2, "time_stretch": 0.005, "sensor_strength": 0.20, "sensor_delay_us": 0.1,
+                              "by_frequency_strength": 0.03, "by_frequency_delay_us": 0.03, "fading_at_the_end": [1.0, 1.0]},
+       "stress_test": {"what": "only a check, never in training: two plates that have nothing in common, each with its own numbers from these wide ranges", "position_mm": 1.5, "time_stretch": 0.03, "sensor_strength": 0.20, "sensor_delay_us": 0.5, "by_frequency_strength": 0.10, "by_frequency_delay_us": 0.2, "fading_at_the_end": [0.5, 2.0]},
        "different_between_scans": {"sensor_drift": 0.005}},
  "D": {"what": "robustness", "blocked_recordings": 0.30, "blocked_sections": [1, 2], "blocked_us": [10, 40], "missing_pzt": 0.10, "missing_frequency": 0.10,
        "broken_examples": 0.10, "broken_recordings": [1, 2]},
@@ -21,8 +23,8 @@
 
  "every_example": {"free_of_C_and_D": 0.3334, "noise": 0.02, "noise_range": [0.7, 1.4], "sensor_strength_sd": 0.05, "sensor_drift_sd": 0.005, "healthy_plates": 0.10, "hidden_healthy_scan": 0.15},
  "lining_up": {"method": "stretch", "trigger": true, "recordings": 40, "largest_change": 0.015, "largest_trigger_us": 0.3, "usual_change": 0.005, "usual_trigger_us": 0.05},
- "other_plate": {"what": "healthy scan from another plate: what is estimated and how. window_us: how much of the start of the direct arrival is used; expected: usual difference between two plates (standard deviation)", "window_us": 30, "largest_change": 0.075, "largest_delay_us": 3.0, "usual_delay_us": 1.0, "noise": 0.02,
-                 "expected": {"strength": 0.16, "by_frequency_strength": 0.14, "delay_us": 0.41, "by_frequency_delay_us": 0.28, "position_mm": 1.06}},
+ "other_plate": {"what": "healthy scan from another plate: how the PZT differences are estimated. The usual sizes come from C.between_two_plates. first_wave_us: used part of the direct S0 wave; second_wave_periods: used part of the direct A0 wave, in periods of the burst; measured_error_mm: how exactly PZT positions are measured by hand (standard deviation)",
+                 "first_wave_us": 30, "second_wave_periods": 9, "rounds": 2, "evidence": 6, "largest_change": 0.075, "largest_delay_us": 3.0, "usual_delay_us": 1.0, "noise": 0.02, "measured_error_mm": 0.05},
  "left_over": {"what": "warning when too much is left after subtracting the healthy scan: more than in this share of the scans of the training plates, made with all real-life effects", "share": 0.99, "scans": 60, "counts": [1, 3, 10, 35, 70]},
  "bad_readings": {"flat": 0.05, "silent_end": 0.05, "clipped_periods": 0.6, "noise": 0.30, "early": 0.30},
 
@@ -30,7 +32,7 @@
  "training": {"steps": 45000, "batch": 48, "recordings_per_step": 1200, "lr": 0.001, "warmup": 0.05, "weight_decay": 0.01, "fewest": 1, "most": 70,
               "senders": {"all": 0.4, "few": 0.2, "P1": 0.2, "P1P2": 0.2}, "turned_plates": true, "check_every": 1500, "checking_plates": 60, "plates_on_gpu": 400, "new_plates_per_step": 2, "seed": 0},
  "trial": {"steps": 6000, "checking_share": 0.25, "small_mm": 22, "shallow_mm": 1.0, "clearly_worse": 0.02, "useful": 0.005},
- "healthy_comparison": {"what": "three short trainings: healthy scan of another plate with correction, no healthy scan, same plate (best case)", "steps": 6000, "on": "C", "fewest_plates": 100, "seconds_per_step": {"other plate": 0.263, "none": 0.202, "same plate": 0.212}, "checking_minutes": 4},
+ "healthy_comparison": {"what": "three short trainings: healthy scan of another plate with correction, no healthy scan, same plate (best case)", "steps": 6000, "on": "C", "fewest_plates": 100, "seconds_per_step": {"other plate": 0.286, "none": 0.209, "same plate": 0.219}, "checking_minutes": 5},
  "split": {"reconstruction_training": 0.70, "reconstruction_checking": 0.07, "adaptive_training": 0.13, "adaptive_checking": 0.04, "final_test": 0.06, "same_place_mm": 2.0,
            "new_shapes": {"what": "defect shapes (diameter + depth in mm) that only the final test sees. count: how many the program picks, 0 = off; shapes: or name them, for example [[20, 1.5], [40, 2.0]]", "count": 0, "shapes": [], "within_mm": [1.0, 0.1]}},
  "healthy_scans": {"what": "scans of the simulated healthy plate, for false alarms", "checking": 50, "final_test": 50},

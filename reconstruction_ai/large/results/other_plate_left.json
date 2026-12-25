@@ -1,234 +1,646 @@
 {
- "about": "Healthy scan of ANOTHER plate: how well does the per-sensor correction work? Finished models only, nothing is trained.\n\n  python -B -m rehearsal.other_plate left     what is left after subtracting, and how much of the defect signal is kept (physics-simulated and artificial plates)\n  python -B -m rehearsal.other_plate maps     maps of two finished models that were trained for the SAME plate (artificial plates): a first impression only\n\nEvery plate has its own sensor strength, delay, frequency curves, position, time stretch and fading (\"full size\", group C) or a quarter of these differences (\"normal\", without C). Position errors are\nimitated by time shifts of the direct wave, the echo and the later waves. Other thicknesses and metals are NOT included.",
- "columns": "wrong_part: size of what is left besides the defect signal, against the defect signal. kept: share of the defect signal that survives",
- "results": [
-  {
-   "plates": "PHYSICS-SIMULATED",
+ "about": "Healthy scan of ANOTHER plate: how well does the per-sensor correction work? Finished models only, nothing is trained.\n\n  python -B -m rehearsal.other_plate left [pilot|unseen|artificial]     what is left after subtracting: all differences, each one alone, all but one, the stress test, positions measured by hand\n  python -B -m rehearsal.other_plate needed [ai|ideal|size]             how small must the leftover be to find a hole?\n  python -B -m rehearsal.other_plate warning                            how often does \"too much is left\" warn, rightly and wrongly?\n  python -B -m rehearsal.other_plate maps                               maps of two finished models that were trained for the SAME plate (artificial plates): a first impression only\n\nThe differences between the plates are those of settings.json, C: all_real_plates (shared, so they cancel), between_two_plates, stress_test. Position errors are imitated by time shifts of the direct wave, the\necho and the later waves. Other thicknesses and metals are NOT included. The correction was tuned on the plates \"pilot\"; \"unseen\" are 27 other simulated plates, copied from the simulator's sample.",
+ "columns": "against the defect signal: before (whole scan lined up), after (with the correction per PZT), after_worst_tenth, with_right_numbers (true numbers instead of estimates). kept: share of the defect signal that survives",
+ "plates": {
+  "pilot": {
+   "kind": "PHYSICS-SIMULATED",
    "number": 10,
-   "scans": 30,
-   "differences": "all differences, full size",
-   "recordings": 3,
-   "wrong_part_without_correction": 3.287059,
-   "wrong_part": 1.736748,
-   "wrong_part_worst_tenth": 3.116759,
-   "kept": 0.789399,
-   "kept_worst_tenth": 0.41137
+   "rows": [
+    {
+     "differences": "all differences",
+     "recordings": 3,
+     "scans": 30,
+     "before": 0.753054,
+     "after": 0.384965,
+     "after_worst_tenth": 0.798002,
+     "with_right_numbers": 0.250309,
+     "kept": 0.9521,
+     "after_against_healthy_signal": 0.112576
+    },
+    {
+     "differences": "all differences",
+     "recordings": 10,
+     "scans": 30,
+     "before": 0.640831,
+     "after": 0.385314,
+     "after_worst_tenth": 0.63055,
+     "with_right_numbers": 0.266501,
+     "kept": 0.944886,
+     "after_against_healthy_signal": 0.111885
+    },
+    {
+     "differences": "all differences",
+     "recordings": 35,
+     "scans": 30,
+     "before": 0.656192,
+     "after": 0.338812,
+     "after_worst_tenth": 0.559796,
+     "with_right_numbers": 0.265149,
+     "kept": 0.96499,
+     "after_against_healthy_signal": 0.10409
+    },
+    {
+     "differences": "no difference between the plates",
+     "recordings": 35,
+     "scans": 30,
+     "before": 0.179522,
+     "after": 0.194738,
+     "after_worst_tenth": 0.324787,
+     "with_right_numbers": 0.131538,
+     "kept": 0.959039,
+     "after_against_healthy_signal": 0.058564
+    },
+    {
+     "differences": "only position",
+     "recordings": 35,
+     "scans": 30,
+     "before": 0.309711,
+     "after": 0.326454,
+     "after_worst_tenth": 0.505563,
+     "with_right_numbers": 0.257698,
+     "kept": 0.968231,
+     "after_against_healthy_signal": 0.098616
+    },
+    {
+     "differences": "only time stretch",
+     "recordings": 35,
+     "scans": 30,
+     "before": 0.175253,
+     "after": 0.195314,
+     "after_worst_tenth": 0.321954,
+     "with_right_numbers": 0.131063,
+     "kept": 0.958787,
+     "after_against_healthy_signal": 0.059503
+    },
+    {
+     "differences": "only strength",
+     "recordings": 35,
+     "scans": 30,
+     "before": 0.525998,
+     "after": 0.198118,
+     "after_worst_tenth": 0.3345,
+     "with_right_numbers": 0.131538,
+     "kept": 0.958946,
+     "after_against_healthy_signal": 0.057987
+    },
+    {
+     "differences": "only delay",
+     "recordings": 35,
+     "scans": 30,
+     "before": 0.356516,
+     "after": 0.198306,
+     "after_worst_tenth": 0.330612,
+     "with_right_numbers": 0.127889,
+     "kept": 0.95984,
+     "after_against_healthy_signal": 0.059375
+    },
+    {
+     "differences": "only frequency curves",
+     "recordings": 35,
+     "scans": 30,
+     "before": 0.243708,
+     "after": 0.21419,
+     "after_worst_tenth": 0.366826,
+     "with_right_numbers": 0.141896,
+     "kept": 0.957712,
+     "after_against_healthy_signal": 0.06448
+    },
+    {
+     "differences": "all but position",
+     "recordings": 35,
+     "scans": 30,
+     "before": 0.599903,
+     "after": 0.22594,
+     "after_worst_tenth": 0.384214,
+     "with_right_numbers": 0.141826,
+     "kept": 0.953588,
+     "after_against_healthy_signal": 0.066789
+    },
+    {
+     "differences": "all but time stretch",
+     "recordings": 35,
+     "scans": 30,
+     "before": 0.656576,
+     "after": 0.3384,
+     "after_worst_tenth": 0.563151,
+     "with_right_numbers": 0.265843,
+     "kept": 0.967575,
+     "after_against_healthy_signal": 0.101577
+    },
+    {
+     "differences": "all but strength",
+     "recordings": 35,
+     "scans": 30,
+     "before": 0.467338,
+     "after": 0.338881,
+     "after_worst_tenth": 0.557061,
+     "with_right_numbers": 0.265149,
+     "kept": 0.965104,
+     "after_against_healthy_signal": 0.103879
+    },
+    {
+     "differences": "all but delay",
+     "recordings": 35,
+     "scans": 30,
+     "before": 0.60199,
+     "after": 0.33692,
+     "after_worst_tenth": 0.55409,
+     "with_right_numbers": 0.266743,
+     "kept": 0.966799,
+     "after_against_healthy_signal": 0.10187
+    },
+    {
+     "differences": "all but frequency curves",
+     "recordings": 35,
+     "scans": 30,
+     "before": 0.645182,
+     "after": 0.325522,
+     "after_worst_tenth": 0.528267,
+     "with_right_numbers": 0.256601,
+     "kept": 0.965889,
+     "after_against_healthy_signal": 0.10179
+    },
+    {
+     "differences": "all, positions measured by hand",
+     "recordings": 35,
+     "scans": 30,
+     "before": 0.656192,
+     "after": 0.342248,
+     "after_worst_tenth": 0.603695,
+     "with_right_numbers": 0.265149,
+     "kept": 0.962795,
+     "after_against_healthy_signal": 0.106088
+    },
+    {
+     "differences": "all, twice as large",
+     "recordings": 35,
+     "scans": 30,
+     "before": 1.224539,
+     "after": 0.543933,
+     "after_worst_tenth": 0.981663,
+     "with_right_numbers": 0.459756,
+     "kept": 0.957124,
+     "after_against_healthy_signal": 0.183167
+    },
+    {
+     "differences": "stress test",
+     "recordings": 10,
+     "scans": 30,
+     "before": 3.865167,
+     "after": 2.904245,
+     "after_worst_tenth": 4.814559,
+     "with_right_numbers": 2.550582,
+     "kept": 0.879741,
+     "after_against_healthy_signal": 0.890494
+    },
+    {
+     "differences": "stress test",
+     "recordings": 35,
+     "scans": 30,
+     "before": 3.723539,
+     "after": 2.759191,
+     "after_worst_tenth": 4.809305,
+     "with_right_numbers": 2.313836,
+     "kept": 0.718592,
+     "after_against_healthy_signal": 0.869793
+    }
+   ]
   },
-  {
-   "plates": "PHYSICS-SIMULATED",
-   "number": 10,
-   "scans": 30,
-   "differences": "all differences, full size",
-   "recordings": 10,
-   "wrong_part_without_correction": 3.502073,
-   "wrong_part": 1.814797,
-   "wrong_part_worst_tenth": 2.695957,
-   "kept": 0.749102,
-   "kept_worst_tenth": 0.563179
+  "unseen": {
+   "kind": "PHYSICS-SIMULATED",
+   "number": 27,
+   "rows": [
+    {
+     "differences": "all differences",
+     "recordings": 3,
+     "scans": 27,
+     "before": 0.772265,
+     "after": 0.414769,
+     "after_worst_tenth": 0.772408,
+     "with_right_numbers": 0.334735,
+     "kept": 0.940642,
+     "after_against_healthy_signal": 0.12054
+    },
+    {
+     "differences": "all differences",
+     "recordings": 10,
+     "scans": 27,
+     "before": 0.799173,
+     "after": 0.418435,
+     "after_worst_tenth": 0.634073,
+     "with_right_numbers": 0.319942,
+     "kept": 0.955323,
+     "after_against_healthy_signal": 0.120824
+    },
+    {
+     "differences": "all differences",
+     "recordings": 35,
+     "scans": 27,
+     "before": 0.729837,
+     "after": 0.353257,
+     "after_worst_tenth": 0.460197,
+     "with_right_numbers": 0.273817,
+     "kept": 0.972631,
+     "after_against_healthy_signal": 0.101937
+    },
+    {
+     "differences": "no difference between the plates",
+     "recordings": 35,
+     "scans": 27,
+     "before": 0.188043,
+     "after": 0.175437,
+     "after_worst_tenth": 0.274219,
+     "with_right_numbers": 0.155032,
+     "kept": 0.981468,
+     "after_against_healthy_signal": 0.052382
+    },
+    {
+     "differences": "only position",
+     "recordings": 35,
+     "scans": 27,
+     "before": 0.319536,
+     "after": 0.330235,
+     "after_worst_tenth": 0.473003,
+     "with_right_numbers": 0.277559,
+     "kept": 0.975683,
+     "after_against_healthy_signal": 0.096747
+    },
+    {
+     "differences": "only time stretch",
+     "recordings": 35,
+     "scans": 27,
+     "before": 0.195653,
+     "after": 0.183892,
+     "after_worst_tenth": 0.271428,
+     "with_right_numbers": 0.155881,
+     "kept": 0.982469,
+     "after_against_healthy_signal": 0.055175
+    },
+    {
+     "differences": "only strength",
+     "recordings": 35,
+     "scans": 27,
+     "before": 0.575942,
+     "after": 0.193053,
+     "after_worst_tenth": 0.274117,
+     "with_right_numbers": 0.155032,
+     "kept": 0.97782,
+     "after_against_healthy_signal": 0.058091
+    },
+    {
+     "differences": "only delay",
+     "recordings": 35,
+     "scans": 27,
+     "before": 0.365985,
+     "after": 0.1869,
+     "after_worst_tenth": 0.280659,
+     "with_right_numbers": 0.153897,
+     "kept": 0.982226,
+     "after_against_healthy_signal": 0.054356
+    },
+    {
+     "differences": "only frequency curves",
+     "recordings": 35,
+     "scans": 27,
+     "before": 0.273432,
+     "after": 0.209955,
+     "after_worst_tenth": 0.288931,
+     "with_right_numbers": 0.157927,
+     "kept": 0.980508,
+     "after_against_healthy_signal": 0.059826
+    },
+    {
+     "differences": "all but position",
+     "recordings": 35,
+     "scans": 27,
+     "before": 0.675631,
+     "after": 0.217968,
+     "after_worst_tenth": 0.30179,
+     "with_right_numbers": 0.158216,
+     "kept": 0.978453,
+     "after_against_healthy_signal": 0.064844
+    },
+    {
+     "differences": "all but time stretch",
+     "recordings": 35,
+     "scans": 27,
+     "before": 0.728737,
+     "after": 0.347746,
+     "after_worst_tenth": 0.471383,
+     "with_right_numbers": 0.277753,
+     "kept": 0.968886,
+     "after_against_healthy_signal": 0.100715
+    },
+    {
+     "differences": "all but strength",
+     "recordings": 35,
+     "scans": 27,
+     "before": 0.492114,
+     "after": 0.348646,
+     "after_worst_tenth": 0.463856,
+     "with_right_numbers": 0.273817,
+     "kept": 0.970404,
+     "after_against_healthy_signal": 0.100477
+    },
+    {
+     "differences": "all but delay",
+     "recordings": 35,
+     "scans": 27,
+     "before": 0.681682,
+     "after": 0.346512,
+     "after_worst_tenth": 0.469722,
+     "with_right_numbers": 0.282092,
+     "kept": 0.97217,
+     "after_against_healthy_signal": 0.103091
+    },
+    {
+     "differences": "all but frequency curves",
+     "recordings": 35,
+     "scans": 27,
+     "before": 0.720194,
+     "after": 0.336876,
+     "after_worst_tenth": 0.454938,
+     "with_right_numbers": 0.26962,
+     "kept": 0.973113,
+     "after_against_healthy_signal": 0.098907
+    },
+    {
+     "differences": "all, positions measured by hand",
+     "recordings": 35,
+     "scans": 27,
+     "before": 0.729837,
+     "after": 0.33662,
+     "after_worst_tenth": 0.465963,
+     "with_right_numbers": 0.273817,
+     "kept": 0.970929,
+     "after_against_healthy_signal": 0.104418
+    },
+    {
+     "differences": "all, twice as large",
+     "recordings": 35,
+     "scans": 27,
+     "before": 1.382713,
+     "after": 0.581876,
+     "after_worst_tenth": 0.803858,
+     "with_right_numbers": 0.510906,
+     "kept": 0.964539,
+     "after_against_healthy_signal": 0.178916
+    },
+    {
+     "differences": "stress test",
+     "recordings": 10,
+     "scans": 27,
+     "before": 4.283887,
+     "after": 3.278313,
+     "after_worst_tenth": 4.637658,
+     "with_right_numbers": 2.451163,
+     "kept": 0.564505,
+     "after_against_healthy_signal": 0.954844
+    },
+    {
+     "differences": "stress test",
+     "recordings": 35,
+     "scans": 27,
+     "before": 4.408899,
+     "after": 3.003914,
+     "after_worst_tenth": 4.201704,
+     "with_right_numbers": 2.555109,
+     "kept": 0.645926,
+     "after_against_healthy_signal": 0.869442
+    }
+   ]
   },
-  {
-   "plates": "PHYSICS-SIMULATED",
-   "number": 10,
-   "scans": 30,
-   "differences": "all differences, full size",
-   "recordings": 35,
-   "wrong_part_without_correction": 3.435071,
-   "wrong_part": 1.571557,
-   "wrong_part_worst_tenth": 2.577006,
-   "kept": 0.867883,
-   "kept_worst_tenth": 0.779203
-  },
-  {
-   "plates": "PHYSICS-SIMULATED",
-   "number": 10,
-   "scans": 30,
-   "differences": "all differences, normal size",
-   "recordings": 3,
-   "wrong_part_without_correction": 0.723762,
-   "wrong_part": 0.630192,
-   "wrong_part_worst_tenth": 1.145737,
-   "kept": 0.930415,
-   "kept_worst_tenth": 0.634888
-  },
-  {
-   "plates": "PHYSICS-SIMULATED",
-   "number": 10,
-   "scans": 30,
-   "differences": "all differences, normal size",
-   "recordings": 10,
-   "wrong_part_without_correction": 0.752341,
-   "wrong_part": 0.633376,
-   "wrong_part_worst_tenth": 0.858734,
-   "kept": 0.891829,
-   "kept_worst_tenth": 0.743505
-  },
-  {
-   "plates": "PHYSICS-SIMULATED",
-   "number": 10,
-   "scans": 30,
-   "differences": "all differences, normal size",
-   "recordings": 35,
-   "wrong_part_without_correction": 0.889386,
-   "wrong_part": 0.55545,
-   "wrong_part_worst_tenth": 0.682361,
-   "kept": 0.891044,
-   "kept_worst_tenth": 0.824794
-  },
-  {
-   "plates": "PHYSICS-SIMULATED",
-   "number": 10,
-   "scans": 30,
-   "differences": "only gain, full size",
-   "recordings": 35,
-   "wrong_part_without_correction": 0.662068,
-   "wrong_part": 0.357555,
-   "wrong_part_worst_tenth": 0.498184,
-   "kept": 0.931459,
-   "kept_worst_tenth": 0.873707
-  },
-  {
-   "plates": "PHYSICS-SIMULATED",
-   "number": 10,
-   "scans": 30,
-   "differences": "only delay, full size",
-   "recordings": 35,
-   "wrong_part_without_correction": 1.912824,
-   "wrong_part": 0.430532,
-   "wrong_part_worst_tenth": 0.59274,
-   "kept": 0.925928,
-   "kept_worst_tenth": 0.840119
-  },
-  {
-   "plates": "PHYSICS-SIMULATED",
-   "number": 10,
-   "scans": 30,
-   "differences": "only curve, full size",
-   "recordings": 35,
-   "wrong_part_without_correction": 1.324301,
-   "wrong_part": 0.72341,
-   "wrong_part_worst_tenth": 1.181259,
-   "kept": 0.883876,
-   "kept_worst_tenth": 0.824193
-  },
-  {
-   "plates": "PHYSICS-SIMULATED",
-   "number": 10,
-   "scans": 30,
-   "differences": "only position, full size",
-   "recordings": 35,
-   "wrong_part_without_correction": 1.548208,
-   "wrong_part": 1.425721,
-   "wrong_part_worst_tenth": 2.115562,
-   "kept": 0.917569,
-   "kept_worst_tenth": 0.831306
-  },
-  {
-   "plates": "PHYSICS-SIMULATED",
-   "number": 10,
-   "scans": 30,
-   "differences": "only stretch, full size",
-   "recordings": 35,
-   "wrong_part_without_correction": 1.818512,
-   "wrong_part": 0.457387,
-   "wrong_part_worst_tenth": 0.746559,
-   "kept": 0.926724,
-   "kept_worst_tenth": 0.882198
-  },
-  {
-   "plates": "PHYSICS-SIMULATED",
-   "number": 10,
-   "scans": 30,
-   "differences": "only fade, full size",
-   "recordings": 35,
-   "wrong_part_without_correction": 0.936287,
-   "wrong_part": 0.323159,
-   "wrong_part_worst_tenth": 0.421716,
-   "kept": 0.930178,
-   "kept_worst_tenth": 0.870737
-  },
-  {
-   "plates": "PHYSICS-SIMULATED",
-   "number": 10,
-   "scans": 30,
-   "differences": "all but position, full size",
-   "recordings": 35,
-   "wrong_part_without_correction": 3.431051,
-   "wrong_part": 0.878875,
-   "wrong_part_worst_tenth": 1.326955,
-   "kept": 0.877376,
-   "kept_worst_tenth": 0.807982
-  },
-  {
-   "plates": "ARTIFICIAL - NOT REALISTIC",
+  "artificial": {
+   "kind": "ARTIFICIAL - NOT REALISTIC",
    "number": 20,
-   "scans": 20,
-   "differences": "all differences, full size",
-   "recordings": 3,
-   "wrong_part_without_correction": 4.676892,
-   "wrong_part": 2.539523,
-   "wrong_part_worst_tenth": 5.440242,
-   "kept": 0.932434,
-   "kept_worst_tenth": 0.039073
-  },
-  {
-   "plates": "ARTIFICIAL - NOT REALISTIC",
-   "number": 20,
-   "scans": 20,
-   "differences": "all differences, full size",
-   "recordings": 10,
-   "wrong_part_without_correction": 4.496877,
-   "wrong_part": 2.135421,
-   "wrong_part_worst_tenth": 4.310776,
-   "kept": 0.89326,
-   "kept_worst_tenth": 0.140454
-  },
-  {
-   "plates": "ARTIFICIAL - NOT REALISTIC",
-   "number": 20,
-   "scans": 20,
-   "differences": "all differences, full size",
-   "recordings": 35,
-   "wrong_part_without_correction": 4.010595,
-   "wrong_part": 2.327152,
-   "wrong_part_worst_tenth": 3.166853,
-   "kept": 0.822924,
-   "kept_worst_tenth": 0.569045
-  },
-  {
-   "plates": "ARTIFICIAL - NOT REALISTIC",
-   "number": 20,
-   "scans": 20,
-   "differences": "all differences, normal size",
-   "recordings": 3,
-   "wrong_part_without_correction": 1.200175,
-   "wrong_part": 0.836146,
-   "wrong_part_worst_tenth": 1.380566,
-   "kept": 0.85629,
-   "kept_worst_tenth": 0.526964
-  },
-  {
-   "plates": "ARTIFICIAL - NOT REALISTIC",
-   "number": 20,
-   "scans": 20,
-   "differences": "all differences, normal size",
-   "recordings": 10,
-   "wrong_part_without_correction": 1.113323,
-   "wrong_part": 0.682029,
-   "wrong_part_worst_tenth": 1.420537,
-   "kept": 0.892679,
-   "kept_worst_tenth": 0.663375
-  },
-  {
-   "plates": "ARTIFICIAL - NOT REALISTIC",
-   "number": 20,
-   "scans": 20,
-   "differences": "all differences, normal size",
-   "recordings": 35,
-   "wrong_part_without_correction": 1.136413,
-   "wrong_part": 0.681276,
-   "wrong_part_worst_tenth": 0.982497,
-   "kept": 0.890354,
-   "kept_worst_tenth": 0.80989
+   "rows": [
+    {
+     "differences": "all differences",
+     "recordings": 3,
+     "scans": 20,
+     "before": 1.103353,
+     "after": 0.441047,
+     "after_worst_tenth": 0.699836,
+     "with_right_numbers": 0.33985,
+     "kept": 0.965208,
+     "after_against_healthy_signal": 0.087655
+    },
+    {
+     "differences": "all differences",
+     "recordings": 10,
+     "scans": 20,
+     "before": 0.981385,
+     "after": 0.359266,
+     "after_worst_tenth": 0.511605,
+     "with_right_numbers": 0.319758,
+     "kept": 0.983592,
+     "after_against_healthy_signal": 0.082395
+    },
+    {
+     "differences": "all differences",
+     "recordings": 35,
+     "scans": 20,
+     "before": 0.946175,
+     "after": 0.353964,
+     "after_worst_tenth": 0.539332,
+     "with_right_numbers": 0.321602,
+     "kept": 0.978925,
+     "after_against_healthy_signal": 0.089807
+    },
+    {
+     "differences": "no difference between the plates",
+     "recordings": 35,
+     "scans": 20,
+     "before": 0.205403,
+     "after": 0.165077,
+     "after_worst_tenth": 0.275606,
+     "with_right_numbers": 0.151004,
+     "kept": 0.97762,
+     "after_against_healthy_signal": 0.041992
+    },
+    {
+     "differences": "only position",
+     "recordings": 35,
+     "scans": 20,
+     "before": 0.372251,
+     "after": 0.341208,
+     "after_worst_tenth": 0.51857,
+     "with_right_numbers": 0.302321,
+     "kept": 0.981261,
+     "after_against_healthy_signal": 0.086943
+    },
+    {
+     "differences": "only time stretch",
+     "recordings": 35,
+     "scans": 20,
+     "before": 0.210815,
+     "after": 0.175141,
+     "after_worst_tenth": 0.273717,
+     "with_right_numbers": 0.160902,
+     "kept": 0.977538,
+     "after_against_healthy_signal": 0.044076
+    },
+    {
+     "differences": "only strength",
+     "recordings": 35,
+     "scans": 20,
+     "before": 0.683059,
+     "after": 0.160149,
+     "after_worst_tenth": 0.290746,
+     "with_right_numbers": 0.151004,
+     "kept": 0.976692,
+     "after_against_healthy_signal": 0.042445
+    },
+    {
+     "differences": "only delay",
+     "recordings": 35,
+     "scans": 20,
+     "before": 0.442617,
+     "after": 0.172119,
+     "after_worst_tenth": 0.281481,
+     "with_right_numbers": 0.151475,
+     "kept": 0.977322,
+     "after_against_healthy_signal": 0.04462
+    },
+    {
+     "differences": "only frequency curves",
+     "recordings": 35,
+     "scans": 20,
+     "before": 0.285168,
+     "after": 0.180121,
+     "after_worst_tenth": 0.292319,
+     "with_right_numbers": 0.160562,
+     "kept": 0.975439,
+     "after_against_healthy_signal": 0.046697
+    },
+    {
+     "differences": "all but position",
+     "recordings": 35,
+     "scans": 20,
+     "before": 0.869089,
+     "after": 0.195158,
+     "after_worst_tenth": 0.30558,
+     "with_right_numbers": 0.167702,
+     "kept": 0.973861,
+     "after_against_healthy_signal": 0.051269
+    },
+    {
+     "differences": "all but time stretch",
+     "recordings": 35,
+     "scans": 20,
+     "before": 0.945548,
+     "after": 0.349055,
+     "after_worst_tenth": 0.534013,
+     "with_right_numbers": 0.309867,
+     "kept": 0.979458,
+     "after_against_healthy_signal": 0.090803
+    },
+    {
+     "differences": "all but strength",
+     "recordings": 35,
+     "scans": 20,
+     "before": 0.54215,
+     "after": 0.353757,
+     "after_worst_tenth": 0.534936,
+     "with_right_numbers": 0.321602,
+     "kept": 0.977869,
+     "after_against_healthy_signal": 0.089572
+    },
+    {
+     "differences": "all but delay",
+     "recordings": 35,
+     "scans": 20,
+     "before": 0.819751,
+     "after": 0.353955,
+     "after_worst_tenth": 0.540121,
+     "with_right_numbers": 0.322391,
+     "kept": 0.978464,
+     "after_against_healthy_signal": 0.087581
+    },
+    {
+     "differences": "all but frequency curves",
+     "recordings": 35,
+     "scans": 20,
+     "before": 0.874819,
+     "after": 0.341732,
+     "after_worst_tenth": 0.52555,
+     "with_right_numbers": 0.313653,
+     "kept": 0.978804,
+     "after_against_healthy_signal": 0.087511
+    },
+    {
+     "differences": "all, positions measured by hand",
+     "recordings": 35,
+     "scans": 20,
+     "before": 0.946175,
+     "after": 0.346081,
+     "after_worst_tenth": 0.545225,
+     "with_right_numbers": 0.321602,
+     "kept": 0.975756,
+     "after_against_healthy_signal": 0.08808
+    },
+    {
+     "differences": "all, twice as large",
+     "recordings": 35,
+     "scans": 20,
+     "before": 1.767607,
+     "after": 0.619458,
+     "after_worst_tenth": 1.015169,
+     "with_right_numbers": 0.562639,
+     "kept": 0.960287,
+     "after_against_healthy_signal": 0.150782
+    },
+    {
+     "differences": "stress test",
+     "recordings": 10,
+     "scans": 20,
+     "before": 4.77198,
+     "after": 3.725392,
+     "after_worst_tenth": 5.54999,
+     "with_right_numbers": 2.097519,
+     "kept": 0.642105,
+     "after_against_healthy_signal": 0.849149
+    },
+    {
+     "differences": "stress test",
+     "recordings": 35,
+     "scans": 20,
+     "before": 4.47617,
+     "after": 3.148685,
+     "after_worst_tenth": 4.793313,
+     "with_right_numbers": 2.287069,
+     "kept": 0.737331,
+     "after_against_healthy_signal": 0.851374
+    }
+   ]
   }
- ]
+ },
+ "ranges": {
+  "between_two_plates": {
+   "what": "difference between two real plates of one order, glued with a jig in the same way. position_mm: x and y each. by_frequency: standard deviation per PZT; everything else: largest value, plus or minus",
+   "position_mm": 0.2,
+   "time_stretch": 0.005,
+   "sensor_strength": 0.2,
+   "sensor_delay_us": 0.1,
+   "by_frequency_strength": 0.03,
+   "by_frequency_delay_us": 0.03,
+   "fading_at_the_end": [
+    1.0,
+    1.0
+   ]
+  },
+  "stress_test": {
+   "what": "only a check, never in training: two plates that have nothing in common, each with its own numbers from these wide ranges",
+   "position_mm": 1.5,
+   "time_stretch": 0.03,
+   "sensor_strength": 0.2,
+   "sensor_delay_us": 0.5,
+   "by_frequency_strength": 0.1,
+   "by_frequency_delay_us": 0.2,
+   "fading_at_the_end": [
+    0.5,
+    2.0
+   ]
+  }
+ }
 }

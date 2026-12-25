@@ -73,9 +73,11 @@ class Link:
 
 
 class Bench:
-    """Recordings of some plates (one noise version). healthy False: these scans have no healthy recordings."""
+    """Recordings of some plates (one noise version). healthy False: these scans have no healthy recordings. places: PZT positions measured by hand on the new and the healthy plate, each
+    [plates, 8, 2] mm or None."""
 
-    def __init__(self, link, pool, plates, draw=0, healthy=True, case='normal'):
+    def __init__(self, link, pool, plates, draw=0, healthy=True, case='normal', places=None):
+        self.places = places
         fx = Effects(link.settings, pool.unit); check = Check(link.settings['bad_readings'], pool.usual_rms); healthy = healthy and link.prep.mode != 'none'; self.link = link; self.healthy = healthy; self.ids = [pool.ids[i] for i in plates]; self.defects = [pool.defects[i] for i in plates]; R = []
         for i in plates: raw, base, have, x, *_ = fixed_scan(pool, i, fx, case, draw); g, ph = fx.assumed(link.prep, pool.group[i:i+1], pool.phase[i:i+1], x, None if healthy else torch.zeros(1, dtype=torch.bool, device=pool.d)); R.append((raw, base, have, g[0], ph[0], check(raw, base if healthy else None, torch.arange(280, device=pool.d))))
         self.raw, self.base, self.have, self.group, self.phase, self.reason = (torch.stack(v) for v in zip(*R))
@@ -91,7 +93,7 @@ class Scans:
     def inputs(self, rows, sets, given=None):
         """Model inputs of some scans with these sets of recordings."""
         t, k = self.t, self.t.link; m = max(1, max(map(len, sets))); o = torch.tensor([list(s)+[0]*(m-len(s)) for s in sets], device=k.d); mask = torch.arange(m, device=k.d)[None] < torch.tensor([len(s) for s in sets], device=k.d)[:, None]; at = self.at[rows]; b = len(rows)
-        return o, mask, k.prep(t.raw[at[:, None], o], t.base[at[:, None], o], o, mask, t.group[at], t.phase[at], torch.full((b,), t.healthy, device=k.d), given=given)
+        return o, mask, k.prep(t.raw[at[:, None], o], t.base[at[:, None], o], o, mask, t.group[at], t.phase[at], torch.full((b,), t.healthy, device=k.d), given=given, places=None if t.places is None else [None if p is None else p.to(k.d)[at] for p in t.places])
 
     def numbers(self, i): return {k: v[i:i+1] for k, v in self.line.items()}          # lining-up numbers of scan i
 

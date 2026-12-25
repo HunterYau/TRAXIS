@@ -34,24 +34,32 @@ def turn(maps, k, flip): m = torch.rot90(maps, k, (-2, -1)); return m.flip(-1) i
 
 # ---------------------------------------------------------------- always on: temperature, trigger, timing; C: other real-life effects
 class Effects:
-    """Every plate has its own PZTs, glue, position errors, wave speeds and fading. x['new'] are the numbers of the plate that is tested, x['old'] those of the plate of the healthy scan: another
-    plate with its own numbers, or with mode "same plate" the same one. The new recordings don't depend on the mode, so the modes can be compared on exactly the same scans."""
+    """Two kinds of difference. What all real plates share (simulation against reality) is the same in both scans. What differs between two real plates is added to the tested plate: x['new'] are the
+    numbers of the tested plate, x['old'] those of the plate of the healthy scan (mode "same plate": the same ones). The new recordings don't depend on the mode, so the modes can be compared on
+    exactly the same scans. Stress test: two plates that share nothing, with wide ranges."""
 
     def __init__(self, settings, unit, device='cuda'):
         self.every = settings['every_example']; self.c = settings['C']; self.always = settings['always_on']; self.same = settings['healthy_scan']['mode'] == 'same plate'; self.d = device; self.unit = unit; self.freq, self.tx, self.rx = (torch.tensor(v, device=device) for v in (FREQ, OPT.tx, OPT.rx)); f = torch.fft.rfftfreq(T, DT, device=device); b = ((f > 40e3) & (f < 450e3)).float(); self.band = b/(b.sum()/len(f)).sqrt(); self.moved = Moved(device); self.mid = MID.to(device)
 
     def noise(self, shape, gen): return torch.fft.irfft(torch.fft.rfft(torch.randn(*shape, T, device=self.d, generator=gen))*self.band, T)
 
-    def plate(self, b, gen, on, size):
-        """Numbers of b plates. on [b]: group C, full size; otherwise size [b] times as large (0 = a perfect plate)."""
-        d, s = self.d, self.c['of_each_plate']; U = lambda *n: 2*torch.rand(b, *n, device=d, generator=gen)-1; N = lambda *n: torch.randn(b, *n, device=d, generator=gen); low, high = map(math.log, s['fading_at_the_end']); k = lambda v: v*size.reshape(-1, *[1]*(v.dim()-1)); w = on[:, None, None]; turn = torch.rand(b, 8, device=d, generator=gen)*2*math.pi; far = torch.rand(b, 8, device=d, generator=gen).sqrt()*s['position_mm']
-        return dict(gain=1+torch.where(w, U(8, 2)*s['sensor_strength'], N(8, 2)*self.every['sensor_strength_sd']), stretch=k(U()*s['time_stretch']), speed_error=k(U()*s['assumed_speed_error']), fade=k(low+(high-low)*torch.rand(b, device=d, generator=gen)), delay=k(U(8)*s['sensor_time_us']*1e-6), position=k(torch.stack([turn.cos()*far, turn.sin()*far], 2)),
-                    curve=k(N(9, len(KNOTS), 2)*torch.tensor([s['by_frequency_strength'], s['by_frequency_delay_us']*1e-6], device=d)))
+    def numbers(self, s, b, gen, on, size):
+        """Numbers of b plates from the ranges s. on [b]: group C, full size; otherwise size [b] times as large (0 = no difference)."""
+        d = self.d; get = lambda k: s.get(k, 0.); U = lambda *n: 2*torch.rand(b, *n, device=d, generator=gen)-1; N = lambda *n: torch.randn(b, *n, device=d, generator=gen); low, high = map(math.log, s['fading_at_the_end']); k = lambda v: v*size.reshape(-1, *[1]*(v.dim()-1)); w = on[:, None, None]
+        return dict(gain=1+torch.where(w, U(8, 2)*get('sensor_strength'), N(8, 2)*self.every['sensor_strength_sd']*('sensor_strength' in s)), stretch=k(U()*s['time_stretch']), fade=k(low+(high-low)*torch.rand(b, device=d, generator=gen)), delay=k(U(8)*get('sensor_delay_us')*1e-6), position=k(U(8, 2)*get('position_mm')),
+                    curve=k(N(9, len(KNOTS), 2)*torch.tensor([s['by_frequency_strength'], s['by_frequency_delay_us']*1e-6], device=d)))          # 0-7: PZTs, 8: cable and scope
 
-    def draw(self, pool, who, gen, on=None, always=True):
+    def two_plates(self, b, gen, on, size, stress=False):
+        """-> numbers of the tested plate and of the plate of the healthy scan."""
+        c = self.c
+        if stress: a, z = (self.numbers(c['stress_test'], b, gen, on, size) for _ in range(2)); return a, a if self.same else z
+        z, a = self.numbers(c['all_real_plates'], b, gen, on, size), self.numbers(c['between_two_plates'], b, gen, on, size); own = torch.ones(9, device=self.d); own[8] = 0; z['curve'] = z['curve']*(1-own)[None, :, None, None]; a['curve'] = a['curve']*own[None, :, None, None]          # cable and scope belong to all plates, solder to each PZT
+        a = dict(gain=z['gain']*a['gain'], stretch=(1+z['stretch'])*(1+a['stretch'])-1, **{k: z[k]+a[k] for k in ('fade', 'delay', 'position', 'curve')}); return a, a if self.same else z
+
+    def draw(self, pool, who, gen, on=None, always=True, stress=False):
         """Random numbers for scans of the plates `who` [b] in the pool. on [b]: which of them get group C at full size. always False: a perfect measurement with only noise and small sensor differences."""
-        b = len(who); d, e, s, a = self.d, self.every, self.c['of_each_plate'], self.always; on = torch.zeros(b, dtype=torch.bool, device=d) if on is None else on; U = lambda *n: 2*torch.rand(b, *n, device=d, generator=gen)-1; lo, hi = e['noise_range']; size = torch.where(on, 1., s['size_without_C']*float(always))
-        new, other = self.plate(b, gen, on, size), self.plate(b, gen, on, size); x = dict(on=on, new=new, old=new if self.same else other, group=pool.group[who], spots=pool.spots[who], moved=bool(always)); x['level'] = lo+(hi-lo)*torch.rand(b, device=d, generator=gen); x['drift'] = 1+torch.randn(b, 8, 2, device=d, generator=gen)*torch.where(on[:, None, None], self.c['different_between_scans']['sensor_drift'], e['sensor_drift_sd'])
+        b = len(who); d, e, s, a = self.d, self.every, self.c['all_real_plates'], self.always; on = torch.zeros(b, dtype=torch.bool, device=d) if on is None else on; U = lambda *n: 2*torch.rand(b, *n, device=d, generator=gen)-1; lo, hi = e['noise_range']; size = torch.where(on, 1., self.c['size_without_C']*float(always))
+        new, old = self.two_plates(b, gen, on, size, stress); x = dict(on=on, new=new, old=old, speed_error=size*U()*s['assumed_speed_error'], group=pool.group[who], phase=pool.phase[who], spots=pool.spots[who], moved=bool(always)); x['level'] = lo+(hi-lo)*torch.rand(b, device=d, generator=gen); x['drift'] = 1+torch.randn(b, 8, 2, device=d, generator=gen)*torch.where(on[:, None, None], self.c['different_between_scans']['sensor_drift'], e['sensor_drift_sd'])
         hot = torch.exp(math.log(5e-4)+(math.log(a['temperature'])-math.log(5e-4))*torch.rand(b, device=d, generator=gen)) if a['temperature'] > 5e-4 else torch.zeros(b, device=d)
         x.update({k: v*float(always) for k, v in dict(warmer=torch.sign(U())*hot, late=U()*a['trigger_us']*1e-6, timing=torch.full((b,), a['recording_timing_us']*1e-6, device=d)).items()}); lo, hi = s['scope_room']; x['room'] = lo+(hi-lo)*torch.rand(b, device=d, generator=gen); x['slower'] = x['warmer'] if self.same else (1+new['stretch'])*(1+x['warmer'])/(1+x['old']['stretch'])-1; return x
 
@@ -65,16 +73,16 @@ class Effects:
         """Clean healthy signal H and defect part D [R, N >= T] in units of `unit`, recording number [R], scan [R] -> new and healthy recording in volts [R, T]."""
         tx, rx, f = self.tx[option], self.rx[option], self.freq[option]; a, b = x['new'], x['old']; new = (H+D)[:, :T]; old = H[:, :T]; on = x['on'][own]; own_shift = torch.randn(len(option), 2, device=self.d, generator=gen)*x['timing'][own][:, None]
         if x['moved']:
-            at = lambda p, spots=None: self.moved(p['position'], own, option, tx, rx, f, self.mid[f][:, None], x['group'][own], spots); e = x['warmer'][own]; s = a['stretch'][own]; late = (x['late'][own]+own_shift[:, 0])[:, None]; go = lambda y, shift: stretch(y, f, s+e*(1+s), late+shift, T); direct = at(a)
-            new = self.through(go(H, direct)+go(D, at(a, x['spots'][own])), a, own, tx, rx); old = self.through(stretch(H, f, b['stretch'][own], own_shift[:, 1:]+(direct if b is a else at(b)), T), b, own, tx, rx)
+            at = lambda p, spots=None: self.moved(p['position'], own, option, tx, rx, f, self.mid[f][:, None], x['group'][own], x['phase'][own], spots); e = x['warmer'][own]; s = a['stretch'][own]; late = (x['late'][own]+own_shift[:, 0])[:, None]; go = lambda y, shift: stretch(y, f, s+e*(1+s), late+shift[0], T, late+shift[1]); direct = at(a)
+            new = self.through(go(H, direct)+go(D, at(a, x['spots'][own])), a, own, tx, rx); there = direct if b is a else at(b); old = self.through(stretch(H, f, b['stretch'][own], own_shift[:, 1:]+there[0], T, own_shift[:, 1:]+there[1]), b, own, tx, rx)
         n = self.noise((len(option), 2), gen)*(self.every['noise']*x['level'][own])[:, None, None]; g = lambda p: p['gain'][own, tx, 0]*p['gain'][own, rx, 1]; h = x['drift'][own, tx, 0]*x['drift'][own, rx, 1]; raw, base = g(a)[:, None]*new+n[:, 0], (g(b)*h)[:, None]*old+n[:, 1]
-        bits = self.c['of_each_plate']['scope_bits']
+        bits = self.c['all_real_plates']['scope_bits']
         if on.any() and bits: k = 2**(bits-1); step = lambda y: y.abs().amax(1, keepdim=True)*x['room'][own][:, None]/k; p = step(raw); q = p if self.same else step(base); raw, base = (torch.where(on[:, None], (y/z).round().clamp(-k, k-1)*z, y) for y, z in ((raw, p), (base, q)))
         u = self.unit[f][:, None]; return raw*u, base*u
 
     def assumed(self, prep, group, phase, x, has=None):
         """The speeds the AI is told: right for the plate of the healthy scan (without one: for the tested plate), except for a small error."""
-        old = x['old']['stretch']; known = old if has is None else torch.where(has, old, x['new']['stretch']); e = known+x['new']['speed_error']; g = prep.warmer(group, e); return g, phase*(g/group)
+        old = x['old']['stretch']; known = old if has is None else torch.where(has, old, x['new']['stretch']); e = known+x['speed_error']; g = prep.warmer(group, e); return g, phase*(g/group)
 
     # ---------------------------------------------------------------- D: broken recordings
     def broken(self, y, kind, gen):
@@ -122,13 +130,13 @@ class Batches:
 
 
 # ---------------------------------------------------------------- always the same recordings, for checks
-CASES = ('normal', 'real life', 'one broken recording', 'one missing PZT')
+CASES = ('normal', 'real life', 'one broken recording', 'one missing PZT'); STRESS = 'stress test'            # the stress test is only a check, never in training or in a decision
 
 
 def fixed_scan(pool, i, fx, case='normal', draw=0):
     """All 280 recordings of plate i in volts: the same numbers every time for the same plate, draw and case. 'noise only': without temperature, trigger and timing.
     -> raw, base, available [280], sizes, random numbers"""
-    gen = torch.Generator(pool.d).manual_seed(seed_of('fixed recordings', pool.ids[i], draw)); o = torch.arange(280, device=pool.d); w = torch.full((280,), i, device=pool.d); x = fx.draw(pool, w[:1], gen, torch.full((1,), case == 'real life', device=pool.d), case != 'noise only'); raw, base = fx.record(pool.healthy(w, o), pool.change(w, o), o, 0*o, x, gen); have = pool.available[i].clone(); rng = np.random.default_rng(seed_of('fixed trouble', pool.ids[i], draw))
+    gen = torch.Generator(pool.d).manual_seed(seed_of('fixed recordings', pool.ids[i], draw)); o = torch.arange(280, device=pool.d); w = torch.full((280,), i, device=pool.d); x = fx.draw(pool, w[:1], gen, torch.full((1,), case in ('real life', STRESS), device=pool.d), case != 'noise only', case == STRESS); raw, base = fx.record(pool.healthy(w, o), pool.change(w, o), o, 0*o, x, gen); have = pool.available[i].clone(); rng = np.random.default_rng(seed_of('fixed trouble', pool.ids[i], draw))
     if case == 'one missing PZT':                              # never the only sender
         tx = [k for k in range(8) if not (have & (fx.tx != k) & (fx.rx != k)).any()]; z = int(rng.choice([k for k in range(8) if k not in tx])); have &= (fx.tx != z) & (fx.rx != z)
     return raw, base, have, x, rng, gen

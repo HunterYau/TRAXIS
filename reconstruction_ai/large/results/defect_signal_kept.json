@@ -7,374 +7,374 @@
    "effects": "temperature, trigger",
    "recordings": 1,
    "defect_signal_kept": {
-    "median": 0.952604,
-    "worst_tenth": 0.787361,
-    "worst": 0.433016,
-    "share_above_90_percent": 0.658333,
-    "cases": 120
-   },
-   "wrong_part_median": 0.24969,
-   "trigger_error_us_median": 0.034897
-  },
-  {
-   "kind": "PHYSICS-SIMULATED",
-   "recording_timing_us": 0.0,
-   "effects": "temperature, trigger",
-   "recordings": 3,
-   "defect_signal_kept": {
-    "median": 0.973787,
-    "worst_tenth": 0.913664,
-    "worst": 0.589244,
-    "share_above_90_percent": 0.933333,
-    "cases": 120
-   },
-   "wrong_part_median": 0.170555,
-   "trigger_error_us_median": 0.030345
-  },
-  {
-   "kind": "PHYSICS-SIMULATED",
-   "recording_timing_us": 0.0,
-   "effects": "temperature, trigger",
-   "recordings": 10,
-   "defect_signal_kept": {
-    "median": 0.985144,
-    "worst_tenth": 0.942219,
-    "worst": 0.840801,
-    "share_above_90_percent": 0.975,
-    "cases": 120
-   },
-   "wrong_part_median": 0.130868,
-   "trigger_error_us_median": 0.023223
-  },
-  {
-   "kind": "PHYSICS-SIMULATED",
-   "recording_timing_us": 0.0,
-   "effects": "temperature, trigger",
-   "recordings": 35,
-   "defect_signal_kept": {
-    "median": 0.984687,
-    "worst_tenth": 0.948252,
-    "worst": 0.906811,
-    "share_above_90_percent": 1.0,
-    "cases": 120
-   },
-   "wrong_part_median": 0.126496,
-   "trigger_error_us_median": 0.016462
-  },
-  {
-   "kind": "PHYSICS-SIMULATED",
-   "recording_timing_us": 0.0,
-   "effects": "temperature, trigger, and all of group C",
-   "recordings": 1,
-   "defect_signal_kept": {
-    "median": 0.958801,
-    "worst_tenth": 0.775108,
-    "worst": 0.488491,
-    "share_above_90_percent": 0.708333,
-    "cases": 120
-   },
-   "wrong_part_median": 0.276496,
-   "trigger_error_us_median": 0.038396
-  },
-  {
-   "kind": "PHYSICS-SIMULATED",
-   "recording_timing_us": 0.0,
-   "effects": "temperature, trigger, and all of group C",
-   "recordings": 3,
-   "defect_signal_kept": {
-    "median": 0.97842,
-    "worst_tenth": 0.908416,
-    "worst": 0.586438,
-    "share_above_90_percent": 0.916667,
-    "cases": 120
-   },
-   "wrong_part_median": 0.206068,
-   "trigger_error_us_median": 0.029312
-  },
-  {
-   "kind": "PHYSICS-SIMULATED",
-   "recording_timing_us": 0.0,
-   "effects": "temperature, trigger, and all of group C",
-   "recordings": 10,
-   "defect_signal_kept": {
-    "median": 0.984439,
-    "worst_tenth": 0.952613,
-    "worst": 0.805024,
-    "share_above_90_percent": 0.975,
-    "cases": 120
-   },
-   "wrong_part_median": 0.170817,
-   "trigger_error_us_median": 0.026169
-  },
-  {
-   "kind": "PHYSICS-SIMULATED",
-   "recording_timing_us": 0.0,
-   "effects": "temperature, trigger, and all of group C",
-   "recordings": 35,
-   "defect_signal_kept": {
-    "median": 0.985981,
-    "worst_tenth": 0.961809,
-    "worst": 0.929645,
-    "share_above_90_percent": 1.0,
-    "cases": 120
-   },
-   "wrong_part_median": 0.163694,
-   "trigger_error_us_median": 0.015186
-  },
-  {
-   "kind": "PHYSICS-SIMULATED",
-   "recording_timing_us": 0.02,
-   "effects": "temperature, trigger and timing",
-   "recordings": 1,
-   "defect_signal_kept": {
-    "median": 0.956821,
-    "worst_tenth": 0.782433,
-    "worst": 0.432603,
-    "share_above_90_percent": 0.666667,
-    "cases": 120
-   },
-   "wrong_part_median": 0.262411,
-   "trigger_error_us_median": 0.037171
-  },
-  {
-   "kind": "PHYSICS-SIMULATED",
-   "recording_timing_us": 0.02,
-   "effects": "temperature, trigger and timing",
-   "recordings": 3,
-   "defect_signal_kept": {
-    "median": 0.970579,
-    "worst_tenth": 0.912407,
-    "worst": 0.59596,
-    "share_above_90_percent": 0.916667,
-    "cases": 120
-   },
-   "wrong_part_median": 0.207771,
-   "trigger_error_us_median": 0.030809
-  },
-  {
-   "kind": "PHYSICS-SIMULATED",
-   "recording_timing_us": 0.02,
-   "effects": "temperature, trigger and timing",
-   "recordings": 10,
-   "defect_signal_kept": {
-    "median": 0.980367,
-    "worst_tenth": 0.937213,
-    "worst": 0.841947,
-    "share_above_90_percent": 0.966667,
-    "cases": 120
-   },
-   "wrong_part_median": 0.180956,
-   "trigger_error_us_median": 0.024597
-  },
-  {
-   "kind": "PHYSICS-SIMULATED",
-   "recording_timing_us": 0.02,
-   "effects": "temperature, trigger and timing",
-   "recordings": 35,
-   "defect_signal_kept": {
-    "median": 0.98344,
-    "worst_tenth": 0.945636,
-    "worst": 0.910258,
-    "share_above_90_percent": 1.0,
-    "cases": 120
-   },
-   "wrong_part_median": 0.178798,
-   "trigger_error_us_median": 0.018229
-  },
-  {
-   "kind": "PHYSICS-SIMULATED",
-   "recording_timing_us": 0.02,
-   "effects": "temperature, trigger and timing, and all of group C",
-   "recordings": 1,
-   "defect_signal_kept": {
-    "median": 0.95711,
-    "worst_tenth": 0.776707,
-    "worst": 0.487781,
-    "share_above_90_percent": 0.716667,
-    "cases": 120
-   },
-   "wrong_part_median": 0.288969,
-   "trigger_error_us_median": 0.036081
-  },
-  {
-   "kind": "PHYSICS-SIMULATED",
-   "recording_timing_us": 0.02,
-   "effects": "temperature, trigger and timing, and all of group C",
-   "recordings": 3,
-   "defect_signal_kept": {
-    "median": 0.972209,
-    "worst_tenth": 0.904014,
-    "worst": 0.601643,
-    "share_above_90_percent": 0.908333,
-    "cases": 120
-   },
-   "wrong_part_median": 0.222974,
-   "trigger_error_us_median": 0.031825
-  },
-  {
-   "kind": "PHYSICS-SIMULATED",
-   "recording_timing_us": 0.02,
-   "effects": "temperature, trigger and timing, and all of group C",
-   "recordings": 10,
-   "defect_signal_kept": {
-    "median": 0.982736,
-    "worst_tenth": 0.945763,
-    "worst": 0.833387,
-    "share_above_90_percent": 0.95,
-    "cases": 120
-   },
-   "wrong_part_median": 0.201347,
-   "trigger_error_us_median": 0.027547
-  },
-  {
-   "kind": "PHYSICS-SIMULATED",
-   "recording_timing_us": 0.02,
-   "effects": "temperature, trigger and timing, and all of group C",
-   "recordings": 35,
-   "defect_signal_kept": {
-    "median": 0.988565,
-    "worst_tenth": 0.957153,
-    "worst": 0.919133,
-    "share_above_90_percent": 1.0,
-    "cases": 120
-   },
-   "wrong_part_median": 0.197571,
-   "trigger_error_us_median": 0.01545
-  },
-  {
-   "kind": "ARTIFICIAL - NOT REALISTIC",
-   "recording_timing_us": 0.0,
-   "effects": "temperature, trigger",
-   "recordings": 1,
-   "defect_signal_kept": {
-    "median": 0.950897,
-    "worst_tenth": 0.668024,
-    "worst": 0.179267,
-    "share_above_90_percent": 0.691667,
-    "cases": 120
-   },
-   "wrong_part_median": 0.265663,
-   "trigger_error_us_median": 0.041285
-  },
-  {
-   "kind": "ARTIFICIAL - NOT REALISTIC",
-   "recording_timing_us": 0.0,
-   "effects": "temperature, trigger",
-   "recordings": 3,
-   "defect_signal_kept": {
-    "median": 0.97394,
-    "worst_tenth": 0.8619,
-    "worst": 0.642919,
-    "share_above_90_percent": 0.825,
-    "cases": 120
-   },
-   "wrong_part_median": 0.182997,
-   "trigger_error_us_median": 0.027266
-  },
-  {
-   "kind": "ARTIFICIAL - NOT REALISTIC",
-   "recording_timing_us": 0.0,
-   "effects": "temperature, trigger",
-   "recordings": 10,
-   "defect_signal_kept": {
-    "median": 0.979933,
-    "worst_tenth": 0.903808,
-    "worst": 0.777557,
-    "share_above_90_percent": 0.908333,
-    "cases": 120
-   },
-   "wrong_part_median": 0.14119,
-   "trigger_error_us_median": 0.01819
-  },
-  {
-   "kind": "ARTIFICIAL - NOT REALISTIC",
-   "recording_timing_us": 0.0,
-   "effects": "temperature, trigger",
-   "recordings": 35,
-   "defect_signal_kept": {
-    "median": 0.980443,
-    "worst_tenth": 0.92787,
-    "worst": 0.799075,
-    "share_above_90_percent": 0.958333,
-    "cases": 120
-   },
-   "wrong_part_median": 0.135115,
-   "trigger_error_us_median": 0.014122
-  },
-  {
-   "kind": "ARTIFICIAL - NOT REALISTIC",
-   "recording_timing_us": 0.0,
-   "effects": "temperature, trigger, and all of group C",
-   "recordings": 1,
-   "defect_signal_kept": {
-    "median": 0.932354,
-    "worst_tenth": 0.625347,
-    "worst": 0.218556,
-    "share_above_90_percent": 0.633333,
-    "cases": 120
-   },
-   "wrong_part_median": 0.342993,
-   "trigger_error_us_median": 0.041038
-  },
-  {
-   "kind": "ARTIFICIAL - NOT REALISTIC",
-   "recording_timing_us": 0.0,
-   "effects": "temperature, trigger, and all of group C",
-   "recordings": 3,
-   "defect_signal_kept": {
-    "median": 0.969686,
-    "worst_tenth": 0.851,
-    "worst": 0.558373,
-    "share_above_90_percent": 0.791667,
-    "cases": 120
-   },
-   "wrong_part_median": 0.208513,
-   "trigger_error_us_median": 0.024837
-  },
-  {
-   "kind": "ARTIFICIAL - NOT REALISTIC",
-   "recording_timing_us": 0.0,
-   "effects": "temperature, trigger, and all of group C",
-   "recordings": 10,
-   "defect_signal_kept": {
-    "median": 0.984707,
-    "worst_tenth": 0.915734,
-    "worst": 0.844263,
-    "share_above_90_percent": 0.933333,
-    "cases": 120
-   },
-   "wrong_part_median": 0.189113,
-   "trigger_error_us_median": 0.016768
-  },
-  {
-   "kind": "ARTIFICIAL - NOT REALISTIC",
-   "recording_timing_us": 0.0,
-   "effects": "temperature, trigger, and all of group C",
-   "recordings": 35,
-   "defect_signal_kept": {
-    "median": 0.986571,
-    "worst_tenth": 0.945416,
-    "worst": 0.867917,
-    "share_above_90_percent": 0.975,
-    "cases": 120
-   },
-   "wrong_part_median": 0.16427,
-   "trigger_error_us_median": 0.012217
-  },
-  {
-   "kind": "ARTIFICIAL - NOT REALISTIC",
-   "recording_timing_us": 0.02,
-   "effects": "temperature, trigger and timing",
-   "recordings": 1,
-   "defect_signal_kept": {
-    "median": 0.951271,
-    "worst_tenth": 0.680828,
-    "worst": 0.164294,
+    "median": 0.95322,
+    "worst_tenth": 0.739623,
+    "worst": 0.420818,
     "share_above_90_percent": 0.683333,
     "cases": 120
    },
-   "wrong_part_median": 0.271877,
-   "trigger_error_us_median": 0.0436
+   "wrong_part_median": 0.239124,
+   "trigger_error_us_median": 0.036194
+  },
+  {
+   "kind": "PHYSICS-SIMULATED",
+   "recording_timing_us": 0.0,
+   "effects": "temperature, trigger",
+   "recordings": 3,
+   "defect_signal_kept": {
+    "median": 0.981789,
+    "worst_tenth": 0.898135,
+    "worst": 0.639669,
+    "share_above_90_percent": 0.891667,
+    "cases": 120
+   },
+   "wrong_part_median": 0.151428,
+   "trigger_error_us_median": 0.0276
+  },
+  {
+   "kind": "PHYSICS-SIMULATED",
+   "recording_timing_us": 0.0,
+   "effects": "temperature, trigger",
+   "recordings": 10,
+   "defect_signal_kept": {
+    "median": 0.987029,
+    "worst_tenth": 0.939632,
+    "worst": 0.895143,
+    "share_above_90_percent": 0.991667,
+    "cases": 120
+   },
+   "wrong_part_median": 0.112738,
+   "trigger_error_us_median": 0.021299
+  },
+  {
+   "kind": "PHYSICS-SIMULATED",
+   "recording_timing_us": 0.0,
+   "effects": "temperature, trigger",
+   "recordings": 35,
+   "defect_signal_kept": {
+    "median": 0.986689,
+    "worst_tenth": 0.951207,
+    "worst": 0.919247,
+    "share_above_90_percent": 1.0,
+    "cases": 120
+   },
+   "wrong_part_median": 0.114482,
+   "trigger_error_us_median": 0.017435
+  },
+  {
+   "kind": "PHYSICS-SIMULATED",
+   "recording_timing_us": 0.0,
+   "effects": "temperature, trigger, and all of group C",
+   "recordings": 1,
+   "defect_signal_kept": {
+    "median": 0.96019,
+    "worst_tenth": 0.710713,
+    "worst": 0.463771,
+    "share_above_90_percent": 0.691667,
+    "cases": 120
+   },
+   "wrong_part_median": 0.2341,
+   "trigger_error_us_median": 0.03982
+  },
+  {
+   "kind": "PHYSICS-SIMULATED",
+   "recording_timing_us": 0.0,
+   "effects": "temperature, trigger, and all of group C",
+   "recordings": 3,
+   "defect_signal_kept": {
+    "median": 0.982039,
+    "worst_tenth": 0.885142,
+    "worst": 0.629418,
+    "share_above_90_percent": 0.875,
+    "cases": 120
+   },
+   "wrong_part_median": 0.16328,
+   "trigger_error_us_median": 0.028792
+  },
+  {
+   "kind": "PHYSICS-SIMULATED",
+   "recording_timing_us": 0.0,
+   "effects": "temperature, trigger, and all of group C",
+   "recordings": 10,
+   "defect_signal_kept": {
+    "median": 0.986067,
+    "worst_tenth": 0.944836,
+    "worst": 0.887053,
+    "share_above_90_percent": 0.991667,
+    "cases": 120
+   },
+   "wrong_part_median": 0.136202,
+   "trigger_error_us_median": 0.019234
+  },
+  {
+   "kind": "PHYSICS-SIMULATED",
+   "recording_timing_us": 0.0,
+   "effects": "temperature, trigger, and all of group C",
+   "recordings": 35,
+   "defect_signal_kept": {
+    "median": 0.985692,
+    "worst_tenth": 0.950116,
+    "worst": 0.907497,
+    "share_above_90_percent": 1.0,
+    "cases": 120
+   },
+   "wrong_part_median": 0.131792,
+   "trigger_error_us_median": 0.014791
+  },
+  {
+   "kind": "PHYSICS-SIMULATED",
+   "recording_timing_us": 0.02,
+   "effects": "temperature, trigger and timing",
+   "recordings": 1,
+   "defect_signal_kept": {
+    "median": 0.950506,
+    "worst_tenth": 0.740632,
+    "worst": 0.437051,
+    "share_above_90_percent": 0.675,
+    "cases": 120
+   },
+   "wrong_part_median": 0.241223,
+   "trigger_error_us_median": 0.039396
+  },
+  {
+   "kind": "PHYSICS-SIMULATED",
+   "recording_timing_us": 0.02,
+   "effects": "temperature, trigger and timing",
+   "recordings": 3,
+   "defect_signal_kept": {
+    "median": 0.979284,
+    "worst_tenth": 0.894682,
+    "worst": 0.61257,
+    "share_above_90_percent": 0.891667,
+    "cases": 120
+   },
+   "wrong_part_median": 0.196818,
+   "trigger_error_us_median": 0.029339
+  },
+  {
+   "kind": "PHYSICS-SIMULATED",
+   "recording_timing_us": 0.02,
+   "effects": "temperature, trigger and timing",
+   "recordings": 10,
+   "defect_signal_kept": {
+    "median": 0.983504,
+    "worst_tenth": 0.931015,
+    "worst": 0.885666,
+    "share_above_90_percent": 0.983333,
+    "cases": 120
+   },
+   "wrong_part_median": 0.175501,
+   "trigger_error_us_median": 0.025414
+  },
+  {
+   "kind": "PHYSICS-SIMULATED",
+   "recording_timing_us": 0.02,
+   "effects": "temperature, trigger and timing",
+   "recordings": 35,
+   "defect_signal_kept": {
+    "median": 0.986494,
+    "worst_tenth": 0.946221,
+    "worst": 0.914009,
+    "share_above_90_percent": 1.0,
+    "cases": 120
+   },
+   "wrong_part_median": 0.172682,
+   "trigger_error_us_median": 0.017711
+  },
+  {
+   "kind": "PHYSICS-SIMULATED",
+   "recording_timing_us": 0.02,
+   "effects": "temperature, trigger and timing, and all of group C",
+   "recordings": 1,
+   "defect_signal_kept": {
+    "median": 0.957797,
+    "worst_tenth": 0.709234,
+    "worst": 0.485169,
+    "share_above_90_percent": 0.7,
+    "cases": 120
+   },
+   "wrong_part_median": 0.251367,
+   "trigger_error_us_median": 0.038969
+  },
+  {
+   "kind": "PHYSICS-SIMULATED",
+   "recording_timing_us": 0.02,
+   "effects": "temperature, trigger and timing, and all of group C",
+   "recordings": 3,
+   "defect_signal_kept": {
+    "median": 0.980778,
+    "worst_tenth": 0.886483,
+    "worst": 0.611342,
+    "share_above_90_percent": 0.883333,
+    "cases": 120
+   },
+   "wrong_part_median": 0.213681,
+   "trigger_error_us_median": 0.031774
+  },
+  {
+   "kind": "PHYSICS-SIMULATED",
+   "recording_timing_us": 0.02,
+   "effects": "temperature, trigger and timing, and all of group C",
+   "recordings": 10,
+   "defect_signal_kept": {
+    "median": 0.982822,
+    "worst_tenth": 0.927949,
+    "worst": 0.87444,
+    "share_above_90_percent": 0.983333,
+    "cases": 120
+   },
+   "wrong_part_median": 0.188827,
+   "trigger_error_us_median": 0.02222
+  },
+  {
+   "kind": "PHYSICS-SIMULATED",
+   "recording_timing_us": 0.02,
+   "effects": "temperature, trigger and timing, and all of group C",
+   "recordings": 35,
+   "defect_signal_kept": {
+    "median": 0.986117,
+    "worst_tenth": 0.942216,
+    "worst": 0.903604,
+    "share_above_90_percent": 1.0,
+    "cases": 120
+   },
+   "wrong_part_median": 0.178973,
+   "trigger_error_us_median": 0.015455
+  },
+  {
+   "kind": "ARTIFICIAL - NOT REALISTIC",
+   "recording_timing_us": 0.0,
+   "effects": "temperature, trigger",
+   "recordings": 1,
+   "defect_signal_kept": {
+    "median": 0.95569,
+    "worst_tenth": 0.674453,
+    "worst": 0.234919,
+    "share_above_90_percent": 0.666667,
+    "cases": 120
+   },
+   "wrong_part_median": 0.246771,
+   "trigger_error_us_median": 0.03559
+  },
+  {
+   "kind": "ARTIFICIAL - NOT REALISTIC",
+   "recording_timing_us": 0.0,
+   "effects": "temperature, trigger",
+   "recordings": 3,
+   "defect_signal_kept": {
+    "median": 0.973997,
+    "worst_tenth": 0.854597,
+    "worst": 0.689154,
+    "share_above_90_percent": 0.825,
+    "cases": 120
+   },
+   "wrong_part_median": 0.171241,
+   "trigger_error_us_median": 0.029197
+  },
+  {
+   "kind": "ARTIFICIAL - NOT REALISTIC",
+   "recording_timing_us": 0.0,
+   "effects": "temperature, trigger",
+   "recordings": 10,
+   "defect_signal_kept": {
+    "median": 0.980837,
+    "worst_tenth": 0.898765,
+    "worst": 0.781867,
+    "share_above_90_percent": 0.883333,
+    "cases": 120
+   },
+   "wrong_part_median": 0.140745,
+   "trigger_error_us_median": 0.018975
+  },
+  {
+   "kind": "ARTIFICIAL - NOT REALISTIC",
+   "recording_timing_us": 0.0,
+   "effects": "temperature, trigger",
+   "recordings": 35,
+   "defect_signal_kept": {
+    "median": 0.97934,
+    "worst_tenth": 0.922237,
+    "worst": 0.79484,
+    "share_above_90_percent": 0.958333,
+    "cases": 120
+   },
+   "wrong_part_median": 0.129551,
+   "trigger_error_us_median": 0.014979
+  },
+  {
+   "kind": "ARTIFICIAL - NOT REALISTIC",
+   "recording_timing_us": 0.0,
+   "effects": "temperature, trigger, and all of group C",
+   "recordings": 1,
+   "defect_signal_kept": {
+    "median": 0.951024,
+    "worst_tenth": 0.718989,
+    "worst": 0.231946,
+    "share_above_90_percent": 0.675,
+    "cases": 120
+   },
+   "wrong_part_median": 0.277428,
+   "trigger_error_us_median": 0.03533
+  },
+  {
+   "kind": "ARTIFICIAL - NOT REALISTIC",
+   "recording_timing_us": 0.0,
+   "effects": "temperature, trigger, and all of group C",
+   "recordings": 3,
+   "defect_signal_kept": {
+    "median": 0.969352,
+    "worst_tenth": 0.846795,
+    "worst": 0.713389,
+    "share_above_90_percent": 0.841667,
+    "cases": 120
+   },
+   "wrong_part_median": 0.199261,
+   "trigger_error_us_median": 0.029277
+  },
+  {
+   "kind": "ARTIFICIAL - NOT REALISTIC",
+   "recording_timing_us": 0.0,
+   "effects": "temperature, trigger, and all of group C",
+   "recordings": 10,
+   "defect_signal_kept": {
+    "median": 0.978934,
+    "worst_tenth": 0.902314,
+    "worst": 0.786862,
+    "share_above_90_percent": 0.908333,
+    "cases": 120
+   },
+   "wrong_part_median": 0.159143,
+   "trigger_error_us_median": 0.020261
+  },
+  {
+   "kind": "ARTIFICIAL - NOT REALISTIC",
+   "recording_timing_us": 0.0,
+   "effects": "temperature, trigger, and all of group C",
+   "recordings": 35,
+   "defect_signal_kept": {
+    "median": 0.981148,
+    "worst_tenth": 0.918524,
+    "worst": 0.812209,
+    "share_above_90_percent": 0.958333,
+    "cases": 120
+   },
+   "wrong_part_median": 0.153745,
+   "trigger_error_us_median": 0.01627
+  },
+  {
+   "kind": "ARTIFICIAL - NOT REALISTIC",
+   "recording_timing_us": 0.02,
+   "effects": "temperature, trigger and timing",
+   "recordings": 1,
+   "defect_signal_kept": {
+    "median": 0.95493,
+    "worst_tenth": 0.687191,
+    "worst": 0.236507,
+    "share_above_90_percent": 0.666667,
+    "cases": 120
+   },
+   "wrong_part_median": 0.243609,
+   "trigger_error_us_median": 0.034902
   },
   {
    "kind": "ARTIFICIAL - NOT REALISTIC",
@@ -382,14 +382,14 @@
    "effects": "temperature, trigger and timing",
    "recordings": 3,
    "defect_signal_kept": {
-    "median": 0.973434,
-    "worst_tenth": 0.880036,
-    "worst": 0.655324,
-    "share_above_90_percent": 0.783333,
+    "median": 0.971762,
+    "worst_tenth": 0.846853,
+    "worst": 0.69613,
+    "share_above_90_percent": 0.775,
     "cases": 120
    },
-   "wrong_part_median": 0.231203,
-   "trigger_error_us_median": 0.030863
+   "wrong_part_median": 0.232278,
+   "trigger_error_us_median": 0.03182
   },
   {
    "kind": "ARTIFICIAL - NOT REALISTIC",
@@ -397,14 +397,14 @@
    "effects": "temperature, trigger and timing",
    "recordings": 10,
    "defect_signal_kept": {
-    "median": 0.982165,
-    "worst_tenth": 0.910916,
-    "worst": 0.775602,
-    "share_above_90_percent": 0.908333,
+    "median": 0.977807,
+    "worst_tenth": 0.888953,
+    "worst": 0.775422,
+    "share_above_90_percent": 0.841667,
     "cases": 120
    },
-   "wrong_part_median": 0.201242,
-   "trigger_error_us_median": 0.019845
+   "wrong_part_median": 0.207635,
+   "trigger_error_us_median": 0.020696
   },
   {
    "kind": "ARTIFICIAL - NOT REALISTIC",
@@ -412,14 +412,14 @@
    "effects": "temperature, trigger and timing",
    "recordings": 35,
    "defect_signal_kept": {
-    "median": 0.981703,
-    "worst_tenth": 0.926168,
-    "worst": 0.798104,
-    "share_above_90_percent": 0.958333,
+    "median": 0.978742,
+    "worst_tenth": 0.921739,
+    "worst": 0.78176,
+    "share_above_90_percent": 0.95,
     "cases": 120
    },
-   "wrong_part_median": 0.201976,
-   "trigger_error_us_median": 0.013791
+   "wrong_part_median": 0.203991,
+   "trigger_error_us_median": 0.014584
   },
   {
    "kind": "ARTIFICIAL - NOT REALISTIC",
@@ -427,14 +427,14 @@
    "effects": "temperature, trigger and timing, and all of group C",
    "recordings": 1,
    "defect_signal_kept": {
-    "median": 0.932991,
-    "worst_tenth": 0.626126,
-    "worst": 0.204362,
-    "share_above_90_percent": 0.625,
+    "median": 0.950449,
+    "worst_tenth": 0.710909,
+    "worst": 0.254415,
+    "share_above_90_percent": 0.666667,
     "cases": 120
    },
-   "wrong_part_median": 0.344128,
-   "trigger_error_us_median": 0.043522
+   "wrong_part_median": 0.26996,
+   "trigger_error_us_median": 0.036991
   },
   {
    "kind": "ARTIFICIAL - NOT REALISTIC",
@@ -442,14 +442,14 @@
    "effects": "temperature, trigger and timing, and all of group C",
    "recordings": 3,
    "defect_signal_kept": {
-    "median": 0.968685,
-    "worst_tenth": 0.848501,
-    "worst": 0.570989,
-    "share_above_90_percent": 0.791667,
+    "median": 0.967676,
+    "worst_tenth": 0.848767,
+    "worst": 0.694046,
+    "share_above_90_percent": 0.775,
     "cases": 120
    },
-   "wrong_part_median": 0.254118,
-   "trigger_error_us_median": 0.02752
+   "wrong_part_median": 0.245491,
+   "trigger_error_us_median": 0.031783
   },
   {
    "kind": "ARTIFICIAL - NOT REALISTIC",
@@ -457,14 +457,14 @@
    "effects": "temperature, trigger and timing, and all of group C",
    "recordings": 10,
    "defect_signal_kept": {
-    "median": 0.986063,
-    "worst_tenth": 0.907856,
-    "worst": 0.812368,
-    "share_above_90_percent": 0.941667,
+    "median": 0.977959,
+    "worst_tenth": 0.884662,
+    "worst": 0.769235,
+    "share_above_90_percent": 0.875,
     "cases": 120
    },
-   "wrong_part_median": 0.241896,
-   "trigger_error_us_median": 0.018417
+   "wrong_part_median": 0.214415,
+   "trigger_error_us_median": 0.022975
   },
   {
    "kind": "ARTIFICIAL - NOT REALISTIC",
@@ -472,14 +472,14 @@
    "effects": "temperature, trigger and timing, and all of group C",
    "recordings": 35,
    "defect_signal_kept": {
-    "median": 0.985008,
-    "worst_tenth": 0.945394,
-    "worst": 0.841228,
-    "share_above_90_percent": 0.958333,
+    "median": 0.979835,
+    "worst_tenth": 0.928117,
+    "worst": 0.788412,
+    "share_above_90_percent": 0.916667,
     "cases": 120
    },
-   "wrong_part_median": 0.226955,
-   "trigger_error_us_median": 0.010828
+   "wrong_part_median": 0.219984,
+   "trigger_error_us_median": 0.017479
   }
  ]
 }

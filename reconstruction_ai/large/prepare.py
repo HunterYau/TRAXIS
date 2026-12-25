@@ -43,11 +43,12 @@ def carrier(freq, n):
     d = freq.device; w0, mid = W0.to(d)[freq][:, None], MID.to(d)[freq][:, None]; x = (torch.arange(n, device=d)*DT)[None]-mid; return w0, mid, x, torch.polar(torch.ones((), device=d), w0*x)
 
 
-def stretch(y, freq, e, late, n=None):
+def stretch(y, freq, e, late, n=None, turned=None):
     """Recordings y [R, N] as they would be with all speeds lower by the share e [R] and a trigger that comes `late` [R] seconds too early (everything arrives later). Returns n samples.
-    late may also be [R, n]: a delay that changes along the recording. A little beyond the end is needed for faster waves; where nothing was recorded the result is 0."""
-    n = n or y.shape[-1]; w0, mid, _, carry = carrier(freq, y.shape[-1]); top = y.abs().amax(1, keepdim=True).clamp_min(1e-30); B = analytic(y/top)*carry.conj(); w0, mid, x, carry = carrier(freq, n); e, late = e[:, None], late if late.dim() == 2 else late[:, None]
-    v, _ = at_time(B, ((x-late)/(1+e)+mid)/DT); return (same_burst(v*torch.polar(torch.ones((), device=y.device), -w0*(e*x+late)/(1+e)), e[:, 0], (-w0*e/(1+e))[:, 0], mid)*carry).real*top
+    late may also be [R, n]: a delay that changes along the recording. turned [R, n]: delay of the oscillation inside the burst, if it is not the same (a longer way delays the burst by the group speed
+    and its oscillation by the phase speed). A little beyond the end is needed for faster waves; where nothing was recorded the result is 0."""
+    n = n or y.shape[-1]; w0, mid, _, carry = carrier(freq, y.shape[-1]); top = y.abs().amax(1, keepdim=True).clamp_min(1e-30); B = analytic(y/top)*carry.conj(); w0, mid, x, carry = carrier(freq, n); e, late = e[:, None], late if late.dim() == 2 else late[:, None]; turned = late if turned is None else turned
+    v, _ = at_time(B, ((x-late)/(1+e)+mid)/DT); return (same_burst(v*torch.polar(torch.ones((), device=y.device), -w0*(e*x+turned)/(1+e)), e[:, 0], (-w0*e/(1+e))[:, 0], mid)*carry).real*top
 
 
 def blend(goal, S, A, width):
@@ -109,6 +110,10 @@ class Prepare:
         self.limits = {}; a = (torch.arange(64, dtype=torch.float64)+.5)*PLATE/64; self.far = torch.stack([torch.hypot(a[None]-x, a[:, None]-y).flatten() for x, y in torch.tensor(OPT.sensors, dtype=torch.float64)]).float().to(d)/1e3; self.wait = (MID/DT).to(d)                                      # metres; samples
         s = OPT.sensors/PLATE; self.ctx = torch.tensor([[[*s[OPT.tx[o]], *s[OPT.rx[o]], KHZ[FREQ[o]]/1000, DT*1e6, 0., PLATE/1000, PLATE/1000, THICK, float(b)] for o in range(OPT.n)] for b in (0, 1)], dtype=torch.float32, device=d)
 
+    def ways(self, places):
+        """Metres from measured PZT positions [B, 8, 2] mm to every cell: [B, 8, cells]. Not measured: the planned place."""
+        p = places.to(self.d); xy = torch.tensor(OPT.sensors, dtype=torch.float32, device=self.d); p = torch.where(torch.isnan(p), xy[None], p); a = (torch.arange(64, device=self.d)+.5)*PLATE/64; return torch.hypot(a[None, None, None]-p[..., 0, None, None], a[None, None, :, None]-p[..., 1, None, None]).flatten(2)/1e3
+
     def left_over(self, line, mask):
         """What is left after subtracting, against the recording itself: the middle recording of every scan [B] (0 without a healthy scan)."""
         v = torch.where(mask & (line['left'] > 0), line['left'], torch.nan).nanmedian(1).values; return torch.nan_to_num(v)
@@ -122,24 +127,25 @@ class Prepare:
         if not self.line.exact: return group/(1+e)[:, None, None]
         slope = torch.gradient(group.log(), spacing=(W0.to(group.device).log(),), dim=2)[0]; return group/(1+e[:, None, None]*(1-slope))             # A0 is slower at low frequencies, so its bursts change less
 
-    def echoes(self, option, group, e, late):
+    def echoes(self, option, group, e, late, places=None):
         """Middle of the echo from every cell, in samples: [B, M, 2 or 4, cells]: S0-S0, A0-A0 (S0-A0, A0-S0)."""
-        f = self.freq[option]; b = torch.arange(len(option), device=self.d)[:, None]; v = self.warmer(group, e)[b, :, f]; there, back = self.far[self.tx[option]], self.far[self.rx[option]]; s, a = v[..., :1], v[..., 1:]
+        f = self.freq[option]; b = torch.arange(len(option), device=self.d)[:, None]; v = self.warmer(group, e)[b, :, f]; far = self.far[None] if places is None else self.ways(places); there, back = (far[b if places is not None else 0, k[option]] for k in (self.tx, self.rx)); s, a = v[..., :1], v[..., 1:]
         t = [(there+back)/s, (there+back)/a]+([there/s+back/a, there/a+back/s] if self.mixed else []); return torch.stack(t, 2)/DT+(self.wait[f]+late[:, None]/DT)[..., None, None]
 
     @torch.no_grad()
-    def __call__(self, raw, base, option, mask, group, phase, has=None, start=None, given=None, trust=None):
+    def __call__(self, raw, base, option, mask, group, phase, has=None, start=None, given=None, trust=None, places=None):
         """raw, base [B, M, T] volts; option, mask [B, M]; group, phase [B, 2, 5] m/s; has [B]: a healthy scan exists.
         given: numbers of an earlier call, used instead of estimating them (adaptive AI). trust [B, M]: recordings good enough for lining up.
+        places: PZT positions measured by hand on the new and the healthy plate, each [B, 8, 2] mm or None (sensors.read_places).
         -> (inputs, numbers of every scan: slower, late, with another plate also fade, strength, delay). left [B, M]: size of what is left after subtracting, against the recording itself."""
         b, m = option.shape; d = self.d; has = torch.ones(b, dtype=torch.bool, device=d) if has is None else has; f = self.freq[option]; ratio = group/phase; zero = torch.zeros(b, device=d); has = has & (base is not None and self.mode != 'none'); base = raw if base is None else base; good = (mask if trust is None else mask & trust) & has[:, None]
         if given: line = dict(given)
-        elif self.other: line = self.other.estimate(raw, base, option, good, group, None if start is None else start[0])
+        elif self.other: line = self.other.estimate(raw, base, option, good, group, phase, None if start is None else start[0], places)
         else: line = dict(zip(('slower', 'late'), self.line.estimate(raw, base, f, good, ratio, start) if has.any() else (zero, zero)))
         e, late = line['slower'], line['late']; left = torch.zeros(b*m, device=d); row = (mask & has[:, None]).flatten().nonzero()[:, 0]; own = row//m; x = torch.zeros(b*m, 2, raw.shape[-1], device=d); table = self.table[f]
         x[:, 0] = (raw/table[..., :1]).flatten(0, 1)*mask.flatten()[:, None]
-        for q in row.split(1200): g = f.flatten()[q]; i = q//m; R = raw.flatten(0, 1)[q]; H = base.flatten(0, 1)[q]; H = self.other(R, H, option.flatten()[q], i, line, group) if self.other else self.line(R, H, g, e[i], late[i], ratio[i, :, g].T); left[q] = (R-H).norm(dim=1)/R.norm(dim=1).clamp_min(1e-30); x[q, 1] = (R-H)/table.flatten(0, 1)[q, 1:]
-        return dict(signals=x.reshape(b, m, 2, -1), context=self.ctx[has.long()[:, None], option]*mask[..., None], observed=mask, thickness_mm=torch.full((b,), THICK, device=d), echo_samples=self.echoes(option, group, e, late)*mask[..., None, None]), dict(line, left=left.reshape(b, m))
+        for q in row.split(1200): g = f.flatten()[q]; i = q//m; R = raw.flatten(0, 1)[q]; H = base.flatten(0, 1)[q]; H = self.other(R, H, option.flatten()[q], i, line, group, phase) if self.other else self.line(R, H, g, e[i], late[i], ratio[i, :, g].T); left[q] = (R-H).norm(dim=1)/R.norm(dim=1).clamp_min(1e-30); x[q, 1] = (R-H)/table.flatten(0, 1)[q, 1:]
+        return dict(signals=x.reshape(b, m, 2, -1), context=self.ctx[has.long()[:, None], option]*mask[..., None], observed=mask, thickness_mm=torch.full((b,), THICK, device=d), echo_samples=self.echoes(option, group, e, late, None if places is None else places[0])*mask[..., None, None]), dict(line, left=left.reshape(b, m))
 
 
 def draw_maps(models, obs):
@@ -148,14 +154,14 @@ def draw_maps(models, obs):
 
 
 @torch.no_grad()
-def maps_of(models, prep, raw, base, group, phase, sets, use=None, most=1200):
+def maps_of(models, prep, raw, base, group, phase, sets, use=None, most=1200, places=None):
     """Maps of many sets of recordings of ONE plate. raw, base [280, T] volts (base None = no healthy scan), group, phase [2, 5]; sets: lists of recording numbers;
-    use [280]: False = the check found this recording broken (it is skipped). Every set is lined up with its own recordings only.
+    use [280]: False = the check found this recording broken (it is skipped). places: measured PZT positions of the new and the healthy plate, each [8, 2] mm or None. Every set is lined up with its own recordings only.
     'left' [sets]: how much is left after subtracting the healthy scan."""
     out = [None]*len(sets); sets = [[o for o in s if use is None or bool(use[o])] for s in sets]; order = sorted(range(len(sets)), key=lambda i: len(sets[i]))
     while order:
         m = max(1, len(sets[order[-1]])); q = [order.pop() for _ in range(min(len(order), max(1, most//m)))]; b = len(q); o = torch.zeros(b, m, dtype=torch.long, device=raw.device); mask = torch.zeros(b, m, dtype=torch.bool, device=raw.device)
         for j, i in enumerate(q): o[j, :len(sets[i])] = torch.tensor(sets[i], dtype=torch.long); mask[j, :len(sets[i])] = True
-        obs, line = prep(raw[o], None if base is None else base[o], o, mask, group.expand(b, -1, -1), phase.expand(b, -1, -1), torch.full((b,), base is not None, device=raw.device)); p = dict(draw_maps(models, obs), left=prep.left_over(line, mask))
+        obs, line = prep(raw[o], None if base is None else base[o], o, mask, group.expand(b, -1, -1), phase.expand(b, -1, -1), torch.full((b,), base is not None, device=raw.device), places=None if places is None else [None if z is None else z.expand(b, -1, -1) for z in places]); p = dict(draw_maps(models, obs), left=prep.left_over(line, mask))
         for j, i in enumerate(q): out[i] = {k: v[j] for k, v in p.items()}
     return {k: torch.stack([v[k] for v in out]) for k in (*KEYS, 'left')}

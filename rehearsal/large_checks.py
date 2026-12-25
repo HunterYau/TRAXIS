@@ -104,7 +104,7 @@ def kept():
             for timing in (0., .02):
                 for case in ('normal', 'real life'):
                     s = load_settings(**{'always_on.recording_timing_us': timing, 'healthy_scan.mode': 'same plate'}); L = LineUp(s['lining_up']); rows = {c: ([], [], []) for c in COUNTS}
-                    clean = load_settings(**{'healthy_scan.mode': 'same plate', 'always_on.recording_timing_us': timing, 'every_example.noise': 0., 'C.of_each_plate.scope_bits': 0}); fx, fc = Effects(s, P.unit), Effects(clean, P.unit); o = torch.arange(280, device='cuda')
+                    clean = load_settings(**{'healthy_scan.mode': 'same plate', 'always_on.recording_timing_us': timing, 'every_example.noise': 0., 'C.all_real_plates.scope_bits': 0}); fx, fc = Effects(s, P.unit), Effects(clean, P.unit); o = torch.arange(280, device='cuda')
                     for i in range(len(P)):
                         for d in range(draws):
                             def make(e, defect):

@@ -822,6 +822,92 @@ It can't be stricter in this mode, because much is left over even when the healt
 - The comparison itself: it needs 100 physics-simulated plates and approval.
 - A really moved PZT, another plate thickness or another metal: no such simulations exist.
 
+## Later work 7: two kinds of difference, and x and y of every PZT
+
+**Nothing was trained.** This replaces the numbers of Later work 6, which used 1.5 mm and 3% between two plates.
+
+### Two kinds of difference (all are settings, all are estimates)
+
+| | Shared by all real plates | Between two real plates | Stress test (each plate its own) |
+|---|---|---|---|
+| PZT position, x and y each | - | +-0.2 mm | +-1.5 mm |
+| Time stretch | +-3% | +-0.5% | +-3% |
+| PZT strength | - | +-20% | +-20% |
+| PZT delay | - | +-0.1 us | +-0.5 us |
+| Frequency curves (standard deviation) | cable and scope: 10%, 0.2 us | per PZT: 3%, 0.03 us (my choice for "small") | 10%, 0.2 us |
+| Fading at 400 us | 0.5 to 2 | none | 0.5 to 2 |
+
+"Between two plates" is the difference between the two plates. The stress test is never in training and never decides anything.
+
+### A mistake in the imitation of position errors, fixed
+
+A longer way delays a burst by the group speed, but the oscillation inside it by the phase speed. The program used the group speed for both. For A0 the oscillation really moves 36-66% more than the burst (300 to 100 kHz), so position errors looked too harmless. The imitation and the correction now use both speeds.
+
+### The correction
+
+Strength, delay, frequency curves and x and y of every PZT, and one speed for the tested plate against the healthy one, are fitted together to the direct S0 and A0 arrivals of all recordings that were taken (28 pairs in both directions if all are there). Positions measured by hand can replace the guess "at its place". Its few settings were tuned on the 10 pilot plates only.
+
+### Leftover table
+
+Size of the wrong part that is left, against the defect signal (median). "Limit": the same with the true numbers, so no better estimate can go below it. 35 recordings if nothing else is said. Unseen: 27 physics-simulated plates that were not used for tuning.
+
+| Differences between the plates | Unseen: before | after | limit | Artificial: before | after | limit |
+|---|---|---|---|---|---|---|
+| **All** | 0.73 | **0.35** | 0.27 | 0.95 | **0.35** | 0.32 |
+| All, 10 recordings | 0.80 | 0.42 | 0.32 | 0.98 | 0.36 | 0.32 |
+| All, 3 recordings | 0.77 | 0.41 | 0.33 | 1.10 | 0.44 | 0.34 |
+| None (only temperature, trigger, timing) | 0.19 | 0.18 | 0.16 | 0.21 | 0.17 | 0.15 |
+| **Only position** | 0.32 | **0.33** | 0.28 | 0.37 | **0.34** | 0.30 |
+| Only strength | 0.58 | 0.19 | 0.16 | 0.68 | 0.16 | 0.15 |
+| Only delay | 0.37 | 0.19 | 0.15 | 0.44 | 0.17 | 0.15 |
+| Only frequency curves | 0.27 | 0.21 | 0.16 | 0.29 | 0.18 | 0.16 |
+| Only time stretch | 0.20 | 0.18 | 0.16 | 0.21 | 0.18 | 0.16 |
+| **All but position** | 0.68 | **0.22** | 0.16 | 0.87 | **0.20** | 0.17 |
+| All, positions measured by hand (0.05 mm) | 0.73 | 0.34 | 0.27 | 0.95 | 0.35 | 0.32 |
+| All, twice as large | 1.38 | 0.58 | 0.51 | 1.77 | 0.62 | 0.56 |
+| Stress test | 4.41 | 3.00 | 2.56 | 4.48 | 3.15 | 2.29 |
+
+- With the expected ranges 96-98% of the defect signal survives.
+- **Before** the correction, strength matters most, then delay and position. **After** it, only position still matters much.
+- The correction does not repair position errors of 0.2 mm: they mostly change the edge reflections, which come later than the direct waves. In this imitation those changes are random, so knowing the position (also measured by hand) helps little. In reality they follow from the geometry. Whether they can be corrected can only be tested with simulations of really moved PZTs.
+- "Time stretch" already contains a speed difference that is always there from temperature.
+
+### How small must the leftover be to find a hole? (35 recordings)
+
+Real leftovers were made larger or smaller and added to clean recordings with normal noise. "Needed" = at least 90% of these holes found and at most 0.1 false holes per plate, with **both** of today's models, on artificial plates with one hole (13, 16 and 11 plates). These models never trained with such leftovers.
+
+| Hole | Needed, against its defect signal | Its defect signal, against the healthy signal (physics-simulated) | So needed, against the healthy signal | Reached now against its defect signal: median (worst tenth) |
+|---|---|---|---|---|
+| 20 x 0.75 mm | 0.5 | 15% | about 8% | 0.61 (0.73): **not yet** |
+| 30 x 1.5 mm | 0.4 | 31% | about 13% | 0.33 (0.40): **just enough** |
+| 40 x 2 mm | 0.7 | 32% | about 22% | 0.37 (0.42): **enough** |
+
+- The physics-simulated columns come from very few holes: 2, 2 and 1, with 8 scans each.
+- The needed values come from **artificial** plates. On physics-simulated plates no trained AI exists: today's models find only about 12% of the holes there even without any leftover, so the limit can't be measured there yet.
+- Why the largest and smallest hole allow more than the middle one: few plates, so differences of 0.1 to 0.2 mean little.
+- Outer limit: a detector that knows the exact echo pattern of all 200 possible places still picks the right one with a leftover of 3 times the defect signal (35 recordings) or 2 times (10 recordings). So the information is there, and a trained AI may bear more than today's models. No AI can be better than this.
+
+### First impression with the old models (artificial, 40 plates, 35 recordings)
+
+| Model (trained for the same plate), healthy scan | Expected differences: found | false per scan | Stress test: found | false per scan |
+|---|---|---|---|---|
+| Groups A-E, same plate | 0.90 | 0.07 | 0.92 | 0.07 |
+| Groups A-E, other plate | 0.92 | 0.28 | 0.00 | 0.07 |
+| Rehearsal model, same plate | 0.94 | 0.05 | 0.96 | 0.10 |
+| Rehearsal model, other plate | 0.92 | 0.17 | 0.02 | 1.45 |
+
+### Warning (artificial, 20 scans each, 3 / 10 / 35 recordings)
+
+Fits: 10 / 0 / 5% wrong warnings. Stress test: 90 / 100 / 100%. Recordings in the wrong order: 100%. PZTs numbered wrongly by one: 45 / 15 / 30%. Differences twice as large: 10 / 5 / 10%.
+
+### Proposal for the short trainings (NOT started)
+
+Measured speed now: 286, 209 and 219 ms per step. 6,000 steps each and five checks: 0.56 + 0.43 + 0.45 = **1.4 GPU hours**. The limit is 14 hours now. It still needs 100 physics-simulated plates and approval.
+
+### Tests
+
+43 tests of the main program and 45 of the rehearsal pass. All commands up to the final test also ran in miniature with a throwaway model.
+
 ## Resources
 
 Tests 1 to 4:
@@ -883,6 +969,7 @@ Skipped, with no code written, so there is no command: a summary of the reconstr
 | `reconstruction_ai/train.py` | Refuses arrival-lookup models and points to the new commands | Later work 4 |
 | `reconstruction_ai/large/` | Split by any shared position, new shapes, healthy scans, always-on effects, trial rule for C | Later work 5 |
 | `reconstruction_ai/large/` | Healthy scan of another plate or none, correction per PZT, warning, report per hole, comparison command | Later work 6 |
+| `reconstruction_ai/large/` | Two kinds of difference, stress test, x and y per PZT, measured positions, 14 GPU hours | Later work 7 |
 
 `adaptive_ai/` was not changed. The simulator's worktree was only read.
 

@@ -1,0 +1,2064 @@
+{
+ "about": "Real leftovers (all differences, after the correction) are made larger or smaller until they have the wished size against the defect signal, and added to the clean recordings with normal noise.\n      ai     today's two models on artificial plates with one hole; both were trained without such leftovers, so a retrained AI should bear more. A hole counts as found by the rules of the score\n      ideal  physics-simulated plates with one hole: a detector that knows the exact echo pattern of every place and picks the best of all patterns (25 plates, each turned 8 ways). No AI can be better\n      now    the leftover that is reached now for exactly these holes, with normal and doubled differences (physics-simulated, 35 recordings, 8 scans each)\n      size   how large is the defect signal of a hole, against the healthy signal? (physics-simulated)",
+ "ai": {
+  "kind": "ARTIFICIAL - NOT REALISTIC",
+  "recordings": 35,
+  "rows": [
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     20,
+     0.75
+    ],
+    "leftover_against_defect": 0.0,
+    "plates": 13,
+    "found": 1.0,
+    "false_holes": 0.0,
+    "defect_against_healthy": 0.114318
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     20,
+     0.75
+    ],
+    "leftover_against_defect": 0.1,
+    "plates": 13,
+    "found": 1.0,
+    "false_holes": 0.0,
+    "defect_against_healthy": 0.114318
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     20,
+     0.75
+    ],
+    "leftover_against_defect": 0.2,
+    "plates": 13,
+    "found": 1.0,
+    "false_holes": 0.0,
+    "defect_against_healthy": 0.114318
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     20,
+     0.75
+    ],
+    "leftover_against_defect": 0.3,
+    "plates": 13,
+    "found": 0.923077,
+    "false_holes": 0.0,
+    "defect_against_healthy": 0.114318
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     20,
+     0.75
+    ],
+    "leftover_against_defect": 0.4,
+    "plates": 13,
+    "found": 0.923077,
+    "false_holes": 0.0,
+    "defect_against_healthy": 0.114318
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     20,
+     0.75
+    ],
+    "leftover_against_defect": 0.5,
+    "plates": 13,
+    "found": 0.923077,
+    "false_holes": 0.0,
+    "defect_against_healthy": 0.114318
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     20,
+     0.75
+    ],
+    "leftover_against_defect": 0.7,
+    "plates": 13,
+    "found": 0.769231,
+    "false_holes": 0.076923,
+    "defect_against_healthy": 0.114318
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     20,
+     0.75
+    ],
+    "leftover_against_defect": 1.0,
+    "plates": 13,
+    "found": 0.692308,
+    "false_holes": 0.153846,
+    "defect_against_healthy": 0.114318
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     20,
+     0.75
+    ],
+    "leftover_against_defect": 1.5,
+    "plates": 13,
+    "found": 0.461538,
+    "false_holes": 0.384615,
+    "defect_against_healthy": 0.114318
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     20,
+     0.75
+    ],
+    "leftover_against_defect": 2.0,
+    "plates": 13,
+    "found": 0.307692,
+    "false_holes": 0.615385,
+    "defect_against_healthy": 0.114318
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     20,
+     0.75
+    ],
+    "leftover_against_defect": 3.0,
+    "plates": 13,
+    "found": 0.153846,
+    "false_holes": 0.461538,
+    "defect_against_healthy": 0.114318
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     30,
+     1.5
+    ],
+    "leftover_against_defect": 0.0,
+    "plates": 16,
+    "found": 1.0,
+    "false_holes": 0.0,
+    "defect_against_healthy": 0.259811
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     30,
+     1.5
+    ],
+    "leftover_against_defect": 0.1,
+    "plates": 16,
+    "found": 1.0,
+    "false_holes": 0.0,
+    "defect_against_healthy": 0.259811
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     30,
+     1.5
+    ],
+    "leftover_against_defect": 0.2,
+    "plates": 16,
+    "found": 1.0,
+    "false_holes": 0.0,
+    "defect_against_healthy": 0.259811
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     30,
+     1.5
+    ],
+    "leftover_against_defect": 0.3,
+    "plates": 16,
+    "found": 1.0,
+    "false_holes": 0.0,
+    "defect_against_healthy": 0.259811
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     30,
+     1.5
+    ],
+    "leftover_against_defect": 0.4,
+    "plates": 16,
+    "found": 1.0,
+    "false_holes": 0.0,
+    "defect_against_healthy": 0.259811
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     30,
+     1.5
+    ],
+    "leftover_against_defect": 0.5,
+    "plates": 16,
+    "found": 1.0,
+    "false_holes": 0.0,
+    "defect_against_healthy": 0.259811
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     30,
+     1.5
+    ],
+    "leftover_against_defect": 0.7,
+    "plates": 16,
+    "found": 0.9375,
+    "false_holes": 0.3125,
+    "defect_against_healthy": 0.259811
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     30,
+     1.5
+    ],
+    "leftover_against_defect": 1.0,
+    "plates": 16,
+    "found": 0.75,
+    "false_holes": 1.0625,
+    "defect_against_healthy": 0.259811
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     30,
+     1.5
+    ],
+    "leftover_against_defect": 1.5,
+    "plates": 16,
+    "found": 0.3125,
+    "false_holes": 1.5,
+    "defect_against_healthy": 0.259811
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     30,
+     1.5
+    ],
+    "leftover_against_defect": 2.0,
+    "plates": 16,
+    "found": 0.1875,
+    "false_holes": 1.1875,
+    "defect_against_healthy": 0.259811
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     30,
+     1.5
+    ],
+    "leftover_against_defect": 3.0,
+    "plates": 16,
+    "found": 0.0,
+    "false_holes": 0.625,
+    "defect_against_healthy": 0.259811
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     40,
+     2.0
+    ],
+    "leftover_against_defect": 0.0,
+    "plates": 11,
+    "found": 1.0,
+    "false_holes": 0.0,
+    "defect_against_healthy": 0.251654
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     40,
+     2.0
+    ],
+    "leftover_against_defect": 0.1,
+    "plates": 11,
+    "found": 1.0,
+    "false_holes": 0.0,
+    "defect_against_healthy": 0.251654
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     40,
+     2.0
+    ],
+    "leftover_against_defect": 0.2,
+    "plates": 11,
+    "found": 1.0,
+    "false_holes": 0.0,
+    "defect_against_healthy": 0.251654
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     40,
+     2.0
+    ],
+    "leftover_against_defect": 0.3,
+    "plates": 11,
+    "found": 1.0,
+    "false_holes": 0.0,
+    "defect_against_healthy": 0.251654
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     40,
+     2.0
+    ],
+    "leftover_against_defect": 0.4,
+    "plates": 11,
+    "found": 1.0,
+    "false_holes": 0.0,
+    "defect_against_healthy": 0.251654
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     40,
+     2.0
+    ],
+    "leftover_against_defect": 0.5,
+    "plates": 11,
+    "found": 1.0,
+    "false_holes": 0.0,
+    "defect_against_healthy": 0.251654
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     40,
+     2.0
+    ],
+    "leftover_against_defect": 0.7,
+    "plates": 11,
+    "found": 1.0,
+    "false_holes": 0.090909,
+    "defect_against_healthy": 0.251654
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     40,
+     2.0
+    ],
+    "leftover_against_defect": 1.0,
+    "plates": 11,
+    "found": 0.909091,
+    "false_holes": 0.727273,
+    "defect_against_healthy": 0.251654
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     40,
+     2.0
+    ],
+    "leftover_against_defect": 1.5,
+    "plates": 11,
+    "found": 0.545455,
+    "false_holes": 1.272727,
+    "defect_against_healthy": 0.251654
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     40,
+     2.0
+    ],
+    "leftover_against_defect": 2.0,
+    "plates": 11,
+    "found": 0.454545,
+    "false_holes": 1.0,
+    "defect_against_healthy": 0.251654
+   },
+   {
+    "model": "trained with groups A-E, 3000 steps",
+    "hole": [
+     40,
+     2.0
+    ],
+    "leftover_against_defect": 3.0,
+    "plates": 11,
+    "found": 0.272727,
+    "false_holes": 0.454545,
+    "defect_against_healthy": 0.251654
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     20,
+     0.75
+    ],
+    "leftover_against_defect": 0.0,
+    "plates": 13,
+    "found": 0.923077,
+    "false_holes": 0.076923,
+    "defect_against_healthy": 0.114318
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     20,
+     0.75
+    ],
+    "leftover_against_defect": 0.1,
+    "plates": 13,
+    "found": 0.923077,
+    "false_holes": 0.076923,
+    "defect_against_healthy": 0.114318
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     20,
+     0.75
+    ],
+    "leftover_against_defect": 0.2,
+    "plates": 13,
+    "found": 0.923077,
+    "false_holes": 0.076923,
+    "defect_against_healthy": 0.114318
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     20,
+     0.75
+    ],
+    "leftover_against_defect": 0.3,
+    "plates": 13,
+    "found": 0.923077,
+    "false_holes": 0.076923,
+    "defect_against_healthy": 0.114318
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     20,
+     0.75
+    ],
+    "leftover_against_defect": 0.4,
+    "plates": 13,
+    "found": 0.923077,
+    "false_holes": 0.076923,
+    "defect_against_healthy": 0.114318
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     20,
+     0.75
+    ],
+    "leftover_against_defect": 0.5,
+    "plates": 13,
+    "found": 0.923077,
+    "false_holes": 0.076923,
+    "defect_against_healthy": 0.114318
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     20,
+     0.75
+    ],
+    "leftover_against_defect": 0.7,
+    "plates": 13,
+    "found": 0.923077,
+    "false_holes": 0.076923,
+    "defect_against_healthy": 0.114318
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     20,
+     0.75
+    ],
+    "leftover_against_defect": 1.0,
+    "plates": 13,
+    "found": 0.923077,
+    "false_holes": 0.076923,
+    "defect_against_healthy": 0.114318
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     20,
+     0.75
+    ],
+    "leftover_against_defect": 1.5,
+    "plates": 13,
+    "found": 0.923077,
+    "false_holes": 0.0,
+    "defect_against_healthy": 0.114318
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     20,
+     0.75
+    ],
+    "leftover_against_defect": 2.0,
+    "plates": 13,
+    "found": 0.461538,
+    "false_holes": 0.153846,
+    "defect_against_healthy": 0.114318
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     20,
+     0.75
+    ],
+    "leftover_against_defect": 3.0,
+    "plates": 13,
+    "found": 0.230769,
+    "false_holes": 0.538462,
+    "defect_against_healthy": 0.114318
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     30,
+     1.5
+    ],
+    "leftover_against_defect": 0.0,
+    "plates": 16,
+    "found": 1.0,
+    "false_holes": 0.0,
+    "defect_against_healthy": 0.259811
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     30,
+     1.5
+    ],
+    "leftover_against_defect": 0.1,
+    "plates": 16,
+    "found": 1.0,
+    "false_holes": 0.0,
+    "defect_against_healthy": 0.259811
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     30,
+     1.5
+    ],
+    "leftover_against_defect": 0.2,
+    "plates": 16,
+    "found": 1.0,
+    "false_holes": 0.0,
+    "defect_against_healthy": 0.259811
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     30,
+     1.5
+    ],
+    "leftover_against_defect": 0.3,
+    "plates": 16,
+    "found": 0.9375,
+    "false_holes": 0.0625,
+    "defect_against_healthy": 0.259811
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     30,
+     1.5
+    ],
+    "leftover_against_defect": 0.4,
+    "plates": 16,
+    "found": 0.9375,
+    "false_holes": 0.0625,
+    "defect_against_healthy": 0.259811
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     30,
+     1.5
+    ],
+    "leftover_against_defect": 0.5,
+    "plates": 16,
+    "found": 0.9375,
+    "false_holes": 0.1875,
+    "defect_against_healthy": 0.259811
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     30,
+     1.5
+    ],
+    "leftover_against_defect": 0.7,
+    "plates": 16,
+    "found": 0.875,
+    "false_holes": 0.25,
+    "defect_against_healthy": 0.259811
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     30,
+     1.5
+    ],
+    "leftover_against_defect": 1.0,
+    "plates": 16,
+    "found": 0.875,
+    "false_holes": 0.625,
+    "defect_against_healthy": 0.259811
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     30,
+     1.5
+    ],
+    "leftover_against_defect": 1.5,
+    "plates": 16,
+    "found": 0.3125,
+    "false_holes": 1.25,
+    "defect_against_healthy": 0.259811
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     30,
+     1.5
+    ],
+    "leftover_against_defect": 2.0,
+    "plates": 16,
+    "found": 0.3125,
+    "false_holes": 1.6875,
+    "defect_against_healthy": 0.259811
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     30,
+     1.5
+    ],
+    "leftover_against_defect": 3.0,
+    "plates": 16,
+    "found": 0.25,
+    "false_holes": 1.5,
+    "defect_against_healthy": 0.259811
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     40,
+     2.0
+    ],
+    "leftover_against_defect": 0.0,
+    "plates": 11,
+    "found": 1.0,
+    "false_holes": 0.0,
+    "defect_against_healthy": 0.251654
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     40,
+     2.0
+    ],
+    "leftover_against_defect": 0.1,
+    "plates": 11,
+    "found": 1.0,
+    "false_holes": 0.0,
+    "defect_against_healthy": 0.251654
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     40,
+     2.0
+    ],
+    "leftover_against_defect": 0.2,
+    "plates": 11,
+    "found": 1.0,
+    "false_holes": 0.0,
+    "defect_against_healthy": 0.251654
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     40,
+     2.0
+    ],
+    "leftover_against_defect": 0.3,
+    "plates": 11,
+    "found": 1.0,
+    "false_holes": 0.0,
+    "defect_against_healthy": 0.251654
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     40,
+     2.0
+    ],
+    "leftover_against_defect": 0.4,
+    "plates": 11,
+    "found": 1.0,
+    "false_holes": 0.0,
+    "defect_against_healthy": 0.251654
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     40,
+     2.0
+    ],
+    "leftover_against_defect": 0.5,
+    "plates": 11,
+    "found": 1.0,
+    "false_holes": 0.090909,
+    "defect_against_healthy": 0.251654
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     40,
+     2.0
+    ],
+    "leftover_against_defect": 0.7,
+    "plates": 11,
+    "found": 1.0,
+    "false_holes": 0.090909,
+    "defect_against_healthy": 0.251654
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     40,
+     2.0
+    ],
+    "leftover_against_defect": 1.0,
+    "plates": 11,
+    "found": 0.818182,
+    "false_holes": 0.454545,
+    "defect_against_healthy": 0.251654
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     40,
+     2.0
+    ],
+    "leftover_against_defect": 1.5,
+    "plates": 11,
+    "found": 0.545455,
+    "false_holes": 0.818182,
+    "defect_against_healthy": 0.251654
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     40,
+     2.0
+    ],
+    "leftover_against_defect": 2.0,
+    "plates": 11,
+    "found": 0.272727,
+    "false_holes": 1.545455,
+    "defect_against_healthy": 0.251654
+   },
+   {
+    "model": "rehearsal, about 25 minutes of training, without group C",
+    "hole": [
+     40,
+     2.0
+    ],
+    "leftover_against_defect": 3.0,
+    "plates": 11,
+    "found": 0.272727,
+    "false_holes": 1.363636,
+    "defect_against_healthy": 0.251654
+   }
+  ]
+ },
+ "size": {
+  "kind": "PHYSICS-SIMULATED",
+  "plates": [
+   {
+    "hole": [
+     20,
+     2.0
+    ],
+    "place": [
+     95.0,
+     50.0
+    ],
+    "defect_against_healthy": 0.233555
+   },
+   {
+    "hole": [
+     20,
+     1.5
+    ],
+    "place": [
+     80.0,
+     77.5
+    ],
+    "defect_against_healthy": 0.278467
+   },
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "place": [
+     92.5,
+     57.5
+    ],
+    "defect_against_healthy": 0.153212
+   },
+   {
+    "hole": [
+     30,
+     2.0
+    ],
+    "place": [
+     167.5,
+     57.5
+    ],
+    "defect_against_healthy": 0.274462
+   },
+   {
+    "hole": [
+     30,
+     2.0
+    ],
+    "place": [
+     87.5,
+     75.0
+    ],
+    "defect_against_healthy": 0.273769
+   },
+   {
+    "hole": [
+     30,
+     0.75
+    ],
+    "place": [
+     95.0,
+     70.0
+    ],
+    "defect_against_healthy": 0.236063
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "place": [
+     85.0,
+     82.5
+    ],
+    "defect_against_healthy": 0.313445
+   },
+   {
+    "hole": [
+     40,
+     0.75
+    ],
+    "place": [
+     212.5,
+     115.0
+    ],
+    "defect_against_healthy": 0.344936
+   },
+   {
+    "hole": [
+     20,
+     1.5
+    ],
+    "place": [
+     227.5,
+     100.0
+    ],
+    "defect_against_healthy": 0.263145
+   },
+   {
+    "hole": [
+     30,
+     2.0
+    ],
+    "place": [
+     200.0,
+     197.5
+    ],
+    "defect_against_healthy": 0.269953
+   },
+   {
+    "hole": [
+     40,
+     1.5
+    ],
+    "place": [
+     217.5,
+     165.0
+    ],
+    "defect_against_healthy": 0.260369
+   },
+   {
+    "hole": [
+     20,
+     1.5
+    ],
+    "place": [
+     157.5,
+     100.0
+    ],
+    "defect_against_healthy": 0.285487
+   },
+   {
+    "hole": [
+     30,
+     0.75
+    ],
+    "place": [
+     217.5,
+     105.0
+    ],
+    "defect_against_healthy": 0.24055
+   },
+   {
+    "hole": [
+     20,
+     1.5
+    ],
+    "place": [
+     247.5,
+     137.5
+    ],
+    "defect_against_healthy": 0.260441
+   },
+   {
+    "hole": [
+     20,
+     1.5
+    ],
+    "place": [
+     245.0,
+     155.0
+    ],
+    "defect_against_healthy": 0.249825
+   },
+   {
+    "hole": [
+     40,
+     0.75
+    ],
+    "place": [
+     100.0,
+     62.5
+    ],
+    "defect_against_healthy": 0.330683
+   },
+   {
+    "hole": [
+     20,
+     2.0
+    ],
+    "place": [
+     102.5,
+     50.0
+    ],
+    "defect_against_healthy": 0.23293
+   },
+   {
+    "hole": [
+     40,
+     0.75
+    ],
+    "place": [
+     167.5,
+     105.0
+    ],
+    "defect_against_healthy": 0.368325
+   },
+   {
+    "hole": [
+     20,
+     2.0
+    ],
+    "place": [
+     87.5,
+     65.0
+    ],
+    "defect_against_healthy": 0.214012
+   },
+   {
+    "hole": [
+     20,
+     1.5
+    ],
+    "place": [
+     227.5,
+     172.5
+    ],
+    "defect_against_healthy": 0.24889
+   },
+   {
+    "hole": [
+     40,
+     2.0
+    ],
+    "place": [
+     112.5,
+     97.5
+    ],
+    "defect_against_healthy": 0.320787
+   },
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "place": [
+     80.0,
+     422.5
+    ],
+    "defect_against_healthy": 0.153733
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "place": [
+     135.0,
+     55.0
+    ],
+    "defect_against_healthy": 0.315761
+   },
+   {
+    "hole": [
+     40,
+     0.75
+    ],
+    "place": [
+     397.5,
+     262.5
+    ],
+    "defect_against_healthy": 0.33758
+   },
+   {
+    "hole": [
+     20,
+     1.5
+    ],
+    "place": [
+     217.5,
+     312.5
+    ],
+    "defect_against_healthy": 0.24145
+   }
+  ],
+  "trend": "defect/healthy = exp(a) * diameter^b * depth^c, all single holes",
+  "numbers": [
+   -3.196248,
+   0.555002,
+   0.155378
+  ],
+  "typical_factor_between_places": 1.157233,
+  "asked": [
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "trend": 0.206324,
+    "measured": [
+     0.153212,
+     0.153733
+    ]
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "trend": 0.287776,
+    "measured": [
+     0.313445,
+     0.315761
+    ]
+   },
+   {
+    "hole": [
+     40,
+     2.0
+    ],
+    "trend": 0.353027,
+    "measured": [
+     0.320787
+    ]
+   }
+  ]
+ },
+ "ideal": {
+  "kind": "PHYSICS-SIMULATED",
+  "patterns": 200,
+  "rows": [
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 0.0,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 0.1,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 0.2,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 0.3,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 0.4,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 0.5,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 0.7,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 1.0,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 1.5,
+    "holes": 2,
+    "tries": 192,
+    "found": 0.973958
+   },
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 2.0,
+    "holes": 2,
+    "tries": 192,
+    "found": 0.916667
+   },
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 3.0,
+    "holes": 2,
+    "tries": 192,
+    "found": 0.744792
+   },
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 4.0,
+    "holes": 2,
+    "tries": 192,
+    "found": 0.526042
+   },
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 6.0,
+    "holes": 2,
+    "tries": 192,
+    "found": 0.21875
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 0.0,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 0.1,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 0.2,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 0.3,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 0.4,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 0.5,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 0.7,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 1.0,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 1.5,
+    "holes": 2,
+    "tries": 192,
+    "found": 0.994792
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 2.0,
+    "holes": 2,
+    "tries": 192,
+    "found": 0.994792
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 3.0,
+    "holes": 2,
+    "tries": 192,
+    "found": 0.723958
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 4.0,
+    "holes": 2,
+    "tries": 192,
+    "found": 0.536458
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 6.0,
+    "holes": 2,
+    "tries": 192,
+    "found": 0.21875
+   },
+   {
+    "hole": [
+     40,
+     2.0
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 0.0,
+    "holes": 1,
+    "tries": 96,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     40,
+     2.0
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 0.1,
+    "holes": 1,
+    "tries": 96,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     40,
+     2.0
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 0.2,
+    "holes": 1,
+    "tries": 96,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     40,
+     2.0
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 0.3,
+    "holes": 1,
+    "tries": 96,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     40,
+     2.0
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 0.4,
+    "holes": 1,
+    "tries": 96,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     40,
+     2.0
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 0.5,
+    "holes": 1,
+    "tries": 96,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     40,
+     2.0
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 0.7,
+    "holes": 1,
+    "tries": 96,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     40,
+     2.0
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 1.0,
+    "holes": 1,
+    "tries": 96,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     40,
+     2.0
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 1.5,
+    "holes": 1,
+    "tries": 96,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     40,
+     2.0
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 2.0,
+    "holes": 1,
+    "tries": 96,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     40,
+     2.0
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 3.0,
+    "holes": 1,
+    "tries": 96,
+    "found": 0.822917
+   },
+   {
+    "hole": [
+     40,
+     2.0
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 4.0,
+    "holes": 1,
+    "tries": 96,
+    "found": 0.572917
+   },
+   {
+    "hole": [
+     40,
+     2.0
+    ],
+    "recordings": 10,
+    "leftover_against_defect": 6.0,
+    "holes": 1,
+    "tries": 96,
+    "found": 0.239583
+   },
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 0.0,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 0.1,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 0.2,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 0.3,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 0.4,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 0.5,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 0.7,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 1.0,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 1.5,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 2.0,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 3.0,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 4.0,
+    "holes": 2,
+    "tries": 192,
+    "found": 0.9375
+   },
+   {
+    "hole": [
+     20,
+     0.75
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 6.0,
+    "holes": 2,
+    "tries": 192,
+    "found": 0.677083
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 0.0,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 0.1,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 0.2,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 0.3,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 0.4,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 0.5,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 0.7,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 1.0,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 1.5,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 2.0,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 3.0,
+    "holes": 2,
+    "tries": 192,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 4.0,
+    "holes": 2,
+    "tries": 192,
+    "found": 0.953125
+   },
+   {
+    "hole": [
+     30,
+     1.5
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 6.0,
+    "holes": 2,
+    "tries": 192,
+    "found": 0.6875
+   },
+   {
+    "hole": [
+     40,
+     2.0
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 0.0,
+    "holes": 1,
+    "tries": 96,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     40,
+     2.0
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 0.1,
+    "holes": 1,
+    "tries": 96,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     40,
+     2.0
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 0.2,
+    "holes": 1,
+    "tries": 96,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     40,
+     2.0
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 0.3,
+    "holes": 1,
+    "tries": 96,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     40,
+     2.0
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 0.4,
+    "holes": 1,
+    "tries": 96,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     40,
+     2.0
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 0.5,
+    "holes": 1,
+    "tries": 96,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     40,
+     2.0
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 0.7,
+    "holes": 1,
+    "tries": 96,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     40,
+     2.0
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 1.0,
+    "holes": 1,
+    "tries": 96,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     40,
+     2.0
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 1.5,
+    "holes": 1,
+    "tries": 96,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     40,
+     2.0
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 2.0,
+    "holes": 1,
+    "tries": 96,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     40,
+     2.0
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 3.0,
+    "holes": 1,
+    "tries": 96,
+    "found": 1.0
+   },
+   {
+    "hole": [
+     40,
+     2.0
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 4.0,
+    "holes": 1,
+    "tries": 96,
+    "found": 0.895833
+   },
+   {
+    "hole": [
+     40,
+     2.0
+    ],
+    "recordings": 35,
+    "leftover_against_defect": 6.0,
+    "holes": 1,
+    "tries": 96,
+    "found": 0.71875
+   }
+  ]
+ },
+ "now": {
+  "kind": "PHYSICS-SIMULATED",
+  "recordings": 35,
+  "rows": [
+   {
+    "differences": "expected differences",
+    "hole": [
+     20,
+     0.75
+    ],
+    "scans": 16,
+    "against_defect": 0.614426,
+    "against_defect_worst_tenth": 0.725429,
+    "against_healthy": 0.093861,
+    "against_healthy_worst_tenth": 0.106701
+   },
+   {
+    "differences": "expected differences",
+    "hole": [
+     30,
+     1.5
+    ],
+    "scans": 16,
+    "against_defect": 0.333525,
+    "against_defect_worst_tenth": 0.403482,
+    "against_healthy": 0.106062,
+    "against_healthy_worst_tenth": 0.11921
+   },
+   {
+    "differences": "expected differences",
+    "hole": [
+     40,
+     2.0
+    ],
+    "scans": 8,
+    "against_defect": 0.369103,
+    "against_defect_worst_tenth": 0.418219,
+    "against_healthy": 0.117286,
+    "against_healthy_worst_tenth": 0.126015
+   },
+   {
+    "differences": "twice as large",
+    "hole": [
+     20,
+     0.75
+    ],
+    "scans": 16,
+    "against_defect": 1.067992,
+    "against_defect_worst_tenth": 1.321319,
+    "against_healthy": 0.170864,
+    "against_healthy_worst_tenth": 0.19585
+   },
+   {
+    "differences": "twice as large",
+    "hole": [
+     30,
+     1.5
+    ],
+    "scans": 16,
+    "against_defect": 0.570398,
+    "against_defect_worst_tenth": 0.764886,
+    "against_healthy": 0.18022,
+    "against_healthy_worst_tenth": 0.202228
+   },
+   {
+    "differences": "twice as large",
+    "hole": [
+     40,
+     2.0
+    ],
+    "scans": 8,
+    "against_defect": 0.60713,
+    "against_defect_worst_tenth": 0.708622,
+    "against_healthy": 0.178861,
+    "against_healthy_worst_tenth": 0.210958
+   }
+  ]
+ }
+}
