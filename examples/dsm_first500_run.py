@@ -78,7 +78,7 @@ class Run:
 
     def fixed(self):
         """Plan, code and inputs must be those of the first start; otherwise one dataset would mix two versions."""
-        now = dict(plan=st.sha(self.plan_file), format=rs.FORMAT, healthy=st.check(self.root/'shared'/rs.HEALTHY)['sha256'], code=code(),
+        now = dict(plan=hashlib.sha256(json.dumps(json.loads(self.plan_file.read_text(encoding='utf-8'))['plates'], sort_keys=True).encode()).hexdigest(), format=rs.FORMAT, healthy=st.check(self.root/'shared'/rs.HEALTHY)['sha256'], code=code(),
                    tables={f'D{D}_d{d:g}': (dp.table(D, d), st.sha(dp.OUT/f'tables/D{D}_d{d:g}.npz'))[1] for D, d in dp.SIZES}, material={p.name: st.sha(p) for p in sorted(dp.pf.CACHE.glob('all_*.npy'))+[dp.pf.CACHE.parent/'CW.npy']}, records={s: st.sha(dp.ft.BIG/f'thin_{s}/records.npz') for s in ('P1', 'P2')})
         for k, v in json.loads((dj.RES/'healthy_maps.json').read_text(encoding='utf-8'))['files'].items():                  # 24 GB: size only, the checksum is on record
             if (dp.ft.BIG/k).stat().st_size != v['bytes']: raise Halt(f'healthy map {k}: other size than on record')

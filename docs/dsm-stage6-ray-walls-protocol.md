@@ -2442,3 +2442,5 @@ because of the test: 6 plates were too few, all had started before the refused o
 closer to it). F001-F500 are unchanged. Split 410 / 40 / 60. 460 walls (33 exist), 354 fits (28 exist). Refused plates are not replaced.
 **Run:** `python -m examples.dsm_first500_run` (start and continue), `status`, `verify`. Estimate from the sample: 7-9 h with 8 workers. NOT started.
 **The AI program** (`reconstruction_ai/large/store.py`, other worktree, not changed) reads the old fields and ignores new ones, but makes its own split: it does not read `split` from the plate files.
+
+The converter of the AI program read all 5 files of I1 in format 2 without a problem (scratch folder, its own code unchanged).
