@@ -12,11 +12,11 @@ from pathlib import Path
 
 import numpy as np
 
-from examples import dsm_assemble as da, dsm_rw_assemble as ra, dsm_rw_e as re, dsm_rw_walls as rw
+from examples import dsm_assemble as da, dsm_data as dd, dsm_rw_assemble as ra, dsm_rw_e as re, dsm_rw_walls as rw
 from traxis import dsm_walls_fast as wf
 
 VERSION = 'plate-fast-1'; GRID = 'g1800'; FR = re.FROZEN; NM = da.NMAX+1
-CACHE = Path('outputs/dsm/plate_fast/material'); RES = Path('docs/research-results/dsm/plate_fast')
+CACHE = dd.TABLES/'material'; RES = Path('docs/research-results/dsm/plate_fast')
 TAU_MAX = 415e-6; D_S = rw.CFG['D_s']
 
 

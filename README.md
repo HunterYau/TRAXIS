@@ -16,6 +16,9 @@ historical. Seeded [mounting randomization](docs/pzt-domain-randomization.md)
 now varies actual PZT positions, contact radii and coupling, including independent
 baseline/current remounts. Ranges remain provisional. See [current hardware requirements](docs/current-hardware.md).
 
+**Making the 510 dataset plates on another computer:** see
+[dataset510/README.md](dataset510/README.md) (`plates510.py`).
+
 ## Solver decision
 
 Use COMSOL's 3D Elastic Waves / Piezoelectric Waves, Time Explicit formulation

@@ -94,7 +94,7 @@ def plate(L_mm):
 
 def resources():
     import psutil, shutil, subprocess
-    v = psutil.virtual_memory(); sw = psutil.swap_memory(); du = shutil.disk_usage('C:/')
+    v = psutil.virtual_memory(); sw = psutil.swap_memory(); du = shutil.disk_usage('.')
     g = subprocess.run(['nvidia-smi', '--query-gpu=memory.used,memory.free', '--format=csv,noheader,nounits'], capture_output=True, text=True).stdout.split(',')
     return dict(ram_available_gb=v.available/1e9, swap_used_gb=sw.used/1e9, disk_c_free_gb=du.free/1e9, gpu_used_mib=float(g[0]), gpu_free_mib=float(g[1]))
 

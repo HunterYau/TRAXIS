@@ -2444,3 +2444,11 @@ closer to it). F001-F500 are unchanged. Split 410 / 40 / 60. 460 walls (33 exist
 **The AI program** (`reconstruction_ai/large/store.py`, other worktree, not changed) reads the old fields and ignores new ones, but makes its own split: it does not read `split` from the plate files.
 
 The converter of the AI program read all 5 files of I1 in format 2 without a problem (scratch folder, its own code unchanged).
+
+## J. The 510 plates on another computer (user, 2026-12-25). Registered before the comparison
+One data folder (`examples/dsm_data.py`), set by `plates510.py setup --data`; no other fixed path. Input files: manifest `dataset510/manifest.json` (sizes, SHA256). Method, limits, plan and file format do not change.
+**J1.** New clone from GitHub on another drive, copy of the data package in another folder whose name has spaces: `setup`, `check`, `test`. **Pass:** F123 (wall and fit built there), F442 and F296 (stored walls and fits): every one of the 392 signals
+within 1e-5 (relative, whole record) of the stored sample signals; and no file outside the two folders is read, except Windows, the Python 3.12 installation and its packages in `dataset510/venv`.
+**J2.** The full run refuses to start when setup, check or test is missing, or was passed with another data folder, computer or code; `check` finds a changed byte, a missing file and too little RAM.
+**J3 (another processor, emulated here).** The same test with the arithmetic libraries limited to older processor types (OpenBLAS `Haswell`, `Sandybridge`; numpy without AVX2/FMA). Same limit 1e-5. If it fails, `test` would refuse computers of that type, and that is reported.
+**J4.** I2 (killed run, refusal, damaged files, low memory) repeated with the changed runner in the clone.

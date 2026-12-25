@@ -52,7 +52,7 @@ def main():
                  order_file_MB_404=per/1e6, C9_field_files=16, C9_fields_GB=c9_fields/1e9, checkb_GB=4*40*CHECKB_ORDER/1e9,
                  wandowski_GB=.01)
     cache['total_GB'] = ((tab+c2+tol+dil+40)*per+c9_fields+4*40*CHECKB_ORDER)/1e9+.01
-    free = shutil.disk_usage('C:/').free; cache.update(C_free_now_GB=free/1e9, C_free_after_GB=free/1e9-cache['total_GB'],
+    free = shutil.disk_usage('.').free; cache.update(C_free_now_GB=free/1e9, C_free_after_GB=free/1e9-cache['total_GB'],
                                                          C_free_after_if_pagefile_grows_4GB=free/1e9-cache['total_GB']-4)
     cache['fits_with_10GB_free'] = cache['C_free_after_if_pagefile_grows_4GB'] >= 10
     out = dict(v4, projection=proj, projection_factors=factors, wandowski=wand, cache=cache,

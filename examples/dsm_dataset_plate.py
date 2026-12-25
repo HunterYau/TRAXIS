@@ -14,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
-from examples import dsm_causal_band5 as c5, dsm_dataset_json as dj, dsm_fits_quick as fq, dsm_fits_thin as ft, dsm_plate_fast as pf, dsm_plate_lean as pl, dsm_plate_run as pr, dsm_response as rs, dsm_stage6 as s6, dsm_store as st, dsm_symmetry as sy, dsm_wall_lean as wl, dsm_wall_matrix as wm
+from examples import dsm_causal_band5 as c5, dsm_data as dd, dsm_dataset_json as dj, dsm_fits_quick as fq, dsm_fits_thin as ft, dsm_plate_fast as pf, dsm_plate_lean as pl, dsm_plate_run as pr, dsm_response as rs, dsm_stage6 as s6, dsm_store as st, dsm_symmetry as sy, dsm_wall_lean as wl, dsm_wall_matrix as wm
 
 OUT = Path('outputs/dsm/dataset'); NODES, DROP, FMAX = 160, 3e-3, 440e3; KEEP = 54; L_MM = 500.; RPZT = 3.5; C_S0 = 5400.; PRE = 5e-3; T_END = 400e-6
 SIZES = tuple((D, d) for D in (20, 30, 40) for d in (.75, 1.5, 2.)); RIM_EDGE, RIM_PZT, RIM_RIM = 40., 40., 20.; ALL = pl.ALL; WALL_A = .020          # all walls are stored at the 40 mm order limits
@@ -38,9 +38,12 @@ def check_plate(D, rim_pzt=RIM_PZT):
 
 
 # ------------------------------------------------------------------------------------------------------------ inputs
+def table_path(D, d): return dd.TABLES/f'scattering/D{D}_d{d:g}.npz'
+
+
 def table(D, d):
     """(T, nT) top convention, converted once."""
-    p = OUT/f'tables/D{D}_d{d:g}.npz'
+    p = table_path(D, d)
     if not p.exists():
         from examples import dsm_sim30_cmp as sc
         T, n = sc.table(D, d); p.parent.mkdir(parents=True, exist_ok=True); t = p.with_suffix(f'.{os.getpid()}.npz'); np.savez(t, T=T, nT=n); os.replace(t, p)
@@ -149,7 +152,7 @@ def reciprocity(res, f, dt, n):
     e = [float(np.linalg.norm(Y[(a, b, q)]-Y[(b, a, q)])/np.linalg.norm(Y[(a, b, q)])) for i, a in enumerate(ALL) for b in ALL[i+1:] for q in c5.BURSTS]; return dict(reciprocity_worst=max(e), reciprocity_median=float(np.median(e)))
 
 
-def git(*a): return subprocess.run(['git', *a], capture_output=True, text=True).stdout.strip()
+def git(*a): return subprocess.run(['git', *a], capture_output=True, text=True, cwd=dd.ROOT).stdout.strip()
 
 
 def make(bench, name, D, folder=None, save=True, rim_pzt=RIM_PZT, refused=None, extra=None):
@@ -191,7 +194,7 @@ def verify(p, name, D, bench):
 def write(p, name, D, r, dt, m, new=None, extra=None):
     """Signals (56 pairs, 7 bursts, samples) float32 every 54th step (0.249 us; the bursts end at 455 kHz), with their labels."""
     pairs = [(c, x) for c in range(8) for x in ALL if x != ALL[c]]; y = np.stack([[r['signals'][(c, x, fc)][KEEP-1::KEEP] for fc in c5.BURSTS] for c, x in pairs]).astype(np.float32); n = y.shape[2]
-    meta = dict(plate=name, defects=D, defect_kind='flat round recess, bottom face, sharp corner', units='mm', plate_mm=[500, 500, 3.175], method='L2f', nodes=NODES, drop=DROP, fmax_hz=FMAX, bounces=r['J'], checks=m, commit=git('rev-parse', 'HEAD'), signal='defect minus healthy voltage, burst drive, band filter h5b',
+    meta = dict(plate=name, defects=D, defect_kind='flat round recess, bottom face, sharp corner', units='mm', plate_mm=[500, 500, 3.175], method='L2f', nodes=NODES, drop=DROP, fmax_hz=FMAX, bounces=r['J'], checks=m, commit=st.commit(), signal='defect minus healthy voltage, burst drive, band filter h5b',
                 healthy_maps='thin maps, 1 in 4 nodes: failed the full 0.2 % test, accepted for centres on the 2.5 mm mesh grid only', accuracy='generation checks only: accuracy at this position was not tested against a direct simulation', **(extra or {}))
     t = p.with_name(p.stem+'.tmp.npz'); np.savez(t, y=y, t=(np.arange(n)+1)*KEEP*dt, transmitter=np.array([ALL[c] for c, _ in pairs]), receiver=np.array([x for _, x in pairs]), burst_hz=np.array(c5.BURSTS), meta=json.dumps(meta, default=float), **(new or {})); os.replace(t, p)
-    return dict(path=str(p), bytes=p.stat().st_size, sha256=hashlib.sha256(p.read_bytes()).hexdigest())
+    return dict(path=f'{p.parent.name}/{p.name}', bytes=p.stat().st_size, sha256=hashlib.sha256(p.read_bytes()).hexdigest())

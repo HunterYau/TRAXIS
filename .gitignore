@@ -34,3 +34,8 @@ Desktop.ini
 .env.*
 !.env.example
 
+
+# 510-plate run: files of this computer only
+/dataset510/venv/
+/dataset510/local.cfg
+/dataset510/passed.json

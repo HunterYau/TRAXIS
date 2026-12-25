@@ -1,12 +1,13 @@
 """The 510 plates of F500_plan.json: one command that starts the run and, given again, continues it.
 
-  python -m examples.dsm_first500_run            start or continue
-  python -m examples.dsm_first500_run status     progress and refused plates; changes nothing
-  python -m examples.dsm_first500_run verify     every checksum of plates, walls and fits; changes nothing
+  python plates510.py run       start or continue; refuses until setup, check and test have passed on this computer
+  python plates510.py status    progress and refused plates; changes nothing
+  python plates510.py verify    every checksum of plates, walls and fits; changes nothing
+  python plates510.py stop      the run ends after its running jobs
 
-Folder first500 on E: plates/ (accepted, format 2), refused/ (signals, labels, failed check), walls/ and fits/ (with version and checksum), shared/ (healthy response), run/ (log, records, inputs).
+Data folder (dsm_data): plates/ (accepted, format 2), refused/ (signals, labels, failed check), walls/ and fits/ (with version and checksum), shared/ (healthy response), run/ (log, records, inputs).
 Order: a plate is made as soon as its walls and fits exist. At least 3 GB of RAM stay free: jobs start only with 0.5 GB to spare, and the newest own job is ended (and redone later) when less than 3.3 GB are free.
-Stops, after the running jobs have finished: more than 5 % of the plan refused, a plate that does not converge or has bad values, any failed check or job. Stop by hand: Ctrl+C, or create run/STOP.
+Stops, after the running jobs have finished: more than 5 % of the plan refused, a plate that does not converge or has bad values, any failed check or job. Stop by hand: Ctrl+C, or the stop command (file run/STOP; the next start removes it).
 """
 import os
 for _k in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'): os.environ[_k] = '1'
@@ -21,13 +22,23 @@ from pathlib import Path
 import numpy as np
 import psutil
 
-from examples import dsm_dataset_json as dj, dsm_dataset_plate as dp, dsm_dataset_run as dr, dsm_first500 as f5, dsm_ram as ram, dsm_response as rs, dsm_store as st
+from examples import dsm_data as dd, dsm_dataset_json as dj, dsm_dataset_plate as dp, dsm_dataset_run as dr, dsm_first500 as f5, dsm_ram as ram, dsm_response as rs, dsm_store as st
 
-LIMIT = .05; WORKERS = 8; CAP = dict(wall=8, fit=3, plate1=4, plate2=4); START, STOP = ram.RESERVE_GB+.5, ram.RESERVE_GB+.3; DISK_GB = 10.
-OWN = ('dsm_first500', 'dsm_first500_run', 'dsm_dataset_run', 'dsm_dataset_json', 'dsm_ram')                   # plan and bookkeeping: do not touch the numbers
+LIMIT = .05; WORKERS = 8; START, STOP = ram.RESERVE_GB+.5, ram.RESERVE_GB+.3; DISK_GB = 10.
+OWN = ('dsm_data', 'dsm_first500', 'dsm_first500_kit', 'dsm_first500_run', 'dsm_dataset_run', 'dsm_dataset_json', 'dsm_ram')                   # plan and bookkeeping: do not touch the numbers
 
 
 class Halt(RuntimeError): pass
+
+
+def caps(n):
+    """Jobs of one kind at the same time, for n workers. 8 workers: 8 walls, 3 fits, 4 plates."""
+    p = max(1, n//2); return dict(wall=n, fit=max(1, (3*n+4)//8), plate1=p, plate2=p)
+
+
+def awake(on):
+    """Windows: no automatic sleep while the run is going (closing the lid or shutting down still ends it)."""
+    if sys.platform == 'win32': import ctypes; ctypes.windll.kernel32.SetThreadExecutionState(0x80000001 if on else 0x80000000)
 
 
 def code():
@@ -49,9 +60,9 @@ def job(kind, a, q):
 
 
 class Run:
-    def __init__(self, root=f5.BIG, out=None, plates=None, limit=LIMIT):
+    def __init__(self, root=None, out=None, plates=None, limit=LIMIT, workers=WORKERS):
         """root: walls, fits, shared; out: plates, refused, run (other folder only for tests)."""
-        self.root, self.out = Path(root), Path(out or root); self.dir = self.out/'run'; self.plan_file = dj.RES/'F500_plan.json'; P = json.loads(self.plan_file.read_text(encoding='utf-8'))['plates']
+        root = root or dd.DATA; self.root, self.out = Path(root), Path(out or root); self.full = plates is None; self.workers = workers; self.cap = caps(workers); self.took = {}; self.dir = self.out/'run'; self.plan_file = dj.RES/'F500_plan.json'; P = json.loads(self.plan_file.read_text(encoding='utf-8'))['plates']
         self.plates = [P[i] for i in np.random.default_rng(f5.SEED).permutation(len(P))] if plates is None else [p for n in plates for p in P if p['plate'] == n]; self.most = int(limit*len(self.plates)+1e-9); self.rec = self.dir/'records.jsonl'; self.last = 0.
 
     def log(self, s):
@@ -79,7 +90,7 @@ class Run:
     def fixed(self):
         """Plan, code and inputs must be those of the first start; otherwise one dataset would mix two versions."""
         now = dict(plan=hashlib.sha256(json.dumps(json.loads(self.plan_file.read_text(encoding='utf-8'))['plates'], sort_keys=True).encode()).hexdigest(), format=rs.FORMAT, healthy=st.check(self.root/'shared'/rs.HEALTHY)['sha256'], code=code(),
-                   tables={f'D{D}_d{d:g}': (dp.table(D, d), st.sha(dp.OUT/f'tables/D{D}_d{d:g}.npz'))[1] for D, d in dp.SIZES}, material={p.name: st.sha(p) for p in sorted(dp.pf.CACHE.glob('all_*.npy'))+[dp.pf.CACHE.parent/'CW.npy']}, records={s: st.sha(dp.ft.BIG/f'thin_{s}/records.npz') for s in ('P1', 'P2')})
+                   tables={f'D{D}_d{d:g}': (dp.table(D, d), st.sha(dp.table_path(D, d)))[1] for D, d in dp.SIZES}, material={p.name: st.sha(p) for p in sorted(dp.pf.CACHE.glob('all_*.npy'))+[dp.pf.CACHE.parent/'CW.npy']}, records={s: st.sha(dp.ft.BIG/f'thin_{s}/records.npz') for s in ('P1', 'P2')})
         for k, v in json.loads((dj.RES/'healthy_maps.json').read_text(encoding='utf-8'))['files'].items():                  # 24 GB: size only, the checksum is on record
             if (dp.ft.BIG/k).stat().st_size != v['bytes']: raise Halt(f'healthy map {k}: other size than on record')
         p = self.dir/'inputs.json'
@@ -131,13 +142,16 @@ class Run:
         return {k: (kind, a, [n for n in need if n in J]) for k, (kind, a, need) in J.items()}
 
     def go(self):
+        if self.full:
+            from examples import dsm_first500_kit as kit
+            if (m := kit.missing()): raise Halt('the run does not start: '+'; '.join(m))
         for d in ('run', 'plates', 'refused'): (self.out/d).mkdir(parents=True, exist_ok=True)
-        lock = self.lock()
+        lock = self.lock(); (self.dir/'STOP').unlink(missing_ok=True); awake(True)
         try: return self.work()
-        finally: lock.unlink(missing_ok=True)
+        finally: awake(False); lock.unlink(missing_ok=True)
 
     def work(self):
-        self.fixed(); self.tidy(); R = self.done(); J = self.jobs(R); n = [sum(v[0] == k or v[0].startswith(k) for v in J.values()) for k in ('wall', 'fit', 'plate')]; self.log(f'{"continue" if R else "start"}: {len(R)} of {len(self.plates)} plates finished; to do: {n[0]} walls, {n[1]} fits, {n[2]} plates')
+        self.fixed(); self.tidy(); R = self.done(); J = self.jobs(R); n = [sum(v[0] == k or v[0].startswith(k) for v in J.values()) for k in ('wall', 'fit', 'plate')]; self.log(f'{"continue" if R else "start"}: {len(R)} of {len(self.plates)} plates finished; to do: {n[0]} walls, {n[1]} fits, {n[2]} plates; up to {self.workers} workers')
         ctx = mp.get_context('spawn'); run = []; low = ram.free_gb(); ended = 0; count = 0; total = len(J); why = self.stop_reason(R); t0 = time.time(); byname = {p['plate']: p for p in self.plates}; waited = 0.
         try:
             while J or run:
@@ -150,7 +164,7 @@ class Run:
                     if not r['ok']: why = why or f'{name}: {r["error"]}'; self.log(f'FAILED {name}: {r["error"]}'); continue
                     for v in J.values():
                         if name in v[2]: v[2].remove(name)
-                    note = ''
+                    note = ''; self.took[name] = (kind, r['wall_s'])
                     if kind.startswith('plate'):
                         w = self.finish(byname[name], r); R[name] = r['result']; k = sum(not x['accepted'] for x in R.values()); note = f' {"accepted" if r["result"]["accepted"] else "REFUSED "+"; ".join(r["result"]["problems"])}; {len(R)} of {len(self.plates)} plates, {k} refused'; why = why or w or self.stop_reason(R)
                     self.log(f'{name}: {r["cpu_s"]:.0f} CPU-s, {r["peak_gb"]:.2f} GB{note}')
@@ -158,8 +172,8 @@ class Run:
                 free = ram.free_gb(); low = min(low, free)
                 if free < STOP and run: pr, q, name, kind, spec = run.pop(); pr.kill(); pr.join(); J = {name: spec, **J}; ended += 1; self.log(f'{free:.2f} GB free: ended {name}, redone later'); time.sleep(3); continue
                 if why and not run: break
-                if not why and J and len(run) < WORKERS:
-                    busy = [x[3] for x in run]; name = next((k for k, v in J.items() if not v[2] and busy.count(v[0]) < CAP[v[0]] and (not v[0].startswith('plate') or sum(b.startswith('plate') for b in busy) < 4)), None)
+                if not why and J and len(run) < self.workers:
+                    busy = [x[3] for x in run]; name = next((k for k, v in J.items() if not v[2] and busy.count(v[0]) < self.cap[v[0]] and (not v[0].startswith('plate') or sum(b.startswith('plate') for b in busy) < self.cap['plate1'])), None)
                     if name is not None:
                         grow = 0.
                         for x in run:
@@ -189,24 +203,13 @@ class Run:
         print(f'{n} walls, fits and shared files: checksums right'); R = self.done(); print(f'{len(R)} plates: checksums right')
 
 
-def register():
-    """Once: version and checksum for the walls and fits made before the store had them (sample of 2026-12-25)."""
-    L = dp.wall_limits(dp.pf.Material()); P = json.loads((dj.RES/'F500_plan.json').read_text(encoding='utf-8'))['plates']; note = dict(note='made for the 28-plate sample at commit c930f1a, before the store had checksums'); w = {}; f = {}
-    for p in P:
-        for a in p['defects']:
-            f[f5.BIG/f'fits/x{a["x"]:g}_y{a["y"]:g}.npy'] = dr.pt(a)
-            for b in p['defects']: c = dp.wall_class(dr.pt(a), dr.pt(b))[1:]; w[dp.wall_path(f5.BIG/'walls', *c, L)] = c
-    n = [0, 0]
-    for p, c in w.items():
-        if p.exists() and not st.side(p).exists(): W = dp.wm.WallM.load(p); assert all(np.isfinite(M).all() for M in W.B.values()); st.seal(p, **dp.wall_info(*c), **note); n[0] += 1
-    for p, c in f.items():
-        if p.exists() and not st.side(p).exists(): assert np.isfinite(np.load(p)).all(); st.seal(p, **dp.fit_info(c), **note); n[1] += 1
-    print('registered walls, fits:', n, 'files without a plan entry:', sorted({q.name for d in ('walls', 'fits') for q in (f5.BIG/d).iterdir() if q.suffix in ('.npz', '.npy') and not st.side(q).exists()}))
-
-
 if __name__ == '__main__':
-    a = sys.argv[1] if len(sys.argv) > 1 else 'run'
+    a = sys.argv[1] if len(sys.argv) > 1 else 'status'
     try:
-        if a == 'register': register()
-        else: r = dict(run=Run().go, status=Run().status, verify=Run().verify)[a](); sys.exit(0 if a != 'run' or r['finished'] else 1)
+        if a == 'run':
+            from examples import dsm_first500_kit as kit
+            if (m := kit.missing()): raise Halt('the run does not start: '+'; '.join(m))
+            safe = max(1, kit.workers()[0]); n = min(int(sys.argv[2]), safe) if len(sys.argv) > 2 else safe; sys.exit(0 if Run(workers=n).go()['finished'] else 1)
+        elif a == 'stop': R = Run(); R.dir.mkdir(parents=True, exist_ok=True); (R.dir/'STOP').touch(); print('the run ends when its running jobs are finished (up to about 10 minutes)')
+        else: dict(status=Run().status, verify=Run().verify)[a]()
     except (Halt, st.BadFile) as e: print(f'STOPPED: {e}'); sys.exit(2)

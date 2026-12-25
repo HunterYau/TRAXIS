@@ -2,8 +2,9 @@
 import hashlib
 import json
 import os
-import subprocess
 from pathlib import Path
+
+from examples.dsm_data import commit
 
 VERSION = 'store-1'
 
@@ -16,9 +17,6 @@ def sha(p):
 
 
 def side(p): return Path(f'{p}.json')
-
-
-def commit(): return subprocess.run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
 
 
 def dump(p, obj): t = Path(f'{p}.{os.getpid()}.tmp'); t.write_text(json.dumps(obj, indent=1, default=float), encoding='utf-8'); os.replace(t, p)

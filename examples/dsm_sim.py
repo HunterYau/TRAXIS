@@ -11,11 +11,11 @@ from pathlib import Path
 
 import numpy as np
 
-from examples import dsm_lowmem as lm, dsm_ram as ram
+from examples import dsm_data as dd, dsm_lowmem as lm, dsm_ram as ram
 from examples.dsm_stage1 import DECIM, DT0, RECORD_STEPS, RING_HW, RING_R, layout, resources
 from examples.dsm_stage3 import ENERGY_EVERY, RESIDUAL_EVERY, hashes, recess_check, sha_file
 
-OUT = Path('outputs/dsm/sim30'); BIG = Path('E:/TRAXIS Project Outputs/dsm-thin-maps'); L_MM = 500; SETUP_GB = 3.6
+OUT = Path('outputs/dsm/sim30'); BIG = dd.MAPS; L_MM = 500; SETUP_GB = 3.6
 Z = (82.5, 182.5); R30 = dict(R=.015, depth=.00075, P=.020, n_in=3, n_out=4)
 LINES = (0, 2, 4, 6, 8)                                                          # thin pattern: even line numbers in x and y (period 10 lines = 5 mm)
 RUNS = dict(Z_healthy=dict(tx='P1', recess=True, removed=(), map='rings'), Z_defect=dict(tx='P1', recess=True, removed=('Z',), map=None),

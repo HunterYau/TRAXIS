@@ -15,10 +15,10 @@ from pathlib import Path
 
 import numpy as np
 
-from examples import dsm_fits_fast as ff, dsm_plate_run as pr, dsm_rw_walls as rw, dsm_stage6 as s6
+from examples import dsm_data as dd, dsm_fits_fast as ff, dsm_plate_run as pr, dsm_rw_walls as rw, dsm_stage6 as s6
 from examples.dsm_sim import BIG, L_MM, grid_lines
 
-OUT = Path('outputs/dsm/fits_thin'); GRID_MM = 2.5; PHASES = ((0., 0.), (2.5, 0.), (0., 2.5), (2.5, 2.5)); F = rw.grid_freqs('g1800')
+OUT = dd.TABLES/'fits'; GRID_MM = 2.5; PHASES = ((0., 0.), (2.5, 0.), (0., 2.5), (2.5, 2.5)); F = rw.grid_freqs('g1800')
 
 
 class OffGrid(ValueError): pass

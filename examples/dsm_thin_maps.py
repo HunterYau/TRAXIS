@@ -12,10 +12,10 @@ from pathlib import Path
 
 import numpy as np
 
-from examples import dsm_fits_fast as ff, dsm_full_method as fm, dsm_holdout4_cmp as hc, dsm_l2_cached as l2, dsm_later_bounces as lb, dsm_plate_run as pr, dsm_rw_walls as rw, dsm_stage6 as s6
+from examples import dsm_data as dd, dsm_fits_fast as ff, dsm_full_method as fm, dsm_holdout4_cmp as hc, dsm_l2_cached as l2, dsm_later_bounces as lb, dsm_plate_run as pr, dsm_rw_walls as rw, dsm_stage6 as s6
 from examples.dsm_stage1 import RING_HW, RING_R
 
-OUT = Path('outputs/dsm/thin_maps'); TMP = Path('E:/TRAXIS Project Outputs/tmp-thin-maps'); RES = Path('docs/research-results/dsm/dataset_prep'); LIMIT = 2e-3
+OUT = Path('outputs/dsm/thin_maps'); TMP = dd.DATA/'tmp-thin-maps'; RES = Path('docs/research-results/dsm/dataset_prep'); LIMIT = 2e-3
 GLL = np.array([0., .11747233803526769, .3573842417596774, .6426157582403226, .8825276619647323]); LINES = np.sort(np.r_[GLL, 1+GLL][::2])*2.5      # even node numbers of two elements, mm
 SHIFTS = ((0., 0.), (2.5, 0.), (0., 2.5), (2.5, 2.5), (1.55, 1.55), (1.55, 0.), (3.45, 1.55), (.45, 3.45), (4.5, .7)); F = rw.grid_freqs('g1800')
 

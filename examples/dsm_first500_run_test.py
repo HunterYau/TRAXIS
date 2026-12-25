@@ -13,7 +13,7 @@ import psutil
 
 from examples import dsm_dataset_json as dj, dsm_first500 as f5, dsm_first500_run as fr, dsm_ram as ram, dsm_store as st
 
-T = f5.BIG/'test_run'
+T = f5.BIG/'test'
 
 
 def fresh(n): p = T/n; shutil.rmtree(p, ignore_errors=True); return p
@@ -21,7 +21,7 @@ def fresh(n): p = T/n; shutil.rmtree(p, ignore_errors=True); return p
 
 def same(out, names):
     """Signals of finished plates equal those of the sample, bit for bit."""
-    return all(np.array_equal(np.load(out/f'plates/{n}.npz')['y'], np.load(f5.BIG/f'sample/{n}.npz')['y']) for n in names)
+    return all(np.array_equal(np.load(out/f'plates/{n}.npz')['y'], np.load(f5.BIG/f'reference/{n}.npz')['y']) for n in names)
 
 
 def refusal():

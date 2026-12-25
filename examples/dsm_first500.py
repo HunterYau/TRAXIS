@@ -6,11 +6,10 @@ Added 2026-12-25: 10 one-recess plates within 25 mm of the plate centre, trainin
 """
 import json
 import sys
-from pathlib import Path
 
 import numpy as np
 
-from examples import dsm_dataset_json as dj, dsm_dataset_plate as dp, dsm_stage6 as s6
+from examples import dsm_data as dd, dsm_dataset_json as dj, dsm_dataset_plate as dp, dsm_stage6 as s6
 
 SEED = 20261224; N1, NREP, NPAIR = 250, 50, 100; SPLIT = dict(train=(200, 40, 80), validation=(20, 4, 8), test=(30, 6, 12))          # positions, repeats, pairs
 
@@ -95,7 +94,7 @@ def write():
     X, P = centre(*plan()); c = check(X, P); dj.dump('F500_plan.json', dict(seed=SEED, note='plan only, nothing generated', checks=c, plates=P)); print(json.dumps(c, indent=1))
 
 
-BIG = Path('E:/TRAXIS Project Outputs/dataset-scattering-tables/first500')
+BIG = dd.DATA
 
 
 def sample(workers=8):

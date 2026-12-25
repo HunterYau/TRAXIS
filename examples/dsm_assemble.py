@@ -33,7 +33,7 @@ FITS = Path('outputs/dsm/fits')
 def load_run(d):
     d = Path(d); z = np.load(d/'records.npz', allow_pickle=False); meta = json.loads(str(z['meta']))
     run = dict(dir=d, volt=z['volt'], dt=float(z['dt']), meta=meta, ids=meta['ids'], tx=meta['transmitter'], cap=meta['capacitance_f'])
-    if (d/'map.npy').exists():
+    if (d/'map.npy').exists() or (d/'map_by_node.npy').exists():
         run['map_meta'] = meta['map']; mn = np.load(d/'map_nodes.npz'); run['map_nodes'] = {k: mn[k] for k in mn.files}
     return run
 
