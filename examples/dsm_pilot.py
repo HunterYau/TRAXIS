@@ -86,6 +86,19 @@ def labels():
     print('relative differences for other depths', dif)
 
 
+def locate():
+    """Extra blind test: delay-and-sum image (A0, 200 kHz) of each file, made without its labels; then the distance of its peaks to the labelled centres."""
+    from scipy.signal import hilbert
+    P = lambda m: np.array(dp.s6.PZT8[m], float); g = np.arange(60., 440.1, 2.5); X = np.stack(np.meshgrid(g, g, indexing='ij'), -1); out = {}
+    for n in PLATES:
+        f = np.load(dp.OUT/f'pilot/{n}.npz'); t = f['t']; y = f['y'][:, 2].astype(float); w = np.cos(np.pi/2*np.clip((t-dp.T_END)/(t[-1]-dp.T_END), 0, 1))**2; e = np.abs(hilbert(y*w, N=4*len(t), axis=-1))[:, :len(t)]; e /= e[:, t <= dp.T_END].max(-1, keepdims=True); I = 0
+        for a, r, q in zip(f['transmitter'], f['receiver'], e): I = I+np.interp((np.linalg.norm(X-P(a), axis=-1)+np.linalg.norm(X-P(r), axis=-1))/3.13e6+25e-6, t, q)/len(e)
+        D = json.loads(str(f['meta']))['defects']; C = np.array([(x['x'], x['y']) for x in D]); p1 = X[np.unravel_index(I.argmax(), I.shape)]; far = np.linalg.norm(X-p1, axis=-1) > 50; p2 = X[np.unravel_index(np.where(far, I, -1).argmax(), I.shape)]; d1 = np.linalg.norm(C-p1, axis=1); k = int(d1.argmin()); r = dict(peak=p1.tolist(), off_mm=float(d1[k]), passed=bool(d1[k] <= 30))
+        if len(D) == 2: r |= dict(second=p2.tolist(), second_off_mm=float(np.linalg.norm(C[1-k]-p2))); r['passed'] = bool(r['passed'] and (n == 'T4' or r['second_off_mm'] <= 30))
+        o = onset(f['y'][:, 2], t); s0 = np.array([dp.arrival(D, a, x) for a, x in zip(f['transmitter'], f['receiver'])]); r['onset_over_S0_time'] = np.round(np.percentile((o-np.median(o-s0))/s0, [10, 50, 90]), 2).tolist(); r['onset_minus_S0_us'] = np.round(np.percentile(o-s0, [10, 25, 50, 75, 90])*1e6, 1).tolist(); r['onset_minus_A0_us'] = np.round(np.percentile(o-s0*dp.C_S0/3130., [10, 25, 50, 75, 90])*1e6, 1).tolist(); out[n] = r; print(n, json.dumps(r), flush=True)
+    dj.dump('G3_locate.json', out)
+
+
 def maps():
     from examples import dsm_holdout4_cmp as hc, dsm_l2_cached as l2
     B = dp.Bench(); ck = dp.pl.Clock(); out = {}; ram.wait(1.6, 'maps')
@@ -111,4 +124,4 @@ def spotZ():
     out = dict(worst=max(e.values()), at=max(e, key=e.get), median=float(np.median(list(e.values()))), problems=r['problems'], checks=r['checks']); dj.dump('G2_spotZ.json', out); print(json.dumps(out, default=float))
 
 
-if __name__ == '__main__': dict(all=everything, cold=cold, labels=labels, maps=maps, spotZ=spotZ)[sys.argv[1]](*sys.argv[2:])
+if __name__ == '__main__': dict(all=everything, cold=cold, labels=labels, locate=locate, maps=maps, spotZ=spotZ)[sys.argv[1]](*sys.argv[2:])

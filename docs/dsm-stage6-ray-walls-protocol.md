@@ -2264,3 +2264,14 @@ First run (`G3_labels_first_run_failed.json`): T1's positions were the best matc
 Cause: the envelope (Hilbert transform) treats the record as periodic. Signal still present at 450 us therefore appeared at t = 0 (0.5-1.0 of the peak), and the first arrival was read as 0.2 us for most pairs.
 The data are quiet there: raw samples before 20 us are <= 0.31 % of the peak. Correction: cos^2 taper from 400 us to the record end and zero padding to 4 x the length, only inside `onset`.
 Threshold (2 %), score and pass rule (best match = the file's own positions) are unchanged.
+
+### G3 blind label check, second run: FAILS on 4 of 10 plates (A3, A4, T2, T6); no further change to it
+Own positions are the best match for A1, A2, T1, T3, T4, T5. T2 has the same positions as T1 and T3. The result stays a fail.
+
+### G3 extra blind test (added after that failure, written before its first run; it does not replace the failed check)
+**Question:** do the signals themselves point to the labelled positions? `python -m examples.dsm_pilot locate`.
+- Delay-and-sum image at 200 kHz from all 56 pairs: envelope (corrected as above), each pair divided by its largest value in 0-400 us, read at (|x - a| + |x - r|) / 3.13 mm/us + 25 us
+  (A0 group speed; half the 25 us burst + about 12 us filter delay), averaged over pairs. Grid 2.5 mm, 60 to 440 mm in x and y, no use of the labels.
+- **Pass, one recess:** the highest point lies within 30 mm of the labelled centre. **Two recesses:** the highest point lies within 30 mm of one centre, and the highest point more than 50 mm
+  from it lies within 30 mm of the other centre (T4, whose centres are 50 mm apart: only the first condition, within 30 mm of either centre).
+- Also reported (diagnosis of the failed check): measured first arrivals against the labelled S0 and A0 travel times.
