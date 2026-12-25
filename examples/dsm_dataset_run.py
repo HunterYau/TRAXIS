@@ -13,7 +13,7 @@ import psutil
 
 from examples import dsm_dataset_plate as dp, dsm_ram as ram
 
-NEED = dict(wall=.55, fit=1.4, plate1=.8, plate2=1.45); GB = 2.**30
+NEED = dict(wall=.55, fit=1.4, plate1=.85, plate2=1.5); GB = 2.**30
 
 
 def pt(q): return float(q['x']), float(q['y'])

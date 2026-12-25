@@ -14,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
-from examples import dsm_causal_band5 as c5, dsm_dataset_json as dj, dsm_fits_quick as fq, dsm_fits_thin as ft, dsm_plate_fast as pf, dsm_plate_lean as pl, dsm_plate_run as pr, dsm_stage6 as s6, dsm_symmetry as sy, dsm_wall_lean as wl, dsm_wall_matrix as wm
+from examples import dsm_causal_band5 as c5, dsm_dataset_json as dj, dsm_fits_quick as fq, dsm_fits_thin as ft, dsm_plate_fast as pf, dsm_plate_lean as pl, dsm_plate_run as pr, dsm_response as rs, dsm_stage6 as s6, dsm_store as st, dsm_symmetry as sy, dsm_wall_lean as wl, dsm_wall_matrix as wm
 
 OUT = Path('outputs/dsm/dataset'); NODES, DROP, FMAX = 160, 3e-3, 440e3; KEEP = 54; L_MM = 500.; RPZT = 3.5; C_S0 = 5400.; PRE = 5e-3; T_END = 400e-6
 SIZES = tuple((D, d) for D in (20, 30, 40) for d in (.75, 1.5, 2.)); RIM_EDGE, RIM_PZT, RIM_RIM = 40., 40., 20.; ALL = pl.ALL; WALL_A = .020          # all walls are stored at the 40 mm order limits
@@ -59,9 +59,10 @@ class Healthy:
 class Bench:
     """Everything that is shared by the plates of one process."""
 
-    def __init__(self, store=None, fits=None):
+    def __init__(self, store=None, fits=None, sealed=False, shared=None):
         from examples import dsm_assemble as da
-        self.fit_dir = Path(fits or OUT/'fits')
+        self.fit_dir = Path(fits or OUT/'fits'); self.sealed = sealed                                # sealed: every wall and fit has version and checksum, checked at every use
+        if shared: p = Path(shared)/rs.HEALTHY; self.healthy_sha = st.check(p)['sha256']; self.shared = dict(np.load(p))
         self.mat = pf.Material(); self.runs = {s: da.load_run(ft.BIG/f'thin_{s}') for s in ('P1', 'P2')}; self.healthy = Healthy(self.runs); self.CW = pr.cw_table(self.mat.f, self.healthy.dt); self.store = Path(store or OUT/'walls40'); self.maps = None
         self.limits = wall_limits(self.mat)
 
@@ -73,7 +74,7 @@ class Bench:
     def fits(self, c, clock, No=None):
         """{(m, charge): (nb, 2, NMAX+1, 2, 3)} of one position, 8 PZTs; stored, reusable for any recess there. No: orders read (default all)."""
         c = ft.check_centre(c); p = self.fit_dir/f'x{c[0]:g}_y{c[1]:g}.npy'; keys = [(m, q) for m in ALL for q in (False, True)]
-        if not p.exists():
+        if not (st.ready(p) if self.sealed else p.exists()):
             if self.maps is None: self.maps = {s: ft.Map(s) for s in ('P1', 'P2')}; self.tab = ft.Tables(); self.E = {s: fq.kernels(self.runs[s], ft.F, self.maps[s].shape[1]) for s in self.maps}
             Y = None; clock('fits: set-up'); ph = ft.phase(c)
             for i, m in enumerate(ALL):                                                              # spectra go straight into the array of the solve: no second copy
@@ -83,11 +84,14 @@ class Bench:
                     for e in (0, 1): Y[e][4*i+2*l:4*i+2*l+2] = x[e]
                 del x, y; clock('fits: spectra')
             C = np.stack(self.tab.solve_one(ph, Y)); del Y; p.parent.mkdir(parents=True, exist_ok=True); t = p.with_suffix(f'.{os.getpid()}.npy'); np.save(t, C); os.replace(t, p); clock('fits: solve')
+            if self.sealed: st.seal(p, **fit_info(c))
+        elif self.sealed: st.check(p)
         C = np.load(p) if No is None else np.array(np.load(p, mmap_mode='r')[:, :, :, :No]); clock('fits: load'); return dict(zip(keys, C))
 
     def wall(self, P, s, r, info):
-        self.order_limits(max(P[s]['diameter'], P[r]['diameter'])); j, x, y = wall_class(*((P[q]['x'], P[q]['y']) for q in (s, r))); p = wall_path(self.store, x, y, self.limits); info[f'{s}-{r}'] = ('stored' if p.exists() else 'built')+(f', image {j}' if j else '')
-        if not p.exists(): build_wall(self.mat, self.limits, p, x, y)
+        self.order_limits(max(P[s]['diameter'], P[r]['diameter'])); j, x, y = wall_class(*((P[q]['x'], P[q]['y']) for q in (s, r))); p = wall_path(self.store, x, y, self.limits); ok = st.ready(p) if self.sealed else p.exists(); info[f'{s}-{r}'] = ('stored' if ok else 'built')+(f', image {j}' if j else '')
+        if not ok: build_wall(self.mat, self.limits, p, x, y, self.sealed)
+        elif self.sealed: st.check(p)
         W = wm.WallM.load(p); return sy.wall_image(W, j) if j else W
 
 
@@ -106,8 +110,15 @@ def wall_path(store, x, y, limits):
     return Path(store)/f'{wm.key(np.array(x)/1e3, np.array(y)/1e3, limits, limits, NODES, DROP, WALL_A, extra=f"L2f-{FMAX}")}.npz'
 
 
-def build_wall(mat, limits, p, x, y):
+def wall_info(x, y): return dict(kind='wall', wall_version=wm.VERSION, method='L2f', from_mm=list(x), to_mm=list(y), nodes=NODES, drop=DROP, fmax_hz=FMAX, max_diameter_mm=2e3*WALL_A, symmetry='serves the 8 mirrored and rotated positions', reusable_for='any recess up to 40 mm, any depth or filling, any PZT bond')
+
+
+def fit_info(c): return dict(kind='fit', fit_version='V1', method='L2f', centre_mm=list(c), maps='thin, 1 in 4 nodes', maps_sha256={k: v['sha256'] for k, v in json.loads((dj.RES/'healthy_maps.json').read_text(encoding='utf-8'))['files'].items()}, bond='salol 30 um', reusable_for='any recess up to 40 mm, any depth or filling; NOT another PZT bond: that needs new healthy maps')
+
+
+def build_wall(mat, limits, p, x, y, sealed=False):
     t = p.with_name(f'{p.stem}.{os.getpid()}.npz'); wl.build(mat, np.array(x)/1e3, np.array(y)/1e3, limits, limits, NODES, DROP, WALL_A, FMAX, {}).save(t); os.replace(t, p)
+    if sealed: st.seal(p, **wall_info(x, y))
 
 
 # ------------------------------------------------------------------------------------------------------------ checks
@@ -141,8 +152,9 @@ def reciprocity(res, f, dt, n):
 def git(*a): return subprocess.run(['git', *a], capture_output=True, text=True).stdout.strip()
 
 
-def make(bench, name, D, folder=None, save=True, rim_pzt=RIM_PZT):
-    """One plate. Returns the log record; the file <name>.npz exists only if every check passed. rim_pzt: other values only for the label test (S1 is 39.75 mm from P1)."""
+def make(bench, name, D, folder=None, save=True, rim_pzt=RIM_PZT, refused=None, extra=None):
+    """One plate. Returns the log record; the file <name>.npz exists only if every check passed. rim_pzt: other values only for the label test (S1 is 39.75 mm from P1).
+    refused: folder for the signals of a refused plate, with labels and the failed check. extra: more labels for the file (split, kind)."""
     folder = Path(folder or OUT/'pilot'); folder.mkdir(parents=True, exist_ok=True); ck = pl.Clock(); t0 = time.time(); c0 = time.process_time(); D = [{k: float(q[k]) for k in ('x', 'y', 'diameter', 'depth')} for q in D]; D = [dict(q, diameter=int(q['diameter'])) for q in D]; rec = dict(plate=name, defects=D); info = {}
     try:
         check_plate(D, rim_pzt); P = {f'D{i+1}': q for i, q in enumerate(D)}; S = {}; fit = {}
@@ -154,7 +166,10 @@ def make(bench, name, D, folder=None, save=True, rim_pzt=RIM_PZT):
         R1 = bench.runs['P1']; r = pl.plate(S, fit, R1['volt'], R1['ids'], bench.healthy.dt, lambda s, q, a, b: bench.wall(P, s, q, info), bench.CW, bench.mat, clock=ck, healthy=bench.healthy); bad, m = checks(D, r, bench.healthy.dt); ck('checks')
         if save and m: m.update(reciprocity(r, bench.mat.f, bench.healthy.dt, len(R1['volt']))); ck('reciprocity (report only)')
         rec.update(bounces=r['J'], change=[float(x) for x in r['change']], interaction_radius=float(r['radius']), walls=info, checks=m)
-        if not bad and save: rec['file'] = write(folder/f'{name}.npz', name, D, r, bench.healthy.dt, m); ck('write')
+        if save and m and (not bad or refused):
+            new = rs.plate_fields(r['spectra'], bench.healthy, bench.mat.f, pl.ra.period_of(pf.GRID), len(R1['volt']), bench.healthy.dt) if hasattr(bench, 'shared') else {}; ck('responses'); p = Path(refused if bad else folder)/f'{name}.npz'; p.parent.mkdir(parents=True, exist_ok=True)
+            rec['file'] = write(p, name, D, r, bench.healthy.dt, m, new, dict(extra or {}, accepted=not bad, **(dict(refused=bad) if bad else {}), **(dict(format=rs.FORMAT, rebuild=rs.TEXT, healthy_sha256=bench.healthy_sha) if new else {}))); ck('write')
+            if new: rec['rebuilt'] = verify(p, name, D, bench); ck('rebuild check')
         rec['signals'] = r['signals'] if not save else None
     except (BadPlate, ft.OffGrid, ArithmeticError, np.linalg.LinAlgError) as e: bad = [f'{type(e).__name__}: {e}']
     rec.update(accepted=not bad, problems=bad, cpu_s=time.process_time()-c0, wall_s=time.time()-t0, parts_s=ck.t, peak_ram_gb=max(v[1] for v in ck.m.values()) if ck.m else None, peak_commit_gb=max(v[2] for v in ck.m.values()) if ck.m else None)
@@ -163,10 +178,20 @@ def make(bench, name, D, folder=None, save=True, rim_pzt=RIM_PZT):
     return rec
 
 
-def write(p, name, D, r, dt, m):
+def verify(p, name, D, bench):
+    """The finished file, read back: labels, pairs, and bursts rebuilt from the saved response."""
+    with np.load(p) as z:
+        m = json.loads(str(z['meta'])); e = rs.check(z, bench.shared)
+        if m['defects'] != D or m['plate'] != name: raise st.BadFile(f'{p}: labels differ from the plan')
+        if len(set(zip(z['transmitter'].tolist(), z['receiver'].tolist()))) != 56 or z['y'].shape[:2] != (56, 7): raise st.BadFile(f'{p}: not 56 pairs with 7 bursts')
+    if not max(e.values()) <= rs.LIMIT: raise st.BadFile(f'{p}: rebuilt bursts differ by {max(e.values()):.1e} (limit {rs.LIMIT:g})')
+    return e
+
+
+def write(p, name, D, r, dt, m, new=None, extra=None):
     """Signals (56 pairs, 7 bursts, samples) float32 every 54th step (0.249 us; the bursts end at 455 kHz), with their labels."""
     pairs = [(c, x) for c in range(8) for x in ALL if x != ALL[c]]; y = np.stack([[r['signals'][(c, x, fc)][KEEP-1::KEEP] for fc in c5.BURSTS] for c, x in pairs]).astype(np.float32); n = y.shape[2]
     meta = dict(plate=name, defects=D, defect_kind='flat round recess, bottom face, sharp corner', units='mm', plate_mm=[500, 500, 3.175], method='L2f', nodes=NODES, drop=DROP, fmax_hz=FMAX, bounces=r['J'], checks=m, commit=git('rev-parse', 'HEAD'), signal='defect minus healthy voltage, burst drive, band filter h5b',
-                healthy_maps='thin maps, 1 in 4 nodes: failed the full 0.2 % test, accepted for centres on the 2.5 mm mesh grid only', accuracy='generation checks only: accuracy at this position was not tested against a direct simulation')
-    t = p.with_name(p.stem+'.tmp.npz'); np.savez(t, y=y, t=(np.arange(n)+1)*KEEP*dt, transmitter=np.array([ALL[c] for c, _ in pairs]), receiver=np.array([x for _, x in pairs]), burst_hz=np.array(c5.BURSTS), meta=json.dumps(meta, default=float)); os.replace(t, p)
+                healthy_maps='thin maps, 1 in 4 nodes: failed the full 0.2 % test, accepted for centres on the 2.5 mm mesh grid only', accuracy='generation checks only: accuracy at this position was not tested against a direct simulation', **(extra or {}))
+    t = p.with_name(p.stem+'.tmp.npz'); np.savez(t, y=y, t=(np.arange(n)+1)*KEEP*dt, transmitter=np.array([ALL[c] for c, _ in pairs]), receiver=np.array([x for _, x in pairs]), burst_hz=np.array(c5.BURSTS), meta=json.dumps(meta, default=float), **(new or {})); os.replace(t, p)
     return dict(path=str(p), bytes=p.stat().st_size, sha256=hashlib.sha256(p.read_bytes()).hexdigest())

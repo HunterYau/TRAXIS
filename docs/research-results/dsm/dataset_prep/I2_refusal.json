@@ -1,0 +1,45 @@
+{
+ "first": {
+  "finished": false,
+  "stopped": "1 of 10 planned plates are refused (more than 0)",
+  "plates": 2,
+  "of": 10,
+  "accepted": 1,
+  "refused": 1,
+  "hours": 0.0181427397330602,
+  "lowest_free_gb": 3.290863037109375,
+  "ended_for_memory": 1,
+  "time": "2026-12-25 12:49:37"
+ },
+ "second": {
+  "finished": true,
+  "stopped": null,
+  "plates": 10,
+  "of": 10,
+  "accepted": 9,
+  "refused": 1,
+  "hours": 0.030522245036231146,
+  "lowest_free_gb": 4.522247314453125,
+  "ended_for_memory": 0,
+  "time": "2026-12-25 12:51:27"
+ },
+ "refused_json": {
+  "plate": "F413",
+  "defects": [
+   {
+    "x": 90.0,
+    "y": 87.5,
+    "diameter": 30,
+    "depth": 2.0
+   }
+  ],
+  "failed_check": [
+   "causality: 5.50e-03 of the signal before the first possible arrival at ('P5', 'P3', 300000.0) (limit 0.005); 1 signals"
+  ]
+ },
+ "stopped_early": true,
+ "finished": true,
+ "separate": true,
+ "signals_as_before": true,
+ "passed": true
+}

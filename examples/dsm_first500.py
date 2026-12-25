@@ -1,4 +1,5 @@
 """Plan of the first 500 plates (user, 2026-12-24): 250 one-recess positions spread over one eighth of the plate, 50 repeats with another size, 100 pairs from these positions used twice.
+Added 2026-12-25: 10 one-recess plates within 25 mm of the plate centre, training only (F501-F510).
 
   python -m examples.dsm_first500 plan               writes the plan and its checks. Generates NO plate.
   python -m examples.dsm_first500 sample [workers]   28 plates of the plan for time, memory and refusals; own folder, not dataset plates
@@ -65,23 +66,33 @@ def plan():
     return X, out
 
 
+def centre(X, P, n=10, radius=25., keep=7.):
+    """n more training positions within `radius` mm of the plate centre: as far as possible from all positions of the plan and from each other, at least `keep` mm from every validation and test position.
+    Every size once, then the size used least so far. The first 500 plates do not change."""
+    rng = np.random.default_rng(SEED+1); W = wedge(); W = W[np.hypot(*(W-250.).T) <= radius]; held = np.array([X[p['position']] for p in P if p['kind'] == 'one' and p['split'] != 'train']); d = lambda A, B: np.hypot(*(A[:, None]-B[None]).transpose(2, 0, 1)).min(1)
+    W = W[(d(W, held) >= keep) & (d(W, X) > 0)]; A = X
+    for _ in range(n): A = np.vstack([A, W[int(d(W, A).argmax())]])
+    used = {s: sum((q['diameter'], q['depth']) == s for p in P for q in p['defects']) for s in dp.SIZES}; S = [dp.SIZES[i] for i in rng.permutation(9)]+sorted(dp.SIZES, key=used.get)[:n-9]
+    return A, P+[dict(kind='centre', split='train', position=N1+i, defects=[dict(x=float(A[N1+i, 0]), y=float(A[N1+i, 1]), diameter=s[0], depth=s[1])], plate=f'F{len(P)+i+1:03d}') for i, s in enumerate(S)]
+
+
 def check(X, P):
     for p in P: dp.check_plate(p['defects'])
     home = lambda q: min(tuple(np.round(s6.g_apply(j, (q['x'], q['y'])), 6).tolist()) for j in range(8)); seen = {}
     for p in P:
         for q in p['defects']: seen.setdefault(home(q), set()).add(p['split'])
-    sp = {s: np.array([X[p['position']] for p in P if p['kind'] == 'one' and p['split'] == s]) for s in SPLIT}; dist = lambda A, B: np.sqrt(((A[:, None]-B[None])**2).sum(-1)); D = dist(X, X); np.fill_diagonal(D, 1e9)
+    sp = {s: np.array([X[p['position']] for p in P if p['kind'] in ('one', 'centre') and p['split'] == s]) for s in SPLIT}; dist = lambda A, B: np.sqrt(((A[:, None]-B[None])**2).sum(-1)); D = dist(X, X); np.fill_diagonal(D, 1e9)
     n = lambda kinds, s=None: {f'{a}x{b:g}': sum(q['diameter'] == a and q['depth'] == b for p in P if p['kind'] in kinds and s in (None, p['split']) for q in p['defects']) for a, b in dp.SIZES}
     gap = [float(np.hypot(p['defects'][0]['x']-p['defects'][1]['x'], p['defects'][0]['y']-p['defects'][1]['y'])) for p in P if p['kind'] == 'pair']; key = {json.dumps(p['defects']) for p in P}
     W = {((a['x'], a['y']), (b['x'], b['y'])) for p in P for a in p['defects'] for b in p['defects']}; home_self = {home(p) for x in P for p in x['defects']}
-    return dict(plates=len(P), different_plates=len(key), one=sum(p['kind'] == 'one' for p in P), repeat=sum(p['kind'] == 'repeat' for p in P), pair=sum(p['kind'] == 'pair' for p in P), positions=len(X), positions_in_two_splits=sum(len(v) > 1 for v in seen.values()),
+    return dict(plates=len(P), different_plates=len(key), one=sum(p['kind'] == 'one' for p in P), centre=sum(p['kind'] == 'centre' for p in P), plates_by_split={s: sum(p['split'] == s for p in P) for s in SPLIT}, repeat=sum(p['kind'] == 'repeat' for p in P), pair=sum(p['kind'] == 'pair' for p in P), positions=len(X), positions_in_two_splits=sum(len(v) > 1 for v in seen.values()),
                 nearest_neighbour_mm=dict(min=float(D.min()), median=float(np.median(D.min(1))), max=float(D.min(1).max())), test_to_nearest_train_mm=dict(min=float(dist(sp['test'], sp['train']).min()), median=float(np.median(dist(sp['test'], sp['train']).min(1)))),
-                sizes_one_recess=n(('one', 'repeat')), sizes_pairs=n(('pair',)), sizes_by_split={s: n(('one', 'repeat', 'pair'), s) for s in SPLIT}, positions_for_small_sizes_only=sum(not ok(x, 40) for x in X), pair_distance_mm=dict(min=min(gap), median=float(np.median(gap)), max=max(gap), under_100=sum(g <= 100 for g in gap)//2),
-                walls=dict(own=len({w for w in W if w[0] == w[1]}), own_up_to_symmetry=len(home_self), cross=len({w for w in W if w[0] != w[1]})))
+                sizes_one_recess=n(('one', 'repeat', 'centre')), sizes_pairs=n(('pair',)), sizes_by_split={s: n(('one', 'repeat', 'pair', 'centre'), s) for s in SPLIT}, positions_for_small_sizes_only=sum(not ok(x, 40) for x in X), pair_distance_mm=dict(min=min(gap), median=float(np.median(gap)), max=max(gap), under_100=sum(g <= 100 for g in gap)//2),
+                walls=dict(stored=len({dp.wall_class(*w)[1:] for w in W}), own=len({dp.wall_class(*w)[1:] for w in W if w[0] == w[1]}), fits=len({p for w in W for p in w})))
 
 
 def write():
-    X, P = plan(); c = check(X, P); dj.dump('F500_plan.json', dict(seed=SEED, note='plan only, nothing generated', checks=c, plates=P)); print(json.dumps(c, indent=1))
+    X, P = centre(*plan()); c = check(X, P); dj.dump('F500_plan.json', dict(seed=SEED, note='plan only, nothing generated', checks=c, plates=P)); print(json.dumps(c, indent=1))
 
 
 BIG = Path('E:/TRAXIS Project Outputs/dataset-scattering-tables/first500')

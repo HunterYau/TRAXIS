@@ -25,7 +25,9 @@ def copy_file(src, dst, j):
     """Copy of a plate file; pairs in the same order as in every generated file."""
     f = np.load(src); m = json.loads(str(f['meta'])); a, r = f['transmitter'].tolist(), f['receiver'].tolist(); at = {(sensor(j, x), sensor(j, y)): i for i, (x, y) in enumerate(zip(a, r))}; i = [at[k] for k in zip(a, r)]
     m = dict(m, plate=Path(dst).stem, defects=defects(m['defects'], j), copy_of=m['plate'], symmetry=NAMES[j], symmetry_index=j, checks=dict(m['checks'], note='checks of the source plate')); t = Path(dst).with_suffix('.tmp.npz')
-    np.savez(t, y=f['y'][i], t=f['t'], transmitter=f['transmitter'], receiver=f['receiver'], burst_hz=f['burst_hz'], meta=json.dumps(m)); os.replace(t, dst); return Path(dst)
+    new = {k: f[k][i] for k in ('response', 'response_direct') if k in f.files}
+    if 'response_drive' in f.files: s = list(s6.PZT8); new['response_drive'] = f['response_drive'][[next(q for q, m_ in enumerate(s) if sensor(j, m_) == g) for g in s]]
+    np.savez(t, **new, y=f['y'][i], t=f['t'], transmitter=f['transmitter'], receiver=f['receiver'], burst_hz=f['burst_hz'], meta=json.dumps(m)); os.replace(t, dst); return Path(dst)
 
 
 def wall_image(W, j):

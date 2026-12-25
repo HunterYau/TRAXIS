@@ -2,15 +2,21 @@
  "seed": 20261224,
  "note": "plan only, nothing generated",
  "checks": {
-  "plates": 500,
-  "different_plates": 500,
+  "plates": 510,
+  "different_plates": 510,
   "one": 250,
+  "centre": 10,
+  "plates_by_split": {
+   "train": 410,
+   "validation": 40,
+   "test": 60
+  },
   "repeat": 50,
   "pair": 200,
-  "positions": 250,
+  "positions": 260,
   "positions_in_two_splits": 0,
   "nearest_neighbour_mm": {
-   "min": 7.0710678118654755,
+   "min": 2.5,
    "median": 7.905694150420948,
    "max": 10.606601717798213
   },
@@ -19,15 +25,15 @@
    "median": 7.905694150420948
   },
   "sizes_one_recess": {
-   "20x0.75": 34,
-   "20x1.5": 33,
-   "20x2": 33,
-   "30x0.75": 33,
-   "30x1.5": 34,
-   "30x2": 33,
-   "40x0.75": 32,
-   "40x1.5": 34,
-   "40x2": 34
+   "20x0.75": 35,
+   "20x1.5": 35,
+   "20x2": 34,
+   "30x0.75": 34,
+   "30x1.5": 35,
+   "30x2": 34,
+   "40x0.75": 33,
+   "40x1.5": 35,
+   "40x2": 35
   },
   "sizes_pairs": {
    "20x0.75": 44,
@@ -42,15 +48,15 @@
   },
   "sizes_by_split": {
    "train": {
-    "20x0.75": 62,
-    "20x1.5": 61,
-    "20x2": 63,
-    "30x0.75": 62,
-    "30x1.5": 63,
-    "30x2": 63,
-    "40x0.75": 62,
-    "40x1.5": 62,
-    "40x2": 62
+    "20x0.75": 63,
+    "20x1.5": 63,
+    "20x2": 64,
+    "30x0.75": 63,
+    "30x1.5": 64,
+    "30x2": 64,
+    "40x0.75": 63,
+    "40x1.5": 63,
+    "40x2": 63
    },
    "validation": {
     "20x0.75": 7,
@@ -83,9 +89,9 @@
    "under_100": 19
   },
   "walls": {
-   "stored": 450,
-   "own": 250,
-   "fits": 344
+   "stored": 460,
+   "own": 260,
+   "fits": 354
   }
  },
  "plates": [
@@ -9288,21 +9294,146 @@
     }
    ],
    "plate": "F500"
-  }
- ],
- "estimate": {
-  "basis": "28-plate sample, up to 8 / 3 / 4 workers",
-  "hours": {
-   "walls": 6.268424281568239,
-   "fits": 0.6442626526431431,
-   "one_recess_plates": 0.8030303030303031,
-   "two_recess_plates": 0.8333333333333334
   },
-  "total_h": 8.54905057057502,
-  "disk_gb": {
-   "walls": 34.379999999999995,
-   "fits": 27.0728,
-   "plates": 1.43
+  {
+   "kind": "centre",
+   "split": "train",
+   "position": 250,
+   "defects": [
+    {
+     "x": 242.5,
+     "y": 232.5,
+     "diameter": 40,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F501"
+  },
+  {
+   "kind": "centre",
+   "split": "train",
+   "position": 251,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 230.0,
+     "diameter": 20,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F502"
+  },
+  {
+   "kind": "centre",
+   "split": "train",
+   "position": 252,
+   "defects": [
+    {
+     "x": 237.5,
+     "y": 235.0,
+     "diameter": 40,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F503"
+  },
+  {
+   "kind": "centre",
+   "split": "train",
+   "position": 253,
+   "defects": [
+    {
+     "x": 242.5,
+     "y": 240.0,
+     "diameter": 30,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F504"
+  },
+  {
+   "kind": "centre",
+   "split": "train",
+   "position": 254,
+   "defects": [
+    {
+     "x": 245.0,
+     "y": 227.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F505"
+  },
+  {
+   "kind": "centre",
+   "split": "train",
+   "position": 255,
+   "defects": [
+    {
+     "x": 245.0,
+     "y": 237.5,
+     "diameter": 40,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F506"
+  },
+  {
+   "kind": "centre",
+   "split": "train",
+   "position": 256,
+   "defects": [
+    {
+     "x": 240.0,
+     "y": 230.0,
+     "diameter": 30,
+     "depth": 0.75
+    }
+   ],
+   "plate": "F507"
+  },
+  {
+   "kind": "centre",
+   "split": "train",
+   "position": 257,
+   "defects": [
+    {
+     "x": 240.0,
+     "y": 232.5,
+     "diameter": 20,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F508"
+  },
+  {
+   "kind": "centre",
+   "split": "train",
+   "position": 258,
+   "defects": [
+    {
+     "x": 240.0,
+     "y": 235.0,
+     "diameter": 30,
+     "depth": 2.0
+    }
+   ],
+   "plate": "F509"
+  },
+  {
+   "kind": "centre",
+   "split": "train",
+   "position": 259,
+   "defects": [
+    {
+     "x": 242.5,
+     "y": 227.5,
+     "diameter": 20,
+     "depth": 1.5
+    }
+   ],
+   "plate": "F510"
   }
- }
+ ]
 }

@@ -1,0 +1,33 @@
+{
+ "plate": "F123",
+ "defects": [
+  {
+   "x": 157.5,
+   "y": 100.0,
+   "diameter": 20,
+   "depth": 1.5
+  }
+ ],
+ "unchanged_fields": {
+  "y": true,
+  "t": true,
+  "transmitter": true,
+  "receiver": true,
+  "burst_hz": true
+ },
+ "rebuilt": {
+  "defect": 3.8498221557975376e-08,
+  "healthy_plus_defect": 1.1446472535221263e-07
+ },
+ "rebuilt_from_the_two_parts": 0.0006247705737112556,
+ "rotated_copy": {
+  "defect": 3.8498221557975376e-08,
+  "healthy_plus_defect": 1.1446471934480895e-07
+ },
+ "rotated_drive_ok": true,
+ "bytes": 3628662,
+ "bytes_before": 2852092,
+ "cpu_s": 28.0625,
+ "peak_gb": 0.69,
+ "passed": true
+}

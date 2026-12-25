@@ -2417,3 +2417,28 @@ Time: 33 walls in 1655 s with up to 8 workers (50 s per wall), 28 fits in 189 s 
 - Refusals: 16 plates have a recess within about 50 mm (rim to rim) of a corner PZT, where 1 of 10 was refused. Expect a few refusals. Proposal: log each, then try the next least used size at the same place (walls and fits exist, about 35 s).
 - Copies: 8 per plate by symmetry, 4000 in all, seconds of work; they stay in the split of their source and are not new positions.
 - Not covered: accuracy at untested positions (five spots were compared with direct runs), rim gaps under 33 mm, real plates.
+
+## I. Frequency responses in the plate files, 510 plates, one start command (user, 2026-12-25). Registered before the test
+**File format 2.** The fields of format 1 (`y, t, transmitter, receiver, burst_hz, meta`) keep their names, order, type and values. New per plate, on the 807 bins of the method (21.1-468.9 kHz, step 1/1800 us):
+- `response` (56, 807): complete defect response (defect minus healthy voltage per unit drive sample), drive correction included. This alone rebuilds the bursts.
+- `response_direct` (56, 807) and `response_drive` (8, 807): its two parts before the band window: the path a -> r, and the change of the transmitter's own drive.
+`shared/healthy_response.npz`, once for all plates: healthy `response` (56, 807) and healthy bursts `y`, the spectra of the 7 bursts with the band filter, the filter alone, and the scale. y(t) = scale * Re sum_f response * burst_filter * exp(2 pi i f t).
+**I1.** 5 sample plates (F442, F190, F123, F383, F296; stored walls and fits): the bursts rebuilt from the saved file against the signals stored on 2026-12-25 in `sample/`. **Pass:** relative difference <= 1e-5 in every one of
+the 392 signals per plate, whole record (450 us), for the defect part alone and for healthy + defect (healthy reference: bursts of the recorded voltages). The same check runs on every plate of the dataset.
+**I2.** Runner on a test folder: an interrupted run resumes without redoing or changing finished plates; a refused plate lands in `refused/` with labels and the failed check, not in `plates/`; the run stops when too many are refused, and when a
+stored wall has a wrong checksum.
+**Stop rule of the run:** more than 5 % of all 510 plates refused (the 26th refusal), or at once when a plate does not converge or has bad values, a rebuilt burst is off by more than 1e-5, labels differ from the plan, a checksum is wrong, or a job
+fails. The 0.5 % limit stays.
+**Bond:** in this model the 30 um salol layer is the bond under the PZTs, not part of the defect. Walls do not depend on it. Fits do: they come from the healthy maps, which were simulated with 30 um.
+
+### I results (2026-12-25)
+**I1: PASS**, 5 of 5 plates (`I1_*.json`). Worst difference of the rebuilt bursts: 1.1e-7 for the defect part alone, 1.2e-7 for healthy + defect (limit 1e-5). `y, t, transmitter, receiver, burst_hz` are bit-identical to the sample
+files. A copy rotated by 90 degrees rebuilds equally well. The two parts (`response_direct`, `response_drive`) with the plain formula reach only 0.06-0.3 % in the three plates checked first (the record is cut at t = 0): for study only; bursts
+are rebuilt from `response`.
+**Size:** 3.63 MB per plate (2.85 before); 510 plates 1.85 GB, healthy file 6.5 MB, walls about 35 GB, fits about 28 GB.
+**I2: PASS**, 5 of 5 (`I2_*.json`): refusal, killed process tree, damaged fit and damaged plate, low memory, wall and fit built from an empty store (bit-identical to the stored ones). The first version of the refusal test failed
+because of the test: 6 plates were too few, all had started before the refused one ended; repeated with 10 plates.
+**Plan, now 510 plates:** F501-F510, one recess, 12.5-23.7 mm from the plate centre, every size once and 20 x 1.5 twice, training only, at least 7 mm from every validation and test position (one test position is 5.6 mm from the centre, so none is
+closer to it). F001-F500 are unchanged. Split 410 / 40 / 60. 460 walls (33 exist), 354 fits (28 exist). Refused plates are not replaced.
+**Run:** `python -m examples.dsm_first500_run` (start and continue), `status`, `verify`. Estimate from the sample: 7-9 h with 8 workers. NOT started.
+**The AI program** (`reconstruction_ai/large/store.py`, other worktree, not changed) reads the old fields and ignores new ones, but makes its own split: it does not read `split` from the plate files.

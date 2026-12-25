@@ -1,0 +1,33 @@
+{
+ "plate": "F190",
+ "defects": [
+  {
+   "x": 100.0,
+   "y": 62.5,
+   "diameter": 40,
+   "depth": 0.75
+  }
+ ],
+ "unchanged_fields": {
+  "y": true,
+  "t": true,
+  "transmitter": true,
+  "receiver": true,
+  "burst_hz": true
+ },
+ "rebuilt": {
+  "defect": 1.0518949385838323e-07,
+  "healthy_plus_defect": 1.1587228091219126e-07
+ },
+ "rebuilt_from_the_two_parts": 0.001970228280744615,
+ "rotated_copy": {
+  "defect": 1.0518949385838323e-07,
+  "healthy_plus_defect": 1.1587228091219126e-07
+ },
+ "rotated_drive_ok": true,
+ "bytes": 3628662,
+ "bytes_before": 2852092,
+ "cpu_s": 32.484375,
+ "peak_gb": 0.704,
+ "passed": true
+}

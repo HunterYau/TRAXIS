@@ -1,0 +1,39 @@
+{
+ "plate": "F383",
+ "defects": [
+  {
+   "x": 220.0,
+   "y": 132.5,
+   "diameter": 40,
+   "depth": 1.5
+  },
+  {
+   "x": 100.0,
+   "y": 227.5,
+   "diameter": 40,
+   "depth": 2.0
+  }
+ ],
+ "unchanged_fields": {
+  "y": true,
+  "t": true,
+  "transmitter": true,
+  "receiver": true,
+  "burst_hz": true
+ },
+ "rebuilt": {
+  "defect": 3.819499814119769e-08,
+  "healthy_plus_defect": 1.0850662698042266e-07
+ },
+ "rebuilt_from_the_two_parts": 0.0015126069838882095,
+ "rotated_copy": {
+  "defect": 3.819499814119769e-08,
+  "healthy_plus_defect": 1.0850661862202567e-07
+ },
+ "rotated_drive_ok": true,
+ "bytes": 3628882,
+ "bytes_before": 2852312,
+ "cpu_s": 50.96875,
+ "peak_gb": 1.429,
+ "passed": true
+}

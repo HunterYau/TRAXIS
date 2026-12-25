@@ -1,0 +1,39 @@
+{
+ "plate": "F296",
+ "defects": [
+  {
+   "x": 247.5,
+   "y": 175.0,
+   "diameter": 40,
+   "depth": 0.75
+  },
+  {
+   "x": 122.5,
+   "y": 330.0,
+   "diameter": 30,
+   "depth": 2.0
+  }
+ ],
+ "unchanged_fields": {
+  "y": true,
+  "t": true,
+  "transmitter": true,
+  "receiver": true,
+  "burst_hz": true
+ },
+ "rebuilt": {
+  "defect": 4.648093683800018e-08,
+  "healthy_plus_defect": 1.1761580365366577e-07
+ },
+ "rebuilt_from_the_two_parts": 0.0009464293114592306,
+ "rotated_copy": {
+  "defect": 4.648093683800018e-08,
+  "healthy_plus_defect": 1.1761580365366577e-07
+ },
+ "rotated_drive_ok": true,
+ "bytes": 3628878,
+ "bytes_before": 2852308,
+ "cpu_s": 47.921875,
+ "peak_gb": 1.375,
+ "passed": true
+}

@@ -1,0 +1,62 @@
+{
+ "result": {
+  "finished": true,
+  "stopped": null,
+  "plates": 1,
+  "of": 1,
+  "accepted": 1,
+  "refused": 0,
+  "hours": 0.12950073076619043,
+  "lowest_free_gb": 3.256732940673828,
+  "ended_for_memory": 1,
+  "time": "2026-12-25 12:53:27"
+ },
+ "info": [
+  {
+   "store_version": "store-1",
+   "file": "402d7adf643294fcef42.npz",
+   "bytes": 76357050,
+   "sha256": "a9071eeee69f2db411fe8ca3b6b8cc5933b8af43fe92f92d7792a3e77dab0094",
+   "commit": "00f5527c7ec416181c9bac497fc2be1119babd5b",
+   "kind": "wall",
+   "wall_version": "wall-matrix-1",
+   "method": "L2f",
+   "from_mm": [
+    157.5,
+    100.0
+   ],
+   "to_mm": [
+    157.5,
+    100.0
+   ],
+   "nodes": 160,
+   "drop": 0.003,
+   "fmax_hz": 440000.0,
+   "max_diameter_mm": 40.0,
+   "symmetry": "serves the 8 mirrored and rotated positions",
+   "reusable_for": "any recess up to 40 mm, any depth or filling, any PZT bond"
+  },
+  {
+   "store_version": "store-1",
+   "file": "x157.5_y100.npy",
+   "bytes": 80571008,
+   "sha256": "5bdfed9ab24a727dd46d5ed87800c9d5e8299f2b81cdd56bd01b6eab9d3afe7c",
+   "commit": "00f5527c7ec416181c9bac497fc2be1119babd5b",
+   "kind": "fit",
+   "fit_version": "V1",
+   "method": "L2f",
+   "centre_mm": [
+    157.5,
+    100.0
+   ],
+   "maps": "thin, 1 in 4 nodes",
+   "bond": "salol 30 um",
+   "reusable_for": "any recess up to 40 mm, any depth or filling; NOT another PZT bond: that needs new healthy maps"
+  }
+ ],
+ "wall_as_stored": true,
+ "fit_as_stored": true,
+ "finished": true,
+ "signals_as_before": true,
+ "passed": true
+}
