@@ -1,8 +1,9 @@
 {
  "kind": "ARTIFICIAL - NOT REALISTIC",
  "results": {
-  "nothing": {
+  "nothing, other plate": {
    "examples": 6589,
+   "share_without_healthy_scan": 0.149947,
    "difficulty": 1.0,
    "share_real_life": 0.0,
    "share_missing_pzt_or_frequency": 0.0,
@@ -13,53 +14,57 @@
    "median_error_of_estimated_change": null,
    "median_trigger_error_us": null
   },
-  "C": {
+  "CD, other plate": {
    "examples": 6589,
+   "share_without_healthy_scan": 0.152679,
    "difficulty": 1.0,
-   "share_real_life": 0.606465,
-   "share_missing_pzt_or_frequency": 0.0,
-   "share_with_broken_recordings": 0.0,
-   "share_of_recordings_blocked": 0.0,
-   "share_free_of_C_and_D": 0.393535,
+   "share_real_life": 0.596449,
+   "share_missing_pzt_or_frequency": 0.189103,
+   "share_with_broken_recordings": 0.087874,
+   "share_of_recordings_blocked": 0.304388,
+   "share_free_of_C_and_D": 0.341175,
    "examples_without_recordings": 0,
-   "median_error_of_estimated_change": 0.000125,
-   "median_trigger_error_us": 0.015013
+   "median_error_of_estimated_change": 0.000537,
+   "median_trigger_error_us": 0.10744
   },
-  "D": {
+  "CDE, other plate": {
    "examples": 6589,
+   "share_without_healthy_scan": 0.146304,
+   "difficulty": 0.325,
+   "share_real_life": 0.191683,
+   "share_missing_pzt_or_frequency": 0.059948,
+   "share_with_broken_recordings": 0.028684,
+   "share_of_recordings_blocked": 0.097544,
+   "share_free_of_C_and_D": 0.496737,
+   "examples_without_recordings": 0,
+   "median_error_of_estimated_change": 0.000544,
+   "median_trigger_error_us": 0.112329
+  },
+  "CD, none": {
+   "examples": 6589,
+   "share_without_healthy_scan": 1.0,
    "difficulty": 1.0,
-   "share_real_life": 0.0,
-   "share_missing_pzt_or_frequency": 0.183791,
-   "share_with_broken_recordings": 0.090909,
-   "share_of_recordings_blocked": 0.295697,
-   "share_free_of_C_and_D": 0.395204,
+   "share_real_life": 0.596449,
+   "share_missing_pzt_or_frequency": 0.189103,
+   "share_with_broken_recordings": 0.087874,
+   "share_of_recordings_blocked": 0.304388,
+   "share_free_of_C_and_D": 0.341175,
    "examples_without_recordings": 0,
    "median_error_of_estimated_change": null,
    "median_trigger_error_us": null
   },
-  "CD": {
+  "CD, same plate": {
    "examples": 6589,
+   "share_without_healthy_scan": 0.152679,
    "difficulty": 1.0,
-   "share_real_life": 0.599788,
-   "share_missing_pzt_or_frequency": 0.188496,
-   "share_with_broken_recordings": 0.089847,
-   "share_of_recordings_blocked": 0.295338,
-   "share_free_of_C_and_D": 0.336166,
+   "share_real_life": 0.596449,
+   "share_missing_pzt_or_frequency": 0.189103,
+   "share_with_broken_recordings": 0.087874,
+   "share_of_recordings_blocked": 0.304388,
+   "share_free_of_C_and_D": 0.341175,
    "examples_without_recordings": 0,
-   "median_error_of_estimated_change": 0.000119,
-   "median_trigger_error_us": 0.01534
-  },
-  "CDE": {
-   "examples": 6589,
-   "difficulty": 0.325,
-   "share_real_life": 0.200182,
-   "share_missing_pzt_or_frequency": 0.060859,
-   "share_with_broken_recordings": 0.028684,
-   "share_of_recordings_blocked": 0.097029,
-   "share_free_of_C_and_D": 0.493702,
-   "examples_without_recordings": 0,
-   "median_error_of_estimated_change": 0.000122,
-   "median_trigger_error_us": 0.014603
+   "median_error_of_estimated_change": 0.000115,
+   "median_trigger_error_us": 0.015264
   }
  }
 }

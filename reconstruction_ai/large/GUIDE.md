@@ -14,7 +14,7 @@ $data = "E:\TRAXIS Project Outputs\two-ai-rehearsal\large\plates"
 
 - Every command begins with `& $py -B -m reconstruction_ai.large`.
 - A command that needs the GPU does not start while another heavy GPU job runs, and pauses with "PAUSED" when memory gets low. Start it again later.
-- `limits.gpu_hours` in `settings.json` is the total for all commands together. It is 12 now, and about 0.5 hours are counted. The trial and both trainings need about 9 hours (see the times below).
+- `limits.gpu_hours` in `settings.json` is the total for all commands together. It is 12 now, and about 0.7 hours are counted. Everything below together needs about 11.5 hours more, so **12 is slightly too low** if you run all of it.
 
 ## The commands in order
 
@@ -23,6 +23,7 @@ $data = "E:\TRAXIS Project Outputs\two-ai-rehearsal\large\plates"
 | 1 | `convert $data --plates FOLDER --tag first` | Adds the simulator's finished plate files. The simulator's folder is only read. |
 | 2 | `check $data` | Checks every plate. Plates with problems are listed and never used. |
 | 3 | `split $data --preview`, then `split $data` | Shows how the plates would be divided into the five parts, then does it. **Look at the preview first:** parts are given once. |
+| 3b | `compare-healthy $data` | Healthy scan of another plate, none, or of the same plate. **Prints only a proposal with the GPU time.** After you agree: add `--approved` (at least 100 plates). |
 | 4 | `trial $data` | Once 100-200 plates are there: up to 8 short trainings, then the settings are frozen. |
 | 5 | `convert`, `check`, `split` again | For all later plates, with a new `--tag`. Old plates keep their part. |
 | 6 | `train $data` | The one long training of the reconstruction AI. |
@@ -36,9 +37,10 @@ $data = "E:\TRAXIS Project Outputs\two-ai-rehearsal\large\plates"
 | Step | Time |
 |---|---|
 | 2-3 check and split 2,000 plates | 2 minutes, no GPU |
-| 4 trial | about 3.5 hours |
-| 6 train | about 3.5 hours |
-| 7-9 adaptive AI | about 2 hours (rough estimate) |
+| 3b compare-healthy | about 1.3 hours |
+| 4 trial | about 4 hours |
+| 6 train | about 3.7 hours |
+| 7-9 adaptive AI | about 2.5 hours (rough estimate) |
 | 10 final test | a few minutes |
 
 Every step uses up to 2.5 GB RAM and about 5 GB GPU memory.
@@ -54,8 +56,8 @@ Models and labels go to `$data-work`, small result files to `reconstruction_ai/l
 
 **Split**
 - Plates that share **any** defect position (within 2 mm, also when turned or mirrored) always go to the same part, whatever their number of defects and sizes. Chains count: a plate with two defects joins the plates at both positions.
-- **New shapes for the final test only** (`split.new_shapes`): the program picks `count` shapes (diameter + depth, now 3; 0 = off), or you name them in `shapes`. Every diameter and depth stays in the training with other partners. Plates with such a shape go to the final test, or are set aside when their neighbours at the same position are needed for training. The final test reports known and new shapes separately.
-- **This costs many training plates.** With the planned 500 plates: 356 for the reconstruction training without new shapes, 197 with 3, 157 with 4. Cheaper: simulate 30-50 extra plates with shapes that are not among the 9, at their own positions, and name those shapes in `shapes`.
+- **New shapes for the final test only** (`split.new_shapes`): **off now** (`count` is 0), so all 9 shapes are used for training. When the extra plates with new shapes arrive, write their shapes into `shapes`, for example `[[25, 1.0], [35, 1.75]]`, then `convert`, `check`, `split`. This also works after the first split, as long as no plate in another part has such a shape. These plates go to the final test only; one that shares a position with a training plate is set aside. The final test reports known and new shapes separately.
+- With the planned 510 plates, 365 go to the reconstruction training. The extra plates need **their own positions**, more than 2 mm away from every other position (also when turned or mirrored).
 - If later plates join two old groups from different parts, the new plates are left out (`left_out`).
 - 70% reconstruction training, 7% reconstruction checking, 13% adaptive training, 4% adaptive checking, 6% final test.
 - Do not run `split` for the first time with only a handful of plates: parts are given once and stay.
@@ -75,7 +77,7 @@ Models and labels go to `$data-work`, small result files to `reconstruction_ai/l
 | **Always on** | Temperature (wave speeds up to 1.2% different), trigger up to 0.1 us for the whole scan, and a random shift of about 0.02 us for every single recording, separately in both scans. In all examples and checks. Sizes: `always_on` in `settings.json` |
 | **A** Overfitting | Dropout in the arrival-time lookup, stronger weight decay |
 | **B** Mixed arrivals | The lookup also reads S0 going there and A0 coming back, and the other way round |
-| **C** Real life | Same in both scans: time stretch up to 3% with speeds that are up to 1% wrong, fading between half and double at 400 us, sensor strength up to 20%, sensor position (0.5 us), solder, cable and scope by frequency. Different between the scans: 0.5% sensor drift |
+| **C** Real life | Every plate has its own: time stretch up to 3% with speeds that are up to 1% wrong, fading between half and double at 400 us, sensor strength up to 20%, sensor delay, sensor position up to 1.5 mm, solder and cable by frequency. Same in both scans: the scope. Different between the scans: 0.5% sensor drift. Without C, two plates still differ by a quarter of this (`size_without_C`) |
 | **D** Robustness | 1-2 blocked sections of 10-40 us in 30% of the recordings, one PZT missing, one frequency missing and 1-2 broken recordings in 10% of the examples each |
 | **E** During training | Starts mostly normal and reaches full difficulty at 40% of the training; shows defect types it misses up to 3 times as often |
 
@@ -88,7 +90,24 @@ All of this is applied to the recordings before lining up and subtracting. Hidde
 - They are all the same simulated plate. They show false alarms from noise and measuring errors, not from differences between real plates.
 - With 0 false alarms in 50 scans, the true rate can still be up to 6% (`at_most`).
 
-**The healthy scan must come from the same plate with the same glued PZTs.** Without one, or with one from another plate, the maps are not usable today. The program gives **no warning** when the healthy scan is from another plate.
+**Which healthy scan?** (`healthy_scan.mode`)
+
+| Mode | Meaning |
+|---|---|
+| `other plate` (normal) | The healthy scan comes from another plate with its own PZTs. The program estimates strength, delay and frequency curves of every PZT from the first 30 us of the direct arrivals, over all paths together, and lines up both scans. 15% of the examples have no healthy scan. |
+| `none` | A model of its own that never gets a healthy scan. |
+| `same plate` | Best case for comparison only. Not possible in the experiment. |
+
+- A model only works in the mode it was trained for. Models from before this change were trained for the same plate.
+- **PZT position is the weak point.** A wrong position moves the direct wave, the echo and the edge reflections by different times. One delay per PZT can't repair that, so place the PZTs as exactly as you can.
+- With fewer than 10 recordings the correction is unreliable.
+- When a defect sits on a straight line between two PZTs, no moment before its echo exists there. The estimate therefore uses all paths and gives less weight to those that don't fit.
+
+**Warning: too much is left after subtracting**
+- The limit is measured on the training plates: 99% of their scans stay below it. It is saved with the model and appears as `warned` in the tables and as a warning in the adaptive AI.
+- It finds a healthy scan with mixed-up recordings from about 10 recordings on. It often **misses** PZTs that are numbered wrongly by one, and most problems with 3 recordings. No warning does not mean that the healthy scan fits.
+
+**The report per hole** (`holes` in the result files) shows holes found, false holes per scan, and the errors of position, width and depth. It has three lines: all holes, small and shallow ones (up to 22 mm wide and up to 1 mm deep), and the others. Errors count only holes that were found. False alarms on healthy scans have their own table.
 
 **Warnings about bad recordings**
 - Flat, silent at the end, cut-off and far too noisy recordings are reported and skipped before the AI. They still count as a measurement.
@@ -105,6 +124,7 @@ All of this is applied to the recordings before lining up and subtracting. Hidde
 | `GPU-time budget` | Raise `limits.gpu_hours` in `settings.json` if you agree with more time. |
 | `no frozen settings` | Run the trial first. |
 | `was made with other settings or plates` | A training was started before plates or settings changed. Use a new `--name`, or go back to the old state. |
-| `was split with these shapes for the final test only` | `split.new_shapes` was changed after the split. Go back to the old value. If nothing was trained yet, you can delete `split.json` and split again. |
+| `was split with these shapes for the final test only` | `split.new_shapes` was changed after the split. Shapes can be added in `shapes`, but not removed. If nothing was trained yet, you can delete `split.json` and split again. |
 | `temperature and trigger must be on` | Set them in `always_on`, or repeat an old trial. |
+| `plates with these shapes are already in a part` | A shape in `new_shapes.shapes` is already used for training. Choose other shapes. |
 | `check the dataset first` | Run `check` after every `convert`. |

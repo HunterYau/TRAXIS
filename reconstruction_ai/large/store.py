@@ -260,7 +260,11 @@ def split(folder, settings, preview=False):
     if not f.exists() or read_json(f)['plates'] != len(S): raise SystemExit('check the dataset first (all plates)')
     bad = read_json(f)['problems']; good = [p for p in S.plates if p['id'] not in bad]; group = same_places(good, c['same_place_mm']); old = S.split(); by = {}; parts = {}; conflicts = []; want = c['new_shapes']; shapes, within = S.new_shapes()
     if not old: within = want['within_mm']; shapes = [list(map(float, s)) for s in want['shapes']] or (pick_shapes(good, want['count']) if want['count'] else [])
-    elif bool(shapes) != bool(want['shapes'] or want['count']) or (want['shapes'] and sorted(map(tuple, want['shapes'])) != sorted(map(tuple, shapes))): raise SystemExit(f"this dataset was split with these shapes for the final test only: {shapes or 'none'}. Parts are given once, so split.new_shapes can't be changed now")
+    elif want['shapes'] and all(any(np.allclose(s, w) for w in want['shapes']) for s in shapes):        # more shapes may be named later, as long as no plate outside the final test has one
+        more = [list(map(float, s)) for s in want['shapes']]; known = [p['id'] for p in good if old.get(p['id'], 'final_test') != 'final_test' and has_new(p, more, want['within_mm'])]
+        if known: raise SystemExit(f'{len(known)} plates with these shapes are already in a part that is not the final test, for example {known[0]}')
+        shapes, within = more, want['within_mm']
+    elif bool(shapes) != bool(want['shapes'] or want['count']) or want['shapes']: raise SystemExit(f"this dataset was split with these shapes for the final test only: {shapes or 'none'}. Parts are given once, so split.new_shapes can't be changed now")
     new_one = {p['id']: has_new(p, shapes, within) for p in good}; whole = {}
     for p, g in zip(good, group): whole.setdefault(g, []).append(p)
     final, aside = [], []
@@ -294,7 +298,7 @@ class Pool:
     def __init__(self, store, plates, size=400, device='cuda', seed=0):
         self.store = store; self.all = list(plates); self.d = device; self.size = n = min(size, len(self.all)); N = store.info['samples']; self.unit = torch.tensor(store.info['unit_v'], dtype=torch.float32, device=device); self.usual_rms = self.unit
         if not n: raise ValueError('no plates in this part of the dataset')
-        self.keys = sorted({store.plates[i]['healthy'] for i in self.all}); self.H = torch.stack([torch.tensor(store.healthy(k)) for k in self.keys]).to(device); self.D = torch.zeros(n, 280, N, dtype=torch.float16, device=device); self.key = torch.zeros(n, dtype=torch.long, device=device); self.available = torch.zeros(n, 280, dtype=torch.bool, device=device); self.group, self.phase = torch.zeros(n, 2, 5, device=device), torch.zeros(n, 2, 5, device=device); self.truth = torch.zeros(n, 3, 128, 128, device=device); self.weight = torch.ones(n, device=device); self.want = {}
+        self.keys = sorted({store.plates[i]['healthy'] for i in self.all}); self.H = torch.stack([torch.tensor(store.healthy(k)) for k in self.keys]).to(device); self.D = torch.zeros(n, 280, N, dtype=torch.float16, device=device); self.key = torch.zeros(n, dtype=torch.long, device=device); self.available = torch.zeros(n, 280, dtype=torch.bool, device=device); self.group, self.phase = torch.zeros(n, 2, 5, device=device), torch.zeros(n, 2, 5, device=device); self.truth = torch.zeros(n, 3, 128, 128, device=device); self.spots = torch.full((n, max(1, max(len(store.plates[i]['defects']) for i in self.all)), 2), torch.nan, device=device); self.weight = torch.ones(n, device=device); self.want = {}
         self.rng = np.random.default_rng(seed_of('plate order', seed)); self.queue = self.rng.permutation(self.all).tolist() if n < len(self.all) else list(self.all); self.now = [None]*n; self.slot = 0
         for s in range(n): self.put(s, self.queue.pop(0))
 
@@ -307,7 +311,7 @@ class Pool:
     def defects(self): return [np.array(self.store.plates[i]['defects']).reshape(-1, 4) for i in self.now]
 
     def put(self, s, i):
-        p = self.store.plates[i]; self.now[s] = i; self.D[s] = torch.from_numpy(self.store.change(i)).to(self.d); self.key[s] = self.keys.index(p['healthy']); self.available[s] = False; self.available[s, p['options']] = True; self.group[s], self.phase[s] = (torch.tensor(p['speeds'][k], device=self.d) for k in ('group', 'phase')); self.truth[s] = truth_maps(p['defects'], self.d); self.weight[s] = self.want.get(i, 1.)
+        p = self.store.plates[i]; self.now[s] = i; self.D[s] = torch.from_numpy(self.store.change(i)).to(self.d); self.key[s] = self.keys.index(p['healthy']); self.available[s] = False; self.available[s, p['options']] = True; self.group[s], self.phase[s] = (torch.tensor(p['speeds'][k], device=self.d) for k in ('group', 'phase')); self.truth[s] = truth_maps(p['defects'], self.d); self.spots[s] = torch.nan; self.spots[s, :len(p['defects'])] = torch.tensor([d[:2] for d in p['defects']], device=self.d, dtype=torch.float32).reshape(-1, 2); self.weight[s] = self.want.get(i, 1.)
 
     def exchange(self, n):
         """Replaces the n plates that have been here longest."""

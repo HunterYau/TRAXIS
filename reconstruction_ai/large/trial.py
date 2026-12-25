@@ -16,7 +16,7 @@ from adaptive_ai.compare import interval
 from .core import RESULTS, digest, frozen_file, load_settings, need_always_on, now, read_json, save_json, seed_of, switched
 from .examples import CASES
 from .fit import load_model, train
-from .score import average, healthy_table, judge, judge_healthy, table
+from .score import average, healthy_table, holes, judge, judge_healthy, table
 from .store import Pool, Store, hand_out, same_places
 
 CHECKS = ('normal plates', 'small or shallow defects', 'real life', 'one broken recording', 'one missing PZT'); CONTROL = 'nothing, other random numbers'
@@ -39,7 +39,7 @@ def results(path, S, plates, settings, guard):
         if not r['defects']: continue
         k = 'normal plates' if r['case'] == 'normal' else r['case']; out[k].setdefault(r['plate'], []).append(r['score'])
         if k == 'normal plates' and any(d[2] <= c['small_mm'] or d[3] <= c['shallow_mm'] for d in r['defects']): out['small or shallow defects'].setdefault(r['plate'], []).append(r['score'])
-    return {k: {p: float(np.mean(v)) for p, v in q.items()} for k, q in out.items()}, table(rows, c), healthy_table(judge_healthy([net], prep, V, settings, 'checking', guard=guard))
+    return {k: {p: float(np.mean(v)) for p, v in q.items()} for k, q in out.items()}, dict(maps=table(rows, c), holes=holes(rows, c)), healthy_table(judge_healthy([net], prep, V, settings, 'checking', guard=guard))
 
 
 def against(new, old):

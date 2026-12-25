@@ -736,6 +736,92 @@ Group C changes this by at most 2 points. The timing differences don't remove de
 
 **Not done:** the whole command chain was not repeated, because it contains short trainings. The new final-test reports were tried with a finished model on artificial plates instead. The trial's new rules were tested with invented scores. Tests of `adaptive_ai/` and the older reconstruction code were not repeated, because nothing there changed.
 
+## Later work 6: healthy scan of another plate, or none
+
+A scan of the same plate before the damage is not possible in the experiment, so the main AI now works with a healthy scan of **another** plate. **Nothing was trained.** All trained models are still made for the same plate.
+
+### What was built
+
+- **No shapes are kept back any more.** New shapes can be named later, when their plates arrive; they go to the final test only.
+- **Two plates, two sets of numbers.** Strength, delay, frequency curves, position, time stretch and fading are drawn separately for the damaged and the healthy plate.
+- **Correction per PZT** (`large/sensors.py`) from the first 30 us of the direct arrivals.
+- **Three modes** (`other plate`, `none`, `same plate`) that are tested on exactly the same new scans.
+- **A warning** when too much is left over, **a report per hole**, and **`compare-healthy`**, which only prints a proposal until `--approved` is given.
+
+### How good is the correction?
+
+Median size of the wrong part that is left after subtracting, compared with the defect signal (1 = as large as the defect signal), and the share of the defect signal that survives. "Before" is the common lining up of the whole scan.
+
+| Recordings, differences between the plates | Physics-simulated: before | after | defect kept | Artificial: before | after | defect kept |
+|---|---|---|---|---|---|---|
+| 35, full size | 3.44 | 1.57 | 0.87 | 4.01 | 2.33 | 0.82 |
+| 10, full size | 3.50 | 1.81 | 0.75 | 4.50 | 2.14 | 0.89 |
+| 3, full size | 3.29 | 1.74 | 0.79 | 4.68 | 2.54 | 0.93 |
+| 35, a quarter of it | 0.89 | 0.56 | 0.89 | 1.14 | 0.68 | 0.89 |
+| 10, a quarter of it | 0.75 | 0.63 | 0.89 | 1.11 | 0.68 | 0.89 |
+| 3, a quarter of it | 0.72 | 0.63 | 0.93 | 1.20 | 0.84 | 0.86 |
+
+Best case, same plate, physics-simulated, 35 recordings: 0.18 is left and 0.98 is kept.
+
+Only one difference at a time (physics-simulated, 35 recordings, full size):
+
+| | Before | After |
+|---|---|---|
+| Strength | 0.66 | 0.36 |
+| Delay | 1.91 | 0.43 |
+| Frequency curves | 1.32 | 0.72 |
+| **Position** | 1.55 | **1.43** |
+| Time stretch | 1.82 | 0.46 |
+| Fading | 0.94 | 0.32 |
+| All except position | 3.43 | 0.88 |
+
+- The correction roughly halves the wrong part, but with full-size differences **it is still larger than the defect signal**. Position is the main reason.
+- With 3 recordings the worst tenth is much worse: 0.41 of the defect signal kept on physics-simulated plates, 0.04 on artificial ones.
+- Physics-simulated: 10 plates of one simulated metal, three draws each. The plate differences are added by the program; a really moved PZT was not simulated.
+
+### First impression with the old models (artificial plates, not realistic)
+
+Two models that were trained for the **same** plate, 35 recordings, 40 plates. This does not show what a model trained for the new mode can do.
+
+| Model, healthy scan | Normal: found | false per scan | Real life: found | false per scan |
+|---|---|---|---|---|
+| Groups A-E, same plate | 0.92 | 0.05 | 0.90 | 0.05 |
+| Groups A-E, other plate | 0.67 | 0.47 | 0.16 | 1.02 |
+| Groups A-E, none | 0.00 | 0.00 | 0.00 | 0.00 |
+| Rehearsal model, same plate | 0.98 | 0.03 | 0.94 | 0.10 |
+| Rehearsal model, other plate | 0.92 | 0.15 | 0.24 | 1.65 |
+| Rehearsal model, none | 0.59 | 0.17 | 0.27 | 0.38 |
+
+### The warning (artificial plates, 20 scans each)
+
+| Healthy scan, mode "other plate" | Warned with 3 | 10 | 35 recordings |
+|---|---|---|---|
+| Fits, normal and full-size differences | 0% | 0% | 0% |
+| Recordings in the wrong order | 20% | 100% | 100% |
+| Differences twice as large as trained | 15% | 65% | 85% |
+| PZTs numbered wrongly by one | 20% | 15% | 30% |
+
+It can't be stricter in this mode, because much is left over even when the healthy scan is fine.
+
+### Proposal for the short trainings (NOT started)
+
+6,000 steps for each of the three models, group C on, same plates, same checks. Measured speed: 263, 202 and 212 ms per step. That is about 0.51 + 0.40 + 0.42 = **1.3 GPU hours**. It needs 100 physics-simulated plates and approval.
+
+### Bugs found and fixed
+
+- First version of the correction: fading was always estimated about 18% too weak, because the defect makes the two scans less alike. It now compares energy; about 0.1 is left on plates with a defect.
+- The first window of 15 us was too short for a stable strength; 30 us was best of 15, 30, 45, 60 and 90 us.
+- **Adaptive AI:** to save time, its practice kept the old correction when it tried one more recording. With another plate's scan its predicted gains were then partly wrong (correlation 0.36 to 0.82 from 10 recordings on). It now lines up again every time; predicted and real gains agree (1.00). This costs up to 6 times more time for that step with 29 recordings (0.23 s instead of 0.04 s for 48 options).
+
+### Tests
+
+38 tests of the main program and 45 of the rehearsal pass. All later commands (train, the adaptive AI, final test) also ran once in the new mode with a throwaway model of 60 steps on artificial plates. That only shows that they work, not how good they are; the model was deleted.
+
+### Skipped, and why
+
+- The comparison itself: it needs 100 physics-simulated plates and approval.
+- A really moved PZT, another plate thickness or another metal: no such simulations exist.
+
 ## Resources
 
 Tests 1 to 4:
@@ -796,6 +882,7 @@ Skipped, with no code written, so there is no command: a summary of the reconstr
 | `reconstruction_ai/model.py`, `arrivals.py` | Mixed arrivals and dropout as options (off by default); the forward step split in two so the adaptive AI can keep parts of it | Later work 4 |
 | `reconstruction_ai/train.py` | Refuses arrival-lookup models and points to the new commands | Later work 4 |
 | `reconstruction_ai/large/` | Split by any shared position, new shapes, healthy scans, always-on effects, trial rule for C | Later work 5 |
+| `reconstruction_ai/large/` | Healthy scan of another plate or none, correction per PZT, warning, report per hole, comparison command | Later work 6 |
 
 `adaptive_ai/` was not changed. The simulator's worktree was only read.
 

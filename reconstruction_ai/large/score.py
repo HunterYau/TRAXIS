@@ -41,29 +41,29 @@ def order_of(plate, mode, have, repeat=0): return np.random.default_rng(seed_of(
 
 def judge(models, prep, pool, settings, cases=('normal',), counts=COUNTS, modes=('all', 'P1', 'P1P2'), draws=1, guard=None, healthy=True, plates=None, skip_bad=True):
     """One row per plate, case, senders, count and draw. Always the same recordings for the same plate, so models can be compared plate by plate."""
-    fx = Effects(settings, pool.unit); check = Check(settings['bad_readings'], pool.usual_rms); rows = []
+    healthy = healthy and prep.mode != 'none'; fx = Effects(settings, pool.unit); check = Check(settings['bad_readings'], pool.usual_rms); rows = []
     for i in plates if plates is not None else range(len(pool)):
         J = Judge(pool.defects[i]); name = pool.ids[i]
         for case in cases:
             for r in range(draws):
-                raw, base, have, x, rng, gen = fixed_scan(pool, i, fx, case, r); g, ph = fx.assumed(prep, pool.group[i:i+1], pool.phase[i:i+1], x); ok = have.cpu().numpy(); jobs = []
+                raw, base, have, x, rng, gen = fixed_scan(pool, i, fx, case, r); g, ph = fx.assumed(prep, pool.group[i:i+1], pool.phase[i:i+1], x, None if healthy else torch.zeros(1, dtype=torch.bool, device=pool.d)); ok = have.cpu().numpy(); jobs = []
                 for mode in modes if case in ('normal', 'real life') else ('all',): o = order_of(name, mode, ok, r); jobs += [(mode, n, o[:n]) for n in counts if n <= len(o)]
                 if not jobs: continue
                 if case == 'one broken recording': j = torch.tensor(jobs[0][2][:1], device=pool.d); raw[j] = fx.broken(raw[j], torch.tensor([int(rng.integers(len(BROKEN)))], device=pool.d), gen)       # the first one, so it is part of every set
                 use = (check(raw, base if healthy else None, torch.arange(280, device=pool.d)) == 0) if skip_bad else None; m = maps_of(models, prep, raw, base if healthy else None, g[0], ph[0], [s for *_, s in jobs], use)
-                rows += [dict(plate=name, case=case, senders=mode, count=n, draw=r, defects=pool.defects[i].tolist(), skipped=0 if use is None else int((~use)[torch.tensor(s)].sum()), **J(m, h)) for h, (mode, n, s) in enumerate(jobs)]
+                rows += [dict(plate=name, case=case, senders=mode, count=n, draw=r, defects=pool.defects[i].tolist(), skipped=0 if use is None else int((~use)[torch.tensor(s)].sum()), left_over=float(m['left'][h]), warned=prep.too_much(m['left'][h], n), **J(m, h)) for h, (mode, n, s) in enumerate(jobs)]
         if guard: guard.check()
     return rows
 
 
 def judge_healthy(models, prep, pool, settings, which, counts=COUNTS, guard=None):
     """How often does the AI draw a defect that isn't there? Scans of the simulated healthy plate with new noise and effects. which: 'checking' or 'final_test'."""
-    fx = Effects(settings, pool.unit); check = Check(settings['bad_readings'], pool.usual_rms); J = Judge([]); rows = []
+    fx = Effects(settings, pool.unit); check = Check(settings['bad_readings'], pool.usual_rms); J = Judge([]); rows = []; there = prep.mode != 'none'
     for k in range(settings['healthy_scans'][which]):
         name = f'healthy {which} {k}'
         for case in HEALTHY_CASES:
-            raw, base, have, g, ph, x = healthy_scan(pool, which, k, fx, case); g, ph = fx.assumed(prep, g, ph, x); o = order_of(name, 'all', have.cpu().numpy()); C = [n for n in counts if n <= len(o)]; use = check(raw, base, torch.arange(280, device=pool.d)) == 0; m = maps_of(models, prep, raw, base, g[0], ph[0], [o[:n] for n in C], use)
-            rows += [dict(plate=name, case=case, count=n, false_defects=int(J(m, h)['facts'][2]), highest_probability=float(m['probability'][h].max())) for h, n in enumerate(C)]
+            raw, base, have, g, ph, x = healthy_scan(pool, which, k, fx, case); g, ph = fx.assumed(prep, g, ph, x, None if there else torch.zeros(1, dtype=torch.bool, device=pool.d)); o = order_of(name, 'all', have.cpu().numpy()); C = [n for n in counts if n <= len(o)]; b = base if there else None; use = check(raw, b, torch.arange(280, device=pool.d)) == 0; m = maps_of(models, prep, raw, b, g[0], ph[0], [o[:n] for n in C], use)
+            rows += [dict(plate=name, case=case, count=n, false_defects=int(J(m, h)['facts'][2]), highest_probability=float(m['probability'][h].max()), warned=prep.too_much(m['left'][h], n)) for h, n in enumerate(C)]
         if guard: guard.check()
     return rows
 
@@ -75,7 +75,7 @@ def healthy_table(rows):
     for case in HEALTHY_CASES:
         for n in sorted({r['count'] for r in rows}):
             R = [r for r in rows if r['case'] == case and r['count'] == n]; k = sum(r['false_defects'] > 0 for r in R)
-            if R: out.append(dict(case=case, count=n, scans=len(R), scans_with_false_defect=k, share=k/len(R), at_most=1. if k == len(R) else float(beta.ppf(.95, k+1, len(R)-k)), false_defects_per_scan=float(np.mean([r['false_defects'] for r in R])), highest_probability=float(np.median([r['highest_probability'] for r in R]))))
+            if R: out.append(dict(case=case, count=n, scans=len(R), scans_with_false_defect=k, share=k/len(R), at_most=1. if k == len(R) else float(beta.ppf(.95, k+1, len(R)-k)), false_defects_per_scan=float(np.mean([r['false_defects'] for r in R])), highest_probability=float(np.median([r['highest_probability'] for r in R])), warned=float(np.mean([r['warned'] for r in R]))))
     return out
 
 
@@ -92,6 +92,23 @@ def shape_table(rows, shapes, within, limits):
             size = lambda d: (round(d[2], 1), round(d[3], 2)); S = sorted({size(d) for d, _ in every})
             if len(S) <= 30: out['by_shape'] = [line([q for q in every if size(q[0]) == s], diameter_true_mm=s[0], depth_true_mm=s[1], new=new((0, 0, *s))) for s in S]
     return out
+
+
+def holes(rows, limits):
+    """The report per hole. For every case, sender choice and number of recordings: all holes, the small AND shallow ones, and the others. Every hole counts once per scan.
+    false_holes: per scan of a damaged plate (for the hole groups: scans of plates that have such a hole). Errors only of holes that were found; diameter_percent is against the true width."""
+    tiny = lambda d: d[2] <= limits['small_mm'] and d[3] <= limits['shallow_mm']; out = []
+    for key in sorted({(r['case'], r['senders'], r['count']) for r in rows if r['defects']}, key=str):
+        R = [r for r in rows if r['defects'] and (r['case'], r['senders'], r['count']) == key]
+        for name, want in (('all', lambda d: True), ('small and shallow', tiny), ('others', lambda d: not tiny(d))):
+            E = [(d, e) for r in R for d, e in zip(r['defects'], r['each']) if want(d)]; got = [(d, e) for d, e in E if e is not None]; mean = lambda f: float(np.mean([f(d, e) for d, e in got])) if got else None
+            if E: Q = [r for r in R if any(map(want, r['defects']))]; out.append(dict(zip(('case', 'senders', 'count'), key), holes=name, number=len(E), found=len(got)/len(E), false_holes=float(np.mean([r['facts'][2] for r in Q])), position_mm=mean(lambda d, e: e[0]), width_mm=mean(lambda d, e: e[1]), width_percent=mean(lambda d, e: 100*e[1]/d[2]), depth_mm=mean(lambda d, e: e[2]), warned=float(np.mean([r['warned'] for r in Q]))))
+    return out
+
+
+def show_holes(rows, title=''):
+    f = lambda v, n=2: '  -  ' if v is None else f'{v:.{n}f}'; print(f"{title}\n{'case':22s}{'senders':8s}{'rec.':>5s}  {'holes':18s}{'found':>6s}{'false':>7s}{'place mm':>10s}{'width mm':>10s}{'depth mm':>10s}{'warned':>8s}")
+    for r in rows: print(f"{r['case']:22s}{r['senders']:8s}{r['count']:5d}  {r['holes']:18s}{f(r['found']):>6s}{f(r['false_holes']):>7s}{f(r['position_mm'], 1):>10s}{f(r['width_mm'], 1):>10s}{f(r['depth_mm']):>10s}{f(r['warned']):>8s}", flush=True)
 
 
 def average(rows, value):

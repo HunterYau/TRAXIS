@@ -92,7 +92,7 @@ def summary(v): v = np.array(v); return dict(median=float(np.median(v)), worst_t
 
 
 def kept():
-    """How much of the defect signal is left after lining up and subtracting. Every scan is made twice with the same random numbers: with noise for estimating the two numbers, and clean for measuring.
+    """Same plate (best case). How much of the defect signal is left after lining up and subtracting. Every scan is made twice with the same random numbers: with noise for estimating the two numbers, and clean for measuring.
     kept 1 = all of it. wrong_part: size of everything else that is left over, compared with the defect signal."""
     from reconstruction_ai.large.core import switched
     from reconstruction_ai.large.examples import Effects, seed_of
@@ -103,12 +103,12 @@ def kept():
             S = Store(SETS+name); P = Pool(S, [i for i in range(len(S)) if S.plates[i]['defects']][:n], n)
             for timing in (0., .02):
                 for case in ('normal', 'real life'):
-                    s = load_settings(**{'always_on.recording_timing_us': timing}); L = LineUp(s['lining_up']); rows = {c: ([], [], []) for c in COUNTS}
-                    clean = load_settings(**{'always_on.recording_timing_us': timing, 'every_example.noise': 0., 'C.same_in_both_scans.scope_bits': 0}); fx, fc = Effects(s, P.unit), Effects(clean, P.unit); o = torch.arange(280, device='cuda')
+                    s = load_settings(**{'always_on.recording_timing_us': timing, 'healthy_scan.mode': 'same plate'}); L = LineUp(s['lining_up']); rows = {c: ([], [], []) for c in COUNTS}
+                    clean = load_settings(**{'healthy_scan.mode': 'same plate', 'always_on.recording_timing_us': timing, 'every_example.noise': 0., 'C.of_each_plate.scope_bits': 0}); fx, fc = Effects(s, P.unit), Effects(clean, P.unit); o = torch.arange(280, device='cuda')
                     for i in range(len(P)):
                         for d in range(draws):
                             def make(e, defect):
-                                gen = torch.Generator('cuda').manual_seed(seed_of('kept', P.ids[i], d)); x = e.draw(1, gen, torch.full((1,), case == 'real life', device='cuda')); w = 0*o+i; x = dict(x, drift=1+0*x['drift']) if e is fc else x; return *e.record(P.healthy(w, o), P.change(w, o)*defect, o, 0*o, x, gen), x
+                                gen = torch.Generator('cuda').manual_seed(seed_of('kept', P.ids[i], d)); w = 0*o+i; x = e.draw(P, w[:1], gen, torch.full((1,), case == 'real life', device='cuda')); x = dict(x, drift=1+0*x['drift']) if e is fc else x; return *e.record(P.healthy(w, o), P.change(w, o)*defect, o, 0*o, x, gen), x
                             raw, base, x = make(fx, 1); a, h, _ = make(fc, 1); b, _, _ = make(fc, 0); part = a-b; order = np.random.default_rng(seed_of('kept', P.ids[i], d)).permutation(np.flatnonzero(P.available[i].cpu().numpy()))
                             for c in COUNTS:
                                 q = torch.tensor(order[:c], device='cuda'); f = fx.freq[q]; e, late_ = L.estimate(raw[q][None], base[q][None], f[None], torch.ones(1, c, dtype=torch.bool, device='cuda'), (P.group/P.phase)[i:i+1]); y = a[q]-L(a[q], h[q], f, e.expand(c), late_.expand(c), (P.group/P.phase)[i][:, f]); z = part[q]; k = float((y*z).sum()/z.square().sum()); rows[c][0].append(k); rows[c][1].append(float((y-z).norm()/z.norm())); rows[c][2].append(float((late_-x['late']).abs())*1e6)

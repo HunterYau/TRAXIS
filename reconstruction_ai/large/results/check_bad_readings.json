@@ -4,7 +4,7 @@
   "recordings": 71120,
   "wrong_warnings": {
    "normal": 0,
-   "real life": 145,
+   "real life": 162,
    "normal, no healthy scan": 0,
    "real life, no healthy scan": 3
   },
@@ -12,19 +12,19 @@
    "dead": 1.0,
    "clipped": 1.0,
    "very noisy": 1.0,
-   "stops early": 0.993532,
-   "wrong strength": 0.002137,
-   "swapped wires": 0.002137,
-   "loose contact": 0.194376
+   "stops early": 0.993701,
+   "wrong strength": 0.003206,
+   "swapped wires": 0.002193,
+   "loose contact": 0.202756
   },
   "found_without_healthy_scan": {
    "dead": 1.0,
    "clipped": 1.0,
    "very noisy": 1.0,
-   "stops early": 0.912936,
-   "wrong strength": 0.001237,
+   "stops early": 0.909899,
+   "wrong strength": 0.0009,
    "swapped wires": 0.0,
-   "loose contact": 0.20973
+   "loose contact": 0.221035
   }
  },
  "five-plates": {
@@ -41,18 +41,18 @@
    "clipped": 1.0,
    "very noisy": 1.0,
    "stops early": 1.0,
-   "wrong strength": 0.0,
+   "wrong strength": 0.004082,
    "swapped wires": 0.0,
-   "loose contact": 0.2
+   "loose contact": 0.214286
   },
   "found_without_healthy_scan": {
    "dead": 1.0,
    "clipped": 1.0,
    "very noisy": 1.0,
-   "stops early": 0.987755,
-   "wrong strength": 0.0,
+   "stops early": 0.97551,
+   "wrong strength": 0.002041,
    "swapped wires": 0.0,
-   "loose contact": 0.2
+   "loose contact": 0.214286
   }
  },
  "pilot": {
@@ -60,27 +60,27 @@
   "recordings": 22400,
   "wrong_warnings": {
    "normal": 0,
-   "real life": 6,
+   "real life": 0,
    "normal, no healthy scan": 0,
-   "real life, no healthy scan": 6
+   "real life, no healthy scan": 0
   },
   "found": {
    "dead": 1.0,
    "clipped": 1.0,
    "very noisy": 1.0,
    "stops early": 1.0,
-   "wrong strength": 0.0,
+   "wrong strength": 0.000714,
    "swapped wires": 0.0,
-   "loose contact": 0.233393
+   "loose contact": 0.231786
   },
   "found_without_healthy_scan": {
    "dead": 1.0,
    "clipped": 1.0,
    "very noisy": 1.0,
-   "stops early": 0.975,
-   "wrong strength": 0.000179,
+   "stops early": 0.974643,
+   "wrong strength": 0.000357,
    "swapped wires": 0.0,
-   "loose contact": 0.231964
+   "loose contact": 0.230893
   }
  }
 }

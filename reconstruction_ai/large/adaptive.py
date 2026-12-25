@@ -9,7 +9,8 @@ It only accepts plates that the reconstruction AI never saw, by name and by defe
 
 Speed: for one map with one more recording, the past recordings stay as they are. So every recording is read once, its share of the maps is kept, and thousands of
 "what if" maps are joined from these shares. They keep the lining up of the recordings that were already taken. Only while there are few recordings (settings: line_up_again_until)
-a new one also changes the lining up noticeably, so there every map is calculated completely."""
+a new one also changes the lining up noticeably, so there every map is calculated completely. With a healthy scan of another plate this is always done: every recording also
+changes the estimated strength and delay of the PZTs (kept numbers predicted the real gains badly: correlation 0.36 to 0.82)."""
 import copy
 import json
 from pathlib import Path
@@ -75,8 +76,8 @@ class Bench:
     """Recordings of some plates (one noise version). healthy False: these scans have no healthy recordings."""
 
     def __init__(self, link, pool, plates, draw=0, healthy=True, case='normal'):
-        fx = Effects(link.settings, pool.unit); check = Check(link.settings['bad_readings'], pool.usual_rms); self.link = link; self.healthy = healthy; self.ids = [pool.ids[i] for i in plates]; self.defects = [pool.defects[i] for i in plates]; R = []
-        for i in plates: raw, base, have, x, *_ = fixed_scan(pool, i, fx, case, draw); g, ph = fx.assumed(link.prep, pool.group[i:i+1], pool.phase[i:i+1], x); R.append((raw, base, have, g[0], ph[0], check(raw, base if healthy else None, torch.arange(280, device=pool.d))))
+        fx = Effects(link.settings, pool.unit); check = Check(link.settings['bad_readings'], pool.usual_rms); healthy = healthy and link.prep.mode != 'none'; self.link = link; self.healthy = healthy; self.ids = [pool.ids[i] for i in plates]; self.defects = [pool.defects[i] for i in plates]; R = []
+        for i in plates: raw, base, have, x, *_ = fixed_scan(pool, i, fx, case, draw); g, ph = fx.assumed(link.prep, pool.group[i:i+1], pool.phase[i:i+1], x, None if healthy else torch.zeros(1, dtype=torch.bool, device=pool.d)); R.append((raw, base, have, g[0], ph[0], check(raw, base if healthy else None, torch.arange(280, device=pool.d))))
         self.raw, self.base, self.have, self.group, self.phase, self.reason = (torch.stack(v) for v in zip(*R))
 
 
@@ -92,12 +93,19 @@ class Scans:
         t, k = self.t, self.t.link; m = max(1, max(map(len, sets))); o = torch.tensor([list(s)+[0]*(m-len(s)) for s in sets], device=k.d); mask = torch.arange(m, device=k.d)[None] < torch.tensor([len(s) for s in sets], device=k.d)[:, None]; at = self.at[rows]; b = len(rows)
         return o, mask, k.prep(t.raw[at[:, None], o], t.base[at[:, None], o], o, mask, t.group[at], t.phase[at], torch.full((b,), t.healthy, device=k.d), given=given)
 
+    def numbers(self, i): return {k: v[i:i+1] for k, v in self.line.items()}          # lining-up numbers of scan i
+
     def maps(self):
         """Maps from the good recordings so far, and the strength of the change in each of them."""
         if self._maps is None:
-            k = self.t.link; b = len(self.at); d = k.d; M = {q: v.expand(b, -1, -1).clone() for q, v in k.start.items()}; self.seen = torch.zeros(b, 280, 6, device=d); self.line = (torch.zeros(b, device=d), torch.zeros(b, device=d)); use = [i for i in range(b) if self.good[i]]; room = max(1, 1200//max(1, max((len(self.good[i]) for i in use), default=1)))
+            k = self.t.link; b = len(self.at); d = k.d; M = {q: v.expand(b, -1, -1).clone() for q, v in k.start.items()}; self.seen = torch.zeros(b, 280, 6, device=d); self.line = {}; use = [i for i in range(b) if self.good[i]]; room = max(1, 1200//max(1, max((len(self.good[i]) for i in use), default=1)))
             for j in range(0, len(use), room):
-                q = torch.tensor(use[j:j+room], device=d); o, mask, (obs, e, late) = self.inputs(q, [self.good[i] for i in q.tolist()]); self.line[0][q], self.line[1][q] = e, late; z = obs['signals'][:, :, 1].square().mean(2).sqrt() if self.t.healthy else k.level[k.prep.freq[o]]; r, c = mask.nonzero(as_tuple=True); self.seen[q[r], o[r, c], 0] = z[r, c]; p = draw_maps(k.models, obs)
+                q = torch.tensor(use[j:j+room], device=d); sets = [self.good[i] for i in q.tolist()]; o, mask, (obs, line) = self.inputs(q, sets); left = k.prep.left_over(line, mask).tolist()
+                for n, v in line.items():
+                    if n != 'left': self.line.setdefault(n, torch.zeros(b, *v.shape[1:], device=d))[q] = v
+                for i, v, s in zip(q.tolist(), left, sets):
+                    if k.prep.too_much(v, len(s)): self.warnings[i].append(f'after {len(s)} recordings: {v:.0%} of the signal is left after subtracting; the healthy scan does not fit, don\'t trust the map')
+                z = obs['signals'][:, :, 1].square().mean(2).sqrt() if self.t.healthy else k.level[k.prep.freq[o]]; r, c = mask.nonzero(as_tuple=True); self.seen[q[r], o[r, c], 0] = z[r, c]; p = draw_maps(k.models, obs)
                 for n in KEYS: M[n][q] = p[n]
             self._maps = M
         return self._maps
@@ -118,9 +126,10 @@ class Scans:
         """OFFLINE, knows the truth: change of the smooth score of scan i for each option. A broken recording changes nothing."""
         score = lambda m: truth.score(truth.sums_of_maps(m['probability'], m['loss'])); now_ = score({q: v[i:i+1] for q, v in self.maps().items()})[0]; h = self.good[i]; good = [int(o) for o in options if not int(self.t.reason[self.at[i], int(o)])]; out = torch.full((len(options),), float(now_), device=self.t.link.d)
         if good:
-            again = len(h) < self.t.link.settings['adaptive']['line_up_again_until']; rows = torch.full((len(good) if again else 1,), i, device=self.t.link.d)
-            if not again: _, _, (obs, _, _) = self.inputs(rows, [h+good], (self.line[0][i:i+1], self.line[1][i:i+1])); m = self.t.link.one_more(self.t.link.shares(obs), len(h))
-            else: _, _, (obs, _, _) = self.inputs(rows, [h+[o] for o in good]); m = draw_maps(self.t.link.models, obs)
+            again = len(h) < self.t.link.settings['adaptive']['line_up_again_until'] or (self.t.healthy and self.t.link.prep.mode == 'other plate'); rows = torch.full((len(good) if again else 1,), i, device=self.t.link.d)
+            if not again: _, _, (obs, _) = self.inputs(rows, [h+good], self.numbers(i)); m = self.t.link.one_more(self.t.link.shares(obs), len(h))
+            else:
+                n = max(1, 1200//(len(h)+1)); parts = [draw_maps(self.t.link.models, self.inputs(rows[j:j+n], [h+[o] for o in good[j:j+n]])[2][0]) for j in range(0, len(good), n)]; m = {q: torch.cat([p[q] for p in parts]) for q in parts[0]}
             out[torch.tensor([j for j, o in enumerate(options) if int(o) in set(good)], device=out.device)] = score(m).to(out.dtype)
         return out-now_, now_
 

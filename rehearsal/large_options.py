@@ -29,15 +29,15 @@ def examples(batches=150):
     s = load_settings()
     with Guard(s, 'check examples') as g:
         S = Store(SETS+'made-up-300'); P = Pool(S, range(120), 120); out = {}
-        for on in ('', 'C', 'D', 'CD', 'CDE'):
-            q = switched(s, on); prep = Prepare(fit_scale(P, q, 30), q, False); B = Batches(P, prep, q); rng = np.random.default_rng(1); gen = torch.Generator('cuda').manual_seed(1); n = dict(examples=0, C=0, missing=0, hurt=0, blocked=0, recordings=0, free=0, none=0); e, l = [], []
+        for on, mode in (('', 'other plate'), ('CD', 'other plate'), ('CDE', 'other plate'), ('CD', 'none'), ('CD', 'same plate')):
+            q = switched(load_settings(**{'healthy_scan.mode': mode}), on); prep = Prepare(fit_scale(P, q, 30), q, False); B = Batches(P, prep, q); rng = np.random.default_rng(1); gen = torch.Generator('cuda').manual_seed(1); n = dict(examples=0, C=0, missing=0, hurt=0, blocked=0, recordings=0, free=0, none=0, has=0); e, l = [], []
             for i in range(batches):
-                obs, maps = B(rng, gen, 1. if on != 'CDE' else .1); z = B.last; m = z['mask']; b = len(m); D = z['lost'] | z['hurt'].any(1) | z['blocked'].any(1); n['examples'] += b; n['C'] += int(z['C'].sum()); n['missing'] += int(z['lost'].sum()); n['hurt'] += int(z['hurt'].any(1).sum()); n['blocked'] += int(z['blocked'].sum()); n['recordings'] += int(m.sum()); n['free'] += int((~z['C'] & ~D).sum()); n['none'] += int((~m.any(1)).sum())
+                obs, maps = B(rng, gen, 1. if on != 'CDE' else .1); z = B.last; m = z['mask']; b = len(m); D = z['lost'] | z['hurt'].any(1) | z['blocked'].any(1); n['examples'] += b; n['has'] += int(z['has'].sum()); n['C'] += int(z['C'].sum()); n['missing'] += int(z['lost'].sum()); n['hurt'] += int(z['hurt'].any(1).sum()); n['blocked'] += int(z['blocked'].sum()); n['recordings'] += int(m.sum()); n['free'] += int((~z['C'] & ~D).sum()); n['none'] += int((~m.any(1)).sum())
                 if not all(torch.isfinite(v).all() for v in obs.values() if v.is_floating_point()) or not torch.isfinite(maps).all(): raise ArithmeticError(f'invalid numbers with {on}')
                 k = z['C'] & z['has'] & (m.sum(1) >= 10) & ~z['healthy']
-                if k.any(): e += (z['slower'][k]-z['x']['warmer'][k]).abs().tolist(); l += (z['late'][k]-z['x']['late'][k]).abs().tolist()
+                if k.any(): e += (z['slower'][k]-z['x']['slower'][k]).abs().tolist(); l += (z['late'][k]-z['x']['late'][k]).abs().tolist()
                 if i % 20 == 0: g.check()
-            N = n['examples']; out[on or 'nothing'] = dict(examples=N, difficulty=difficulty(q, 1. if on != 'CDE' else .1), share_real_life=n['C']/N, share_missing_pzt_or_frequency=n['missing']/N, share_with_broken_recordings=n['hurt']/N, share_of_recordings_blocked=n['blocked']/max(n['recordings'], 1), share_free_of_C_and_D=n['free']/N, examples_without_recordings=n['none'], median_error_of_estimated_change=float(np.median(e)) if e else None, median_trigger_error_us=float(np.median(l))*1e6 if l else None); print(on or 'nothing', json.dumps(out[on or 'nothing'], default=float), flush=True)
+            N = n['examples']; on = f"{on or 'nothing'}, {mode}"; out[on] = dict(examples=N, share_without_healthy_scan=1-n['has']/N, difficulty=difficulty(q, 1. if not on.startswith('CDE') else .1), share_real_life=n['C']/N, share_missing_pzt_or_frequency=n['missing']/N, share_with_broken_recordings=n['hurt']/N, share_of_recordings_blocked=n['blocked']/max(n['recordings'], 1), share_free_of_C_and_D=n['free']/N, examples_without_recordings=n['none'], median_error_of_estimated_change=float(np.median(e)) if e else None, median_trigger_error_us=float(np.median(l))*1e6 if l else None); print(on, json.dumps(out[on], default=float), flush=True)
     save_json(RESULTS/'check_examples.json', dict(kind='ARTIFICIAL - NOT REALISTIC', results=out))
 
 
@@ -63,11 +63,11 @@ def speed(steps=25):
     with Guard(s, 'speed') as g:
         S = Store(SETS+'made-up-2000' if len(sys.argv) > 2 else SETS+'made-up-300')
         P = Pool(S, range(len(S)), s['training']['plates_on_gpu']); out['pool_mib'] = torch.cuda.memory_allocated()/2**20
-        for on in ('', 'A', 'B', 'CD', 'ABCDE'):
-            q = switched(s, on); torch.manual_seed(0); prep = Prepare(fit_scale(P, q, 20), q, q['switches']['B']); net = build_model(model_settings(q)).cuda().train(); opt, _ = optimizer_for(net, q); B = Batches(P, prep, q); rng = np.random.default_rng(0); gen = torch.Generator('cuda').manual_seed(0); torch.cuda.reset_peak_memory_stats(); times = []
+        for on, mode in (('C', 'other plate'), ('C', 'none'), ('C', 'same plate'), ('ABCDE', 'other plate')):
+            q = switched(load_settings(**{'healthy_scan.mode': mode}), on); torch.manual_seed(0); prep = Prepare(fit_scale(P, q, 20), q, q['switches']['B']); net = build_model(model_settings(q)).cuda().train(); opt, _ = optimizer_for(net, q); B = Batches(P, prep, q); rng = np.random.default_rng(0); gen = torch.Generator('cuda').manual_seed(0); torch.cuda.reset_peak_memory_stats(); times = []
             for i in range(steps):
                 torch.cuda.synchronize(); t = time.time(); obs, maps = B(rng, gen, 1.); L, _ = loss_of(net, obs, maps); opt.zero_grad(set_to_none=True); L.backward(); torch.nn.utils.clip_grad_norm_(net.parameters(), 1.); opt.step(); P.exchange(2); torch.cuda.synchronize(); times.append(time.time()-t); g.check()
-            out[on or 'nothing'] = dict(ms_per_step=float(np.mean(times[5:]))*1e3, peak_vram_mib=torch.cuda.max_memory_allocated()/2**20); print(on or 'nothing', out[on or 'nothing'], flush=True); del net, opt, B; torch.cuda.empty_cache()
+            on = f'{on}, {mode}'; out[on] = dict(ms_per_step=float(np.mean(times[5:]))*1e3, peak_vram_mib=torch.cuda.max_memory_allocated()/2**20); print(on, out[on], flush=True); del net, opt, B; torch.cuda.empty_cache()
     out.update(plates=len(S)); save_json(RESULTS/f'speed_{len(S)}_plates.json', out)
 
 
@@ -91,10 +91,10 @@ def link(plates=6):
                     z = Scans(B, range(plates)); order = np.stack([rng.permutation(280) for _ in range(plates)]); [z.acquire(order[:, k]) for k in range(past)]; z.maps(); d, e, gain, t_fast, t_slow = [], [], [], 0., 0.
                     for i in range(plates):
                         o = [int(v) for v in order[i, past:past+16] if not int(B.reason[i, v])]; H = z.good[i]; at = torch.tensor([i], device='cuda'); truth = smooth_truth(B.defects[i]); torch.cuda.synchronize(); t = time.time(); a, now_ = z.what_if(i, o, truth); torch.cuda.synchronize(); t_fast += time.time()-t
-                        if H: _, _, (obs, _, _) = z.inputs(at, [H+o], (z.line[0][i:i+1], z.line[1][i:i+1])); fast = L.one_more(L.shares(obs), len(H))
+                        if H: _, _, (obs, _) = z.inputs(at, [H+o], z.numbers(i)); fast = L.one_more(L.shares(obs), len(H))
                         for j, q in enumerate(o):
-                            given = (z.line[0][i:i+1], z.line[1][i:i+1]) if H else None; _, _, (one, _, _) = z.inputs(at, [H+[q]], given); m = draw_maps(L.models, one); again = m
-                            if H: d.append(max(float((m[k][0]-fast[k][j]).abs().max()) for k in m)); _, _, (one, _, _) = z.inputs(at, [H+[q]]); again = draw_maps(L.models, one)
+                            given = z.numbers(i) if H else None; _, _, (one, _) = z.inputs(at, [H+[q]], given); m = draw_maps(L.models, one); again = m
+                            if H: d.append(max(float((m[k][0]-fast[k][j]).abs().max()) for k in m)); _, _, (one, _) = z.inputs(at, [H+[q]]); again = draw_maps(L.models, one)
                             e.append(float(truth.score(truth.sums_of_maps(again['probability'], again['loss']))[0]-now_)); gain.append(float(a[j]))
                     r[past] = dict(kept_against_normal_largest_map_difference=max(d) if d else None, gain_median_size=float(np.median(np.abs(e))), gain_error_median=float(np.median(np.abs(np.array(e)-gain))), gain_correlation=float(np.corrcoef(e, gain)[0, 1])); g.check()
                 out[f"{case}, {'with' if healthy else 'without'} healthy scan"] = r; print(case, healthy, json.dumps(r), flush=True)

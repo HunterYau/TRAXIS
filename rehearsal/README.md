@@ -160,7 +160,9 @@ $W reconstruction_ai.large convert "$D/five-plates" --manifest "E:/TRAXIS Projec
 $W reconstruction_ai.large convert "$D/pilot" --plates ../dataset-scattering-tables/outputs/dsm/dataset/pilot --tag pilot
 
 for s in examples bad gaps link speed "speed 2000"; do $W rehearsal.large_options $s; done
-$W rehearsal.large_checks kept; $W rehearsal.other_plate            # Later work 5
+$W rehearsal.large_checks kept                                               # Later work 5
+for s in left warning maps; do $W rehearsal.other_plate $s; done             # Later work 6: healthy scan of another plate
+$W reconstruction_ai.large compare-healthy "$D/made-up-2000"                   # only prints the proposal
 $W rehearsal.made_up "$D/made-up-nine-shapes" --plates 300 --seed 3 --nine-shapes
 $W rehearsal.planned_split PLAN.json "where the plan is from"
 $W rehearsal.large_chain stable 240                                            # a short training per option

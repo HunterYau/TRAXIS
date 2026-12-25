@@ -21,6 +21,7 @@ def options():
     q = add('check', 'checks every plate'); q.add_argument('--fast', action='store_true', help='without checksums')
     q = add('split', 'divides the plates by defect places into five parts; old plates keep their part'); q.add_argument('--preview', action='store_true', help='only show the result, save nothing')
     add('trial', 'at most 8 short trainings on the first 100-200 plates, then freezes the settings')
+    q = add('compare-healthy', 'healthy scan of another plate, none, or of the same plate: prints a proposal; trains only with --approved'); q.add_argument('--approved', action='store_true', help='only after the user agreed to the proposal')
     q = add('train', 'the one long training of the reconstruction AI, with the frozen settings'); q.add_argument('--name', default='reconstruction'); q.add_argument('--stop-after', type=int, help='stop at this step on purpose (test)'); q.add_argument('--on', help='switch on exactly these groups instead of using the frozen settings, for example ABC (test)')
     q = add('adaptive', 'the adaptive AI: prepare, labels, train, compare'); q.add_argument('step', choices=('prepare', 'labels', 'train', 'compare')); q.add_argument('--models', nargs='+', help='reconstruction models (default: FOLDER/reconstruction.pt)'); q.add_argument('--limit', type=int, help='stop after so many label files (test)'); q.add_argument('--epochs', type=int)
     q = add('final-test', 'both AIs once on the final test plates'); q.add_argument('--models', nargs='+'); return p
@@ -40,6 +41,12 @@ def go(a):
         return show(store.convert_plates(a.dataset, a.plates, a.healthy, a.tag) if a.plates else store.convert_manifest(a.dataset, a.manifest))
     if a.command == 'check': return show(store.check(a.dataset, s, a.fast))
     if a.command == 'split': return show(store.split(a.dataset, s, a.preview))
+    if a.command == 'compare-healthy':
+        from .healthy import compare, proposal
+        p = proposal(S(), s); show(p)
+        if not a.approved: return print('PROPOSAL ONLY: nothing was trained. It needs approval; then add --approved.')
+        if not p['enough']: raise SystemExit(f"at least {s['healthy_comparison']['fewest_plates']} plates are needed")
+        with work('compare healthy scans') as g: return print('written:', compare(a.dataset, s, folder, g, a.results))
     if a.command == 'trial':
         from .trial import trial
         with work('trial') as g: return trial(a.dataset, s, folder, g, results_folder=a.results, steps=s['trial']['steps'])
@@ -67,8 +74,8 @@ def go(a):
         seen = folder/'final_test.json'
         if seen.exists(): raise SystemExit(f'the final test was already done: {seen}')
         if not (u.folder/'selector.pt').exists(): raise SystemExit('train the adaptive AI first, so the final test plates are opened only once')
-        from .score import healthy_table, judge, judge_healthy, shape_table, table
-        P = u.pool('final_test', final=True); save_json(folder/'final_test_opened.json', dict(opened=now(), plates=P.ids)); rows = judge(u.link.models, u.link.prep, P, used, ('normal', 'real life', 'one broken recording', 'one missing PZT'), draws=2, guard=g); healthy = judge_healthy(u.link.models, u.link.prep, P, used, 'final_test', guard=g); r = dict(kind=u.S.info['label'], maps=table(rows, used['trial']), known_and_new_shapes=shape_table(rows, *u.S.new_shapes(), used['trial']), healthy_scans=healthy_table(healthy), per_plate=rows, per_healthy_scan=healthy, adaptive=ad.compare(u, 'final_test', final=True)); save_json(seen, r); save_json(u.results/'final_test.json', r); show({k: r[k] for k in ('known_and_new_shapes', 'healthy_scans', 'adaptive')})
+        from .score import healthy_table, holes, judge, judge_healthy, shape_table, show_holes, table
+        P = u.pool('final_test', final=True); save_json(folder/'final_test_opened.json', dict(opened=now(), plates=P.ids)); rows = judge(u.link.models, u.link.prep, P, used, ('normal', 'real life', 'one broken recording', 'one missing PZT'), draws=2, guard=g); healthy = judge_healthy(u.link.models, u.link.prep, P, used, 'final_test', guard=g); r = dict(kind=u.S.info['label'], healthy_scan=used['healthy_scan']['mode'], holes=holes(rows, used['trial']), maps=table(rows, used['trial']), known_and_new_shapes=shape_table(rows, *u.S.new_shapes(), used['trial']), healthy_scans=healthy_table(healthy), per_plate=rows, per_healthy_scan=healthy, adaptive=ad.compare(u, 'final_test', final=True)); save_json(seen, r); save_json(u.results/'final_test.json', r); show_holes([h for h in r['holes'] if h['senders'] == 'all'], 'FINAL TEST, '+r['kind']); show({k: r[k] for k in ('known_and_new_shapes', 'healthy_scans', 'adaptive')})
 
 
 if __name__ == '__main__':

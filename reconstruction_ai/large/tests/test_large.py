@@ -13,7 +13,8 @@ from reconstruction_ai.large.core import DT, FREQ, KHZ, OPT, RX, T, TX, load_set
 from reconstruction_ai.large.prepare import Prepare, maps_of, stretch
 from reconstruction_ai.model import build_model
 
-SMALL = {'model.width': 8, 'model.embedding': 32, 'model.heads': 2, 'training.batch': 6, 'training.recordings_per_step': 60, 'training.plates_on_gpu': 4, 'training.checking_plates': 2, 'training.steps': 8, 'training.check_every': 4, 'training.most': 20, 'trial.steps': 4, 'split.new_shapes.count': 0, 'healthy_scans.checking': 2, 'healthy_scans.final_test': 2}
+SMALL = {'model.width': 8, 'model.embedding': 32, 'model.heads': 2, 'training.batch': 6, 'training.recordings_per_step': 60, 'training.plates_on_gpu': 4, 'training.checking_plates': 2, 'training.steps': 8, 'training.check_every': 4, 'training.most': 20, 'trial.steps': 4, 'split.new_shapes.count': 0, 'healthy_scans.checking': 2, 'healthy_scans.final_test': 2, 'left_over.scans': 6, 'left_over.counts': [3, 10]}
+SAME = {**SMALL, 'healthy_scan.mode': 'same plate'}; PERFECT = {'every_example.noise': 0., 'every_example.sensor_drift_sd': 0., 'every_example.sensor_strength_sd': 0., 'C.different_between_scans.sensor_drift': 0., 'C.of_each_plate.scope_bits': 0}; NOTHING = {'always_on.temperature': 0., 'always_on.trigger_us': 0., 'always_on.recording_timing_us': 0.}
 
 
 def pulse(d, k, t, v=3000.):
@@ -22,7 +23,7 @@ def pulse(d, k, t, v=3000.):
 
 
 def tiny(folder, n=12, senders=((0, 1, 2, 3, 4, 5, 6, 7), (0, 1), (2,)), samples=store.LONG):
-    S = store.Store(folder); t = np.arange(samples)*DT; far = np.linalg.norm(OPT.sensors[TX]-OPT.sensors[RX], axis=1); H = np.stack([pulse(d, KHZ[f], t)+.3*pulse(1.4*d+100, KHZ[f], t)+.15*np.sin(2*np.pi*KHZ[f]*1e3*t)*(t > (d+400)/3e6) for d, f in zip(far, FREQ)])*1e-3; S.create('MADE UP FOR TESTS', samples, 'none', np.sqrt((H**2).reshape(56, 5, samples).mean((0, 2)))); S.add_healthy('h', H); rng = np.random.default_rng(0); v = store.wave_speeds()
+    S = store.Store(folder); t = np.arange(samples)*DT; far = np.linalg.norm(OPT.sensors[TX]-OPT.sensors[RX], axis=1); H = np.stack([pulse(d, KHZ[f], t)+.5*pulse(d, KHZ[f], t, 5400.)+.3*pulse(1.4*d+100, KHZ[f], t)+.15*np.sin(2*np.pi*KHZ[f]*1e3*t)*(t > (d+400)/3e6) for d, f in zip(far, FREQ)])*1e-3; S.create('MADE UP FOR TESTS', samples, 'none', np.sqrt((H**2).reshape(56, 5, samples).mean((0, 2)))); S.add_healthy('h', H); rng = np.random.default_rng(0); v = store.wave_speeds()
     for i in range(n):
         d = [[*rng.uniform(100, 400, 2), rng.uniform(12, 40), rng.uniform(.6, 2)] for _ in range(1+i % 2)]; o = np.flatnonzero(np.isin(TX, senders[i % len(senders)])); S.add(f'p{i}', d, o, sum(.2e-3*np.stack([pulse(np.hypot(*(OPT.sensors[TX[k]]-q[:2]))+np.hypot(*(OPT.sensors[RX[k]]-q[:2])), KHZ[FREQ[k]], t, 5200.) for k in o]) for q in d), 'h', v)
     return S
@@ -75,7 +76,7 @@ class Dataset(unittest.TestCase):
         for count in (0, 3): (self.f/'split.json').unlink(missing_ok=True); store.split(self.f, load_settings(**{'split.new_shapes.count': count})); part = S.split(); at = [(part[p['id']], np.sort(np.abs(np.array(d[:2])-250))) for p in S.plates if p['id'] in part for d in p['defects']]; self.assertFalse([1 for i, (a, x) in enumerate(at) for b, z in at[:i] if a != b and np.abs(x-z).max() <= 2.]); self.assertEqual(set(part.values()), set(store.PARTS))
 
     def test_new_shapes_are_only_in_the_final_test(self):
-        S = tiny(self.f, 0); rng = np.random.default_rng(2); o = np.flatnonzero(TX == 0); y = np.random.default_rng(0).normal(size=(35, store.LONG))*1e-6; sizes = [(a, b) for a in (20., 30., 40.) for b in (.75, 1.5, 2.)]; s = load_settings()
+        S = tiny(self.f, 0); rng = np.random.default_rng(2); o = np.flatnonzero(TX == 0); y = np.random.default_rng(0).normal(size=(35, store.LONG))*1e-6; sizes = [(a, b) for a in (20., 30., 40.) for b in (.75, 1.5, 2.)]; s = load_settings(**{'split.new_shapes.count': 3})
         def add(n, name):
             for i in range(n):
                 c = rng.uniform(80, 420, 2); S.add(f'{name}{i}', [[*c, *sizes[i % 9]]], o, y, 'h', {})
@@ -89,6 +90,13 @@ class Dataset(unittest.TestCase):
         add(60, 'b'); store.split(self.f, s); again, b = right(); self.assertEqual(again, shapes); self.assertTrue(all(b[k] == v for k, v in a.items())); self.assertRaises(SystemExit, store.split, self.f, load_settings(**{'split.new_shapes.count': 0}))
         self.assertEqual(len(store.pick_shapes(S.plates, 4)), 4)
         z = json.loads((self.f/'split.json').read_text()); i = next(p['id'] for p in S.plates if store.has_new(p, shapes, [1., .1])); z['parts'][i] = 'reconstruction_training'; store.save_json(self.f/'split.json', z); self.assertRaises(ValueError, S.part, 'reconstruction_training')
+
+    def test_new_shapes_can_be_named_when_their_plates_arrive(self):
+        S = tiny(self.f, 0); rng = np.random.default_rng(4); o = np.flatnonzero(TX == 0); y = np.random.default_rng(0).normal(size=(35, store.LONG))*1e-6; fine = lambda: store.save_json(self.f/'check.json', dict(problems={}, plates=len(S)))
+        for i in range(60): S.add(f'a{i}', [[*rng.uniform(80, 420, 2), 20., 1.5]], o, y, 'h', {})
+        s = load_settings(); self.assertEqual(s['split']['new_shapes']['count'], 0); fine(); store.split(self.f, s); old = S.split(); q = next(p for p in S.plates if old[p['id']] == 'reconstruction_training')['defects'][0]
+        for i in range(10): S.add(f'new{i}', [[*rng.uniform(80, 420, 2), 25., 1.]], o, y, 'h', {})
+        S.add('same place', [[q[0], q[1], 25., 1.]], o, y, 'h', {}); fine(); store.split(self.f, load_settings(**{'split.new_shapes.shapes': [[25, 1.]]})); part = S.split(); self.assertTrue(all(part[k] == v for k, v in old.items())); got = [part.get(f'new{i}') for i in range(10)]; self.assertLessEqual(set(got), {'final_test', None}); self.assertGreater(got.count('final_test'), 5); self.assertNotIn('same place', part); self.assertRaises(SystemExit, store.split, self.f, load_settings(**{'split.new_shapes.shapes': [[25, 1.], [20, 1.5]]}))
 
     def test_filter_and_resampling(self):
         h = store.band_filter(1e-7, 4500); H = np.abs(np.fft.rfft(h, 2**15)); f = np.fft.rfftfreq(2**15, 1e-7); self.assertLess(abs(H[(f > 80e3) & (f < 400e3)]-1).max(), .02); self.assertLess(H[f > 600e3].max(), .02); t = (np.arange(1900)+1)*2.49e-7; y = np.sin(2*np.pi*2e5*t)*np.sin(np.pi*t/4.8e-4)**2; z = store.resample(y[None], t, 2000)[0]; g = np.arange(2000)*DT; self.assertLess(abs(z-np.sin(2*np.pi*2e5*g)*np.sin(np.pi*g/4.8e-4)**2).max(), 1e-3)
@@ -122,25 +130,25 @@ class Options(unittest.TestCase):
         fx = examples.Effects(self.s, self.P.unit); C = bad.Check(self.s['bad_readings'], self.P.unit); raw, base, have, x, rng, gen = examples.fixed_scan(self.P, 0, fx); o = torch.arange(280, device='cuda'); self.assertEqual(int((C(raw, base, o) > 0).sum()), 0)
         for k in range(4): self.assertGreater(float((C(fx.broken(raw, torch.full((280,), k, device='cuda'), gen), base, o) > 0).float().mean()), .9, examples.BROKEN[k])
 
-    def scans(self, always, quiet=True, C=False, plates=(0,), D=True, **more):
+    def scans(self, always, quiet=True, C=False, plates=(0,), D=True, mode='same plate', **more):
         """Recordings of all 280 options in units of the healthy signal, without noise and sensor drift if quiet."""
-        s = load_settings(**{**SMALL, **({'every_example.noise': 0., 'every_example.sensor_drift_sd': 0., 'every_example.sensor_strength_sd': 0., 'C.different_between_scans.sensor_drift': 0.} if quiet else {}), **more}); fx = examples.Effects(s, self.P.unit); gen = torch.Generator('cuda').manual_seed(3); o = torch.arange(280, device='cuda'); x = fx.draw(1, gen, torch.full((1,), C, device='cuda'), always); w = 0*o; raw, base = fx.record(self.P.healthy(w, o), self.P.change(w, o)*D, o, 0*o, x, gen); u = self.P.unit[fx.freq][:, None]; return raw/u, base/u, x, s
+        s = load_settings(**{**SMALL, 'healthy_scan.mode': mode, **(PERFECT if quiet else {}), **more}); fx = examples.Effects(s, self.P.unit); gen = torch.Generator('cuda').manual_seed(3); o = torch.arange(280, device='cuda'); w = 0*o; x = fx.draw(self.P, w[:1], gen, torch.full((1,), C, device='cuda'), always); raw, base = fx.record(self.P.healthy(w, o), self.P.change(w, o)*D, o, 0*o, x, gen); u = self.P.unit[fx.freq][:, None]; return raw/u, base/u, x, s
 
     def test_effects_that_belong_to_both_scans_are_in_both(self):
         """Without defect, noise, temperature, trigger and timing the two recordings must be exactly the same, whatever group C does; and C must do something."""
-        a, b, _, _ = self.scans(False, D=False); self.assertTrue(torch.equal(a, b)); c, d, _, _ = self.scans(False, C=True, D=False); self.assertTrue(torch.equal(c, d)); self.assertGreater(float((c-a).abs().max()), .05)
+        a, b, _, _ = self.scans(False, D=False); self.assertTrue(torch.equal(a, b)); c, d, _, _ = self.scans(True, C=True, D=False, **{**NOTHING, 'C.of_each_plate.scope_bits': 8}); self.assertTrue(torch.equal(c, d)); self.assertGreater(float((c-a).abs().max()), .05)
 
     def test_every_recording_has_its_own_timing_in_both_scans(self):
         far = torch.tensor(FREQ, device='cuda'); w = 2*np.pi*1e3*torch.tensor(KHZ, device='cuda')[far]; clean = self.P.healthy(0*far, torch.arange(280, device='cuda'))[:, :T]; slope = torch.gradient(clean, spacing=DT, dim=1)[0]
-        a, b, x, _ = self.scans(True, D=False, **{'always_on.temperature': 0., 'always_on.trigger_us': 0., 'always_on.recording_timing_us': .02}); late = [-((y-clean)*slope).sum(1)/slope.square().sum(1)*1e6 for y in (a, b)]
+        a, b, x, _ = self.scans(True, D=False, **{**NOTHING, 'always_on.recording_timing_us': .02, 'C.of_each_plate.size_without_C': 0.}); late = [-((y-clean)*slope).sum(1)/slope.square().sum(1)*1e6 for y in (a, b)]
         for v in late: self.assertAlmostEqual(float(v.std()), .02, delta=.004); self.assertLess(abs(float(v.mean())), .005)
         self.assertLess(abs(float(torch.corrcoef(torch.stack(late))[0, 1])), .25)
 
     def test_the_ai_gets_the_finished_recordings(self):
         """Nothing is added after lining up: the new recording reaches the AI as it was before, and hidden sections are hidden in both recordings before. (Without C, because its oscilloscope steps make other samples exactly 0 too.)"""
-        s = switched(self.s, 'D'); prep = Prepare(fit.fit_scale(self.P, s), s, False); B = examples.Batches(self.P, prep, s); given = []; real = prep.__call__
+        s = switched(load_settings(**SAME), 'D'); prep = Prepare(fit.fit_scale(self.P, s), s, False); B = examples.Batches(self.P, prep, s); given = []; real = prep.__call__
         class Spy:
-            warmer = prep.warmer
+            warmer, mode, other = prep.warmer, prep.mode, prep.other
             def __call__(self, raw, base, *a, **k): given.append((raw.clone(), base.clone())); return real(raw, base, *a, **k)
         B.prep = Spy(); rng = np.random.default_rng(0); gen = torch.Generator('cuda').manual_seed(0); hidden = 0
         for _ in range(25):
@@ -154,8 +162,50 @@ class Options(unittest.TestCase):
         L = Prepare(fit.fit_scale(self.P, self.s), self.s, False); torch.manual_seed(0); net = build_model(fit.model_settings(self.s)).cuda().eval(); rows = score.judge_healthy([net], L, self.P, self.s, 'checking', (3, 10)); self.assertEqual(len(rows), 2*3*2); t = score.healthy_table(rows); self.assertEqual(len(t), 6); self.assertTrue(all(0 <= r['share'] <= r['at_most'] <= 1 for r in t))
 
     def test_known_and_new_shapes_are_reported_apart(self):
-        make = lambda d, e: dict(plate=str(d), case='normal', senders='all', count=35, defects=d, score=.5, errors=[.1]*7, facts=[0, 0, 0, 1., 1., .1], met=False, found=[v is not None for v in e], each=e, skipped=0); t = score.shape_table([make([[100, 100, 20, 1.5], [300, 300, 40, 2.]], [[1., 2., .1], None]), make([[200, 100, 40, 2.]], [[3., 2., .1]])], [[20., 1.5]], [1., .1], self.s['trial'])
+        make = lambda d, e: dict(plate=str(d), case='normal', senders='all', count=35, defects=d, score=.5, errors=[.1]*7, facts=[0, 0, 0, 1., 1., .1], met=False, warned=False, found=[v is not None for v in e], each=e, skipped=0); t = score.shape_table([make([[100, 100, 20, 1.5], [300, 300, 40, 2.]], [[1., 2., .1], None]), make([[200, 100, 40, 2.]], [[3., 2., .1]])], [[20., 1.5]], [1., .1], self.s['trial'])
         got = {r['shapes']: r for r in t['defects']}; self.assertEqual((got['new']['found'], got['known']['found'], got['known']['centre_mm']), (1., .5, 3.)); self.assertEqual({r['shapes']: r['plates'] for r in t['plates']}, {'with a new shape': 1, 'known shapes only': 1}); self.assertEqual([r['new'] for r in t['by_shape']], [True, False])
+
+    # ---------------------------------------------------------------- healthy scan of another plate, or none
+    def lined_up(self, mode='other plate', C=True, D=True, more={}, spoil=None, count=140, seed=0):
+        """Estimates on noisy recordings, then measures on clean ones. -> size of what is wrongly left before and after, against the healthy signal; share of the defect signal that is kept; numbers"""
+        a, b, x, s = self.scans(True, False, C, mode=mode, **{'C.of_each_plate.scope_bits': 0, **more}); h, g, _, _ = self.scans(True, True, C, D=False, mode=mode, **{**more, **PERFECT}); f, _, _, _ = self.scans(True, True, C, mode=mode, **{**more, **PERFECT}); q = torch.tensor(np.random.default_rng(seed).permutation(280)[:count], device='cuda'); prep = Prepare(fit.fit_scale(self.P, s), s, False); v = self.P.group[:1]/(1+x['old']['stretch'][:, None, None])
+        if spoil is not None: a = spoil(a)
+        L = prep.other.estimate(a[q][None], b[q][None], q[None], torch.ones(1, count, dtype=torch.bool, device='cuda'), v); wrong = h[q]-prep.other(h[q], g[q], q, 0*q, L, v); d = (f-h)[q]; return float((h-g)[q].norm()/h[q].norm()), float(wrong.norm()/h[q].norm()), float(1+(wrong*d).sum()/d.square().sum()), L, x, prep
+
+    def test_new_scans_are_the_same_in_every_mode(self):
+        A = {m: self.scans(True, False, C=True, mode=m) for m in ('other plate', 'none', 'same plate')}; a = A['other plate']; [self.assertTrue(torch.equal(a[0], v[0])) for v in A.values()]; self.assertGreater(float((a[1]-A['same plate'][1]).norm()/a[1].norm()), .2)
+        for k in ('gain', 'delay', 'curve', 'position', 'stretch', 'fade'): self.assertFalse(torch.equal(a[2]['new'][k], a[2]['old'][k]), k); self.assertTrue(torch.equal(A['same plate'][2]['new'][k], A['same plate'][2]['old'][k]), k)
+
+    def test_position_error_moves_direct_wave_and_echo_by_their_own_paths(self):
+        m = examples.Moved('cuda'); o = torch.tensor([0], device='cuda'); fx = examples.Effects(self.s, self.P.unit); a, b = fx.tx[o], fx.rx[o]; p = torch.zeros(1, 8, 2, device='cuda'); u = m.xy[b]-m.xy[a]; u = u/u.norm(); p[0, a[0]] = u[0]; far = float((m.xy[b]-m.xy[a]).norm())/1e3; g = self.P.group[:1]; mid = fx.mid[fx.freq[o]][:, None]; at = lambda v: int((far/float(v)+float(mid))/DT)
+        t = m(p, 0*o, o, a, b, fx.freq[o], mid, g)[0]*1e6; [self.assertAlmostEqual(float(t[at(g[0, w, 0])]), -1e3/float(g[0, w, 0]), delta=.03) for w in (0, 1)]                              # 1 mm nearer: earlier by 1 mm / speed
+        spot = (m.xy[a]-50*u)[:, None]; t = m(p, 0*o, o, a, b, fx.freq[o], mid, g, spot)[0]*1e6; self.assertGreater(float(t[at(g[0, 0, 0])]), .1)                                 # a defect behind the PZT: later
+
+    def test_another_plate_is_corrected_and_the_defect_stays(self):
+        before, after, kept, L, x, _ = self.lined_up(more={'C.of_each_plate.position_mm': 0.}); self.assertGreater(before, .5); self.assertLess(after, .4*before); self.assertGreater(kept, .75); self.assertLess(kept, 1.25); self.assertLess(abs(float(L['slower']-x['slower'])), 1e-3)
+        before, after, kept, *_ = self.lined_up(C=False); self.assertLess(after, .4*before); self.assertGreater(kept, .75)
+
+    def test_no_difference_gives_no_correction(self):
+        _, after, _, L, _, prep = self.lined_up('other plate', C=False, D=False, more={**NOTHING, 'C.of_each_plate.size_without_C': 0., 'every_example.sensor_strength_sd': 0., 'every_example.sensor_drift_sd': 0.}); o = torch.arange(280, device='cuda'); size, late = (prep.other.strength[o] @ L['strength'][0]).abs(), prep.other.shift(o, 0*o, L).abs()*1e6; self.assertLess(float(size.median()), .06); self.assertLess(float(late.median()), .1); self.assertLess(after, .15)
+
+    def test_paths_a_defect_blocks_do_not_spoil_the_sensors(self):
+        """A defect on some straight lines: these recordings get much weaker and later from the start."""
+        hit = torch.zeros(280, dtype=torch.bool, device='cuda'); hit[torch.arange(0, 280, 20, device='cuda')[:, None]+torch.arange(5, device='cuda')] = True; spoil = lambda a: torch.where(hit[:, None], .4*torch.roll(a, 5, 1), a); more = {'C.of_each_plate.position_mm': 0.}
+        a, b = self.lined_up(more=more, D=False), self.lined_up(more=more, D=False, spoil=spoil); o = torch.arange(280, device='cuda')[~hit]; S = a[5].other; self.assertLess(float((S.strength[o] @ (a[3]['strength']-b[3]['strength'])[0]).abs().median()), .12); self.assertLess(b[1], 2*a[1]+.05)
+
+    def test_without_a_healthy_scan_nothing_of_it_reaches_the_ai(self):
+        s = switched(load_settings(**{**SMALL, 'healthy_scan.mode': 'none'}), 'CD'); prep = Prepare(fit.fit_scale(self.P, s), s, False); B = examples.Batches(self.P, prep, s); rng = np.random.default_rng(0); gen = torch.Generator('cuda').manual_seed(0)
+        for _ in range(8): obs, _ = B(rng, gen); self.assertFalse(bool(B.last['has'].any())); self.assertEqual(float(obs['signals'][:, :, 1].abs().sum()), 0.); self.assertEqual(float(obs['context'][..., -1].abs().sum()), 0.); self.assertGreater(float(obs['signals'][:, :, 0].abs().sum()), 0)
+        raw, base, *_ = examples.fixed_scan(self.P, 0, B.fx); torch.manual_seed(0); net = build_model(fit.model_settings(s)).cuda().eval(); m = [maps_of([net], prep, raw, b, self.P.group[0], self.P.phase[0], [[3, 77]]) for b in (base, None)]; self.assertTrue(all(torch.equal(m[0][k], m[1][k]) for k in m[0])); self.assertEqual(fit.fit_left(self.P, s, prep), {})
+
+    def test_warning_when_the_healthy_scan_does_not_fit(self):
+        for mode in ('same plate', 'other plate'):
+            s = load_settings(**{**SMALL, 'healthy_scan.mode': mode}); prep = Prepare(fit.fit_scale(self.P, s), s, False); prep.limits = fit.fit_left(self.P, s, prep); self.assertEqual(set(prep.limits), {'3', '10'}); fx = examples.Effects(s, self.P.unit); torch.manual_seed(0); net = build_model(fit.model_settings(s)).cuda().eval(); rng = np.random.default_rng(0); sets = [sorted(rng.permutation(280)[:35].tolist()) for _ in range(5)]
+            raw, base, *_ = examples.fixed_scan(self.P, 0, fx, 'normal', 1); left = lambda b: maps_of([net], prep, raw, b, self.P.group[0], self.P.phase[0], sets)['left']; good, bad_ = left(base), left(base[torch.arange(280, device='cuda').roll(35)]); self.assertFalse(any(prep.too_much(v, 35) for v in good)); self.assertTrue(all(prep.too_much(v, 35) for v in bad_)); self.assertFalse(prep.too_much(left(None)[0], 35))
+
+    def test_report_per_hole(self):
+        row = lambda p, d, e, false: dict(plate=p, case='normal', senders='all', count=35, defects=d, each=e, facts=[0, 0, false], warned=False); t = {r['holes']: r for r in score.holes([row('a', [[0, 0, 20, .75], [9, 9, 40, 2.]], [[2., 1., .1], [4., 4., .3]], 1), row('b', [[0, 0, 20, .75]], [None], 0), row('c', [[0, 0, 20, 2.]], [[3., 2., .2]], 0)], self.s['trial'])}
+        self.assertEqual([t[k]['number'] for k in ('all', 'small and shallow', 'others')], [4, 2, 2]); self.assertEqual((t['small and shallow']['found'], t['small and shallow']['false_holes'], t['small and shallow']['width_percent']), (.5, .5, 5.)); self.assertAlmostEqual(t['others']['position_mm'], 3.5); self.assertAlmostEqual(t['all']['found'], .75); self.assertAlmostEqual(t['all']['depth_mm'], .2)
 
     def test_stretch_by_nothing_changes_nothing(self):
         y = self.P.healthy(torch.zeros(5, dtype=torch.long, device='cuda'), torch.arange(5, device='cuda')); z = torch.zeros(5, device='cuda'); self.assertLess(float((stretch(y, torch.tensor(FREQ[:5], device='cuda'), z, z, T)-y[:, :T]).abs().max()/y.abs().max()), 1e-3)
@@ -163,12 +213,29 @@ class Options(unittest.TestCase):
     def test_kept_shares_give_the_same_maps(self):
         """Adaptive AI: joined shares against a normal calculation, for both lookups and broken recordings."""
         from reconstruction_ai.large.adaptive import Bench, Link, Scans
-        for on in ('', 'AB'):
-            s = switched(self.s, on); prep = Prepare(fit.fit_scale(self.P, s), s, 'B' in on); torch.manual_seed(0); net = build_model(fit.model_settings(s)).cuda().eval(); path = Path(self.t.name)/f'm{on}.pt'; fit.save_model(path, net, prep.scale if hasattr(prep, 'scale') else fit.fit_scale(self.P, s), s, fit.start_map([p['defects'] for p in self.S.plates]), {}); L = Link([path]); B = Bench(L, self.P, [0]); z = Scans(B, [0]); [z.acquire([o]) for o in (3, 77, 150)]; z.maps(); given = (z.line[0], z.line[1]); H, more = [3, 77, 150], [9, 200]
-            _, _, (obs, _, _) = z.inputs(torch.zeros(1, dtype=torch.long, device='cuda'), [H+more], given); fast = L.one_more(L.shares(obs), 3)
+        for on, mode in (('', 'other plate'), ('AB', 'other plate'), ('', 'same plate'), ('AB', 'none')):
+            s = switched(load_settings(**{**SMALL, 'healthy_scan.mode': mode}), on); prep = Prepare(fit.fit_scale(self.P, s), s, 'B' in on); torch.manual_seed(0); net = build_model(fit.model_settings(s)).cuda().eval(); path = Path(self.t.name)/f'm{on}{mode[:4]}.pt'; fit.save_model(path, net, prep.scale if hasattr(prep, 'scale') else fit.fit_scale(self.P, s), s, fit.start_map([p['defects'] for p in self.S.plates]), {}); L = Link([path]); B = Bench(L, self.P, [0]); z = Scans(B, [0]); [z.acquire([o]) for o in (3, 77, 150)]; z.maps(); given = z.numbers(0); H, more = [3, 77, 150], [9, 200]
+            _, _, (obs, _) = z.inputs(torch.zeros(1, dtype=torch.long, device='cuda'), [H+more], given); fast = L.one_more(L.shares(obs), 3)
             for j, o in enumerate(more):
-                _, _, (one, _, _) = z.inputs(torch.zeros(1, dtype=torch.long, device='cuda'), [H+[o]], given); from reconstruction_ai.large.prepare import draw_maps; slow = draw_maps(L.models, one)
+                _, _, (one, _) = z.inputs(torch.zeros(1, dtype=torch.long, device='cuda'), [H+[o]], given); from reconstruction_ai.large.prepare import draw_maps; slow = draw_maps(L.models, one)
                 for k in slow: self.assertLess(float((slow[k][0]-fast[k][j]).abs().max()), 2e-3)
+
+    def test_predicted_gain_is_the_real_gain_with_another_plate(self):
+        """After 12 recordings, when time could be saved with kept numbers: every new recording also changes the correction of the PZTs."""
+        from reconstruction_ai.large.adaptive import Bench, Link, Scans
+        s = switched(load_settings(**SMALL), 'C'); prep = Prepare(fit.fit_scale(self.P, s), s, False); torch.manual_seed(0); net = build_model(fit.model_settings(s)).cuda().eval(); path = Path(self.t.name)/'gain.pt'; fit.save_model(path, net, prep.scale, s, fit.start_map([p['defects'] for p in self.S.plates]), {}); B = Bench(Link([path]), self.P, [0]); truth = score.smooth_truth(B.defects[0]); past = [int(o) for o in np.random.default_rng(1).permutation(280) if not int(B.reason[0, int(o)])]
+        def scan(o): z = Scans(B, [0]); [z.acquire([k]) for k in o]; return z
+        value = lambda z: float(truth.score(truth.sums_of_maps(z.maps()['probability'], z.maps()['loss']))[0]); z = scan(past[:12]); gain, now_ = z.what_if(0, past[12:15], truth); [self.assertAlmostEqual(float(gain[j]), value(scan(past[:12]+[o]))-value(z), delta=2e-4) for j, o in enumerate(past[12:15])]
+
+    def test_whole_comparison_of_the_three_modes(self):
+        """Two steps per model on artificial signals, only to see that everything fits together, also when it continues."""
+        from reconstruction_ai.large import healthy
+        s = load_settings(**{**SMALL, 'healthy_comparison.steps': 2, 'left_over.scans': 2}); folder = Path(self.t.name)/'three'
+        with unittest.mock.patch.object(healthy, 'divide', lambda S, s: (list(range(8)), [8, 9, 10])), unittest.mock.patch('builtins.print'):
+            f = healthy.compare(self.S.folder, s, folder, Free(), folder/'small'); r = json.loads(f.read_text())
+            with unittest.mock.patch.object(healthy, 'train', side_effect=AssertionError('trained twice')): healthy.compare(self.S.folder, s, folder, Free(), folder/'small')
+        self.assertEqual(set(r['models']), {'other plate', 'other plate, but the healthy scan is missing', 'none', 'same plate'}); self.assertEqual(set(r['against_best_case']), set(r['models'])-{'same plate'}); self.assertEqual(len({v['model'] for v in r['models'].values()}), 3)
+        for m, v in r['models'].items(): self.assertTrue({'found', 'false_holes', 'position_mm', 'width_mm', 'depth_mm'} <= set(v['holes'][0])); used = json.loads(torch.load(v['model'], weights_only=True)['settings'])['healthy_scan']['mode']; self.assertEqual(used, m.split(',')[0])
 
     def test_training_stops_and_continues_with_the_same_result(self):
         out = []; s = switched(self.s, 'ABCDE'); real = fit.loss_of; log = []
@@ -189,6 +256,13 @@ class Rules(unittest.TestCase):
     def test_trial_rule(self):
         c = load_settings()['trial']; d = lambda n, r, high=1.: {'normal plates': dict(difference=n, high=high), 'real life': dict(difference=r, high=1.)}
         self.assertTrue(trial.verdict(d(0., .05), .01, c)['keep']); self.assertFalse(trial.verdict(d(-.03, .2), .01, c)['keep']); self.assertFalse(trial.verdict(d(0., .01), .02, c)['keep']); self.assertFalse(trial.verdict(d(-.012, .1, -.001), .01, c)['keep'])
+
+    def test_comparison_trains_only_after_approval(self):
+        from reconstruction_ai.large import __main__ as M, healthy
+        def never(*a, **k): raise AssertionError('trained without approval')
+        with tempfile.TemporaryDirectory() as t, unittest.mock.patch.object(healthy, 'train', never), unittest.mock.patch.object(M, 'Guard', never), unittest.mock.patch('builtins.print') as say:
+            S = tiny(Path(t)/'d', 12); store.save_json(S.folder/'split.json', dict(parts={p['id']: 'reconstruction_training' for p in S.plates})); M.go(M.options().parse_args(['compare-healthy', str(S.folder)])); self.assertIn('PROPOSAL ONLY', say.call_args[0][0]); self.assertRaises(SystemExit, M.go, M.options().parse_args(['compare-healthy', str(S.folder), '--approved']))
+            p = healthy.proposal(S, load_settings(**{'healthy_comparison.seconds_per_step': {'other plate': .3, 'none': .2, 'same plate': .25}, 'healthy_comparison.steps': 6000, 'healthy_comparison.checking_minutes': 6})); self.assertAlmostEqual(p['gpu_hours_together'], 1.55, places=1); self.assertFalse(p['enough'])
 
     def test_group_C_stays_unless_it_clearly_hurts(self):
         c = load_settings()['trial']; d = lambda n, r, high=1.: {'normal plates': dict(difference=n, high=high), 'real life': dict(difference=r, high=1.)}; keep = lambda *a: trial.verdict(d(*a), .01, c, True)['keep']

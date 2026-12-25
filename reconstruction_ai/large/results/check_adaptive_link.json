@@ -4,106 +4,106 @@
  "results": {
   "normal, with healthy scan": {
    "1": {
-    "kept_against_normal_largest_map_difference": 0.012171,
-    "gain_median_size": 0.04673,
-    "gain_error_median": 2.3e-05,
+    "kept_against_normal_largest_map_difference": 0.010888,
+    "gain_median_size": 0.024876,
+    "gain_error_median": 1e-05,
     "gain_correlation": 1.0
    },
    "5": {
-    "kept_against_normal_largest_map_difference": 0.015118,
-    "gain_median_size": 0.027189,
-    "gain_error_median": 4.1e-05,
+    "kept_against_normal_largest_map_difference": 0.013477,
+    "gain_median_size": 0.017912,
+    "gain_error_median": 2.6e-05,
     "gain_correlation": 0.999999
    },
    "10": {
-    "kept_against_normal_largest_map_difference": 0.025141,
-    "gain_median_size": 0.097314,
-    "gain_error_median": 0.004112,
-    "gain_correlation": 0.97081
+    "kept_against_normal_largest_map_difference": 0.018528,
+    "gain_median_size": 0.022201,
+    "gain_error_median": 3.1e-05,
+    "gain_correlation": 0.999999
    },
    "29": {
-    "kept_against_normal_largest_map_difference": 0.03049,
-    "gain_median_size": 0.013006,
-    "gain_error_median": 0.000914,
-    "gain_correlation": 0.98742
+    "kept_against_normal_largest_map_difference": 0.01703,
+    "gain_median_size": 0.013803,
+    "gain_error_median": 6.9e-05,
+    "gain_correlation": 0.999995
    }
   },
   "normal, without healthy scan": {
    "1": {
-    "kept_against_normal_largest_map_difference": 0.008185,
-    "gain_median_size": 0.003773,
+    "kept_against_normal_largest_map_difference": 0.00457,
+    "gain_median_size": 0.003858,
     "gain_error_median": 2e-06,
     "gain_correlation": 1.0
    },
    "5": {
-    "kept_against_normal_largest_map_difference": 0.009737,
-    "gain_median_size": 0.004134,
-    "gain_error_median": 4e-06,
-    "gain_correlation": 0.999997
+    "kept_against_normal_largest_map_difference": 0.01036,
+    "gain_median_size": 0.003526,
+    "gain_error_median": 7e-06,
+    "gain_correlation": 1.0
    },
    "10": {
-    "kept_against_normal_largest_map_difference": 0.013705,
-    "gain_median_size": 0.006606,
-    "gain_error_median": 1.9e-05,
-    "gain_correlation": 0.999997
+    "kept_against_normal_largest_map_difference": 0.018382,
+    "gain_median_size": 0.000749,
+    "gain_error_median": 2e-06,
+    "gain_correlation": 0.999992
    },
    "29": {
-    "kept_against_normal_largest_map_difference": 0.026116,
-    "gain_median_size": 0.023954,
-    "gain_error_median": 0.000128,
-    "gain_correlation": 0.999988
+    "kept_against_normal_largest_map_difference": 0.023883,
+    "gain_median_size": 0.017915,
+    "gain_error_median": 0.000105,
+    "gain_correlation": 0.999993
    }
   },
   "one broken recording, with healthy scan": {
    "1": {
-    "kept_against_normal_largest_map_difference": 0.013995,
-    "gain_median_size": 0.025662,
-    "gain_error_median": 7e-06,
-    "gain_correlation": 0.999999
-   },
-   "5": {
-    "kept_against_normal_largest_map_difference": 0.019691,
-    "gain_median_size": 0.048172,
-    "gain_error_median": 2.6e-05,
+    "kept_against_normal_largest_map_difference": 0.013498,
+    "gain_median_size": 0.01315,
+    "gain_error_median": 5e-06,
     "gain_correlation": 1.0
    },
+   "5": {
+    "kept_against_normal_largest_map_difference": 0.01698,
+    "gain_median_size": 0.034448,
+    "gain_error_median": 4.3e-05,
+    "gain_correlation": 0.999998
+   },
    "10": {
-    "kept_against_normal_largest_map_difference": 0.022083,
-    "gain_median_size": 0.024066,
-    "gain_error_median": 0.002599,
-    "gain_correlation": 0.989676
+    "kept_against_normal_largest_map_difference": 0.019503,
+    "gain_median_size": 0.02707,
+    "gain_error_median": 3.5e-05,
+    "gain_correlation": 0.999999
    },
    "29": {
-    "kept_against_normal_largest_map_difference": 0.015238,
-    "gain_median_size": 0.004981,
-    "gain_error_median": 0.000885,
-    "gain_correlation": 0.985174
+    "kept_against_normal_largest_map_difference": 0.025554,
+    "gain_median_size": 0.035875,
+    "gain_error_median": 0.000168,
+    "gain_correlation": 0.999993
    }
   },
   "one broken recording, without healthy scan": {
    "1": {
-    "kept_against_normal_largest_map_difference": 0.004492,
-    "gain_median_size": 0.005978,
-    "gain_error_median": 3e-06,
-    "gain_correlation": 0.999998
+    "kept_against_normal_largest_map_difference": 0.006268,
+    "gain_median_size": 0.004198,
+    "gain_error_median": 2e-06,
+    "gain_correlation": 0.999999
    },
    "5": {
-    "kept_against_normal_largest_map_difference": 0.007304,
-    "gain_median_size": 0.002922,
-    "gain_error_median": 3e-06,
+    "kept_against_normal_largest_map_difference": 0.011161,
+    "gain_median_size": 0.00131,
+    "gain_error_median": 1e-06,
     "gain_correlation": 0.999998
    },
    "10": {
-    "kept_against_normal_largest_map_difference": 0.017238,
-    "gain_median_size": 0.00099,
+    "kept_against_normal_largest_map_difference": 0.021454,
+    "gain_median_size": 0.000884,
     "gain_error_median": 2e-06,
     "gain_correlation": 0.999995
    },
    "29": {
-    "kept_against_normal_largest_map_difference": 0.023889,
-    "gain_median_size": 0.012156,
-    "gain_error_median": 8.2e-05,
-    "gain_correlation": 0.999987
+    "kept_against_normal_largest_map_difference": 0.033352,
+    "gain_median_size": 0.00375,
+    "gain_error_median": 2.6e-05,
+    "gain_correlation": 0.99998
    }
   }
  }

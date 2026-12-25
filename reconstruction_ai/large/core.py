@@ -17,7 +17,7 @@ from adaptive_ai.setup import build_options, load_config, seed_of
 
 HERE = Path(__file__).resolve().parent; RESULTS = HERE/'results'; GROUPS = 'ABCDE'
 PARTS = ('reconstruction_training', 'reconstruction_checking', 'adaptive_training', 'adaptive_checking', 'final_test')
-DT = 2e-7; T = 2000; KHZ = (100, 150, 200, 250, 300); PLATE = 500.; THICK = 3.175
+MODES = ('other plate', 'none', 'same plate'); DT = 2e-7; T = 2000; KHZ = (100, 150, 200, 250, 300); PLATE = 500.; THICK = 3.175
 
 
 def score_settings():
@@ -43,6 +43,7 @@ def load_settings(path=None, **changes):
     if not 1 <= s['E']['most_repeats_of_missed_types'] <= 3: raise ValueError('a defect type may be shown at most 3 times as often')
     a, l = s['always_on'], s['lining_up']
     if a['temperature'] > l['largest_change'] or a['trigger_us']+3*a['recording_timing_us'] > l['largest_trigger_us']: raise ValueError('temperature, trigger or timing is larger than lining_up can correct')
+    if s['healthy_scan']['mode'] not in MODES: raise ValueError(f'healthy_scan.mode: one of {MODES}')
     if s['lining_up']['method'] not in ('stretch', 'two_waves'): raise ValueError('lining_up.method: stretch or two_waves')
     return s
 
