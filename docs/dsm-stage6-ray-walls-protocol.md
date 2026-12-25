@@ -2275,3 +2275,16 @@ Own positions are the best match for A1, A2, T1, T3, T4, T5. T2 has the same pos
 - **Pass, one recess:** the highest point lies within 30 mm of the labelled centre. **Two recesses:** the highest point lies within 30 mm of one centre, and the highest point more than 50 mm
   from it lies within 30 mm of the other centre (T4, whose centres are 50 mm apart: only the first condition, within 30 mm of either centre).
 - Also reported (diagnosis of the failed check): measured first arrivals against the labelled S0 and A0 travel times.
+
+### G3 extra blind image test: FAILS on 10 of 10 plates (run once, 82aeb7d); it has no shown power
+Highest points lie 50-360 mm from the nearest labelled centre (`G3_locate.json`). Control run afterwards (`examples/dsm_pilot_locate_control.py`): on the direct simulations, whose positions are certain,
+the same image misses by 276 mm (S1), 141 mm (S2) and 228-274 mm (S1+S3). It therefore cannot find a recess there either, and says nothing for or against the labels. Weakness of the control: 3 pairs
+(one transmitter), not 56. Neither blind check is counted as passed.
+
+**Exploratory, found after both failures, so not a registered pass:** earliest measured onset minus the S0 travel time of a position set, over the 56 pairs. With its own labels every plate gives +17.1 to +20.6 us
+(burst onset and filter delay), and this is the largest value of its row in 10 of 10 plates. Most wrong sets need echoes before their S0 time (down to -105 us), but not all: A1 against T6 gives +17.9, A4 against T5 +16.4 us.
+
+### G3 recompute check (written before its first run)
+`python -m examples.dsm_pilot recompute`: for each saved file read **only its labels**, compute the plate again from them with the stored walls, and compare with the saved signals.
+**Pass:** all 56 x 7 float32 signals identical, in all 10 files. This shows that labels and signals belong together; it cannot find an error that the generator makes both times. The link from
+label to true position rests on the direct simulations only (S1, S2, S1+S3, B, Z; transmitter P1, and P2 for B).

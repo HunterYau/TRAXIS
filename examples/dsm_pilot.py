@@ -99,6 +99,15 @@ def locate():
     dj.dump('G3_locate.json', out)
 
 
+def recompute():
+    """Each saved plate computed again from nothing but the labels in its file (stored walls): the signals must be identical."""
+    ram.wait(PLATE_GB, 'recompute'); B = dp.Bench(); out = {}
+    for n in PLATES:
+        ram.wait(1., n); f = np.load(dp.OUT/f'pilot/{n}.npz'); y = f['y']; r = dp.make(B, n, json.loads(str(f['meta']))['defects'], dp.OUT/f'recompute_{n}', save=False); Y = np.stack([[r['signals'][(dp.ALL.index(a), x, fc)][dp.KEEP-1::dp.KEEP] for fc in f['burst_hz'].tolist()] for a, x in zip(f['transmitter'], f['receiver'])]).astype(np.float32)
+        out[n] = dict(identical=bool(np.array_equal(Y, y)), worst=float((np.linalg.norm(Y-y, axis=-1)/np.linalg.norm(y, axis=-1)).max()), cpu_s=r['cpu_s'], walls=r['walls']); print(n, json.dumps(out[n], default=float), flush=True); dj.dump('G3_recompute.json', out)
+    print('all identical', all(x['identical'] for x in out.values()))
+
+
 def maps():
     from examples import dsm_holdout4_cmp as hc, dsm_l2_cached as l2
     B = dp.Bench(); ck = dp.pl.Clock(); out = {}; ram.wait(1.6, 'maps')
@@ -124,4 +133,4 @@ def spotZ():
     out = dict(worst=max(e.values()), at=max(e, key=e.get), median=float(np.median(list(e.values()))), problems=r['problems'], checks=r['checks']); dj.dump('G2_spotZ.json', out); print(json.dumps(out, default=float))
 
 
-if __name__ == '__main__': dict(all=everything, cold=cold, labels=labels, locate=locate, maps=maps, spotZ=spotZ)[sys.argv[1]](*sys.argv[2:])
+if __name__ == '__main__': dict(all=everything, cold=cold, labels=labels, locate=locate, recompute=recompute, maps=maps, spotZ=spotZ)[sys.argv[1]](*sys.argv[2:])
