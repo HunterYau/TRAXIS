@@ -2411,7 +2411,7 @@ Time: 33 walls in 1655 s with up to 8 workers (50 s per wall), 28 fits in 189 s 
 - 250 one-recess positions in one eighth of the plate, 7.1 to 10.6 mm from their nearest neighbour, on the 2.5 mm grid, off the symmetry lines. 50 repeats at 50 of them with another size. 100 pairs, each used twice with
   other sizes; the second recess is moved to a random one of its 8 mirror positions, so pairs reach over the whole plate (rim gaps 33 to 311 mm, median 162).
 - Sizes: 32-34 of each of the 9 sizes in the 300 one-recess plates, 43-46 in the 400 pair recesses. 33 positions near the edge hold only 20 or 30 mm recesses (40 mm rim limit).
-- Split by position: train 400 plates (200 positions), validation 40 (20), test 60 (30). No position, repeat, pair or mirror copy may cross the split. Test positions are 7-8 mm from training positions: they test interpolation, not new regions.
+- Split by position: train 400 plates (200 positions), validation 40 (20), test 60 (30). No position, repeat, pair or mirror copy may cross the split. Test positions are 7.1-10.0 mm from the nearest training position: they test interpolation, not new regions.
 - Work: 450 walls (one per symmetry class), 344 fits, 500 plates. **Estimated 8.5 h** (walls 6.3, fits 0.6, plates 1.6) with up to 8 / 3 / 4 workers; 8.0 h if the sample is kept. Slower if the other program takes RAM or CPU.
 - Disk: about 65 GB on E: (walls 34, fits 29, plates 1.4). C: does not have the room.
 - Refusals: 16 plates have a recess within about 50 mm (rim to rim) of a corner PZT, where 1 of 10 was refused. Expect a few refusals. Proposal: log each, then try the next least used size at the same place (walls and fits exist, about 35 s).
