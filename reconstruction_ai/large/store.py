@@ -1,9 +1,11 @@
 """Dataset: convert finished simulations, check them, split them by defect layout, and hand them to the GPU.
 
-A dataset is one folder on E:
+A dataset is one folder:
   dataset.json      signal length, filter, strength unit per frequency, label
   healthy/KEY.npy   healthy signals [280, N], shared by all plates of the same healthy simulation
   change/ID.npy     defect part of every existing recording [n, N], half precision (rounding error below 0.1% of the signal, measured for every plate)
+  glue/ID.npy       parts for the glue under every PZT and the frequency responses [312, 807], healthy/KEY.glue.npz the same for the healthy plate (glue.py); older datasets have neither
+  glue_fixed.json   glue thicknesses of the validation and test plates, chosen once
   plates.jsonl      one line per finished plate, so converting can stop and continue
   check.json, split.json
 Plates may have 1 to 8 senders. Nothing is filled up: a missing recording is marked as missing. The simulator's files are only read.
@@ -19,7 +21,7 @@ import numpy as np
 import torch
 
 from .core import DT, FREQ, KHZ, OPT, PARTS, PLATE, RX, T, THICK, TX, WHERE, frozen_file, read_json, save_json, seed_of
-from . import labels
+from . import glue, labels
 from .examples import SYM, truth_maps
 from .score import is_new
 
@@ -60,10 +62,11 @@ class Store:
         f = self.folder/f'healthy/{key}.npy'
         if not f.exists(): f.parent.mkdir(exist_ok=True); np.save(f, (volts/np.array(self.info['unit_v'])[FREQ][:, None]).astype(np.float32))
 
-    def add(self, name, defects, options, change, healthy, speeds, **facts):
-        """defects [[x, y, diameter, depth] mm], options [n], change [n, N] volts."""
+    def add(self, name, defects, options, change, healthy, speeds, parts=None, **facts):
+        """defects [[x, y, diameter, depth] mm], options [n], change [n, N] volts, parts: glue.read_parts()."""
         n = self.info['samples']; o = np.asarray(options, int); d = np.asarray(defects, float).reshape(-1, 4)
         if name in self.at: raise ValueError(f'{name} is in the dataset already')
+        if bool(self.info.get('glue')) != (parts is not None): raise ValueError(f'{name}: plates with and without glue parts can not share a dataset')
         if facts.get('split') not in (None, *labels.LABELS): raise ValueError(f"{name}: unknown split label {facts['split']!r}")
         if self.plates and bool(facts.get('split')) != bool(self.plates[0].get('split')): raise ValueError(f'{name}: plates with and without a split label can not share a dataset')
         if change.shape != (len(o), n) or not np.isfinite(change).all() or len(set(o.tolist())) != len(o): raise ValueError(f'{name}: signals incomplete or not {n} samples long')
@@ -72,6 +75,7 @@ class Store:
         if loss > 1e-3: raise ValueError(f'{name}: half precision would change the signals by {loss:.2%}')
         p = self.folder/file; p.parent.mkdir(exist_ok=True)
         with p.open('wb') as f: np.save(f, h)
+        if parts is not None: q = self.folder/file.replace('change/', 'glue/', 1); q.parent.mkdir(exist_ok=True); np.save(q, parts); facts['glue_sha256'] = sha(q)
         row = dict(id=name, defects=d.tolist(), options=o.tolist(), senders=sorted({int(v) for v in TX[o]}), healthy=healthy, speeds=speeds, file=file, sha256=sha(p), rounding=loss, **facts); line = json.dumps(row)
         with (self.folder/'plates.jsonl').open('a') as f: f.write(line+'\n')
         self.at[name] = len(self.plates); self.plates.append(row)
@@ -80,6 +84,11 @@ class Store:
     def change(self, i):
         """[280, N] half precision; missing recordings are 0 and not available."""
         p = self.plates[i]; x = np.load(self.folder/p['file']); out = np.zeros((280, self.info['samples']), np.float16); out[p['options']] = x; return out
+
+    def glue_parts(self, i): return np.load(self.folder/self.plates[i]['file'].replace('change/', 'glue/', 1))
+
+    def glue_healthy(self, key):
+        with np.load(self.folder/f'healthy/{key}.glue.npz') as z: return {k: z[k] for k in z.files}
 
     def healthy(self, key): return np.nan_to_num(np.load(self.folder/f'healthy/{key}.npy'))
 
@@ -92,7 +101,7 @@ class Store:
         if labels.labelled(self.plates):
             z = read_json(f)
             if not str(z.get('method', '')).startswith('labels'): raise SystemExit(f"{f} does not follow the simulator's split labels: delete it and split again")
-            labels.verify(self.plates, z['parts'], *self.new_shapes(), z['same_place_mm'], z['apart_mm'])
+            labels.verify(self.plates, z['parts'], *self.new_shapes(), z['same_place_mm'], z['apart_mm'], z.get('real_test_plates'))
         elif str(self.folder) not in TOLD: TOLD.add(str(self.folder)); print(f'{self.folder.name}: {labels.OLD}', file=sys.stderr, flush=True)
         self.fine = now
 
@@ -154,38 +163,69 @@ def healthy_from_runs(folders, samples):
     return out, hashes
 
 
+def healthy_from_file(path, samples):
+    """The same from the simulator's healthy_response.npz, which already holds all senders."""
+    with np.load(path, allow_pickle=False) as z: y, t, a, b, hz = (z[k] for k in ('y', 't', 'transmitter', 'receiver', 'burst_hz'))
+    q = [int(np.flatnonzero(np.isclose(hz, k*1e3))[0]) for k in KHZ]; out = np.full((280, samples), np.nan); out[[WHERE[int(i[1:])-1, int(j[1:])-1, k] for i, j in zip(a, b) for k in KHZ]] = resample(y[:, q].reshape(-1, y.shape[2]), t, samples); return out
+
+
+def plate_files(source):
+    """The simulator's plate files, either all in one folder or in the folders train, validation and test."""
+    return sorted(f for k in ('', *labels.LABELS) for f in (Path(source)/k).glob('*.npz'))
+
+
+def parts_file(folder, plate): return next((p for p in (Path(folder)/plate.parent.name/f'{plate.stem}.parts.npz', Path(folder)/f'{plate.stem}.parts.npz') if p.exists()), None)
+
+
 def split_labels(files):
-    """Every plate file must say train, validation or test."""
-    none = []
+    """Every plate file must say train, validation or test, and lie in the folder of its label if there are such folders. -> {file: label}"""
+    none, wrong, out = [], [], {}
     for f in files:
-        with np.load(f, allow_pickle=False) as z: v = json.loads(str(z['meta'])).get('split')
+        with np.load(f, allow_pickle=False) as z: v = out[f] = json.loads(str(z['meta'])).get('split')
         if v not in labels.LABELS: none.append(f'{f.name} ({v!r})')
+        elif f.parent.name in labels.LABELS and f.parent.name != v: wrong.append(f'{f.parent.name}/{f.name} is labelled {v}')
     if none: raise SystemExit(f"{len(none)} of {len(files)} plate files have no valid split label (train, validation or test) in their meta data, for example {', '.join(none[:3])}. Nothing was converted")
+    if wrong: raise SystemExit(f"{len(wrong)} plate files lie in the wrong folder, for example {'; '.join(wrong[:3])}. Nothing was converted")
+    return out
 
 
-def convert_plates(folder, source, healthy, tag, label='PHYSICS-SIMULATED'):
-    """The simulator's plate files (one .npz per plate: defect part of all signals) -> dataset. healthy: folders of the healthy P1 and P2 runs. Finished plates are skipped.
-    Stops before anything is written if a plate has no split label."""
-    S = Store(folder); files = sorted(Path(source).glob('*.npz')); done = skipped = 0; t0 = time.time(); problems = []
+def convert_plates(folder, source, healthy, tag, parts=None, label='PHYSICS-SIMULATED'):
+    """The simulator's plate files (one .npz per plate: defect part of all signals) -> dataset. healthy: the simulator's healthy_response.npz (more than one if plates were made with different ones), or the
+    folders of the healthy P1 and P2 runs. parts: folder with the glue parts (glue.py), None = a dataset without glue. Finished plates are skipped.
+    Stops before anything is written if a plate has no split label or no glue parts."""
+    S = Store(folder); files = plate_files(source); done = skipped = 0; t0 = time.time(); problems = []; from_files = str(healthy[0]).endswith('.npz') if healthy else False
     if not files: raise SystemExit(f'no .npz files in {source}')
     if S.plates and not labels.labelled(S.plates): raise SystemExit(f'{folder} holds plates without split labels (converted before 2026-12-25). Convert into a new folder')
     split_labels(files)
-    H, hashes = healthy_from_runs(healthy, LONG); key = hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()[:12]
-    if S.info is None: S.create(label, LONG, 'h5b', np.sqrt(np.nanmean((H[:, :T]**2).reshape(56, 5, T), (0, 2))), source='TRAXIS dataset plates')
+    if parts is not None and not from_files: raise SystemExit("glue needs the simulator's healthy_response.npz: give it with --healthy")
+    if parts is not None and (none := [f.name for f in files if not parts_file(parts, f)]): raise SystemExit(f"{len(none)} of {len(files)} plates have no glue parts in {parts}, for example {', '.join(none[:3])}. Nothing was converted")
+    if S.info and bool(S.info.get('glue')) != (parts is not None): raise SystemExit(f"{folder} holds plates {'with' if S.info.get('glue') else 'without'} glue parts: use another folder")
+    if from_files: H = {sha(p): (healthy_from_file(p, LONG), p) for p in map(Path, healthy)}
+    else: h, hashes = healthy_from_runs(healthy, LONG); H = {hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest(): (h, None)}
+    first = next(iter(H.values()))[0]
+    if S.info is None: S.create(label, LONG, 'h5b', np.sqrt(np.nanmean((first[:, :T]**2).reshape(56, 5, T), (0, 2))), source='TRAXIS dataset plates', glue=parts is not None)
     if S.info['filter'] != 'h5b' or S.info['samples'] != LONG: raise SystemExit('this dataset holds signals with another filter or length; use another folder')
-    S.add_healthy(key, H); speeds = wave_speeds()
+    speeds = wave_speeds()
+    for k, (h, p) in H.items():
+        S.add_healthy(k[:12], h)
+        if parts is not None and not (g := S.folder/f'healthy/{k[:12]}.glue.npz').exists(): np.savez(g, **glue.read_healthy(p))
     for f in files:
-        name = f'{tag}:{f.stem}'
+        name = f'{tag}:{f.stem}'; code = sha(f)
         if name in S.at:
-            if S.plates[S.at[name]]['source_sha256'] != sha(f): problems.append(f'{f.name} changed after it was converted')
+            if S.plates[S.at[name]]['source_sha256'] != code: problems.append(f'{f.name} changed after it was converted')
             skipped += 1; continue
         try:
-            with np.load(f, allow_pickle=False) as z: y, t, a, b, hz, m = z['y'], z['t'], z['transmitter'], z['receiver'], z['burst_hz'], json.loads(str(z['meta']))
+            with np.load(f, allow_pickle=False) as z: y, t, a, b, hz, m = z['y'], z['t'], z['transmitter'], z['receiver'], z['burst_hz'], json.loads(str(z['meta'])); spectra = [z[k] for k in ('response', 'response_direct', 'response_drive')] if parts is not None else None
             if m['units'] != 'mm' or list(m['plate_mm']) != [PLATE, PLATE, THICK] or 'defect minus healthy voltage' not in m['signal'] or 'h5b' not in m['signal']: raise ValueError('unknown units, plate or signal type')
+            key = m.get('healthy_sha256') if from_files else next(iter(H))
+            if key is None and len(H) == 1 and parts is None: key = next(iter(H))
+            if key not in H: raise ValueError(f'made with another healthy file ({str(key)[:12]}) than the ones given')
+            if parts is not None and [(int(i[1:])-1, int(j[1:])-1) for i, j in zip(a, b)] != glue.PAIRS: raise ValueError('other order of senders and receivers')
             q = [int(np.flatnonzero(np.isclose(hz, k*1e3))[0]) for k in KHZ]; o = np.array([WHERE[int(i[1:])-1, int(j[1:])-1, k] for i, j in zip(a, b) for k in KHZ]); x = resample(y[:, q].reshape(-1, y.shape[2]).astype(float), t, LONG)
-            S.add(name, [[d['x'], d['y'], d['diameter'], d['depth']] for d in m['defects']], o, x, key, speeds, split=m['split'], source_sha256=sha(f), simulator_commit=m['commit'], accuracy=m['accuracy']); done += 1
+            S.add(name, [[d['x'], d['y'], d['diameter'], d['depth']] for d in m['defects']], o, x, key[:12], speeds, None if parts is None else glue.read_parts(parts_file(parts, f), code, *spectra), split=m['split'], source_sha256=code, simulator_commit=m['commit'], accuracy=m['accuracy']); done += 1
+            if done % 100 == 0: print(f'{done+skipped} of {len(files)} plates, {time.time()-t0:.0f} s', file=sys.stderr, flush=True)
         except (ValueError, KeyError, IndexError) as e: problems.append(f'{f.name}: {type(e).__name__}: {e}')
-    return dict(converted=done, already_there=skipped, problems=problems, plates=len(S), seconds=round(time.time()-t0, 1), other_frequencies='100-300 kHz in steps of 50 are used; 270 and 285 kHz stay in the simulator\'s files')
+    return dict(converted=done, already_there=skipped, problems=problems, plates=len(S), glue=bool(S.info.get('glue')), seconds=round(time.time()-t0, 1), other_frequencies='100-300 kHz in steps of 50 are used; 270 and 285 kHz stay in the simulator\'s files')
 
 
 def convert_manifest(folder, manifest, label='PHYSICS-SIMULATED'):
@@ -208,7 +248,7 @@ def convert_manifest(folder, manifest, label='PHYSICS-SIMULATED'):
 def check(folder, settings, fast=False):
     """Looks at every plate. fast: without comparing the checksums. Plates with problems are kept, but never used."""
     from .bad import Check, tell
-    torch.set_num_threads(1); S = Store(folder); unit = np.array(S.info['unit_v']); C = Check(settings['bad_readings'], unit, device='cpu'); H = {}; problems, notes, rows = {}, {}, []; t0 = time.time(); far = lambda d: np.hypot(OPT.sensors[:, 0]-d[0], OPT.sensors[:, 1]-d[1])-d[2]/2-3.5
+    torch.set_num_threads(1); S = Store(folder); unit = np.array(S.info['unit_v']); C = Check(settings['bad_readings'], unit, device='cpu'); H = {}; G = {}; apart = lambda a, b: float((np.linalg.norm(a-b, axis=1)/np.maximum(np.linalg.norm(b, axis=1), 1e-30)).max()); problems, notes, rows = {}, {}, []; t0 = time.time(); far = lambda d: np.hypot(OPT.sensors[:, 0]-d[0], OPT.sensors[:, 1]-d[1])-d[2]/2-3.5
     for i, p in enumerate(S.plates):
         bad, note = [], []; o = np.array(p['options']); f = S.folder/p['file']
         if not f.exists() or (not fast and sha(f) != p['sha256']): problems[p['id']] = ['file missing or changed']; continue
@@ -219,6 +259,13 @@ def check(folder, settings, fast=False):
             power = np.sqrt((x[:, :T]**2).mean(1)); n = len(p['senders'])*35
             if len(d) and (power == 0).any(): bad.append('a recording without any defect signal')
             if not len(d) and power.any(): bad.append('a healthy plate with a defect signal')
+            if S.info.get('glue'):
+                k = p['healthy']; q = S.folder/p['file'].replace('change/', 'glue/', 1); every = torch.arange(280)
+                if k not in G:
+                    G[k] = glue.Glue([S.glue_healthy(k)], 0, S.info['samples'], torch.tensor(unit, dtype=torch.float32), 'cpu'); e = apart(G[k].bursts(G[k].H[0, G[k].pair], every).numpy(), H[k])
+                    if e > 1e-3: raise SystemExit(f'the healthy signals {k} and their frequency responses differ by {e:.1e}')
+                if not q.exists() or (not fast and sha(q) != p['glue_sha256']): bad.append('glue parts missing or changed')
+                elif (e := apart(G[k].bursts(torch.from_numpy(np.load(q))[256+G[k].pair[o]], torch.tensor(o)).numpy(), x)) > 3e-3: bad.append(f'glue parts and signals of the plate differ by {e:.1e}')
             if len(o) != n: note.append(f'{len(o)} of {n} recordings of its senders')
             if len(d):
                 go = np.min([np.maximum(far(q)[TX[o]], 0)+np.maximum(far(q)[RX[o]], 0) for q in d], 0)/1e3/5400.-10e-6; t = np.arange(T)*DT; early = np.sqrt((x[:, :T]**2*(t[None] < go[:, None])).sum(1)/np.maximum((x[:, :T]**2).sum(1), 1e-30))
@@ -287,10 +334,12 @@ def split(folder, settings, preview=False):
     if not labels.labelled(S.plates): return split_by_position(folder, settings, preview)
     bad = read_json(f)['problems']; good = [p for p in S.plates if p['id'] not in bad]; want = c['new_shapes']; shapes = [list(map(float, s)) for s in want['shapes']]; same, apart = c['same_place_mm'], c['apart_mm']
     if want['count'] and not shapes: raise SystemExit('these plates have split labels: name the shapes for the final test in split.new_shapes.shapes, the program can not pick them')
-    shares = {q: c[q] for q in PARTS}; parts, left, hints = labels.divide(good, S.split(), shares, same, c['most_left_out']); far = labels.verify(good, parts, shapes, want['within_mm'], same, apart); count, links, uneven = labels.report(good, parts, shares, same); uneven += hints+([f'{len(left)} plates link positions of two different parts and are left out'] if left else [])
-    told = dict(method="labels: the simulator's own split (train, validation, test)", count=count, smallest_distances_mm=far, linked=links, uneven=uneven or 'nothing', left_out=left, not_used_because_of_problems=len(bad), shapes_only_in_the_final_test=shapes)
+    shares = {q: c[q] for q in PARTS}; real = c['real_test_plates']; near = labels.near_real(good, real); use = [p for p in good if not (p['split'] == 'train' and p['id'] in near)]; parts, left, hints = labels.divide(use, S.split(), shares, same, c['most_left_out']); far = labels.verify(good, parts, shapes, want['within_mm'], same, apart, real); count, links, uneven = labels.report(good, parts, shares, same); uneven += hints+([f'{len(left)} plates link positions of two different parts and are left out'] if left else [])
+    told = dict(method="labels: the simulator's own split (train, validation, test)", count=count, smallest_distances_mm=far, linked=links, uneven=uneven or 'nothing', left_out=left, not_used_because_of_problems=len(bad), shapes_only_in_the_final_test=shapes, near_the_real_test_plates=labels.report_real(good, near, real))
     if preview: return dict(told, preview='nothing was saved')
-    save_json(S.folder/'split.json', dict(told, parts=parts, new_shapes=dict(shapes=shapes, within_mm=want['within_mm']), set_aside=[], same_place_mm=same, apart_mm=apart)); return told
+    save_json(S.folder/'split.json', dict(told, parts=parts, new_shapes=dict(shapes=shapes, within_mm=want['within_mm']), set_aside=[], same_place_mm=same, apart_mm=apart, real_test_plates=real))
+    if S.info and S.info.get('glue'): glue.choose_fixed(S.folder, good, settings)
+    return told
 
 
 def split_by_position(folder, settings, preview=False):
@@ -340,7 +389,7 @@ class Pool:
     def __init__(self, store, plates, size=400, device='cuda', seed=0):
         self.store = store; self.all = list(plates); self.d = device; self.size = n = min(size, len(self.all)); N = store.info['samples']; self.unit = torch.tensor(store.info['unit_v'], dtype=torch.float32, device=device); self.usual_rms = self.unit
         if not n: raise ValueError('no plates in this part of the dataset')
-        self.keys = sorted({store.plates[i]['healthy'] for i in self.all}); self.H = torch.stack([torch.tensor(store.healthy(k)) for k in self.keys]).to(device); self.D = torch.zeros(n, 280, N, dtype=torch.float16, device=device); self.key = torch.zeros(n, dtype=torch.long, device=device); self.available = torch.zeros(n, 280, dtype=torch.bool, device=device); self.group, self.phase = torch.zeros(n, 2, 5, device=device), torch.zeros(n, 2, 5, device=device); self.truth = torch.zeros(n, 3, 128, 128, device=device); self.spots = torch.full((n, max(1, max(len(store.plates[i]['defects']) for i in self.all)), 2), torch.nan, device=device); self.weight = torch.ones(n, device=device); self.want = {}
+        self.keys = sorted({store.plates[i]['healthy'] for i in self.all}); self.H = torch.stack([torch.tensor(store.healthy(k)) for k in self.keys]).to(device); self.glue = glue.Glue([store.glue_healthy(k) for k in self.keys], n, N, self.unit, device) if store.info.get('glue') else None; self.fixed = glue.read_fixed(store.folder); self.D = None if self.glue else torch.zeros(n, 280, N, dtype=torch.float16, device=device); self.key = torch.zeros(n, dtype=torch.long, device=device); self.available = torch.zeros(n, 280, dtype=torch.bool, device=device); self.group, self.phase = torch.zeros(n, 2, 5, device=device), torch.zeros(n, 2, 5, device=device); self.truth = torch.zeros(n, 3, 128, 128, device=device); self.spots = torch.full((n, max(1, max(len(store.plates[i]['defects']) for i in self.all)), 2), torch.nan, device=device); self.weight = torch.ones(n, device=device); self.want = {}
         self.rng = np.random.default_rng(seed_of('plate order', seed)); self.queue = self.rng.permutation(self.all).tolist() if n < len(self.all) else list(self.all); self.now = [None]*n; self.slot = 0
         for s in range(n): self.put(s, self.queue.pop(0))
 
@@ -353,7 +402,7 @@ class Pool:
     def defects(self): return [np.array(self.store.plates[i]['defects']).reshape(-1, 4) for i in self.now]
 
     def put(self, s, i):
-        p = self.store.plates[i]; self.now[s] = i; self.D[s] = torch.from_numpy(self.store.change(i)).to(self.d); self.key[s] = self.keys.index(p['healthy']); self.available[s] = False; self.available[s, p['options']] = True; self.group[s], self.phase[s] = (torch.tensor(p['speeds'][k], device=self.d) for k in ('group', 'phase')); self.truth[s] = truth_maps(p['defects'], self.d); self.spots[s] = torch.nan; self.spots[s, :len(p['defects'])] = torch.tensor([d[:2] for d in p['defects']], device=self.d, dtype=torch.float32).reshape(-1, 2); self.weight[s] = self.want.get(i, 1.)
+        p = self.store.plates[i]; self.now[s] = i; self.glue.put(s, self.store.glue_parts(i)) if self.glue else self.D[s].copy_(torch.from_numpy(self.store.change(i))); self.key[s] = self.keys.index(p['healthy']); self.available[s] = False; self.available[s, p['options']] = True; self.group[s], self.phase[s] = (torch.tensor(p['speeds'][k], device=self.d) for k in ('group', 'phase')); self.truth[s] = truth_maps(p['defects'], self.d); self.spots[s] = torch.nan; self.spots[s, :len(p['defects'])] = torch.tensor([d[:2] for d in p['defects']], device=self.d, dtype=torch.float32).reshape(-1, 2); self.weight[s] = self.want.get(i, 1.)
 
     def exchange(self, n):
         """Replaces the n plates that have been here longest."""
@@ -370,9 +419,18 @@ class Pool:
 
     def choose(self, b, gen): return torch.multinomial(self.weight, b, True, generator=gen)
 
-    def healthy(self, who, option): return self.H[self.key[who], option]
+    def signals(self, who, own, option, x, damaged=True):
+        """Recordings `option` [R] of the scans own [R], plates who [B], with the glue x['glue'] of both plates (and an exact position error, if switched on), before all other effects.
+        -> healthy part and defect part of the tested plate, healthy scan of the other plate, each [R, N]"""
+        p = who[own]
+        if self.glue is None and x['exact']: raise SystemExit('exact position errors need a dataset with glue parts')
+        if self.glue is None: H = self.H[self.key[p], option]; return H, self.D[p, option].float() if damaged else torch.zeros_like(H), H
+        return self.glue.signals(p if damaged else None, self.key[p], own, option, *x['glue'], tuple(q['position'] for q in (x['new'], x['old'])) if x['exact'] else (None, None))
 
-    def change(self, who, option): return self.D[who, option].float()
+    def power(self, i):
+        """Mean square of the defect part of all 280 recordings of plate i, with the glue as simulated."""
+        if self.glue is None: return self.D[i].float().square().mean(1)
+        o = torch.arange(280, device=self.d); return self.glue.bursts(self.glue.G[i, 256+self.glue.pair[o]], o).square().mean(1)*self.available[i]
 
     def state(self): return dict(now=self.now, queue=self.queue, slot=self.slot, rng=self.rng.bit_generator.state, want=self.want)
 

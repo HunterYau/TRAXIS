@@ -4,6 +4,7 @@
 
 About 60% of the plates have 8 senders, the others 1 to 4. One plate in 20 repeats the places of an earlier one with other sizes, turned or mirrored, so the split has something to find.
 --nine-shapes: only the simulator's 9 defect shapes (20, 30, 40 mm wide, 0.75, 1.5, 2 mm deep), at most 2 defects, to test the shapes that only the final test sees."""
+from functools import partial
 import argparse
 import time
 
@@ -15,6 +16,8 @@ from reconstruction_ai.large.store import LONG, Store, wave_speeds
 from . import signals
 from .plates import WORLD, layout
 from .common import main
+
+load_settings = partial(load_settings, **{'glue.on': False})          # these made-up and older plates have no glue parts
 
 
 def layouts(n, seed):

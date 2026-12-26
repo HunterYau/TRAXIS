@@ -4,6 +4,7 @@
   2  MADE-UP plans of 2,210 plates around it: 200 extra training positions in the gaps, more sizes, and two-hole plates with fixed or with random partners
   3  the 510 first, the rest later (old plates keep their part)
   4  plans with a mistake in them: every one must be stopped"""
+from functools import partial
 import copy
 import json
 from pathlib import Path
@@ -15,6 +16,8 @@ import numpy as np
 from reconstruction_ai.large import labels, store
 from reconstruction_ai.large.core import OPT, RESULTS, load_settings, save_json
 from reconstruction_ai.large.trial import divide
+
+load_settings = partial(load_settings, **{'glue.on': False})          # these made-up and older plates have no glue parts
 
 ONLY_TEST = [(25., 1.), (25., 1.75), (35., 1.), (35., 1.75)]; SIZES = [(a, b) for a in (20., 30., 40.) for b in (.75, 1.5, 2.)]; MORE = SIZES+[(a, b) for a in (22.5, 37.5) for b in (.75, 1.5, 2.)]
 IMAGES = [lambda p, a=a, b=b, s=s: (250+a*(p[1]-250 if s else p[0]-250), 250+b*(p[0]-250 if s else p[1]-250)) for a in (1, -1) for b in (1, -1) for s in (0, 1)]

@@ -1,6 +1,7 @@
 """Split of a PLAN of physics-simulated plates (positions and sizes only, no signals exist yet).  python -B -m rehearsal.planned_split PLAN.json WHERE_IT_IS_FROM
 
 Shows group sizes and parts, and counts the defect positions that would be in two parts."""
+from functools import partial
 import collections
 import json
 from pathlib import Path
@@ -11,6 +12,8 @@ import numpy as np
 
 from reconstruction_ai.large import store
 from reconstruction_ai.large.core import PARTS, RESULTS, load_settings, save_json
+
+load_settings = partial(load_settings, **{'glue.on': False})          # these made-up and older plates have no glue parts
 
 LIMIT = 2.; fold = lambda d: np.sort(np.abs(np.array(d[:2])-250))
 

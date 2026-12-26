@@ -15,6 +15,8 @@ import numpy as np
 import torch
 
 from .core import DT, OPT, T
+from .glue import Table, on as glue_on
+from .positions import method as exact
 
 S0, A0 = 0, 1
 XY = torch.tensor(OPT.sensors, dtype=torch.float32)
@@ -64,7 +66,8 @@ class Sensors:
         for k in (0, 1): place[r, 2*a+k] -= u[:, k]; place[r, 2*b+k] += u[:, k]                        # change of the direct path in mm per mm of position error
         self.strength = torch.cat([ones, one(a, 8).float(), one(b, 8).float(), pf, cable], 1); self.delay = torch.cat([ones, one(a, 8).float()+one(b, 8).float(), pf, cable], 1); self.place = place
         size = lambda *v: torch.cat([torch.full((k,), 1/max(s, .01)**2, device=device) for k, s in v]); even = 3**-.5             # standard deviation of "anything up to 1"
-        usual = (16, two['sensor_strength']*even), (40, two['by_frequency_strength']); times = (8, two['sensor_delay_us']*even), (40, two['by_frequency_delay_us']); self.prior_s = size((1, .1), *usual, (5, .01)); self.prior_t = size((1, .1), *times, (5, .01), (16, two['position_mm']*even)); self.prior_e = 1/.1**2
+        g = Table('cpu').usual_differences(*settings['glue']['um']) if glue_on(settings) else dict.fromkeys(('send', 'receive', 'by_frequency', 'delay_us', 'delay_by_frequency_us'), 0.); both = math.hypot                # what different glue adds
+        usual = (8, both(two['sensor_strength']*even, g['send'])), (8, both(two['sensor_strength']*even, g['receive'])), (40, both(two['by_frequency_strength'], g['by_frequency'])); times = (8, both(two['sensor_delay_us']*even, g['delay_us'])), (40, both(two['by_frequency_delay_us'], g['delay_by_frequency_us'])); self.prior_s = size((1, .1), *usual, (5, .01)); self.prior_t = size((1, .1), *times, (5, .01), (16, (settings['position_errors']['exact_mm']*2**.5 if exact(settings) == 'exact' else two['position_mm'])*even)); self.prior_e = 1/.1**2
         self.all = torch.zeros(n, 4, 62+54+16+1, device=device); self.all[:, 0, :62] = self.strength; self.all[:, 1, 62:116] = self.delay; self.all[:, 2, 116:132] = place; self.all[:, 3, 132] = 1.               # log strength, delay (us), way (mm), slower (%) of every recording from all numbers of a scan
 
     # ------------------------------------------------------------ whole scan

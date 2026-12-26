@@ -2,6 +2,7 @@
 
   python -B -m rehearsal.large_chain stable STEPS     one short training per group and with all groups together
   python -B -m rehearsal.large_chain table            the table of these trainings"""
+from functools import partial
 import json
 import sys
 
@@ -12,6 +13,8 @@ from reconstruction_ai.large.fit import train
 from reconstruction_ai.large.store import Store
 
 from .common import main
+
+load_settings = partial(load_settings, **{'glue.on': False})          # these made-up and older plates have no glue parts
 
 DATA = 'E:/TRAXIS Project Outputs/two-ai-rehearsal/large/test-datasets/'; WORK = 'E:/TRAXIS Project Outputs/two-ai-rehearsal/large/stability'; ON = ('', 'A', 'B', 'C', 'D', 'E', 'ABCDE')
 

@@ -177,7 +177,7 @@ class Setup:
     def sensitivity(self, pool):
         """[140] expected defect signal against noise per path and frequency (adaptive training plates with one defect; if there are none, all damaged ones)."""
         one = [i for i, d in enumerate(pool.defects) if len(d) == 1] or [i for i, d in enumerate(pool.defects) if len(d)]; a, n = np.zeros(140), np.zeros(140)
-        for i in one: e = pool.D[i].float().square().mean(1).cpu().numpy(); h = pool.available[i].cpu().numpy(); np.add.at(a, OPT.und[h], e[h]); np.add.at(n, OPT.und[h], 1)
+        for i in one: e = pool.power(i).cpu().numpy(); h = pool.available[i].cpu().numpy(); np.add.at(a, OPT.und[h], e[h]); np.add.at(n, OPT.und[h], 1)
         f = np.array([FREQ[np.flatnonzero(OPT.und == u)[0]] for u in range(140)]); usual = np.array([a[f == k].sum()/max(n[f == k].sum(), 1) for k in range(5)]); s = np.sqrt(np.where(n > 0, a/np.maximum(n, 1), usual[f])+1e-20); return s/s.mean()
 
     def geometry(self, rule, sens): c = copy.deepcopy(CFG); c['rule'].update(rule); return Geometry(c, OPT, 'cuda', np.array(sens))

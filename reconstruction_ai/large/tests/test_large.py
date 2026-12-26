@@ -13,7 +13,7 @@ from reconstruction_ai.large.core import DT, FREQ, KHZ, OPT, RX, T, TX, load_set
 from reconstruction_ai.large.prepare import Prepare, maps_of, stretch
 from reconstruction_ai.model import build_model
 
-SMALL = {'model.width': 8, 'model.embedding': 32, 'model.heads': 2, 'training.batch': 6, 'training.recordings_per_step': 60, 'training.plates_on_gpu': 4, 'training.checking_plates': 2, 'training.steps': 8, 'training.check_every': 4, 'training.most': 20, 'trial.steps': 4, 'split.new_shapes.count': 0, 'split.new_shapes.shapes': [], 'healthy_scans.checking': 2, 'healthy_scans.final_test': 2, 'left_over.scans': 6, 'left_over.counts': [3, 10]}
+SMALL = {'glue.on': False, 'model.width': 8, 'model.embedding': 32, 'model.heads': 2, 'training.batch': 6, 'training.recordings_per_step': 60, 'training.plates_on_gpu': 4, 'training.checking_plates': 2, 'training.steps': 8, 'training.check_every': 4, 'training.most': 20, 'trial.steps': 4, 'split.new_shapes.count': 0, 'split.new_shapes.shapes': [], 'healthy_scans.checking': 2, 'healthy_scans.final_test': 2, 'left_over.scans': 6, 'left_over.counts': [3, 10]}
 SAME = {**SMALL, 'healthy_scan.mode': 'same plate'}; PERFECT = {'every_example.noise': 0., 'every_example.sensor_drift_sd': 0., 'every_example.sensor_strength_sd': 0., 'C.different_between_scans.sensor_drift': 0., 'C.all_real_plates.scope_bits': 0}; NOTHING = {'always_on.temperature': 0., 'always_on.trigger_us': 0., 'always_on.recording_timing_us': 0.}
 
 
@@ -106,7 +106,7 @@ class Dataset(unittest.TestCase):
         return out
 
     def splitted(self, P, **settings):
-        self.f.mkdir(exist_ok=True); (self.f/'plates.jsonl').write_text('\n'.join(map(json.dumps, P))+'\n'); store.save_json(self.f/'check.json', dict(problems={}, plates=len(P))); r = store.split(self.f, load_settings(**{f'split.{k}': v for k, v in settings.items()})); return r, store.Store(self.f).split()
+        self.f.mkdir(exist_ok=True); (self.f/'plates.jsonl').write_text('\n'.join(map(json.dumps, P))+'\n'); store.save_json(self.f/'check.json', dict(problems={}, plates=len(P))); r = store.split(self.f, load_settings(**{'split.real_test_plates.holes_mm': [], **{f'split.{k}': v for k, v in settings.items()}})); return r, store.Store(self.f).split()
 
     def test_the_simulators_split_is_followed(self):
         P = self.plan(pairs=6); r, part = self.splitted(P); self.assertEqual(set(part), {p['id'] for p in P}); self.assertTrue(r['method'].startswith('labels')); self.assertEqual(r['left_out'], [])
@@ -191,14 +191,14 @@ class Options(unittest.TestCase):
 
     def scans(self, always, quiet=True, C=False, D=True, mode='same plate', stress=False, **more):
         """Recordings of all 280 options in units of the healthy signal, without noise and sensor drift if quiet."""
-        s = load_settings(**{**SMALL, 'healthy_scan.mode': mode, **(PERFECT if quiet else {}), **more}); fx = examples.Effects(s, self.P.unit); gen = torch.Generator('cuda').manual_seed(3); o = torch.arange(280, device='cuda'); w = 0*o; x = fx.draw(self.P, w[:1], gen, torch.full((1,), C, device='cuda'), always, stress); raw, base = fx.record(self.P.healthy(w, o), self.P.change(w, o)*D, o, 0*o, x, gen); u = self.P.unit[fx.freq][:, None]; return raw/u, base/u, x, s
+        s = load_settings(**{**SMALL, 'healthy_scan.mode': mode, **(PERFECT if quiet else {}), **more}); fx = examples.Effects(s, self.P.unit); gen = torch.Generator('cuda').manual_seed(3); o = torch.arange(280, device='cuda'); w = 0*o; x = fx.draw(self.P, w[:1], gen, torch.full((1,), C, device='cuda'), always, stress); H, d, h = self.P.signals(w[:1], 0*o, o, x, D); raw, base = fx.record(H, d, h, o, 0*o, x, gen); u = self.P.unit[fx.freq][:, None]; return raw/u, base/u, x, s
 
     def test_effects_that_belong_to_both_scans_are_in_both(self):
         """Without defect, noise, temperature, trigger and timing the two recordings must be exactly the same, whatever group C does; and C must do something."""
         a, b, _, _ = self.scans(False, D=False); self.assertTrue(torch.equal(a, b)); c, d, _, _ = self.scans(True, C=True, D=False, **{**NOTHING, 'C.all_real_plates.scope_bits': 8}); self.assertTrue(torch.equal(c, d)); self.assertGreater(float((c-a).abs().max()), .05)
 
     def test_every_recording_has_its_own_timing_in_both_scans(self):
-        far = torch.tensor(FREQ, device='cuda'); w = 2*np.pi*1e3*torch.tensor(KHZ, device='cuda')[far]; clean = self.P.healthy(0*far, torch.arange(280, device='cuda'))[:, :T]; slope = torch.gradient(clean, spacing=DT, dim=1)[0]
+        far = torch.tensor(FREQ, device='cuda'); w = 2*np.pi*1e3*torch.tensor(KHZ, device='cuda')[far]; clean = self.P.H[self.P.key[0]][:, :T]; slope = torch.gradient(clean, spacing=DT, dim=1)[0]
         a, b, x, _ = self.scans(True, D=False, **{**NOTHING, 'always_on.recording_timing_us': .02, 'C.size_without_C': 0.}); late = [-((y-clean)*slope).sum(1)/slope.square().sum(1)*1e6 for y in (a, b)]
         for v in late: self.assertAlmostEqual(float(v.std()), .02, delta=.004); self.assertLess(abs(float(v.mean())), .005)
         self.assertLess(abs(float(torch.corrcoef(torch.stack(late))[0, 1])), .25)
@@ -302,7 +302,7 @@ class Options(unittest.TestCase):
         self.assertEqual([t[k]['number'] for k in ('all', 'small and shallow', 'others')], [4, 2, 2]); self.assertEqual((t['small and shallow']['found'], t['small and shallow']['false_holes'], t['small and shallow']['width_percent']), (.5, .5, 5.)); self.assertAlmostEqual(t['others']['position_mm'], 3.5); self.assertAlmostEqual(t['all']['found'], .75); self.assertAlmostEqual(t['all']['depth_mm'], .2)
 
     def test_stretch_by_nothing_changes_nothing(self):
-        y = self.P.healthy(torch.zeros(5, dtype=torch.long, device='cuda'), torch.arange(5, device='cuda')); z = torch.zeros(5, device='cuda'); self.assertLess(float((stretch(y, torch.tensor(FREQ[:5], device='cuda'), z, z, T)-y[:, :T]).abs().max()/y.abs().max()), 1e-3)
+        y = self.P.H[self.P.key[0], :5]; z = torch.zeros(5, device='cuda'); self.assertLess(float((stretch(y, torch.tensor(FREQ[:5], device='cuda'), z, z, T)-y[:, :T]).abs().max()/y.abs().max()), 1e-3)
 
     def test_kept_shares_give_the_same_maps(self):
         """Adaptive AI: joined shares against a normal calculation, for both lookups and broken recordings."""

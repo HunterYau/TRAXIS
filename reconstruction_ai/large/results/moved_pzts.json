@@ -1,0 +1,893 @@
+{
+ "after_the_correction": {
+  "positions unknown": {
+   "before": 0.067302,
+   "real": 0.074165,
+   "imitation": 0.066883,
+   "imitation_range": [
+    0.062525,
+    0.074814
+   ]
+  },
+  "positions measured": {
+   "before": 0.067302,
+   "real": 0.06967,
+   "imitation": 0.065933,
+   "imitation_range": [
+    0.062351,
+    0.071374
+   ]
+  }
+ },
+ "kind": "PHYSICS-SIMULATED, healthy plate, sender P1, receivers moved",
+ "source": "moved_pzt_signals.npz of the simulator session",
+ "sha256": "450dd8d8a973637b0d1756ad2f075dbd589bada6e0f40ff88ebfadc221bd4b73",
+ "direction_sets": 40,
+ "numerical_error_of_the_shifting": 2e-06,
+ "meaning": {
+  "size": "change against the whole signal, rms 0-400 us",
+  "direct": "the same until the direct A0 wave has passed",
+  "later": "afterwards (echoes from the edges)",
+  "left": "share of the change that no strength and delay per 20 us can explain",
+  "strength": "rms change of the strength per 20 us",
+  "alike": "likeness of imitated and real change, 1 = the same"
+ },
+ "table": [
+  {
+   "group": "0.1 mm",
+   "real_size": 0.046874,
+   "imitation_size": 0.043109,
+   "real_direct": 0.046205,
+   "imitation_direct": 0.056539,
+   "real_later": 0.04711,
+   "imitation_later": 0.039638,
+   "real_left": 0.232592,
+   "imitation_left": 0.224229,
+   "real_strength": 0.007026,
+   "imitation_strength": 0.001197,
+   "alike": 0.436858
+  },
+  {
+   "group": "0.2 mm",
+   "real_size": 0.056548,
+   "imitation_size": 0.069644,
+   "real_direct": 0.058164,
+   "imitation_direct": 0.070103,
+   "real_later": 0.055098,
+   "imitation_later": 0.068643,
+   "real_left": 0.508578,
+   "imitation_left": 0.246752,
+   "real_strength": 0.012653,
+   "imitation_strength": 0.002397,
+   "alike": 0.220768
+  },
+  {
+   "group": "0.3 mm",
+   "real_size": 0.108894,
+   "imitation_size": 0.099654,
+   "real_direct": 0.057523,
+   "imitation_direct": 0.070508,
+   "real_later": 0.112517,
+   "imitation_later": 0.101856,
+   "real_left": 0.274138,
+   "imitation_left": 0.25773,
+   "real_strength": 0.021636,
+   "imitation_strength": 0.002694,
+   "alike": 0.044737
+  },
+  {
+   "group": "0.5 mm",
+   "real_size": 0.107351,
+   "imitation_size": 0.178977,
+   "real_direct": 0.178395,
+   "imitation_direct": 0.22562,
+   "real_later": 0.10346,
+   "imitation_later": 0.175679,
+   "real_left": 0.413565,
+   "imitation_left": 0.254891,
+   "real_strength": 0.026457,
+   "imitation_strength": 0.004008,
+   "alike": 0.248306
+  },
+  {
+   "group": "1 mm",
+   "real_size": 0.257999,
+   "imitation_size": 0.34972,
+   "real_direct": 0.289689,
+   "imitation_direct": 0.398757,
+   "real_later": 0.246741,
+   "imitation_later": 0.336705,
+   "real_left": 0.470673,
+   "imitation_left": 0.250791,
+   "real_strength": 0.105388,
+   "imitation_strength": 0.018641,
+   "alike": 0.379859
+  },
+  {
+   "group": "100 kHz",
+   "real_size": 0.049964,
+   "imitation_size": 0.045196,
+   "real_direct": 0.046075,
+   "imitation_direct": 0.047643,
+   "real_later": 0.048853,
+   "imitation_later": 0.041756,
+   "real_left": 0.295349,
+   "imitation_left": 0.231147,
+   "real_strength": 0.007316,
+   "imitation_strength": 0.002635,
+   "alike": 0.48047
+  },
+  {
+   "group": "150 kHz",
+   "real_size": 0.05979,
+   "imitation_size": 0.053896,
+   "real_direct": 0.059363,
+   "imitation_direct": 0.059908,
+   "real_later": 0.058421,
+   "imitation_later": 0.052249,
+   "real_left": 0.34381,
+   "imitation_left": 0.258369,
+   "real_strength": 0.011813,
+   "imitation_strength": 0.001621,
+   "alike": 0.237734
+  },
+  {
+   "group": "200 kHz",
+   "real_size": 0.068136,
+   "imitation_size": 0.068545,
+   "real_direct": 0.062967,
+   "imitation_direct": 0.0671,
+   "real_later": 0.068032,
+   "imitation_later": 0.068185,
+   "real_left": 0.314222,
+   "imitation_left": 0.263183,
+   "real_strength": 0.012767,
+   "imitation_strength": 0.002404,
+   "alike": 0.134598
+  },
+  {
+   "group": "250 kHz",
+   "real_size": 0.077443,
+   "imitation_size": 0.078091,
+   "real_direct": 0.056253,
+   "imitation_direct": 0.069073,
+   "real_later": 0.078821,
+   "imitation_later": 0.078135,
+   "real_left": 0.391053,
+   "imitation_left": 0.219987,
+   "real_strength": 0.011132,
+   "imitation_strength": 0.001663,
+   "alike": 0.257593
+  },
+  {
+   "group": "300 kHz",
+   "real_size": 0.077048,
+   "imitation_size": 0.087202,
+   "real_direct": 0.039606,
+   "imitation_direct": 0.077854,
+   "real_later": 0.080804,
+   "imitation_later": 0.087824,
+   "real_left": 0.493517,
+   "imitation_left": 0.225636,
+   "real_strength": 0.020175,
+   "imitation_strength": 0.001872,
+   "alike": 0.249596
+  },
+  {
+   "group": "0.1-0.3 mm",
+   "real_size": 0.067302,
+   "imitation_size": 0.068335,
+   "real_direct": 0.053562,
+   "imitation_direct": 0.065105,
+   "real_later": 0.068074,
+   "imitation_later": 0.067736,
+   "real_left": 0.37434,
+   "imitation_left": 0.240314,
+   "real_strength": 0.013319,
+   "imitation_strength": 0.002079,
+   "alike": 0.271998
+  }
+ ],
+ "rows": [
+  {
+   "receiver": "P2",
+   "kHz": 100,
+   "moved_mm": 0.1,
+   "real": {
+    "size": 0.038431,
+    "direct": 0.040115,
+    "later": 0.037039,
+    "left": 0.08056,
+    "strength": 0.002004
+   },
+   "imitation": {
+    "size": 0.032531,
+    "direct": 0.041209,
+    "later": 0.022763,
+    "alike": 0.698363,
+    "left": 0.199595,
+    "strength": 0.001298
+   }
+  },
+  {
+   "receiver": "P2",
+   "kHz": 150,
+   "moved_mm": 0.1,
+   "real": {
+    "size": 0.040638,
+    "direct": 0.048906,
+    "later": 0.039343,
+    "left": 0.11862,
+    "strength": 0.003721
+   },
+   "imitation": {
+    "size": 0.032292,
+    "direct": 0.050798,
+    "later": 0.028633,
+    "alike": 0.361358,
+    "left": 0.220988,
+    "strength": 0.001092
+   }
+  },
+  {
+   "receiver": "P2",
+   "kHz": 200,
+   "moved_mm": 0.1,
+   "real": {
+    "size": 0.042377,
+    "direct": 0.054638,
+    "later": 0.041177,
+    "left": 0.195099,
+    "strength": 0.005427
+   },
+   "imitation": {
+    "size": 0.039355,
+    "direct": 0.058613,
+    "later": 0.037164,
+    "alike": 0.181367,
+    "left": 0.257915,
+    "strength": 0.001063
+   }
+  },
+  {
+   "receiver": "P2",
+   "kHz": 250,
+   "moved_mm": 0.1,
+   "real": {
+    "size": 0.055361,
+    "direct": 0.049908,
+    "later": 0.056339,
+    "left": 0.239427,
+    "strength": 0.00779
+   },
+   "imitation": {
+    "size": 0.050425,
+    "direct": 0.062325,
+    "later": 0.047755,
+    "alike": 0.497181,
+    "left": 0.198619,
+    "strength": 0.001206
+   }
+  },
+  {
+   "receiver": "P2",
+   "kHz": 300,
+   "moved_mm": 0.1,
+   "real": {
+    "size": 0.057535,
+    "direct": 0.039803,
+    "later": 0.060195,
+    "left": 0.383612,
+    "strength": 0.012335
+   },
+   "imitation": {
+    "size": 0.057837,
+    "direct": 0.073025,
+    "later": 0.054462,
+    "alike": 0.494175,
+    "left": 0.215635,
+    "strength": 0.001343
+   }
+  },
+  {
+   "receiver": "P3",
+   "kHz": 100,
+   "moved_mm": 0.2,
+   "real": {
+    "size": 0.042857,
+    "direct": 0.059162,
+    "later": 0.025943,
+    "left": 0.504899,
+    "strength": 0.00622
+   },
+   "imitation": {
+    "size": 0.049131,
+    "direct": 0.056094,
+    "later": 0.042591,
+    "alike": 0.614474,
+    "left": 0.220636,
+    "strength": 0.001769
+   }
+  },
+  {
+   "receiver": "P3",
+   "kHz": 150,
+   "moved_mm": 0.2,
+   "real": {
+    "size": 0.05169,
+    "direct": 0.077446,
+    "later": 0.041671,
+    "left": 0.537647,
+    "strength": 0.010651
+   },
+   "imitation": {
+    "size": 0.060466,
+    "direct": 0.071635,
+    "later": 0.056384,
+    "alike": 0.471854,
+    "left": 0.290797,
+    "strength": 0.002173
+   }
+  },
+  {
+   "receiver": "P3",
+   "kHz": 200,
+   "moved_mm": 0.2,
+   "real": {
+    "size": 0.051804,
+    "direct": 0.088919,
+    "later": 0.044722,
+    "left": 0.457598,
+    "strength": 0.007159
+   },
+   "imitation": {
+    "size": 0.070359,
+    "direct": 0.088141,
+    "later": 0.067217,
+    "alike": 0.360891,
+    "left": 0.224702,
+    "strength": 0.004473
+   }
+  },
+  {
+   "receiver": "P3",
+   "kHz": 250,
+   "moved_mm": 0.2,
+   "real": {
+    "size": 0.058867,
+    "direct": 0.068113,
+    "later": 0.057977,
+    "left": 0.59888,
+    "strength": 0.013213
+   },
+   "imitation": {
+    "size": 0.072836,
+    "direct": 0.084966,
+    "later": 0.071325,
+    "alike": 0.269944,
+    "left": 0.256031,
+    "strength": 0.002458
+   }
+  },
+  {
+   "receiver": "P3",
+   "kHz": 300,
+   "moved_mm": 0.2,
+   "real": {
+    "size": 0.065642,
+    "direct": 0.034166,
+    "later": 0.069163,
+    "left": 0.702576,
+    "strength": 0.015685
+   },
+   "imitation": {
+    "size": 0.08978,
+    "direct": 0.095445,
+    "later": 0.088559,
+    "alike": 0.178731,
+    "left": 0.211876,
+    "strength": 0.002632
+   }
+  },
+  {
+   "receiver": "P4",
+   "kHz": 100,
+   "moved_mm": 0.3,
+   "real": {
+    "size": 0.074213,
+    "direct": 0.053883,
+    "later": 0.077959,
+    "left": 0.152019,
+    "strength": 0.009162
+   },
+   "imitation": {
+    "size": 0.062077,
+    "direct": 0.054705,
+    "later": 0.063289,
+    "alike": 0.240908,
+    "left": 0.262961,
+    "strength": 0.004459
+   }
+  },
+  {
+   "receiver": "P4",
+   "kHz": 150,
+   "moved_mm": 0.3,
+   "real": {
+    "size": 0.096133,
+    "direct": 0.064462,
+    "later": 0.097824,
+    "left": 0.223915,
+    "strength": 0.017351
+   },
+   "imitation": {
+    "size": 0.07757,
+    "direct": 0.068899,
+    "later": 0.077976,
+    "alike": 0.007914,
+    "left": 0.270138,
+    "strength": 0.002047
+   }
+  },
+  {
+   "receiver": "P4",
+   "kHz": 200,
+   "moved_mm": 0.3,
+   "real": {
+    "size": 0.116744,
+    "direct": 0.058279,
+    "later": 0.119934,
+    "left": 0.186548,
+    "strength": 0.018132
+   },
+   "imitation": {
+    "size": 0.102981,
+    "direct": 0.070186,
+    "later": 0.104899,
+    "alike": -0.093729,
+    "left": 0.276936,
+    "strength": 0.002015
+   }
+  },
+  {
+   "receiver": "P4",
+   "kHz": 250,
+   "moved_mm": 0.3,
+   "real": {
+    "size": 0.128344,
+    "direct": 0.061717,
+    "later": 0.131681,
+    "left": 0.291864,
+    "strength": 0.016695
+   },
+   "imitation": {
+    "size": 0.114036,
+    "direct": 0.074439,
+    "later": 0.116107,
+    "alike": -0.052716,
+    "left": 0.240841,
+    "strength": 0.001758
+   }
+  },
+  {
+   "receiver": "P4",
+   "kHz": 300,
+   "moved_mm": 0.3,
+   "real": {
+    "size": 0.120163,
+    "direct": 0.04775,
+    "later": 0.12621,
+    "left": 0.427229,
+    "strength": 0.036718
+   },
+   "imitation": {
+    "size": 0.127179,
+    "direct": 0.081549,
+    "later": 0.131542,
+    "alike": 0.12131,
+    "left": 0.235167,
+    "strength": 0.002253
+   }
+  },
+  {
+   "receiver": "P5",
+   "kHz": 100,
+   "moved_mm": 0.5,
+   "real": {
+    "size": 0.096308,
+    "direct": 0.150622,
+    "later": 0.087028,
+    "left": 0.318627,
+    "strength": 0.036656
+   },
+   "imitation": {
+    "size": 0.138593,
+    "direct": 0.201626,
+    "later": 0.12735,
+    "alike": 0.445623,
+    "left": 0.22097,
+    "strength": 0.005758
+   }
+  },
+  {
+   "receiver": "P5",
+   "kHz": 150,
+   "moved_mm": 0.5,
+   "real": {
+    "size": 0.102574,
+    "direct": 0.195129,
+    "later": 0.09839,
+    "left": 0.431084,
+    "strength": 0.020738
+   },
+   "imitation": {
+    "size": 0.14707,
+    "direct": 0.221427,
+    "later": 0.143542,
+    "alike": 0.38983,
+    "left": 0.308688,
+    "strength": 0.003158
+   }
+  },
+  {
+   "receiver": "P5",
+   "kHz": 200,
+   "moved_mm": 0.5,
+   "real": {
+    "size": 0.1078,
+    "direct": 0.216084,
+    "later": 0.103362,
+    "left": 0.620937,
+    "strength": 0.023806
+   },
+   "imitation": {
+    "size": 0.17518,
+    "direct": 0.233762,
+    "later": 0.172703,
+    "alike": 0.236704,
+    "left": 0.295274,
+    "strength": 0.004899
+   }
+  },
+  {
+   "receiver": "P5",
+   "kHz": 250,
+   "moved_mm": 0.5,
+   "real": {
+    "size": 0.114008,
+    "direct": 0.187421,
+    "later": 0.111753,
+    "left": 0.271862,
+    "strength": 0.021179
+   },
+   "imitation": {
+    "size": 0.180993,
+    "direct": 0.232178,
+    "later": 0.178955,
+    "alike": -0.003636,
+    "left": 0.235139,
+    "strength": 0.002706
+   }
+  },
+  {
+   "receiver": "P5",
+   "kHz": 300,
+   "moved_mm": 0.5,
+   "real": {
+    "size": 0.114918,
+    "direct": 0.128618,
+    "later": 0.114425,
+    "left": 0.329168,
+    "strength": 0.02666
+   },
+   "imitation": {
+    "size": 0.23639,
+    "direct": 0.237248,
+    "later": 0.235887,
+    "alike": 0.17301,
+    "left": 0.195585,
+    "strength": 0.002423
+   }
+  },
+  {
+   "receiver": "P6",
+   "kHz": 100,
+   "moved_mm": 0.2,
+   "real": {
+    "size": 0.04687,
+    "direct": 0.031541,
+    "later": 0.049597,
+    "left": 0.38161,
+    "strength": 0.011603
+   },
+   "imitation": {
+    "size": 0.044095,
+    "direct": 0.044877,
+    "later": 0.043647,
+    "alike": 0.205163,
+    "left": 0.244828,
+    "strength": 0.002915
+   }
+  },
+  {
+   "receiver": "P6",
+   "kHz": 150,
+   "moved_mm": 0.2,
+   "real": {
+    "size": 0.051731,
+    "direct": 0.052852,
+    "later": 0.051657,
+    "left": 0.468325,
+    "strength": 0.015943
+   },
+   "imitation": {
+    "size": 0.053179,
+    "direct": 0.056573,
+    "later": 0.052836,
+    "alike": -0.000259,
+    "left": 0.27961,
+    "strength": 0.001412
+   }
+  },
+  {
+   "receiver": "P6",
+   "kHz": 200,
+   "moved_mm": 0.2,
+   "real": {
+    "size": 0.058724,
+    "direct": 0.053968,
+    "later": 0.059059,
+    "left": 0.418579,
+    "strength": 0.019106
+   },
+   "imitation": {
+    "size": 0.069901,
+    "direct": 0.057704,
+    "later": 0.070558,
+    "alike": 0.075231,
+    "left": 0.275335,
+    "strength": 0.001519
+   }
+  },
+  {
+   "receiver": "P6",
+   "kHz": 250,
+   "moved_mm": 0.2,
+   "real": {
+    "size": 0.064486,
+    "direct": 0.050424,
+    "later": 0.065339,
+    "left": 0.441556,
+    "strength": 0.006351
+   },
+   "imitation": {
+    "size": 0.084249,
+    "direct": 0.061203,
+    "later": 0.08554,
+    "alike": 0.049883,
+    "left": 0.206787,
+    "strength": 0.001339
+   }
+  },
+  {
+   "receiver": "P6",
+   "kHz": 300,
+   "moved_mm": 0.2,
+   "real": {
+    "size": 0.067313,
+    "direct": 0.037092,
+    "later": 0.070126,
+    "left": 0.49571,
+    "strength": 0.013518
+   },
+   "imitation": {
+    "size": 0.085794,
+    "direct": 0.066918,
+    "later": 0.087663,
+    "alike": -0.018231,
+    "left": 0.240822,
+    "strength": 0.001429
+   }
+  },
+  {
+   "receiver": "P7",
+   "kHz": 100,
+   "moved_mm": 1.0,
+   "real": {
+    "size": 0.195141,
+    "direct": 0.247614,
+    "later": 0.147739,
+    "left": 0.416395,
+    "strength": 0.087422
+   },
+   "imitation": {
+    "size": 0.245421,
+    "direct": 0.279749,
+    "later": 0.214355,
+    "alike": 0.567909,
+    "left": 0.23302,
+    "strength": 0.009778
+   }
+  },
+  {
+   "receiver": "P7",
+   "kHz": 150,
+   "moved_mm": 1.0,
+   "real": {
+    "size": 0.253602,
+    "direct": 0.320449,
+    "later": 0.231348,
+    "left": 0.465621,
+    "strength": 0.076633
+   },
+   "imitation": {
+    "size": 0.318111,
+    "direct": 0.356917,
+    "later": 0.303762,
+    "alike": 0.451899,
+    "left": 0.313908,
+    "strength": 0.016285
+   }
+  },
+  {
+   "receiver": "P7",
+   "kHz": 200,
+   "moved_mm": 1.0,
+   "real": {
+    "size": 0.24831,
+    "direct": 0.365407,
+    "later": 0.228588,
+    "left": 0.382746,
+    "strength": 0.097128
+   },
+   "imitation": {
+    "size": 0.357244,
+    "direct": 0.431796,
+    "later": 0.344843,
+    "alike": 0.398786,
+    "left": 0.23523,
+    "strength": 0.030278
+   }
+  },
+  {
+   "receiver": "P7",
+   "kHz": 250,
+   "moved_mm": 1.0,
+   "real": {
+    "size": 0.27842,
+    "direct": 0.305418,
+    "later": 0.275901,
+    "left": 0.507059,
+    "strength": 0.114338
+   },
+   "imitation": {
+    "size": 0.390217,
+    "direct": 0.423096,
+    "later": 0.385941,
+    "alike": 0.307532,
+    "left": 0.226683,
+    "strength": 0.014404
+   }
+  },
+  {
+   "receiver": "P7",
+   "kHz": 300,
+   "moved_mm": 1.0,
+   "real": {
+    "size": 0.302074,
+    "direct": 0.169695,
+    "later": 0.317307,
+    "left": 0.560245,
+    "strength": 0.13968
+   },
+   "imitation": {
+    "size": 0.412554,
+    "direct": 0.473212,
+    "later": 0.400955,
+    "alike": 0.173169,
+    "left": 0.234362,
+    "strength": 0.015888
+   }
+  },
+  {
+   "receiver": "P8",
+   "kHz": 100,
+   "moved_mm": 0.1,
+   "real": {
+    "size": 0.038263,
+    "direct": 0.040086,
+    "later": 0.036752,
+    "left": 0.077501,
+    "strength": 0.00251
+   },
+   "imitation": {
+    "size": 0.030715,
+    "direct": 0.038702,
+    "later": 0.021794,
+    "alike": 0.64344,
+    "left": 0.222573,
+    "strength": 0.001231
+   }
+  },
+  {
+   "receiver": "P8",
+   "kHz": 150,
+   "moved_mm": 0.1,
+   "real": {
+    "size": 0.040419,
+    "direct": 0.047765,
+    "later": 0.039281,
+    "left": 0.135738,
+    "strength": 0.003905
+   },
+   "imitation": {
+    "size": 0.031307,
+    "direct": 0.047803,
+    "later": 0.027911,
+    "alike": 0.347802,
+    "left": 0.22185,
+    "strength": 0.001023
+   }
+  },
+  {
+   "receiver": "P8",
+   "kHz": 200,
+   "moved_mm": 0.1,
+   "real": {
+    "size": 0.040689,
+    "direct": 0.051218,
+    "later": 0.039674,
+    "left": 0.190283,
+    "strength": 0.006367
+   },
+   "imitation": {
+    "size": 0.038753,
+    "direct": 0.055241,
+    "later": 0.036938,
+    "alike": 0.149231,
+    "left": 0.277149,
+    "strength": 0.001179
+   }
+  },
+  {
+   "receiver": "P8",
+   "kHz": 250,
+   "moved_mm": 0.1,
+   "real": {
+    "size": 0.053167,
+    "direct": 0.048374,
+    "later": 0.054032,
+    "left": 0.261673,
+    "strength": 0.008077
+   },
+   "imitation": {
+    "size": 0.05041,
+    "direct": 0.058864,
+    "later": 0.048575,
+    "alike": 0.523674,
+    "left": 0.190279,
+    "strength": 0.0012
+   }
+  },
+  {
+   "receiver": "P8",
+   "kHz": 300,
+   "moved_mm": 0.1,
+   "real": {
+    "size": 0.05561,
+    "direct": 0.037888,
+    "later": 0.05825,
+    "left": 0.385706,
+    "strength": 0.010304
+   },
+   "imitation": {
+    "size": 0.055498,
+    "direct": 0.068814,
+    "later": 0.052614,
+    "alike": 0.471993,
+    "left": 0.223315,
+    "strength": 0.001292
+   }
+  }
+ ]
+}

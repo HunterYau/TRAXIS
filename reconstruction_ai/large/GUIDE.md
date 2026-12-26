@@ -1,5 +1,7 @@
 # Guide: training both AIs on 1,000-2,000 physics-simulated plates
 
+**The training runs on the Linux computer: commands, files and times are in [LINUX.md](LINUX.md).** This page explains how the program works, and how to use it on the Windows computer.
+
 Every command can be stopped with Ctrl+C and started again; it continues where it stopped. All sizes and switches are in [settings.json](settings.json).
 
 **Before you start**
@@ -13,6 +15,8 @@ $data = "E:\TRAXIS Project Outputs\two-ai-rehearsal\large\plates"
 ```
 
 - Every command begins with `& $py -B -m reconstruction_ai.large`.
+- The settings are for the RTX 5090. On this computer (8 GB GPU) add `--set training.batch=48 training.recordings_per_step=1200 training.plates_on_gpu=400` to every command, from the first one on.
+- Datasets without glue parts need `--no-glue` with `convert` and `--set glue.on=false` with every command.
 - A command that needs the GPU does not start while another heavy GPU job runs, and pauses with "PAUSED" when memory gets low. Start it again later.
 - `limits.gpu_hours` in `settings.json` is the total for all commands together. It is 14 now, and about 0.9 hours are counted. Everything below together needs about 12 hours more.
 
@@ -50,7 +54,8 @@ Models and labels go to `$data-work`, small result files to `reconstruction_ai/l
 ## Good to know
 
 **Convert**
-- The simulator's plate files hold only the defect part of the signal. The healthy signals come from two healthy runs (P1 and P2 sending); the square plate gives the other six senders. The default folders are `E:\TRAXIS Project Outputs\dsm-thin-maps\thin_P1` and `thin_P2`. **Keep these two folders.** Use `--healthy` for others.
+- The simulator's plate files hold only the defect part of the signal. The healthy signals come from the simulator's `healthy_response.npz` (`--healthy FILE`). Every plate file names the healthy file it was made with, and the program compares them. Without glue, the folders of the two healthy runs (P1 and P2 sending) also work.
+- A plate in the folder `train`, `validation` or `test` must have the same label.
 - Healthy signals get the same burst and the same band filter ("h5b") as the plate files. Older plates without this filter can't go into the same dataset.
 - Plates may have 1 to 8 senders. Missing recordings are marked as missing, never filled up.
 
@@ -72,6 +77,10 @@ Models and labels go to `$data-work`, small result files to `reconstruction_ai/l
 - **The trial and `compare-healthy`** never train on validation plates. All reconstruction checking plates check, and training plates at least 7 mm away from all others fill them up to about 25%.
 - Do not run `split` for the first time with only a handful of plates: parts are given once and stay.
 
+**Holes of the real test plates** (`split.real_test_plates`)
+- Training plates with a hole within 3 mm of (160, 180), (315, 325), (180, 172.5) or (307.5, 190) mm are left out of all training, for both AIs. Turned and mirrored copies count. `split` and `ready` report how many.
+- Validation and test plates near these places stay, and are counted.
+
 **Old datasets without labels**
 - They keep the old method, and every output says `OLD METHOD`. It divides by position only, and nothing keeps a distance of 7 mm. Everything below is about them.
 - Plates that share **any** defect position (within 2 mm, also when turned or mirrored) always go to the same part, whatever their number of defects and sizes. Chains count: a plate with two defects joins the plates at both positions.
@@ -87,6 +96,15 @@ Models and labels go to `$data-work`, small result files to `reconstruction_ai/l
 - Every training also reports how often a defect is drawn on 50 healthy scans. This does not decide what is kept.
 - The result is `frozen_settings.json`. To repeat a trial, use another `--folder`.
 
+**Glue under the PZTs** (`glue`)
+- All plates were simulated with 30 um. Each time a plate is shown in training, all 8 PZTs get new thicknesses between 10 and 60 um. The healthy scan gets 8 others, like a different plate. Method M2 of the glue tool, calculated on the GPU.
+- Validation and test plates and the healthy scans for false alarms have thicknesses that `split` chose once (`glue_fixed.json`).
+- Because glue changes the strength too, the random strength differences are smaller with glue: between two plates +-15% instead of +-20%, per frequency 1.5% instead of 3%, and 2% instead of 5% in every example. The rest stands for PZT, solder and cable. With `glue.on=false` the old values return.
+
+**PZTs beside their place** (`position_errors`)
+- `imitation` shifts finished recordings in time. For moves of 0.1-0.3 mm it changes the healthy signal by the right amount, but not in the right way (`rehearsal/REPORT.md`, Later work 9).
+- `exact` is the place for the simulator session's method: only the class `Exact` in `positions.py` has to be filled in. Then both plates get their own errors of up to 0.2 mm in x and y, and the holes' signal stays at the planned positions.
+
 **The groups**
 
 | | What changes |
@@ -94,7 +112,7 @@ Models and labels go to `$data-work`, small result files to `reconstruction_ai/l
 | **Always on** | Temperature (wave speeds up to 1.2% different), trigger up to 0.1 us for the whole scan, and a random shift of about 0.02 us for every single recording, separately in both scans. In all examples and checks. Sizes: `always_on` in `settings.json` |
 | **A** Overfitting | Dropout in the arrival-time lookup, stronger weight decay |
 | **B** Mixed arrivals | The lookup also reads S0 going there and A0 coming back, and the other way round |
-| **C** Real life | **All real plates share** (simulation against reality, the same in both scans): time stretch up to 3% with speeds that are up to 1% wrong, fading between half and double at 400 us, cable and scope. **Between two real plates:** PZT position +-0.2 mm in x and y, time stretch +-0.5%, strength +-20%, delay +-0.1 us, small frequency curves per PZT. Between two scans: 0.5% sensor drift. Without C everything is a quarter as large (`size_without_C`) |
+| **C** Real life | **All real plates share** (simulation against reality, the same in both scans): time stretch up to 3% with speeds that are up to 1% wrong, fading between half and double at 400 us, cable and scope. **Between two real plates:** PZT position +-0.2 mm in x and y, time stretch +-0.5%, strength +-15% (+-20% without glue), delay +-0.1 us, small frequency curves per PZT. Between two scans: 0.5% sensor drift. Without C everything is a quarter as large (`size_without_C`) |
 | **D** Robustness | 1-2 blocked sections of 10-40 us in 30% of the recordings, one PZT missing, one frequency missing and 1-2 broken recordings in 10% of the examples each |
 | **E** During training | Starts mostly normal and reaches full difficulty at 40% of the training; shows defect types it misses up to 3 times as often |
 

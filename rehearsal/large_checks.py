@@ -3,6 +3,7 @@
   python -B -m rehearsal.large_checks same_maps      main program against the rehearsal code
   python -B -m rehearsal.large_checks lineup         lining up: is the change found, and does the defect signal survive?
   python -B -m rehearsal.large_checks kept           defect signal kept with 1, 3, 10 and 35 recordings, with the effects of the training examples (artificial and physics-simulated plates)"""
+from functools import partial
 import json
 import sys
 
@@ -19,6 +20,8 @@ from .common import main
 from .feed import Feed, maps_for
 from .plates import WORLD, Plates
 from .recon import recording_order
+
+load_settings = partial(load_settings, **{'glue.on': False})          # these made-up and older plates have no glue parts
 
 SCALE = lambda: json.loads((RESULTS.parents[2]/'rehearsal/results/signal_scales.json').read_text())
 

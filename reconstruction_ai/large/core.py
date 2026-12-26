@@ -32,6 +32,7 @@ WHERE = {(int(a), int(b), KHZ[f]): i for i, (a, b, f) in enumerate(zip(TX, RX, F
 def load_settings(path=None, **changes):
     """settings.json. changes: 'training.steps': 100 and so on."""
     s = json.loads(Path(path or HERE/'settings.json').read_text(encoding='utf-8'))
+    if changes.get('glue.on', s['glue']['on']) is False: changes = {**s['glue']['if_off'], **changes}
     for k, v in changes.items():
         d = s; *way, last = k.split('.')
         for w in way: d = d[w]
@@ -59,6 +60,11 @@ def switched(settings, on):
     s = copy.deepcopy(settings); s['switches'] = {g: g in on for g in GROUPS}; return s
 
 
+def places(settings):
+    """All folders and files of the large dataset, from the one setting data_folder."""
+    d = Path(settings['data_folder']); return dict(plates=d/'TRAXIS-dataset', extras=d/'TRAXIS-extras', parts=d/'TRAXIS-extras/glue_parts', healthy=[d/'TRAXIS-dataset/shared/healthy_response.npz', d/'TRAXIS-dataset/healthy_response.npz', d/'TRAXIS-extras/healthy_response.npz'], work=d/'TRAXIS-ai', dataset=d/'TRAXIS-ai/plates')
+
+
 def frozen_file(folder): return Path(folder)/'frozen_settings.json'
 
 
@@ -67,7 +73,9 @@ class Guard(_Guard):
 
     def __init__(self, settings, task, ledger=None):
         if sys.platform == 'win32': k = ctypes.windll.kernel32; k.GetCurrentProcess.restype = ctypes.c_void_p; k.SetPriorityClass(ctypes.c_void_p(k.GetCurrentProcess()), 0x40)
-        l = dict(settings['limits']); l['gpu_seconds'] = l.pop('gpu_hours')*3600.; super().__init__(dict(limits=l), task, ledger=Path(ledger) if ledger else RESULTS/'gpu_ledger.jsonl')
+        l = dict(settings['limits']); big = l.pop('large_gpu', None)
+        if big and torch.cuda.is_available() and torch.cuda.get_device_properties(0).total_memory >= big['from_vram_gib']*2**30: l.update(big)
+        l['gpu_seconds'] = l.pop('gpu_hours')*3600.; super().__init__(dict(limits=l), task, ledger=Path(ledger) if ledger else RESULTS/'gpu_ledger.jsonl')
 
     def check(self, force=False):
         if self.device == 'cuda' and torch.cuda.memory_reserved() > 4.6*2**30: torch.cuda.empty_cache()                  # give unused, scattered memory back

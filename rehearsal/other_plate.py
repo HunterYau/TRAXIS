@@ -7,6 +7,7 @@
 
 The differences between the plates are those of settings.json, C: all_real_plates (shared, so they cancel), between_two_plates, stress_test. Position errors are imitated by time shifts of the direct wave, the
 echo and the later waves. Other thicknesses and metals are NOT included. The correction was tuned on the plates "pilot"; "unseen" are 27 other simulated plates, copied from the simulator's sample."""
+from functools import partial
 import json
 import math
 import sys
@@ -23,6 +24,8 @@ from reconstruction_ai.large.sensors import Sensors
 from reconstruction_ai.large.store import Pool, Store
 
 from .common import main
+
+load_settings = partial(load_settings, **{'glue.on': False})          # these made-up and older plates have no glue parts
 
 E = 'E:/TRAXIS Project Outputs/two-ai-rehearsal/large/'; MODELS = {'trained with groups A-E, 3000 steps': E+'stability/long_all.pt', 'rehearsal, about 25 minutes of training, without group C': E+'link-check/best_arrivals_new_format.pt'}
 NAMES = dict(position='position', stretch='time stretch', gain='strength', delay='delay', curve='frequency curves'); KEYS = (*NAMES, 'fade'); NO_BITS = {'C.all_real_plates.scope_bits': 0}; PERFECT = {**NO_BITS, 'every_example.noise': 0., 'every_example.sensor_drift_sd': 0., 'C.different_between_scans.sensor_drift': 0.}
@@ -45,7 +48,7 @@ class Scan:
             gen = torch.Generator(d0).manual_seed(seed_of('other plate', P.ids[i], draw)); x = fx.draw(P, w[:1], gen, torch.ones(1, dtype=torch.bool, device=d0), True, stress)
             for q in KEYS:
                 if q not in only: x['old'] = dict(x['old'], **{q: x['new'][q]})
-            x['slower'] = (1+x['new']['stretch'])*(1+x['warmer'])/(1+x['old']['stretch'])-1; got.append(fx.record(P.healthy(w, o), P.change(w, o)*defect, o, 0*o, x, gen))
+            x['slower'] = (1+x['new']['stretch'])*(1+x['warmer'])/(1+x['old']['stretch'])-1; H, D, before = P.signals(w[:1], 0*o, o, x); got.append(fx.record(H, D*defect, before, o, 0*o, x, gen))
         self.x = x; self.q = q = torch.tensor(np.random.default_rng(seed_of('other plate order', P.ids[i], draw)).permutation(280)[:c], device=d0); self.raw, self.base = (v[q] for v in got[0]); self.h, self.b = (v[q] for v in got[1]); self.D = got[2][0][q]-self.h; self.noise = self.raw-self.h-self.D; self.u = P.unit[self.fx.freq[q]][:, None]
         k = 1+x['old']['stretch'][:, None, None]; self.group, self.phase = P.group[i:i+1]/k, P.phase[i:i+1]/k; self.places = None; self.own = 0*q; self.se = Sensors(s, d0); self.one = torch.ones(1, c, dtype=torch.bool, device=d0); self.line_up = LineUp(s['lining_up'])
         if measured is not None: g = torch.Generator(d0).manual_seed(seed_of('ruler', P.ids[i], draw)); xy = torch.tensor(OPT.sensors, dtype=torch.float32, device=d0)[None]; self.places = [xy+x[z]['position']+measured*torch.randn(1, 8, 2, device=d0, generator=g) for z in ('new', 'old')]
@@ -106,7 +109,7 @@ def needed(which=''):
                 del net
         if which in ('', 'ideal', 'size'):
             Q = [pool(n, 99, lambda d: len(d) == 1) for n in ('first500-sample', 'pilot')]; o = torch.arange(280, device=d0); u = Q[0].unit[torch.tensor(FREQ, device=d0)][:, None]; each = [(P, i) for P in Q for i in range(len(P))]; w = lambda P, i: P.change(0*o+i, o)[:, :2000]/u
-            rows = [dict(hole=shape(P.defects[i][0]), place=[float(v) for v in P.defects[i][0][:2]], defect_against_healthy=float(w(P, i).norm()/(P.healthy(0*o+i, o)[:, :2000]/u).norm())) for P, i in each]; X = np.array([[1, math.log(r['hole'][0]), math.log(r['hole'][1])] for r in rows]); y = np.log([r['defect_against_healthy'] for r in rows]); th = np.linalg.lstsq(X, y, rcond=None)[0]; spread = float(np.std(y-X@th))
+            rows = [dict(hole=shape(P.defects[i][0]), place=[float(v) for v in P.defects[i][0][:2]], defect_against_healthy=float(w(P, i).norm()/(P.H[P.key[i]][:, :2000]/u).norm())) for P, i in each]; X = np.array([[1, math.log(r['hole'][0]), math.log(r['hole'][1])] for r in rows]); y = np.log([r['defect_against_healthy'] for r in rows]); th = np.linalg.lstsq(X, y, rcond=None)[0]; spread = float(np.std(y-X@th))
             out['size'] = dict(kind='PHYSICS-SIMULATED', plates=rows, trend='defect/healthy = exp(a) * diameter^b * depth^c, all single holes', numbers=th.tolist(), typical_factor_between_places=math.exp(spread), asked=[dict(hole=a, trend=float(np.exp(th@[1, math.log(a[0]), math.log(a[1])])), measured=[r['defect_against_healthy'] for r in rows if r['hole'] == a]) for a in ASKED]); print(json.dumps(out['size']['asked']), 'exponents', np.round(th, 2), 'factor between places', round(math.exp(spread), 2), flush=True)
         if which in ('', 'now'):
             out['now'] = dict(kind='PHYSICS-SIMULATED', recordings=35, rows=[])

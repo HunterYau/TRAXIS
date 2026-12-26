@@ -5,6 +5,7 @@
   python -B -m rehearsal.large_options speed        time and GPU memory per training step
   python -B -m rehearsal.large_options gaps         hidden sections (group D): do their edges leave a wrong signal after lining up?
   python -B -m rehearsal.large_options link         adaptive AI: do kept (cached) and normal maps match?"""
+from functools import partial
 import json
 import sys
 import time
@@ -21,6 +22,8 @@ from reconstruction_ai.large.store import Pool, Store
 from reconstruction_ai.model import build_model
 
 from .common import main
+
+load_settings = partial(load_settings, **{'glue.on': False})          # these made-up and older plates have no glue parts
 
 SETS = 'E:/TRAXIS Project Outputs/two-ai-rehearsal/large/test-datasets/'
 

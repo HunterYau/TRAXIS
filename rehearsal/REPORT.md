@@ -953,6 +953,59 @@ With random partners, two-hole plates link 1,654 of 1,810 training plates and al
 
 51 tests of the main program and 45 of the rehearsal pass. The 27 real sample files are refused, because they have no label. Copies with the plan's label added went through convert, check and split without a problem. **No real plate file with the simulator's own label exists on this computer, so none was tried.**
 
+## Later work 9: ready for the Linux computer, glue, real test plates
+
+Nothing was trained for real and no final test was opened. How to use it: `reconstruction_ai/large/LINUX.md`.
+
+### Linux
+
+- One setting for the data folder, one setup command, one check command (`ready`). The program has no Windows paths any more; a test watches this. Old experiment scripts in `rehearsal/` and `plate_recordings/config.json` still name Windows folders. The training does not use them.
+- **Tested on real Linux (Ubuntu, Python 3.12):** all files are valid, and the setup finds the GPU, picks the right PyTorch and stops cleanly when the data folder is missing. PyTorch and all packages exist for Linux. **Not tested:** the installation itself, and the program on an RTX 5090.
+- The whole chain (convert, check, split, speed, `more-plates` with stop and restart) ran here with 40 made-up plates.
+
+### Glue
+
+- Largest difference from the glue tool: **0.0000016** on two physics-simulated plates with six sets of thicknesses, all 280 recordings (limit 0.0001). `ready` repeats this on the Linux computer with its own plates.
+- Glue costs no measurable time: 0.286 s per step on the RTX 3060 Ti, the same as before.
+- Two PZTs with random glue differ by about 4% in strength when sending and 9% when receiving, and by 0.004 us in delay. So the random strength differences were made smaller, and the delays stayed.
+
+### Is the imitation of PZT position errors right?
+
+`rehearsal/moved_pzts.py`, `reconstruction_ai/large/results/moved_pzts.json`. Physics-simulated healthy plate, P1 sends, P2-P8 moved. The imitation got the same moves.
+
+| Moved by | Change of the signal, real | Imitation | Not explained by a shift, real | Imitation |
+|---|---|---|---|---|
+| 0.1 mm (2 PZTs) | 4.7% | 4.3% | 23% | 22% |
+| 0.2 mm (2 PZTs) | 5.7% | 7.0% | 51% | 25% |
+| 0.3 mm (1 PZT) | 10.9% | 10.0% | 27% | 26% |
+| 0.5 mm (1 PZT) | 10.7% | 17.9% | 41% | 25% |
+| 1.0 mm (1 PZT) | 25.8% | 35.0% | 47% | 25% |
+
+"Not explained by a shift": the part of the change that is left after the best strength and delay for every 20 us.
+
+- **Size: right for small moves** (0.1-0.3 mm: 6.7% real, 6.8% imitated), too large for 0.5 and 1 mm.
+- **Kind: partly wrong.** The imitated change looks like the real one only a little (likeness 0.27, where 1 is the same). The imitation cannot know the real directions of the echoes, and it hardly changes the strength.
+- **The correction does not repair real moves.** For 0.1-0.3 mm the difference is 6.7% before and 7.4% after the correction, so it gets slightly worse; with measured positions 7.0%. This is one sender without noise. The AI must live with this difference, or the PZTs must be placed more exactly.
+- The imitation was not changed. The simulator session's exact method for healthy signals will replace it; its place in the code is ready and tested with a stand-in.
+
+### Real test plates
+
+In the older plan of 510 plates, **no training plate** has a hole within 3 mm of your real holes, mirrored copies included. The nearest is 5.6 mm away; a second calculation agrees. Four test plates lie near them, and some have exactly the same hole positions. The number for the 2,114 plates comes from `ready` on the Linux computer, because that plan is not on this computer.
+
+### Mistakes found and fixed
+
+- With `--set` given twice, only the last one counted.
+- My first version of the glue code overwrote the settings of group D in the training examples. The old tests found it.
+
+### Problems in other branches (not changed)
+
+- `examples/dsm_glue_tool.py`, line 156 (`split-all`): `peak_wset` exists only on Windows. On Linux every plate would be listed as not done although its file was written. Suggestion: `getattr(m, 'peak_wset', m.rss)`.
+- `examples/dsm_dataset_plate.py`, line 161: `int(q['diameter'])` cuts 22.5 to 22.
+
+### Tests
+
+17 new tests, the 51 of the main program and the 45 of the rehearsal pass.
+
 ## Resources
 
 Tests 1 to 4:
@@ -1016,6 +1069,7 @@ Skipped, with no code written, so there is no command: a summary of the reconstr
 | `reconstruction_ai/large/` | Healthy scan of another plate or none, correction per PZT, warning, report per hole, comparison command | Later work 6 |
 | `reconstruction_ai/large/` | Two kinds of difference, stress test, x and y per PZT, measured positions, 14 GPU hours | Later work 7 |
 | `reconstruction_ai/large/` | New `labels.py`: the simulator's own split with an automatic check | Later work 8 |
+| `reconstruction_ai/large/` | Linux setup, check, `speed`, `more-plates`, glue (`glue.py`, `glue_tables/` copied from `research/glue-table`), place for exact PZT positions | Later work 9 |
 
 `adaptive_ai/` was not changed. The simulator's worktree was only read.
 

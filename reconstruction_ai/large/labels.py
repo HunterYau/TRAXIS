@@ -4,6 +4,8 @@
   validation  -> reconstruction_checking, adaptive_checking
   test        -> final_test
 
+Training plates with a hole close to a hole of the REAL test plates (split.real_test_plates) get no part at all, so no training ever sees them.
+
 Train and validation are divided by hole position. A two-hole plate links its two positions, so linked plates stay together. verify() runs at every split and whenever plates are used.
 Distances count turned and mirrored copies: all 8 copies of a position fold onto one point of one eighth of the plate, and the distance there is the distance to the nearest copy."""
 import numpy as np
@@ -44,13 +46,31 @@ def nearest(A, B):
     d, j = cKDTree(fold([q[:2] for _, q in b])).query(fold([q[:2] for _, q in a])); k = int(d.argmin()); return float(d[k]), A[a[k][0]]['id'], B[b[j[k]][0]]['id']
 
 
-def verify(plates, parts, shapes, within, same, apart):
-    """Stops if a label and its part disagree, a position is in two parts, a final-test shape is in another part, or a training hole is less than `apart` mm from a validation or test hole.
+def near_real(plates, real):
+    """Plates with a hole close to a hole of a real test plate, turned and mirrored copies included: {plate: number of the real hole, nearest first}. real: split.real_test_plates."""
+    H = holes(plates)
+    if not H or not real or not real['holes_mm']: return {}
+    d, j = cKDTree(fold(real['holes_mm'])).query(fold([q[:2] for _, q in H])); out = {}
+    for k in np.argsort(d, kind='stable'):
+        if d[k] <= real['keep_away_mm']+1e-6: out.setdefault(plates[H[k][0]]['id'], int(j[k]))
+    return out
+
+
+def report_real(plates, near, real):
+    P = [p for p in plates if p['id'] in near]; n = lambda s: sum(p['split'] == s for p in P); T = [p for p in P if p['split'] == 'train']; at = lambda v: ' and '.join(f'({x:g}, {y:g})' for x, y in v)
+    return dict(training_plates_left_out=len(T), with_one_hole=sum(len(p['defects']) == 1 for p in T), with_two_holes=sum(len(p['defects']) == 2 for p in T), by_real_hole={at([h]): sum(near[p['id']] == i for p in T) for i, h in enumerate(real['holes_mm'])}, within_mm=real['keep_away_mm'], validation_plates_near=n('validation'), test_plates_near=n('test'), plates=sorted(p['id'] for p in T))
+
+
+def verify(plates, parts, shapes, within, same, apart, real=None):
+    """Stops if a label and its part disagree, a position is in two parts, a final-test shape is in another part, a training hole is less than `apart` mm from a validation or test hole, or a
+    training plate has a hole near one of a real test plate (`real`).
     -> smallest distances"""
     from .store import has_new
     used = [p for p in plates if p['id'] in parts]; bad = []; labelled(used); some = lambda v: '; '.join(v[:3])+(f'; and {len(v)-3} more' if len(v) > 3 else '')
     if v := [f"{p['id']} is labelled {p['split']} but is in {parts[p['id']]}" for p in used if parts[p['id']] not in LABELS[p['split']]]: bad.append('label and part disagree: '+some(v))
     if v := [f"{p['id']} in {parts[p['id']]}" for p in used if parts[p['id']] != 'final_test' and has_new(p, shapes, within)]: bad.append('a hole shape kept for the final test is in another part: '+some(v))
+    close = near_real(used, real)
+    if v := [f"{p['id']} in {parts[p['id']]}" for p in used if p['split'] == 'train' and p['id'] in close]: bad.append('a training plate has a hole near a hole of a real test plate: '+some(v))
     H = holes(used); q = lambda k: used[H[k][0]]
     if H:
         if v := [f"{q(a)['id']} in {parts[q(a)['id']]} and {q(b)['id']} in {parts[q(b)['id']]}" for a, b in sorted(cKDTree(fold([d[:2] for _, d in H])).query_pairs(same+1e-6, p=np.inf)) if parts[q(a)['id']] != parts[q(b)['id']]]: bad.append('a hole position is in two parts: '+some(v))
