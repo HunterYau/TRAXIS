@@ -1,0 +1,239 @@
+{
+ "area_mm": {
+  "x": [
+   90.0,
+   115.0
+  ],
+  "y": [
+   55.0,
+   80.0
+  ],
+  "copies": 8
+ },
+ "plates_read": 508,
+ "accepted_training_plates": 14,
+ "refused_training_plates": 6,
+ "refused_share": 0.3,
+ "training_positions": 23,
+ "other_squares": {
+  "number": 19,
+  "accepted_median": 19.0,
+  "accepted_min": 5,
+  "accepted_max": 27,
+  "refused_share": 0.04481792717086835,
+  "training_positions_median": 13.0
+ },
+ "recesses_by_size": {
+  "20x0.75": 4,
+  "20x1.5": 2,
+  "20x2": 3,
+  "30x0.75": 1,
+  "30x1.5": 1,
+  "30x2": 0,
+  "40x0.75": 1,
+  "40x1.5": 1,
+  "40x2": 1
+ },
+ "mean_of_other_squares_by_size": {
+  "20x0.75": 1.9473684210526316,
+  "20x1.5": 1.9473684210526316,
+  "20x2": 1.5263157894736843,
+  "30x0.75": 2.1578947368421053,
+  "30x1.5": 2.1052631578947367,
+  "30x2": 2.210526315789474,
+  "40x0.75": 1.894736842105263,
+  "40x1.5": 2.210526315789474,
+  "40x2": 2.0526315789473686
+ },
+ "sizes_missing": [
+  "30x2"
+ ],
+ "sizes_rare": [
+  "30x0.75",
+  "30x1.5",
+  "40x1.5",
+  "40x2"
+ ],
+ "per_square": {
+  "x 65-90, y 55-80": {
+   "accepted": 2,
+   "refused": 0
+  },
+  "x 65-90, y 80-105": {
+   "accepted": 1,
+   "refused": 0
+  },
+  "x 90-115, y 30-55": {
+   "accepted": 1,
+   "refused": 0
+  },
+  "x 90-115, y 55-80": {
+   "accepted": 14,
+   "refused": 6
+  },
+  "x 90-115, y 80-105": {
+   "accepted": 7,
+   "refused": 2
+  },
+  "x 90-115, y 105-130": {
+   "accepted": 2,
+   "refused": 1
+  },
+  "x 115-140, y 30-55": {
+   "accepted": 3,
+   "refused": 0
+  },
+  "x 115-140, y 55-80": {
+   "accepted": 17,
+   "refused": 0
+  },
+  "x 115-140, y 80-105": {
+   "accepted": 17,
+   "refused": 6
+  },
+  "x 115-140, y 105-130": {
+   "accepted": 16,
+   "refused": 0
+  },
+  "x 140-165, y 30-55": {
+   "accepted": 2,
+   "refused": 0
+  },
+  "x 140-165, y 55-80": {
+   "accepted": 12,
+   "refused": 2
+  },
+  "x 140-165, y 80-105": {
+   "accepted": 15,
+   "refused": 3
+  },
+  "x 140-165, y 105-130": {
+   "accepted": 27,
+   "refused": 1
+  },
+  "x 140-165, y 130-155": {
+   "accepted": 16,
+   "refused": 0
+  },
+  "x 140-165, y 155-180": {
+   "accepted": 2,
+   "refused": 1
+  },
+  "x 165-190, y 30-55": {
+   "accepted": 1,
+   "refused": 0
+  },
+  "x 165-190, y 55-80": {
+   "accepted": 13,
+   "refused": 0
+  },
+  "x 165-190, y 80-105": {
+   "accepted": 21,
+   "refused": 0
+  },
+  "x 165-190, y 105-130": {
+   "accepted": 19,
+   "refused": 0
+  },
+  "x 165-190, y 130-155": {
+   "accepted": 21,
+   "refused": 1
+  },
+  "x 165-190, y 155-180": {
+   "accepted": 21,
+   "refused": 1
+  },
+  "x 165-190, y 180-205": {
+   "accepted": 2,
+   "refused": 1
+  },
+  "x 190-215, y 30-55": {
+   "accepted": 1,
+   "refused": 0
+  },
+  "x 190-215, y 55-80": {
+   "accepted": 6,
+   "refused": 0
+  },
+  "x 190-215, y 80-105": {
+   "accepted": 21,
+   "refused": 1
+  },
+  "x 190-215, y 105-130": {
+   "accepted": 25,
+   "refused": 0
+  },
+  "x 190-215, y 130-155": {
+   "accepted": 17,
+   "refused": 1
+  },
+  "x 190-215, y 155-180": {
+   "accepted": 17,
+   "refused": 0
+  },
+  "x 190-215, y 180-205": {
+   "accepted": 13,
+   "refused": 0
+  },
+  "x 190-215, y 205-230": {
+   "accepted": 3,
+   "refused": 0
+  },
+  "x 215-240, y 80-105": {
+   "accepted": 5,
+   "refused": 0
+  },
+  "x 215-240, y 105-130": {
+   "accepted": 25,
+   "refused": 0
+  },
+  "x 215-240, y 130-155": {
+   "accepted": 19,
+   "refused": 0
+  },
+  "x 215-240, y 155-180": {
+   "accepted": 22,
+   "refused": 0
+  },
+  "x 215-240, y 180-205": {
+   "accepted": 22,
+   "refused": 1
+  },
+  "x 215-240, y 205-230": {
+   "accepted": 13,
+   "refused": 0
+  },
+  "x 215-240, y 230-255": {
+   "accepted": 1,
+   "refused": 0
+  },
+  "x 240-265, y 80-105": {
+   "accepted": 2,
+   "refused": 0
+  },
+  "x 240-265, y 105-130": {
+   "accepted": 10,
+   "refused": 1
+  },
+  "x 240-265, y 130-155": {
+   "accepted": 10,
+   "refused": 0
+  },
+  "x 240-265, y 155-180": {
+   "accepted": 13,
+   "refused": 0
+  },
+  "x 240-265, y 180-205": {
+   "accepted": 9,
+   "refused": 1
+  },
+  "x 240-265, y 205-230": {
+   "accepted": 13,
+   "refused": 1
+  },
+  "x 240-265, y 230-255": {
+   "accepted": 14,
+   "refused": 0
+  }
+ }
+}

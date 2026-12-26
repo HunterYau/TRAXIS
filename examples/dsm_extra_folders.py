@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-from examples import dsm_data as dd, dsm_dataset_json as dj, dsm_store as st
+from examples import dsm_data as dd, dsm_dataset_json as dj, dsm_extra_area as area, dsm_store as st
 
 SP = ('train', 'validation', 'test'); COLS = ['plate', 'split', 'group', 'holes', 'x1_mm', 'y1_mm', 'width1_mm', 'depth1_mm', 'position1', 'x2_mm', 'y2_mm', 'width2_mm', 'depth2_mm', 'position2', 'file', 'sha256']
 README = """TRAXIS dataset: simulated plates with one or two flat round holes.
@@ -22,6 +22,11 @@ test/        ONLY for the final score. Do not train on it, do not choose setting
 
 index.csv lists every plate: split, group (510 = first run; A-D = extra plates), hole positions, widths and depths in mm, position number, file and SHA256.
 A hole position (with its 8 mirrored and rotated copies) occurs in one folder only. Refused plates are not in here.
+KNOWN WEAK SPOT: holes centred at x 90-115, y 55-80 mm and at the 7 mirrored and rotated copies of this square (near the corner sensors).
+{weak}
+More plates than elsewhere were refused there, because the calculation gave too much signal before the first possible arrival (more than 0.5 %). The cause is unknown.
+Name this when reporting results, and look at the errors in this area separately.
+
 shared/healthy_response.npz holds the signals of the plate without holes. The plate files hold the change against it (y).
 """
 
@@ -57,7 +62,7 @@ def main(old, target):
     for s in ('', '.json'):
         if not (T/f'shared/healthy_response.npz{s}').exists(): os.link(dd.DATA/f'shared/healthy_response.npz{s}', T/f'shared/healthy_response.npz{s}')
     with open(T/'index.csv.tmp', 'w', newline='', encoding='utf-8') as h: c = csv.writer(h); c.writerow(COLS); c.writerows(rows)
-    os.replace(T/'index.csv.tmp', T/'index.csv'); (T/'README.txt').write_text(README, encoding='utf-8')
+    os.replace(T/'index.csv.tmp', T/'index.csv'); a = area.main(old); o = a['other_squares']; (T/'README.txt').write_text(README.format(weak=f'{a["accepted_training_plates"]} accepted training plates have a hole there (other squares of 25 x 25 mm: {o["accepted_median"]:g} in the middle, {o["accepted_min"]} to {o["accepted_max"]}); {a["refused_share"]:.0%} of the training plates there were refused (elsewhere {o["refused_share"]:.0%}).\nHole sizes (width x depth, mm) missing there: {", ".join(a["sizes_missing"]) or "none"}; rare there: {", ".join(a["sizes_rare"]) or "none"}.'), encoding='utf-8')
     # check, from the folders themselves
     there = collections.Counter(p.stem for s in SP for p in (T/s).glob('*.npz')); listed = {r[0]: r for r in rows}
     if set(there) != set(listed): bad.append(f'folders and index differ: {sorted(set(there) ^ set(listed))[:10]}')
