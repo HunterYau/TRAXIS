@@ -147,13 +147,19 @@ def finished(plate, out):
     with np.load(q) as z: return str(z['plate_sha256']) == sha(plate)
 
 
+def peak_gb():
+    """Largest memory of this process so far; peak_wset exists on Windows only, ru_maxrss is in KiB on Linux."""
+    if sys.platform == 'win32': import psutil; return psutil.Process().memory_info().peak_wset/2**30
+    import resource; return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/2**20
+
+
 def one(job):
-    plate, f = job; t = time.time(); import psutil
+    plate, f = job; t = time.time()
     try:
         if finished(plate, f['out']): return dict(plate=plate.stem, ok=True, skipped=True)
         q = f['out']/f'{plate.stem}.parts.npz'
         if q.exists(): raise ValueError('parts of another version of this plate exist; move them away first')
-        _, e = parts(plate, f['fits'], f['walls'], f['out']); return dict(plate=plate.stem, ok=True, sum_error=e, seconds=round(time.time()-t, 1), peak_gb=round(psutil.Process().memory_info().peak_wset/2**30, 2))
+        _, e = parts(plate, f['fits'], f['walls'], f['out']); return dict(plate=plate.stem, ok=True, sum_error=e, seconds=round(time.time()-t, 1), peak_gb=round(peak_gb(), 2))
     except Exception as e: return dict(plate=plate.stem, ok=False, error=f'{type(e).__name__}: {e}'[:400])
 
 
