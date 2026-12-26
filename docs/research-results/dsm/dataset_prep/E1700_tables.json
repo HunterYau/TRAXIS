@@ -14,11 +14,34 @@
    "fallbacks": 9,
    "tail": 0.0005338835522610337,
    "C4": 0.0003766409948607029,
+   "C4_median": 1.9174911119255482e-08,
+   "C4_absolute": 4.616327683987369e-05,
    "C7": 0.0011634804365349878,
    "C8": 0.00021667773129541113,
    "ok": true,
-   "why": "C4 3.8e-04, more than 3 x 5.7e-05 of 20 x 2.0",
-   "installed": false
+   "why": "",
+   "installed": true,
+   "project_checks": {
+    "max_residual": {
+     "value": 8.832964026118315e-11,
+     "limit": 1e-09,
+     "passed": true
+    },
+    "C4": {
+     "value": 0.0003766409948607029,
+     "limit": 0.001,
+     "passed": true
+    },
+    "C7": {
+     "value": 0.0011634804365349878,
+     "limit": 0.01,
+     "passed": true
+    }
+   },
+   "old_rule": [
+    "C4 3.8e-04, more than 3 x 5.7e-05 of 20 x 2.0"
+   ],
+   "corrected_rule": "passed"
   },
   "35 x 1.4": {
    "size": [
@@ -33,11 +56,32 @@
    "fallbacks": 10,
    "tail": 0.0002326074436301246,
    "C4": 0.00013496494600356146,
+   "C4_median": 1.3560995594719342e-08,
+   "C4_absolute": 6.388267610729258e-07,
    "C7": 0.0011333200764967399,
    "C8": 0.0002645448169700883,
    "ok": true,
    "why": "",
-   "installed": true
+   "installed": true,
+   "project_checks": {
+    "max_residual": {
+     "value": 9.782541451944937e-11,
+     "limit": 1e-09,
+     "passed": true
+    },
+    "C4": {
+     "value": 0.00013496494600356146,
+     "limit": 0.001,
+     "passed": true
+    },
+    "C7": {
+     "value": 0.0011333200764967399,
+     "limit": 0.01,
+     "passed": true
+    }
+   },
+   "old_rule": "passed",
+   "corrected_rule": "passed"
   },
   "30 x 1.1": {
    "size": [
@@ -52,11 +96,32 @@
    "fallbacks": 10,
    "tail": 0.0001236246731252157,
    "C4": 0.000144219384993994,
+   "C4_median": 2.1762067623487927e-08,
+   "C4_absolute": 9.204713310095492e-07,
    "C7": 0.001006724459380792,
    "C8": 0.00021143568455135004,
    "ok": true,
    "why": "",
-   "installed": true
+   "installed": true,
+   "project_checks": {
+    "max_residual": {
+     "value": 7.06849035875791e-11,
+     "limit": 1e-09,
+     "passed": true
+    },
+    "C4": {
+     "value": 0.000144219384993994,
+     "limit": 0.001,
+     "passed": true
+    },
+    "C7": {
+     "value": 0.001006724459380792,
+     "limit": 0.01,
+     "passed": true
+    }
+   },
+   "old_rule": "passed",
+   "corrected_rule": "passed"
   },
   "20 x 1.1": {
    "size": [
@@ -71,11 +136,32 @@
    "fallbacks": 2,
    "tail": 0.00026327706672052984,
    "C4": 7.155528288053456e-05,
+   "C4_median": 2.0660264298033485e-08,
+   "C4_absolute": 2.933377387185584e-07,
    "C7": 0.0009815971874949814,
    "C8": 0.00016489879757844534,
    "ok": true,
    "why": "",
-   "installed": true
+   "installed": true,
+   "project_checks": {
+    "max_residual": {
+     "value": 9.176158683967554e-11,
+     "limit": 1e-09,
+     "passed": true
+    },
+    "C4": {
+     "value": 7.155528288053456e-05,
+     "limit": 0.001,
+     "passed": true
+    },
+    "C7": {
+     "value": 0.0009815971874949814,
+     "limit": 0.01,
+     "passed": true
+    }
+   },
+   "old_rule": "passed",
+   "corrected_rule": "passed"
   },
   "40 x 1.1": {
    "size": [
@@ -90,11 +176,34 @@
    "fallbacks": 7,
    "tail": 0.00024641830761611784,
    "C4": 0.0007404978202026096,
+   "C4_median": 2.196813504282167e-08,
+   "C4_absolute": 4.1043182252825805e-06,
    "C7": 0.0010137888175180592,
    "C8": 0.00023592647987843586,
    "ok": true,
-   "why": "C4 7.4e-04, more than 3 x 5.7e-05 of 20 x 2.0",
-   "installed": false
+   "why": "",
+   "installed": true,
+   "project_checks": {
+    "max_residual": {
+     "value": 7.811917770973927e-11,
+     "limit": 1e-09,
+     "passed": true
+    },
+    "C4": {
+     "value": 0.0007404978202026096,
+     "limit": 0.001,
+     "passed": true
+    },
+    "C7": {
+     "value": 0.0010137888175180592,
+     "limit": 0.01,
+     "passed": true
+    }
+   },
+   "old_rule": [
+    "C4 7.4e-04, more than 3 x 5.7e-05 of 20 x 2.0"
+   ],
+   "corrected_rule": "passed"
   },
   "22.5 x 1.75": {
    "size": [
@@ -109,11 +218,114 @@
    "fallbacks": 4,
    "tail": 0.00022251397453004743,
    "C4": 2.2625535067722054e-05,
+   "C4_median": 1.3173515951944928e-08,
+   "C4_absolute": 1.5360800599925266e-07,
    "C7": 0.0009586661731963748,
    "C8": 0.00024674632590794397,
    "ok": true,
    "why": "",
-   "installed": true
+   "installed": true,
+   "project_checks": {
+    "max_residual": {
+     "value": 7.811257008279105e-11,
+     "limit": 1e-09,
+     "passed": true
+    },
+    "C4": {
+     "value": 2.2625535067722054e-05,
+     "limit": 0.001,
+     "passed": true
+    },
+    "C7": {
+     "value": 0.0009586661731963748,
+     "limit": 0.01,
+     "passed": true
+    }
+   },
+   "old_rule": "passed",
+   "corrected_rule": "passed"
+  },
+  "37.5 x 1.75": {
+   "size": [
+    37.5,
+    1.75
+   ],
+   "build_min": 16.694959847132363,
+   "N": 29,
+   "orders": 33,
+   "n_freqs": 807,
+   "max_residual": 8.05625819403811e-11,
+   "fallbacks": 7,
+   "tail": 0.00016496831894030408,
+   "C4": 0.00021585697791831284,
+   "C4_median": 1.2852863007830573e-08,
+   "C4_absolute": 5.671179363011719e-07,
+   "C7": 0.0016942297518024137,
+   "C8": 0.0001798446684798241,
+   "ok": true,
+   "why": "",
+   "installed": true,
+   "project_checks": {
+    "max_residual": {
+     "value": 8.05625819403811e-11,
+     "limit": 1e-09,
+     "passed": true
+    },
+    "C4": {
+     "value": 0.00021585697791831284,
+     "limit": 0.001,
+     "passed": true
+    },
+    "C7": {
+     "value": 0.0016942297518024137,
+     "limit": 0.01,
+     "passed": true
+    }
+   },
+   "old_rule": [
+    "C4 2.2e-04, more than 3 x 5.7e-05 of 20 x 2.0"
+   ],
+   "corrected_rule": "passed"
+  },
+  "30 x 1.75": {
+   "size": [
+    30,
+    1.75
+   ],
+   "build_min": 14.116992640495301,
+   "N": 24,
+   "orders": 28,
+   "n_freqs": 807,
+   "max_residual": 9.476461669469991e-11,
+   "fallbacks": 7,
+   "tail": 0.00021473710518372805,
+   "C4": 5.495714133562344e-05,
+   "C4_median": 1.3278764064807728e-08,
+   "C4_absolute": 1.9617533145682666e-07,
+   "C7": 0.0017057258473739323,
+   "C8": 0.00022418174451999288,
+   "ok": true,
+   "why": "",
+   "installed": true,
+   "project_checks": {
+    "max_residual": {
+     "value": 9.476461669469991e-11,
+     "limit": 1e-09,
+     "passed": true
+    },
+    "C4": {
+     "value": 5.495714133562344e-05,
+     "limit": 0.001,
+     "passed": true
+    },
+    "C7": {
+     "value": 0.0017057258473739323,
+     "limit": 0.01,
+     "passed": true
+    }
+   },
+   "old_rule": "passed",
+   "corrected_rule": "passed"
   }
  },
  "proof": {
@@ -134,6 +346,8 @@
   "ok": true,
   "why": "",
   "largest_difference": 3.5103917267705103e-09,
-  "passed": true
+  "passed": true,
+  "C4_median": 1.8131091378936803e-08,
+  "C4_absolute": 2.327423187445111e-07
  }
 }
