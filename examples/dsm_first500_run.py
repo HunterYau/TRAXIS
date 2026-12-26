@@ -27,6 +27,9 @@ from examples import dsm_data as dd, dsm_dataset_json as dj, dsm_dataset_plate a
 LIMIT = .05; WORKERS = 8; START, STOP = ram.RESERVE_GB+.5, ram.RESERVE_GB+.3; DISK_GB = 10.
 OWN = ('dsm_data', 'dsm_first500', 'dsm_first500_kit', 'dsm_first500_run', 'dsm_dataset_run', 'dsm_dataset_json', 'dsm_ram')                   # plan and bookkeeping: do not touch the numbers
 
+_WHY = 'not possible with this method: the straight path between its recesses (97.5, 85.0) and (347.5, 82.5), reflected once at the plate edge y = 0, makes 33.8 degrees with that edge; the wall calculation needs at least 34.4 (3*DELTA in traxis/dsm_walls_fast.py: "straight path too oblique for the fixed contour")'
+NOT_POSSIBLE = {'F395': _WHY, 'F396': _WHY}                   # planned plates that are not made (user, 2026-12-25); all other walls of the plan pass this rule
+
 
 class Halt(RuntimeError): pass
 
@@ -63,7 +66,7 @@ class Run:
     def __init__(self, root=None, out=None, plates=None, limit=LIMIT, workers=WORKERS):
         """root: walls, fits, shared; out: plates, refused, run (other folder only for tests)."""
         root = root or dd.DATA; self.root, self.out = Path(root), Path(out or root); self.full = plates is None; self.workers = workers; self.cap = caps(workers); self.took = {}; self.dir = self.out/'run'; self.plan_file = dj.RES/'F500_plan.json'; P = json.loads(self.plan_file.read_text(encoding='utf-8'))['plates']
-        self.plates = [P[i] for i in np.random.default_rng(f5.SEED).permutation(len(P))] if plates is None else [p for n in plates for p in P if p['plate'] == n]; self.most = int(limit*len(self.plates)+1e-9); self.rec = self.dir/'records.jsonl'; self.last = 0.
+        self.plates = [P[i] for i in np.random.default_rng(f5.SEED).permutation(len(P))] if plates is None else [p for n in plates for p in P if p['plate'] == n]; self.most = int(limit*len(self.plates)+1e-9); self.skip = {p['plate']: NOT_POSSIBLE[p['plate']] for p in self.plates if p['plate'] in NOT_POSSIBLE}; self.rec = self.dir/'records.jsonl'; self.last = 0.
 
     def log(self, s):
         s = f'{time.strftime("%Y-%m-%d %H:%M:%S")} {s}'; print(s, flush=True)
@@ -130,7 +133,7 @@ class Run:
         """Walls, fits and plates still to do, a plate right after what it needs. {name: (kind, args, needs)}"""
         J = {}; L = dp.wall_limits(dp.pf.Material()); root = str(self.root)
         for p in self.plates:
-            if p['plate'] in R: continue
+            if p['plate'] in R or p['plate'] in self.skip: continue
             dp.check_plate(p['defects']); need = []; pts = [dr.pt(q) for q in p['defects']]
             for a in pts:
                 n = f'fit {a}'; need.append(n)
@@ -151,7 +154,9 @@ class Run:
         finally: awake(False); lock.unlink(missing_ok=True)
 
     def work(self):
-        self.fixed(); self.tidy(); R = self.done(); J = self.jobs(R); n = [sum(v[0] == k or v[0].startswith(k) for v in J.values()) for k in ('wall', 'fit', 'plate')]; self.log(f'{"continue" if R else "start"}: {len(R)} of {len(self.plates)} plates finished; to do: {n[0]} walls, {n[1]} fits, {n[2]} plates; up to {self.workers} workers')
+        self.fixed(); self.tidy(); R = self.done(); J = self.jobs(R)
+        if self.skip: st.dump(self.dir/'not_possible.json', self.skip); self.log(f'not possible with this method, not made: {", ".join(self.skip)} (reason in run/not_possible.json)')
+        n = [sum(v[0] == k or v[0].startswith(k) for v in J.values()) for k in ('wall', 'fit', 'plate')]; self.log(f'{"continue" if R else "start"}: {len(R)} of {len(self.plates)} plates finished; to do: {n[0]} walls, {n[1]} fits, {n[2]} plates; up to {self.workers} workers')
         ctx = mp.get_context('spawn'); run = []; low = ram.free_gb(); ended = 0; count = 0; total = len(J); why = self.stop_reason(R); t0 = time.time(); byname = {p['plate']: p for p in self.plates}; waited = 0.
         try:
             while J or run:
@@ -186,12 +191,13 @@ class Run:
         except KeyboardInterrupt: why = 'stopped by hand'
         finally:
             for x in run: x[0].kill(); x[0].join()
-        ok = sum(x['accepted'] for x in R.values()); s = dict(finished=len(R) == len(self.plates) and not why, stopped=why, plates=len(R), of=len(self.plates), accepted=ok, refused=len(R)-ok, hours=(time.time()-t0)/3600, lowest_free_gb=low, ended_for_memory=ended, time=time.strftime('%Y-%m-%d %H:%M:%S')); st.dump(self.dir/'last.json', s)
-        self.log(('FINISHED' if s['finished'] else f'STOPPED: {why}')+f'. {ok} accepted, {len(R)-ok} refused, {len(self.plates)-len(R)} not made; lowest free RAM {low:.2f} GB'+('' if s['finished'] else '. The same command continues.')); return s
+        ok = sum(x['accepted'] for x in R.values()); s = dict(finished=len(R)+len(self.skip) == len(self.plates) and not why, stopped=why, plates=len(R), of=len(self.plates), accepted=ok, refused=len(R)-ok, not_possible=sorted(self.skip), hours=(time.time()-t0)/3600, lowest_free_gb=low, ended_for_memory=ended, time=time.strftime('%Y-%m-%d %H:%M:%S')); st.dump(self.dir/'last.json', s)
+        self.log(('FINISHED' if s['finished'] else f'STOPPED: {why}')+f'. {ok} accepted, {len(R)-ok} refused, {len(self.skip)} not possible, {len(self.plates)-len(R)-len(self.skip)} not made; lowest free RAM {low:.2f} GB'+('' if s['finished'] else '. The same command continues.')); return s
 
     # ------------------------------------------------------------------------------------------------ looking only
     def status(self):
-        R = self.records(); k = sum(not r['accepted'] for r in R.values()); print(f'{len(R)} of {len(self.plates)} plates, {len(R)-k} accepted, {k} refused (stops above {self.most}); walls {len(list((self.root/"walls").glob("*.npz.json")))}, fits {len(list((self.root/"fits").glob("*.npy.json")))}; free RAM {ram.free_gb():.1f} GB')
+        R = self.records(); k = sum(not r['accepted'] for r in R.values()); print(f'{len(R)} of {len(self.plates)} plates, {len(R)-k} accepted, {k} refused (stops above {self.most}), {len(self.skip)} not possible; walls {len(list((self.root/"walls").glob("*.npz.json")))}, fits {len(list((self.root/"fits").glob("*.npy.json")))}; free RAM {ram.free_gb():.1f} GB')
+        for n, w in self.skip.items(): print(' not possible', n, w)
         for r in R.values():
             if not r['accepted']: print(' refused', r['plate'], r['defects'], r['problems'])
         if (self.dir/'run.log').exists(): print(*(self.dir/'run.log').read_text(encoding='utf-8').splitlines()[-3:], sep='\n')
