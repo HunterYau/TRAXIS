@@ -45,6 +45,14 @@ def judge(r, ref):
     b = [f'{k} {r[k]:.1e} above {v:g}' for k, v in dict(max_residual=1e-9, C4=min(1e-3, IN_USE), C7=1e-2, C4_absolute=1e-4).items() if not r[k] <= v]; return b+[f'{k} {r[k]:.1e}, more than {WORSE:g} x {ref[k]:.1e} of 20 x 2.0' for k in ('C4_median', 'C7', 'C8') if not r[k] <= WORSE*ref[k]]
 
 
+def judge_old(r, ref):
+    """The first version of 'clearly worse', for the report only: C4, C7 and C8 within 3 x those of 20 x 2.0."""
+    b = [f'{k} {r[k]:.1e} above {v:g}' for k, v in dict(max_residual=1e-9, C4=1e-3, C7=1e-2).items() if not r[k] <= v]; return b+[f'{k} {r[k]:.1e}, more than 3 x {ref[k]:.1e} of 20 x 2.0' for k in ('C4', 'C7', 'C8') if not r[k] <= 3*max(ref[k], 1e-6)]
+
+
+def project(r): return {k: dict(value=r[k], limit=v, passed=bool(r[k] <= v)) for k, v in dict(max_residual=1e-9, C4=1e-3, C7=1e-2).items()}
+
+
 def main(workers=16):
     LOG.mkdir(parents=True, exist_ok=True); S = json.loads(OUT.read_text()) if OUT.exists() else dict(started=time.time(), tables={}); say = lambda s: print(time.strftime('%H:%M:%S'), s, flush=True); save = lambda: OUT.write_text(json.dumps(S, indent=1)); save()
     if not S.get('proof', {}).get('passed'):
@@ -56,11 +64,16 @@ def main(workers=16):
     if 'C4_median' not in S['proof']: S['proof'].update(c4('D20_d2', *PROOF)); save()
     for D, d in dp.NEW_SIZES:
         n = f'{D:g} x {d:g}'
-        if S['tables'].get(n, {}).get('installed'): continue
+        if 'corrected_rule' in S['tables'].get(n, {}): continue                                          # every table is judged by the same rule, also those installed before it was corrected
         if (D, d) in dp.RESERVED: raise SystemExit('reserved')
         if time.time()-S['started'] > HOURS*3600 and n not in S['tables']: say(f'{n}: not started, {HOURS:g} hours are over'); S['tables'][n] = dict(installed=False, why='not started: 7 hours over'); save(); continue
         first = S['tables'].get(n, {}).get('build_min'); r = one(D, d, workers); r['build_min'] = max(first or 0., r['build_min']); bad = judge(r, S['proof']) if r['ok'] else [r['why']]; r['installed'] = False
-        if not bad:
+        if r['ok']: r.update(project_checks=project(r), old_rule=judge_old(r, S['proof']) or 'passed', corrected_rule=bad or 'passed')
+        there = dp.table_path(D, d)
+        if there.exists() and bad:                                                                     # installed under the old rule, fails the corrected one: moved aside, not deleted
+            (LOG/'not_used').mkdir(exist_ok=True); there.rename(LOG/'not_used'/there.name)
+        if there.exists(): r['installed'] = True
+        elif not bad:
             c, s = call(f'D{D:g}_d{d:g}_install', '-m', 'examples.dsm_table_build', 'install', D, d); r['installed'] = c == 0 and dp.table_path(D, d).exists(); bad = [] if r['installed'] else ['install failed']
         r['why'] = '; '.join(bad); S['tables'][n] = r; save(); say(f'{n}: {"INSTALLED" if r["installed"] else "NOT USED: "+r["why"]} {r}')
     say('step 1 done'); return 0
