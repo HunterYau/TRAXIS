@@ -1,0 +1,1126 @@
+{
+ "plan": "simulator commit edf456c, docs/research-results/dsm/dataset_prep/F500_plan.json",
+ "wanted_shares": {
+  "reconstruction_training": 0.7,
+  "reconstruction_checking": 0.07,
+  "adaptive_training": 0.13,
+  "adaptive_checking": 0.04,
+  "final_test": 0.06,
+  "same_place_mm": 2.0,
+  "apart_mm": 7.0,
+  "most_left_out": 0.0
+ },
+ "results": {
+  "the simulator's plan of 510": {
+   "method": "labels: the simulator's own split (train, validation, test)",
+   "count": {
+    "reconstruction_training": {
+     "plates": 351,
+     "positions": 171,
+     "by_number_of_defects": {
+      "1": 211,
+      "2": 140
+     },
+     "holes_by_shape": {
+      "20x0.75": 54,
+      "20x1.5": 54,
+      "20x2": 54,
+      "30x0.75": 55,
+      "30x1.5": 56,
+      "30x2": 54,
+      "40x0.75": 55,
+      "40x1.5": 55,
+      "40x2": 54
+     }
+    },
+    "reconstruction_checking": {
+     "plates": 25,
+     "positions": 12,
+     "by_number_of_defects": {
+      "1": 15,
+      "2": 10
+     },
+     "holes_by_shape": {
+      "20x0.75": 5,
+      "20x1.5": 4,
+      "20x2": 4,
+      "30x0.75": 4,
+      "30x1.5": 3,
+      "30x2": 3,
+      "40x0.75": 4,
+      "40x1.5": 4,
+      "40x2": 4
+     }
+    },
+    "adaptive_training": {
+     "plates": 59,
+     "positions": 39,
+     "by_number_of_defects": {
+      "1": 39,
+      "2": 20
+     },
+     "holes_by_shape": {
+      "20x0.75": 9,
+      "20x1.5": 9,
+      "20x2": 10,
+      "30x0.75": 8,
+      "30x1.5": 8,
+      "30x2": 10,
+      "40x0.75": 8,
+      "40x1.5": 8,
+      "40x2": 9
+     }
+    },
+    "adaptive_checking": {
+     "plates": 15,
+     "positions": 8,
+     "by_number_of_defects": {
+      "1": 9,
+      "2": 6
+     },
+     "holes_by_shape": {
+      "20x0.75": 2,
+      "20x1.5": 2,
+      "20x2": 2,
+      "30x0.75": 3,
+      "30x1.5": 3,
+      "30x2": 2,
+      "40x0.75": 2,
+      "40x1.5": 2,
+      "40x2": 3
+     }
+    },
+    "final_test": {
+     "plates": 60,
+     "positions": 30,
+     "by_number_of_defects": {
+      "1": 36,
+      "2": 24
+     },
+     "holes_by_shape": {
+      "20x0.75": 9,
+      "20x1.5": 9,
+      "20x2": 10,
+      "30x0.75": 9,
+      "30x1.5": 9,
+      "30x2": 10,
+      "40x0.75": 9,
+      "40x1.5": 9,
+      "40x2": 10
+     }
+    }
+   },
+   "smallest_distances_mm": {
+    "train - validation": 7.071,
+    "train - test": 7.071,
+    "validation - test": 16.008,
+    "reconstruction_training - adaptive_training": 2.5,
+    "reconstruction_checking - adaptive_checking": 17.678
+   },
+   "linked": {
+    "train": {
+     "plates": 410,
+     "linked_groups": 130,
+     "largest_group_plates": 6,
+     "largest_group_positions": 2
+    },
+    "validation": {
+     "plates": 40,
+     "linked_groups": 12,
+     "largest_group_plates": 5,
+     "largest_group_positions": 2
+    },
+    "test": {
+     "plates": 60,
+     "linked_groups": 18,
+     "largest_group_plates": 5,
+     "largest_group_positions": 2
+    }
+   },
+   "uneven": [
+    "adaptive_training: 20 plates with 2 holes (even would be 25)"
+   ],
+   "left_out": 0,
+   "not_used_because_of_problems": 0,
+   "shapes_only_in_the_final_test": [
+    [
+     25.0,
+     1.0
+    ],
+    [
+     25.0,
+     1.75
+    ],
+    [
+     35.0,
+     1.0
+    ],
+    [
+     35.0,
+     1.75
+    ]
+   ],
+   "trial": {
+    "training": 284,
+    "checking": 92,
+    "smallest_distance_mm": 7.071068
+   }
+  },
+  "MADE UP, 2,210 plates, fixed partners": {
+   "method": "labels: the simulator's own split (train, validation, test)",
+   "count": {
+    "reconstruction_training": {
+     "plates": 1528,
+     "positions": 328,
+     "by_number_of_defects": {
+      "1": 1054,
+      "2": 474
+     },
+     "holes_by_shape": {
+      "20x0.75": 171,
+      "20x1.5": 160,
+      "20x2": 169,
+      "22.5x0.75": 82,
+      "22.5x1.5": 80,
+      "22.5x2": 84,
+      "30x0.75": 153,
+      "30x1.5": 175,
+      "30x2": 175,
+      "37.5x0.75": 93,
+      "37.5x1.5": 92,
+      "37.5x2": 84,
+      "40x0.75": 161,
+      "40x1.5": 162,
+      "40x2": 161
+     }
+    },
+    "reconstruction_checking": {
+     "plates": 105,
+     "positions": 12,
+     "by_number_of_defects": {
+      "1": 72,
+      "2": 33
+     },
+     "holes_by_shape": {
+      "20x0.75": 10,
+      "20x1.5": 10,
+      "20x2": 8,
+      "22.5x0.75": 9,
+      "22.5x1.5": 10,
+      "22.5x2": 6,
+      "30x0.75": 13,
+      "30x1.5": 9,
+      "30x2": 16,
+      "37.5x0.75": 7,
+      "37.5x1.5": 7,
+      "37.5x2": 9,
+      "40x0.75": 9,
+      "40x1.5": 6,
+      "40x2": 9
+     }
+    },
+    "adaptive_training": {
+     "plates": 282,
+     "positions": 82,
+     "by_number_of_defects": {
+      "1": 196,
+      "2": 86
+     },
+     "holes_by_shape": {
+      "20x0.75": 29,
+      "20x1.5": 32,
+      "20x2": 30,
+      "22.5x0.75": 11,
+      "22.5x1.5": 13,
+      "22.5x2": 15,
+      "30x0.75": 25,
+      "30x1.5": 30,
+      "30x2": 35,
+      "37.5x0.75": 21,
+      "37.5x1.5": 16,
+      "37.5x2": 16,
+      "40x0.75": 32,
+      "40x1.5": 34,
+      "40x2": 29
+     }
+    },
+    "adaptive_checking": {
+     "plates": 55,
+     "positions": 8,
+     "by_number_of_defects": {
+      "1": 32,
+      "2": 23
+     },
+     "holes_by_shape": {
+      "20x0.75": 6,
+      "20x1.5": 6,
+      "20x2": 8,
+      "22.5x0.75": 2,
+      "22.5x1.5": 4,
+      "22.5x2": 4,
+      "30x0.75": 2,
+      "30x1.5": 6,
+      "30x2": 6,
+      "37.5x0.75": 2,
+      "37.5x1.5": 3,
+      "37.5x2": 4,
+      "40x0.75": 9,
+      "40x1.5": 8,
+      "40x2": 8
+     }
+    },
+    "final_test": {
+     "plates": 240,
+     "positions": 30,
+     "by_number_of_defects": {
+      "1": 156,
+      "2": 84
+     },
+     "holes_by_shape": {
+      "20x0.75": 21,
+      "20x1.5": 21,
+      "20x2": 24,
+      "22.5x0.75": 11,
+      "22.5x1.5": 15,
+      "22.5x2": 19,
+      "25x1": 15,
+      "25x1.75": 13,
+      "30x0.75": 21,
+      "30x1.5": 16,
+      "30x2": 27,
+      "35x1": 13,
+      "35x1.75": 8,
+      "37.5x0.75": 13,
+      "37.5x1.5": 16,
+      "37.5x2": 7,
+      "40x0.75": 21,
+      "40x1.5": 19,
+      "40x2": 24
+     }
+    }
+   },
+   "smallest_distances_mm": {
+    "train - validation": 7.071,
+    "train - test": 7.071,
+    "validation - test": 16.008,
+    "reconstruction_training - adaptive_training": 2.5,
+    "reconstruction_checking - adaptive_checking": 17.678
+   },
+   "linked": {
+    "train": {
+     "plates": 1810,
+     "linked_groups": 154,
+     "largest_group_plates": 122,
+     "largest_group_positions": 24
+    },
+    "validation": {
+     "plates": 160,
+     "linked_groups": 2,
+     "largest_group_plates": 105,
+     "largest_group_positions": 12
+    },
+    "test": {
+     "plates": 240,
+     "linked_groups": 7,
+     "largest_group_plates": 74,
+     "largest_group_positions": 10
+    }
+   },
+   "uneven": [
+    "reconstruction_checking: 13 holes of 30x0.75 mm (even would be 10), 6 holes of 40x1.5 mm (even would be 9)",
+    "adaptive_checking: 32 plates with 1 hole (even would be 38), 23 plates with 2 holes (even would be 20), 8 holes of 20x2 mm (even would be 6), 2 holes of 30x0.75 mm (even would be 5), 9 holes of 40x0.75 mm (even would be 7), 8 holes of 40x1.5 mm (even would be 5)"
+   ],
+   "left_out": 0,
+   "not_used_because_of_problems": 0,
+   "shapes_only_in_the_final_test": [
+    [
+     25.0,
+     1.0
+    ],
+    [
+     25.0,
+     1.75
+    ],
+    [
+     35.0,
+     1.0
+    ],
+    [
+     35.0,
+     1.75
+    ]
+   ],
+   "trial": {
+    "training": 1526,
+    "checking": 107,
+    "smallest_distance_mm": 7.071068
+   }
+  },
+  "MADE UP, 2,210 plates, random partners": {
+   "method": "labels: the simulator's own split (train, validation, test)",
+   "count": {
+    "reconstruction_training": {
+     "plates": 1654,
+     "positions": 359,
+     "by_number_of_defects": {
+      "1": 1110,
+      "2": 544
+     },
+     "holes_by_shape": {
+      "20x0.75": 189,
+      "20x1.5": 177,
+      "20x2": 177,
+      "22.5x0.75": 82,
+      "22.5x1.5": 94,
+      "22.5x2": 80,
+      "30x0.75": 177,
+      "30x1.5": 172,
+      "30x2": 200,
+      "37.5x0.75": 103,
+      "37.5x1.5": 104,
+      "37.5x2": 102,
+      "40x0.75": 194,
+      "40x1.5": 172,
+      "40x2": 175
+     }
+    },
+    "reconstruction_checking": {
+     "plates": 160,
+     "positions": 20,
+     "by_number_of_defects": {
+      "1": 104,
+      "2": 56
+     },
+     "holes_by_shape": {
+      "20x0.75": 21,
+      "20x1.5": 13,
+      "20x2": 17,
+      "22.5x0.75": 10,
+      "22.5x1.5": 10,
+      "22.5x2": 7,
+      "30x0.75": 19,
+      "30x1.5": 18,
+      "30x2": 14,
+      "37.5x0.75": 12,
+      "37.5x1.5": 10,
+      "37.5x2": 7,
+      "40x0.75": 19,
+      "40x1.5": 16,
+      "40x2": 23
+     }
+    },
+    "adaptive_training": {
+     "plates": 156,
+     "positions": 51,
+     "by_number_of_defects": {
+      "1": 140,
+      "2": 16
+     },
+     "holes_by_shape": {
+      "20x0.75": 24,
+      "20x1.5": 19,
+      "20x2": 10,
+      "22.5x0.75": 5,
+      "22.5x1.5": 9,
+      "22.5x2": 5,
+      "30x0.75": 17,
+      "30x1.5": 18,
+      "30x2": 16,
+      "37.5x0.75": 6,
+      "37.5x1.5": 4,
+      "37.5x2": 4,
+      "40x0.75": 9,
+      "40x1.5": 8,
+      "40x2": 18
+     }
+    },
+    "adaptive_checking": {
+     "plates": 0,
+     "positions": 0,
+     "by_number_of_defects": {
+      "1": 0,
+      "2": 0
+     },
+     "holes_by_shape": {}
+    },
+    "final_test": {
+     "plates": 240,
+     "positions": 30,
+     "by_number_of_defects": {
+      "1": 156,
+      "2": 84
+     },
+     "holes_by_shape": {
+      "20x0.75": 17,
+      "20x1.5": 20,
+      "20x2": 23,
+      "22.5x0.75": 7,
+      "22.5x1.5": 16,
+      "22.5x2": 15,
+      "25x1": 19,
+      "25x1.75": 16,
+      "30x0.75": 24,
+      "30x1.5": 25,
+      "30x2": 23,
+      "35x1": 7,
+      "35x1.75": 17,
+      "37.5x0.75": 7,
+      "37.5x1.5": 12,
+      "37.5x2": 9,
+      "40x0.75": 24,
+      "40x1.5": 20,
+      "40x2": 23
+     }
+    }
+   },
+   "smallest_distances_mm": {
+    "train - validation": 7.071,
+    "train - test": 7.071,
+    "validation - test": 16.008,
+    "reconstruction_training - adaptive_training": 2.5,
+    "reconstruction_checking - adaptive_checking": null
+   },
+   "linked": {
+    "train": {
+     "plates": 1810,
+     "linked_groups": 41,
+     "largest_group_plates": 1654,
+     "largest_group_positions": 359
+    },
+    "validation": {
+     "plates": 160,
+     "linked_groups": 1,
+     "largest_group_plates": 160,
+     "largest_group_positions": 20
+    },
+    "test": {
+     "plates": 240,
+     "linked_groups": 1,
+     "largest_group_plates": 240,
+     "largest_group_positions": 30
+    }
+   },
+   "uneven": [
+    "reconstruction_training: 544 plates with 2 holes (even would be 472)",
+    "adaptive_training: 156 plates, wanted 283",
+    "adaptive_training: 140 plates with 1 hole (even would be 108), 16 plates with 2 holes (even would be 48), 24 holes of 20x0.75 mm (even would be 18), 10 holes of 20x2 mm (even would be 16), 5 holes of 22.5x0.75 mm (even would be 7), 5 holes of 22.5x2 mm (even would be 7), 6 holes of 37.5x0.75 mm (even would be 9), 4 holes of 37.5x1.5 mm (even would be 9), 4 holes of 37.5x2 mm (even would be 9), 9 holes of 40x0.75 mm (even would be 17), 8 holes of 40x1.5 mm (even would be 16)",
+    "reconstruction_checking: 160 plates, wanted 102",
+    "adaptive_checking: 0 plates, wanted 58",
+    "train: two-hole plates link 1654 of 1810 plates into one group, so adaptive_training gets too few. Leaving out 8 plates would break it up: split.most_left_out=0.01",
+    "validation: two-hole plates link 160 of 160 plates into one group, so adaptive_checking gets too few. Leaving out 15 plates would break it up: split.most_left_out=0.1"
+   ],
+   "left_out": 0,
+   "not_used_because_of_problems": 0,
+   "shapes_only_in_the_final_test": [
+    [
+     25.0,
+     1.0
+    ],
+    [
+     25.0,
+     1.75
+    ],
+    [
+     35.0,
+     1.0
+    ],
+    [
+     35.0,
+     1.75
+    ]
+   ],
+   "trial": {
+    "training": 1654,
+    "checking": 160,
+    "smallest_distance_mm": 7.071068
+   }
+  },
+  "MADE UP, 2,210 plates, random partners, at most 10% left out": {
+   "method": "labels: the simulator's own split (train, validation, test)",
+   "count": {
+    "reconstruction_training": {
+     "plates": 1552,
+     "positions": 342,
+     "by_number_of_defects": {
+      "1": 1054,
+      "2": 498
+     },
+     "holes_by_shape": {
+      "20x0.75": 175,
+      "20x1.5": 170,
+      "20x2": 166,
+      "22.5x0.75": 77,
+      "22.5x1.5": 87,
+      "22.5x2": 76,
+      "30x0.75": 162,
+      "30x1.5": 161,
+      "30x2": 185,
+      "37.5x0.75": 95,
+      "37.5x1.5": 98,
+      "37.5x2": 97,
+      "40x0.75": 178,
+      "40x1.5": 157,
+      "40x2": 166
+     }
+    },
+    "reconstruction_checking": {
+     "plates": 82,
+     "positions": 11,
+     "by_number_of_defects": {
+      "1": 54,
+      "2": 28
+     },
+     "holes_by_shape": {
+      "20x0.75": 12,
+      "20x1.5": 6,
+      "20x2": 10,
+      "22.5x0.75": 5,
+      "22.5x1.5": 6,
+      "22.5x2": 3,
+      "30x0.75": 10,
+      "30x1.5": 8,
+      "30x2": 10,
+      "37.5x0.75": 7,
+      "37.5x1.5": 6,
+      "37.5x2": 1,
+      "40x0.75": 9,
+      "40x1.5": 8,
+      "40x2": 9
+     }
+    },
+    "adaptive_training": {
+     "plates": 250,
+     "positions": 68,
+     "by_number_of_defects": {
+      "1": 196,
+      "2": 54
+     },
+     "holes_by_shape": {
+      "20x0.75": 36,
+      "20x1.5": 25,
+      "20x2": 20,
+      "22.5x0.75": 10,
+      "22.5x1.5": 16,
+      "22.5x2": 8,
+      "30x0.75": 30,
+      "30x1.5": 28,
+      "30x2": 31,
+      "37.5x0.75": 13,
+      "37.5x1.5": 10,
+      "37.5x2": 9,
+      "40x0.75": 22,
+      "40x1.5": 21,
+      "40x2": 25
+     }
+    },
+    "adaptive_checking": {
+     "plates": 63,
+     "positions": 9,
+     "by_number_of_defects": {
+      "1": 50,
+      "2": 13
+     },
+     "holes_by_shape": {
+      "20x0.75": 6,
+      "20x1.5": 3,
+      "20x2": 5,
+      "22.5x0.75": 3,
+      "22.5x1.5": 3,
+      "22.5x2": 3,
+      "30x0.75": 7,
+      "30x1.5": 9,
+      "30x2": 4,
+      "37.5x0.75": 3,
+      "37.5x1.5": 2,
+      "37.5x2": 4,
+      "40x0.75": 6,
+      "40x1.5": 6,
+      "40x2": 12
+     }
+    },
+    "final_test": {
+     "plates": 240,
+     "positions": 30,
+     "by_number_of_defects": {
+      "1": 156,
+      "2": 84
+     },
+     "holes_by_shape": {
+      "20x0.75": 17,
+      "20x1.5": 20,
+      "20x2": 23,
+      "22.5x0.75": 7,
+      "22.5x1.5": 16,
+      "22.5x2": 15,
+      "25x1": 19,
+      "25x1.75": 16,
+      "30x0.75": 24,
+      "30x1.5": 25,
+      "30x2": 23,
+      "35x1": 7,
+      "35x1.75": 17,
+      "37.5x0.75": 7,
+      "37.5x1.5": 12,
+      "37.5x2": 9,
+      "40x0.75": 24,
+      "40x1.5": 20,
+      "40x2": 23
+     }
+    }
+   },
+   "smallest_distances_mm": {
+    "train - validation": 7.071,
+    "train - test": 7.071,
+    "validation - test": 16.008,
+    "reconstruction_training - adaptive_training": 2.5,
+    "reconstruction_checking - adaptive_checking": 17.678
+   },
+   "linked": {
+    "train": {
+     "plates": 1810,
+     "linked_groups": 41,
+     "largest_group_plates": 1654,
+     "largest_group_positions": 359
+    },
+    "validation": {
+     "plates": 160,
+     "linked_groups": 1,
+     "largest_group_plates": 160,
+     "largest_group_positions": 20
+    },
+    "test": {
+     "plates": 240,
+     "linked_groups": 1,
+     "largest_group_plates": 240,
+     "largest_group_positions": 30
+    }
+   },
+   "uneven": [
+    "adaptive_training: 250 plates, wanted 282",
+    "adaptive_training: 196 plates with 1 hole (even would be 173), 54 plates with 2 holes (even would be 77), 8 holes of 22.5x2 mm (even would be 12), 10 holes of 37.5x1.5 mm (even would be 15), 9 holes of 37.5x2 mm (even would be 15)",
+    "reconstruction_checking: 82 plates, wanted 92",
+    "reconstruction_checking: 28 plates with 2 holes (even would be 23)",
+    "adaptive_checking: 63 plates, wanted 53",
+    "adaptive_checking: 50 plates with 1 hole (even would be 45), 13 plates with 2 holes (even would be 18), 4 holes of 30x2 mm (even would be 6), 12 holes of 40x2 mm (even would be 9)",
+    "23 plates link positions of two different parts and are left out"
+   ],
+   "left_out": 23,
+   "not_used_because_of_problems": 0,
+   "shapes_only_in_the_final_test": [
+    [
+     25.0,
+     1.0
+    ],
+    [
+     25.0,
+     1.75
+    ],
+    [
+     35.0,
+     1.0
+    ],
+    [
+     35.0,
+     1.75
+    ]
+   ],
+   "trial": {
+    "training": 1547,
+    "checking": 87,
+    "smallest_distance_mm": 7.071068
+   }
+  },
+  "MADE UP, fixed partners, 510 first and the rest later": {
+   "method": "labels: the simulator's own split (train, validation, test)",
+   "count": {
+    "reconstruction_training": {
+     "plates": 1492,
+     "positions": 331,
+     "by_number_of_defects": {
+      "1": 1054,
+      "2": 438
+     },
+     "holes_by_shape": {
+      "20x0.75": 163,
+      "20x1.5": 159,
+      "20x2": 168,
+      "22.5x0.75": 74,
+      "22.5x1.5": 71,
+      "22.5x2": 79,
+      "30x0.75": 145,
+      "30x1.5": 170,
+      "30x2": 169,
+      "37.5x0.75": 90,
+      "37.5x1.5": 87,
+      "37.5x2": 81,
+      "40x0.75": 155,
+      "40x1.5": 161,
+      "40x2": 158
+     }
+    },
+    "reconstruction_checking": {
+     "plates": 92,
+     "positions": 12,
+     "by_number_of_defects": {
+      "1": 63,
+      "2": 29
+     },
+     "holes_by_shape": {
+      "20x0.75": 10,
+      "20x1.5": 9,
+      "20x2": 7,
+      "22.5x0.75": 5,
+      "22.5x1.5": 10,
+      "22.5x2": 6,
+      "30x0.75": 9,
+      "30x1.5": 8,
+      "30x2": 14,
+      "37.5x0.75": 8,
+      "37.5x1.5": 4,
+      "37.5x2": 7,
+      "40x0.75": 8,
+      "40x1.5": 7,
+      "40x2": 9
+     }
+    },
+    "adaptive_training": {
+     "plates": 261,
+     "positions": 79,
+     "by_number_of_defects": {
+      "1": 196,
+      "2": 65
+     },
+     "holes_by_shape": {
+      "20x0.75": 27,
+      "20x1.5": 27,
+      "20x2": 28,
+      "22.5x0.75": 11,
+      "22.5x1.5": 13,
+      "22.5x2": 13,
+      "30x0.75": 27,
+      "30x1.5": 25,
+      "30x2": 29,
+      "37.5x0.75": 19,
+      "37.5x1.5": 13,
+      "37.5x2": 13,
+      "40x0.75": 27,
+      "40x1.5": 28,
+      "40x2": 26
+     }
+    },
+    "adaptive_checking": {
+     "plates": 53,
+     "positions": 8,
+     "by_number_of_defects": {
+      "1": 41,
+      "2": 12
+     },
+     "holes_by_shape": {
+      "20x0.75": 5,
+      "20x1.5": 5,
+      "20x2": 4,
+      "22.5x0.75": 4,
+      "22.5x1.5": 3,
+      "22.5x2": 4,
+      "30x0.75": 6,
+      "30x1.5": 6,
+      "30x2": 5,
+      "37.5x1.5": 3,
+      "37.5x2": 4,
+      "40x0.75": 6,
+      "40x1.5": 5,
+      "40x2": 5
+     }
+    },
+    "final_test": {
+     "plates": 240,
+     "positions": 30,
+     "by_number_of_defects": {
+      "1": 156,
+      "2": 84
+     },
+     "holes_by_shape": {
+      "20x0.75": 21,
+      "20x1.5": 21,
+      "20x2": 24,
+      "22.5x0.75": 11,
+      "22.5x1.5": 15,
+      "22.5x2": 19,
+      "25x1": 15,
+      "25x1.75": 13,
+      "30x0.75": 21,
+      "30x1.5": 16,
+      "30x2": 27,
+      "35x1": 13,
+      "35x1.75": 8,
+      "37.5x0.75": 13,
+      "37.5x1.5": 16,
+      "37.5x2": 7,
+      "40x0.75": 21,
+      "40x1.5": 19,
+      "40x2": 24
+     }
+    }
+   },
+   "smallest_distances_mm": {
+    "train - validation": 7.071,
+    "train - test": 7.071,
+    "validation - test": 16.008,
+    "reconstruction_training - adaptive_training": 2.5,
+    "reconstruction_checking - adaptive_checking": 17.678
+   },
+   "linked": {
+    "train": {
+     "plates": 1810,
+     "linked_groups": 154,
+     "largest_group_plates": 122,
+     "largest_group_positions": 24
+    },
+    "validation": {
+     "plates": 160,
+     "linked_groups": 2,
+     "largest_group_plates": 105,
+     "largest_group_positions": 12
+    },
+    "test": {
+     "plates": 240,
+     "linked_groups": 7,
+     "largest_group_plates": 74,
+     "largest_group_positions": 10
+    }
+   },
+   "uneven": [
+    "adaptive_training: 65 plates with 2 holes (even would be 79)",
+    "reconstruction_checking: 29 plates with 2 holes (even would be 26), 8 holes of 37.5x0.75 mm (even would be 5)",
+    "adaptive_checking: 12 plates with 2 holes (even would be 15), 0 holes of 37.5x0.75 mm (even would be 3)",
+    "72 plates link positions of two different parts and are left out"
+   ],
+   "left_out": 72,
+   "not_used_because_of_problems": 0,
+   "shapes_only_in_the_final_test": [
+    [
+     25.0,
+     1.0
+    ],
+    [
+     25.0,
+     1.75
+    ],
+    [
+     35.0,
+     1.0
+    ],
+    [
+     35.0,
+     1.75
+    ]
+   ],
+   "trial": {
+    "training": 1482,
+    "checking": 102,
+    "smallest_distance_mm": 7.071068
+   }
+  },
+  "MADE UP, random partners, 510 first and the rest later": {
+   "method": "labels: the simulator's own split (train, validation, test)",
+   "count": {
+    "reconstruction_training": {
+     "plates": 1471,
+     "positions": 339,
+     "by_number_of_defects": {
+      "1": 1039,
+      "2": 432
+     },
+     "holes_by_shape": {
+      "20x0.75": 174,
+      "20x1.5": 167,
+      "20x2": 146,
+      "22.5x0.75": 68,
+      "22.5x1.5": 79,
+      "22.5x2": 70,
+      "30x0.75": 161,
+      "30x1.5": 154,
+      "30x2": 159,
+      "37.5x0.75": 85,
+      "37.5x1.5": 87,
+      "37.5x2": 80,
+      "40x0.75": 164,
+      "40x1.5": 148,
+      "40x2": 161
+     }
+    },
+    "reconstruction_checking": {
+     "plates": 86,
+     "positions": 12,
+     "by_number_of_defects": {
+      "1": 65,
+      "2": 21
+     },
+     "holes_by_shape": {
+      "20x0.75": 11,
+      "20x1.5": 5,
+      "20x2": 6,
+      "22.5x0.75": 6,
+      "22.5x1.5": 5,
+      "22.5x2": 3,
+      "30x0.75": 7,
+      "30x1.5": 11,
+      "30x2": 8,
+      "37.5x0.75": 4,
+      "37.5x1.5": 6,
+      "37.5x2": 4,
+      "40x0.75": 10,
+      "40x1.5": 9,
+      "40x2": 12
+     }
+    },
+    "adaptive_training": {
+     "plates": 268,
+     "positions": 71,
+     "by_number_of_defects": {
+      "1": 211,
+      "2": 57
+     },
+     "holes_by_shape": {
+      "20x0.75": 27,
+      "20x1.5": 20,
+      "20x2": 31,
+      "22.5x0.75": 14,
+      "22.5x1.5": 16,
+      "22.5x2": 8,
+      "30x0.75": 20,
+      "30x1.5": 27,
+      "30x2": 49,
+      "37.5x0.75": 16,
+      "37.5x1.5": 11,
+      "37.5x2": 12,
+      "40x0.75": 26,
+      "40x1.5": 24,
+      "40x2": 24
+     }
+    },
+    "adaptive_checking": {
+     "plates": 50,
+     "positions": 8,
+     "by_number_of_defects": {
+      "1": 39,
+      "2": 11
+     },
+     "holes_by_shape": {
+      "20x0.75": 5,
+      "20x1.5": 3,
+      "20x2": 9,
+      "22.5x0.75": 2,
+      "22.5x1.5": 1,
+      "22.5x2": 3,
+      "30x0.75": 8,
+      "30x1.5": 6,
+      "30x2": 3,
+      "37.5x0.75": 4,
+      "37.5x1.5": 3,
+      "37.5x2": 2,
+      "40x0.75": 3,
+      "40x1.5": 4,
+      "40x2": 5
+     }
+    },
+    "final_test": {
+     "plates": 240,
+     "positions": 30,
+     "by_number_of_defects": {
+      "1": 156,
+      "2": 84
+     },
+     "holes_by_shape": {
+      "20x0.75": 17,
+      "20x1.5": 20,
+      "20x2": 23,
+      "22.5x0.75": 7,
+      "22.5x1.5": 16,
+      "22.5x2": 15,
+      "25x1": 19,
+      "25x1.75": 16,
+      "30x0.75": 24,
+      "30x1.5": 25,
+      "30x2": 23,
+      "35x1": 7,
+      "35x1.75": 17,
+      "37.5x0.75": 7,
+      "37.5x1.5": 12,
+      "37.5x2": 9,
+      "40x0.75": 24,
+      "40x1.5": 20,
+      "40x2": 23
+     }
+    }
+   },
+   "smallest_distances_mm": {
+    "train - validation": 7.071,
+    "train - test": 7.071,
+    "validation - test": 16.008,
+    "reconstruction_training - adaptive_training": 2.5,
+    "reconstruction_checking - adaptive_checking": 17.678
+   },
+   "linked": {
+    "train": {
+     "plates": 1810,
+     "linked_groups": 41,
+     "largest_group_plates": 1654,
+     "largest_group_positions": 359
+    },
+    "validation": {
+     "plates": 160,
+     "linked_groups": 1,
+     "largest_group_plates": 160,
+     "largest_group_positions": 20
+    },
+    "test": {
+     "plates": 240,
+     "linked_groups": 1,
+     "largest_group_plates": 240,
+     "largest_group_positions": 30
+    }
+   },
+   "uneven": [
+    "adaptive_training: 57 plates with 2 holes (even would be 77), 20 holes of 20x1.5 mm (even would be 29), 8 holes of 22.5x2 mm (even would be 12), 49 holes of 30x2 mm (even would be 33)",
+    "reconstruction_checking: 6 holes of 20x2 mm (even would be 10)",
+    "adaptive_checking: 9 holes of 20x2 mm (even would be 5), 8 holes of 30x0.75 mm (even would be 5)",
+    "95 plates link positions of two different parts and are left out"
+   ],
+   "left_out": 95,
+   "not_used_because_of_problems": 0,
+   "shapes_only_in_the_final_test": [
+    [
+     25.0,
+     1.0
+    ],
+    [
+     25.0,
+     1.75
+    ],
+    [
+     35.0,
+     1.0
+    ],
+    [
+     35.0,
+     1.75
+    ]
+   ],
+   "trial": {
+    "training": 1468,
+    "checking": 89,
+    "smallest_distance_mm": 7.071068
+   }
+  }
+ },
+ "mistakes": {
+  "a training hole 5 mm from the mirrored copy of a test hole": "WRONG SPLIT, stopped. a training hole is only 5.00 mm from a test hole (at least 7 mm, mirrored copies included): wrong and F441",
+  "a training hole 6.9 mm from a validation hole": "WRONG SPLIT, stopped. a training hole is only 6.90 mm from a validation hole (at least 7 mm, mirrored copies included): wrong and F401",
+  "a test hole at the turned position of a training hole": "WRONG SPLIT, stopped. a hole position is in two parts: F001 in adaptive_training and wrong in final_test | a training hole is only 0.00 mm from a test hole (at least 7 mm, mirrored copies included): F001 and wrong",
+  "the second hole of a training plate is at a test position": "WRONG SPLIT, stopped. a hole position is in two parts: F441 in final_test and wrong in adaptive_training | a training hole is only 0.00 mm from a test hole (at least 7 mm, mirrored copies included): wrong and F441",
+  "a 25x1.0 hole in a training plate": "WRONG SPLIT, stopped. a hole shape kept for the final test is in another part: F001 in reconstruction_training",
+  "a plate without a label": "1 of 510 plates have no split label, for example F008: labelled and unlabelled plates can not share a dataset",
+  "an unknown label": "F008: unknown split label 'holdout', expected one of train, validation, test"
+ }
+}

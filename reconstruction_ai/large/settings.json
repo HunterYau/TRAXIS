@@ -33,8 +33,8 @@
               "senders": {"all": 0.4, "few": 0.2, "P1": 0.2, "P1P2": 0.2}, "turned_plates": true, "check_every": 1500, "checking_plates": 60, "plates_on_gpu": 400, "new_plates_per_step": 2, "seed": 0},
  "trial": {"steps": 6000, "checking_share": 0.25, "small_mm": 22, "shallow_mm": 1.0, "clearly_worse": 0.02, "useful": 0.005},
  "healthy_comparison": {"what": "three short trainings: healthy scan of another plate with correction, no healthy scan, same plate (best case)", "steps": 6000, "on": "C", "fewest_plates": 100, "seconds_per_step": {"other plate": 0.286, "none": 0.209, "same plate": 0.219}, "checking_minutes": 5},
- "split": {"reconstruction_training": 0.70, "reconstruction_checking": 0.07, "adaptive_training": 0.13, "adaptive_checking": 0.04, "final_test": 0.06, "same_place_mm": 2.0,
-           "new_shapes": {"what": "defect shapes (diameter + depth in mm) that only the final test sees. count: how many the program picks, 0 = off; shapes: or name them, for example [[20, 1.5], [40, 2.0]]", "count": 0, "shapes": [], "within_mm": [1.0, 0.1]}},
+ "split": {"reconstruction_training": 0.70, "reconstruction_checking": 0.07, "adaptive_training": 0.13, "adaptive_checking": 0.04, "final_test": 0.06, "same_place_mm": 2.0, "apart_mm": 7.0, "most_left_out": 0.0,
+           "new_shapes": {"what": "defect shapes (diameter + depth in mm) that only the final test sees. count: how many the program picks, 0 = off; shapes: or name them, for example [[20, 1.5], [40, 2.0]]", "count": 0, "shapes": [[25, 1.0], [25, 1.75], [35, 1.0], [35, 1.75]], "within_mm": [1.0, 0.1]}},
  "healthy_scans": {"what": "scans of the simulated healthy plate, for false alarms", "checking": 50, "final_test": 50},
  "adaptive": {"passes": 8, "noise_versions": 4, "hidden_healthy_scan": 0.1, "measurements": 30, "tested_random": 32, "tested_promising": 16, "line_up_again_until": 8,
               "rule": {"look_mm": 250.0, "focus": 4.0, "novelty": 16.0, "novelty_power": 2.0}, "strengths": [0, 0.3, 0.5, 1]}

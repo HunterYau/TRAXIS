@@ -33,7 +33,7 @@ def pool(name, n, want=lambda d: len(d) > 0):
     S = Store(E+'test-datasets/'+name); q = [i for i, p in enumerate(S.plates) if len(p['options']) == 280 and want(p['defects'])][:n]; return Pool(S, q, len(q)) if q else []
 
 
-def shape(d): return round(d[2]), round(float(d[3]), 2)
+def shape(d): return round(float(d[2]), 1), round(float(d[3]), 2)
 
 
 class Scan:

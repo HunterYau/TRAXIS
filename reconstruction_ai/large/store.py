@@ -6,20 +6,24 @@ A dataset is one folder on E:
   change/ID.npy     defect part of every existing recording [n, N], half precision (rounding error below 0.1% of the signal, measured for every plate)
   plates.jsonl      one line per finished plate, so converting can stop and continue
   check.json, split.json
-Plates may have 1 to 8 senders. Nothing is filled up: a missing recording is marked as missing. The simulator's files are only read."""
+Plates may have 1 to 8 senders. Nothing is filled up: a missing recording is marked as missing. The simulator's files are only read.
+Plates of the simulator bring their own split label (train, validation, test), see labels.py. Only old datasets without labels are divided by position alone."""
 import hashlib
 import itertools
 import json
 from pathlib import Path
+import sys
 import time
 
 import numpy as np
 import torch
 
 from .core import DT, FREQ, KHZ, OPT, PARTS, PLATE, RX, T, THICK, TX, WHERE, frozen_file, read_json, save_json, seed_of
+from . import labels
 from .examples import SYM, truth_maps
 from .score import is_new
 
+TOLD = set()                # old datasets this program has already warned about
 LONG = 2100                 # samples kept when the simulation is long enough: 20 us more than the AI uses, so faster waves don't leave a silent end
 
 
@@ -42,7 +46,7 @@ def from_entry(w): return {k: [[w['modes'][m][str(q*1000)][f'{k}_m_s'] for q in 
 
 class Store:
     def __init__(self, folder):
-        self.folder = Path(folder); f = self.folder/'dataset.json'; self.info = read_json(f) if f.exists() else None; self.plates = [json.loads(l) for l in (self.folder/'plates.jsonl').read_text().splitlines()] if (self.folder/'plates.jsonl').exists() else []; self.at = {p['id']: i for i, p in enumerate(self.plates)}
+        self.folder = Path(folder); f = self.folder/'dataset.json'; self.info = read_json(f) if f.exists() else None; self.plates = [json.loads(l) for l in (self.folder/'plates.jsonl').read_text().splitlines()] if (self.folder/'plates.jsonl').exists() else []; self.at = {p['id']: i for i, p in enumerate(self.plates)}; self.fine = None
 
     def __len__(self): return len(self.plates)
 
@@ -60,6 +64,8 @@ class Store:
         """defects [[x, y, diameter, depth] mm], options [n], change [n, N] volts."""
         n = self.info['samples']; o = np.asarray(options, int); d = np.asarray(defects, float).reshape(-1, 4)
         if name in self.at: raise ValueError(f'{name} is in the dataset already')
+        if facts.get('split') not in (None, *labels.LABELS): raise ValueError(f"{name}: unknown split label {facts['split']!r}")
+        if self.plates and bool(facts.get('split')) != bool(self.plates[0].get('split')): raise ValueError(f'{name}: plates with and without a split label can not share a dataset')
         if change.shape != (len(o), n) or not np.isfinite(change).all() or len(set(o.tolist())) != len(o): raise ValueError(f'{name}: signals incomplete or not {n} samples long')
         if ((d[:, :2] < 0) | (d[:, :2] > PLATE)).any() or (d[:, 2] <= 0).any() or (d[:, 3] <= 0).any() or (d[:, 3] >= THICK).any(): raise ValueError(f'{name}: impossible defect')
         x = change/np.array(self.info['unit_v'])[FREQ[o]][:, None]; h = x.astype(np.float16); loss = float(np.sqrt(((h-x)**2).sum()/max((x**2).sum(), 1e-30))) if len(d) else 0.; file = 'change/'+''.join(c if c.isalnum() or c in '-_.' else '_' for c in name)+'.npy'
@@ -79,11 +85,22 @@ class Store:
 
     def split(self): return read_json(self.folder/'split.json')['parts'] if (self.folder/'split.json').exists() else {}
 
+    def verify(self):
+        """Checks the saved split against the simulator's labels, once per split and program. Stops if anything is wrong. Old datasets without labels only get a warning."""
+        f = self.folder/'split.json'; now = (len(self), f.stat().st_mtime_ns if f.exists() else 0)
+        if self.fine == now or not f.exists(): return
+        if labels.labelled(self.plates):
+            z = read_json(f)
+            if not str(z.get('method', '')).startswith('labels'): raise SystemExit(f"{f} does not follow the simulator's split labels: delete it and split again")
+            labels.verify(self.plates, z['parts'], *self.new_shapes(), z['same_place_mm'], z['apart_mm'])
+        elif str(self.folder) not in TOLD: TOLD.add(str(self.folder)); print(f'{self.folder.name}: {labels.OLD}', file=sys.stderr, flush=True)
+        self.fine = now
+
     def part(self, name, final=False):
         """Numbers of the plates of one part. The final test opens only for the final test itself, after everything is frozen."""
         if name not in PARTS: raise ValueError(f'unknown part {name}')
         if name == 'final_test' and not final: raise PermissionError('the final test plates stay closed until the final test')
-        s = self.split(); out = [i for i, p in enumerate(self.plates) if s.get(p['id']) == name]; shapes, within = self.new_shapes()
+        self.verify(); s = self.split(); out = [i for i, p in enumerate(self.plates) if s.get(p['id']) == name]; shapes, within = self.new_shapes()
         if name != 'final_test' and any(has_new(self.plates[i], shapes, within) for i in out): raise ValueError(f'{name} holds a defect shape that only the final test may see')
         return out
 
@@ -137,10 +154,22 @@ def healthy_from_runs(folders, samples):
     return out, hashes
 
 
+def split_labels(files):
+    """Every plate file must say train, validation or test."""
+    none = []
+    for f in files:
+        with np.load(f, allow_pickle=False) as z: v = json.loads(str(z['meta'])).get('split')
+        if v not in labels.LABELS: none.append(f'{f.name} ({v!r})')
+    if none: raise SystemExit(f"{len(none)} of {len(files)} plate files have no valid split label (train, validation or test) in their meta data, for example {', '.join(none[:3])}. Nothing was converted")
+
+
 def convert_plates(folder, source, healthy, tag, label='PHYSICS-SIMULATED'):
-    """The simulator's plate files (one .npz per plate: defect part of all signals) -> dataset. healthy: folders of the healthy P1 and P2 runs. Finished plates are skipped."""
+    """The simulator's plate files (one .npz per plate: defect part of all signals) -> dataset. healthy: folders of the healthy P1 and P2 runs. Finished plates are skipped.
+    Stops before anything is written if a plate has no split label."""
     S = Store(folder); files = sorted(Path(source).glob('*.npz')); done = skipped = 0; t0 = time.time(); problems = []
     if not files: raise SystemExit(f'no .npz files in {source}')
+    if S.plates and not labels.labelled(S.plates): raise SystemExit(f'{folder} holds plates without split labels (converted before 2026-12-25). Convert into a new folder')
+    split_labels(files)
     H, hashes = healthy_from_runs(healthy, LONG); key = hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()[:12]
     if S.info is None: S.create(label, LONG, 'h5b', np.sqrt(np.nanmean((H[:, :T]**2).reshape(56, 5, T), (0, 2))), source='TRAXIS dataset plates')
     if S.info['filter'] != 'h5b' or S.info['samples'] != LONG: raise SystemExit('this dataset holds signals with another filter or length; use another folder')
@@ -154,7 +183,7 @@ def convert_plates(folder, source, healthy, tag, label='PHYSICS-SIMULATED'):
             with np.load(f, allow_pickle=False) as z: y, t, a, b, hz, m = z['y'], z['t'], z['transmitter'], z['receiver'], z['burst_hz'], json.loads(str(z['meta']))
             if m['units'] != 'mm' or list(m['plate_mm']) != [PLATE, PLATE, THICK] or 'defect minus healthy voltage' not in m['signal'] or 'h5b' not in m['signal']: raise ValueError('unknown units, plate or signal type')
             q = [int(np.flatnonzero(np.isclose(hz, k*1e3))[0]) for k in KHZ]; o = np.array([WHERE[int(i[1:])-1, int(j[1:])-1, k] for i, j in zip(a, b) for k in KHZ]); x = resample(y[:, q].reshape(-1, y.shape[2]).astype(float), t, LONG)
-            S.add(name, [[d['x'], d['y'], d['diameter'], d['depth']] for d in m['defects']], o, x, key, speeds, source_sha256=sha(f), simulator_commit=m['commit'], accuracy=m['accuracy']); done += 1
+            S.add(name, [[d['x'], d['y'], d['diameter'], d['depth']] for d in m['defects']], o, x, key, speeds, split=m['split'], source_sha256=sha(f), simulator_commit=m['commit'], accuracy=m['accuracy']); done += 1
         except (ValueError, KeyError, IndexError) as e: problems.append(f'{f.name}: {type(e).__name__}: {e}')
     return dict(converted=done, already_there=skipped, problems=problems, plates=len(S), seconds=round(time.time()-t0, 1), other_frequencies='100-300 kHz in steps of 50 are used; 270 and 285 kHz stay in the simulator\'s files')
 
@@ -201,7 +230,7 @@ def check(folder, settings, fast=False):
         if bad: problems[p['id']] = bad
         if note: notes[p['id']] = note
     size = lambda k: {str(a): int(b) for a, b in zip(*np.unique([len(p[k]) for p in S.plates], return_counts=True))}; D = np.array([q for p in S.plates for q in p['defects']]).reshape(-1, 4)
-    out = dict(plates=len(S), fine=len(S)-len(problems), problems=problems, notes=notes, senders_per_plate=size('senders'), defects_per_plate=size('defects'), diameters_mm=sorted({round(v, 1) for v in D[:, 2]})[:12], depths_mm=sorted({round(v, 2) for v in D[:, 3]})[:12], largest_rounding_error=max((p['rounding'] for p in S.plates), default=0.), forward_against_backward_median=float(np.median(rows)) if rows else None, checksums=not fast, seconds=round(time.time()-t0, 1))
+    out = dict(plates=len(S), fine=len(S)-len(problems), split_labels={k: sum(p['split'] == k for p in S.plates) for k in labels.LABELS} if labels.labelled(S.plates) else labels.OLD, problems=problems, notes=notes, senders_per_plate=size('senders'), defects_per_plate=size('defects'), diameters_mm=sorted({round(v, 1) for v in D[:, 2]})[:12], depths_mm=sorted({round(v, 2) for v in D[:, 3]})[:12], largest_rounding_error=max((p['rounding'] for p in S.plates), default=0.), forward_against_backward_median=float(np.median(rows)) if rows else None, checksums=not fast, seconds=round(time.time()-t0, 1))
     save_json(S.folder/'check.json', out); return out
 
 
@@ -252,7 +281,20 @@ def pick_shapes(plates, count):
 
 
 def split(folder, settings, preview=False):
-    """Gives every good plate one of the five parts. Plates that already have a part keep it, so new plates can be added later. preview: only shows the result.
+    """Gives every good plate one of the five parts, by the simulator's own labels. Old datasets without labels: by position only. Plates that already have a part keep it. preview: only shows the result."""
+    S = Store(folder); c = settings['split']; f = S.folder/'check.json'
+    if not f.exists() or read_json(f)['plates'] != len(S): raise SystemExit('check the dataset first (all plates)')
+    if not labels.labelled(S.plates): return split_by_position(folder, settings, preview)
+    bad = read_json(f)['problems']; good = [p for p in S.plates if p['id'] not in bad]; want = c['new_shapes']; shapes = [list(map(float, s)) for s in want['shapes']]; same, apart = c['same_place_mm'], c['apart_mm']
+    if want['count'] and not shapes: raise SystemExit('these plates have split labels: name the shapes for the final test in split.new_shapes.shapes, the program can not pick them')
+    shares = {q: c[q] for q in PARTS}; parts, left, hints = labels.divide(good, S.split(), shares, same, c['most_left_out']); far = labels.verify(good, parts, shapes, want['within_mm'], same, apart); count, links, uneven = labels.report(good, parts, shares, same); uneven += hints+([f'{len(left)} plates link positions of two different parts and are left out'] if left else [])
+    told = dict(method="labels: the simulator's own split (train, validation, test)", count=count, smallest_distances_mm=far, linked=links, uneven=uneven or 'nothing', left_out=left, not_used_because_of_problems=len(bad), shapes_only_in_the_final_test=shapes)
+    if preview: return dict(told, preview='nothing was saved')
+    save_json(S.folder/'split.json', dict(told, parts=parts, new_shapes=dict(shapes=shapes, within_mm=want['within_mm']), set_aside=[], same_place_mm=same, apart_mm=apart)); return told
+
+
+def split_by_position(folder, settings, preview=False):
+    """OLD METHOD, only for datasets without split labels: gives every good plate one of the five parts. Plates that already have a part keep it, so new plates can be added later. preview: only shows the result.
 
     New shapes: plates that hold one of them never get into another part than the final test. Where all plates with the same defect places have a new shape, they go to the final test. Where some
     of them have only known shapes, those keep their usual part and the plates with the new shape are set aside, so as few plates as possible are lost for the training."""
@@ -286,9 +328,9 @@ def split(folder, settings, preview=False):
     for g, ps in whole.items():                              # plates with a new shape: with their known neighbours if those are in the final test, otherwise set aside
         if g in by: to = {parts.get(p['id']) for p in by[g]}; [(final if to == {'final_test'} or p['id'] in old else aside).append(p) for p in ps if new_one[p['id']]]
     parts.update({p['id']: 'final_test' for p in final}); aside = [p['id'] for p in aside]; each = [dict(diameter_mm=a, depth_mm=b, plates_in_final_test=sum(has_new(p, [[a, b]], within) for p in final)) for a, b in shapes]
-    count = {q: dict(plates=sum(v == q for v in parts.values()), by_number_of_defects={str(n): sum(parts.get(p['id']) == q and len(p['defects']) == n for p in good) for n in sorted({len(p['defects']) for p in good})}) for q in PARTS}; count['final_test'].update(only_known_shapes=count['final_test']['plates']-len(final), with_a_new_shape=len(final)); told = dict(groups=len(whole), group_sizes={str(k): int(v) for k, v in zip(*np.unique([len(v) for v in whole.values()], return_counts=True))}, count=count, new_shapes=each, plates_with_new_shapes_set_aside=len(aside), left_out=conflicts, not_used_because_of_problems=len(bad))
+    count = {q: dict(plates=sum(v == q for v in parts.values()), by_number_of_defects={str(n): sum(parts.get(p['id']) == q and len(p['defects']) == n for p in good) for n in sorted({len(p['defects']) for p in good})}) for q in PARTS}; count['final_test'].update(only_known_shapes=count['final_test']['plates']-len(final), with_a_new_shape=len(final)); told = dict(method=labels.OLD, groups=len(whole), group_sizes={str(k): int(v) for k, v in zip(*np.unique([len(v) for v in whole.values()], return_counts=True))}, count=count, new_shapes=each, plates_with_new_shapes_set_aside=len(aside), left_out=conflicts, not_used_because_of_problems=len(bad))
     if preview: return dict(told, preview='nothing was saved')
-    save_json(S.folder/'split.json', dict(parts=parts, groups=len(whole), new_shapes=dict(shapes=shapes, within_mm=within), set_aside=aside, rule=f"plates that share any defect position (within {c['same_place_mm']} mm, also turned or mirrored) stay together, whatever their number of defects", left_out=conflicts, count=count)); return told
+    save_json(S.folder/'split.json', dict(method=labels.OLD, parts=parts, groups=len(whole), new_shapes=dict(shapes=shapes, within_mm=within), set_aside=aside, rule=f"plates that share any defect position (within {c['same_place_mm']} mm, also turned or mirrored) stay together, whatever their number of defects", left_out=conflicts, count=count)); return told
 
 
 # ---------------------------------------------------------------- plates on the GPU

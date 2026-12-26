@@ -163,9 +163,10 @@ for s in examples bad gaps link speed "speed 2000"; do $W rehearsal.large_option
 $W rehearsal.large_checks kept                                               # Later work 5
 for s in "left pilot" "left unseen" "left artificial" "needed ai" "needed ideal" "needed now" warning maps; do $W rehearsal.other_plate $s; done             # Later work 6 and 7: healthy scan of another plate
 $W reconstruction_ai.large compare-healthy "$D/made-up-2000"                   # only prints the proposal
-$W reconstruction_ai.large convert "$D/first500-sample" --plates "E:/TRAXIS Project Outputs/dataset-scattering-tables/first500/sample" --tag sample          # only read; the plates called unseen
+$W reconstruction_ai.large convert "$D/first500-sample" --plates "E:/TRAXIS Project Outputs/dataset-scattering-tables/first500/sample" --tag sample          # only read; the plates called unseen. Refused since Later work 8: these files have no split label
 $W rehearsal.made_up "$D/made-up-nine-shapes" --plates 300 --seed 3 --nine-shapes
-$W rehearsal.planned_split PLAN.json "where the plan is from"
+$W rehearsal.planned_split PLAN.json "where the plan is from"                   # old method, without labels
+$W rehearsal.label_split PLAN.json "where the plan is from"                     # Later work 8: the simulator's own split
 $W rehearsal.large_chain stable 240                                            # a short training per option
 bash rehearsal/large_chain.sh                                                  # the whole chain, about 12 minutes
 $W reconstruction_ai.large train "$D/made-up-2000" --on ABCDE --name long_all --folder "$L/stability" --results reconstruction_ai/large/results/stability --set training.steps=3000 training.check_every=500

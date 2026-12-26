@@ -20,9 +20,9 @@ $data = "E:\TRAXIS Project Outputs\two-ai-rehearsal\large\plates"
 
 | | Command (after `& $py -B -m reconstruction_ai.large`) | What it does |
 |---|---|---|
-| 1 | `convert $data --plates FOLDER --tag first` | Adds the simulator's finished plate files. The simulator's folder is only read. |
+| 1 | `convert $data --plates FOLDER --tag first` | Adds the simulator's finished plate files with their split label. Stops if a plate has no label. The simulator's folder is only read. |
 | 2 | `check $data` | Checks every plate. Plates with problems are listed and never used. |
-| 3 | `split $data --preview`, then `split $data` | Shows how the plates would be divided into the five parts, then does it. **Look at the preview first:** parts are given once. |
+| 3 | `split $data --preview`, then `split $data` | Shows how the plates are divided into the five parts by the simulator's labels, then does it. **Look at `uneven` in the preview first:** parts are given once. |
 | 3b | `compare-healthy $data` | Healthy scan of another plate, none, or of the same plate. **Prints only a proposal with the GPU time.** After you agree: add `--approved` (at least 100 plates). |
 | 4 | `trial $data` | Once 100-200 plates are there: up to 8 short trainings, then the settings are frozen. |
 | 5 | `convert`, `check`, `split` again | For all later plates, with a new `--tag`. Old plates keep their part. |
@@ -54,13 +54,30 @@ Models and labels go to `$data-work`, small result files to `reconstruction_ai/l
 - Healthy signals get the same burst and the same band filter ("h5b") as the plate files. Older plates without this filter can't go into the same dataset.
 - Plates may have 1 to 8 senders. Missing recordings are marked as missing, never filled up.
 
-**Split**
+**Split: the simulator decides**
+- Every plate file says `train`, `validation` or `test`. The program follows it:
+
+| Label | Part | Share inside the label |
+|---|---|---|
+| train | reconstruction training, adaptive training | 84% and 16% |
+| validation | reconstruction checking, adaptive checking | 64% and 36% |
+| test | final test | all |
+
+- Train and validation are divided by hole position. A two-hole plate links its two positions, so linked plates stay together.
+- **The program stops** if a label and its part disagree, a position is in two parts, a final-test shape is in another part, or a training hole is less than 7 mm (`split.apart_mm`, between hole centres) from a validation or test hole. Mirrored and turned copies count. This check runs at `split` and again whenever a command uses the plates.
+- `uneven` in the output names everything that is not evenly divided.
+- **If two-hole plates link nearly all plates into one group,** that group stays whole and another part gets too few plates. `uneven` then says how many plates would have to be left out to break it up. `split.most_left_out` (0 now) allows this, for example `--set split.most_left_out=0.1`.
+- **Better split once, with all plates.** Plates that arrive later and link two old parts are left out (`left_out`).
+- **Shapes only for the final test** (`split.new_shapes.shapes`): 25x1.0, 25x1.75, 35x1.0 and 35x1.75. The simulator must label these plates `test`. Other widths such as 22.5 and 37.5 mm are used as they are, without rounding.
+- **The trial and `compare-healthy`** never train on validation plates. All reconstruction checking plates check, and training plates at least 7 mm away from all others fill them up to about 25%.
+- Do not run `split` for the first time with only a handful of plates: parts are given once and stay.
+
+**Old datasets without labels**
+- They keep the old method, and every output says `OLD METHOD`. It divides by position only, and nothing keeps a distance of 7 mm. Everything below is about them.
 - Plates that share **any** defect position (within 2 mm, also when turned or mirrored) always go to the same part, whatever their number of defects and sizes. Chains count: a plate with two defects joins the plates at both positions.
-- **New shapes for the final test only** (`split.new_shapes`): **off now** (`count` is 0), so all 9 shapes are used for training. When the extra plates with new shapes arrive, write their shapes into `shapes`, for example `[[25, 1.0], [35, 1.75]]`, then `convert`, `check`, `split`. This also works after the first split, as long as no plate in another part has such a shape. These plates go to the final test only; one that shares a position with a training plate is set aside. The final test reports known and new shapes separately.
-- With the planned 510 plates, 365 go to the reconstruction training. The extra plates need **their own positions**, more than 2 mm away from every other position (also when turned or mirrored).
+- **New shapes for the final test only** (`split.new_shapes`): plates with a shape in `shapes` go to the final test only; one that shares a position with a training plate is set aside. Shapes can be added after the first split, as long as no plate in another part has them. For old artificial datasets use `--set split.new_shapes.shapes=[]`.
 - If later plates join two old groups from different parts, the new plates are left out (`left_out`).
 - 70% reconstruction training, 7% reconstruction checking, 13% adaptive training, 4% adaptive checking, 6% final test.
-- Do not run `split` for the first time with only a handful of plates: parts are given once and stay.
 
 **Trial**
 - Trainings: nothing switched on; the same again with other random numbers (this shows what is chance); A; B; C; D; all that are kept together; the best one with E.
@@ -131,4 +148,7 @@ All of this is applied to the recordings before lining up and subtracting. Hidde
 | `was split with these shapes for the final test only` | `split.new_shapes` was changed after the split. Shapes can be added in `shapes`, but not removed. If nothing was trained yet, you can delete `split.json` and split again. |
 | `temperature and trigger must be on` | Set them in `always_on`, or repeat an old trial. |
 | `plates with these shapes are already in a part` | A shape in `new_shapes.shapes` is already used for training. Choose other shapes. |
+| `have no valid split label` | The simulator's plate files are older than the labels. Ask for files with labels. Nothing was converted. |
+| `holds plates without split labels` | The dataset is old. Convert into a new folder. |
+| `WRONG SPLIT, stopped` | The message names the plates. Don't change the split by hand; the plan or the label is wrong. |
 | `check the dataset first` | Run `check` after every `convert`. |

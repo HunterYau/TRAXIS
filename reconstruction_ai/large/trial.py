@@ -17,17 +17,26 @@ from .core import RESULTS, digest, frozen_file, load_settings, need_always_on, n
 from .examples import CASES
 from .fit import load_model, train
 from .score import average, healthy_table, holes, judge, judge_healthy, table
+from .labels import labelled, nearest
 from .store import Pool, Store, hand_out, same_places
 
 CHECKS = ('normal plates', 'small or shallow defects', 'real life', 'one broken recording', 'one missing PZT'); CONTROL = 'nothing, other random numbers'
 
 
 def divide(S, settings):
-    """Own training and checking plates, about 75/25, by defect positions. Plates with small or shallow defects are shared out evenly."""
-    n = S.part('reconstruction_training')+S.part('reconstruction_checking'); c = settings['trial']; by = {}
+    """Own training and checking plates, about 75/25, by defect positions. Plates with small or shallow defects are shared out evenly.
+    With the simulator's split labels, no validation plate is ever trained on: all of them check, and training plates that are at least `apart_mm` from all others fill the checking plates up to 25%."""
+    train_, check_ = S.part('reconstruction_training'), S.part('reconstruction_checking'); n = train_+check_; c = settings['trial']; by = {}; own = labelled(S.plates)
+    if own: n = train_
     for i, g in zip(n, same_places([S.plates[i] for i in n], settings['split']['same_place_mm'])): by.setdefault(g, []).append(i)
+    share = c['checking_share']
+    if own:
+        apart = settings['split']['apart_mm']; P = S.plates; free = {g: v for g, v in by.items() if (r := nearest([P[i] for i in v], [P[i] for i in set(n)-set(v)])) and r[0] >= apart-1e-6}; stay = [i for g, v in by.items() if g not in free for i in v]; need = share*(len(train_)+len(check_))-len(check_); by = free; share = min(1., max(0., need/max(1, sum(map(len, free.values())))))
     special = lambda p: any(d[2] <= c['small_mm'] or d[3] <= c['shallow_mm'] for d in p['defects']); a, b = [], []
-    for ps, part in hand_out([[S.plates[i] for i in v] for v in by.values()], {'training': 1-c['checking_share'], 'checking': c['checking_share']}, lambda p: (len(p['defects']), special(p)), {}, 'trial'): (a if part == 'training' else b).extend(S.at[p['id']] for p in ps)
+    for ps, part in hand_out([[S.plates[i] for i in v] for v in by.values()], {'training': 1-share, 'checking': share}, lambda p: (len(p['defects']), special(p)), {}, 'trial'): (a if part == 'training' else b).extend(S.at[p['id']] for p in ps)
+    if own:
+        a, b = a+stay, b+check_; r = nearest([P[i] for i in a], [P[i] for i in b])
+        if r and r[0] < apart-1e-6: raise SystemExit(f'trial: {r[1]} and {r[2]} are only {r[0]:.2f} mm apart')
     if len(a) < 4 or len(b) < 2: raise SystemExit(f'too few plates for a trial: {len(a)} for training and {len(b)} for checking')
     return sorted(a), sorted(b)
 

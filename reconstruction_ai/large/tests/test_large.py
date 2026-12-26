@@ -8,12 +8,12 @@ import unittest.mock
 import numpy as np
 import torch
 
-from reconstruction_ai.large import bad, examples, fit, score, store, trial
+from reconstruction_ai.large import bad, examples, fit, labels, score, store, trial
 from reconstruction_ai.large.core import DT, FREQ, KHZ, OPT, RX, T, TX, load_settings, switched
 from reconstruction_ai.large.prepare import Prepare, maps_of, stretch
 from reconstruction_ai.model import build_model
 
-SMALL = {'model.width': 8, 'model.embedding': 32, 'model.heads': 2, 'training.batch': 6, 'training.recordings_per_step': 60, 'training.plates_on_gpu': 4, 'training.checking_plates': 2, 'training.steps': 8, 'training.check_every': 4, 'training.most': 20, 'trial.steps': 4, 'split.new_shapes.count': 0, 'healthy_scans.checking': 2, 'healthy_scans.final_test': 2, 'left_over.scans': 6, 'left_over.counts': [3, 10]}
+SMALL = {'model.width': 8, 'model.embedding': 32, 'model.heads': 2, 'training.batch': 6, 'training.recordings_per_step': 60, 'training.plates_on_gpu': 4, 'training.checking_plates': 2, 'training.steps': 8, 'training.check_every': 4, 'training.most': 20, 'trial.steps': 4, 'split.new_shapes.count': 0, 'split.new_shapes.shapes': [], 'healthy_scans.checking': 2, 'healthy_scans.final_test': 2, 'left_over.scans': 6, 'left_over.counts': [3, 10]}
 SAME = {**SMALL, 'healthy_scan.mode': 'same plate'}; PERFECT = {'every_example.noise': 0., 'every_example.sensor_drift_sd': 0., 'every_example.sensor_strength_sd': 0., 'C.different_between_scans.sensor_drift': 0., 'C.all_real_plates.scope_bits': 0}; NOTHING = {'always_on.temperature': 0., 'always_on.trigger_us': 0., 'always_on.recording_timing_us': 0.}
 
 
@@ -73,10 +73,10 @@ class Dataset(unittest.TestCase):
         for i in range(90): S.add(f'one{i}', [q(i)], o, y, 'h', {})
         for i in range(0, 60, 2): S.add(f'two{i}', [[500-q(i)[0], *q(i)[1:]], q(i+1)], o, y, 'h', {})
         store.save_json(self.f/'check.json', dict(problems={}, plates=len(S)))
-        for count in (0, 3): (self.f/'split.json').unlink(missing_ok=True); store.split(self.f, load_settings(**{'split.new_shapes.count': count})); part = S.split(); at = [(part[p['id']], np.sort(np.abs(np.array(d[:2])-250))) for p in S.plates if p['id'] in part for d in p['defects']]; self.assertFalse([1 for i, (a, x) in enumerate(at) for b, z in at[:i] if a != b and np.abs(x-z).max() <= 2.]); self.assertEqual(set(part.values()), set(store.PARTS))
+        for count in (0, 3): (self.f/'split.json').unlink(missing_ok=True); store.split(self.f, load_settings(**{'split.new_shapes.count': count, 'split.new_shapes.shapes': []})); part = S.split(); at = [(part[p['id']], np.sort(np.abs(np.array(d[:2])-250))) for p in S.plates if p['id'] in part for d in p['defects']]; self.assertFalse([1 for i, (a, x) in enumerate(at) for b, z in at[:i] if a != b and np.abs(x-z).max() <= 2.]); self.assertEqual(set(part.values()), set(store.PARTS))
 
     def test_new_shapes_are_only_in_the_final_test(self):
-        S = tiny(self.f, 0); rng = np.random.default_rng(2); o = np.flatnonzero(TX == 0); y = np.random.default_rng(0).normal(size=(35, store.LONG))*1e-6; sizes = [(a, b) for a in (20., 30., 40.) for b in (.75, 1.5, 2.)]; s = load_settings(**{'split.new_shapes.count': 3})
+        S = tiny(self.f, 0); rng = np.random.default_rng(2); o = np.flatnonzero(TX == 0); y = np.random.default_rng(0).normal(size=(35, store.LONG))*1e-6; sizes = [(a, b) for a in (20., 30., 40.) for b in (.75, 1.5, 2.)]; s = load_settings(**{'split.new_shapes.count': 3, 'split.new_shapes.shapes': []})
         def add(n, name):
             for i in range(n):
                 c = rng.uniform(80, 420, 2); S.add(f'{name}{i}', [[*c, *sizes[i % 9]]], o, y, 'h', {})
@@ -87,16 +87,75 @@ class Dataset(unittest.TestCase):
             g = store.same_places(S.plates, 2.); by = {}; [by.setdefault(k, set()).add(part[p['id']]) for k, p in zip(g, S.plates) if p['id'] in part]; self.assertTrue(all(len(v) == 1 for v in by.values())); self.assertTrue(new & {i for i, v in part.items() if v == 'final_test'}); self.assertTrue({i for i, v in part.items() if v == 'final_test'}-new); return shapes, part
         add(120, 'a'); look = store.split(self.f, s, True); self.assertFalse((self.f/'split.json').exists()); store.split(self.f, s); shapes, a = right(); self.assertEqual(len(shapes), 3); self.assertEqual(look['count']['final_test']['plates'], sum(v == 'final_test' for v in a.values()))
         left = {t for t in sizes if list(t) not in shapes}; self.assertEqual(({t[0] for t in left}, {t[1] for t in left}), ({20., 30., 40.}, {.75, 1.5, 2.})); self.assertIn((20., .75), left)
-        add(60, 'b'); store.split(self.f, s); again, b = right(); self.assertEqual(again, shapes); self.assertTrue(all(b[k] == v for k, v in a.items())); self.assertRaises(SystemExit, store.split, self.f, load_settings(**{'split.new_shapes.count': 0}))
+        add(60, 'b'); store.split(self.f, s); again, b = right(); self.assertEqual(again, shapes); self.assertTrue(all(b[k] == v for k, v in a.items())); self.assertRaises(SystemExit, store.split, self.f, load_settings(**{'split.new_shapes.count': 0, 'split.new_shapes.shapes': []}))
         self.assertEqual(len(store.pick_shapes(S.plates, 4)), 4)
         z = json.loads((self.f/'split.json').read_text()); i = next(p['id'] for p in S.plates if store.has_new(p, shapes, [1., .1])); z['parts'][i] = 'reconstruction_training'; store.save_json(self.f/'split.json', z); self.assertRaises(ValueError, S.part, 'reconstruction_training')
 
     def test_new_shapes_can_be_named_when_their_plates_arrive(self):
         S = tiny(self.f, 0); rng = np.random.default_rng(4); o = np.flatnonzero(TX == 0); y = np.random.default_rng(0).normal(size=(35, store.LONG))*1e-6; fine = lambda: store.save_json(self.f/'check.json', dict(problems={}, plates=len(S)))
         for i in range(60): S.add(f'a{i}', [[*rng.uniform(80, 420, 2), 20., 1.5]], o, y, 'h', {})
-        s = load_settings(); self.assertEqual(s['split']['new_shapes']['count'], 0); fine(); store.split(self.f, s); old = S.split(); q = next(p for p in S.plates if old[p['id']] == 'reconstruction_training')['defects'][0]
+        s = load_settings(**{'split.new_shapes.shapes': []}); self.assertEqual(s['split']['new_shapes']['count'], 0); fine(); store.split(self.f, s); old = S.split(); q = next(p for p in S.plates if old[p['id']] == 'reconstruction_training')['defects'][0]
         for i in range(10): S.add(f'new{i}', [[*rng.uniform(80, 420, 2), 25., 1.]], o, y, 'h', {})
         S.add('same place', [[q[0], q[1], 25., 1.]], o, y, 'h', {}); fine(); store.split(self.f, load_settings(**{'split.new_shapes.shapes': [[25, 1.]]})); part = S.split(); self.assertTrue(all(part[k] == v for k, v in old.items())); got = [part.get(f'new{i}') for i in range(10)]; self.assertLessEqual(set(got), {'final_test', None}); self.assertGreater(got.count('final_test'), 5); self.assertNotIn('same place', part); self.assertRaises(SystemExit, store.split, self.f, load_settings(**{'split.new_shapes.shapes': [[25, 1.], [20, 1.5]]}))
+
+    # ------------------------------------------------ the simulator's own split
+    def plan(self, n=90, seed=6, pairs=0):
+        """Labelled plates on a 10 mm grid, every fifth position validation, every seventh test; the first `pairs` positions of each label are linked in a chain."""
+        rng = np.random.default_rng(seed); g = np.arange(5., 200, 10); Z = np.array([(a, b) for a in g for b in g if a < b]); Z = Z[rng.permutation(len(Z))[:n]]; label = lambda i: 'test' if i % 7 == 0 else 'validation' if i % 5 == 0 else 'train'; turned = lambda z: [250-z[1], 250+z[0]]; out = [dict(id=f'p{i}', split=label(i), defects=[[250+z[0], 250+z[1], *[(20., .75), (30., 1.5), (22.5, 2.), (37.5, 1.5)][i % 4]]], senders=[0]) for i, z in enumerate(Z)]
+        for s in labels.LABELS: q = [i for i in range(n) if label(i) == s][:pairs+1]; out += [dict(id=f'{s}{i}', split=s, defects=[[*turned(Z[i]), 20., 1.5], [*(250+Z[j]), 40., 2.]], senders=[0]) for i, j in zip(q, q[1:])]
+        return out
+
+    def splitted(self, P, **settings):
+        self.f.mkdir(exist_ok=True); (self.f/'plates.jsonl').write_text('\n'.join(map(json.dumps, P))+'\n'); store.save_json(self.f/'check.json', dict(problems={}, plates=len(P))); r = store.split(self.f, load_settings(**{f'split.{k}': v for k, v in settings.items()})); return r, store.Store(self.f).split()
+
+    def test_the_simulators_split_is_followed(self):
+        P = self.plan(pairs=6); r, part = self.splitted(P); self.assertEqual(set(part), {p['id'] for p in P}); self.assertTrue(r['method'].startswith('labels')); self.assertEqual(r['left_out'], [])
+        for p in P: self.assertIn(part[p['id']], labels.LABELS[p['split']])
+        at = [(part[p['id']], np.sort(np.abs(np.array(d[:2])-250))) for p in P for d in p['defects']]; self.assertFalse([1 for i, (a, x) in enumerate(at) for b, z in at[:i] if a != b and np.abs(x-z).max() <= 2.]); self.assertEqual(set(part.values()), set(store.PARTS)); n = lambda q: r['count'][q]['plates']; self.assertLessEqual(abs(n('adaptive_training')-13/83*(n('adaptive_training')+n('reconstruction_training'))), 2); self.assertGreaterEqual(r['smallest_distances_mm']['train - test'], 10.)
+        S = store.Store(self.f); self.assertTrue(S.part('reconstruction_training')); self.assertRaises(PermissionError, S.part, 'final_test')
+
+    def test_wrong_splits_are_stopped(self):
+        P = self.plan(); first = {s: next(p for p in P if p['split'] == s)['defects'][0] for s in labels.LABELS}; add = lambda s, *d: P+[dict(id='wrong', split=s, defects=[list(map(float, q)) for q in d], senders=[0])]; mirrored = lambda d, dx=0.: [500-d[1], d[0]+dx, 20, 1.5]
+        for Q, words in ((add('train', mirrored(first['test'], 4.)), 'only 4.00 mm from a test hole'), (add('train', mirrored(first['validation'], 6.9)), 'mm from a validation hole'), (add('validation', mirrored(first['test'])), 'in two parts'), (add('train', [320, 330, 20, 2], mirrored(first['test'])), 'in two parts'), (add('train', [250+3, 250+1, 25, 1.]), 'kept for the final test'), (add('valid', [320, 330, 20, 2]), 'unknown split label'), (add(None, [320, 330, 20, 2]), 'no split label')):
+            with self.assertRaises(SystemExit) as e: self.splitted(Q)
+            self.assertIn(words, str(e.exception)); self.assertFalse((self.f/'split.json').exists())
+        _, part = self.splitted(P); q = next(k for k, v in part.items() if v == 'reconstruction_checking'); z = json.loads((self.f/'split.json').read_text()); z['parts'][q] = 'reconstruction_training'; store.save_json(self.f/'split.json', z)       # changed afterwards: stopped before any use
+        with self.assertRaises(SystemExit) as e: store.Store(self.f).part('adaptive_training')
+        self.assertIn('label and part disagree', str(e.exception))
+
+    def test_seven_mm_exactly_is_allowed(self):
+        P = self.plan(); d = next(p for p in P if p['split'] == 'test')['defects'][0]; Q = [p for p in P if p['split'] != 'train']; self.splitted(Q+[dict(id='edge', split='train', defects=[[d[0]+7., d[1], 20., 2.]], senders=[0])]); (self.f/'split.json').unlink(); self.assertRaises(SystemExit, self.splitted, Q+[dict(id='edge', split='train', defects=[[d[0]+6.99, d[1], 20., 2.]], senders=[0])])
+
+    def test_later_plates_and_long_chains(self):
+        P = self.plan(180, pairs=25); one = [p for p in P if len(p['defects']) == 1]; _, a = self.splitted(one); r, b = self.splitted(P); self.assertTrue(all(b[k] == v for k, v in a.items())); two = [p['id'] for p in P if len(p['defects']) == 2]; self.assertEqual({k for k in two if k not in b}, set(r['left_out'])); self.assertTrue(r['left_out'])
+        P = [p for p in self.plan(180, pairs=179) if len(p['defects']) == 2]; (self.f/'split.json').unlink(); r, b = self.splitted(P); self.assertEqual(r['left_out'], []); self.assertEqual(r['count']['adaptive_training']['plates'], 0); self.assertIn('split.most_left_out', ' '.join(r['uneven']))
+        (self.f/'split.json').unlink(); r, b = self.splitted(P, most_left_out=.1); self.assertTrue(0 < len(r['left_out']) <= 4); self.assertTrue(all(v['plates'] for v in r['count'].values()))
+
+    def test_shapes_for_the_final_test_only(self):
+        P = self.plan(); t = [p for p in P if p['split'] == 'test']
+        for p, s in zip(t, ((25., 1.), (25., 1.75), (35., 1.), (35., 1.75))): p['defects'][0][2:] = s
+        r, part = self.splitted(P); self.assertEqual({part[p['id']] for p in t}, {'final_test'}); self.assertLessEqual({'22.5x2', '25x1', '25x1.75', '35x1', '35x1.75', '37.5x1.5'}, set(r['count']['final_test']['holes_by_shape'])); self.assertIn('22.5x2', r['count']['reconstruction_training']['holes_by_shape'])
+
+    def test_trial_never_trains_on_validation_plates(self):
+        self.splitted(self.plan(180, pairs=5)); S = store.Store(self.f); s = load_settings(); a, b = trial.divide(S, s); label = lambda v: {S.plates[i]['split'] for i in v}; self.assertEqual(label(a), {'train'}); self.assertLessEqual(set(S.part('reconstruction_checking')), set(b)); self.assertFalse(set(a) & set(b)); self.assertGreaterEqual(labels.nearest([S.plates[i] for i in a], [S.plates[i] for i in b])[0], 7.); self.assertAlmostEqual(len(b)/len(a+b), .25, delta=.06)
+
+    def test_converting_keeps_label_and_width(self):
+        src = self.f.parent/'plates'; src.mkdir(); pairs = [(a, b) for a in range(8) for b in range(8) if a != b]; t = (np.arange(1800)+1)*2.5e-7; y = np.random.default_rng(0).normal(size=(56, 7, 1800)).astype(np.float32)*1e-6
+        def write(name, width, **label): np.savez(src/f'{name}.npz', y=y, t=t, transmitter=np.array([f'P{a+1}' for a, _ in pairs]), receiver=np.array([f'P{b+1}' for _, b in pairs]), burst_hz=np.array([100e3, 150e3, 200e3, 250e3, 270e3, 285e3, 300e3]), meta=json.dumps(dict(units='mm', plate_mm=[500, 500, 3.175], signal='defect minus healthy voltage, band filter h5b', commit='c', accuracy='a', defects=[dict(x=300., y=310., diameter=width, depth=.75)], **label)))
+        write('A', 22.5, split='train'); write('B', 37.5, split='test'); write('C', 20)
+        with unittest.mock.patch.object(store, 'healthy_from_runs', lambda f, n: (np.random.default_rng(1).normal(size=(280, n))*1e-3, {'x': '1'})):
+            with self.assertRaises(SystemExit) as e: store.convert_plates(self.f, src, [], 'one')
+            self.assertIn('C.npz (None)', str(e.exception)); self.assertFalse(self.f.exists())
+            (src/'C.npz').unlink(); r = store.convert_plates(self.f, src, [], 'one'); S = store.Store(self.f); self.assertEqual((r['converted'], r['problems']), (2, [])); self.assertEqual([(p['split'], p['defects'][0][2]) for p in S.plates], [('train', 22.5), ('test', 37.5)]); self.assertEqual(store.check(self.f, self.s)['split_labels'], dict(train=1, validation=0, test=1))
+            self.assertRaises(ValueError, S.add, 'no label', [[300, 300, 20, 1.]], np.flatnonzero(TX == 0), np.zeros((35, store.LONG)), 'h', {})
+            old = self.f.parent/'old'; tiny(old, 2); self.assertRaises(SystemExit, store.convert_plates, old, src, [], 'one')
+        rng = np.random.default_rng(0); at = rng.uniform(100, 400, (100, 2))                                           # one map cell is 3.9 mm, so the width in the maps is right on average over places
+        for w in (20., 22.5, 37.5): self.assertAlmostEqual(np.mean([2*np.sqrt(float(examples.truth_maps([[*q, w, 1.]], 'cpu')[0].sum())/np.pi)*500/128 for q in at]), w, delta=.3)
+
+    def test_old_datasets_say_so(self):
+        S = tiny(self.f, 30); store.save_json(self.f/'check.json', dict(problems={}, plates=30)); r = store.split(self.f, self.s); self.assertIn('OLD METHOD', r['method']); self.assertIn('OLD METHOD', json.loads((self.f/'split.json').read_text())['method'])
+        with unittest.mock.patch('sys.stderr') as e: store.TOLD.clear(); store.Store(self.f).part('reconstruction_training')
+        self.assertIn('OLD METHOD', ''.join(str(c) for c in e.write.call_args_list))
 
     def test_filter_and_resampling(self):
         h = store.band_filter(1e-7, 4500); H = np.abs(np.fft.rfft(h, 2**15)); f = np.fft.rfftfreq(2**15, 1e-7); self.assertLess(abs(H[(f > 80e3) & (f < 400e3)]-1).max(), .02); self.assertLess(H[f > 600e3].max(), .02); t = (np.arange(1900)+1)*2.49e-7; y = np.sin(2*np.pi*2e5*t)*np.sin(np.pi*t/4.8e-4)**2; z = store.resample(y[None], t, 2000)[0]; g = np.arange(2000)*DT; self.assertLess(abs(z-np.sin(2*np.pi*2e5*g)*np.sin(np.pi*g/4.8e-4)**2).max(), 1e-3)

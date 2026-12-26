@@ -908,6 +908,51 @@ Measured speed now: 286, 209 and 219 ms per step. 6,000 steps each and five chec
 
 43 tests of the main program and 45 of the rehearsal pass. All commands up to the final test also ran in miniature with a throwaway model.
 
+## Later work 8: the simulator's own split
+
+**Nothing was trained and the final test stayed closed.** Until now the program ignored the label (train, validation, test) in the simulator's plate files and divided the plates again by position. So the plan's distance of 7 mm between training and test holes was lost.
+
+**Now** the label decides: train -> reconstruction and adaptive training, validation -> reconstruction and adaptive checking, test -> final test only. Converting stops if a plate has no label. Old datasets keep the old method, and every output says `OLD METHOD`.
+
+**The check** runs at every split and before every use of the plates. It stops if a label and its part disagree, a position is in two parts, a final-test shape is in another part, or a training hole is less than 7 mm (between centres) from a validation or test hole, mirrored and turned copies included. All 7 plans with a planted mistake were stopped.
+
+### The simulator's plan of 510 plates
+
+| Part | Plates | Positions | One hole / two holes |
+|---|---|---|---|
+| Reconstruction training | 351 | 171 | 211 / 140 |
+| Adaptive training | 59 | 39 | 39 / 20 |
+| Reconstruction checking | 25 | 12 | 15 / 10 |
+| Adaptive checking | 15 | 8 | 9 / 6 |
+| Final test | 60 | 30 | 36 / 24 |
+
+Smallest distances: train to validation 7.07 mm, train to test 7.07 mm, validation to test 16.0 mm. Reconstruction to adaptive training: 2.5 mm (positions near the plate centre; both are labelled train, so the plan allows it). Uneven: adaptive training has 20 two-hole plates instead of 25.
+
+### Made-up plans of 2,210 plates
+
+The simulator's plan for 2,210 plates does not exist yet. These two are guesses around the 510: 200 training positions in the gaps, more sizes, a third with two holes. In the first, holes have fixed partners; in the second, random ones.
+
+| | Reconstruction training | Adaptive training | Reconstruction checking | Adaptive checking | Final test | Left out |
+|---|---|---|---|---|---|---|
+| Fixed partners | 1,528 | 282 | 105 | 55 | 240 | 0 |
+| **Random partners** | 1,654 | 156 | 160 | **0** | 240 | 0 |
+| Random, `most_left_out` 0.1 | 1,552 | 250 | 82 | 63 | 240 | 23 |
+| Fixed, 510 plates first, the rest later | 1,492 | 261 | 92 | 53 | 240 | 72 |
+| Random, 510 plates first, the rest later | 1,471 | 268 | 86 | 50 | 240 | 95 |
+
+With random partners, two-hole plates link 1,654 of 1,810 training plates and all 160 validation plates into one group each. Such a group stays whole, so the other part gets too few plates or none. The program says so and how many plates would have to be left out.
+
+### Also changed
+
+- **The trial and `compare-healthy`** mixed training and checking plates and divided them again. With labels they never train on a validation plate. With the 510: 284 plates train, 92 check, at least 7.07 mm apart.
+- **Widths** such as 22.5 and 37.5 mm are kept exactly. Only `rehearsal/other_plate.py` rounded them; fixed.
+- **25x1.0, 25x1.75, 35x1.0 and 35x1.75** are set as final-test shapes.
+- A mistake in the first version of the new code gave adaptive checking no plates. The 510 plan showed it; fixed.
+
+### Tests
+
+51 tests of the main program and 45 of the rehearsal pass. The 27 real sample files are refused, because they have no label. Copies with the plan's label added went through convert, check and split without a problem. **No real plate file with the simulator's own label exists on this computer, so none was tried.**
+
 ## Resources
 
 Tests 1 to 4:
@@ -970,6 +1015,7 @@ Skipped, with no code written, so there is no command: a summary of the reconstr
 | `reconstruction_ai/large/` | Split by any shared position, new shapes, healthy scans, always-on effects, trial rule for C | Later work 5 |
 | `reconstruction_ai/large/` | Healthy scan of another plate or none, correction per PZT, warning, report per hole, comparison command | Later work 6 |
 | `reconstruction_ai/large/` | Two kinds of difference, stress test, x and y per PZT, measured positions, 14 GPU hours | Later work 7 |
+| `reconstruction_ai/large/` | New `labels.py`: the simulator's own split with an automatic check | Later work 8 |
 
 `adaptive_ai/` was not changed. The simulator's worktree was only read.
 
