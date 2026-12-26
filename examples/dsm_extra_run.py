@@ -4,6 +4,7 @@
   python -m examples.dsm_extra_run trial [workers]          4 plates, one of each group, one with a 22.5 mm recess; labels read back; <data>/extra/trial
   python -m examples.dsm_extra_run run [workers]            groups A, D, C, B, each in <data>/extra/<group>
   python -m examples.dsm_extra_run status | verify
+  python -m examples.dsm_extra_run stop                     the running step ends after its running jobs; nothing after it is started
 """
 import os
 for _k in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'): os.environ[_k] = '1'
@@ -24,6 +25,9 @@ class Extra(fr.Run):
         super().__init__(root=dd.DATA, out=out, plates=plates, **k); f = self.dir/'not_possible.json'; self.skip = json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}
 
     def sizes(self): return sorted({*dp.SIZES, *((q['diameter'], q['depth']) for p in json.loads(self.plan_file.read_text(encoding='utf-8'))['plates'] for q in p['defects'])})
+
+    def log(self, s):
+        self.fails = getattr(self, 'fails', [])+([s] if s.startswith('FAILED ') else []); super().log(s)
 
     def pairs(self): return {frozenset((q['x'], q['y']) for q in p['defects']) for p in self.plates if p['plate'] in self.skip}
 
@@ -60,7 +64,7 @@ def group(g, workers=fr.WORKERS):
 
 
 def trial(workers):
-    P = plates(); pick = [next(p for p in P if p['group'] == g and p['split'] == 'train' and (g != 'D' or any(q['diameter'] == 22.5 for q in p['defects']))) for g in 'ABCD']; R = Extra(HOME/'trial', [p['plate'] for p in pick], limit=1., workers=workers); s = R.go(); ok = s['plates'] == 4 and not s['stopped']
+    P = plates(); new = lambda p: p['group'] != 'D' or any(q['diameter'] == 22.5 for q in p['defects']); pick = [next((p for p in L if new(p)), L[0]) for g in 'ABCD' if (L := [p for p in P if p['group'] == g and p['split'] == 'train'])]; R = Extra(HOME/'trial', [p['plate'] for p in pick], limit=1., workers=workers); s = R.go(); ok = s['plates'] == len(pick) and not s['stopped']
     for p in pick:
         r = R.records().get(p['plate'])
         if not r: ok = False; print(p['plate'], 'not made'); continue
@@ -70,10 +74,12 @@ def trial(workers):
 
 
 def run(workers):
-    done = {}
+    pairs = set()
     for g in ORDER:
         if not any(p['group'] == g for p in plates()): continue
-        s = group(g, workers).go(); done[g] = s; over = bool(s['stopped']) and s['stopped'].endswith(')') and 'planned plates are refused (more than' in s['stopped']
+        G = group(g, workers); s = G.go(); pairs |= G.pairs(); over = bool(s['stopped']) and s['stopped'].endswith(')') and 'planned plates are refused (more than' in s['stopped']
+        other = [(n, r['problems']) for n, r in G.records().items() if not r['accepted'] and not all(b.startswith('causality') for b in r['problems'])]
+        if other or getattr(G, 'fails', []) or len(pairs) > MOST_PAIRS: print(f'group {g}: STOP: refused for another reason {other[:5]}; failed jobs {getattr(G, "fails", [])[:5]}; pairs not possible {len(pairs)} (at most {MOST_PAIRS}); the next groups are not started'); return False
         if not s['finished'] and not over: print(f'group {g} stopped: {s["stopped"]}; the next groups are not started'); return False
         print(f'group {g}: '+('more than 10 % refused, going on with the next group' if over else 'finished'), flush=True)
     return True
@@ -85,6 +91,10 @@ if __name__ == '__main__':
         if c in ('positions', 'trial', 'run'):
             if (m := kit.missing()): raise fr.Halt('; '.join(m))
             w = max(1, kit.workers()[0]); w = min(w, int(sys.argv[2])) if len(sys.argv) > 2 else w; sys.exit(0 if {'positions': lambda: Positions(workers=w).go()['finished'], 'trial': lambda: trial(w), 'run': lambda: run(w)}[c]() else 1)
+        if c == 'stop':
+            for d in (HOME/n for n in ('positions', 'trial', *ORDER)):
+                if (d/'run/running.json').exists(): (d/'run/STOP').touch(); print(f'{d.name}: ends after its running jobs (up to about 10 minutes)')
+            sys.exit(0)
         for g in ORDER:
             R = group(g)
             if R.dir.exists(): print(f'--- group {g}'); getattr(R, c)()
