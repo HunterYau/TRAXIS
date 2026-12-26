@@ -94,26 +94,29 @@ def plan():
     # B: the new positions, one recess, old sizes; positions that hold few sizes first
     b = Least(rng)
     for i in sorted(rng.permutation(range(260, 460)).tolist(), key=lambda i: sum(can(i, s) for s in dp.SIZES)): assert add('B', 'one', 'train', i, [q(i, b([s for s in dp.SIZES if can(i, s)]))])
-    # C: new pairs of 510-plan positions, two size sets each; one fifth close together (centres 60 to 100 mm), as in the 510 plan
-    taken = {frozenset(p['position']) for p in O if p['kind'] == 'pair'}; turned = 0
+    # C: the pairs of the 510 plan are joined two by two to groups of 4 positions (same split); 2 new pairs inside each group, so that no position is linked to more than 3 others (user, 2026-12-25).
+    # Two size sets each; one fifth close together (centres 60 to 100 mm) where the groups allow it, otherwise any mirrored copy
+    turned = 0; close = {}
     for sp in SPLITS:
-        full = [i for i in range(260) if S[i] == sp and can(i, (40, 2.))]; free = rng.permutation(full).tolist(); c = Least(rng); k = 0
-        while k < NC[sp]:
-            if len(free) < 2: free += [i for i in rng.permutation(full).tolist() if i not in free]
-            i = free.pop(); want = k < NC[sp]//5; o = [(r, j) for r in free if frozenset((i, r)) not in taken for j in range(8) if np.hypot(*(s6.g_apply(j, X[r])-X[i])) >= 60]; near = [(r, j) for r, j in o if (np.hypot(*(s6.g_apply(j, X[r])-X[i])) <= 100) == want]; pick = None
-            for L in (near, o):
-                for t in rng.permutation(len(L)).tolist():
-                    r, j = L[t]
-                    if oblique(X[i], s6.g_apply(j, X[r])): turned += 1; continue
-                    pick = (r, j); break
-                if pick: break
-            if not pick:
-                free.insert(0, i)
-                if len(free) >= len(full): raise RuntimeError(f'no new pair left in {sp}')
-                free += [i for i in rng.permutation(full).tolist() if i not in free]; continue
-            r, j = pick; free.remove(r); taken.add(frozenset((i, r))); a = [c(dp.SIZES), c(dp.SIZES)]; e = [c([s for s in dp.SIZES if s != a[0]]), c([s for s in dp.SIZES if s != a[1]])]
-            for u, v in enumerate((a, e)): assert add('C', 'pair', sp, [i, r], [q(i, v[0]), q(r, v[1], j)], image=int(j), use=u+1)
-            k += 1
+        Q = [p['position'] for p in O if p['kind'] == 'pair' and p['use'] == 1 and p['split'] == sp]; Q = [Q[t] for t in rng.permutation(len(Q))]; assert len({i for a in Q for i in a}) == 2*len(Q) and len(Q) % 2 == 0
+        G = [(Q[t], Q[t+1]) for t in range(0, len(Q), 2)]; c = Least(rng); made = []; spare = []; left = NC[sp]//5; gap = lambda i, r, j: float(np.hypot(*(s6.g_apply(j, X[r])-X[i])))
+
+        def copies(i, r):
+            nonlocal turned
+            o = [j for j in range(8) if gap(i, r, j) >= 60]; k = [j for j in o if not oblique(X[i], s6.g_apply(j, X[r]))]; turned += len(o)-len(k); return k
+        for (a, b), (d, e) in G:
+            ways = [[(a, d), (b, e)], [(a, e), (b, d)]]; ways = [ways[t] for t in rng.permutation(2)]; ok = [w for w in ways if all(copies(*z) for z in w)]; ok.sort(key=lambda w: -sum(any(gap(*z, j) <= 100 for j in copies(*z)) for w_ in [w] for z in w_) if left > 0 else 0); mine = ok[0] if ok else [z for w in ways for z in w if copies(*z)][:2]
+            for z in mine:
+                o = copies(*z); n = [j for j in o if gap(*z, j) <= 100]; f = [j for j in o if gap(*z, j) > 100]
+                if n and left > 0: o = n; left -= 1
+                elif f: o = f
+                made.append((*z, int(o[rng.integers(len(o))])))
+            spare += [(*z, int(j)) for w in ways for z in w if z not in mine for j in copies(*z)]
+        while len(made) < NC[sp]: assert spare, f'{sp}: no further pair inside the groups'; made.append(spare.pop(int(rng.integers(len(spare)))))
+        assert len(made) == NC[sp]; close[sp] = sum(gap(*z) <= 100 for z in made)
+        for i, r, j in made:
+            a = [c(dp.SIZES), c(dp.SIZES)]; e = [c([s for s in dp.SIZES if s != a[0]]), c([s for s in dp.SIZES if s != a[1]])]
+            for u, v in enumerate((a, e)): assert add('C', 'pair', sp, [i, r], [q(i, v[0]), q(r, v[1], j)], image=j, use=u+1)
     # D: new sizes. One recess: least used positions first, each time the one farthest from those this size already has. Two recesses: pairs of the 510 plan, whose walls exist
     many = {}; pairs = [p for p in O if p['kind'] == 'pair' and p['use'] == 1 and p['plate'] not in IMPOSSIBLE]; pu = Least(rng); other = {sp: Least(rng) for sp in SPLITS}; P = np.array(X)
     for s in new:
@@ -126,7 +129,7 @@ def plan():
                 k = pu([k for k in Q if k not in mine]); mine.append(k); p = pairs[k]; z = other[sp]([t for t in (*dp.SIZES, *new) if t != s]); v = (s, z) if n % 2 == 0 else (z, s); assert add('D', 'pair', sp, p['position'], [q(p['position'][0], v[0]), q(p['position'][1], v[1], p['image'])], image=p['image'], pair_of=p['plate'])
     for k, p in enumerate(out): p['plate'] = f'E{k+1:04d}'
     for p in out: dp.check_plate(p['defects'])
-    missing = [s for s in dp.NEW_SIZES if s not in new]; dj.dump('E1700_plan.json', dict(seed=SEED, note='plan only, nothing generated; the 510 plan is unchanged', new_sizes=new, left_out_sizes=missing, short=short, pairs_turned_down_for_the_angle_rule=turned, plates=out)); print(f'{len(out)} plates; without table, left out: {missing}; short: {short}; pairs turned down for the angle rule: {turned}'); return out
+    missing = [s for s in dp.NEW_SIZES if s not in new]; dj.dump('E1700_plan.json', dict(seed=SEED, note='plan only, nothing generated; the 510 plan is unchanged', new_sizes=new, left_out_sizes=missing, short=short, copies_turned_down_for_the_angle_rule=turned, close_pairs_C=close, plates=out)); print(f'{len(out)} plates; without table, left out: {missing}; short: {short}; mirrored copies turned down for the angle rule: {turned}; close new pairs: {close}'); return out
 
 
 if __name__ == '__main__': dict(positions=positions, plan=plan)[sys.argv[1]]()

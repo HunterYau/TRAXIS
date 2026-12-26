@@ -64,11 +64,21 @@ def main():
         if p['group'] == 'A': no(size(p['defects'][0]) in used[home(p['defects'][0])], f'{p["plate"]}: size already used there')
         if len(p['defects']) == 2: a, b = p['defects']; no(np.hypot(a['x']-b['x'], a['y']-b['y'])-(a['diameter']+b['diameter'])/2 < 20-1e-9, f'{p["plate"]}: recesses too close'); no(smallest_angle((a['x'], a['y']), (b['x'], b['y'])) < LIMIT, f'{p["plate"]}: edge reflection below 34.4 degrees')
     ref = next(p for p in F if p['plate'] == 'F395')['defects']; ang = np.degrees(smallest_angle(*[(q['x'], q['y']) for q in ref])); no(abs(ang-33.82) > .01, 'angle rule does not find F395'); no(sum(smallest_angle(*[(q['x'], q['y']) for q in p['defects']]) < LIMIT for p in F if len(p['defects']) == 2) != 2, 'angle rule: other than 2 plates of the 510 plan')
+    up = {h: h for h in {*split, *known}}; linked = collections.defaultdict(set)                         # positions linked through two-recess plates, directly or through others
+
+    def top(h):
+        while up[h] != h: h = up[h]
+        return h
+    for p in F+E:
+        h = [home(q) for q in p['defects']]
+        if len(h) == 2: up[top(h[0])] = top(h[1]); linked[h[0]].add(h[1]); linked[h[1]].add(h[0])
+    comp = collections.defaultdict(set); [comp[top(h)].add(h) for h in up]; most = max(map(len, comp.values())); no(most > 4, f'{most} linked positions (4 at most)'); no(any(len({known[h] for h in c}) > 1 for c in comp.values()), 'a group with two splits'); no(any(h in linked for h in new200), 'a new position in a two-recess plate')
+    groups = {s: dict(groups=sum(known[min(c)] == s for c in comp.values()), by_number_of_positions=dict(sorted(collections.Counter(len(c) for c in comp.values() if known[min(c)] == s).items()))) for s in SP}
     pc = {key([dict(q, diameter=0, depth=0) for q in p['defects']]) for p in E if p['group'] == 'C'}; po = {key([dict(q, diameter=0, depth=0) for q in p['defects']]) for p in F if p['kind'] == 'pair'}; no(len(pc) != 100 or pc & po, 'C: not 100 new pairs'); no(any(key([dict(q, diameter=0, depth=0) for q in p['defects']]) not in po for p in D if p['kind'] == 'pair'), 'D: a pair that is not in the 510 plan')
     sizes = {s: {g: {f'{a:g}x{b:g}': c for (a, b), c in sorted(collections.Counter(size(q) for p in E if p['split'] == s and p['group'] == g for q in p['defects']).items())} for g in 'ABCD'} for s in SP}
     for s in SP:
         for g in 'AC': v = [sizes[s][g].get(f'{a:g}x{b:g}', 0) for a, b in OLD]; no(max(v)-min(v) > 2, f'{g} {s}: sizes not balanced {v}')
-    w = [q['diameter'] for p in E for q in p['defects']]; out = dict(passed=not bad, problems=bad[:50], plates=len(E), per_group_and_split={g: {s: n[g, s] for s in SP} for g in 'ABCD'}, recesses_per_split_group_size=sizes, positions_in_two_splits=sum(len(v) > 1 for v in split.values()), training_to_held_out_mm=near, duplicates=sum(v > 1 for v in K.values()), reserved_sizes=sum(size(q) in RESERVED for p in E for q in p['defects']),
+    w = [q['diameter'] for p in E for q in p['defects']]; gap = [float(np.hypot(p['defects'][0]['x']-p['defects'][1]['x'], p['defects'][0]['y']-p['defects'][1]['y'])) for p in E if p['group'] == 'C']; out = dict(passed=not bad, largest_number_of_linked_positions=most, separate_groups=groups, distance_C_mm=dict(min=min(gap), median=float(np.median(gap)), max=max(gap)), problems=bad[:50], plates=len(E), per_group_and_split={g: {s: n[g, s] for s in SP} for g in 'ABCD'}, recesses_per_split_group_size=sizes, positions_in_two_splits=sum(len(v) > 1 for v in split.values()), training_to_held_out_mm=near, duplicates=sum(v > 1 for v in K.values()), reserved_sizes=sum(size(q) in RESERVED for p in E for q in p['defects']),
         recesses_22p5=w.count(22.5), recesses_37p5=w.count(37.5), left_out_sizes=J['left_out_sizes'], short=J['short'], smallest_edge_angle_deg=float(np.degrees(min(smallest_angle(*[(q['x'], q['y']) for q in p['defects']]) for p in E if len(p['defects']) == 2))), most_uses_of_a_position=max(collections.Counter(home(q) for p in E for q in p['defects']).values()))
     (RES/'E1700_plan_check.json').write_text(json.dumps(out, indent=1)); print(json.dumps(out, indent=1)); print('plan check', 'PASSED' if not bad else 'FAILED'); return not bad
 
