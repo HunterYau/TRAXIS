@@ -1,0 +1,865 @@
+{
+ "seed": 20261226,
+ "note": "for the final test on unseen hole sizes only; not part of the dataset folder",
+ "sizes": [
+  [
+   25,
+   1.0
+  ],
+  [
+   25,
+   1.75
+  ],
+  [
+   35,
+   1.0
+  ],
+  [
+   35,
+   1.75
+  ]
+ ],
+ "left_out_sizes": [],
+ "plates": [
+  {
+   "plate": "U001",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    25,
+    1.0
+   ],
+   "position": 122,
+   "defects": [
+    {
+     "x": 232.5,
+     "y": 130.0,
+     "diameter": 25,
+     "depth": 1.0
+    }
+   ]
+  },
+  {
+   "plate": "U002",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    25,
+    1.0
+   ],
+   "position": 20,
+   "defects": [
+    {
+     "x": 117.5,
+     "y": 65.0,
+     "diameter": 25,
+     "depth": 1.0
+    }
+   ]
+  },
+  {
+   "plate": "U003",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    25,
+    1.0
+   ],
+   "position": 1,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 245.0,
+     "diameter": 25,
+     "depth": 1.0
+    }
+   ]
+  },
+  {
+   "plate": "U004",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    25,
+    1.0
+   ],
+   "position": 41,
+   "defects": [
+    {
+     "x": 150.0,
+     "y": 147.5,
+     "diameter": 25,
+     "depth": 1.0
+    }
+   ]
+  },
+  {
+   "plate": "U005",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    25,
+    1.0
+   ],
+   "position": 185,
+   "defects": [
+    {
+     "x": 217.5,
+     "y": 190.0,
+     "diameter": 25,
+     "depth": 1.0
+    }
+   ]
+  },
+  {
+   "plate": "U006",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    25,
+    1.0
+   ],
+   "position": 84,
+   "defects": [
+    {
+     "x": 182.5,
+     "y": 95.0,
+     "diameter": 25,
+     "depth": 1.0
+    }
+   ]
+  },
+  {
+   "plate": "U007",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    25,
+    1.0
+   ],
+   "position": 91,
+   "defects": [
+    {
+     "x": 180.0,
+     "y": 172.5,
+     "diameter": 25,
+     "depth": 1.0
+    }
+   ]
+  },
+  {
+   "plate": "U008",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    25,
+    1.0
+   ],
+   "position": 45,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 165.0,
+     "diameter": 25,
+     "depth": 1.0
+    }
+   ]
+  },
+  {
+   "plate": "U009",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    25,
+    1.0
+   ],
+   "position": [
+    189,
+    165
+   ],
+   "pair_of": "F481",
+   "defects": [
+    {
+     "x": 227.5,
+     "y": 150.0,
+     "diameter": 25,
+     "depth": 1.0
+    },
+    {
+     "x": 347.5,
+     "y": 92.5,
+     "diameter": 25,
+     "depth": 1.75
+    }
+   ]
+  },
+  {
+   "plate": "U010",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    25,
+    1.0
+   ],
+   "position": [
+    127,
+    7
+   ],
+   "pair_of": "E0895",
+   "defects": [
+    {
+     "x": 187.5,
+     "y": 137.5,
+     "diameter": 35,
+     "depth": 1.0
+    },
+    {
+     "x": 135.0,
+     "y": 367.5,
+     "diameter": 25,
+     "depth": 1.0
+    }
+   ]
+  },
+  {
+   "plate": "U011",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    25,
+    1.75
+   ],
+   "position": 202,
+   "defects": [
+    {
+     "x": 165.0,
+     "y": 130.0,
+     "diameter": 25,
+     "depth": 1.75
+    }
+   ]
+  },
+  {
+   "plate": "U012",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    25,
+    1.75
+   ],
+   "position": 247,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 215.0,
+     "diameter": 25,
+     "depth": 1.75
+    }
+   ]
+  },
+  {
+   "plate": "U013",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    25,
+    1.75
+   ],
+   "position": 2,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 112.5,
+     "diameter": 25,
+     "depth": 1.75
+    }
+   ]
+  },
+  {
+   "plate": "U014",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    25,
+    1.75
+   ],
+   "position": 156,
+   "defects": [
+    {
+     "x": 112.5,
+     "y": 97.5,
+     "diameter": 25,
+     "depth": 1.75
+    }
+   ]
+  },
+  {
+   "plate": "U015",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    25,
+    1.75
+   ],
+   "position": 105,
+   "defects": [
+    {
+     "x": 192.5,
+     "y": 190.0,
+     "diameter": 25,
+     "depth": 1.75
+    }
+   ]
+  },
+  {
+   "plate": "U016",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    25,
+    1.75
+   ],
+   "position": 137,
+   "defects": [
+    {
+     "x": 157.5,
+     "y": 72.5,
+     "diameter": 25,
+     "depth": 1.75
+    }
+   ]
+  },
+  {
+   "plate": "U017",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    25,
+    1.75
+   ],
+   "position": 11,
+   "defects": [
+    {
+     "x": 212.5,
+     "y": 87.5,
+     "diameter": 25,
+     "depth": 1.75
+    }
+   ]
+  },
+  {
+   "plate": "U018",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    25,
+    1.75
+   ],
+   "position": 189,
+   "defects": [
+    {
+     "x": 227.5,
+     "y": 150.0,
+     "diameter": 25,
+     "depth": 1.75
+    }
+   ]
+  },
+  {
+   "plate": "U019",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    25,
+    1.75
+   ],
+   "position": [
+    137,
+    146
+   ],
+   "pair_of": "F495",
+   "defects": [
+    {
+     "x": 157.5,
+     "y": 72.5,
+     "diameter": 25,
+     "depth": 1.75
+    },
+    {
+     "x": 205.0,
+     "y": 325.0,
+     "diameter": 35,
+     "depth": 1.0
+    }
+   ]
+  },
+  {
+   "plate": "U020",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    25,
+    1.75
+   ],
+   "position": [
+    70,
+    105
+   ],
+   "pair_of": "E0877",
+   "defects": [
+    {
+     "x": 215.0,
+     "y": 212.5,
+     "diameter": 35,
+     "depth": 1.75
+    },
+    {
+     "x": 310.0,
+     "y": 192.5,
+     "diameter": 25,
+     "depth": 1.75
+    }
+   ]
+  },
+  {
+   "plate": "U021",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    35,
+    1.0
+   ],
+   "position": 7,
+   "defects": [
+    {
+     "x": 135.0,
+     "y": 132.5,
+     "diameter": 35,
+     "depth": 1.0
+    }
+   ]
+  },
+  {
+   "plate": "U022",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    35,
+    1.0
+   ],
+   "position": 74,
+   "defects": [
+    {
+     "x": 242.5,
+     "y": 182.5,
+     "diameter": 35,
+     "depth": 1.0
+    }
+   ]
+  },
+  {
+   "plate": "U023",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    35,
+    1.0
+   ],
+   "position": 239,
+   "defects": [
+    {
+     "x": 225.0,
+     "y": 107.5,
+     "diameter": 35,
+     "depth": 1.0
+    }
+   ]
+  },
+  {
+   "plate": "U024",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    35,
+    1.0
+   ],
+   "position": 60,
+   "defects": [
+    {
+     "x": 205.0,
+     "y": 152.5,
+     "diameter": 35,
+     "depth": 1.0
+    }
+   ]
+  },
+  {
+   "plate": "U025",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    35,
+    1.0
+   ],
+   "position": 165,
+   "defects": [
+    {
+     "x": 152.5,
+     "y": 92.5,
+     "diameter": 35,
+     "depth": 1.0
+    }
+   ]
+  },
+  {
+   "plate": "U026",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    35,
+    1.0
+   ],
+   "position": 70,
+   "defects": [
+    {
+     "x": 215.0,
+     "y": 212.5,
+     "diameter": 35,
+     "depth": 1.0
+    }
+   ]
+  },
+  {
+   "plate": "U027",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    35,
+    1.0
+   ],
+   "position": 168,
+   "defects": [
+    {
+     "x": 165.0,
+     "y": 160.0,
+     "diameter": 35,
+     "depth": 1.0
+    }
+   ]
+  },
+  {
+   "plate": "U028",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    35,
+    1.0
+   ],
+   "position": 13,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 147.5,
+     "diameter": 35,
+     "depth": 1.0
+    }
+   ]
+  },
+  {
+   "plate": "U029",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    35,
+    1.0
+   ],
+   "position": [
+    168,
+    87
+   ],
+   "pair_of": "F493",
+   "defects": [
+    {
+     "x": 165.0,
+     "y": 160.0,
+     "diameter": 35,
+     "depth": 1.0
+    },
+    {
+     "x": 227.5,
+     "y": 327.5,
+     "diameter": 35,
+     "depth": 1.75
+    }
+   ]
+  },
+  {
+   "plate": "U030",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    35,
+    1.0
+   ],
+   "position": [
+    202,
+    45
+   ],
+   "pair_of": "E0899",
+   "defects": [
+    {
+     "x": 165.0,
+     "y": 130.0,
+     "diameter": 25,
+     "depth": 1.0
+    },
+    {
+     "x": 165.0,
+     "y": 252.5,
+     "diameter": 35,
+     "depth": 1.0
+    }
+   ]
+  },
+  {
+   "plate": "U031",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    35,
+    1.75
+   ],
+   "position": 127,
+   "defects": [
+    {
+     "x": 187.5,
+     "y": 137.5,
+     "diameter": 35,
+     "depth": 1.75
+    }
+   ]
+  },
+  {
+   "plate": "U032",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    35,
+    1.75
+   ],
+   "position": 87,
+   "defects": [
+    {
+     "x": 227.5,
+     "y": 172.5,
+     "diameter": 35,
+     "depth": 1.75
+    }
+   ]
+  },
+  {
+   "plate": "U033",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    35,
+    1.75
+   ],
+   "position": 146,
+   "defects": [
+    {
+     "x": 205.0,
+     "y": 175.0,
+     "diameter": 35,
+     "depth": 1.75
+    }
+   ]
+  },
+  {
+   "plate": "U034",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    35,
+    1.75
+   ],
+   "position": 20,
+   "defects": [
+    {
+     "x": 117.5,
+     "y": 65.0,
+     "diameter": 35,
+     "depth": 1.75
+    }
+   ]
+  },
+  {
+   "plate": "U035",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    35,
+    1.75
+   ],
+   "position": 1,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 245.0,
+     "diameter": 35,
+     "depth": 1.75
+    }
+   ]
+  },
+  {
+   "plate": "U036",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    35,
+    1.75
+   ],
+   "position": 2,
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 112.5,
+     "diameter": 35,
+     "depth": 1.75
+    }
+   ]
+  },
+  {
+   "plate": "U037",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    35,
+    1.75
+   ],
+   "position": 7,
+   "defects": [
+    {
+     "x": 135.0,
+     "y": 132.5,
+     "diameter": 35,
+     "depth": 1.75
+    }
+   ]
+  },
+  {
+   "plate": "U038",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    35,
+    1.75
+   ],
+   "position": 165,
+   "defects": [
+    {
+     "x": 152.5,
+     "y": 92.5,
+     "diameter": 35,
+     "depth": 1.75
+    }
+   ]
+  },
+  {
+   "plate": "U039",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    35,
+    1.75
+   ],
+   "position": [
+    1,
+    239
+   ],
+   "pair_of": "F497",
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 245.0,
+     "diameter": 35,
+     "depth": 1.75
+    },
+    {
+     "x": 107.5,
+     "y": 275.0,
+     "diameter": 25,
+     "depth": 1.0
+    }
+   ]
+  },
+  {
+   "plate": "U040",
+   "group": "U",
+   "kind": "unseen_size",
+   "split": "test",
+   "size": [
+    35,
+    1.75
+   ],
+   "position": [
+    247,
+    20
+   ],
+   "pair_of": "E0893",
+   "defects": [
+    {
+     "x": 247.5,
+     "y": 215.0,
+     "diameter": 25,
+     "depth": 1.75
+    },
+    {
+     "x": 382.5,
+     "y": 65.0,
+     "diameter": 35,
+     "depth": 1.75
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "rule": "the corrected rule of the 8 extra tables (dsm_extra_tables.judge), unchanged",
+ "reference": "rebuilt 20 x 2.0",
+ "tables": {
+  "25 x 1": {
+   "size": [
+    25,
+    1.0
+   ],
+   "build_min": 11.960529736677806,
+   "N": 20,
+   "orders": 24,
+   "n_freqs": 807,
+   "max_residual": 8.525449436865315e-11,
+   "fallbacks": 8,
+   "tail": 0.00039096972407638627,
+   "C4": 7.968511240967467e-05,
+   "C4_median": 2.272784037731668e-08,
+   "C4_absolute": 6.276381280434811e-07,
+   "C7": 0.0009545319566428456,
+   "C8": 0.00019357084669194491,
+   "ok": true,
+   "why": "",
+   "installed": true,
+   "project_checks": {
+    "max_residual": {
+     "value": 8.525449436865315e-11,
+     "limit": 1e-09,
+     "passed": true
+    },
+    "C4": {
+     "value": 7.968511240967467e-05,
+     "limit": 0.001,
+     "passed": true
+    },
+    "C7": {
+     "value": 0.0009545319566428456,
+     "limit": 0.01,
+     "passed": true
+    }
+   },
+   "old_rule": "passed",
+   "corrected_rule": "passed"
+  },
+  "25 x 1.75": {
+   "size": [
+    25,
+    1.75
+   ],
+   "build_min": 12.526692887147268,
+   "N": 21,
+   "orders": 25,
+   "n_freqs": 807,
+   "max_residual": 8.03104035107763e-11,
+   "fallbacks": 8,
+   "tail": 0.00011908097144359571,
+   "C4": 0.0005567760487802323,
+   "C4_median": 1.852800755718832e-08,
+   "C4_absolute": 5.474389470880011e-05,
+   "C7": 0.0012636818184163492,
+   "C8": 0.0003379908138769018,
+   "ok": true,
+   "why": "",
+   "installed": true,
+   "project_checks": {
+    "max_residual": {
+     "value": 8.03104035107763e-11,
+     "limit": 1e-09,
+     "passed": true
+    },
+    "C4": {
+     "value": 0.0005567760487802323,
+     "limit": 0.001,
+     "passed": true
+    },
+    "C7": {
+     "value": 0.0012636818184163492,
+     "limit": 0.01,
+     "passed": true
+    }
+   },
+   "old_rule": [
+    "C4 5.6e-04, more than 3 x 5.7e-05 of 20 x 2.0"
+   ],
+   "corrected_rule": "passed"
+  },
+  "35 x 1": {
+   "size": [
+    35,
+    1.0
+   ],
+   "build_min": 15.614518944422404,
+   "N": 27,
+   "orders": 31,
+   "n_freqs": 807,
+   "max_residual": 9.998102671770927e-11,
+   "fallbacks": 17,
+   "tail": 0.00016450636570174577,
+   "C4": 0.0004610642081800448,
+   "C4_median": 2.425557674670917e-08,
+   "C4_absolute": 2.2811045495191706e-06,
+   "C7": 0.0011426924588275084,
+   "C8": 0.00027374743251369594,
+   "ok": true,
+   "why": "",
+   "installed": true,
+   "project_checks": {
+    "max_residual": {
+     "value": 9.998102671770927e-11,
+     "limit": 1e-09,
+     "passed": true
+    },
+    "C4": {
+     "value": 0.0004610642081800448,
+     "limit": 0.001,
+     "passed": true
+    },
+    "C7": {
+     "value": 0.0011426924588275084,
+     "limit": 0.01,
+     "passed": true
+    }
+   },
+   "old_rule": [
+    "C4 4.6e-04, more than 3 x 5.7e-05 of 20 x 2.0"
+   ],
+   "corrected_rule": "passed"
+  },
+  "35 x 1.75": {
+   "size": [
+    35,
+    1.75
+   ],
+   "build_min": 15.644904359181721,
+   "N": 27,
+   "orders": 31,
+   "n_freqs": 807,
+   "max_residual": 7.887968473511699e-11,
+   "fallbacks": 10,
+   "tail": 0.0002968313045538251,
+   "C4": 0.0001525449314530619,
+   "C4_median": 1.2677945948801865e-08,
+   "C4_absolute": 3.615540972609746e-07,
+   "C7": 0.0008874408024508757,
+   "C8": 0.00031349490640475924,
+   "ok": true,
+   "why": "",
+   "installed": true,
+   "project_checks": {
+    "max_residual": {
+     "value": 7.887968473511699e-11,
+     "limit": 1e-09,
+     "passed": true
+    },
+    "C4": {
+     "value": 0.0001525449314530619,
+     "limit": 0.001,
+     "passed": true
+    },
+    "C7": {
+     "value": 0.0008874408024508757,
+     "limit": 0.01,
+     "passed": true
+    }
+   },
+   "old_rule": "passed",
+   "corrected_rule": "passed"
+  }
+ }
+}
