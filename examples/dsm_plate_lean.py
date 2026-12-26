@@ -13,7 +13,7 @@ import time
 import numpy as np
 import psutil
 
-from examples import dsm_assemble as da, dsm_dataset_json as dj, dsm_fast_signals as fs, dsm_full_method as fm, dsm_interact_masked as im, dsm_later_bounces as lb, dsm_plate_fast as pf, dsm_plate_run as pr, dsm_rw_assemble as ra
+from examples import dsm_assemble as da, dsm_dataset_json as dj, dsm_fast_signals as fs, dsm_full_method as fm, dsm_interact_masked as im, dsm_later_bounces as lb, dsm_plate_fast as pf, dsm_plate_run as pr, dsm_ram as ram, dsm_rw_assemble as ra
 
 ALL = tuple(pr.ALL); GB = 2.**30
 
@@ -22,7 +22,7 @@ class Clock:
     def __init__(self): self.t = {}; self.m = {}; self.c = time.process_time(); self.w = time.time()
 
     def __call__(self, k):
-        c = time.process_time(); self.t[k] = self.t.get(k, 0.)+c-self.c; self.c = c; x = psutil.Process().memory_info(); self.m[k] = (round(x.rss/GB, 3), round(x.peak_wset/GB, 3), round(x.peak_pagefile/GB, 3))
+        c = time.process_time(); self.t[k] = self.t.get(k, 0.)+c-self.c; self.c = c; x = psutil.Process().memory_info(); self.m[k] = (round(x.rss/GB, 3), round(ram.peak_gb(), 3), round(getattr(x, 'peak_pagefile', 0)/GB, 3))
 
 
 # ------------------------------------------------------------------------------------------------------------ interaction, any pair of recesses

@@ -9,6 +9,13 @@ RESERVE_GB = 3.
 def free_gb(): return psutil.virtual_memory().available/2**30
 
 
+def peak_gb():
+    """Largest memory of this process so far: peak working set on Windows, ru_maxrss (KiB) on Linux."""
+    m = psutil.Process().memory_info()
+    if hasattr(m, 'peak_wset'): return m.peak_wset/2**30
+    import resource; return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/2**20
+
+
 def workers(per_worker_gb, want, main_gb=0.):
     """Largest number of workers (<= want) that keeps the reserve; 0 if none fits."""
     return max(0, min(want, int((free_gb()-RESERVE_GB-main_gb)//per_worker_gb)))

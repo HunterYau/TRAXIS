@@ -1,4 +1,4 @@
-"""The 510 plates of the dataset: one command file for Windows, needs only Python 3.12 (64 bit) to begin with. See dataset510/README.md.
+"""The 510 plates of the dataset: one command file for Windows and Linux (x86-64; there python3.12 instead of py -3.12), needs only Python 3.12 (64 bit) to begin with. See dataset510/README.md.
 
   py -3.12 plates510.py setup --data "X:\\folder with the data package"
   py -3.12 plates510.py check
@@ -9,11 +9,13 @@
 import argparse
 import configparser
 import os
+import platform
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent; KIT = ROOT/'dataset510'; VENV = KIT/'venv'; PY = VENV/'Scripts/python.exe'; CFG = KIT/'local.cfg'
+ROOT = Path(__file__).resolve().parent; KIT = ROOT/'dataset510'; VENV = KIT/'venv'; PY = VENV/('Scripts/python.exe' if sys.platform == 'win32' else 'bin/python'); CFG = KIT/'local.cfg'
 
 
 def config(data=None):
@@ -37,10 +39,12 @@ def call(*a, env=None):
 
 def install():
     """Own Python environment in dataset510/venv with the exact versions of dataset510/requirements-lock.txt (checksums included)."""
-    if sys.platform != 'win32' or sys.version_info[:2] != (3, 12) or sys.maxsize < 2**32: sys.exit(f'needs 64-bit Python 3.12 on Windows; this is {sys.version}')
-    if not PY.exists() and call(sys.executable, '-m', 'venv', VENV): sys.exit('could not make the Python environment')
+    if not (sys.platform == 'win32' or sys.platform == 'linux' and platform.machine() == 'x86_64') or sys.version_info[:2] != (3, 12) or sys.maxsize < 2**32: sys.exit(f'needs 64-bit Python 3.12 on Windows or Linux x86-64; this is {sys.version} on {sys.platform} {platform.machine()}')
+    if not PY.exists() and call(sys.executable, '-m', 'venv', VENV):
+        uv = shutil.which('uv') if sys.platform == 'linux' else None; shutil.rmtree(VENV, ignore_errors=True)                # Linux without ensurepip (python3-venv not installed): uv
+        if not uv or call(uv, 'venv', '--seed', '--python', sys.executable, VENV): sys.exit('could not make the Python environment')
     t = VENV/'tmp'; t.mkdir(exist_ok=True)
-    if call(PY, '-m', 'pip', 'install', '--isolated', '--no-cache-dir', '--disable-pip-version-check', '--only-binary', ':all:', '--no-deps', '--require-hashes', '-r', KIT/'requirements-lock.txt', env=dict(TEMP=str(t), TMP=str(t))): sys.exit('setup FAILED: packages could not be installed (internet connection?)')
+    if call(PY, '-m', 'pip', 'install', '--isolated', '--no-cache-dir', '--disable-pip-version-check', '--only-binary', ':all:', '--no-deps', '--require-hashes', '-r', KIT/'requirements-lock.txt', env=dict(TEMP=str(t), TMP=str(t), TMPDIR=str(t))): sys.exit('setup FAILED: packages could not be installed (internet connection?)')
 
 
 def main():

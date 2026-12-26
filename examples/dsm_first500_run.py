@@ -55,7 +55,7 @@ def job(kind, a, q):
         elif kind == 'fit': dp.Bench(root/'walls', root/'fits', sealed=True).fits(a['fit'], dp.pl.Clock()); r = {}
         else:
             p = a['plate']; r = dp.make(dp.Bench(root/'walls', root/'fits', sealed=True, shared=root/'shared'), p['plate'], p['defects'], Path(a['out'])/'plates', refused=Path(a['out'])/'refused', extra=dict(split=p['split'], kind=p['kind'])); r.pop('signals', None)
-        m = psutil.Process().memory_info(); q.put(dict(ok=True, cpu_s=time.process_time()-t, wall_s=time.time()-w, peak_gb=m.peak_wset/dr.GB, result=r))
+        q.put(dict(ok=True, cpu_s=time.process_time()-t, wall_s=time.time()-w, peak_gb=ram.peak_gb(), result=r))
     except BaseException as e: q.put(dict(ok=False, error=f'{type(e).__name__}: {e}'))
 
 
