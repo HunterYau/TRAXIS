@@ -19,8 +19,20 @@ from examples import dsm_causal_band5 as c5, dsm_data as dd, dsm_dataset_json as
 OUT = Path('outputs/dsm/dataset'); NODES, DROP, FMAX = 160, 3e-3, 440e3; KEEP = 54; L_MM = 500.; RPZT = 3.5; C_S0 = 5400.; PRE = 5e-3; T_END = 400e-6
 SIZES = tuple((D, d) for D in (20, 30, 40) for d in (.75, 1.5, 2.)); RIM_EDGE, RIM_PZT, RIM_RIM = 40., 40., 20.; ALL = pl.ALL; WALL_A = .020          # all walls are stored at the 40 mm order limits
 
+NEW_SIZES = ((25, 1.4), (35, 1.4), (30, 1.1), (20, 1.1), (40, 1.1), (22.5, 1.75), (37.5, 1.75), (30, 1.75))          # extra plates, 2026-12-25; the 510-plate plan uses SIZES only
+RESERVED = ((25, 1.), (25, 1.75), (35, 1.), (35, 1.75))                                                              # only for the final test on unseen shapes: never in these plates
+
 
 class BadPlate(ValueError): pass
+
+
+
+def usable():
+    """The nine sizes and every new size whose finished table is in the data folder."""
+    return SIZES+tuple(s for s in NEW_SIZES if table_path(*s).exists())
+
+
+def number(v): return int(v) if float(v).is_integer() else float(v)                    # 20.0 -> 20, 22.5 stays 22.5
 
 
 def check_plate(D, rim_pzt=RIM_PZT):
@@ -28,7 +40,7 @@ def check_plate(D, rim_pzt=RIM_PZT):
     if len(D) not in (1, 2): raise BadPlate('one or two defects')
     for q in D:
         ft.check_centre((q['x'], q['y'])); a = q['diameter']/2
-        if (q['diameter'], q['depth']) not in SIZES: raise BadPlate(f'no table for {q["diameter"]} x {q["depth"]} mm')
+        if (q['diameter'], q['depth']) not in usable(): raise BadPlate(f'no table for {q["diameter"]} x {q["depth"]} mm')
         e = min(q['x'], q['y'], L_MM-q['x'], L_MM-q['y'])-a; p = min(np.hypot(q['x']-x, q['y']-y) for x, y in s6.PZT8.values())-a-RPZT
         if e < RIM_EDGE-1e-9: raise BadPlate(f'rim {e:.2f} mm from a plate edge (limit {RIM_EDGE:g})')
         if p < rim_pzt-1e-9: raise BadPlate(f'rim {p:.2f} mm from a PZT (limit {rim_pzt:g})')
@@ -38,7 +50,7 @@ def check_plate(D, rim_pzt=RIM_PZT):
 
 
 # ------------------------------------------------------------------------------------------------------------ inputs
-def table_path(D, d): return dd.TABLES/f'scattering/D{D}_d{d:g}.npz'
+def table_path(D, d): return dd.TABLES/f'scattering/D{D:g}_d{d:g}.npz'
 
 
 def table(D, d):
@@ -158,7 +170,7 @@ def git(*a): return subprocess.run(['git', *a], capture_output=True, text=True, 
 def make(bench, name, D, folder=None, save=True, rim_pzt=RIM_PZT, refused=None, extra=None):
     """One plate. Returns the log record; the file <name>.npz exists only if every check passed. rim_pzt: other values only for the label test (S1 is 39.75 mm from P1).
     refused: folder for the signals of a refused plate, with labels and the failed check. extra: more labels for the file (split, kind)."""
-    folder = Path(folder or OUT/'pilot'); folder.mkdir(parents=True, exist_ok=True); ck = pl.Clock(); t0 = time.time(); c0 = time.process_time(); D = [{k: float(q[k]) for k in ('x', 'y', 'diameter', 'depth')} for q in D]; D = [dict(q, diameter=int(q['diameter'])) for q in D]; rec = dict(plate=name, defects=D); info = {}
+    folder = Path(folder or OUT/'pilot'); folder.mkdir(parents=True, exist_ok=True); ck = pl.Clock(); t0 = time.time(); c0 = time.process_time(); D = [{k: float(q[k]) for k in ('x', 'y', 'diameter', 'depth')} for q in D]; D = [dict(q, diameter=number(q['diameter'])) for q in D]; rec = dict(plate=name, defects=D); info = {}
     try:
         check_plate(D, rim_pzt); P = {f'D{i+1}': q for i, q in enumerate(D)}; S = {}; fit = {}
         for s, q in P.items(): T, n = table(q['diameter'], q['depth']); S[s] = dict(pos=np.array([q['x'], q['y']])/1e3, a=q['diameter']/2e3, T=T, nT=n)

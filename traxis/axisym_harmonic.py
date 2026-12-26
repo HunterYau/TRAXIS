@@ -283,8 +283,12 @@ def device_bytes(system, nr, steps, nrec):
 
 
 def stable_dt(system, iterations=200, seed=0):
-    """CD limit 2 / sqrt(lambda_max(M^-1 K)) by power iteration on M^-1/2 K M^-1/2 (GPU), with a 2 % margin."""
-    import cupy as cp
+    """CD limit 2 / sqrt(lambda_max(M^-1 K)) by power iteration on M^-1/2 K M^-1/2 (GPU), with a 2 % margin. Without cupy: the same iteration on the CPU."""
+    try: import cupy as cp
+    except ImportError:
+        K = system.K.tocsr(); n = system.dofs; s = 1/np.sqrt(system.mass); v = np.random.default_rng(seed).standard_normal(n); lam = 0.
+        for _ in range(iterations): w = s*(K@(s*v)); lam = float(np.linalg.norm(w)/np.linalg.norm(v)); v = w/np.linalg.norm(w)
+        return 2/math.sqrt(1.02*lam), lam
     K = system.K; mod = _module(1); f = mod.get_function('spmv'); n = system.dofs; g = ((n+255)//256,); b = (256,)
     rp, ci, kv = cp.asarray(K.indptr.astype(np.int32)), cp.asarray(K.indices.astype(np.int32)), cp.asarray(K.data)
     s = cp.asarray(1/np.sqrt(system.mass)); v = cp.asarray(np.random.default_rng(seed).standard_normal(n)); w = cp.empty(n); lam = 0.

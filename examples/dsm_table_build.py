@@ -3,6 +3,8 @@ order rule and integrity record. Resumes per order after an interruption.
 
   python -m examples.dsm_table_build build D_mm depth_mm [workers]
   python -m examples.dsm_table_build check D_mm depth_mm
+  python -m examples.dsm_table_build compare D_mm depth_mm      a table built again against the stored one of the data folder; changes nothing
+  python -m examples.dsm_table_build install D_mm depth_mm      a finished, checked table into the data folder, in the form the plates use
 """
 import json
 import sys
@@ -15,6 +17,9 @@ LABEL = '_g1800'; PAUSE = Path('outputs/dsm/PAUSE_CPU')
 
 
 def low_priority():
+    if sys.platform != 'win32':
+        import os
+        return os.nice(10)
     import ctypes
     ctypes.windll.kernel32.SetPriorityClass(ctypes.c_void_p(-1), 0x4000)      # below normal; workers inherit it
 
@@ -93,7 +98,24 @@ def check(D, d):
     print(json.dumps(out, indent=1)); return out
 
 
+def compare(D, d):
+    """Largest difference to the stored table, relative to the largest entry of the stored table."""
+    from examples import dsm_dataset_plate as dp, dsm_sim30_cmp as sc
+    p = dp.table_path(D, d)
+    if not p.exists(): raise SystemExit(f'no stored table {p}')
+    T = sc._generic(D, d); S = np.load(p)['T']; e = float(np.abs(T-S).max()/np.abs(S).max()); print(json.dumps(dict(table=p.name, largest_difference=e, shape=list(S.shape)))); return e
+
+
+def install(D, d):
+    from examples import dsm_dataset_plate as dp
+    if (D, d) not in dp.NEW_SIZES: raise SystemExit(f'{D} x {d} is not one of the new sizes {dp.NEW_SIZES}')
+    if dp.table_path(D, d).exists(): raise SystemExit('already there: stored tables are never overwritten')
+    c = check(D, d)
+    if c['N'] is None or not c['max_residual'] <= 1e-9 or not np.isfinite(list(c['tail_rel'].values())).all(): raise SystemExit('table not complete or not accurate enough: not installed')
+    T, n = dp.table(D, d); print(f'installed {dp.table_path(D, d)}: {T.shape}, orders up to {int(n.max())}')
+
+
 if __name__ == '__main__':
-    c, D, d, *w = sys.argv[1:]
-    if c == 'build': build(int(D), float(d), int(w[0]) if w else 3)
-    else: check(int(D), float(d))
+    c, D, d, *w = sys.argv[1:]; D = int(float(D)) if float(D).is_integer() else float(D)          # 22.5 stays 22.5; 20 stays 20 (file names)
+    if c == 'build': build(D, float(d), int(w[0]) if w else 3)
+    else: dict(check=check, compare=compare, install=install)[c](D, float(d))
