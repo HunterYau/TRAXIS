@@ -60,3 +60,10 @@ If both fail: cause of the error, and cost of applying glue earlier (runs, GPU t
 ## 6. Rules for the runs
 One GPU job at a time and only with no other compute job on the GPU; at least 3 GB RAM free; at most 6 h GPU in total; nothing existing is overwritten (`outputs/dsm/glue`, new). The external drive E: is not connected (it is with the other computer):
 no large files are made, only ring records (below 0.5 GB per run). No push, no cloud.
+
+## 7. Notes during the work (2026-12-25)
+- The first small build with 30 um was not identical: `30*1e-6` is not the same number as `30e-6`. Thickness is now um/1e6. Afterwards identical (check 1a).
+- The first start of R30 stopped at its mesh check, before any GPU step: the PZT matrices differed in the last digit from those of `Z_healthy`. Cause: one arithmetic thread instead of the default. With the default setting they are equal, with and without
+  the glue option. The three full runs use the default setting; all small runs used one thread, so they agree among each other.
+- Checks 1a, 1c, 1d, 2a, 2b, 2c and the interpolation test (15 and 52 um) passed; numbers in `docs/research-results/dsm/glue`.
+- Parts of the recess signal (S0/A0 sent and received) for all 56 pairs: about 5 s per plate with stored fits and walls; same result as four separate masked calculations (4e-16).
