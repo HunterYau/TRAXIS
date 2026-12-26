@@ -57,15 +57,17 @@ def job(kind, a, q):
         if kind == 'wall': mat = dp.pf.Material(); L = dp.wall_limits(mat); dp.build_wall(mat, L, dp.wall_path(root/'walls', *a['wall'], L), *a['wall'], sealed=True); r = {}
         elif kind == 'fit': dp.Bench(root/'walls', root/'fits', sealed=True).fits(a['fit'], dp.pl.Clock()); r = {}
         else:
-            p = a['plate']; r = dp.make(dp.Bench(root/'walls', root/'fits', sealed=True, shared=root/'shared'), p['plate'], p['defects'], Path(a['out'])/'plates', refused=Path(a['out'])/'refused', extra=dict(split=p['split'], kind=p['kind'])); r.pop('signals', None)
+            p = a['plate']; r = dp.make(dp.Bench(root/'walls', root/'fits', sealed=True, shared=root/'shared'), p['plate'], p['defects'], Path(a['out'])/'plates', refused=Path(a['out'])/'refused', extra={k: p[k] for k in ('split', 'kind', 'group') if k in p}); r.pop('signals', None)
         q.put(dict(ok=True, cpu_s=time.process_time()-t, wall_s=time.time()-w, peak_gb=ram.peak_gb(), result=r))
     except BaseException as e: q.put(dict(ok=False, error=f'{type(e).__name__}: {e}'))
 
 
 class Run:
+    PLAN = 'F500_plan.json'; DISK = DISK_GB
+
     def __init__(self, root=None, out=None, plates=None, limit=LIMIT, workers=WORKERS):
         """root: walls, fits, shared; out: plates, refused, run (other folder only for tests)."""
-        root = root or dd.DATA; self.root, self.out = Path(root), Path(out or root); self.full = plates is None; self.workers = workers; self.cap = caps(workers); self.took = {}; self.dir = self.out/'run'; self.plan_file = dj.RES/'F500_plan.json'; P = json.loads(self.plan_file.read_text(encoding='utf-8'))['plates']
+        root = root or dd.DATA; self.root, self.out = Path(root), Path(out or root); self.full = plates is None; self.workers = workers; self.cap = caps(workers); self.took = {}; self.dir = self.out/'run'; self.plan_file = dj.RES/self.PLAN; P = json.loads(self.plan_file.read_text(encoding='utf-8'))['plates']
         self.plates = [P[i] for i in np.random.default_rng(f5.SEED).permutation(len(P))] if plates is None else [p for n in plates for p in P if p['plate'] == n]; self.most = int(limit*len(self.plates)+1e-9); self.skip = {p['plate']: NOT_POSSIBLE[p['plate']] for p in self.plates if p['plate'] in NOT_POSSIBLE}; self.rec = self.dir/'records.jsonl'; self.last = 0.
 
     def log(self, s):
@@ -90,10 +92,16 @@ class Run:
             if psutil.pid_exists(o['pid']) and abs(psutil.Process(o['pid']).create_time()-o['created']) < 2: raise Halt(f'the run is already going (process {o["pid"]})')
         st.dump(p, dict(pid=os.getpid(), created=psutil.Process().create_time())); return p
 
+    def sizes(self): return dp.SIZES
+
+    def failed(self, kind, name, error, J):
+        """True if the run may go on after this failed job (extra plates only); a text: a reason to stop."""
+        return False
+
     def fixed(self):
         """Plan, code and inputs must be those of the first start; otherwise one dataset would mix two versions."""
         now = dict(plan=hashlib.sha256(json.dumps(json.loads(self.plan_file.read_text(encoding='utf-8'))['plates'], sort_keys=True).encode()).hexdigest(), format=rs.FORMAT, healthy=st.check(self.root/'shared'/rs.HEALTHY)['sha256'], code=code(),
-                   tables={f'D{D}_d{d:g}': (dp.table(D, d), st.sha(dp.table_path(D, d)))[1] for D, d in dp.SIZES}, material={p.name: st.sha(p) for p in sorted(dp.pf.CACHE.glob('all_*.npy'))+[dp.pf.CACHE.parent/'CW.npy']}, records={s: st.sha(dp.ft.BIG/f'thin_{s}/records.npz') for s in ('P1', 'P2')})
+                   tables={f'D{D}_d{d:g}': (dp.table(D, d), st.sha(dp.table_path(D, d)))[1] for D, d in self.sizes()}, material={p.name: st.sha(p) for p in sorted(dp.pf.CACHE.glob('all_*.npy'))+[dp.pf.CACHE.parent/'CW.npy']}, records={s: st.sha(dp.ft.BIG/f'thin_{s}/records.npz') for s in ('P1', 'P2')})
         for k, v in json.loads((dj.RES/'healthy_maps.json').read_text(encoding='utf-8'))['files'].items():                  # 24 GB: size only, the checksum is on record
             if (dp.ft.BIG/k).stat().st_size != v['bytes']: raise Halt(f'healthy map {k}: other size than on record')
         p = self.dir/'inputs.json'
@@ -120,7 +128,7 @@ class Run:
         n = [r for r in R.values() if not r['accepted']]
         if len(n) > self.most: return f'{len(n)} of {len(self.plates)} planned plates are refused (more than {self.most})'
         if (self.dir/'STOP').exists(): return 'run/STOP exists'
-        if shutil.disk_usage(self.out).free/dr.GB < DISK_GB: return f'less than {DISK_GB:g} GB free on the disk'
+        if shutil.disk_usage(self.out).free/dr.GB < self.DISK: return f'less than {self.DISK:g} GB free on the disk'
 
     def finish(self, p, r):
         """Record of one plate, written and flushed before the next step. Returns a reason to stop, or None."""
@@ -166,6 +174,7 @@ class Run:
                     try: r = q.get(timeout=5)
                     except Exception: r = dict(ok=False, error=f'process ended with code {pr.exitcode}')
                     pr.join(30); run.remove(j); count += 1
+                    if not r['ok'] and (g := self.failed(kind, name, r['error'], J)): why = why or (g if isinstance(g, str) else None); continue
                     if not r['ok']: why = why or f'{name}: {r["error"]}'; self.log(f'FAILED {name}: {r["error"]}'); continue
                     for v in J.values():
                         if name in v[2]: v[2].remove(name)
