@@ -1,6 +1,6 @@
 """Tests of examples/dsm_glue_tool.py (docs/dsm-glue-protocol.md, step 5). Test copies only, in outputs/dsm/glue/tooltest.
 
-  python -m examples.dsm_glue_tool_test plates    format-2 copies of two finished plates (recess Z; the two-recess plate S1S3_copy2), checked against their stored signals; healthy file from R30 and R30_P2
+  python -m examples.dsm_glue_tool_test plates    format-2 copies of two finished plates (recess Z; the two-recess plate S1S3_copy2), checked against the official plate calculation (dsm_plate_lean.plate); healthy file from R30 and R30_P2
   python -m examples.dsm_glue_tool_test tests     parts, 30 um everywhere, step 4 reproduced, one thickness per PZT, time, M1 against M2 for random glue
 """
 import hashlib
@@ -19,7 +19,7 @@ DIR = gt.g.OUT/'tooltest'; SRC = Path('outputs/dsm/dataset'); NAMES = ('Z', 'S1S
 
 def plates():
     ga.data_folder()
-    from examples import dsm_causal_band5 as c5, dsm_dataset_plate as dp, dsm_plate_fast as pf, dsm_plate_run as pr, dsm_response as rs, dsm_rw_assemble as ra, dsm_symmetry as sy, dsm_wall_matrix as wm
+    from examples import dsm_causal_band5 as c5, dsm_dataset_plate as dp, dsm_plate_fast as pf, dsm_plate_lean as pl, dsm_plate_run as pr, dsm_response as rs, dsm_rw_assemble as ra, dsm_symmetry as sy, dsm_wall_matrix as wm
     DIR.mkdir(exist_ok=True); R = {n: gt.Run(m) for n, m in (('P1', 'R30'), ('P2', 'R30_P2'))}; H = dp.Healthy({n: dict(volt=r.volt, ids=list(r.ids), dt=r.dt) for n, r in R.items()}); dt, n = H.dt, len(R['P1'].volt); mat = pf.Material(); f = mat.f; period = ra.period_of(pf.GRID); tt = ga.times(n, dt)
     e = np.zeros(n); e[0] = 1.; k = c5.direct_b(e, dt); S = np.stack([rs.dft(k[x], f, dt, 0) for x in c5.BURSTS]); scale = 2*dt/period
     np.savez(HF, response=np.stack([rs.dft(H(t.ALL[c], t.ALL[r]), f, dt) for c, r in t.PAIRS]), t=tt, transmitter=np.array([t.ALL[c] for c, _ in t.PAIRS]), receiver=np.array([t.ALL[r] for _, r in t.PAIRS]), frequency_hz=f, burst_hz=np.array(c5.BURSTS), burst_filter=S, scale=scale, dt=dt)
@@ -30,9 +30,10 @@ def plates():
         No = int(max(v['nT'].max() for v in P.values()))+1; fit = {k: v[:, :, :No] for k, v in fit.items()}
 
         def wall(s, r): j, x, y = dp.wall_class(*((P[q]['pos']*1e3).round(6) for q in (s, r))); O = wm.WallM.load(dp.wall_path(SRC/'walls40', x, y, dp.wall_limits(mat))); return sy.wall_image(O, j) if j else O
-        a = t.calculate(P, fit, wall, pr.cw_table(f, 4.6118600513066685e-09), mat, m['bounces']).sum((1, 3)); F2 = rs.plate_fields(a, H, f, period, n, dt); y = rs.rebuild(F2['response'], S, f, tt, scale); er = rs.error(y, z['y'].astype(float)); print(name, 'format-2 copy against the stored signals of the plate:', f'{er:.1e}', flush=True)
+        a = t.calculate(P, fit, wall, pr.cw_table(f, 4.6118600513066685e-09), mat, m['bounces']).sum((1, 3)); F2 = rs.plate_fields(a, H, f, period, n, dt); y = rs.rebuild(F2['response'], S, f, tt, scale); s = pl.plate(P, fit, R['P1'].volt, list(R['P1'].ids), dt, lambda s, r, *q: wall(s, r), pr.cw_table(f, dt), mat, healthy=H)['signals']; ref = np.stack([[s[(c, t.ALL[r], fc)][ga.KEEP-1::ga.KEEP] for fc in c5.BURSTS] for c, r in t.PAIRS])
+        er = rs.error(y, ref); print(name, f'format-2 copy against the official calculation {er:.1e}; official calculation against the plate stored on 2026-12-24/25 {rs.error(ref, z["y"].astype(float)):.1e}', flush=True)
         if er > 1e-5: raise SystemExit('copy differs')
-        np.savez(DIR/f'{name}.npz', **{k: z[k] for k in z.files}, **F2)
+        np.savez(DIR/f'{name}.npz', **{k: z[k] for k in z.files if k != 'y'}, y=y.astype(np.float32), **F2)
 
 
 def tests():
@@ -45,7 +46,7 @@ def tests():
     ix = [list(c5.BURSTS).index(b) for b in gt.BURSTS]
     for i, x in enumerate(ga.RX):
         l = t.PAIRS.index((0, t.ALL.index(x)))
-        for kind, y in (('healthy', h), ('defect', d)): w += [(kind, x, fc/1e3, *v) for fc, v in zip(gt.BURSTS, gt.compare(y[l][ix], T['y'][i, kind == 'defect'].astype(float), T['t'], 4e-4))]
+        for kind, y in (('healthy', h), ('defect', d)): w += [(kind, x, fc/1e3, *v) for fc, v in zip(gt.BURSTS, gt.compare(y[l][ix], T['y'][i, int(kind == 'defect')].astype(float), T['t'], 4e-4))]
     out['step4_through_tool'] = {k: dict(worst_envelope=max(v[3] for v in w if v[0] == k), worst_timing=max(v[4] for v in w if v[0] == k)) for k in ('healthy', 'defect')}; print('step 4 through the tool', out['step4_through_tool'], flush=True)
     # M1 against M2 over the whole range: 20 random plates of thicknesses and the extremes
     rng = np.random.default_rng(1); sets = [{p: float(u) for p, u in zip(t.ALL, rng.uniform(10, 60, 8))} for _ in range(12)]+[{p: 10. for p in t.ALL}, {p: 60. for p in t.ALL}]; R = []

@@ -67,3 +67,27 @@ no large files are made, only ring records (below 0.5 GB per run). No push, no c
   the glue option. The three full runs use the default setting; all small runs used one thread, so they agree among each other.
 - Checks 1a, 1c, 1d, 2a, 2b, 2c and the interpolation test (15 and 52 um) passed; numbers in `docs/research-results/dsm/glue`.
 - Parts of the recess signal (S0/A0 sent and received) for all 56 pairs: about 5 s per plate with stored fits and walls; same result as four separate masked calculations (4e-16).
+
+## 8. Results (2026-12-25)
+**Step 4** (one comparison, d5a6a1d; 35 healthy and 35 recess signals from P1, 0-400 us; limits 5 % and 0.01 periods). Worst (median):
+
+| Method | Healthy envelope | Recess envelope | Worst timing, healthy / recess (periods) | |
+|---|---|---|---|---|
+| M0 none | 15.5 % (5.1 %) | 15.9 % (5.3 %) | 0.0083 / 0.0083 | fail |
+| M1 one factor per PZT | 4.1 % (0.5 %) | 3.3 % (0.5 %) | 0.0036 / 0.0035 | pass |
+| M2 S0 and A0 separate | 0.7 % (0.3 %) | 1.1 % (0.3 %) | 0.0012 / 0.0019 | pass |
+
+M1 is worst at 300 kHz. The best possible single factor (fitted to the answer) reaches 3.9 % / 4.3 %: the rest cannot be removed with one factor.
+**M1 over the whole range** (against M2, not against a simulation; recess Z, 56 pairs): 12 random plates of 10-60 um up to 3.8 % healthy, 5.1 % recess (0.06 % of the recess signals above the limit); all PZTs 10 um: 5.3 % / 6.8 %, 11-12 % of the signals above the limit; all 60 um: 3.4 % / 4.4 %.
+So M1 passes the registered test but does not keep the limit for every thickness from 10 to 60 um. M2 is the method to use.
+
+**Step 5, tool** `examples/dsm_glue_tool.py`, tests `examples/dsm_glue_tool_test.py`, `tool_tests.json`:
+- 30 um everywhere: healthy 2.6e-8, recess 0 (limit 1e-6). Thicknesses are saved with the result. Plate files unchanged (SHA256). Existing output is refused.
+- Step 4 through the tool, with the recess signals of the plate calculation instead of the direct ones: healthy 0.7 %, recess 1.2 %, timing 0.002: within the limits.
+- Time, one thread: parts once per plate 5.5 s (one recess), 32 s (two recesses), 1.7 MB per plate; then 0.02 s per set of thicknesses and 0.4 s for the bursts.
+- M2 needs the fits and walls of the plate once. The healthy split comes from R30 and R30_P2 and serves all plates.
+- Test copies: made here in format 2, equal to the official calculation of today within 6e-8. The first try compared with the signals stored in the label test and stopped at 1.7e-5 (own limit 1e-5). The official calculation of today differs from those files by the same 1.7e-5 (3.0e-5 for the
+  two-recess plate). Not caused by the mirrored wall (same with the original wall), nor by the scattering table or CW (identical). Cause not found; 0.003 % at most, far below every accuracy limit.
+
+**GPU:** 19 small runs 58 min, R30 43, G_healthy 46, G_defect 46, R30_P2 43 min: 3.9 h.
+**Not tested directly:** other transmitters than P1, other recesses, two or more recesses with glue differences, other sets of thicknesses. The bond model itself (uniform salol layer, stiffness and loss) is assumed.

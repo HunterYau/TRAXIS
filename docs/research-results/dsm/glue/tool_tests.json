@@ -1,0 +1,101 @@
+{
+ "Z": {
+  "parts_s": 5.557337045669556,
+  "adjust_s": 0.02251148223876953,
+  "signals_s": 0.3838634490966797,
+  "parts_sum_error": 2.6404666599798095e-08,
+  "parts_mb": 1.654016,
+  "same_at_30um": {
+   "healthy": 2.6090208525013445e-08,
+   "defect": 0.0,
+   "M1_healthy": 2.6090208525013445e-08,
+   "M1_defect": 0.0
+  },
+  "saved_glue": {
+   "P1": 30.0,
+   "P2": 30.0,
+   "P3": 30.0,
+   "P4": 30.0,
+   "P5": 30.0,
+   "P6": 30.0,
+   "P7": 30.0,
+   "P8": 30.0
+  }
+ },
+ "S1S3_copy2": {
+  "parts_s": 32.433608531951904,
+  "adjust_s": 0.02001476287841797,
+  "signals_s": 0.3969728946685791,
+  "parts_sum_error": 2.672727220946466e-08,
+  "parts_mb": 1.654052,
+  "same_at_30um": {
+   "healthy": 2.6090208525013445e-08,
+   "defect": 0.0,
+   "M1_healthy": 2.6090208525013445e-08,
+   "M1_defect": 0.0
+  },
+  "saved_glue": {
+   "P1": 30.0,
+   "P2": 30.0,
+   "P3": 30.0,
+   "P4": 30.0,
+   "P5": 30.0,
+   "P6": 30.0,
+   "P7": 30.0,
+   "P8": 30.0
+  }
+ },
+ "step4_through_tool": {
+  "healthy": {
+   "worst_envelope": 0.007228452077288525,
+   "worst_timing": 0.001184739988356427
+  },
+  "defect": {
+   "worst_envelope": 0.011769926616758174,
+   "worst_timing": 0.0019551826269150817
+  }
+ },
+ "M1 against M2, healthy, 12 random plates": {
+  "worst_envelope": 0.03754038743419635,
+  "at": "P8-P5 300 kHz",
+  "median": 0.0023796077308809067,
+  "worst_timing": 0.004263132924860916,
+  "share_above_limit": 0.0
+ },
+ "M1 against M2, healthy, all 10 um": {
+  "worst_envelope": 0.05317267818933164,
+  "at": "P1-P7 300 kHz",
+  "median": 0.014949228755547871,
+  "worst_timing": 0.005903705925714891,
+  "share_above_limit": 0.11428571428571428
+ },
+ "M1 against M2, healthy, all 60 um": {
+  "worst_envelope": 0.033873720913579236,
+  "at": "P2-P8 300 kHz",
+  "median": 0.0073925663414012716,
+  "worst_timing": 0.004128721067411716,
+  "share_above_limit": 0.0
+ },
+ "M1 against M2, defect, 12 random plates": {
+  "worst_envelope": 0.050566342228645714,
+  "at": "P5-P8 300 kHz",
+  "median": 0.002677837803781261,
+  "worst_timing": 0.0039197531098935316,
+  "share_above_limit": 0.0005952380952380953
+ },
+ "M1 against M2, defect, all 10 um": {
+  "worst_envelope": 0.067655243386211,
+  "at": "P7-P5 300 kHz",
+  "median": 0.013207991794408413,
+  "worst_timing": 0.005857687135204027,
+  "share_above_limit": 0.12142857142857143
+ },
+ "M1 against M2, defect, all 60 um": {
+  "worst_envelope": 0.044229664703729965,
+  "at": "P7-P5 300 kHz",
+  "median": 0.00639410306507591,
+  "worst_timing": 0.003920296777135403,
+  "share_above_limit": 0.0
+ },
+ "plate_files_unchanged": true
+}
