@@ -97,16 +97,17 @@ def select_defect(mesh, removed):
     mesh.recess_elements = f; mesh.removed = tuple(removed); return f
 
 
-def config(mesh, transmitter, removed=(), material=PZT_MATERIAL, body_mass='lumped'):
+def config(mesh, transmitter, removed=(), material=PZT_MATERIAL, body_mass='lumped', bond_m=None):
     ids = list(mesh.pzt_centers)
     if transmitter not in ids: raise ValueError(f'{transmitter} is not a PZT of this plate')
+    own = {} if bond_m is None else dict(bond_thickness_m={k: float(bond_m[k]) for k in ids})          # only written when given: the old config stays as it was
     return dict(model='dsm-plate', removed=list(removed), defect=bool(removed),
                 plate=dict(L_m=mesh.Lx, **({} if mesh.Ly == mesh.Lx else dict(Ly_m=mesh.Ly)), thickness_m=mesh.thickness, edges='free', material_file='configs/materials/aluminum-plate.json'),
                 pzts=[dict(id=k, plate_center_m=list(mesh.pzt_centers[k]), model_center_m=list(mesh.pzt_centers[k]), quadrant='full',
                            radius_m=RPZT, thickness_m=TPZT, face='top', poling_sign=1, electrical='voltage' if k == transmitter else 'open')
                       for k in ids],
                 pzt_id_to_position_m={k: list(v) for k, v in mesh.pzt_centers.items()}, channel_order=ids, transmitter=transmitter,
-                pzt_material=material, pzt_body_mass=body_mass, pzt_body=dict(order_xy=ORDER, z_order=3), bond=BOND,
+                pzt_material=material, pzt_body_mass=body_mass, pzt_body=dict(order_xy=ORDER, z_order=3), bond=BOND, **own,
                 recesses=[dict(id=r['id'], center_m=list(r['c']), radius_m=r['R'], depth_m=r['depth'], face='bottom', patch=dict(P=r['P'], n_in=r['n_in'],
                           n_out=r['n_out'], a_frac=r.get('a_frac', .55)), built='nominal') for r in mesh.recesses],
                 interface_z_m=mesh.interface_z, mesh_parameters=dict(h_m=mesh.h, pzt_patch=PZT_PATCH, order=ORDER),
@@ -122,13 +123,15 @@ def frame_eta4(points, L, width, cmax=5400.):
     s = np.clip(d/width, 0, 1); return np.tile(9*cmax*4/width*s**3, 3)
 
 
-def build_cpu(mesh, transmitter, removed=(), material=PZT_MATERIAL, body_mass='lumped', frame=None):
-    """Element subset, constraints and PZT bodies (in mesh.pzt_centers order) on the CPU, as q5_plate8.build_cpu (frame full)."""
+def build_cpu(mesh, transmitter, removed=(), material=PZT_MATERIAL, body_mass='lumped', frame=None, bond_m=None):
+    """Element subset, constraints and PZT bodies (in mesh.pzt_centers order) on the CPU, as q5_plate8.build_cpu (frame full).
+    bond_m: None (30 um under every PZT) or {id: glue thickness in m} for every PZT; everything else of the bond is unchanged."""
     from traxis.conforming_bond import load_bond
     from traxis.material_config import plate_material, pzt_material
     from traxis.pzt_receiver import DiskGeometry
     from traxis.sparse_pzt import build_body
-    select_defect(mesh, removed); cfg = config(mesh, transmitter, removed, material, body_mass)
+    if bond_m is not None and set(bond_m) != set(mesh.pzt_centers): raise ValueError('bond_m needs one thickness for every PZT')
+    select_defect(mesh, removed); cfg = config(mesh, transmitter, removed, material, body_mass, bond_m)
     keep = ~mesh.recess_elements; ns = len(mesh.points)
     used = np.zeros(ns, bool); used[mesh.elements[keep].ravel()] = True; inert = ~used
     fixed = np.zeros(3*ns, bool); fixed[np.tile(inert, 3)] = True
@@ -140,7 +143,8 @@ def build_cpu(mesh, transmitter, removed=(), material=PZT_MATERIAL, body_mass='l
     first = 3*ns; pat = {p['id']: p for p in mesh.patches}
     for p in cfg['pzts']:
         b = build_body(mesh, pat[p['id']], DiskGeometry(tuple(p['model_center_m']), RPZT, TPZT, 'top', 1), 'full', pm, z_order=3,
-                       electrical=p['electrical'], fixed=fixed, first_dof=first, bond=bond, body_mass=body_mass)
+                       electrical=p['electrical'], fixed=fixed, first_dof=first, body_mass=body_mass,
+                       bond=bond if bond_m is None else load_bond(log=None, **dict(BOND, thickness_m=float(bond_m[p['id']]))))
         out.bodies.append(b); first = b.next_dof
     return out
 
