@@ -37,8 +37,8 @@ def build(c):
     old = dp.PZT_PATCH
     if c.get('fine'): dp.PZT_PATCH = dict(old, n_in=3, n_out=3)
     try:
-        if c.get('pair'): mesh = dp.build_mesh((.240, .200), PAIR, [], interface_z=.002); tx = c['tx']; b = {'A': 30e-6, 'B': c['um']*1e-6}
-        else: L = c.get('L', .200); mesh = dp.build_mesh(L, {'A': (L/2, L/2)}, [], interface_z=.002); tx = 'A'; b = None if c['um'] is None else {'A': c['um']*1e-6}
+        if c.get('pair'): mesh = dp.build_mesh((.240, .200), PAIR, [], interface_z=.002); tx = c['tx']; b = {'A': 30e-6, 'B': c['um']/1e6}
+        else: L = c.get('L', .200); mesh = dp.build_mesh(L, {'A': (L/2, L/2)}, [], interface_z=.002); tx = 'A'; b = None if c['um'] is None else {'A': c['um']/1e6}
         return dp.build_cpu(mesh, tx, frame=FRAME, bond_m=b), tx
     finally: dp.PZT_PATCH = old
 
