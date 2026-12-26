@@ -10,229 +10,241 @@
   ],
   "copies": 8
  },
- "plates_read": 508,
- "accepted_training_plates": 14,
- "refused_training_plates": 6,
- "refused_share": 0.3,
+ "plates_read": 2208,
+ "accepted_training_plates": 73,
+ "refused_training_plates": 22,
+ "refused_share": 0.23157894736842105,
  "training_positions": 23,
  "other_squares": {
   "number": 19,
-  "accepted_median": 19.0,
-  "accepted_min": 5,
-  "accepted_max": 27,
-  "refused_share": 0.04481792717086835,
+  "accepted_median": 74.0,
+  "accepted_min": 30,
+  "accepted_max": 98,
+  "refused_share": 0.040569395017793594,
   "training_positions_median": 13.0
  },
  "recesses_by_size": {
-  "20x0.75": 4,
-  "20x1.5": 2,
-  "20x2": 3,
-  "30x0.75": 1,
-  "30x1.5": 1,
-  "30x2": 0,
-  "40x0.75": 1,
-  "40x1.5": 1,
-  "40x2": 1
+  "20x0.75": 8,
+  "20x1.1": 2,
+  "20x1.5": 6,
+  "20x2": 10,
+  "22.5x1.75": 4,
+  "25x1.4": 5,
+  "30x0.75": 7,
+  "30x1.1": 3,
+  "30x1.5": 4,
+  "30x1.75": 1,
+  "30x2": 4,
+  "35x1.4": 3,
+  "37.5x1.75": 5,
+  "40x0.75": 3,
+  "40x1.1": 2,
+  "40x1.5": 4,
+  "40x2": 2
  },
  "mean_of_other_squares_by_size": {
-  "20x0.75": 1.9473684210526316,
-  "20x1.5": 1.9473684210526316,
-  "20x2": 1.5263157894736843,
-  "30x0.75": 2.1578947368421053,
-  "30x1.5": 2.1052631578947367,
-  "30x2": 2.210526315789474,
-  "40x0.75": 1.894736842105263,
-  "40x1.5": 2.210526315789474,
-  "40x2": 2.0526315789473686
+  "20x0.75": 5.052631578947368,
+  "20x1.1": 2.6315789473684212,
+  "20x1.5": 5.105263157894737,
+  "20x2": 5.105263157894737,
+  "22.5x1.75": 2.8947368421052633,
+  "25x1.4": 2.6315789473684212,
+  "30x0.75": 5.894736842105263,
+  "30x1.1": 2.736842105263158,
+  "30x1.5": 5.7894736842105265,
+  "30x1.75": 2.8421052631578947,
+  "30x2": 5.7894736842105265,
+  "35x1.4": 2.8947368421052633,
+  "37.5x1.75": 2.3684210526315788,
+  "40x0.75": 5.368421052631579,
+  "40x1.1": 3.3157894736842106,
+  "40x1.5": 5.578947368421052,
+  "40x2": 5.526315789473684
  },
- "sizes_missing": [
-  "30x2"
- ],
+ "sizes_missing": [],
  "sizes_rare": [
-  "30x0.75",
-  "30x1.5",
-  "40x1.5",
+  "30x1.75",
   "40x2"
  ],
  "per_square": {
   "x 65-90, y 55-80": {
-   "accepted": 2,
-   "refused": 0
+   "accepted": 9,
+   "refused": 2
   },
   "x 65-90, y 80-105": {
-   "accepted": 1,
+   "accepted": 7,
    "refused": 0
   },
   "x 90-115, y 30-55": {
-   "accepted": 1,
-   "refused": 0
-  },
-  "x 90-115, y 55-80": {
-   "accepted": 14,
-   "refused": 6
-  },
-  "x 90-115, y 80-105": {
-   "accepted": 7,
-   "refused": 2
-  },
-  "x 90-115, y 105-130": {
-   "accepted": 2,
+   "accepted": 6,
    "refused": 1
   },
+  "x 90-115, y 55-80": {
+   "accepted": 73,
+   "refused": 22
+  },
+  "x 90-115, y 80-105": {
+   "accepted": 40,
+   "refused": 8
+  },
+  "x 90-115, y 105-130": {
+   "accepted": 10,
+   "refused": 4
+  },
   "x 115-140, y 30-55": {
-   "accepted": 3,
+   "accepted": 12,
    "refused": 0
   },
   "x 115-140, y 55-80": {
-   "accepted": 17,
-   "refused": 0
+   "accepted": 64,
+   "refused": 10
   },
   "x 115-140, y 80-105": {
-   "accepted": 17,
-   "refused": 6
+   "accepted": 68,
+   "refused": 14
   },
   "x 115-140, y 105-130": {
-   "accepted": 16,
+   "accepted": 65,
    "refused": 0
   },
   "x 140-165, y 30-55": {
-   "accepted": 2,
+   "accepted": 10,
    "refused": 0
   },
   "x 140-165, y 55-80": {
-   "accepted": 12,
-   "refused": 2
+   "accepted": 56,
+   "refused": 8
   },
   "x 140-165, y 80-105": {
-   "accepted": 15,
-   "refused": 3
+   "accepted": 63,
+   "refused": 11
   },
   "x 140-165, y 105-130": {
-   "accepted": 27,
-   "refused": 1
+   "accepted": 98,
+   "refused": 4
   },
   "x 140-165, y 130-155": {
-   "accepted": 16,
+   "accepted": 63,
    "refused": 0
   },
   "x 140-165, y 155-180": {
-   "accepted": 2,
-   "refused": 1
+   "accepted": 9,
+   "refused": 2
   },
   "x 165-190, y 30-55": {
-   "accepted": 1,
-   "refused": 0
-  },
-  "x 165-190, y 55-80": {
-   "accepted": 13,
-   "refused": 0
-  },
-  "x 165-190, y 80-105": {
-   "accepted": 21,
-   "refused": 0
-  },
-  "x 165-190, y 105-130": {
-   "accepted": 19,
-   "refused": 0
-  },
-  "x 165-190, y 130-155": {
-   "accepted": 21,
-   "refused": 1
-  },
-  "x 165-190, y 155-180": {
-   "accepted": 21,
-   "refused": 1
-  },
-  "x 165-190, y 180-205": {
-   "accepted": 2,
-   "refused": 1
-  },
-  "x 190-215, y 30-55": {
-   "accepted": 1,
-   "refused": 0
-  },
-  "x 190-215, y 55-80": {
-   "accepted": 6,
-   "refused": 0
-  },
-  "x 190-215, y 80-105": {
-   "accepted": 21,
-   "refused": 1
-  },
-  "x 190-215, y 105-130": {
-   "accepted": 25,
-   "refused": 0
-  },
-  "x 190-215, y 130-155": {
-   "accepted": 17,
-   "refused": 1
-  },
-  "x 190-215, y 155-180": {
-   "accepted": 17,
-   "refused": 0
-  },
-  "x 190-215, y 180-205": {
-   "accepted": 13,
-   "refused": 0
-  },
-  "x 190-215, y 205-230": {
-   "accepted": 3,
-   "refused": 0
-  },
-  "x 215-240, y 80-105": {
    "accepted": 5,
    "refused": 0
   },
-  "x 215-240, y 105-130": {
-   "accepted": 25,
+  "x 165-190, y 55-80": {
+   "accepted": 58,
+   "refused": 2
+  },
+  "x 165-190, y 80-105": {
+   "accepted": 79,
+   "refused": 1
+  },
+  "x 165-190, y 105-130": {
+   "accepted": 76,
    "refused": 0
   },
+  "x 165-190, y 130-155": {
+   "accepted": 80,
+   "refused": 1
+  },
+  "x 165-190, y 155-180": {
+   "accepted": 71,
+   "refused": 2
+  },
+  "x 165-190, y 180-205": {
+   "accepted": 8,
+   "refused": 2
+  },
+  "x 190-215, y 30-55": {
+   "accepted": 4,
+   "refused": 0
+  },
+  "x 190-215, y 55-80": {
+   "accepted": 30,
+   "refused": 0
+  },
+  "x 190-215, y 80-105": {
+   "accepted": 87,
+   "refused": 1
+  },
+  "x 190-215, y 105-130": {
+   "accepted": 89,
+   "refused": 0
+  },
+  "x 190-215, y 130-155": {
+   "accepted": 74,
+   "refused": 1
+  },
+  "x 190-215, y 155-180": {
+   "accepted": 71,
+   "refused": 1
+  },
+  "x 190-215, y 180-205": {
+   "accepted": 54,
+   "refused": 2
+  },
+  "x 190-215, y 205-230": {
+   "accepted": 13,
+   "refused": 0
+  },
+  "x 215-240, y 80-105": {
+   "accepted": 30,
+   "refused": 0
+  },
+  "x 215-240, y 105-130": {
+   "accepted": 90,
+   "refused": 1
+  },
   "x 215-240, y 130-155": {
-   "accepted": 19,
+   "accepted": 72,
    "refused": 0
   },
   "x 215-240, y 155-180": {
-   "accepted": 22,
+   "accepted": 82,
    "refused": 0
   },
   "x 215-240, y 180-205": {
-   "accepted": 22,
-   "refused": 1
+   "accepted": 81,
+   "refused": 2
   },
   "x 215-240, y 205-230": {
-   "accepted": 13,
+   "accepted": 58,
    "refused": 0
   },
   "x 215-240, y 230-255": {
-   "accepted": 1,
+   "accepted": 4,
    "refused": 0
   },
   "x 240-265, y 80-105": {
-   "accepted": 2,
+   "accepted": 12,
    "refused": 0
   },
   "x 240-265, y 105-130": {
-   "accepted": 10,
-   "refused": 1
+   "accepted": 40,
+   "refused": 2
   },
   "x 240-265, y 130-155": {
-   "accepted": 10,
+   "accepted": 38,
    "refused": 0
   },
   "x 240-265, y 155-180": {
-   "accepted": 13,
+   "accepted": 44,
    "refused": 0
   },
   "x 240-265, y 180-205": {
-   "accepted": 9,
-   "refused": 1
+   "accepted": 34,
+   "refused": 2
   },
   "x 240-265, y 205-230": {
-   "accepted": 13,
+   "accepted": 48,
    "refused": 1
   },
   "x 240-265, y 230-255": {
-   "accepted": 14,
+   "accepted": 49,
    "refused": 0
   }
  }
