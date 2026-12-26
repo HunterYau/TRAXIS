@@ -1,12 +1,14 @@
-"""Own glue thickness for every PZT of a finished plate (docs/dsm-glue-protocol.md, step 5). Plate files are only read.
+"""Own glue thickness for every PZT of a finished plate (docs/dsm-glue-protocol.md, step 5). Plate files are only read; no existing file is overwritten.
 
-  split    30 um healthy signals of all 56 pairs split into S0 and A0 (once, from two healthy runs)                       -> glue/split_30um.npz
-  parts    recess signals of one plate split by the wave class sent and received (once per plate, from its fits, walls and table) -> <plate>.parts.npz
-  adjust   plate + parts + 8 thicknesses -> adjusted healthy and recess signals with the thicknesses (milliseconds, any number of times)
+  python -m examples.dsm_glue_tool split                                             S0/A0 parts of the 30 um healthy signals, once for all plates -> outputs/dsm/glue/split_30um.npz
+  python -m examples.dsm_glue_tool parts <plate.npz> <fits> <walls> <folder>         S0/A0 parts of the recess signals, once per plate            -> <folder>/<plate>.parts.npz
+  python -m examples.dsm_glue_tool adjust <plate.npz> <healthy_response.npz> <parts.npz or M1> <out.npz> <um P1> ... <um P8>
+
+M2 (parts given): S0 and A0 corrected separately. M1: one factor per PZT and frequency, needs no parts, larger error.
 """
 import json
 import os
-import time
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -68,20 +70,26 @@ def calculate(S, fit, wall, CW, mat, J):
     return tot.reshape(8, 2, 8, 2, nb)
 
 
-def parts(plate, fits, walls, out=None):
+def scattering(D, d):
+    from examples import dsm_data as dd
+    p = [Path(x)/f'scattering/D{D:g}_d{d:g}.npz' for x in (dd.TABLES, 'dataset510/tables')]; return np.load(next((x for x in p if x.exists()), p[0]))
+
+
+def parts(plate, fits, walls, folder):
     """Parts of one finished plate; the sum must give the response_direct and response_drive stored in the plate file."""
     ga.data_folder()
     from examples import dsm_dataset_plate as dp, dsm_plate_fast as pf, dsm_plate_run as pr, dsm_symmetry as sy, dsm_wall_matrix as wm
     z = np.load(plate); meta = json.loads(str(z['meta'])); mat = pf.Material(); lim = dp.wall_limits(mat); S = {}; fit = {}; keys = [(m, q) for m in ALL for q in (False, True)]
     for i, q in enumerate(meta['defects']):
-        t = np.load(f'dataset510/tables/scattering/D{q["diameter"]:g}_d{q["depth"]:g}.npz'); S[f'D{i+1}'] = dict(pos=np.array([q['x'], q['y']])/1e3, a=q['diameter']/2e3, T=t['T'], nT=t['nT']); C = np.load(Path(fits)/f'x{q["x"]:g}_y{q["y"]:g}.npy', mmap_mode='r'); No = int(t['nT'].max())+1
+        t = scattering(q['diameter'], q['depth']); S[f'D{i+1}'] = dict(pos=np.array([q['x'], q['y']])/1e3, a=q['diameter']/2e3, T=t['T'], nT=t['nT']); C = np.load(Path(fits)/f'x{q["x"]:g}_y{q["y"]:g}.npy', mmap_mode='r'); No = int(t['nT'].max())+1
         fit.update({(f'D{i+1}', *k): C[l] for l, k in enumerate(keys)})
     nmax = int(max(v['nT'].max() for v in S.values()))+1; fit = {k: np.array(v[:, :, :nmax]) for k, v in fit.items()}
 
     def wall(s, r): j, x, y = dp.wall_class(*((S[q]['pos']*1e3).round(6) for q in (s, r))); O = wm.WallM.load(dp.wall_path(walls, x, y, lim)); return sy.wall_image(O, j) if j else O
+    if (Path(folder)/(Path(plate).stem+'.parts.npz')).exists(): raise FileExistsError(f'{folder}: parts of {Path(plate).stem} exist')
     P = calculate(S, fit, wall, pr.cw_table(mat.f, 4.6118600513066685e-09), mat, int(meta['bounces'])); tot = P.sum((1, 3)); a = np.stack([tot[c, r] for c, r in PAIRS]); e = max(ga_error(a, z['response_direct']), ga_error(np.stack([tot[c, c] for c in range(8)]), z['response_drive']))
     if e > LIMIT: raise ArithmeticError(f'{plate}: parts differ from the stored spectra by {e:.1e} (limit {LIMIT:g})')
-    out = Path(out or Path(plate).with_suffix('.parts.npz')); t = out.with_name(out.stem+'.tmp.npz'); np.savez(t, parts=P.astype(np.complex64), plate_sha256=sha(plate), plate=meta['plate'], sum_error=e); os.replace(t, out); return out, e
+    out = Path(folder)/(Path(plate).stem+'.parts.npz'); out.parent.mkdir(parents=True, exist_ok=True); t = out.with_name(out.stem+'.tmp.npz'); np.savez(t, parts=P.astype(np.complex64), plate_sha256=sha(plate), plate=meta['plate'], sum_error=e); os.replace(t, out); return out, e
 
 
 def ga_error(a, b): return float((np.linalg.norm(a-b, axis=-1)/np.linalg.norm(b, axis=-1)).max())
@@ -96,15 +104,30 @@ class Glue:
         if self.h['transmitter'].tolist() != [ALL[c] for c, _ in PAIRS] or not np.allclose(self.h['frequency_hz'], F): raise ValueError('healthy file has other pairs or frequencies')
 
     def adjust(self, plate, parts_file, um):
-        """um: {PZT: thickness in um} for P1-P8. Returns the complex responses (healthy and recess part) and the thicknesses."""
+        """um: {PZT: thickness in um} for P1-P8; parts_file None: M1. Returns the complex responses (healthy and recess part) and the thicknesses."""
         if set(um) != set(ALL): raise ValueError('eight thicknesses P1-P8 needed')
-        z, q = np.load(plate), np.load(parts_file)
-        if str(q['plate_sha256']) != sha(plate): raise ValueError('the parts belong to another plate file')
-        s, r = [self.T.send(um[p]) for p in ALL], [self.T.receive(um[p]) for p in ALL]; H, D, P = self.h['response'], z['response'], q['parts']; Hn, Dn = np.array(H, complex), np.array(D, complex)
-        for i, (a, b) in enumerate(PAIRS): dH = ga.m2_healthy(self.X[i], s[a], r[b]); Hn[i] += dH; Dn[i] += ga.m2_defect(P[a, :, b], P[a, :, a], s[a], r[b], r[a], H[i], dH, self.Rw)
-        return dict(response_healthy=Hn.astype(np.complex64), response=Dn.astype(np.complex64), glue_um=np.array([um[p] for p in ALL], float), pzt=np.array(ALL), transmitter=z['transmitter'], receiver=z['receiver'], frequency_hz=F, meta=json.dumps(dict(json.loads(str(z['meta'])), glue_um={p: float(um[p]) for p in ALL}, glue_method='M2: S0 and A0 corrected separately', source_plate_sha256=sha(plate))))
+        z = np.load(plate); q = np.load(parts_file) if parts_file else None
+        if q and str(q['plate_sha256']) != sha(plate): raise ValueError('the parts belong to another plate file')
+        if z['transmitter'].tolist() != self.h['transmitter'].tolist() or z['receiver'].tolist() != self.h['receiver'].tolist(): raise ValueError('plate file has other pairs')
+        s, r = [self.T.send(um[p]) for p in ALL], [self.T.receive(um[p]) for p in ALL]; H, D = self.h['response'], z['response']; P = q['parts'].astype(complex) if q else None; Hn, Dn = np.array(H, complex), np.array(D, complex)
+        if q is None:
+            s1, r1 = [self.T.single(um[p], 'send') for p in ALL], [self.T.single(um[p], 'receive') for p in ALL]; c = np.stack([s1[a]*r1[b] for a, b in PAIRS]); Hn *= c; Dn *= c
+        else:
+            for i, (a, b) in enumerate(PAIRS): dH = ga.m2_healthy(self.X[i], s[a], r[b]); Hn[i] += dH; Dn[i] += ga.m2_defect(P[a, :, b], P[a, :, a], s[a], r[b], r[a], H[i], dH, self.Rw)
+        return dict(response_healthy=Hn.astype(np.complex64), response=Dn.astype(np.complex64), glue_um=np.array([um[p] for p in ALL], float), pzt=np.array(ALL), transmitter=z['transmitter'], receiver=z['receiver'], frequency_hz=F, meta=json.dumps(dict(json.loads(str(z['meta'])), glue_um={p: float(um[p]) for p in ALL}, glue_method='M2: S0 and A0 corrected separately' if q else 'M1: one factor per PZT and frequency', source_plate_sha256=sha(plate))))
 
     def signals(self, a):
         """Bursts (56, 7, times): healthy and recess part."""
         from examples import dsm_response as rs
         k = [self.h[x] for x in ('burst_filter', 'frequency_hz', 't', 'scale')]; return rs.rebuild(a['response_healthy'], *k), rs.rebuild(a['response'], *k)
+
+
+def main(a):
+    if a[0] == 'split': print(split()); return
+    if a[0] == 'parts': print(*parts(*a[1:5])); return
+    plate, healthy, q, out = a[1:5]; um = dict(zip(ALL, map(float, a[5:]), strict=True)); out = Path(out)
+    if out.exists(): raise SystemExit(f'{out} exists; nothing is overwritten')
+    G = Glue(healthy); r = G.adjust(plate, None if q == 'M1' else q, um); h, d = G.signals(r); out.parent.mkdir(parents=True, exist_ok=True); np.savez(out, **r, y_healthy=h.astype(np.float32), y=d.astype(np.float32), t=G.h['t'], burst_hz=G.h['burst_hz']); print(out)
+
+
+if __name__ == '__main__': main(sys.argv[1:])

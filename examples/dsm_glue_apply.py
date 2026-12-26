@@ -12,7 +12,8 @@ from pathlib import Path
 
 import numpy as np
 
-os.environ['TRAXIS_DATA'] = str(Path('outputs/dsm/glue/data').resolve())          # read when dsm_data is imported; filled by data_folder()
+OWN_DATA = 'TRAXIS_DATA' not in os.environ and not Path('dataset510/local.cfg').exists()
+if OWN_DATA: os.environ['TRAXIS_DATA'] = str(Path('outputs/dsm/glue/data').resolve())          # read when dsm_data is imported; filled by data_folder() unless a dataset folder is already set
 from examples import dsm_glue as g, dsm_glue_table as gt
 
 RX = tuple(f'P{i}' for i in range(2, 9)); CLASS = {'sym': (0, 2), 'anti': (1,)}; KEEP = 54; Z = (82.5, 182.5); DATA = g.OUT/'data'; F = gt.F
@@ -27,6 +28,7 @@ def times(n, dt): return (np.arange(n//KEEP)+1)*KEEP*dt
 # ------------------------------------------------------------------------------------------------------------ parts of the recess signal
 def data_folder():
     """tables/ as dsm_data expects it, made of hard links to the local tables (no copy, no change)."""
+    if not OWN_DATA: return
     m = DATA/'tables/material'; m.mkdir(parents=True, exist_ok=True)
     for src, dst in [(p, m/p.name) for p in Path('outputs/dsm/plate_fast/material').glob('all_*.npy')]+[(Path('dataset510/tables/CW.npy'), DATA/'tables/CW.npy')]:
         if not dst.exists(): os.link(src, dst)
