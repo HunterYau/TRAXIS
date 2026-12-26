@@ -104,7 +104,7 @@ class Table:
     """send, receive (thickness in um) -> (2, nf) relative to 30 um; single(...) -> (nf,) for M1."""
 
     def __init__(self, path=None):
-        z = np.load(path or g.OUT/'table.npz'); self.t = z['um'].astype(float); self.s, self.C, self.b, self.P = z['send'], z['charge'], z['b30'], z['power']; self.R30 = z['receive30']; assert np.array_equal(z['frequency_hz'], F)
+        own = g.OUT/'table.npz'; z = np.load(path or (own if own.exists() else 'dataset510/glue/table.npz')); self.t = z['um'].astype(float); self.s, self.C, self.b, self.P = z['send'], z['charge'], z['b30'], z['power']; self.R30 = z['receive30']; assert np.array_equal(z['frequency_hz'], F)
         lc = lambda x: np.log(np.abs(x))+1j*np.unwrap(np.angle(x), axis=0); self.ls = self._spline(lc(self.s/self.s[self.t == 30])); self.lc = self._spline(lc(self.C/self.C[self.t == 30])); w = np.abs(self.b)**2*self.P.T/K[:, :2].T**1.5; self.w = w/w.sum(0)
 
     def _spline(self, y):

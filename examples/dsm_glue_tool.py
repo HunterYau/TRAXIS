@@ -4,13 +4,23 @@
   python -m examples.dsm_glue_tool parts <plate.npz> <fits> <walls> <folder>         S0/A0 parts of the recess signals, once per plate            -> <folder>/<plate>.parts.npz
   python -m examples.dsm_glue_tool adjust <plate.npz> <healthy_response.npz> <parts.npz or M1> <out.npz> <um P1> ... <um P8>
 
+  python -m examples.dsm_glue_tool check --data <dataset folder> --only F001,F291     test of single plates: parts add up, 30 um changes nothing, plate file untouched
+  python -m examples.dsm_glue_tool split-all --data <dataset folder> [--workers N]     parts of all plates with several processes; finished ones are skipped, so the same command continues
+
+  The dataset folder holds plates, fits, walls, tables, shared; the parts go to <dataset folder>/glue_parts. Other places: --plates --fits --walls --out. Run from the repository folder.
+
 M2 (parts given): S0 and A0 corrected separately. M1: one factor per PZT and frequency, needs no parts, larger error.
 """
+import argparse
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
+if '--data' in sys.argv:          # before numpy and dsm_data are imported
+    os.environ['TRAXIS_DATA'] = str(Path(sys.argv[sys.argv.index('--data')+1]).resolve())
+    for k in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'): os.environ[k] = '1'
 import numpy as np
 
 from examples import dsm_glue_apply as ga, dsm_glue_table as gt
@@ -100,7 +110,7 @@ class Glue:
     def __init__(self, healthy, split_file=None, table=None):
         """healthy: healthy_response.npz of the dataset (30 um)."""
         from examples import dsm_causal_band5 as c5
-        self.h = dict(np.load(healthy)); self.T = gt.Table(table); self.X = np.load(split_file or gt.g.OUT/'split_30um.npz')['parts']; self.Rw = c5.R_window(F)
+        self.h = dict(np.load(healthy)); self.T = gt.Table(table); own = gt.g.OUT/'split_30um.npz'; self.X = np.load(split_file or (own if own.exists() else 'dataset510/glue/split_30um.npz'))['parts']; self.Rw = c5.R_window(F)
         if self.h['transmitter'].tolist() != [ALL[c] for c, _ in PAIRS] or not np.allclose(self.h['frequency_hz'], F): raise ValueError('healthy file has other pairs or frequencies')
 
     def adjust(self, plate, parts_file, um):
@@ -122,7 +132,62 @@ class Glue:
         k = [self.h[x] for x in ('burst_filter', 'frequency_hz', 't', 'scale')]; return rs.rebuild(a['response_healthy'], *k), rs.rebuild(a['response'], *k)
 
 
+# ------------------------------------------------------------------------------------------------------------ many plates
+def folders(a):
+    d = Path(a.data); f = dict(plates=Path(a.plates or d/'plates'), fits=Path(a.fits or d/'fits'), walls=Path(a.walls or d/'walls'), out=Path(a.out or d/'glue_parts'))
+    for k in ('plates', 'fits', 'walls'):
+        if not f[k].is_dir(): raise SystemExit(f'{f[k]}: no such folder')
+    if f['out'].resolve() == f['plates'].resolve(): raise SystemExit('the parts must not go into the folder of the plates')
+    return f
+
+
+def finished(plate, out):
+    q = out/f'{plate.stem}.parts.npz'
+    if not q.exists(): return False
+    with np.load(q) as z: return str(z['plate_sha256']) == sha(plate)
+
+
+def one(job):
+    plate, f = job; t = time.time(); import psutil
+    try:
+        if finished(plate, f['out']): return dict(plate=plate.stem, ok=True, skipped=True)
+        q = f['out']/f'{plate.stem}.parts.npz'
+        if q.exists(): raise ValueError('parts of another version of this plate exist; move them away first')
+        _, e = parts(plate, f['fits'], f['walls'], f['out']); return dict(plate=plate.stem, ok=True, sum_error=e, seconds=round(time.time()-t, 1), peak_gb=round(psutil.Process().memory_info().peak_wset/2**30, 2))
+    except Exception as e: return dict(plate=plate.stem, ok=False, error=f'{type(e).__name__}: {e}'[:400])
+
+
+def split_all(a):
+    import multiprocessing as mp
+    from examples import dsm_ram as ram
+    f = folders(a); P = sorted(p for p in f['plates'].glob('*.npz') if not a.only or p.stem in a.only.split(',')); f['out'].mkdir(parents=True, exist_ok=True); log = f['out']/'split_log.jsonl'; t = time.time(); bad = []; n = 0
+    w = ram.workers(a.gb, a.workers or max(1, os.cpu_count()//2)); print(f'{len(P)} plates, {w} processes, free RAM {ram.free_gb():.1f} GB', flush=True)
+    if not w: raise SystemExit(f'not enough free RAM: {a.gb} GB per process + {ram.RESERVE_GB:g} GB')
+    if sys.platform == 'win32': import ctypes; ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)          # no automatic sleep during the run
+    with mp.get_context('spawn').Pool(w) as pool, open(log, 'a', encoding='utf-8') as g:
+        for r in pool.imap_unordered(one, [(p, f) for p in P]):
+            n += 1; g.write(json.dumps(r)+'\n'); g.flush()
+            if not r['ok']: bad.append(r); print('NOT DONE', r, flush=True)
+            if n % 20 == 0 or n == len(P): print(f'{time.strftime("%H:%M:%S")} {n} of {len(P)}, {len(bad)} not done, {(time.time()-t)/60:.1f} min, free RAM {ram.free_gb():.1f} GB', flush=True)
+    print('ALL DONE' if not bad else f'{len(bad)} plates NOT done: {[r["plate"] for r in bad]}'); return not bad
+
+
+def check(a):
+    f = folders(a); G = Glue(a.healthy or Path(a.data)/'shared/healthy_response.npz'); rng = np.random.default_rng(1); good = True
+    for name in a.only.split(','):
+        p = f['plates']/f'{name}.npz'; h0 = sha(p); r = one((p, f)); q = f['out']/f'{name}.parts.npz'
+        if not r['ok']: print(name, 'FAILED', r['error']); good = False; continue
+        z = np.load(p); D = [(q['x'], q['y'], q['diameter'], q['depth']) for q in json.loads(str(z['meta']))['defects']]; x = G.adjust(p, q, {k: 30. for k in ALL}); e30 = max(ga_error(x['response_healthy'], G.h['response']), ga_error(x['response'], z['response'])); u = {k: float(v) for k, v in zip(ALL, rng.uniform(10, 60, 8).round(1))}
+        t = time.time(); hy, dy = G.signals(G.adjust(p, q, u)); t = time.time()-t; ok = e30 <= 1e-6 and sha(p) == h0 and np.isfinite(hy).all() and np.isfinite(dy).all(); good &= ok; y = z['y'].astype(float); L = lambda v: np.linalg.norm(v, axis=-1)
+        print(name, 'PASS' if ok else 'FAIL', dict(defects=D, parts=r, change_at_30um=e30, plate_file_unchanged=sha(p) == h0, seconds_per_glue_set=round(t, 2), example_glue=list(u.values()), typical_change_of_defect_signals=round(float(np.median(L(dy-y)/L(y))), 3)), flush=True)
+    print('ALL PASS' if good else 'NOT ALL PASSED'); return good
+
+
 def main(a):
+    if a[0] in ('check', 'split-all'):
+        p = argparse.ArgumentParser(prog=f'dsm_glue_tool {a[0]}'); p.add_argument('--data', required=True); p.add_argument('--only', required=a[0] == 'check'); p.add_argument('--workers', type=int); p.add_argument('--gb', type=float, default=2., help='RAM per process')
+        for k in ('plates', 'fits', 'walls', 'out', 'healthy'): p.add_argument(f'--{k}')
+        raise SystemExit(0 if dict(check=check, **{'split-all': split_all})[a[0]](p.parse_args(a[1:])) else 1)
     if a[0] == 'split': print(split()); return
     if a[0] == 'parts': print(*parts(*a[1:5])); return
     plate, healthy, q, out = a[1:5]; um = dict(zip(ALL, map(float, a[5:]), strict=True)); out = Path(out)
