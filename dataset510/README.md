@@ -48,7 +48,7 @@ py -3.12 plates510.py run
 
 - Leave the window open. The run blocks automatic sleep, but not closing the lid, shutting down or a Windows update: pause updates first.
 - It keeps 3 GB of RAM free: new jobs wait, and the newest job is ended and repeated later if memory gets short.
-- It stops by itself at the 26th refused plate (more than 5 %), and at once if a plate does not converge or any check, file or job fails. The reason is in the last line and in `run\run.log`.
+- It stops by itself at the 52nd refused plate (more than 10 %; 5 % until amendment 1), and at once if a plate does not converge or any check, file or job fails. The reason is in the last line and in `run\run.log`.
 - Do not change files of the repository (no `git pull`) during the run: it then refuses to continue, so that the plates are not a mix of two versions.
 
 ## When it is finished

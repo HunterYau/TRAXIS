@@ -7,7 +7,7 @@
 
 Data folder (dsm_data): plates/ (accepted, format 2), refused/ (signals, labels, failed check), walls/ and fits/ (with version and checksum), shared/ (healthy response), run/ (log, records, inputs).
 Order: a plate is made as soon as its walls and fits exist. At least 3 GB of RAM stay free: jobs start only with 0.5 GB to spare, and the newest own job is ended (and redone later) when less than 3.3 GB are free.
-Stops, after the running jobs have finished: more than 5 % of the plan refused, a plate that does not converge or has bad values, any failed check or job. Stop by hand: Ctrl+C, or the stop command (file run/STOP; the next start removes it).
+Stops, after the running jobs have finished: more than 10 % of the plan refused (5 % until the amendment docs/dataset510-amendment-1.md), a plate that does not converge or has bad values, any failed check or job. Stop by hand: Ctrl+C, or the stop command (file run/STOP; the next start removes it).
 """
 import os
 for _k in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'): os.environ[_k] = '1'
@@ -24,7 +24,7 @@ import psutil
 
 from examples import dsm_data as dd, dsm_dataset_json as dj, dsm_dataset_plate as dp, dsm_dataset_run as dr, dsm_first500 as f5, dsm_ram as ram, dsm_response as rs, dsm_store as st
 
-LIMIT = .05; WORKERS = 8; START, STOP = ram.RESERVE_GB+.5, ram.RESERVE_GB+.3; DISK_GB = 10.
+LIMIT = .10; WORKERS = 8; START, STOP = ram.RESERVE_GB+.5, ram.RESERVE_GB+.3; DISK_GB = 10.
 OWN = ('dsm_data', 'dsm_first500', 'dsm_first500_kit', 'dsm_first500_run', 'dsm_dataset_run', 'dsm_dataset_json', 'dsm_ram')                   # plan and bookkeeping: do not touch the numbers
 
 _WHY = 'not possible with this method: the straight path between its recesses (97.5, 85.0) and (347.5, 82.5), reflected once at the plate edge y = 0, makes 33.8 degrees with that edge; the wall calculation needs at least 34.4 (3*DELTA in traxis/dsm_walls_fast.py: "straight path too oblique for the fixed contour")'

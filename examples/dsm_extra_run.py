@@ -75,7 +75,7 @@ def run(workers):
         if not any(p['group'] == g for p in plates()): continue
         s = group(g, workers).go(); done[g] = s; over = bool(s['stopped']) and s['stopped'].endswith(')') and 'planned plates are refused (more than' in s['stopped']
         if not s['finished'] and not over: print(f'group {g} stopped: {s["stopped"]}; the next groups are not started'); return False
-        print(f'group {g}: '+('more than 5 % refused, going on with the next group' if over else 'finished'), flush=True)
+        print(f'group {g}: '+('more than 10 % refused, going on with the next group' if over else 'finished'), flush=True)
     return True
 
 
