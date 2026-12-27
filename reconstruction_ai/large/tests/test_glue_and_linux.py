@@ -148,7 +148,7 @@ class Unseen(unittest.TestCase):
         """Converted from their own folder with parts from a folder the user names; the final test needs all of them."""
         from reconstruction_ai.large import __main__ as M
         with tempfile.TemporaryDirectory() as t, tempfile.TemporaryDirectory() as t2:
-            t, t2 = Path(t), Path(t2); h = world(t, PLATES[:9]); world(t2, [(f'u{i}', 'test', [[250, 200+10*i, [25, 35][i], 1.]]) for i in range(2)]); (t/'TRAXIS-extras/shared').mkdir(); h = h.rename(t/'TRAXIS-extras/shared'/h.name); new, parts = t/'TRAXIS-extras/final_test_unseen_sizes', t/'any name'; new.mkdir(); parts.mkdir()
+            t, t2 = Path(t), Path(t2); h = world(t, PLATES[:9]); world(t2, [(f'u{i}', 'test', [[250, 200+10*i, [25, 35][i], 1.]]) for i in range(2)]); (t/'TRAXIS-extras/shared').mkdir(); h = h.rename(t/'TRAXIS-extras/shared'/h.name); new, parts = t/load_settings()['unseen_sizes']['folder'], t/'any name'; new.mkdir(parents=True); parts.mkdir()
             for f in (t2/'TRAXIS-dataset/test').glob('*.npz'): f.rename(new/f.name)
             for f in (t2/'TRAXIS-extras/glue_parts/test').glob('*.npz'): f.rename(parts/f.name)
             at = [f'data_folder={t}', 'unseen_sizes.count=2', 'split.real_test_plates.holes_mm=[]', 'healthy_scans.checking=1', 'healthy_scans.final_test=1']; s = load_settings(**{'data_folder': str(t), 'unseen_sizes.count': 2}); where = core.places(s); go = lambda *a: M.go(M.options().parse_args([*a, '--set', *at])); P = ready.look(store.plate_files(where['plates'])); self.assertIn(h, where['healthy']); need = lambda n=2: store.need_unseen(store.Store(where['dataset']), where['unseen'], n)

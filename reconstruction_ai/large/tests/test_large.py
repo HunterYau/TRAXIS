@@ -131,6 +131,18 @@ class Dataset(unittest.TestCase):
         P = [p for p in self.plan(180, pairs=179) if len(p['defects']) == 2]; (self.f/'split.json').unlink(); r, b = self.splitted(P); self.assertEqual(r['left_out'], []); self.assertEqual(r['count']['adaptive_training']['plates'], 0); self.assertIn('split.most_left_out', ' '.join(r['uneven']))
         (self.f/'split.json').unlink(); r, b = self.splitted(P, most_left_out=.1); self.assertTrue(0 < len(r['left_out']) <= 4); self.assertTrue(all(v['plates'] for v in r['count'].values()))
 
+    def test_no_adaptive_training_now_and_new_plates_for_it_later(self):
+        """Share 0: every training plate goes to reconstruction training, and nothing else changes. Later new plates at new positions all become adaptive training, and no old plate moves."""
+        P = self.plan(pairs=6); _, usual = self.splitted(P); (self.f/'split.json').unlink(); r, a = self.splitted(P, adaptive_training=0); self.assertEqual({p['id'] for p in P if a[p['id']] == 'reconstruction_training'}, {p['id'] for p in P if p['split'] == 'train'}); self.assertEqual(r['count']['adaptive_training']['plates'], 0); self.assertEqual(set(a), set(usual)); self.assertNotIn('wanted', ' '.join(u for u in r['uneven'] if 'training' in u))
+        self.assertEqual(*({k: v for k, v in q.items() if v not in labels.LABELS['train']} for q in (a, usual))); self.assertEqual(store.Store(self.f).part('adaptive_training'), []); now = (self.f/'split.json').read_bytes()
+        used = labels.fold([d[:2] for p in P for d in p['defects']]); g = np.arange(0., 200, 10); Z = [z for z in ((x, y) for x in g for y in g if x < y) if np.abs(used-z).max(1).min() > 2. and np.linalg.norm(used-z, axis=1).min() >= 7.]; self.assertGreater(len(Z), 30); hole = lambda z: [250+z[0], 250-z[1], 30., 1.1]; N = [dict(id=f'new{i}', split='train', defects=[hole(z)], senders=[0]) for i, z in enumerate(Z)]+[dict(id=f'pair{i}', split='train', defects=[hole(Z[i]), hole(Z[i+1])], senders=[0]) for i in range(0, 12, 2)]
+        later = dict(reconstruction_training=0, adaptive_training=.13); r, b = self.splitted(P+N, **later); self.assertTrue(all(b[k] == v for k, v in a.items())); self.assertEqual({b[p['id']] for p in N}, {'adaptive_training'}); self.assertEqual(r['left_out'], []); self.assertNotIn('even would be 0)', ' '.join(r['uneven'])); self.assertEqual(r['count']['reconstruction_training']['plates'], sum(v == 'reconstruction_training' for v in a.values()))
+        old = next(p for p in P if p['split'] == 'train')['defects'][0]; Q = P+N+[dict(id='same place', split='train', defects=[[500-old[0], old[1], 20., 2.]], senders=[0]), dict(id='link', split='train', defects=[[*old[:2], 20., 2.], hole(Z[0])], senders=[0])]; r, c = self.splitted(Q, **later); self.assertEqual(c['same place'], 'reconstruction_training'); self.assertEqual(r['left_out'], ['link']); self.assertTrue(all(c[k] == v for k, v in b.items()))
+        (self.f/'split.json').write_bytes(now); near = next(p for p in P if p['split'] == 'validation')['defects'][0]
+        for new, set_, words in ((dict(id='near', split='train', defects=[[near[0]+5., near[1], 20., 2.]], senders=[0]), later, 'mm from a validation hole'), (N[0], dict(reconstruction_training=0, adaptive_training=0), 'both 0')):
+            with self.assertRaises(SystemExit) as e: self.splitted(P+[new], **set_)
+            self.assertIn(words, str(e.exception)); self.assertEqual((self.f/'split.json').read_bytes(), now)
+
     def test_shapes_for_the_final_test_only(self):
         P = self.plan(); t = [p for p in P if p['split'] == 'test']
         for p, s in zip(t, ((25., 1.), (25., 1.75), (35., 1.), (35., 1.75))): p['defects'][0][2:] = s

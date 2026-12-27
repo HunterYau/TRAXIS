@@ -111,7 +111,8 @@ def hand_out_evenly(groups, shares, kind, have):
 
 def divide(plates, old, shares, limit, most_left_out=0.):
     """-> parts, left out, hints. Plates in `old` keep their part. New plates at an old position join it, and so do the plates linked to them. A new plate that links two different parts fits in none and is left out.
-    A linked group that is too large stays whole, unless at most this share of the label's plates has to be left out to break it up (split.most_left_out)."""
+    A linked group that is too large stays whole, unless at most this share of the label's plates has to be left out to break it up (split.most_left_out).
+    A part with share 0 gets no new plates, except those at a position it already has."""
     from .store import same_places
     kind = lambda p: (len(p['defects']), len(p['senders'])); parts = {p['id']: old[p['id']] for p in plates if p['id'] in old}; have = {}; left, hints = [], []; at = {p['id']: c for p, c in zip(plates, positions(plates, limit))}
     def give(p, part): parts[p['id']] = part; have[kind(p), part] = have.get((kind(p), part), 0)+1
@@ -125,12 +126,13 @@ def divide(plates, old, shares, limit, most_left_out=0.):
                 else: left.append(p['id'])
             done = {p['id'] for p in hit}; rest = [p for p in rest if p['id'] not in done]
         if not rest: continue
+        if not any(shares[q] > 0 for q in names): raise SystemExit(f'{label}: the shares of {" and ".join(names)} are both 0, so {len(rest)} new plates have no part')
         by = {}; [by.setdefault(g, []).append(p) for g, p in zip(same_places(rest, limit), rest)]; G = sorted(by.values(), key=len); total = sum(shares[q] for q in names); small = min(names, key=lambda q: shares[q]); big = G[-1]
         need = round(shares[small]/total*len(mine))-sum(map(len, G[:-1]))-sum(parts.get(p['id']) == small for p in mine)
         if need > .1*shares[small]/total*len(mine) and len(big) > 1 and (cut := break_up(big, at, need)):
             if len(cut[1]) <= most_left_out*len(mine): left += sorted(cut[1]); G[-1:] = [[p for p in big if p['id'] in cut[0]], [p for p in big if p['id'] not in cut[0] | cut[1]]]
             else: hints.append(f'{label}: two-hole plates link {len(big)} of {len(mine)} plates into one group, so {small} gets too few. Leaving out {len(cut[1])} plates would break it up: split.most_left_out={np.ceil(100*len(cut[1])/len(mine))/100:g}')
-        for ps, part in hand_out_evenly(G, {q: shares[q]/total for q in names}, kind, {k: v for k, v in have.items() if k[1] in names}): [give(p, part) for p in ps]
+        for ps, part in hand_out_evenly(G, {q: shares[q]/total for q in names if shares[q] > 0}, kind, {k: v for k, v in have.items() if k[1] in names}): [give(p, part) for p in ps]
     return parts, left, hints
 
 
@@ -145,7 +147,7 @@ def report(plates, parts, shares, limit):
         mine = [p for p in plates if p['split'] == label]; g = same_places(mine, limit); big = max(set(g), key=g.count) if g else None; G = [p for p, k in zip(mine, g) if k == big]; links[label] = dict(plates=len(mine), linked_groups=len(set(g)), largest_group_plates=len(G), largest_group_positions=len({c for p in G for c in at[p['id']]})); total = sum(shares[q] for q in names)
         for q in names if len(names) > 1 else ():
             s = shares[q]/total; all_ = lambda f: sum(f(count[r]) for r in names); wrong = []; off = lambda got, want, few, part: abs(got-want) > max(few, part*want); n = all_(lambda c: c['plates'])
-            if off(count[q]['plates'], s*n, 1, .1): uneven.append(f"{q}: {count[q]['plates']} plates, wanted {s*n:.0f}"); s = count[q]['plates']/max(n, 1)
+            if off(count[q]['plates'], s*n, 1, .1): uneven += [f"{q}: {count[q]['plates']} plates, wanted {s*n:.0f}"]*all(shares[r] > 0 for r in names); s = count[q]['plates']/max(n, 1)
             if not count[q]['plates']: continue
             for k, got in count[q]['by_number_of_defects'].items():
                 a = all_(lambda c: c['by_number_of_defects'][k])
