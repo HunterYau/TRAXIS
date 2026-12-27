@@ -15,7 +15,7 @@ import numpy as np
 from adaptive_ai.compare import interval
 
 from .core import MODES, RESULTS, digest, now, read_json, save_json, switched
-from .examples import CASES, STRESS
+from .examples import CASES, STRESS, position_checks
 from .fit import load_model, train
 from .score import healthy_table, holes, judge, judge_healthy, show_holes
 from .store import Pool, Store
@@ -40,7 +40,7 @@ def compare(dataset, settings, folder, guard, results=None, name='healthy'):
     for mode in MODES:
         if mode in done: continue
         q = switched(settings, c['on']); q['healthy_scan']['mode'] = mode; q['training'].update(steps=c['steps'], check_every=max(1, c['steps']//4)); f = train(dataset, q, f"{name}_{mode.replace(' ', '_')}", folder, guard, (a, b), results=out); net, prep, _ = load_model(f); V = Pool(S, b, len(b)); limits = q['trial']; sets = [(mode, True)]+([('other plate, but the healthy scan is missing', False)] if mode == 'other plate' else [])
-        for label, there in sets: rows = judge([net], prep, V, q, (*CASES, STRESS), guard=guard, healthy=there); done[label] = dict(model=str(f), holes=holes(rows, limits), scores={k: {p: float(np.mean([r['score'] for r in rows if r['plate'] == p and r['case'] == k])) for p in {r['plate'] for r in rows if r['defects'] and r['case'] == k}} for k in (*CASES, STRESS)}, **({'healthy_scans': healthy_table(judge_healthy([net], prep, V, q, 'checking', guard=guard))} if there else {}))
+        for label, there in sets: rows = judge([net], prep, V, q, (*CASES, STRESS, *position_checks(q)), guard=guard, healthy=there); done[label] = dict(model=str(f), holes=holes(rows, limits), scores={k: {p: float(np.mean([r['score'] for r in rows if r['plate'] == p and r['case'] == k])) for p in {r['plate'] for r in rows if r['defects'] and r['case'] == k}} for k in (*CASES, STRESS)}, **({'healthy_scans': healthy_table(judge_healthy([net], prep, V, q, 'checking', guard=guard))} if there else {}))
         keep(); del net, V
     base = done['same plate']['scores']; diff = {m: {k: interval(np.array([v['scores'][k][p]-base[k][p] for p in sorted(base[k]) if p in v['scores'][k]])) for k in base if base[k]} for m, v in done.items() if m != 'same plate'}; keep(against_best_case=diff)
     for m, v in done.items(): show_holes([r for r in v['holes'] if r['senders'] == 'all' and r['count'] in (10, 35)], f'\n{m.upper()} ({S.info["label"]})')

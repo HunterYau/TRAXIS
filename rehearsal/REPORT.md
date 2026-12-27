@@ -1006,6 +1006,64 @@ In the older plan of 510 plates, **no training plate** has a hole within 3 mm of
 
 19 new tests, the 51 of the main program and the 45 of the rehearsal pass.
 
+## Later work 10: exact PZT position errors
+
+Nothing was trained for real and no final test was opened. All results here come from **physics-simulated plates**.
+
+### What changed
+
+- `positions.py` now holds the simulator session's exact method (branch `research/glue-table`, commit 5096382), calculated on the GPU together with the glue of every PZT. The tested plate and the healthy plate each get their own errors, up to 0.1 mm in x and in y.
+- **Compared with the simulator's tool:** largest difference 0.0000004 for the healthy signals and for the complete damaged scan, 0.0000017 for the hole signal alone. Two plates, 8 draws each, limit 0.0001. `ready` repeats this on the Linux computer.
+- The hole signal gets the glue, not the position errors. The AI never gets the true positions; a test watches this.
+- Validation plates, test plates and healthy test scans have position errors that were chosen once, with their own seed.
+- Every report shows 20x0.75, all 0.75 mm deep holes and the deeper ones separately, with and without position errors, and with errors of up to 0.2 mm. The last check says that about 9% change of the hole signal is left out.
+- The speed: 0.309 s per step (before: 0.286) and 0.589 s for the larger batch (before: 0.541) on the RTX 3060 Ti. GPU memory: 3.0 and 5.8 GB, as before.
+
+### Does the correction of the positions help?
+
+`rehearsal/exact_correction.py`; limits and plates were committed (358c410) before the first result. Each plate has errors of up to 0.1 mm and random glue. 120 scans per condition: 20x0.75, 30x1.5, 40x2.0, plates with two holes, and two plates whose hole signal has its own glue. No validation or test plate was used. The table shows the medians with 35 recordings; the second number is with all other differences between two plates as well.
+
+| | Position change left (limit 50%) | Hole signal changed (limit 5%) | Healthy signal left | Limits |
+|---|---|---|---|---|
+| a) no correction of positions | 100% / 100% | 13.7% / 15.9% | 7.6% / 9.2% | - |
+| b) from the signals only | 40% / **53%** | **13.5% / 15.2%** | 4.6% / 7.3% | **failed** |
+| c) measured, 0.02 mm wrong | 34% / 32% | 12.3% / 14.2% | 4.6% / 7.0% | first one held |
+| c) measured, 0.05 mm wrong | 86% / 80% | 12.8% / 14.3% | 6.7% / 8.4% | failed |
+| d) both, 0.02 mm | 27% / 28% | 12.3% / 14.0% | 4.3% / 6.8% | first one held |
+| d) both, 0.05 mm | 41% / 48% | 13.5% / 14.5% | 4.7% / 7.0% | first one held |
+| earlier correction | 70% / 78% | 14.0% / 15.7% | 7.4% / 9.0% | failed |
+
+- **b) failed, so it is switched off** (`other_plate.position` = `off`). Measured positions are still used.
+- **The 5% limit was missed by everything, also by a).** Most of the change comes from the correction of strength and delay, not of the positions. The healthy signal is several times larger than the hole signal, so a small error in strength changes much of the hole signal. The position part alone changes 4.7% / 4.5%.
+- "Changed" is the size of the change. The hole signal gets weaker by only about 3% (2.9% / 3.6% with b).
+- **5% can hardly be reached from 35 recordings.** Without any noise, 13% of the hole signal looks exactly like moved PZTs (7% with all 280 recordings).
+- **Against a), b) is better or the same in every kind of hole:** less healthy signal is left and the hole signal suffers no more (two holes with all differences: 16.8% instead of 16.2%). For 20x0.75, 30% / 46% of the position change is left. Plates with two holes are the hardest: 54% / 65%.
+- With 10 recordings b) removes little (66% / 77% left), with 280 much more (20% / 29%).
+- Not included: the hole signals of 20x0.75, 30x1.5, 40x2.0 and four two-hole plates have 30 um glue, because glue parts exist here for two plates only. No simulated training plate with a single 40x2.0 hole is on this computer, so plate B of the simulator session's own checks was used.
+
+**Independent check.** The test makes and removes the errors with the same formulas, which is kind to the correction. So it was repeated with PZTs that the simulator session really moved in a direct simulation (up to 0.3 mm, one sender, 25 recordings, no hole):
+
+| | Healthy signal left |
+|---|---|
+| only subtracted | 6.8% |
+| a) no correction of positions | 10.0% |
+| b) from the signals only | **3.1%** |
+| positions known | 0.7% |
+| earlier correction | 8.6% |
+
+Without a correction of the positions, their effect is mistaken for strength and delay, and more is left than by plain subtracting.
+
+**Tried and dropped:** using the later waves as well, with four settings. Less of the position change was left (32% instead of 51%), but the hole signal changed more (18% instead of 12%).
+
+### Mistakes found and fixed
+
+- My first version took the S0 and A0 parts from the glue tool's table and missed the limit (0.0026). The position tool uses its own table, which differs a little: 0.3-0.5% of the healthy signal with other glue.
+- A missing import would have stopped `adaptive compare` and `final-test`, the latter after the test plates were opened. The run of the whole chain with made-up plates found it. A new test looks up every name in the program.
+
+### Tests
+
+25 tests of glue, positions and Linux (6 new, 1 of them replaces an old one), the 51 of the main program and the 45 of the rehearsal pass. The whole chain from `convert` to `final-test` ran with 40 made-up plates.
+
 ## Resources
 
 Tests 1 to 4:
@@ -1070,6 +1128,7 @@ Skipped, with no code written, so there is no command: a summary of the reconstr
 | `reconstruction_ai/large/` | Two kinds of difference, stress test, x and y per PZT, measured positions, 14 GPU hours | Later work 7 |
 | `reconstruction_ai/large/` | New `labels.py`: the simulator's own split with an automatic check | Later work 8 |
 | `reconstruction_ai/large/` | Linux setup, check, `speed`, `more-plates`, glue (`glue.py`, `glue_tables/` copied from `research/glue-table`), place for exact PZT positions | Later work 9 |
+| `reconstruction_ai/large/` | Exact PZT position errors (`positions.py`, `glue_tables/move.npz` made with the simulator's tool), new `calculated.py` (correction with calculated signals, positions off), extra checks and hole groups in the reports | Later work 10 |
 
 `adaptive_ai/` was not changed. The simulator's worktree was only read.
 

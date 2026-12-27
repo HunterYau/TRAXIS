@@ -14,7 +14,7 @@ import numpy as np
 from adaptive_ai.compare import interval
 
 from .core import RESULTS, digest, frozen_file, load_settings, need_always_on, now, read_json, save_json, seed_of, switched
-from .examples import CASES
+from .examples import CASES, HEALTHY_CASES, position_checks
 from .fit import load_model, train
 from .score import average, healthy_table, holes, judge, judge_healthy, table
 from .labels import labelled, nearest
@@ -43,12 +43,12 @@ def divide(S, settings):
 
 def results(path, S, plates, settings, guard):
     """{check: {plate: score}} plus the readable table."""
-    net, prep, z = load_model(path); V = Pool(S, plates, len(plates)); rows = judge([net], prep, V, settings, CASES, guard=guard); c = settings['trial']; out = {k: {} for k in CHECKS}
+    net, prep, z = load_model(path); V = Pool(S, plates, len(plates)); extra = judge([net], prep, V, settings, position_checks(settings), guard=guard); rows = judge([net], prep, V, settings, CASES, guard=guard); c = settings['trial']; out = {k: {} for k in CHECKS}
     for r in rows:
         if not r['defects']: continue
         k = 'normal plates' if r['case'] == 'normal' else r['case']; out[k].setdefault(r['plate'], []).append(r['score'])
         if k == 'normal plates' and any(d[2] <= c['small_mm'] or d[3] <= c['shallow_mm'] for d in r['defects']): out['small or shallow defects'].setdefault(r['plate'], []).append(r['score'])
-    return {k: {p: float(np.mean(v)) for p, v in q.items()} for k, q in out.items()}, dict(maps=table(rows, c), holes=holes(rows, c)), healthy_table(judge_healthy([net], prep, V, settings, 'checking', guard=guard))
+    return {k: {p: float(np.mean(v)) for p, v in q.items()} for k, q in out.items()}, dict(maps=table(rows+extra, c), holes=holes(rows+extra, c)), healthy_table(judge_healthy([net], prep, V, settings, 'checking', guard=guard, cases=(*HEALTHY_CASES, *position_checks(settings))))          # the position checks are only reported; they decide nothing
 
 
 def against(new, old):

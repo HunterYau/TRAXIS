@@ -1,6 +1,7 @@
 """Does the correction of PZT positions help, when the position errors are calculated exactly? PHYSICS-SIMULATED plates, nothing is trained.
 
   python -B -m rehearsal.exact_correction [tuning]          tuning: other random numbers, for finding mistakes; the result file is written without it
+  python -B -m rehearsal.exact_correction direct            the same corrections on PZTs that were really moved in a direct simulation (added after the test; only an extra check)
 
 Two plates: the healthy scan comes from one, the scan with the hole from the other. Each has its own exact position errors (up to 0.1 mm in x and in y) and its own random glue (10-60 um).
 Compared: a) no correction of positions, b) from the signals only, c) from measured positions only, d) from both. Measured positions of both plates are wrong by 0.02 or 0.05 mm (standard deviation in x and y).
@@ -24,7 +25,7 @@ import numpy as np
 import torch
 
 from reconstruction_ai.large import glue, store
-from reconstruction_ai.large.calculated import Calculated
+from reconstruction_ai.large.calculated import Calculated, world as calculated
 from reconstruction_ai.large.core import Guard, KHZ, OPT, T, WHERE, load_settings, save_json, seed_of
 from reconstruction_ai.large.examples import Effects
 from reconstruction_ai.large.sensors import Sensors
@@ -79,10 +80,24 @@ class World:
         return dict(position_left=n(left[q])/n(w.change[q]), hole_changed=n(e)/n(D), hole_lost=float((e*D).sum()/D.square().sum()), hole_changed_by_the_position_part=n(by_place[q])/n(D), healthy_left=n(w.h[q]/u-b[0])/n(w.h[q]/u), healthy_left_against_hole=n(w.h[q]/u-b[0])/n(D), error_mm=float((place-true).square().mean().sqrt()), difference_mm=float(true.square().mean().sqrt()), position_change_against_healthy=n(w.change[q])/n(w.true[q]), position_change_against_hole=n(w.change[q])/n(D), subtracted_only=n((w.h[q]-w.b[q])/u)/n(w.h[q]/u))
 
 
+def smallest(W):
+    """How much of the hole signal looks exactly like moved PZTs? The share of it that can be written as a mix of the 16 calculated position changes (and of the 16 glue changes as well), over whole recordings
+    without noise. An estimate from the signals can't tell this share from real position errors; only knowing beforehand that the errors are small keeps it below this."""
+    C = W.correct['signals', .05]; r = np.random.default_rng(1); out = []; A = calculated(d0)[1][..., :T]; o = W.o; full = torch.zeros(280, 32, T, device=d0)
+    for k in (0, 1): full[o, 2*C.tx+k] += A[:, k]; full[o, 2*C.rx+k] += A[:, 2+k]; full[o, 16+2*C.tx+k] += A[:, 4+k]; full[o, 16+2*C.rx+k] += A[:, 6+k]
+    for c in COUNTS:
+        for name, n in (('positions', 16), ('positions and glue', 32)):
+            v = []
+            for k in range(12):
+                q = torch.tensor(r.permutation(280)[:c], device=d0); X = (full[q, :n]/W.u[q][:, None]).transpose(1, 2).reshape(-1, n).double(); Y = torch.stack([(D[q, :T]).flatten() for D in W.D.values()], 1).double(); th = torch.linalg.pinv(X.T@X, rtol=1e-10, hermitian=True)@(X.T@Y); v += ((X@th).norm(dim=0)/Y.norm(dim=0)).tolist()
+            out.append(dict(recordings=c, unknown=name, share_of_the_hole_signal=float(np.median(v)))); print(out[-1], flush=True)
+    return out
+
+
 def run(kind='test'):
     names = {**METHODS, OLD: ('old', None)}; rows = []
     with Guard(load_settings(), 'correction with exact position errors') as g, torch.no_grad():
-        W = World(); W.G.signals(None, 0*W.o, 0*W.o, W.o, *torch.full((2, 1, 8), 30., device=d0), (torch.zeros(1, 8, 2, device=d0),)*2); print('ready', flush=True)
+        W = World(); W.G.signals(None, 0*W.o, 0*W.o, W.o, *torch.full((2, 1, 8), 30., device=d0), (torch.zeros(1, 8, 2, device=d0),)*2); least = smallest(W); g.check()
         for condition in CONDITIONS:
             for hole, plates in PLATES.items():
                 for k in range(SCANS if kind == 'test' else 6):
@@ -98,8 +113,19 @@ def run(kind='test'):
     good = {m: all(t['holds'] for t in table if (t['recordings'], t['hole'], t['method']) == (35, 'all', m)) for m in names}
     for t in table:
         if t['recordings'] == 35 or t['hole'] == 'all': print(f"{t['condition']:16s}{t['recordings']:4d} {t['hole']:30s}{t['method']:46s}position left {t['position_left']:5.0%}  hole changed {t['hole_changed']:6.1%} (position part {t['hole_changed_by_the_position_part']:6.1%}), lost {t['hole_lost']:6.1%}  healthy left {t['healthy_left']:5.1%} of {t['subtracted_only']:5.1%}  error {t['error_mm']:.3f} mm")
-    print(json.dumps(good, indent=1)); out = dict(about=__doc__, kind='PHYSICS-SIMULATED', limits=LIMITS, holds_the_limits=good, table=table, scans=rows)
+    print(json.dumps(good, indent=1)); out = dict(about=__doc__, kind='PHYSICS-SIMULATED', limits=LIMITS, holds_the_limits=good, table=table, smallest_change_of_the_hole_signal=least, scans=rows)
     if kind == 'test': save_json(RESULTS/'exact_correction.json', out)
 
 
-if __name__ == '__main__': main(lambda: run(*sys.argv[1:]))
+def direct():
+    """In the test above the same formulas make the position errors and take them out. Here the simulator session moved the PZTs in the simulation itself: healthy plate, P1 sends, P2-P8 moved, no noise, 30 um glue.
+    Used are the receivers that moved at most 0.3 mm. One sender and 25 recordings are few for an estimate."""
+    from .moved_pzts import bursts
+    path = SIM/'night/moved_pzt_signals.npz'; z = np.load(path); old, new = (torch.tensor(bursts(z[f'response_{k}'], z)[:, :T], dtype=torch.float32, device=d0) for k in ('reference', 'M_a')); error = torch.tensor(z['pzt_mm_M_a']-z['pzt_mm_reference'], dtype=torch.float32, device=d0)[None]; far = error[0].norm(dim=1)[torch.tensor(OPT.rx[:35], device=d0)]; q = (far < .31).nonzero()[:, 0]; v = store.wave_speeds(); g, p = (torch.tensor(v[k], dtype=torch.float32, device=d0)[None] for k in ('group', 'phase')); xy = torch.tensor(OPT.sensors, dtype=torch.float32, device=d0)[None]
+    unit = 1e-3/old.square().mean().sqrt(); a, b = new[q]*unit, old[q]*unit; one = torch.ones(1, len(q), dtype=torch.bool, device=d0); rms = lambda y: float(((y.norm(dim=1)/a.norm(dim=1)).square().mean()).sqrt()); out = {'subtracted only': rms(a-b)}; error[0, error[0].norm(dim=1) > .31] = 0
+    for name, C, places in (('a) no correction of positions', Calculated(load_settings(**{'other_plate.position': 'off'}), d0), None), ('b) signals only', Calculated(load_settings(**{'other_plate.position': 'signals'}), d0), None), ('c) positions known', Calculated(load_settings(**{'other_plate.position': 'off'}), d0), [xy+error, xy]), (OLD, Sensors(load_settings(), d0), None)):
+        L = C.estimate(a[None], b[None], q[None], one, g, p, None, places); out[name] = rms(a-C(a, b, q, 0*q, L, g, p)); print(f'{name:46s}{out[name]:.1%} of the healthy signal left', flush=True)
+    print('subtracted only', f"{out['subtracted only']:.1%}"); save_json(RESULTS/'exact_correction_direct.json', dict(kind='PHYSICS-SIMULATED, healthy plate, PZTs moved in the simulation', about=direct.__doc__, recordings=len(q), left_of_the_healthy_signal=out, sha256=store.sha(path)))
+
+
+if __name__ == '__main__': main(direct if sys.argv[1:] == ['direct'] else lambda: run(*sys.argv[1:]))

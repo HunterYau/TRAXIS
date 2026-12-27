@@ -34,10 +34,10 @@ from adaptive_ai.train import TRAIN as NETWORK_TRAINING, loss_fn
 
 from .bad import Check, REASONS
 from .core import CFG, FREQ, OPT, RESULTS, THICK, digest, now, read_json, save_json, save_torch, seed_of
-from .examples import Effects, fixed_scan
+from .examples import Effects, fixed_scan, position_checks
 from .fit import load_model
 from .prepare import KEYS, draw_maps
-from .score import MODES, Judge, is_new, senders_for
+from .score import MODES, Judge, holes, is_new, senders_for
 from .store import Pool, Store, same_places, sha
 
 
@@ -142,13 +142,13 @@ def run(bench, plates, policy, steps, mode='all', repeat=0, guard=None, name='')
     ok = np.stack([senders_for(mode, bench.have[p].cpu().numpy()) for p in plates]); s = Scans(bench, plates, ok); steps = min(steps, int(ok.sum(1).min())); J = [Judge(bench.defects[p]) for p in plates]; who = [SimpleNamespace(id=bench.ids[p], defects=bench.defects[p]) for p in plates]
     if hasattr(policy, 'repeats'): policy.repeats = [repeat]*len(plates)
     if hasattr(policy, 'reset'): policy.reset(who, [0]*len(plates))
-    out = [[] for _ in plates]
+    out = [[] for _ in plates]; end = [None]*len(plates)
     for _ in range(steps):
         try: s.acquire(policy(s.view(policy.needs_maps)))
         except LookupError: break                                     # one plate has no recording left; later steps stay empty
-        m = {k: v.float().cpu() for k, v in s.maps().items()}; [out[i].append(j(m, i)['score']) for i, j in enumerate(J)]
+        m = {k: v.float().cpu() for k, v in s.maps().items()}; end = [j(m, i) for i, j in enumerate(J)]; [out[i].append(q['score']) for i, q in enumerate(end)]
         if guard: guard.check()
-    return [dict(plate=bench.ids[p], method=name, senders=mode, repeat=repeat, damaged=bool(len(bench.defects[p])), score=out[i], recordings=s.history[i], warnings=s.warnings[i]) for i, p in enumerate(plates)]
+    return [dict(plate=bench.ids[p], method=name, senders=mode, repeat=repeat, damaged=bool(len(bench.defects[p])), score=out[i], recordings=s.history[i], warnings=s.warnings[i], defects=np.asarray(bench.defects[p]).tolist(), each=end[i]['each'] if end[i] else [None]*len(bench.defects[p]), facts=end[i]['facts'] if end[i] else [0]*6, count=len(out[i]), warned=bool(s.warnings[i])) for i, p in enumerate(plates)]
 
 
 def groups(pool, plates, size=10):
@@ -285,5 +285,10 @@ def compare(u, part, name='selector', repeats=5, final=False, modes=('all', 'P1P
         if 'adaptive AI' in R: a, b = one(R['adaptive AI']), one(R['fixed list']); out[mode]['adaptive AI minus fixed list'] = interval(np.array([a[i]-b[i] for i in sorted(a)]))
         shapes, within = u.S.new_shapes(); new = {bench.ids[i] for i in range(len(idx)) if any(is_new(d, shapes, within) for d in bench.defects[i])}
         if new: out[mode]['known_and_new_shapes'] = {name: dict(plates=sum(q in new for q in bench.ids) if want else sum(q not in new for q in bench.ids), **{m: mean_score(q) for m, r in R.items() if (q := [v for v in r if (v['plate'] in new) == want])}) for name, want in (('known shapes only', False), ('with a new shape', True))}
+        out[mode]['holes'] = {m: holes([dict(r, case='normal') for r in R[m]], u.link.settings['trial']) for m in R}
+        for case in position_checks(u.link.settings) if mode == modes[0] else ():          # the same scans without position errors and with larger ones; only a check
+            b = Bench(u.link, P, idx, case=case)
+            for m, p in policies(u, name).items():
+                if m in ('adaptive AI', 'fixed list'): out[mode]['holes'][m] += holes([dict(r, case=case) for q in G for r in run(b, q, p, u.c['measurements'], mode, 0, u.g, m)], u.link.settings['trial'])
         out[mode]['warnings'] = sorted({w for r in R.values() for q in r for w in q['warnings']})[:20]
     return dict(part=part, plates=len(idx), kind=u.S.info['label'], senders=out, made=now())

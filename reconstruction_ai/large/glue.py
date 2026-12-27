@@ -15,7 +15,7 @@ import torch
 from . import positions
 from .core import DT, FREQ, HERE, KHZ, OPT, RX, TX, read_json, save_json, seed_of
 
-TABLES = HERE/'glue_tables'; NF = 807; ALL = [f'P{i}' for i in range(1, 9)]; PAIRS = [(a, b) for a in range(8) for b in range(8) if a != b]; PAIR = np.array([PAIRS.index((int(a), int(b))) for a, b in zip(TX, RX)]); FILE = 'glue_fixed.json'; SUM_ERROR = 2e-5
+TABLES = HERE/'glue_tables'; NF = 807; ALL = [f'P{i}' for i in range(1, 9)]; PAIRS = positions.PAIRS; PAIR = np.array([PAIRS.index((int(a), int(b))) for a, b in zip(TX, RX)]); FILE = 'glue_fixed.json'; SUM_ERROR = 2e-5
 
 
 def on(settings): return bool(settings.get('glue', {}).get('on', False))
@@ -64,14 +64,16 @@ def read_parts(path, plate_sha, response, direct, drive):
 
 # ---------------------------------------------------------------- thicknesses that never change
 def choose_fixed(folder, plates, settings):
-    """Validation and test plates, and the healthy scans for false alarms, get their thicknesses once. They are saved with the dataset; later calls only add what is missing.
-    tested: the plate with the holes; healthy: the other plate its healthy scan comes from."""
-    f = Path(folder)/FILE; old = read_json(f) if f.exists() else {}; lo, hi = settings['glue']['um']; draw = lambda *name: dict(zip(('tested', 'healthy'), np.random.default_rng(seed_of('fixed glue', *name)).uniform(lo, hi, (2, 8)).round(2).tolist()))
-    out = dict(what='glue thickness in um of P1-P8, chosen once and never changed', um=[lo, hi], plates=dict(old.get('plates', {})), healthy_scans=dict(old.get('healthy_scans', {})))
+    """Validation and test plates, and the healthy scans for false alarms, get their glue thicknesses and PZT position errors once. They are saved with the dataset; later calls only add what is missing.
+    tested: the plate with the holes; healthy: the other plate its healthy scan comes from. ..._mm: x and y error of P1-P8, true minus planned, from a seed of their own."""
+    f = Path(folder)/FILE; old = read_json(f) if f.exists() else {}; lo, hi = settings['glue']['um']; mm = settings['position_errors']['exact_mm']; put = lambda all_, name, *who: all_.__setitem__(name, dict(move(*who), **(all_.get(name) or draw(*who)))); move = lambda *name: dict(zip(('tested_mm', 'healthy_mm'), np.random.default_rng(seed_of('fixed position errors', *name)).uniform(-mm, mm, (2, 8, 2)).round(5).tolist()))
+    if old.get('position_mm', mm) != mm: raise SystemExit(f"{f}: the position errors were chosen with {old['position_mm']} mm, the settings say {mm} mm. They never change after the first split")
+    draw = lambda *name: dict(zip(('tested', 'healthy'), np.random.default_rng(seed_of('fixed glue', *name)).uniform(lo, hi, (2, 8)).round(2).tolist()))
+    out = dict(what='glue thickness (um) and position error (mm) of P1-P8, chosen once and never changed', um=[lo, hi], position_mm=mm, plates=dict(old.get('plates', {})), healthy_scans=dict(old.get('healthy_scans', {})))
     for p in plates:
-        if p.get('split') in ('validation', 'test'): out['plates'].setdefault(p['id'], draw('plate', p['id']))
+        if p.get('split') in ('validation', 'test'): put(out['plates'], p['id'], 'plate', p['id'])
     for which in ('checking', 'final_test'):
-        for k in range(settings['healthy_scans'][which]): out['healthy_scans'].setdefault(f'{which} {k}', draw('healthy scan', which, k))
+        for k in range(settings['healthy_scans'][which]): put(out['healthy_scans'], f'{which} {k}', 'healthy scan', which, k)
     if out != old: save_json(f, out)
     return out
 
@@ -86,7 +88,7 @@ class Glue:
     def __init__(self, healthy, slots, samples, unit, device='cuda'):
         a = healthy[0]; f = a['frequency_hz']; step = f[1]-f[0]; period = 1/(step*DT); self.n = round(period); first = f/step
         if len(f) != NF or abs(period-self.n) > 1e-6 or abs(first-np.round(first)).max() > 1e-6 or any(not np.allclose(h['frequency_hz'], f) for h in healthy): raise ValueError('the simulator\'s frequencies don\'t fit the 0.2 us samples')
-        self.T = Table(device); self.d = device; self.samples = samples; self.moves = None          # an exact method for position errors, see positions.py
+        self.T = Table(device); self.d = device; self.samples = samples; self.moves = None          # positions.Exact, made when it is needed
         if not np.allclose(self.T.frequency, f): raise ValueError('the glue table has other frequencies')
         put = lambda v: torch.tensor(v, device=device); self.bins = put(np.round(first).astype(int)); self.H = put(np.stack([h['response'] for h in healthy])); self.X = put(np.load(TABLES/'split_30um.npz')['parts'].astype(np.complex64)); self.window = put(a['window']); self.pair, self.tx, self.rx, self.freq = (put(np.asarray(v, int)) for v in (PAIR, TX, RX, FREQ)); self.S = put(a['burst'])*(a['scale']*self.n/2)/unit.to(device)[:, None]; self.G = torch.zeros(slots, 312, NF, dtype=torch.complex64, device=device)
 
@@ -100,7 +102,7 @@ class Glue:
         """Healthy responses as simulated (30 um, PZTs at their places) with the thicknesses um [B, 8] of scan own [R], and with the PZTs moved [B, 8, 2] mm as well (only with the exact method, positions.py)."""
         i, a, b = self.pair[option], self.tx[option], self.rx[option]; H = self.H[key, i]; both = self.T.send(um)[own, a]*self.T.receive(um)[own, b]; new = H+((both-1)*self.X[i]).sum(1)
         if moved is None: return H, new, new
-        self.moves = self.moves or positions.Exact(); return H, new, new+(both*self.moves.healthy(self, key, i, moved[own, a], moved[own, b])).sum(1)
+        self.moves = self.moves or positions.Exact(self.d); return H, new, H+((both-1)*self.moves.X[i]+both*self.moves.healthy(self, key, i, moved[own, a], moved[own, b])).sum(1)          # S0 and A0 parts from the position tool's own table, as the tool does; they differ a little (0.3-0.5% of the signal with glue) from those of the glue tool
 
     def defect_response(self, slot, own, option, um, H, new):
         """Defect part with the thicknesses um. slot [R]: plate; H, new: the first two of healthy_response, so the signal of the holes stays at the planned PZT positions. The parts are taken out as simulated and put back with the new glue; the second part is the pull of the defect on

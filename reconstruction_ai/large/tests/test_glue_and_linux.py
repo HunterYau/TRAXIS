@@ -11,6 +11,7 @@ import torch
 
 from reconstruction_ai.large import core, examples, fit, glue, labels, more_plates, positions, ready, setup_linux, store
 from reconstruction_ai.large.core import DT, KHZ, OPT, load_settings
+from reconstruction_ai.large.prepare import Prepare
 from reconstruction_ai.large.tests.test_large import Free, SMALL
 
 GLUE = {**SMALL, 'glue.on': True}; F = np.arange(38, 38+glue.NF)/1800e-6; HZ = np.array([100, 150, 200, 250, 270, 285, 300])*1e3; WINDOW = np.clip(np.minimum(F-F[0], F[-1]-F)/2e4, 0, 1)
@@ -88,25 +89,58 @@ class Glue(unittest.TestCase):
     def test_training_and_maps_work_with_glue(self):
         S = self.S; a, b = [self.P.now[self.number(f't{i}')] for i in range(5)], [self.P.now[self.number(n)] for n in ('v0', 'v1')]; f = fit.train(self.f, self.s, 'glue', self.t.name, Free(), (a, b), results=self.t.name); net, prep, _ = fit.load_model(f); V = store.Pool(S, b, 2); from reconstruction_ai.large.score import judge; rows = judge([net], prep, V, self.s, ('normal', 'real life')); self.assertTrue(rows and all(np.isfinite(r['score']) for r in rows))
 
-    def test_a_place_for_exact_position_errors(self):
-        """The imitation switches itself off and the exact changes arrive in the signals; the calculation itself doesn't exist yet."""
-        s = load_settings(**{**GLUE, 'position_errors.method': 'exact'}); fx = examples.Effects(s, self.P.unit); w = torch.tensor([self.number('t3')], device='cuda'); o = torch.arange(280, device='cuda'); x = fx.draw(self.P, w, torch.Generator('cuda').manual_seed(0)); self.assertRaisesRegex(SystemExit, 'does not exist yet', self.P.signals, w, 0*o, o, x); asked = []
+    def test_exact_position_errors(self):
+        """The imitation switches itself off, both plates get their own errors, and the holes stay at the planned positions."""
+        s = load_settings(**GLUE); self.assertEqual((positions.method(s), s['position_errors']['exact_mm'], s['C']['between_two_plates']['position_mm']), ('exact', .1, .2)); fx = examples.Effects(s, self.P.unit); w = torch.tensor([self.number('t3')], device='cuda'); o = torch.arange(280, device='cuda'); g = lambda: torch.Generator('cuda').manual_seed(0); x = fx.draw(self.P, w, g()); p, q = x['new']['position'], x['old']['position']
+        self.assertLessEqual(float(torch.stack([p, q]).abs().max()), .1); self.assertGreater(float(torch.stack([p, q]).abs().max()), .08); self.assertGreater(float((p-q).abs().min()), 0); got, old = self.P.signals(w, 0*o, o, x), self.P.signals(w, 0*o, o, dict(x, exact=False)); self.assertTrue(torch.equal(got[1], old[1])); [self.assertGreater(float((a-b).norm()/b.norm()), 1e-3) for a, b in ((got[0], old[0]), (got[2], old[2]))]
+        self.assertFalse(fx.draw(self.P, w, g(), stress=True)['exact']); same = examples.Effects(load_settings(**{**GLUE, 'healthy_scan.mode': 'same plate'}), self.P.unit).draw(self.P, w, g()); self.assertIs(same['new']['position'], same['old']['position']); self.assertRaises(SystemExit, positions.method, {'position_errors': {'method': 'other'}}); self.assertRaises(SystemExit, positions.method, {'position_errors': {'method': 'exact', 'exact_mm': .1, 'check_mm': .25}})
 
-        class Some:
-            def __init__(self, size): self.size = size
-            def healthy(self, g, key, pair, sent, received): asked.append((sent, received)); return self.size*torch.ones(len(pair), 2, glue.NF, dtype=torch.complex64, device='cuda')
-        old = self.P.signals(w, 0*o, o, dict(x, exact=False)); got = {}
-        for size in (0., 1e-3):
-            with unittest.mock.patch.object(positions, 'Exact', lambda: Some(size)): self.P.glue.moves = None; got[size] = self.P.signals(w, 0*o, o, x)
-        self.assertTrue(torch.equal(got[1e-3][1], old[1])); self.assertEqual(fx.draw(self.P, w, torch.Generator('cuda').manual_seed(0), stress=True)['exact'], False)          # holes stay at the planned positions
-        p, q = x['new']['position'], x['old']['position']; self.assertLessEqual(float(torch.stack([p, q]).abs().max()), .2); self.assertGreater(float((p-q).abs().min()), 0); still = examples.Effects(load_settings(**{**GLUE, 'position_errors.method': 'exact', 'healthy_scan.mode': 'same plate'}), self.P.unit).draw(self.P, w, torch.Generator('cuda').manual_seed(0)); self.assertIs(still['new']['position'], still['old']['position'])
-        self.P.glue.moves = None; self.assertTrue(all(torch.allclose(a, b, atol=1e-5) for a, b in zip(old, got[0.]))); self.assertGreater(float((got[1e-3][0]-old[0]).abs().max()), 1e-3); torch.testing.assert_close(asked[0][0], x['new']['position'][0, fx.tx]); torch.testing.assert_close(asked[1][1], x['old']['position'][0, fx.rx])
-        self.assertRaises(SystemExit, positions.method, {'position_errors': {'method': 'other'}})
+    def test_moves_follow_the_written_formula(self):
+        """An independent, slow calculation with Bessel functions in double precision, for P1 and P2 (simulated senders) and moves of the receiver."""
+        from scipy.special import jv
+        z = np.load(glue.TABLES/'move.npz'); E = positions.Exact('cpu'); rng = np.random.default_rng(0); n = np.arange(-5, 6)
+        for k in (0, 5, 9, 13):
+            a, b = (int(z[q][k][1:])-1 for q in ('transmitter', 'receiver')); d = rng.uniform(-.2, .2, 2); r, t = np.hypot(*d)*1e-3, np.arctan2(d[1], d[0]); got = E.moved_receiver(torch.tensor([positions.PAIRS.index((a, b))]), torch.tensor([d], dtype=torch.float32))[0].numpy()
+            for m, (name, sign) in enumerate((('S0', -1), ('A0', 1))): X = z[name][:, :, k]; w = z['wavenumber'][:, m]; f = lambda r: (jv(n[None], w[:, None]*r)*np.exp(1j*n*t)*X).sum(1); want = sign*(f(r)-f(0.))*z['receive'][m]; self.assertLess(np.linalg.norm(got[m]-want)/np.linalg.norm(want), 1e-5)
+
+    def test_slopes_are_small_moves(self):
+        E = positions.Exact('cpu'); i = torch.arange(56); s = E.slopes(i)
+        for k in (0, 1): d = torch.zeros(56, 2); d[:, k] = .002; y = E.moved_receiver(i, d)/.002; self.assertLess(float((s[:, k]-y).norm()/y.norm()), 5e-3)
+
+    def test_position_checks_change_only_the_positions(self):
+        """No errors and errors up to 0.2 mm: the same scans, the same glue, only other positions; never in training or in a decision."""
+        s = self.s; fx = examples.Effects(s, self.P.unit); v = self.number('v0'); saved = glue.read_fixed(self.f)['plates']['main:v0']; x = {c: examples.fixed_scan(self.P, v, fx, c)[3] for c in ('normal', examples.PLANNED, examples.LARGER)}; n = x['normal']
+        for name, plate in (('tested_mm', 'new'), ('healthy_mm', 'old')): torch.testing.assert_close(n[plate]['position'][0].cpu(), torch.tensor(saved[name])); torch.testing.assert_close(x[examples.LARGER][plate]['position'], 2*n[plate]['position']); self.assertEqual(float(x[examples.PLANNED][plate]['position'].abs().max()), 0.)
+        for c in examples.position_checks(s): self.assertTrue(torch.equal(x[c]['glue'][0], n['glue'][0])); self.assertTrue(torch.equal(x[c]['new']['gain'], n['new']['gain'])); self.assertNotIn(c, (*examples.CASES, *examples.HEALTHY_CASES, examples.STRESS))
+        self.assertEqual(examples.position_checks(load_settings(**{**GLUE, 'glue.on': False})), ()); bad = load_settings(**{**GLUE, 'position_errors.exact_mm': .12}); self.assertRaisesRegex(SystemExit, 'never change', glue.choose_fixed, self.f, self.S.plates, bad)
+        with tempfile.TemporaryDirectory() as t:                                # a file of the time before position errors: the thicknesses stay, the errors are added
+            old = {k: ({n: {q: r[q] for q in ('tested', 'healthy')} for n, r in v.items()} if isinstance(v, dict) else v) for k, v in glue.read_fixed(self.f).items() if k != 'position_mm'}; core.save_json(Path(t)/glue.FILE, old); self.assertEqual(glue.choose_fixed(t, self.S.plates, s), glue.read_fixed(self.f))
+
+    def test_the_ai_never_gets_the_true_positions(self):
+        """Same recordings, other true positions in the notes: the inputs of the AI don't change. Arrival times and context belong to the planned positions."""
+        s = load_settings(**GLUE); prep = Prepare(fit.fit_scale(self.P, s), s, False); B = examples.Batches(self.P, prep, s); seen = []; real = prep.__class__.__call__
+        def spy(self_, *a, **k): seen.append((a, k)); return real(self_, *a, **k)
+        with unittest.mock.patch.object(prep.__class__, '__call__', spy): obs, _ = B(np.random.default_rng(0), torch.Generator('cuda').manual_seed(0))
+        (raw, base, option, mask, group, phase, has, start), k = seen[0]; self.assertIsNone(k.get('places')); x = B.last['x']; self.assertTrue(x['exact']); hidden = torch.cat([x[q]['position'].flatten() for q in ('new', 'old')])
+        for v in (group, phase, start[0], start[1], obs['context'], obs['echo_samples']): self.assertFalse(bool(torch.isin(hidden, v.float()).any()))
+        torch.testing.assert_close(obs['context'], prep.ctx[has.long()[:, None], option]*mask[..., None]); late, e = B.last['late'], B.last['slower']; torch.testing.assert_close(obs['echo_samples'], prep.echoes(option, group, e, late)*mask[..., None, None])
 
     def test_ready_names_what_is_wrong(self):
         s = load_settings(**{'data_folder': str(self.root), 'expected_plates': dict(train=8, validation=2, test=1)}); R = ready.Report(); at = core.places(s)
         with unittest.mock.patch('builtins.print'), unittest.mock.patch.object(ready, 'against_tool'): P = ready.look(store.plate_files(at['plates'])); ready.plates(R, s, P, at['plates']); ready.data(R, s, P, at); self.assertEqual([r for r in R.rows if r['ok'] is False], []); self.assertEqual(R.facts['near_the_real_test_plates']['training_plates_left_out'], self.told['near_the_real_test_plates']['training_plates_left_out']); s['expected_plates']['train'] = 9; at['parts'] = self.root/'nowhere'; R = ready.Report(); ready.plates(R, s, P, at['plates']); ready.data(R, s, P, at)
         self.assertEqual({r['what'] for r in R.rows if r['ok'] is False}, {'plates', 'glue parts'})
+
+
+class Correction(unittest.TestCase):
+    def test_correction_with_calculated_signals(self):
+        """Clean signals of the simulated healthy plate with known moves: "off" leaves the positions alone, measured ones are used as they are, and the estimate from the signals finds them. Two scans at once."""
+        from reconstruction_ai.large import calculated
+        from reconstruction_ai.large.sensors import XY, Sensors
+        H, C = calculated.world(); o = torch.arange(280, device='cuda')[None].expand(2, -1); move = torch.tensor(np.random.default_rng(0).uniform(-.1, .1, (2, 8, 2)), dtype=torch.float32, device='cuda'); make = lambda how: calculated.corrector(load_settings(**{'other_plate.position': how}), 'cuda'); held = S = make('off'); one = torch.ones(2, 280, dtype=torch.bool, device='cuda'); v = store.wave_speeds(); g, p = (torch.tensor(v[k], dtype=torch.float32, device='cuda').expand(2, -1, -1) for k in ('group', 'phase')); a, b = S.tx, S.rx
+        base = H[:, :core.T].expand(2, -1, -1); k = torch.cat([move[:, a], move[:, b]], 2); raw = base+torch.einsum('sok,okt->sot', k, C[:, :4, :core.T]); own = torch.arange(2, device='cuda').repeat_interleave(280); xy = XY.to('cuda')[None]; size = float((raw-base).norm())
+        left = lambda S, line: float((raw.flatten(0, 1)-S(raw.flatten(0, 1), base.flatten(0, 1), o.flatten(), own, line, g, p)).norm())/size; off = S.estimate(raw, base, o, one, g, p); self.assertLess(float(off['place'].abs().max()), 1e-3)
+        told = S.estimate(raw, base, o, one, g, p, None, [xy+move, xy.expand(2, -1, -1)]); torch.testing.assert_close(told['place'].reshape(2, 8, 2), move, atol=1e-3, rtol=0); self.assertLess(left(S, told), .15)
+        S = make('signals'); found = S.estimate(raw, base, o, one, g, p); self.assertLess(float((found['place'].reshape(2, 8, 2)-move).square().mean().sqrt()), .01); self.assertLess(left(S, found), .2); self.assertGreater(left(held, off), .5); self.assertNotIn('glue', off); self.assertIn('glue', told); self.assertIs(type(calculated.corrector(load_settings(**{'glue.on': False}), 'cuda')), Sensors)
 
 
 class Unseen(unittest.TestCase):
@@ -158,6 +192,17 @@ class Plan(unittest.TestCase):
             text = f.read_text(encoding='utf-8'); self.assertIsNone(re.search(r'(?<![A-Za-z])[A-Z]:[/\\]{1,2}[A-Za-z]', text), f)
             for m in re.finditer(r'windll|WinDLL|msvcrt|winreg|peak_wset|creationflags', text): self.assertRegex(text[:m.start()], r"win32|os\.name|platform", f'{f}: {m.group()} without asking for the system')
         self.assertEqual(load_settings()['data_folder'], '/mnt/nvme/hunter')
+
+    def test_every_name_exists(self):
+        """A missing import only shows when the line runs, perhaps after days of training. So every global name in every function is looked up here."""
+        import builtins, dis, importlib, types
+        def names(code): return {i.argval for i in dis.get_instructions(code) if i.opname in ('LOAD_GLOBAL', 'LOAD_NAME')} | set().union(*(names(c) for c in code.co_consts if isinstance(c, types.CodeType)))
+        for f in core.HERE.glob('*.py'):
+            if f.stem in ('__init__', 'glue_tool'): continue
+            m = importlib.import_module(f'reconstruction_ai.large.{f.stem}'); code = compile(f.read_text(encoding='utf-8'), str(f), 'exec'); inside = set().union(*(names(c) for c in code.co_consts if isinstance(c, types.CodeType) and not c.co_name.startswith('<') and c.co_name not in vars(m) or isinstance(c, types.CodeType) and callable(vars(m).get(c.co_name)) and not isinstance(vars(m).get(c.co_name), type)))
+            for t in vars(m).values():
+                if isinstance(t, type) and t.__module__ == m.__name__: inside |= set().union(*(names(v.__code__) for v in vars(t).values() if isinstance(v, types.FunctionType)))
+            self.assertEqual({n for n in inside if not hasattr(m, n) and not hasattr(builtins, n)}, set(), f.name)
 
     def test_setup_picks_pytorch_by_driver(self):
         self.assertEqual(setup_linux.choose(595), ('torch==2.15.0', 'cu132')); self.assertEqual(setup_linux.choose(580)[1], 'cu132'); self.assertEqual(setup_linux.choose(575)[1], 'cu128'); self.assertRaises(SystemExit, setup_linux.choose, 560)

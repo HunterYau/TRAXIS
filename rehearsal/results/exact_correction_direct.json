@@ -1,0 +1,13 @@
+{
+ "kind": "PHYSICS-SIMULATED, healthy plate, PZTs moved in the simulation",
+ "about": "In the test above the same formulas make the position errors and take them out. Here the simulator session moved the PZTs in the simulation itself: healthy plate, P1 sends, P2-P8 moved, no noise, 30 um glue.\n    Used are the receivers that moved at most 0.3 mm. One sender and 25 recordings are few for an estimate.",
+ "recordings": 25,
+ "left_of_the_healthy_signal": {
+  "subtracted only": 0.067524,
+  "a) no correction of positions": 0.099855,
+  "b) signals only": 0.030623,
+  "c) positions known": 0.007331,
+  "earlier correction (shifts the direct waves)": 0.086457
+ },
+ "sha256": "450dd8d8a973637b0d1756ad2f075dbd589bada6e0f40ff88ebfadc221bd4b73"
+}

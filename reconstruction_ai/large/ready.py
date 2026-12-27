@@ -21,7 +21,7 @@ from . import glue, labels
 from .core import DT, HERE, KHZ, places, save_json
 from .store import has_new, parts_file, plate_files, sha
 
-TOOL = '5d56f6f6914713203f63a6e387f8897ca6d88dbc'; NEEDS = ('examples', 'traxis', 'dataset510/glue', 'dataset510/tables/material', 'docs/research-results/dsm'); LIMIT = 1e-4
+TOOL = '5096382e79c6d8c28070d285597e678004569e10'; NEEDS = ('examples', 'traxis', 'dataset510/glue', 'dataset510/tables/material', 'docs/research-results/dsm'); LIMIT = 1e-4
 
 
 class Report:
@@ -117,16 +117,17 @@ def against_tool(R, healthy, some, parts):
     some = [p for p in some if p]; repo = HERE.parents[1]
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         a = subprocess.run(['git', 'archive', TOOL, *NEEDS], capture_output=True, cwd=repo)
-        if a.returncode: return R(False, 'glue against the tool', 'the branch research/glue-table is not here: git fetch origin research/glue-table')
-        tarfile.open(fileobj=io.BytesIO(a.stdout)).extractall(d, filter='data'); out = Path(d)/'tool.npz'; files = [str(Path(q).resolve()) for p in some for q in (p['file'], parts[p['id']])]; r = subprocess.run([sys.executable, '-B', str(HERE/'glue_tool.py'), str(Path(healthy).resolve()), str(out), *files], capture_output=True, text=True, cwd=d)
-        if r.returncode: return R(False, 'glue against the tool', r.stderr.strip()[-400:])
+        if a.returncode: return R(False, 'glue and positions against the tool', 'the branch research/glue-table is not here: git fetch origin research/glue-table')
+        tarfile.open(fileobj=io.BytesIO(a.stdout)).extractall(d, filter='data'); out = Path(d)/'tool.npz'; files = [str(Path(q).resolve()) for p in some for q in (p['file'], parts[p['id']])]; r = subprocess.run([sys.executable, '-B', str(HERE/'glue_tool.py'), 'signals', str(Path(healthy).resolve()), str(out), *files], capture_output=True, text=True, cwd=d)
+        if r.returncode: return R(False, 'glue and positions against the tool', r.stderr.strip()[-400:])
         with np.load(out) as z: ref = {k: z[k] for k in z.files}
-    G = glue.Glue([glue.read_healthy(healthy)], len(some), ref['0_0_defect'].shape[2], torch.ones(5)); o = torch.arange(280, device='cuda'); U = torch.tensor(ref['um'], dtype=torch.float32, device='cuda'); worst = 0.
+    G = glue.Glue([glue.read_healthy(healthy)], len(some), ref['0_0_defect'].shape[2], torch.ones(5)); o = torch.arange(280, device='cuda'); U, M = (torch.tensor(ref[k], dtype=torch.float32, device='cuda') for k in ('um', 'mm')); worst = dict(healthy=0., defect=0., damaged=0.)
     for i, p in enumerate(some):
         with np.load(p['file'], allow_pickle=False) as z: G.put(i, glue.read_parts(parts[p['id']], sha(p['file']), *(z[k] for k in ('response', 'response_direct', 'response_drive'))))
         for j in range(len(U)):
-            for y, k in zip(G.signals(0*o+i, 0*o, 0*o, o, U[j:j+1], U[j:j+1]), ('healthy', 'defect')): t = ref[f'{i}_{j}_{k}'].reshape(280, -1); worst = max(worst, float((np.linalg.norm(y.cpu().numpy()-t, axis=1)/np.linalg.norm(t, axis=1)).max()))
-    R.facts['glue_against_the_tool'] = worst; R(worst <= LIMIT, 'glue against the tool', f'largest difference {worst:.1e} on the GPU, {len(some)} plates with {len(U)} sets of thicknesses (limit {LIMIT:g})')
+            got = [y.cpu().numpy() for y in G.signals(0*o+i, 0*o, 0*o, o, U[j:j+1], U[j:j+1], (M[j:j+1], M[j:j+1]))]; want = [ref[f'{i}_{j}_{k}'].reshape(280, -1) for k in ('healthy', 'defect')]
+            for k, y, t in (('healthy', got[0], want[0]), ('defect', got[1], want[1]), ('damaged', got[0]+got[1], want[0]+want[1])): worst[k] = max(worst[k], float((np.linalg.norm(y-t, axis=1)/np.linalg.norm(t, axis=1)).max()))
+    R.facts['glue_and_positions_against_the_tool'] = worst; R(max(worst.values()) <= LIMIT, 'glue and positions against the tool', f"largest difference on the GPU: healthy signals {worst['healthy']:.1e}, hole signal {worst['defect']:.1e}, whole damaged scan {worst['damaged']:.1e}; {len(some)} plates with {len(U)} draws (limit {LIMIT:g})")
 
 
 def ready(settings, unseen_parts=None):

@@ -14,8 +14,8 @@ import torch
 from reconstruction_ai.data import scale_factors
 from reconstruction_ai.uncertainty import predict
 
+from .calculated import corrector
 from .core import DT, FREQ, KHZ, OPT, PLATE, T, THICK
-from .sensors import Sensors
 
 KEYS = ('probability', 'loss', 'depth', 'variance'); TINY = 1e-5
 W0 = 2*math.pi*1e3*torch.tensor(KHZ, dtype=torch.float32); MID = 2.5e-3/torch.tensor(KHZ, dtype=torch.float32)                # carrier (rad/s), middle of the burst (s)
@@ -106,7 +106,7 @@ class LineUp:
 class Prepare:
     def __init__(self, scale, settings, mixed=False, device='cuda'):
         """scale: frozen signal scales of the training plates (fit.py). mixed: also the arrival times of waves that change type."""
-        self.d = d = device; self.scale = scale; self.mode = settings['healthy_scan']['mode']; self.other = Sensors(settings, d) if self.mode == 'other plate' else None; self.line = LineUp(settings['lining_up']); self.mixed = mixed; self.freq, self.tx, self.rx = (torch.tensor(v, device=d) for v in (FREQ, OPT.tx, OPT.rx)); self.table = torch.tensor([scale_factors(scale, k*1000.) for k in KHZ], dtype=torch.float32, device=d)
+        self.d = d = device; self.scale = scale; self.mode = settings['healthy_scan']['mode']; self.other = corrector(settings, d) if self.mode == 'other plate' else None; self.line = LineUp(settings['lining_up']); self.mixed = mixed; self.freq, self.tx, self.rx = (torch.tensor(v, device=d) for v in (FREQ, OPT.tx, OPT.rx)); self.table = torch.tensor([scale_factors(scale, k*1000.) for k in KHZ], dtype=torch.float32, device=d)
         self.limits = {}; a = (torch.arange(64, dtype=torch.float64)+.5)*PLATE/64; self.far = torch.stack([torch.hypot(a[None]-x, a[:, None]-y).flatten() for x, y in torch.tensor(OPT.sensors, dtype=torch.float64)]).float().to(d)/1e3; self.wait = (MID/DT).to(d)                                      # metres; samples
         s = OPT.sensors/PLATE; self.ctx = torch.tensor([[[*s[OPT.tx[o]], *s[OPT.rx[o]], KHZ[FREQ[o]]/1000, DT*1e6, 0., PLATE/1000, PLATE/1000, THICK, float(b)] for o in range(OPT.n)] for b in (0, 1)], dtype=torch.float32, device=d)
 

@@ -11,7 +11,7 @@ from reconstruction_ai.model import ModelConfig, build_model, masked_loss
 from reconstruction_ai.objectives import LossOptions, initialize_center_bias
 
 from .core import KHZ, RESULTS, Stop, clean, digest, give_back_memory, now, plain, save_json, save_torch, seed_of
-from .examples import Batches, Effects, difficulty, fixed_scan
+from .examples import Batches, Effects, difficulty, fixed_scan, position_checks
 from .prepare import Prepare
 from .score import healthy_table, holes, judge, judge_healthy, missed_types, repeats, table
 from .store import Pool, Store, used_plates
@@ -95,7 +95,7 @@ def train(dataset, settings, name, folder, guard, parts=None, limit_steps=None, 
             if step % 10 == 0: guard.check()
             if step % c['check_every'] == 0 or step == c['steps']:
                 net.eval(); rows = judge([net], prep, V, settings, cases[:1], guard=guard); more = judge([net], prep, V, settings, cases[1:], (10, 35), ('all',), guard=guard) if cases[1:] else []; t = table(rows+more, limits); by = {k: float(np.mean([r['score'] for r in t if r['case'] == k])) for k in cases if any(r['case'] == k and r['score'] is not None for r in t)}; v = float(np.mean(list(by.values())))
-                miss = missed_types(rows, limits); H = healthy_table(judge_healthy([net], prep, V, settings, 'checking', (10, 35), guard)); row = dict(step=step, loss=float(total/n), checking_score=v, by_case=by, missed_types=miss, difficulty=difficulty(settings, step/c['steps']), table=t, holes=holes(rows+more, limits), healthy_scans=H); total.zero_(); n = 0; curve.append(row); q = next((r for r in t if r['case'] == 'normal' and r['senders'] == 'all' and r['count'] == 35), t[0]); print(step, f"loss {row['loss']:.3f} score {v:.3f} {({k: round(x, 3) for k, x in by.items()})} | 35 recordings: found {q['found']:.2f}, false alarms {q['false_alarms']:.2f}, Dice {q['dice']:.2f}; healthy scans with a false defect {({r['case']: round(r['share'], 2) for r in H if r['count'] == 35})} | {spent+time.time()-t0:.0f} s", flush=True)
+                miss = missed_types(rows, limits); H = healthy_table(judge_healthy([net], prep, V, settings, 'checking', (10, 35), guard)); row = dict(step=step, loss=float(total/n), checking_score=v, by_case=by, missed_types=miss, difficulty=difficulty(settings, step/c['steps']), table=t, holes=holes(rows+more+(judge([net], prep, V, settings, position_checks(settings), (10, 35), ('all',), guard=guard) if step == c['steps'] else []), limits), healthy_scans=H); total.zero_(); n = 0; curve.append(row); q = next((r for r in t if r['case'] == 'normal' and r['senders'] == 'all' and r['count'] == 35), t[0]); print(step, f"loss {row['loss']:.3f} score {v:.3f} {({k: round(x, 3) for k, x in by.items()})} | 35 recordings: found {q['found']:.2f}, false alarms {q['false_alarms']:.2f}, Dice {q['dice']:.2f}; healthy scans with a false defect {({r['case']: round(r['share'], 2) for r in H if r['count'] == 35})} | {spent+time.time()-t0:.0f} s", flush=True)
                 if on['E']: P.show_more(repeats([(i, S.plates[i]['defects']) for i in a], miss, limits, settings['E']['most_repeats_of_missed_types']))
                 if v > best: best = v; save_model(best_file, net, scale, settings, start, dict(meta, step=step, checking_score=v))
                 keep(); report('running'); give_back_memory()

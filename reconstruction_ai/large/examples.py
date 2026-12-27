@@ -43,7 +43,7 @@ class Effects:
     exactly the same scans. Stress test: two plates that share nothing, with wide ranges."""
 
     def __init__(self, settings, unit, device='cuda'):
-        self.every = settings['every_example']; self.c = settings['C']; self.always = settings['always_on']; self.same = settings['healthy_scan']['mode'] == 'same plate'; self.d = device; self.unit = unit; self.freq, self.tx, self.rx = (torch.tensor(v, device=device) for v in (FREQ, OPT.tx, OPT.rx)); f = torch.fft.rfftfreq(T, DT, device=device); b = ((f > 40e3) & (f < 450e3)).float(); self.band = b/(b.sum()/len(f)).sqrt(); self.moved = Moved(device); self.exact = positions.method(settings) == 'exact'; self.exact_mm = settings.get('position_errors', {}).get('exact_mm', 0.); self.glue = settings['glue']['um'] if glue_on(settings) else None; self.mid = MID.to(device)
+        self.settings = settings; self.every = settings['every_example']; self.c = settings['C']; self.always = settings['always_on']; self.same = settings['healthy_scan']['mode'] == 'same plate'; self.d = device; self.unit = unit; self.freq, self.tx, self.rx = (torch.tensor(v, device=device) for v in (FREQ, OPT.tx, OPT.rx)); f = torch.fft.rfftfreq(T, DT, device=device); b = ((f > 40e3) & (f < 450e3)).float(); self.band = b/(b.sum()/len(f)).sqrt(); self.moved = Moved(device); self.exact = bool(position_checks(settings)); self.exact_mm = settings.get('position_errors', {}).get('exact_mm', 0.); self.glue = settings['glue']['um'] if glue_on(settings) else None; self.mid = MID.to(device)
 
     def noise(self, shape, gen): return torch.fft.irfft(torch.fft.rfft(torch.randn(*shape, T, device=self.d, generator=gen))*self.band, T)
 
@@ -68,13 +68,16 @@ class Effects:
         if self.glue and fixed: a, z = (torch.tensor([fixed[k]]*b, dtype=torch.float32, device=self.d) for k in ('tested', 'healthy'))
         return a, z if always and not self.same else a
 
-    def draw(self, pool, who, gen, on=None, always=True, stress=False, fixed=None):
-        """Random numbers for scans of the plates `who` [b] in the pool. on [b]: which of them get group C at full size. always False: a perfect measurement with only noise and small sensor differences. fixed: glue thicknesses chosen before."""
+    def draw(self, pool, who, gen, on=None, always=True, stress=False, fixed=None, moves=1.):
+        """Random numbers for scans of the plates `who` [b] in the pool. on [b]: which of them get group C at full size. always False: a perfect measurement with only noise and small sensor differences. fixed: glue thicknesses and position errors chosen before. moves: the exact position errors so many times as large (0 = none), all other numbers stay the same."""
         b = len(who); d, e, s, a = self.d, self.every, self.c['all_real_plates'], self.always; on = torch.zeros(b, dtype=torch.bool, device=d) if on is None else on; U = lambda *n: 2*torch.rand(b, *n, device=d, generator=gen)-1; lo, hi = e['noise_range']; size = torch.where(on, 1., self.c['size_without_C']*float(always))
         new, old = self.two_plates(b, gen, on, size, stress); x = dict(on=on, new=new, old=old, speed_error=size*U()*s['assumed_speed_error'], group=pool.group[who], phase=pool.phase[who], spots=pool.spots[who], moved=bool(always)); x['level'] = lo+(hi-lo)*torch.rand(b, device=d, generator=gen); x['drift'] = 1+torch.randn(b, 8, 2, device=d, generator=gen)*torch.where(on[:, None, None], self.c['different_between_scans']['sensor_drift'], e['sensor_drift_sd'])
         hot = torch.exp(math.log(5e-4)+(math.log(a['temperature'])-math.log(5e-4))*torch.rand(b, device=d, generator=gen)) if a['temperature'] > 5e-4 else torch.zeros(b, device=d)
         x.update({k: v*float(always) for k, v in dict(warmer=torch.sign(U())*hot, late=U()*a['trigger_us']*1e-6, timing=torch.full((b,), a['recording_timing_us']*1e-6, device=d)).items()}); lo, hi = s['scope_room']; x['room'] = lo+(hi-lo)*torch.rand(b, device=d, generator=gen); x['slower'] = x['warmer'] if self.same else (1+new['stretch'])*(1+x['warmer'])/(1+x['old']['stretch'])-1; x['exact'] = self.exact and not stress and bool(always)
-        if x['exact']: new['position'], z = (U(8, 2)*self.exact_mm for _ in range(2)); old['position'] = new['position'] if self.same else z
+        if x['exact']:
+            p, z = (U(8, 2)*self.exact_mm for _ in range(2))
+            if fixed: p, z = (torch.tensor([fixed[k]]*b, dtype=torch.float32, device=d) for k in ('tested_mm', 'healthy_mm'))
+            new['position'] = p*moves; old['position'] = new['position'] if self.same else z*moves
         x['glue'] = self.thickness(pool, b, gen, always, fixed); return x
 
     def through(self, y, p, own, tx, rx):
@@ -146,10 +149,17 @@ class Batches:
 
 # ---------------------------------------------------------------- always the same recordings, for checks
 CASES = ('normal', 'real life', 'one broken recording', 'one missing PZT'); STRESS = 'stress test'            # the stress test is only a check, never in training or in a decision
+PLANNED = 'no position errors'; LARGER = 'larger position errors'            # the normal case without PZT position errors, and with errors up to position_errors.check_mm per plate: only checks too
+
+
+def position_checks(settings): return (PLANNED, LARGER) if positions.method(settings) == 'exact' and glue_on(settings) else ()
+
+
+def moves_in(case, settings): return {PLANNED: 0., LARGER: settings['position_errors']['check_mm']/settings['position_errors']['exact_mm']}.get(case, 1.) if position_checks(settings) else 1.
 
 
 def fixed_glue(pool, i):
-    """Thicknesses of a validation or test plate, chosen once and saved. Training plates have none: their thicknesses come from the random numbers."""
+    """Glue thicknesses and position errors of a validation or test plate, chosen once and saved. Training plates have none: theirs come from the random numbers."""
     p = pool.store.plates[pool.now[i]]
     if pool.glue is None or p.get('split') not in ('validation', 'test'): return None
     if p['id'] not in pool.fixed['plates']: raise SystemExit(f"{p['id']} has no fixed glue thicknesses: run split again")
@@ -159,7 +169,7 @@ def fixed_glue(pool, i):
 def fixed_scan(pool, i, fx, case='normal', draw=0):
     """All 280 recordings of plate i in volts: the same numbers every time for the same plate, draw and case. 'noise only': without temperature, trigger and timing.
     -> raw, base, available [280], sizes, random numbers"""
-    gen = torch.Generator(pool.d).manual_seed(seed_of('fixed recordings', pool.ids[i], draw)); o = torch.arange(280, device=pool.d); w = torch.full((280,), i, device=pool.d); x = fx.draw(pool, w[:1], gen, torch.full((1,), case in ('real life', STRESS), device=pool.d), case != 'noise only', case == STRESS, fixed_glue(pool, i)); raw, base = fx.record(*pool.signals(w[:1], 0*o, o, x), o, 0*o, x, gen); have = pool.available[i].clone(); rng = np.random.default_rng(seed_of('fixed trouble', pool.ids[i], draw))
+    gen = torch.Generator(pool.d).manual_seed(seed_of('fixed recordings', pool.ids[i], draw)); o = torch.arange(280, device=pool.d); w = torch.full((280,), i, device=pool.d); x = fx.draw(pool, w[:1], gen, torch.full((1,), case in ('real life', STRESS), device=pool.d), case != 'noise only', case == STRESS, fixed_glue(pool, i), moves_in(case, fx.settings)); raw, base = fx.record(*pool.signals(w[:1], 0*o, o, x), o, 0*o, x, gen); have = pool.available[i].clone(); rng = np.random.default_rng(seed_of('fixed trouble', pool.ids[i], draw))
     if case == 'one missing PZT':                              # never the only sender
         tx = [k for k in range(8) if not (have & (fx.tx != k) & (fx.rx != k)).any()]; z = int(rng.choice([k for k in range(8) if k not in tx])); have &= (fx.tx != z) & (fx.rx != z)
     return raw, base, have, x, rng, gen
@@ -173,4 +183,4 @@ def healthy_scan(pool, which, k, fx, case):
     other list has them. The three cases of a scan share their noise. The plate itself is always the same simulated one. -> raw, base, available, speeds [2, 5] twice"""
     gen = torch.Generator(pool.d).manual_seed(seed_of('healthy scan', which, k)); j = k % len(pool.keys); i = int((pool.key == j).nonzero()[0, 0]) if (pool.key == j).any() else 0; o = torch.arange(280, device=pool.d); H = pool.H[j]; saved = pool.fixed['healthy_scans'].get(f'{which} {k}')
     if fx.glue and pool.glue and not saved: raise SystemExit(f'healthy scan {which} {k} has no fixed glue thicknesses: run split again')
-    x = fx.draw(pool, 0*o[:1]+i, gen, torch.full((1,), case == 'real life', device=pool.d), case != 'noise only', fixed=saved); raw, base = fx.record(*((H, 0*H, H) if pool.glue is None else pool.glue.signals(None, 0*o+j, 0*o, o, *x['glue'], tuple(q['position'] for q in (x['new'], x['old'])) if x['exact'] else (None, None))), o, 0*o, x, gen); return raw, base, H.any(1), pool.group[i:i+1], pool.phase[i:i+1], x
+    x = fx.draw(pool, 0*o[:1]+i, gen, torch.full((1,), case == 'real life', device=pool.d), case != 'noise only', fixed=saved, moves=moves_in(case, fx.settings)); raw, base = fx.record(*((H, 0*H, H) if pool.glue is None else pool.glue.signals(None, 0*o+j, 0*o, o, *x['glue'], tuple(q['position'] for q in (x['new'], x['old'])) if x['exact'] else (None, None))), o, 0*o, x, gen); return raw, base, H.any(1), pool.group[i:i+1], pool.phase[i:i+1], x

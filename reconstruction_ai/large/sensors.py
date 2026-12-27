@@ -58,6 +58,7 @@ class Moved:
 
 class Sensors:
     """All numbers of one scan against the healthy scan of another plate. signals are [R, T] volts, flat over scans; own [R] = number of the scan."""
+    fixed = False
 
     def __init__(self, settings, device):
         from .prepare import MID, W0
@@ -67,7 +68,7 @@ class Sensors:
         self.strength = torch.cat([ones, one(a, 8).float(), one(b, 8).float(), pf, cable], 1); self.delay = torch.cat([ones, one(a, 8).float()+one(b, 8).float(), pf, cable], 1); self.place = place
         size = lambda *v: torch.cat([torch.full((k,), 1/max(s, .01)**2, device=device) for k, s in v]); even = 3**-.5             # standard deviation of "anything up to 1"
         g = Table('cpu').usual_differences(*settings['glue']['um']) if glue_on(settings) else dict.fromkeys(('send', 'receive', 'by_frequency', 'delay_us', 'delay_by_frequency_us'), 0.); both = math.hypot                # what different glue adds
-        usual = (8, both(two['sensor_strength']*even, g['send'])), (8, both(two['sensor_strength']*even, g['receive'])), (40, both(two['by_frequency_strength'], g['by_frequency'])); times = (8, both(two['sensor_delay_us']*even, g['delay_us'])), (40, both(two['by_frequency_delay_us'], g['delay_by_frequency_us'])); self.prior_s = size((1, .1), *usual, (5, .01)); self.prior_t = size((1, .1), *times, (5, .01), (16, (settings['position_errors']['exact_mm']*2**.5 if exact(settings) == 'exact' else two['position_mm'])*even)); self.prior_e = 1/.1**2
+        usual = (8, both(two['sensor_strength']*even, g['send'])), (8, both(two['sensor_strength']*even, g['receive'])), (40, both(two['by_frequency_strength'], g['by_frequency'])); times = (8, both(two['sensor_delay_us']*even, g['delay_us'])), (40, both(two['by_frequency_delay_us'], g['delay_by_frequency_us'])); self.prior_s = size((1, .1), *usual, (5, .01)); self.prior_t = size((1, .1), *times, (5, .01), (16, (settings['position_errors']['exact_mm']*2**.5 if exact(settings) == 'exact' and glue_on(settings) else two['position_mm'])*even)); self.prior_e = 1/.1**2
         self.all = torch.zeros(n, 4, 62+54+16+1, device=device); self.all[:, 0, :62] = self.strength; self.all[:, 1, 62:116] = self.delay; self.all[:, 2, 116:132] = place; self.all[:, 3, 132] = 1.               # log strength, delay (us), way (mm), slower (%) of every recording from all numbers of a scan
 
     # ------------------------------------------------------------ whole scan
@@ -117,6 +118,7 @@ class Sensors:
             guess, sure = torch.zeros(S, 16, device=d), self.prior_t[None, 54:].expand(S, -1).clone()
             if places is not None:                                 # a measured PZT: the measured difference, as sure as the ruler; if only one plate was measured, the other may still be beside its place
                 at = [(torch.full((S, 8, 2), torch.nan, device=d) if p is None else p.to(d).expand(S, 8, 2)).flatten(1)-XY.to(d).flatten()[None] for p in places]; known = [~torch.isnan(p) for p in at]; e2 = c['measured_error_mm']**2; guess = torch.nan_to_num(at[0])-torch.nan_to_num(at[1]); var = 1/sure; sure = 1/torch.where(known[0] & known[1], 2*e2, torch.where(known[0] | known[1], var+e2, var))
+            if self.fixed: sure = torch.full_like(sure, 1e8)                # positions only as measured, or as planned; the signals change nothing
             R, H = raw.flatten(0, 1)[row], base.flatten(0, 1)[row]; scale = H.abs().amax(1, keepdim=True).clamp_min(1e-30); w0, mid, x, carry = carrier(f, T); Y, B = analytic(R/scale)*carry.conj(), analytic(H/scale)*carry.conj(); n = keep.shape[1]; where = torch.full((S*M,), -1, device=d); where[row] = torch.arange(len(row), device=d); k = where.reshape(S, M)[g, keep].flatten(); q = k.clamp_min(0); some = (k >= 0).float()
             e, fade = self.whole(Y[q, ::8]*some[:, None], B[q], f[q], some.reshape(S, n), S, n, start)
             # rough: strength and delay of the first direct wave

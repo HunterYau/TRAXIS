@@ -7,7 +7,8 @@ from adaptive_ai.score import SmoothTruth, TERMS, Truth, combine, find_defects, 
 
 from .bad import Check
 from .core import CFG, OPT, seed_of
-from .examples import BROKEN, CASES, HEALTHY_CASES, Effects, fixed_scan, healthy_scan
+from .examples import BROKEN, CASES, HEALTHY_CASES, LARGER, Effects, fixed_scan, healthy_scan
+from .positions import LEFT_OUT
 from .prepare import maps_of
 
 MODES = {'all': np.ones(280, bool), 'P1': OPT.tx == 0, 'P1P2': OPT.tx <= 1}; COUNTS = (3, 10, 35, 70)
@@ -56,12 +57,12 @@ def judge(models, prep, pool, settings, cases=('normal',), counts=COUNTS, modes=
     return rows
 
 
-def judge_healthy(models, prep, pool, settings, which, counts=COUNTS, guard=None):
+def judge_healthy(models, prep, pool, settings, which, counts=COUNTS, guard=None, cases=HEALTHY_CASES):
     """How often does the AI draw a defect that isn't there? Scans of the simulated healthy plate with new noise and effects. which: 'checking' or 'final_test'."""
     fx = Effects(settings, pool.unit); check = Check(settings['bad_readings'], pool.usual_rms); J = Judge([]); rows = []; there = prep.mode != 'none'
     for k in range(settings['healthy_scans'][which]):
         name = f'healthy {which} {k}'
-        for case in HEALTHY_CASES:
+        for case in cases:
             raw, base, have, g, ph, x = healthy_scan(pool, which, k, fx, case); g, ph = fx.assumed(prep, g, ph, x, None if there else torch.zeros(1, dtype=torch.bool, device=pool.d)); o = order_of(name, 'all', have.cpu().numpy()); C = [n for n in counts if n <= len(o)]; b = base if there else None; use = check(raw, b, torch.arange(280, device=pool.d)) == 0; m = maps_of(models, prep, raw, b, g[0], ph[0], [o[:n] for n in C], use)
             rows += [dict(plate=name, case=case, count=n, false_defects=int(J(m, h)['facts'][2]), highest_probability=float(m['probability'][h].max()), warned=prep.too_much(m['left'][h], n)) for h, n in enumerate(C)]
         if guard: guard.check()
@@ -72,7 +73,7 @@ def healthy_table(rows):
     """Per case and number of recordings: share of healthy scans with a drawn defect. at_most: the true share is not higher than this (95% sure), as far as these scans can tell."""
     from scipy.stats import beta
     out = []
-    for case in HEALTHY_CASES:
+    for case in dict.fromkeys(r['case'] for r in rows):
         for n in sorted({r['count'] for r in rows}):
             R = [r for r in rows if r['case'] == case and r['count'] == n]; k = sum(r['false_defects'] > 0 for r in R)
             if R: out.append(dict(case=case, count=n, scans=len(R), scans_with_false_defect=k, share=k/len(R), at_most=1. if k == len(R) else float(beta.ppf(.95, k+1, len(R)-k)), false_defects_per_scan=float(np.mean([r['false_defects'] for r in R])), highest_probability=float(np.median([r['highest_probability'] for r in R])), warned=float(np.mean([r['warned'] for r in R]))))
@@ -95,20 +96,22 @@ def shape_table(rows, shapes, within, limits):
 
 
 def holes(rows, limits):
-    """The report per hole. For every case, sender choice and number of recordings: all holes, the small AND shallow ones, and the others. Every hole counts once per scan.
+    """The report per hole. For every case, sender choice and number of recordings: all holes, the hardest ones (20 mm wide, 0.75 mm deep), all
+    0.75 mm deep ones, and all deeper ones. Every hole counts once per scan. note: what a check leaves out.
     false_holes: per scan of a damaged plate (for the hole groups: scans of plates that have such a hole). Errors only of holes that were found; diameter_percent is against the true width."""
-    tiny = lambda d: d[2] <= limits['small_mm'] and d[3] <= limits['shallow_mm']; out = []
+    shallow = lambda d: d[3] <= .8; out = []
     for key in sorted({(r['case'], r['senders'], r['count']) for r in rows if r['defects']}, key=str):
         R = [r for r in rows if r['defects'] and (r['case'], r['senders'], r['count']) == key]
-        for name, want in (('all', lambda d: True), ('small and shallow', tiny), ('others', lambda d: not tiny(d))):
+        for name, want in (('all', lambda d: True), ('20x0.75', lambda d: shallow(d) and abs(d[2]-20) < .5), ('0.75 deep', shallow), ('deeper', lambda d: not shallow(d))):
             E = [(d, e) for r in R for d, e in zip(r['defects'], r['each']) if want(d)]; got = [(d, e) for d, e in E if e is not None]; mean = lambda f: float(np.mean([f(d, e) for d, e in got])) if got else None
-            if E: Q = [r for r in R if any(map(want, r['defects']))]; out.append(dict(zip(('case', 'senders', 'count'), key), holes=name, number=len(E), found=len(got)/len(E), false_holes=float(np.mean([r['facts'][2] for r in Q])), position_mm=mean(lambda d, e: e[0]), width_mm=mean(lambda d, e: e[1]), width_percent=mean(lambda d, e: 100*e[1]/d[2]), depth_mm=mean(lambda d, e: e[2]), warned=float(np.mean([r['warned'] for r in Q]))))
+            if E: Q = [r for r in R if any(map(want, r['defects']))]; out.append(dict(zip(('case', 'senders', 'count'), key), holes=name, number=len(E), found=len(got)/len(E), false_holes=float(np.mean([r['facts'][2] for r in Q])), position_mm=mean(lambda d, e: e[0]), width_mm=mean(lambda d, e: e[1]), width_percent=mean(lambda d, e: 100*e[1]/d[2]), depth_mm=mean(lambda d, e: e[2]), warned=float(np.mean([r['warned'] for r in Q])), **(dict(note=LEFT_OUT) if key[0] == LARGER else {})))
     return out
 
 
 def show_holes(rows, title=''):
-    f = lambda v, n=2: '  -  ' if v is None else f'{v:.{n}f}'; print(f"{title}\n{'case':22s}{'senders':8s}{'rec.':>5s}  {'holes':18s}{'found':>6s}{'false':>7s}{'place mm':>10s}{'width mm':>10s}{'depth mm':>10s}{'warned':>8s}")
-    for r in rows: print(f"{r['case']:22s}{r['senders']:8s}{r['count']:5d}  {r['holes']:18s}{f(r['found']):>6s}{f(r['false_holes']):>7s}{f(r['position_mm'], 1):>10s}{f(r['width_mm'], 1):>10s}{f(r['depth_mm']):>10s}{f(r['warned']):>8s}", flush=True)
+    f = lambda v, n=2: '  -  ' if v is None else f'{v:.{n}f}'; print(f"{title}\n{'case':24s}{'senders':8s}{'rec.':>5s}  {'holes':18s}{'found':>6s}{'false':>7s}{'place mm':>10s}{'width mm':>10s}{'depth mm':>10s}{'warned':>8s}")
+    for r in rows: print(f"{r['case']:24s}{r['senders']:8s}{r['count']:5d}  {r['holes']:18s}{f(r['found']):>6s}{f(r['false_holes']):>7s}{f(r['position_mm'], 1):>10s}{f(r['width_mm'], 1):>10s}{f(r['depth_mm']):>10s}{f(r['warned']):>8s}", flush=True)
+    if any(r['case'] == LARGER for r in rows): print(f'{LARGER}: {LEFT_OUT}', flush=True)
 
 
 def average(rows, value):

@@ -90,10 +90,10 @@ def go(a):
         seen = folder/'final_test.json'
         if seen.exists(): raise SystemExit(f'the final test was already done: {seen}')
         if not (u.folder/'selector.pt').exists(): raise SystemExit('train the adaptive AI first, so the final test plates are opened only once')
-        from .examples import CASES, STRESS
+        from .examples import CASES, HEALTHY_CASES, STRESS, position_checks
         from .score import healthy_table, holes, judge, judge_healthy, shape_table, show_holes, table
         if u.S.new_shapes()[0]: store.need_unseen(u.S, at['unseen'], s['unseen_sizes']['count'])
-        P = u.pool('final_test', final=True); save_json(folder/'final_test_opened.json', dict(opened=now(), plates=P.ids)); rows = judge(u.link.models, u.link.prep, P, used, (*CASES, STRESS), draws=2, guard=g); healthy = judge_healthy(u.link.models, u.link.prep, P, used, 'final_test', guard=g); r = dict(kind=u.S.info['label'], healthy_scan=used['healthy_scan']['mode'], holes=holes(rows, used['trial']), maps=table(rows, used['trial']), known_and_new_shapes=shape_table(rows, *u.S.new_shapes(), used['trial']), healthy_scans=healthy_table(healthy), per_plate=rows, per_healthy_scan=healthy, adaptive=ad.compare(u, 'final_test', final=True)); save_json(seen, r); save_json(u.results/'final_test.json', r); show_holes([h for h in r['holes'] if h['senders'] == 'all'], 'FINAL TEST, '+r['kind']); show({k: r[k] for k in ('known_and_new_shapes', 'healthy_scans', 'adaptive')})
+        P = u.pool('final_test', final=True); save_json(folder/'final_test_opened.json', dict(opened=now(), plates=P.ids)); rows = judge(u.link.models, u.link.prep, P, used, (*CASES, STRESS, *position_checks(used)), draws=2, guard=g); healthy = judge_healthy(u.link.models, u.link.prep, P, used, 'final_test', guard=g, cases=(*HEALTHY_CASES, *position_checks(used))); r = dict(kind=u.S.info['label'], healthy_scan=used['healthy_scan']['mode'], holes=holes(rows, used['trial']), maps=table(rows, used['trial']), known_and_new_shapes=shape_table(rows, *u.S.new_shapes(), used['trial']), healthy_scans=healthy_table(healthy), per_plate=rows, per_healthy_scan=healthy, adaptive=ad.compare(u, 'final_test', final=True)); save_json(seen, r); save_json(u.results/'final_test.json', r); show_holes([h for h in r['holes'] if h['senders'] == 'all'], 'FINAL TEST, '+r['kind']); show({k: r[k] for k in ('known_and_new_shapes', 'healthy_scans', 'adaptive')})
 
 
 if __name__ == '__main__':

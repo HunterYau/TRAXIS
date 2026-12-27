@@ -10,7 +10,7 @@ import numpy as np
 from adaptive_ai.compare import interval
 
 from .core import RESULTS, digest, now, read_json, save_json
-from .examples import CASES
+from .examples import CASES, position_checks
 from .fit import load_model, train
 from .labels import positions
 from .score import holes, judge, show_holes
@@ -41,7 +41,7 @@ def compare(dataset, settings, folder, guard, results=None, name='more_plates'):
     keep = lambda **more: [save_json(f, dict(stamp=stamp, plates_kind=S.info['label'], training_plates=ids, checking_plates=[S.plates[i]['id'] for i in b], models=done, made=now(), **more)) for f in (record, out/record.name)]; keep()
     for k, a in sets.items():
         if k in done: continue
-        q = json.loads(json.dumps(settings)); q['training'].update(steps=c['steps'], check_every=max(1, c['steps']//4)); f = train(dataset, q, f"{name}_{round(100*float(k))}", folder, guard, (a, b), results=out); net, prep, _ = load_model(f); V = Pool(S, b, len(b)); rows = judge([net], prep, V, q, CASES, guard=guard)
+        q = json.loads(json.dumps(settings)); q['training'].update(steps=c['steps'], check_every=max(1, c['steps']//4)); f = train(dataset, q, f"{name}_{round(100*float(k))}", folder, guard, (a, b), results=out); net, prep, _ = load_model(f); V = Pool(S, b, len(b)); rows = judge([net], prep, V, q, (*CASES, *position_checks(q)), guard=guard)
         done[k] = dict(model=str(f), plates=len(a), holes=holes(rows, q['trial']), scores={case: {p: float(np.mean([r['score'] for r in rows if r['plate'] == p and r['case'] == case])) for p in {r['plate'] for r in rows if r['defects'] and r['case'] == case}} for case in CASES}); keep(); del net, V
     k = list(sets); gain = {f'{round(100*float(b))}% against {round(100*float(a))}%': {case: interval(np.array([done[b]['scores'][case][p]-done[a]['scores'][case][p] for p in sorted(done[a]['scores'][case])])) for case in CASES if done[a]['scores'][case]} for a, b in zip(k, k[1:])}; last = gain[list(gain)[-1]]['normal']
     help_ = last['low'] > 0 and last['difference'] >= c['useful']; keep(gain=gain, more_plates_would_help=bool(help_)); [show_holes([r for r in v['holes'] if r['senders'] == 'all' and r['count'] == 35], f"\n{round(100*float(s))}% = {v['plates']} plates") for s, v in done.items()]; print(json.dumps(gain, indent=1)); print('From half to all plates the maps still get better: more plates would help.' if help_ else 'From half to all plates the maps hardly get better in these short trainings: more plates would bring little.')

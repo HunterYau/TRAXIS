@@ -98,12 +98,15 @@ Models and labels go to `$data-work`, small result files to `reconstruction_ai/l
 
 **Glue under the PZTs** (`glue`)
 - All plates were simulated with 30 um. Each time a plate is shown in training, all 8 PZTs get new thicknesses between 10 and 60 um. The healthy scan gets 8 others, like a different plate. Method M2 of the glue tool, calculated on the GPU.
-- Validation and test plates and the healthy scans for false alarms have thicknesses that `split` chose once (`glue_fixed.json`).
+- Validation and test plates and the healthy scans for false alarms have thicknesses and position errors that `split` chose once (`glue_fixed.json`), each from its own seed.
 - Because glue changes the strength too, the random strength differences are smaller with glue: between two plates +-15% instead of +-20%, per frequency 1.5% instead of 3%, and 2% instead of 5% in every example. The rest stands for PZT, solder and cable. With `glue.on=false` the old values return.
 
 **PZTs beside their place** (`position_errors`)
-- `imitation` shifts finished recordings in time. For moves of 0.1-0.3 mm it changes the healthy signal by the right amount, but not in the right way (`rehearsal/REPORT.md`, Later work 9).
-- `exact` is the place for the simulator session's method: only the class `Exact` in `positions.py` has to be filled in. Then both plates get their own errors of up to 0.2 mm in x and y, and the holes' signal stays at the planned positions.
+- `exact` (normal) is the simulator session's method, calculated on the GPU. The tested plate and the plate of the healthy scan each get their own random errors of up to 0.1 mm in x and in y (`exact_mm`) for every PZT, the same for all recordings of a scan, together with their own glue. `ready` compares it with the simulator's tool.
+- The hole signal gets the glue, but stays at the planned positions. The AI is never told the errors; it only knows the planned positions.
+- **Two extra checks**, never used in training or in a decision: `no position errors`, and `larger position errors` with up to 0.2 mm per plate (`check_mm`). All other random numbers stay the same, so they show what the position errors cost. The report says that the change of the hole signal is left out in the second one, about 9% at 0.2 mm.
+- `imitation` shifts finished recordings in time. It is only used for plates without glue parts and for the stress test (1.5 mm).
+- `C.between_two_plates.position_mm` stays 0.2: it is the largest *difference* between two plates.
 
 **The groups**
 
@@ -129,16 +132,17 @@ All of this is applied to the recordings before lining up and subtracting. Hidde
 
 | Mode | Meaning |
 |---|---|
-| `other plate` (normal) | The healthy scan comes from another plate with its own PZTs. The program estimates strength, delay, frequency curves and the x and y shift of every PZT, and one wave speed per plate, from the direct S0 and A0 arrivals of all paths together. 15% of the examples have no healthy scan. |
+| `other plate` (normal) | The healthy scan comes from another plate with its own PZTs. The program estimates strength, delay and frequency curves of every PZT, and one wave speed per plate, from the direct S0 and A0 arrivals of all paths together. 15% of the examples have no healthy scan. |
 | `none` | A model of its own that never gets a healthy scan. |
 | `same plate` | Best case for comparison only. Not possible in the experiment. |
 
 - A model only works in the mode it was trained for. Models from before this change were trained for the same plate.
 - **The ranges are estimates.** `C.all_real_plates`, `C.between_two_plates` and `C.stress_test` in `settings.json` hold them. The correction takes its expectations from `between_two_plates`. Change them before the first training; after that, a trained model belongs to its ranges.
-- "Between two plates" means the difference between the two plates, not the error of each one. If each plate may be 0.2 mm off, write 0.4.
+- "Between two plates" means the difference between the two plates, not the error of each one. If each plate may be 0.1 mm off, write 0.2.
 - **The stress test** (1.5 mm, 3%, two plates that share nothing) is an extra check in `compare-healthy` and `final-test`. No training and no decision uses it. The correction can't handle it, and the program warns.
-- **PZT position is the weak point.** A shifted PZT also changes the edge reflections, and those can't be corrected. So place the PZTs as exactly as you can.
-- **Positions measured by hand:** a file per plate, `{"P1": [40.1, 39.9], "P2": [250.0, 40.2]}`, in mm from the lower left corner; PZTs may be missing. `sensors.read_places` reads it, and `maps_of`, `Prepare` and the adaptive AI's `Bench` take `places=[new plate, healthy plate]`. `other_plate.measured_error_mm` says how exact the ruler is (0.05 mm). There is no command for real recordings yet, so this is only for programs.
+- **PZT position is the weak point,** so place the PZTs as exactly as you can.
+- **Correction of the positions** (`other_plate.position`): `off` (now) or `signals`. With `signals`, the x and y difference of every PZT is estimated from the direct waves together with the glue, and the calculated change of the whole healthy recording is taken out. It is off because it missed the limits in the test (`rehearsal/REPORT.md`, Later work 10). Choose before the first training; it makes a training step about 20% slower.
+- **Positions measured by hand:** a file per plate, `{"P1": [40.1, 39.9], "P2": [250.0, 40.2]}`, in mm from the lower left corner; PZTs may be missing. `sensors.read_places` reads it, and `maps_of`, `Prepare` and the adaptive AI's `Bench` take `places=[new plate, healthy plate]`. `other_plate.measured_error_mm` says how exact the ruler is (0.05 mm). Measured positions are always used, also with `off`. They help when they are right to about 0.02 mm; with 0.05 mm they hardly do. There is no command for real recordings yet, so this is only for programs.
 - With fewer than 10 recordings the correction is unreliable.
 - When a defect sits on a straight line between two PZTs, no moment before its echo exists there. The estimate therefore uses all paths and gives less weight to those that don't fit.
 
@@ -146,7 +150,7 @@ All of this is applied to the recordings before lining up and subtracting. Hidde
 - The limit is measured on the training plates: 99% of their scans stay below it. It is saved with the model and appears as `warned` in the tables and as a warning in the adaptive AI.
 - It finds mixed-up recordings and the stress test (90-100%). It often **misses** PZTs that are numbered wrongly by one (15-45%) and differences that are twice as large as expected (5-10%). No warning does not mean that the healthy scan fits.
 
-**The report per hole** (`holes` in the result files) shows holes found, false holes per scan, and the errors of position, width and depth. It has three lines: all holes, small and shallow ones (up to 22 mm wide and up to 1 mm deep), and the others. Errors count only holes that were found. False alarms on healthy scans have their own table.
+**The report per hole** (`holes` in the result files) shows holes found, false holes per scan, and the errors of position, width and depth. It has four lines: all holes, 20x0.75, all 0.75 mm deep holes, and all deeper ones, each also without position errors and with larger ones. Errors count only holes that were found. False alarms on healthy scans have their own table.
 
 **Warnings about bad recordings**
 - Flat, silent at the end, cut-off and far too noisy recordings are reported and skipped before the AI. They still count as a measurement.
