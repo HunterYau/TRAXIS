@@ -386,6 +386,16 @@ class Rules(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t, unittest.mock.patch.object(trial, 'train', fake), unittest.mock.patch.object(trial, 'results', score_of), unittest.mock.patch.object(trial, 'divide', lambda S, s: ([0, 1], [2])): tiny(Path(t)/'d', 3); on = trial.trial(Path(t)/'d', load_settings(), Path(t)/'w', Free(), results_folder=t); frozen = json.loads((Path(t)/'w/frozen_settings.json').read_text())
         self.assertEqual(made, ['', '', 'A', 'B', 'C', 'D', 'ACD', 'ACDE']); self.assertEqual(on, 'ACD'); self.assertGreater(frozen['settings']['always_on']['temperature'], 0)
 
+    def test_a_single_kept_group_is_not_lost(self):
+        """Only B passes, as in the real trial of 2026-12-26: B must stay, and E is tested on top of B. Before the repair the trial went back to "nothing"."""
+        def play(gain):
+            made = []; fake = lambda dataset, q, name, *a, **k: made.append(''.join(g for g in 'ABCDE' if q['switches'][g])) or made[-1]
+            def score_of(on, *a): v = {f'p{i}': .5+gain.get(on, 0.)+1e-4*i for i in range(9)}; return {k: v for k in trial.CHECKS}, [], []
+            with tempfile.TemporaryDirectory() as t, unittest.mock.patch.object(trial, 'train', fake), unittest.mock.patch.object(trial, 'results', score_of), unittest.mock.patch.object(trial, 'divide', lambda S, s: ([0, 1], [2])): tiny(Path(t)/'d', 3); on = trial.trial(Path(t)/'d', load_settings(), Path(t)/'w', Free(), results_folder=t); frozen = json.loads((Path(t)/'w/frozen_settings.json').read_text())
+            self.assertEqual(''.join(g for g in 'ABCDE' if frozen['settings']['switches'][g]), on); return made, on
+        first = ['', '', 'A', 'B', 'C', 'D']; self.assertEqual(play(dict(B=.03, C=-.05, BE=.05)), (first+['BE'], 'BE')); self.assertEqual(play(dict(B=.03, C=-.05, BE=.031)), (first+['BE'], 'B')); self.assertEqual(play({}), (first+['CE'], 'C'))
+        self.assertEqual(play(dict(B=.03, D=.04, C=-.05, BD=.01, DE=.06)), (first+['BD', 'DE'], 'DE')); self.assertEqual(play(dict(C=-.05, E=.05)), (first+['E'], 'E'))          # two pass but don't fit together: the better one stays
+
     def test_a_third_free_is_enforced(self):
         with self.assertRaises(ValueError): load_settings(**{'every_example.free_of_C_and_D': .2})
         with self.assertRaises(ValueError): load_settings(**{'E.most_repeats_of_missed_types': 4})

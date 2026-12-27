@@ -86,7 +86,7 @@ def trial(dataset, settings, folder, guard, steps=None, results_folder=None, nam
     for g in 'ABCD': d = against(one(g, g), base); said[g] = dict(verdict(d, chance, rule, g == 'C'), against_nothing=d)
     good = ''.join(g for g in 'ABCD' if said[g]['keep']); best, on = base, ''
     if good:
-        single = 'C' if 'C' in good else max(good, key=lambda g: said[g]['average_gain'])          # C is never dropped for another group; best, on = one(single, single), single
+        single = 'C' if 'C' in good else max(good, key=lambda g: said[g]['average_gain']); best, on = one(single, single), single          # C is never dropped for another group
         if len(good) > 1:
             d = against(one(good, good), base); said[good] = dict(verdict(d, chance, rule, 'C' in good), against_nothing=d)
             if said[good]['keep'] and said[good]['average_gain'] >= said[single]['average_gain']: best, on = one(good, good), good
