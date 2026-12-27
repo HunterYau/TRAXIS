@@ -1109,6 +1109,18 @@ These runs are exploratory. They changed no frozen model and used no final test 
 
 Skipped, with no code written, so there is no command: a summary of the reconstruction model's internal features for the adaptive AI (item 4), and the accuracy model on Test 1 (item 5).
 
+## Later work 11: a direct comparison for the position correction
+
+The missed limits of Later work 10 stay as failed, and `other_plate.position` stays `off`. A new command, `compare-position`, will decide it with the AI itself, before the trial.
+
+- **Four trainings of 6,000 steps:** `off` and `signals`, each with seeds 0 and 1. Only these two things differ. The plates are the trial's own training and checking plates, and the final test stays closed.
+- **Rule, written before any training** (`compare_position.py`, limits in `settings.json`): the score is the average with real-life effects over the checking plates. If the settings differ by more than the larger of the two seed differences, the better one wins. If not, `signals`.
+- **Exception:** the command says `ASK` if `signals` is worse with both seeds and on average finds at least 3 of 100 holes fewer, or draws at least 5 more false holes per 100 healthy scans.
+- **Time:** about 1.8 GPU hours on the RTX 5090 (a guess until `speed` has run). The planned trainings need about 9.6 to 10.8 of the 14 hours, without the adaptive AI, which was never measured with this batch.
+- `speed` now also measures a step with `signals`. The time plan now counts all checking plates of the finished models; before, it counted only 60.
+- **Nothing was trained.** A tiny run on made-up plates (2 steps per training) showed that the program works, that both settings get exactly the same examples, and that the final test stays closed.
+- **Tests:** all pass: 7 new ones, 25 of glue, positions and Linux, 51 of the main program, 45 of the rehearsal and 64 of the adaptive AI.
+
 ## Changed files outside `rehearsal/`
 
 | File | Change | Allowed by |
@@ -1129,6 +1141,7 @@ Skipped, with no code written, so there is no command: a summary of the reconstr
 | `reconstruction_ai/large/` | New `labels.py`: the simulator's own split with an automatic check | Later work 8 |
 | `reconstruction_ai/large/` | Linux setup, check, `speed`, `more-plates`, glue (`glue.py`, `glue_tables/` copied from `research/glue-table`), place for exact PZT positions | Later work 9 |
 | `reconstruction_ai/large/` | Exact PZT position errors (`positions.py`, `glue_tables/move.npz` made with the simulator's tool), new `calculated.py` (correction with calculated signals, positions off), extra checks and hole groups in the reports | Later work 10 |
+| `reconstruction_ai/large/` | New `compare_position.py` with its test; `speed.py` measures both position settings | Later work 11 |
 
 `adaptive_ai/` was not changed. The simulator's worktree was only read.
 

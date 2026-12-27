@@ -21,6 +21,7 @@ def options():
     q = add('split', 'divides the plates by defect places into five parts; old plates keep their part'); q.add_argument('--preview', action='store_true', help='only show the result, save nothing')
     add('speed', 'measures time and GPU memory of a few training steps with different sizes')
     q = add('more-plates', 'do more plates help? 25, 50 and 100 percent of the training plates: prints a proposal; trains only with --approved'); q.add_argument('--approved', action='store_true', help='only after the user agreed to the proposal')
+    q = add('compare-position', 'before the trial: should PZT positions be estimated from the signals? Four short trainings: prints the plan and the time; trains only with --approved'); q.add_argument('--approved', action='store_true', help='only after the user agreed to the plan')
     add('trial', 'at most 8 short trainings on the first 100-200 plates, then freezes the settings')
     q = add('compare-healthy', 'healthy scan of another plate, none, or of the same plate: prints a proposal; trains only with --approved'); q.add_argument('--approved', action='store_true', help='only after the user agreed to the proposal')
     q = add('train', 'the one long training of the reconstruction AI, with the frozen settings'); q.add_argument('--name', default='reconstruction'); q.add_argument('--stop-after', type=int, help='stop at this step on purpose (test)'); q.add_argument('--on', help='switch on exactly these groups instead of using the frozen settings, for example ABC (test)')
@@ -63,6 +64,12 @@ def go(a):
         if not a.approved: return print('PROPOSAL ONLY: nothing was trained. It needs approval; then add --approved.')
         if not p['enough']: raise SystemExit(f"at least {s['healthy_comparison']['fewest_plates']} plates are needed")
         with work('compare healthy scans') as g: return print('written:', compare(a.dataset, s, folder, g, a.results))
+    if a.command == 'compare-position':
+        from .compare_position import compare, possible, proposal
+        possible(s, folder); p = proposal(S(), s, folder, Path(a.results)/'gpu_ledger.jsonl' if a.results else None); show(p)
+        if not p['fits']: print('DOES NOT FIT: all trainings together need more than the GPU-hour limit. Nothing was changed; tell the user.')
+        if not a.approved: return print('PLAN ONLY: nothing was trained. It needs approval; then add --approved.')
+        with work('compare position') as g: return print('written:', compare(a.dataset, s, folder, g, a.results))
     if a.command == 'trial':
         from .trial import trial
         with work('trial') as g: return trial(a.dataset, s, folder, g, results_folder=a.results, steps=s['trial']['steps'])

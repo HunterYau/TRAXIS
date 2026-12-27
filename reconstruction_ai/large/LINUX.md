@@ -37,13 +37,23 @@ Each command starts with `$PY -m reconstruction_ai.large`. No folder is needed; 
 |---|---|---|---|
 | 1 | `convert`, then `check`, then `split --preview`, then `split` | none, some minutes | the same |
 | 2 | `speed` | 2 minutes | 2 minutes, **replaces the guesses below** |
-| 3 | **ask**, then `trial`: 8 short trainings of 6,000 steps, then the settings are frozen | 8.2 h | 2.5 h |
-| 4 | `more-plates` (prints the proposal), **ask**, then `more-plates --approved`: 25%, 50% and 100% of the training plates, 12,000 steps each | 6 h | 2 h |
-| 5 | **ask**, then `train`: the long training, 45,000 steps | 7.6 h | 2.5 h |
-| 6 | `adaptive prepare`, `labels`, `train`, `compare` | not measured with this batch | - |
-| 7 | the 39 plates with unseen sizes (below), then **ask**, then `final-test` | works only once | - |
+| 3 | `compare-position` (prints the plan), **ask**, then `compare-position --approved`: 4 short trainings of 6,000 steps. **The user confirms the result** (below) | 4.9 h | 1.8 h |
+| 4 | **ask**, then `trial`: 8 short trainings of 6,000 steps, then the settings are frozen | 9.1 h | 3.4 h |
+| 5 | `more-plates` (prints the proposal), **ask**, then `more-plates --approved`: 25%, 50% and 100% of the training plates, 12,000 steps each | 6.2 h | 1.9 h |
+| 6 | **ask**, then `train`: the long training, 45,000 steps | 7.8 h | 2.5 h |
+| 7 | `adaptive prepare`, `labels`, `train`, `compare` | not measured with this batch | - |
+| 8 | the 39 plates with unseen sizes (below), then **ask**, then `final-test` | works only once | - |
 
-The 3060 Ti times come from a measured 0.589 s per step (with exact PZT position errors). The 5090 guess assumes 0.165 s per step; nothing was measured there. If the position correction from the signals is switched on (`other_plate.position`, see `GUIDE.md`), add about 20%. All commands together stop at 14 GPU hours (`limits.gpu_hours`).
+The 3060 Ti times come from a measured 0.589 s per step (with exact PZT position errors). The 5090 guess assumes 0.165 s per step; nothing was measured there. The times now also count the judging on all checking plates (at most 385 in steps 3 and 4), which was too short before.
+
+**Do they fit in the limit?** All commands together stop at 14 GPU hours (`limits.gpu_hours`). On the RTX 5090, steps 3 to 6 need about 9.6 hours, or 10.8 with positions from the signals (steps 4 to 6 then take about 15% longer). That leaves at least 3.2 hours for steps 7 and 8, which was not measured. `compare-position` works this out again with the times that `speed` measured, and does not start if the plan is too long. On the RTX 3060 Ti the plan does not fit.
+
+**`compare-position`: PZT positions from the signals, yes or no?**
+- Four trainings: `other_plate.position` `off` and `signals`, each with the same two seeds. Everything else is identical, with the trial's own training and checking plates and real-life effects. The final test stays closed.
+- **Rule, fixed before any result:** if the average score with real-life effects differs by more than the two seeds do (the larger of the two seed differences), the better one wins. If not, `signals`.
+- **It says `ASK`** if `signals` is worse with both seeds and, on average, finds at least 3 of 100 holes fewer or draws at least 5 more false holes per 100 healthy scans.
+- It reports 20x0.75, all 0.75 mm deep holes, deeper holes, two-hole plates and healthy scans separately, in `position_comparison.json`.
+- **It never changes the setting.** After the user has confirmed the choice, set `other_plate.position` in `settings.json`, then start the trial. The trial freezes it.
 
 **Size of the model and the batch**
 - **Model: 1.8 million weights, as tested so far** (`width` 32, `embedding` 256). With about 1,440 plates for training the reconstruction AI, a larger one learns plates by heart more easily.
