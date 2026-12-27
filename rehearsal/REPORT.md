@@ -1004,7 +1004,7 @@ In the older plan of 510 plates, **no training plate** has a hole within 3 mm of
 
 ### Tests
 
-17 new tests, the 51 of the main program and the 45 of the rehearsal pass.
+19 new tests, the 51 of the main program and the 45 of the rehearsal pass.
 
 ## Resources
 

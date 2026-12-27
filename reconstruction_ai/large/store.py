@@ -170,11 +170,18 @@ def healthy_from_file(path, samples):
 
 
 def plate_files(source):
-    """The simulator's plate files, either all in one folder or in the folders train, validation and test."""
-    return sorted(f for k in ('', *labels.LABELS) for f in (Path(source)/k).glob('*.npz'))
+    """The simulator's plate files, either all in one folder or in the folders train, validation and test; if there are none, in any folder below. Glue parts and healthy signals are not plates."""
+    good = lambda v: sorted(f for f in v if not f.name.endswith('.parts.npz') and f.name != 'healthy_response.npz'); return good(f for k in ('', *labels.LABELS) for f in (Path(source)/k).glob('*.npz')) or good(Path(source).rglob('*.npz'))
 
 
-def parts_file(folder, plate): return next((p for p in (Path(folder)/plate.parent.name/f'{plate.stem}.parts.npz', Path(folder)/f'{plate.stem}.parts.npz') if p.exists()), None)
+def parts_file(folder, plate): return next((p for p in (*(Path(folder)/k/f'{plate.stem}.parts.npz' for k in (plate.parent.name, '', *labels.LABELS)),) if p.exists()), None)
+
+
+def need_unseen(S, folder, count):
+    """Stops the final test unless all plates with unseen hole sizes are in it. folder: their plate files."""
+    files = plate_files(folder); have = {S.plates[i].get('source_sha256') for i in S.part('final_test', True)}; none = [f.name for f in files if sha(f) not in have]; more = '. The final test works only once, so nothing was opened'
+    if len(files) != count: raise SystemExit(f'{len(files)} plates with unseen sizes in {folder}, {count} are expected (unseen_sizes in settings.json){more}')
+    if none: raise SystemExit(f"{len(none)} of {count} plates with unseen sizes are not in the final test, for example {', '.join(none[:3])}: convert, check and split them first{more}")
 
 
 def split_labels(files):

@@ -15,8 +15,8 @@ def show(v): print(json.dumps(v, indent=1, default=str)[:6000])
 def options():
     p = argparse.ArgumentParser(prog='reconstruction_ai.large', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = p.add_subparsers(dest='command', required=True)
     def add(name, text): q = s.add_parser(name, help=text, description=text); q.add_argument('dataset', nargs='?', help='dataset folder (default: TRAXIS-ai/plates in data_folder of settings.json)'); q.add_argument('--folder', help='where models and labels go (default: DATASET-work)'); q.add_argument('--results', help='where small result files go (default: TRAXIS-ai/results, or reconstruction_ai/large/results if a dataset folder is given)'); q.add_argument('--set', nargs='*', action='extend', default=[], metavar='NAME=VALUE', help='change settings, for tests: training.steps=100'); return q
-    add('ready', 'checks this computer: GPU, all files, labels, healthy data, glue')
-    q = add('convert', 'adds finished simulations to a dataset'); q.add_argument('--plates', help="folder with the simulator's plate files (default: TRAXIS-dataset)"); q.add_argument('--healthy', nargs='+', help="the simulator's healthy_response.npz (default: the one ready finds), or the folders of the healthy runs with P1 and P2 sending"); q.add_argument('--parts', help='folder with the glue parts (default: TRAXIS-extras/glue_parts)'); q.add_argument('--no-glue', action='store_true', help='a dataset without glue differences'); q.add_argument('--tag', default='main', help='short name of this delivery, part of the plate names'); q.add_argument('--manifest', help='or: manifest.json of plate_recordings')
+    q = add('ready', 'checks this computer: GPU, all files, labels, healthy data, glue'); q.add_argument('--unseen-parts', metavar='FOLDER', help='folder with the glue parts of the plates with unseen hole sizes')
+    q = add('convert', 'adds finished simulations to a dataset'); q.add_argument('--plates', help="folder with the simulator's plate files (default: TRAXIS-dataset)"); q.add_argument('--healthy', nargs='+', help="the simulator's healthy_response.npz (default: the one ready finds), or the folders of the healthy runs with P1 and P2 sending"); q.add_argument('--parts', help='folder with the glue parts (default: TRAXIS-extras/glue_parts)'); q.add_argument('--unseen-sizes', action='store_true', help='takes the plates with unseen hole sizes (unseen_sizes in settings.json); name the folder of their glue parts with --parts'); q.add_argument('--no-glue', action='store_true', help='a dataset without glue differences'); q.add_argument('--tag', help='short name of this delivery, part of the plate names (default: main, or unseen)'); q.add_argument('--manifest', help='or: manifest.json of plate_recordings')
     q = add('check', 'checks every plate'); q.add_argument('--fast', action='store_true', help='without checksums')
     q = add('split', 'divides the plates by defect places into five parts; old plates keep their part'); q.add_argument('--preview', action='store_true', help='only show the result, save nothing')
     add('speed', 'measures time and GPU memory of a few training steps with different sizes')
@@ -36,14 +36,15 @@ def value(v):
 def go(a):
     from . import store
     s = load_settings(**{k: value(v) for k, v in (q.split('=', 1) for q in a.set)}); at = places(s)
-    if a.command == 'ready': from .ready import ready; sys.exit(0 if ready(s) else 1)
+    if a.command == 'ready': from .ready import ready; sys.exit(0 if ready(s, a.unseen_parts) else 1)
     if a.dataset is None: a.dataset = str(at['dataset']); a.results = a.results or str(at['work']/'results')
     folder = Path(a.folder or a.dataset.rstrip('/\\')+'-work'); S = lambda: store.Store(a.dataset); work = lambda name, set_=s: Guard(set_, name, Path(a.results)/'gpu_ledger.jsonl' if a.results else None)
     if a.command == 'convert':
         if a.manifest: return show(store.convert_manifest(a.dataset, a.manifest))
         healthy = a.healthy or [p for p in at['healthy'] if p.exists()][:1]
-        if not healthy: raise SystemExit(f"the healthy data is missing: copy healthy_response.npz to {at['healthy'][-1]}, or name it with --healthy")
-        return show(store.convert_plates(a.dataset, a.plates or at['plates'], healthy, a.tag, None if a.no_glue else a.parts or at['parts']))
+        if not healthy: raise SystemExit(f"the healthy data is missing: copy healthy_response.npz to {at['healthy'][0]}, or name it with --healthy")
+        if a.unseen_sizes and not (a.parts or a.no_glue): raise SystemExit('name the folder with the glue parts of these plates: --parts FOLDER')
+        return show(store.convert_plates(a.dataset, a.plates or at['unseen' if a.unseen_sizes else 'plates'], healthy, a.tag or ('unseen' if a.unseen_sizes else 'main'), None if a.no_glue else a.parts or at['parts']))
     if a.command == 'check': return show(store.check(a.dataset, s, a.fast))
     if a.command == 'split': return show(store.split(a.dataset, s, a.preview))
     if a.command == 'speed':
@@ -91,8 +92,7 @@ def go(a):
         if not (u.folder/'selector.pt').exists(): raise SystemExit('train the adaptive AI first, so the final test plates are opened only once')
         from .examples import CASES, STRESS
         from .score import healthy_table, holes, judge, judge_healthy, shape_table, show_holes, table
-        shapes, within = u.S.new_shapes(); special = [p for i in u.S.part('final_test', True) if store.has_new(p := u.S.plates[i], shapes, within)]
-        if shapes and not special: raise SystemExit('the plates with the special shapes are missing: convert, check and split them first. The final test works only once')
+        if u.S.new_shapes()[0]: store.need_unseen(u.S, at['unseen'], s['unseen_sizes']['count'])
         P = u.pool('final_test', final=True); save_json(folder/'final_test_opened.json', dict(opened=now(), plates=P.ids)); rows = judge(u.link.models, u.link.prep, P, used, (*CASES, STRESS), draws=2, guard=g); healthy = judge_healthy(u.link.models, u.link.prep, P, used, 'final_test', guard=g); r = dict(kind=u.S.info['label'], healthy_scan=used['healthy_scan']['mode'], holes=holes(rows, used['trial']), maps=table(rows, used['trial']), known_and_new_shapes=shape_table(rows, *u.S.new_shapes(), used['trial']), healthy_scans=healthy_table(healthy), per_plate=rows, per_healthy_scan=healthy, adaptive=ad.compare(u, 'final_test', final=True)); save_json(seen, r); save_json(u.results/'final_test.json', r); show_holes([h for h in r['holes'] if h['senders'] == 'all'], 'FINAL TEST, '+r['kind']); show({k: r[k] for k in ('known_and_new_shapes', 'healthy_scans', 'adaptive')})
 
 

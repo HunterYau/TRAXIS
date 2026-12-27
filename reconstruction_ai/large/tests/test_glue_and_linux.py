@@ -109,6 +109,28 @@ class Glue(unittest.TestCase):
         self.assertEqual({r['what'] for r in R.rows if r['ok'] is False}, {'plates', 'glue parts'})
 
 
+class Unseen(unittest.TestCase):
+    def test_plates_with_unseen_sizes(self):
+        """Converted from their own folder with parts from a folder the user names; the final test needs all of them."""
+        from reconstruction_ai.large import __main__ as M
+        with tempfile.TemporaryDirectory() as t, tempfile.TemporaryDirectory() as t2:
+            t, t2 = Path(t), Path(t2); h = world(t, PLATES[:9]); world(t2, [(f'u{i}', 'test', [[250, 200+10*i, [25, 35][i], 1.]]) for i in range(2)]); (t/'TRAXIS-extras/shared').mkdir(); h = h.rename(t/'TRAXIS-extras/shared'/h.name); new, parts = t/'TRAXIS-extras/final_test_unseen_sizes', t/'any name'; new.mkdir(); parts.mkdir()
+            for f in (t2/'TRAXIS-dataset/test').glob('*.npz'): f.rename(new/f.name)
+            for f in (t2/'TRAXIS-extras/glue_parts/test').glob('*.npz'): f.rename(parts/f.name)
+            at = [f'data_folder={t}', 'unseen_sizes.count=2', 'split.real_test_plates.holes_mm=[]', 'healthy_scans.checking=1', 'healthy_scans.final_test=1']; s = load_settings(**{'data_folder': str(t), 'unseen_sizes.count': 2}); where = core.places(s); go = lambda *a: M.go(M.options().parse_args([*a, '--set', *at])); P = ready.look(store.plate_files(where['plates'])); self.assertIn(h, where['healthy']); need = lambda n=2: store.need_unseen(store.Store(where['dataset']), where['unseen'], n)
+            with unittest.mock.patch('builtins.print'):
+                R = ready.Report(); ready.unseen(R, s, P, where, parts); self.assertEqual([r for r in R.rows if r['ok'] is not True], []); R = ready.Report(); ready.unseen(R, s, P, where, None); self.assertEqual([r['ok'] for r in R.rows if r['ok'] is not True], [None]); s['unseen_sizes']['count'] = 39; R = ready.Report(); ready.unseen(R, s, P, where, t/'nowhere'); self.assertEqual(sum(r['ok'] is False for r in R.rows), 2)
+                go('convert'); go('check'); go('split'); self.assertRaisesRegex(SystemExit, '2 of 2 plates with unseen sizes are not in the final test', need); self.assertRaisesRegex(SystemExit, 'name the folder', go, 'convert', '--unseen-sizes'); go('convert', '--unseen-sizes', '--parts', str(parts)); go('check'); go('split')
+            need(); self.assertRaisesRegex(SystemExit, '39 are expected', need, 39); S = store.Store(where['dataset']); self.assertEqual({S.split()[f'unseen:u{i}'] for i in range(2)}, {'final_test'})
+
+    def test_parts_beside_their_plates(self):
+        """Parts files are never taken for plates, wherever they lie."""
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            for f in ('a/plates/x.npz', 'a/parts/x.parts.npz', 'a/healthy_response.npz', 'b/y.npz', 'b/y.parts.npz'): (t/f).parent.mkdir(parents=True, exist_ok=True); (t/f).touch()
+            self.assertEqual([f.name for f in store.plate_files(t/'a')], ['x.npz']); self.assertEqual([f.name for f in store.plate_files(t/'b')], ['y.npz']); self.assertEqual(store.parts_file(t/'a/parts', t/'a/plates/x.npz'), t/'a/parts/x.parts.npz'); self.assertEqual(store.parts_file(t/'b', t/'b/y.npz'), t/'b/y.parts.npz')
+
+
 class Plan(unittest.TestCase):
     def test_strengths_are_smaller_only_with_glue(self):
         a, b, c = load_settings(), load_settings(**{'glue.on': False}), load_settings(**{'glue.on': False, 'every_example.sensor_strength_sd': .03}); k = lambda s: (s['every_example']['sensor_strength_sd'], s['C']['between_two_plates']['sensor_strength'], s['C']['between_two_plates']['by_frequency_strength'], s['C']['stress_test']['sensor_strength']); self.assertEqual(k(a), (.02, .15, .015, .15)); self.assertEqual(k(b), (.05, .2, .03, .2)); self.assertEqual(k(c)[0], .03)

@@ -62,7 +62,7 @@ def switched(settings, on):
 
 def places(settings):
     """All folders and files of the large dataset, from the one setting data_folder."""
-    d = Path(settings['data_folder']); return dict(plates=d/'TRAXIS-dataset', extras=d/'TRAXIS-extras', parts=d/'TRAXIS-extras/glue_parts', healthy=[d/'TRAXIS-dataset/shared/healthy_response.npz', d/'TRAXIS-dataset/healthy_response.npz', d/'TRAXIS-extras/healthy_response.npz'], work=d/'TRAXIS-ai', dataset=d/'TRAXIS-ai/plates')
+    d = Path(settings['data_folder']); return dict(plates=d/'TRAXIS-dataset', extras=d/'TRAXIS-extras', parts=d/'TRAXIS-extras/glue_parts', unseen=d/settings['unseen_sizes']['folder'], healthy=[d/'TRAXIS-extras/shared/healthy_response.npz', d/'TRAXIS-dataset/shared/healthy_response.npz', d/'TRAXIS-dataset/healthy_response.npz', d/'TRAXIS-extras/healthy_response.npz'], work=d/'TRAXIS-ai', dataset=d/'TRAXIS-ai/plates')
 
 
 def frozen_file(folder): return Path(folder)/'frozen_settings.json'

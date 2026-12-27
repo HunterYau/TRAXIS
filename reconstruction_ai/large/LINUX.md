@@ -7,20 +7,24 @@ All data lies in one folder, `data_folder` in [settings.json](settings.json): `/
 | What | Where | In the dataset or on GitHub? |
 |---|---|---|
 | 2,114 plates and `index.csv` | `TRAXIS-dataset/train`, `validation`, `test` | in the dataset |
-| **`healthy_response.npz`** (6.5 MB): healthy signals the plates were made with | `TRAXIS-extras/healthy_response.npz` (also found in `TRAXIS-dataset/shared/`) | **check**; if missing, copy it from the simulator's dataset package, folder `shared` |
-| **Glue parts**, one file of 1.7 MB per plate, about 3.5 GB | `TRAXIS-extras/glue_parts/train`, `validation`, `test`, named `PLATE.parts.npz` | **no**; made with the glue tool (`dataset510/GLUE.md` on `research/glue-table`) |
-| **40 plates with the special shapes** and their glue parts | for example `TRAXIS-extras/special_plates` and `TRAXIS-extras/special_glue_parts` | **no**; needed only for the final test |
+| **`healthy_response.npz`** (6.5 MB): healthy signals the plates were made with | `TRAXIS-extras/shared/healthy_response.npz` (also found in `TRAXIS-extras/`, `TRAXIS-dataset/` and `TRAXIS-dataset/shared/`) | no; already on the computer |
+| **Glue parts**, one file of 1.7 MB per plate, about 3.5 GB | `TRAXIS-extras/glue_parts/train`, `validation`, `test`, named `PLATE.parts.npz` | no; already made for all 2,114 plates |
+| **39 plates with unseen hole sizes**, only for the final test | `TRAXIS-extras/final_test_unseen_sizes` (`unseen_sizes` in `settings.json`) | no; already on the computer |
+| Their glue parts | **you name the folder** in the commands | no; already made |
 | Program, glue tables, glue tool for the comparison | this branch and `research/glue-table` | on GitHub |
 
 The first command below that needs a missing file names it. The dataset and the extras are only read. The program writes only to `TRAXIS-ai` in the same folder.
 
 ## Set up and check
 
+The program gets its own folder, `~/TRAXIS-ai-code`. **`~/TRAXIS` is something else: don't touch it.**
+
 ```bash
-git clone --branch research/two-ai-rehearsal https://github.com/HunterYau/TRAXIS.git && cd TRAXIS
+git clone --branch research/two-ai-rehearsal https://github.com/HunterYau/TRAXIS.git ~/TRAXIS-ai-code && cd ~/TRAXIS-ai-code
 python3.12 reconstruction_ai/large/setup_linux.py                    # once; may be repeated
 PY=/mnt/nvme/hunter/TRAXIS-ai/env/bin/python
-$PY -m reconstruction_ai.large ready                                 # GPU, files, labels, healthy data, glue
+UNSEEN_PARTS=FOLDER                                                  # the folder with the glue parts of the 39 plates
+$PY -m reconstruction_ai.large ready --unseen-parts $UNSEEN_PARTS    # GPU, files, labels, healthy data, glue
 ```
 
 `ready` trains nothing. It must end with `READY`. It also says how many training plates lie near your real test holes.
@@ -37,7 +41,7 @@ Each command starts with `$PY -m reconstruction_ai.large`. No folder is needed; 
 | 4 | `more-plates` (prints the proposal), **ask**, then `more-plates --approved`: 25%, 50% and 100% of the training plates, 12,000 steps each | 5.5 h | 1.5 h |
 | 5 | **ask**, then `train`: the long training, 45,000 steps | 7 h | 2 h |
 | 6 | `adaptive prepare`, `labels`, `train`, `compare` | not measured with this batch | - |
-| 7 | the 40 special plates (below), then **ask**, then `final-test` | works only once | - |
+| 7 | the 39 plates with unseen sizes (below), then **ask**, then `final-test` | works only once | - |
 
 The 3060 Ti times come from a measured 0.541 s per step. The 5090 guess assumes 0.15 s per step; nothing was measured there. All commands together stop at 14 GPU hours (`limits.gpu_hours`).
 
@@ -48,15 +52,15 @@ The 3060 Ti times come from a measured 0.541 s per step. The 5090 guess assumes 
 
 **More plates:** the smaller sets are part of the larger ones. All three trainings have the same steps, settings and checking plates. If 100% is clearly better than 50%, still more plates would help.
 
-**The special plates:** `split` first gives all plates their part. Later, add the 40 plates; they must be labelled `test`:
+**The plates with unseen sizes** (39; one was refused): `split` first gives all other plates their part. Later, add these; they must be labelled `test`:
 
 ```bash
-$PY -m reconstruction_ai.large convert --plates /mnt/nvme/hunter/TRAXIS-extras/special_plates --parts /mnt/nvme/hunter/TRAXIS-extras/special_glue_parts --tag special
+$PY -m reconstruction_ai.large convert --unseen-sizes --parts $UNSEEN_PARTS
 $PY -m reconstruction_ai.large check
 $PY -m reconstruction_ai.large split
 ```
 
-`final-test` refuses to start while they are missing.
+`final-test` starts only if all 39 are in it. Otherwise it names the missing ones and opens nothing.
 
 ## If something goes wrong
 

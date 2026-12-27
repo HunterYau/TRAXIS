@@ -65,31 +65,50 @@ def plates(R, s, P, where):
     if bad: return
     c = s['split']; sizes = sorted({tuple(d[2:]) for p in P for d in p['defects']}); R(None, 'hole sizes', f"{len(sizes)}: {', '.join(f'{a:g}x{b:g}' for a, b in sizes)}"); one = {k: [p for p in P if p['split'] == k] for k in labels.LABELS}; shapes, within = c['new_shapes']['shapes'], c['new_shapes']['within_mm']
     if v := [p['id'] for k in ('train', 'validation') for p in one[k] if has_new(p, shapes, within)]: R(False, 'special shapes', f'outside the final test: {some(v)}')
-    R(None, 'special shapes', f"{sum(has_new(p, shapes, within) for p in one['test'])} test plates have one; the 40 special plates come later with their own convert command")
+    R(None, 'special shapes', f"{sum(has_new(p, shapes, within) for p in one['test'])} of the test plates in TRAXIS-dataset have one")
     for a, b in (('train', 'validation'), ('train', 'test')):
         r = labels.nearest(one[a], one[b])
         if r: R(r[0] >= c['apart_mm']-1e-6, 'distance', f'{a} to {b}: smallest {r[0]:.2f} mm ({r[1]}, {r[2]}), at least {c["apart_mm"]:g} is needed')
     near = labels.near_real(P, c['real_test_plates']); q = labels.report_real(P, near, c['real_test_plates']); q.pop('plates'); R.facts['near_the_real_test_plates'] = q; R(None, 'real test plates', f"{q['training_plates_left_out']} training plates ({q['with_one_hole']} with one hole, {q['with_two_holes']} with two) have a hole within {q['within_mm']:g} mm and will be left out: {q['by_real_hole']}")
 
 
-def data(R, s, P, at):
-    """Healthy file, glue parts of every plate, and the comparison with the original tool."""
-    found = [p for p in at['healthy'] if p.exists()]
-    if not found: return R(False, 'healthy data', f"healthy_response.npz is missing. Copy it to {at['healthy'][-1]}")
-    H = found[0]; code = sha(H); other = [p['id'] for p in P if p['healthy'] != code]; R(not other, 'healthy data', f"{H}: {len(P)-len(other)} of {len(P)} plates were made with it"+(f'; not {other[0]}' if other else ''))
-    with np.load(H, allow_pickle=False) as z:
-        if missing := {'response', 'y', 't', 'burst_filter', 'band_window', 'scale'}-set(z.files): return R(False, 'healthy data', f'without {sorted(missing)}')
-        q = [int(np.flatnonzero(np.isclose(z['burst_hz'], k*1e3))[0]) for k in KHZ]; y = z['y'][:, q]; e = z['scale']*np.real((z['response'][:, None]*z['burst_filter'][q][None])@np.exp(2j*np.pi*np.outer(z['frequency_hz'], z['t']))); err = float((np.linalg.norm(e-y, axis=2)/np.linalg.norm(y, axis=2)).max()); R(err < 1e-4, 'healthy data', f'{len(y)*5} signals; signals and frequency responses agree within {err:.0e}')
-    if not all(p['spectra'] for p in P): return R(False, 'glue', f"{sum(not p['spectra'] for p in P)} plate files hold no frequency responses (format 2 is needed)")
-    parts = {p['id']: parts_file(at['parts'], p['file']) for p in P}; none = [k for k, v in parts.items() if v is None]
-    if none: R(False, 'glue parts', f"{len(none)} of {len(P)} plates have none in {at['parts']}, for example {', '.join(none[:3])}")
+def check_parts(R, what, P, folder):
+    """Every plate has its own parts file, and the parts add up to its signals. -> {plate: file}, problems"""
+    parts = {p['id']: parts_file(folder, p['file']) for p in P}; none = [k for k, v in parts.items() if v is None]
+    if none: R(False, what, f"{len(none)} of {len(P)} plates have none in {folder}, for example {', '.join(none[:3])}")
     have = [p for p in P if parts[p['id']]]; wrong = []; t = time.time()
     for i, p in enumerate(have):
         try:
             with np.load(p['file'], allow_pickle=False) as z: glue.read_parts(parts[p['id']], sha(p['file']), *(z[k] for k in ('response', 'response_direct', 'response_drive')))
         except (ValueError, KeyError, OSError) as x: wrong.append(f"{p['id']} ({x})")
         if time.time()-t > 30: t = time.time(); print(f'        glue parts: {i+1} of {len(have)}', flush=True)
-    if have: R(not wrong, 'glue parts', f'{len(wrong)} wrong, for example {wrong[0]}' if wrong else f'{len(have)} files belong to their plates and add up')
+    if have: R(not wrong, what, f'{len(wrong)} wrong, for example {wrong[0]}' if wrong else f'{len(have)} files belong to their plates and add up')
+    return parts, wrong
+
+
+def unseen(R, s, P, at, folder):
+    """The plates with hole sizes that only the final test sees. folder: their glue parts."""
+    want = s['unseen_sizes']['count']; what = 'unseen sizes'; files = plate_files(at['unseen']) if at['unseen'].is_dir() else []; some = lambda v: f"{len(v)}, for example {', '.join(v[:3])}"; c = s['split']; R(len(files) == want, what, f"{len(files)} plates in {at['unseen']} (expected {want})")
+    if not files: return
+    Q = look(files); shapes, within = c['new_shapes']['shapes'], c['new_shapes']['within_mm']; bad = [p['id'] for p in Q if p['split'] != 'test']; R(not bad, what, f'not labelled test: {some(bad)}' if bad else 'all are labelled test'); known = [p['id'] for p in Q if not has_new(p, shapes, within)]; R(not known, what, f'without an unseen size: {some(known)}' if known else 'every plate has an unseen size: '+', '.join(sorted({f'{d[2]:g}x{d[3]:g}' for p in Q for d in p['defects']})))
+    if refused := [p['id'] for p in Q if not p['accepted']]: R(False, what, f'refused by the simulator: {some(refused)}')
+    r = labels.nearest([p for p in P if p['split'] in ('train', 'validation')], Q); r and R(r[0] >= c['apart_mm']-1e-6, what, f'smallest distance to a training or validation hole {r[0]:.2f} mm, at least {c["apart_mm"]:g} is needed')
+    codes = {p['healthy'] for p in P}; other = [p['id'] for p in Q if p['healthy'] not in codes]; R(not other, what, f'made with another healthy file: {some(other)}' if other else 'made with the same healthy file as the other plates')
+    if folder is None: return R(None, what, 'glue parts not checked: name their folder with --unseen-parts FOLDER')
+    if not all(p['spectra'] for p in Q): return R(False, what, 'plate files without frequency responses')
+    check_parts(R, 'glue parts of the unseen sizes', Q, folder)
+
+
+def data(R, s, P, at):
+    """Healthy file, glue parts of every plate, and the comparison with the original tool."""
+    found = [p for p in at['healthy'] if p.exists()]
+    if not found: return R(False, 'healthy data', f"healthy_response.npz is missing. Copy it to {at['healthy'][0]}")
+    H = found[0]; code = sha(H); other = [p['id'] for p in P if p['healthy'] != code]; R(not other, 'healthy data', f"{H}: {len(P)-len(other)} of {len(P)} plates were made with it"+(f'; not {other[0]}' if other else ''))
+    with np.load(H, allow_pickle=False) as z:
+        if missing := {'response', 'y', 't', 'burst_filter', 'band_window', 'scale'}-set(z.files): return R(False, 'healthy data', f'without {sorted(missing)}')
+        q = [int(np.flatnonzero(np.isclose(z['burst_hz'], k*1e3))[0]) for k in KHZ]; y = z['y'][:, q]; e = z['scale']*np.real((z['response'][:, None]*z['burst_filter'][q][None])@np.exp(2j*np.pi*np.outer(z['frequency_hz'], z['t']))); err = float((np.linalg.norm(e-y, axis=2)/np.linalg.norm(y, axis=2)).max()); R(err < 1e-4, 'healthy data', f'{len(y)*5} signals; signals and frequency responses agree within {err:.0e}')
+    if not all(p['spectra'] for p in P): return R(False, 'glue', f"{sum(not p['spectra'] for p in P)} plate files hold no frequency responses (format 2 is needed)")
+    parts, wrong = check_parts(R, 'glue parts', P, at['parts']); have = [p for p in P if parts[p['id']]]
     good = [p for p in have if p['split'] == 'train' and not any(w.startswith(p['id']+' ') for w in wrong)]
     if good and torch.cuda.is_available(): against_tool(R, H, [next(iter(q), None) for q in ([p for p in good if len(p['defects']) == n] for n in (1, 2))], parts)
 
@@ -110,8 +129,8 @@ def against_tool(R, healthy, some, parts):
     R.facts['glue_against_the_tool'] = worst; R(worst <= LIMIT, 'glue against the tool', f'largest difference {worst:.1e} on the GPU, {len(some)} plates with {len(U)} sets of thicknesses (limit {LIMIT:g})')
 
 
-def ready(settings):
+def ready(settings, unseen_parts=None):
     R = Report(); at = places(settings); computer(R, at['work']); files = plate_files(at['plates']) if at['plates'].is_dir() else []
     if not files: R(False, 'plates', f"no plate files in {at['plates']}")
-    else: P = look(files); plates(R, settings, P, at['plates']); data(R, settings, P, at)
+    else: P = look(files); plates(R, settings, P, at['plates']); data(R, settings, P, at); unseen(R, settings, P, at, unseen_parts)
     bad = [r for r in R.rows if r['ok'] is False]; save_json(at['work']/'ready.json', dict(ready=not bad, rows=R.rows, **R.facts)); print('\nREADY' if not bad else f'\nNOT READY: {len(bad)} problems'); return not bad
