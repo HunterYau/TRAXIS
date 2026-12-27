@@ -1121,6 +1121,24 @@ The missed limits of Later work 10 stay as failed, and `other_plate.position` st
 - **Nothing was trained.** A tiny run on made-up plates (2 steps per training) showed that the program works, that both settings get exactly the same examples, and that the final test stays closed.
 - **Tests:** all pass: 7 new ones, 25 of glue, positions and Linux, 51 of the main program, 45 of the rehearsal and 64 of the adaptive AI.
 
+## Later work 12: a mistake in the trial, and an extra test of group C
+
+**Position correction.** `compare-position` gave 0.5616 and 0.5454 with `off`, 0.5679 and 0.5659 with `signals`. The difference (0.0134) is within chance (0.0162), so the rule chose `signals` by default. It was not proven better.
+
+**The trial of 2026-12-26 froze the wrong settings: "E only".**
+- **Mistake:** in `trial.py`, line 89, a piece of code stood behind a comment sign and never ran. If only one of A to D passed, that group was dropped, and E was tested without it. If two or more passed but did not fit together, the same happened.
+- **Effect:** B passed (average gain 0.0312, needed 0.0181), but was dropped. E was tested against "nothing" instead of against B. The missing training is B and E together.
+- **Not affected:** the seven finished trainings and their scores. They are used again.
+- **How it was found:** the script stopped, as planned, because C was not kept; then the trial's own numbers did not fit its choice. The existing test only had the case where several groups pass together.
+- **Repair:** the code runs now. A new test covers one passing group, none, and two that don't fit together; it fails with the old code. All other comments of the program were searched for hidden code: no other case.
+- **No rule or limit of the trial was changed.** The wrong file is kept as `frozen_settings_WRONG_E_only.json`.
+
+**Group C: the trial's verdict is "not kept", and that stays recorded.** Normal plates got 0.0122 worse (95% interval -0.0211 to -0.0031). Real-life effects got 0.0282 better. Two trainings that differ only in their random numbers differed by 0.0189 on normal plates.
+
+**The extra test of C (`compare-c`, `group_c.py`) was the user's decision after seeing the trial.** It is not part of the trial. The rule was written and committed before any result of this test:
+- X is what the trial chooses, without C. X and X+C are each trained with seeds 0 and 1: 6,000 steps, the trial's own plates. A finished training of the trial is used again if its settings and plates are identical.
+- **C is kept, because real plates have these effects, unless** the average score with real-life effects is lower with C by more than the larger seed difference, **or** the average score on normal plates is at least 0.02 lower with C and lower with both seeds.
+
 ## Changed files outside `rehearsal/`
 
 | File | Change | Allowed by |
@@ -1142,6 +1160,7 @@ The missed limits of Later work 10 stay as failed, and `other_plate.position` st
 | `reconstruction_ai/large/` | Linux setup, check, `speed`, `more-plates`, glue (`glue.py`, `glue_tables/` copied from `research/glue-table`), place for exact PZT positions | Later work 9 |
 | `reconstruction_ai/large/` | Exact PZT position errors (`positions.py`, `glue_tables/move.npz` made with the simulator's tool), new `calculated.py` (correction with calculated signals, positions off), extra checks and hole groups in the reports | Later work 10 |
 | `reconstruction_ai/large/` | New `compare_position.py` with its test; `speed.py` measures both position settings | Later work 11 |
+| `reconstruction_ai/large/` | `trial.py` line 89 repaired; new `group_c.py` (command `compare-c`) with its test | Later work 12 |
 
 `adaptive_ai/` was not changed. The simulator's worktree was only read.
 

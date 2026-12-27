@@ -30,6 +30,7 @@ $data = "E:\TRAXIS Project Outputs\two-ai-rehearsal\large\plates"
 | 3b | `compare-healthy $data` | Healthy scan of another plate, none, or of the same plate. **Prints only a proposal with the GPU time.** After you agree: add `--approved` (at least 100 plates). |
 | 3c | `compare-position $data` | PZT positions from the signals or not, with a fixed rule. **Prints only the plan.** After you agree: add `--approved`. It never changes the setting. |
 | 4 | `trial $data` | Once 100-200 plates are there: up to 8 short trainings, then the settings are frozen. |
+| 4b | `compare-c $data` | After the trial: its choice with and without group C, two seeds each, with a fixed rule (`group_c.py`). Then it freezes the choice. **Prints only the plan.** After you agree: add `--approved`. |
 | 5 | `convert`, `check`, `split` again | For all later plates, with a new `--tag`. Old plates keep their part. |
 | 6 | `train $data` | The one long training of the reconstruction AI. |
 | 7 | `adaptive $data prepare` | Tunes the simple uncertainty rule and chooses the fixed list. |

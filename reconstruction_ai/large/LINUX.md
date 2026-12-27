@@ -39,6 +39,7 @@ Each command starts with `$PY -m reconstruction_ai.large`. No folder is needed; 
 | 2 | `speed` | 2 minutes | 2 minutes, **replaces the guesses below** |
 | 3 | `compare-position` (prints the plan), **ask**, then `compare-position --approved`: 4 short trainings of 6,000 steps. **The user confirms the result** (below) | 4.9 h | 1.8 h |
 | 4 | **ask**, then `trial`: 8 short trainings of 6,000 steps, then the settings are frozen | 9.1 h | 3.4 h |
+| 4b | `compare-c` (prints the plan), **ask**, then `compare-c --approved`: the trial's choice with and without group C, two seeds each, then the choice is frozen | - | 0.8 h or less |
 | 5 | `more-plates` (prints the proposal), **ask**, then `more-plates --approved`: 25%, 50% and 100% of the training plates, 12,000 steps each | 6.2 h | 1.9 h |
 | 6 | **ask**, then `train`: the long training, 45,000 steps | 7.8 h | 2.5 h |
 | 7 | `adaptive prepare`, `labels`, `train`, `compare` | not measured with this batch | - |
