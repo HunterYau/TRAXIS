@@ -54,13 +54,15 @@ class Policy:
     def __call__(self, view): r = self.repeats or [0]*self.n; return [40+self.first+3*k if view.count == 0 else view.count for k in r]
 
 
-def made_up_compare(folder, first=dict(zip(bm.METHODS, (14, 9, 7, 3))), n=12):
+def made_up_compare(folder, first=dict(zip(bm.METHODS, (14, 9, 7, 3))), n=12, seeds=(), seen=None):
     """The program's own compare(), with fake maps instead of the AI."""
     rng = np.random.default_rng(0); sizes = [(20., .75), (30., .75), (40., 2.), (30., 1.5)]; D = [np.array([[*xy, *sizes[(i+j) % 4]] for j, xy in enumerate(((150.+5*i, 180.), (330., 320.-4*i))[:1+i % 3 // 2])]) for i in range(n)]; pool = SimpleNamespace(defects=D, ids=[f'made-up {i}' for i in range(n)])
-    bench = lambda link, P, idx, **k: SimpleNamespace(have=torch.ones(len(idx), 280, dtype=torch.bool), ids=[P.ids[i] for i in idx], defects=[P.defects[i] for i in idx])
-    def policies(u, name): out = {m: Policy(k) for m, k in first.items()}; [setattr(p, 'n', 10) for p in out.values()]; return out
-    u = SimpleNamespace(pool=lambda part, final=False: pool, link=SimpleNamespace(settings=dict(trial=dict(small_mm=22, shallow_mm=1.))), c=dict(measurements=30), g=None, results=Path(folder), S=SimpleNamespace(new_shapes=lambda: ([], [1., .1]), info=dict(label='not simulated')))
-    with unittest.mock.patch.object(adaptive, 'Bench', bench), unittest.mock.patch.object(adaptive, 'Scans', FakeScans), unittest.mock.patch.object(adaptive, 'policies', policies), unittest.mock.patch.object(adaptive, 'position_checks', lambda s: ()): return adaptive.compare(u, 'made-up', repeats=3)
+    def bench(link, P, idx, **k):
+        if seen is not None: seen.append((k['case'], k['draw']))
+        return SimpleNamespace(have=torch.ones(len(idx), 280, dtype=torch.bool), ids=[P.ids[i] for i in idx], defects=[P.defects[i] for i in idx])
+    def policies(u, name): out = {m: Policy(k+(5 if m == 'adaptive AI' and name != 'selector' else 0)) for m, k in first.items()}; [setattr(p, 'n', 10) for p in out.values()]; return out
+    u = SimpleNamespace(pool=lambda part, final=False: pool, link=SimpleNamespace(settings=dict(trial=dict(small_mm=22, shallow_mm=1.))), c=dict(measurements=30, conditions='real life', draws=3), main='real life', g=None, results=Path(folder), S=SimpleNamespace(new_shapes=lambda: ([], [1., .1]), info=dict(label='not simulated')))
+    with unittest.mock.patch.object(adaptive, 'Bench', bench), unittest.mock.patch.object(adaptive, 'Scans', FakeScans), unittest.mock.patch.object(adaptive, 'policies', policies), unittest.mock.patch.object(adaptive, 'position_checks', lambda s: ()): return adaptive.compare(u, 'made-up', seeds=seeds)
 
 
 class Rules(unittest.TestCase):
@@ -109,11 +111,30 @@ class Whole(unittest.TestCase):
     def test_compare_saves_scans_benchmarks_and_graphs(self):
         with tempfile.TemporaryDirectory() as t, unittest.mock.patch('builtins.print'):
             with unittest.mock.patch.object(graphs, 'draw') as draw: r = made_up_compare(t)
-            z = json.loads((Path(t)/'made-up_scans.json').read_text()); self.assertEqual(set(z['senders']), {'all', 'P1P2'}); self.assertEqual(len(z['senders']['all']), 12*(3+1+1+1)); b = r['senders']['all']['benchmarks']; self.assertEqual(b['verdict'], 'clear success'); again = bm.report(z['senders']['all']); self.assertEqual(again['verdict'], b['verdict']); [np.testing.assert_allclose([again['groups'][g]['methods'][m][k] for k in ('average_score',)], [b['groups'][g]['methods'][m][k] for k in ('average_score',)], atol=2e-6) for g in b['groups'] for m in bm.METHODS]; [self.assertEqual(again['groups'][g]['methods'][m]['recordings_until_80_percent_reached_goal_1'], b['groups'][g]['methods'][m]['recordings_until_80_percent_reached_goal_1']) for g in b['groups'] for m in bm.METHODS]; self.assertAlmostEqual(b['groups']['all plates']['adaptive_AI_minus_fixed_list']['difference'], r['senders']['all']['adaptive AI minus fixed list']['difference']); self.assertAlmostEqual(b['groups']['all plates']['methods']['random']['average_score'], r['senders']['all']['random']['average'], places=6)
-            self.assertEqual(draw.call_count, 20); C = list(csv.DictReader((Path(t)/'made-up_graphs/all_numbers.csv').read_text().splitlines())); self.assertEqual(len(C), 2*10*4*30); self.assertTrue(all(c['plates_are'] == 'made-up plates, not simulated' for c in C)); self.assertTrue(all(float(c['low_95'])-1e-4 <= float(c['value']) <= float(c['high_95'])+1e-4 for c in C)); self.assertGreater(max(float(c['value']) for c in C if c['graph'] == 'false_holes'), 0)
+            z = json.loads((Path(t)/'made-up_scans.json').read_text()); self.assertEqual(set(z['senders']), {'all', 'P1P2'}); self.assertEqual(len(z['senders']['all']), 12*4*3); b = r['senders']['all']['benchmarks']; self.assertEqual(b['verdict'], 'clear success'); again = bm.report(z['senders']['all']); self.assertEqual(again['verdict'], b['verdict']); [np.testing.assert_allclose([again['groups'][g]['methods'][m][k] for k in ('average_score',)], [b['groups'][g]['methods'][m][k] for k in ('average_score',)], atol=2e-6) for g in b['groups'] for m in bm.METHODS]; [self.assertEqual(again['groups'][g]['methods'][m]['recordings_until_80_percent_reached_goal_1'], b['groups'][g]['methods'][m]['recordings_until_80_percent_reached_goal_1']) for g in b['groups'] for m in bm.METHODS]; self.assertAlmostEqual(b['groups']['all plates']['adaptive_AI_minus_fixed_list']['difference'], r['senders']['all']['adaptive AI minus fixed list']['difference']); self.assertAlmostEqual(b['groups']['all plates']['methods']['random']['average_score'], r['senders']['all']['random']['average'], places=6)
+            self.assertEqual(draw.call_count, 40); C = list(csv.DictReader((Path(t)/'made-up_graphs/all_numbers.csv').read_text().splitlines())); self.assertEqual(len(C), 2*10*4*30); self.assertTrue(all(c['plates_are'] == 'made-up plates, not simulated, real-life effects' for c in C)); self.assertTrue(all(float(c['low_95'])-1e-4 <= float(c['value']) <= float(c['high_95'])+1e-4 for c in C)); self.assertGreater(max(float(c['value']) for c in C if c['graph'] == 'false_holes'), 0)
 
     def test_broken_graphs_do_not_lose_the_results(self):
         with tempfile.TemporaryDirectory() as t, unittest.mock.patch('builtins.print'), unittest.mock.patch.object(graphs, 'make', side_effect=RuntimeError('x')): self.assertIn('benchmarks', made_up_compare(t)['senders']['all']); self.assertTrue((Path(t)/'made-up_scans.json').exists())
+
+
+class Conditions(unittest.TestCase):
+    def test_same_draws_for_all_methods_and_real_life_first(self):
+        """Every draw is one bench that all methods share, in both conditions; the main result is with real-life effects and seed 0; the draws count inside their plate."""
+        with tempfile.TemporaryDirectory() as t, unittest.mock.patch('builtins.print'), unittest.mock.patch.object(graphs, 'draw'):
+            seen = []; r = made_up_compare(t, seeds=(1, 2), seen=seen); self.assertEqual(sorted(seen), sorted((c, d) for c in ('normal', 'real life') for d in range(3))); self.assertEqual((r['conditions'], r['draws'], set(r['other_conditions'])), ('real life', 3, {'normal'}))
+            for tag, case, got in (('made-up', 'real life', r['senders']), ('made-up_normal', 'normal', r['other_conditions']['normal'])):
+                z = json.loads((Path(t)/f'{tag}_scans.json').read_text()); self.assertEqual(z['conditions'], case)
+                for mode, rows in z['senders'].items():
+                    self.assertEqual({(q['plate'], q['method'], q['repeat']) for q in rows}, {(f'made-up {i}', m, d) for i in range(12) for m in bm.METHODS for d in range(3)}); mine = {p: np.mean([np.mean(q['score']) for q in rows if q['plate'] == p and q['method'] == 'adaptive AI']) for p in {q['plate'] for q in rows}}; self.assertAlmostEqual(got[mode]['benchmarks']['groups']['all plates']['methods']['adaptive AI']['average_score'], np.mean(list(mine.values())), places=6)
+                    other = {k: v['groups']['all plates']['methods'] for k, v in got[mode]['seeds'].items()}; self.assertEqual(set(other), {'1', '2'}); main = got[mode]['benchmarks']['groups']['all plates']['methods']; self.assertLess(other['1']['adaptive AI']['average_score'], main['adaptive AI']['average_score']); self.assertEqual(other['1']['fixed list'], main['fixed list'])          # the made-up other seeds are worse, so they were not mixed up
+
+    def test_no_default_conditions_anywhere(self):
+        import inspect
+        from reconstruction_ai.large import core, examples, score
+        P = inspect.Parameter; p = inspect.signature(adaptive.Bench.__init__).parameters['case']; self.assertEqual((p.kind, p.default), (P.KEYWORD_ONLY, P.empty)); self.assertIs(inspect.signature(examples.fixed_scan).parameters['case'].default, P.empty); self.assertIs(inspect.signature(score.judge).parameters['cases'].default, P.empty); self.assertRaises(ValueError, examples.fixed_scan, None, 0, None, 'nrmal')
+        self.assertFalse({'case', 'cases', 'conditions'} & set(inspect.signature(adaptive.compare).parameters))          # so the final test can't differ from the checking comparison: both take the settings
+        s = core.load_settings(); a = s['adaptive']; self.assertEqual((a['conditions'], a['folder'], a['draws'], a['seeds']), ('real life', 'adaptive_real_life', 5, [0, 1, 2])); self.assertEqual((a['real_life_share'], a['hidden_healthy_scan']), (s['C']['share_of_examples'], s['every_example']['hidden_healthy_scan'])); self.assertGreaterEqual(a['noise_versions'], 3*a['passes']); self.assertEqual(len({(r*3+h) % a['noise_versions'] for r in range(a['passes']) for h in range(3)}), 24)
 
 
 if __name__ == '__main__': unittest.main()

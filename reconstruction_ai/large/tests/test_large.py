@@ -198,7 +198,7 @@ class Options(unittest.TestCase):
         r = score.repeats([(0, [[0, 0, 10, .5]]), (1, [[0, 0, 40, 2.]]), (2, [])], {'small, shallow': .9, 'large, deep': .1}, self.s['trial'], 3.); self.assertAlmostEqual(r[0], 3.); self.assertAlmostEqual(r[1], 1.); self.assertAlmostEqual(r[2], 1.)
 
     def test_bad_readings_are_found_and_defects_are_not(self):
-        fx = examples.Effects(self.s, self.P.unit); C = bad.Check(self.s['bad_readings'], self.P.unit); raw, base, have, x, rng, gen = examples.fixed_scan(self.P, 0, fx); o = torch.arange(280, device='cuda'); self.assertEqual(int((C(raw, base, o) > 0).sum()), 0)
+        fx = examples.Effects(self.s, self.P.unit); C = bad.Check(self.s['bad_readings'], self.P.unit); raw, base, have, x, rng, gen = examples.fixed_scan(self.P, 0, fx, 'normal'); o = torch.arange(280, device='cuda'); self.assertEqual(int((C(raw, base, o) > 0).sum()), 0)
         for k in range(4): self.assertGreater(float((C(fx.broken(raw, torch.full((280,), k, device='cuda'), gen), base, o) > 0).float().mean()), .9, examples.BROKEN[k])
 
     def scans(self, always, quiet=True, C=False, D=True, mode='same plate', stress=False, **more):
@@ -302,7 +302,7 @@ class Options(unittest.TestCase):
     def test_without_a_healthy_scan_nothing_of_it_reaches_the_ai(self):
         s = switched(load_settings(**{**SMALL, 'healthy_scan.mode': 'none'}), 'CD'); prep = Prepare(fit.fit_scale(self.P, s), s, False); B = examples.Batches(self.P, prep, s); rng = np.random.default_rng(0); gen = torch.Generator('cuda').manual_seed(0)
         for _ in range(8): obs, _ = B(rng, gen); self.assertFalse(bool(B.last['has'].any())); self.assertEqual(float(obs['signals'][:, :, 1].abs().sum()), 0.); self.assertEqual(float(obs['context'][..., -1].abs().sum()), 0.); self.assertGreater(float(obs['signals'][:, :, 0].abs().sum()), 0)
-        raw, base, *_ = examples.fixed_scan(self.P, 0, B.fx); torch.manual_seed(0); net = build_model(fit.model_settings(s)).cuda().eval(); m = [maps_of([net], prep, raw, b, self.P.group[0], self.P.phase[0], [[3, 77]]) for b in (base, None)]; self.assertTrue(all(torch.equal(m[0][k], m[1][k]) for k in m[0])); self.assertEqual(fit.fit_left(self.P, s, prep), {})
+        raw, base, *_ = examples.fixed_scan(self.P, 0, B.fx, 'normal'); torch.manual_seed(0); net = build_model(fit.model_settings(s)).cuda().eval(); m = [maps_of([net], prep, raw, b, self.P.group[0], self.P.phase[0], [[3, 77]]) for b in (base, None)]; self.assertTrue(all(torch.equal(m[0][k], m[1][k]) for k in m[0])); self.assertEqual(fit.fit_left(self.P, s, prep), {})
 
     def test_warning_when_the_healthy_scan_does_not_fit(self):
         for mode in ('same plate', 'other plate'):
@@ -320,7 +320,7 @@ class Options(unittest.TestCase):
         """Adaptive AI: joined shares against a normal calculation, for both lookups and broken recordings."""
         from reconstruction_ai.large.adaptive import Bench, Link, Scans
         for on, mode in (('', 'other plate'), ('AB', 'other plate'), ('', 'same plate'), ('AB', 'none')):
-            s = switched(load_settings(**{**SMALL, 'healthy_scan.mode': mode}), on); prep = Prepare(fit.fit_scale(self.P, s), s, 'B' in on); torch.manual_seed(0); net = build_model(fit.model_settings(s)).cuda().eval(); path = Path(self.t.name)/f'm{on}{mode[:4]}.pt'; fit.save_model(path, net, prep.scale if hasattr(prep, 'scale') else fit.fit_scale(self.P, s), s, fit.start_map([p['defects'] for p in self.S.plates]), {}); L = Link([path]); B = Bench(L, self.P, [0]); z = Scans(B, [0]); [z.acquire([o]) for o in (3, 77, 150)]; z.maps(); given = z.numbers(0); H, more = [3, 77, 150], [9, 200]
+            s = switched(load_settings(**{**SMALL, 'healthy_scan.mode': mode}), on); prep = Prepare(fit.fit_scale(self.P, s), s, 'B' in on); torch.manual_seed(0); net = build_model(fit.model_settings(s)).cuda().eval(); path = Path(self.t.name)/f'm{on}{mode[:4]}.pt'; fit.save_model(path, net, prep.scale if hasattr(prep, 'scale') else fit.fit_scale(self.P, s), s, fit.start_map([p['defects'] for p in self.S.plates]), {}); L = Link([path]); B = Bench(L, self.P, [0], case='normal'); z = Scans(B, [0]); [z.acquire([o]) for o in (3, 77, 150)]; z.maps(); given = z.numbers(0); H, more = [3, 77, 150], [9, 200]
             _, _, (obs, _) = z.inputs(torch.zeros(1, dtype=torch.long, device='cuda'), [H+more], given); fast = L.one_more(L.shares(obs), 3)
             for j, o in enumerate(more):
                 _, _, (one, _) = z.inputs(torch.zeros(1, dtype=torch.long, device='cuda'), [H+[o]], given); from reconstruction_ai.large.prepare import draw_maps; slow = draw_maps(L.models, one)
@@ -329,7 +329,7 @@ class Options(unittest.TestCase):
     def test_predicted_gain_is_the_real_gain_with_another_plate(self):
         """After 12 recordings, when time could be saved with kept numbers: every new recording also changes the correction of the PZTs."""
         from reconstruction_ai.large.adaptive import Bench, Link, Scans
-        s = switched(load_settings(**SMALL), 'C'); prep = Prepare(fit.fit_scale(self.P, s), s, False); torch.manual_seed(0); net = build_model(fit.model_settings(s)).cuda().eval(); path = Path(self.t.name)/'gain.pt'; fit.save_model(path, net, prep.scale, s, fit.start_map([p['defects'] for p in self.S.plates]), {}); B = Bench(Link([path]), self.P, [0]); truth = score.smooth_truth(B.defects[0]); past = [int(o) for o in np.random.default_rng(1).permutation(280) if not int(B.reason[0, int(o)])]
+        s = switched(load_settings(**SMALL), 'C'); prep = Prepare(fit.fit_scale(self.P, s), s, False); torch.manual_seed(0); net = build_model(fit.model_settings(s)).cuda().eval(); path = Path(self.t.name)/'gain.pt'; fit.save_model(path, net, prep.scale, s, fit.start_map([p['defects'] for p in self.S.plates]), {}); B = Bench(Link([path]), self.P, [0], case='real life'); truth = score.smooth_truth(B.defects[0]); past = [int(o) for o in np.random.default_rng(1).permutation(280) if not int(B.reason[0, int(o)])]
         def scan(o): z = Scans(B, [0]); [z.acquire([k]) for k in o]; return z
         value = lambda z: float(truth.score(truth.sums_of_maps(z.maps()['probability'], z.maps()['loss']))[0]); z = scan(past[:12]); gain, now_ = z.what_if(0, past[12:15], truth); [self.assertAlmostEqual(float(gain[j]), value(scan(past[:12]+[o]))-value(z), delta=2e-4) for j, o in enumerate(past[12:15])]
 

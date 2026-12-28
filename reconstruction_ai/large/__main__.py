@@ -27,6 +27,7 @@ def options():
     q = add('compare-healthy', 'healthy scan of another plate, none, or of the same plate: prints a proposal; trains only with --approved'); q.add_argument('--approved', action='store_true', help='only after the user agreed to the proposal')
     q = add('train', 'the one long training of the reconstruction AI, with the frozen settings'); q.add_argument('--name', default='reconstruction'); q.add_argument('--stop-after', type=int, help='stop at this step on purpose (test)'); q.add_argument('--on', help='switch on exactly these groups instead of using the frozen settings, for example ABC (test)')
     q = add('adaptive', 'the adaptive AI: prepare, speed (only measures time), labels, train, compare'); q.add_argument('step', choices=('prepare', 'speed', 'labels', 'train', 'compare')); q.add_argument('--models', nargs='+', help='reconstruction models (default: FOLDER/reconstruction.pt)'); q.add_argument('--limit', type=int, help='only so many label files of each behaviour (test)'); q.add_argument('--epochs', type=int)
+    q.add_argument('--seed', type=int, default=0, help='train: 0 is the main result; others only show how much is luck')
     q = add('real-plates', "tests the finished reconstruction AI on simulated copies of the user's real plates (never for training or choosing)"); q.add_argument('--plates', required=True); q.add_argument('--parts', required=True); q.add_argument('--healthy', nargs='+'); q.add_argument('--draws', type=int, default=500); q.add_argument('--models', nargs='+')
     q = add('final-test', 'both AIs once on the final test plates'); q.add_argument('--models', nargs='+'); return p
 
@@ -95,15 +96,16 @@ def go(a):
         with work('real plates') as g: return test(a.dataset, a.plates, a.healthy or [p for p in at['healthy'] if p.exists()][:1], a.parts, models[0], Path(a.results or core_results), g, a.draws)
     from . import adaptive as ad
     if not all(m.exists() for m in models): raise SystemExit(f'model missing: {models}; train the reconstruction AI first')
-    with work(f'adaptive {getattr(a, "step", "final test")}') as g:
+    way = s['adaptive']['folder']; out = Path(a.results or core_results); out = out if way == 'adaptive' else out/way          # the first round (normal conditions) lies directly in results
+    with work(f'{way.replace("_", " ")} {getattr(a, "step", "final test")}') as g:
         from .fit import load_model
-        used = load_model(models[0])[2]['settings']; used['adaptive'] = s['adaptive']; used['limits'] = s['limits']; u = ad.Setup(a.dataset, models, used, folder/'adaptive', g, a.results)
+        used = load_model(models[0])[2]['settings']; used['adaptive'] = s['adaptive']; used['limits'] = s['limits']; out.mkdir(parents=True, exist_ok=True); u = ad.Setup(a.dataset, models, used, folder/way, g, out)
         if a.command == 'adaptive':
             if a.step == 'prepare': return ad.prepare(u)
             if a.step == 'speed': r = ad.speed(u, a.limit or 8); save_json(u.results/'adaptive_speed.json', r); return show(r)
             if a.step == 'labels': return show(ad.labels(u, a.limit))
-            if a.step == 'train': return ad.train(u, epochs=a.epochs)
-            r = ad.compare(u, 'adaptive_checking'); save_json(u.results/'adaptive_checking.json', r); return show(r)
+            if a.step == 'train': return ad.train(u, ad.name_of(a.seed), a.seed, a.epochs)
+            r = ad.compare(u, 'adaptive_checking', seeds=s['adaptive']['seeds'][1:]); save_json(u.results/'adaptive_checking.json', r); return show(r)
         seen = folder/'final_test.json'
         if seen.exists(): raise SystemExit(f'the final test was already done: {seen}')
         if not (u.folder/'selector.pt').exists(): raise SystemExit('train the adaptive AI first, so the final test plates are opened only once')

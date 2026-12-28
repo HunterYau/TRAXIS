@@ -1241,3 +1241,9 @@ Decided by the user on 2026-12-27, before any adaptive result.
 - The best version is chosen with a draw of its own, not with one of the 5 draws of the comparison. The plates are still the same 52, so this is **not the final verdict**.
 - Glue thickness and position errors of a checking plate were fixed once and don't change between the 5 draws. Everything else does.
 - **Limit:** 2.5 GPU hours for everything in this round, 14 in total. If it doesn't fit, it stops.
+
+**Before the start (2026-12-28, still without any new result)**
+- **Program:** `adaptive_again.py` runs all steps with checks. The whole plan ran on made-up plates, also after a stop by hand, and stopped correctly when hours were missing or a file of the first round had changed.
+- **Two mistakes found by these runs and tests, both in the new code:** the 2.5-hour limit first counted the hours of the first round, and the new script changed the limits of the old one. Both are repaired and tested.
+- **Other places with "normal":** the default is gone from `Bench`, `fixed_scan` and `judge`. The final test's table per hole size only had normal conditions; it now has both. The two position checks are, as described, normal conditions with other position errors. The training of the reconstruction AI and its trial named their conditions themselves and were not affected.
+- **Tests:** 182 of 183 pass. `test_training_stops_and_continues_with_the_same_result` (reconstruction AI, not used here) was 0.00022 with a limit of 0.00020. Six more runs each: the old code failed twice, the new code never. It is the known rounding of the graphics card; the limit was not changed.

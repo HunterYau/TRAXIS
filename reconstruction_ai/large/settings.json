@@ -49,6 +49,7 @@
            "real_test_plates": {"what": "holes of the real test plates (mm). Training plates with a hole this close, turned and mirrored copies included, are left out of all training", "holes_mm": [[160, 180], [315, 325], [180, 172.5], [307.5, 190]], "keep_away_mm": 3.0},
            "new_shapes": {"what": "defect shapes (diameter + depth in mm) that only the final test sees. count: how many the program picks, 0 = off; shapes: or name them, for example [[20, 1.5], [40, 2.0]]", "count": 0, "shapes": [[25, 1.0], [25, 1.75], [35, 1.0], [35, 1.75]], "within_mm": [1.0, 0.1]}},
  "healthy_scans": {"what": "scans of the simulated healthy plate, for false alarms", "checking": 50, "final_test": 50},
- "adaptive": {"passes": 8, "noise_versions": 4, "hidden_healthy_scan": 0.1, "measurements": 30, "tested_random": 32, "tested_promising": 16, "line_up_again_until": 8,
+ "adaptive": {"what": "conditions: of the scans that choose the fixed list, the rule and the best version, and of the main comparison (user, 2026-12-28; the first round, folder adaptive, had normal conditions everywhere). real_life_share: practice scans with full real-life effects, as C.share_of_examples. noise_versions: at least 3 x passes, so no training plate gets the same random differences twice. draws: random draws per plate in the comparison. seeds: the first one is the main result",
+              "folder": "adaptive_real_life", "conditions": "real life", "real_life_share": 0.6, "draws": 5, "seeds": [0, 1, 2], "passes": 8, "noise_versions": 24, "hidden_healthy_scan": 0.15, "measurements": 30, "tested_random": 32, "tested_promising": 16, "line_up_again_until": 8,
               "rule": {"look_mm": 250.0, "focus": 4.0, "novelty": 16.0, "novelty_power": 2.0}, "strengths": [0, 0.3, 0.5, 1]}
 }

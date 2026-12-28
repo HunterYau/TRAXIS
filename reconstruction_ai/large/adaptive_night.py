@@ -37,7 +37,7 @@ def say(t):
 def read(f): return json.loads(Path(f).read_text())
 def rows(): f = R/'gpu_ledger.jsonl'; return [json.loads(l) for l in f.read_text().splitlines()] if f.exists() else []
 def ledger(): return sum(r['seconds'] for r in rows())/3600
-def used(steps=STEPS): return sum(r['seconds'] for r in rows() if r['task'] in [f'adaptive {s}' for s in steps])/3600
+def used(steps=None): return sum(r['seconds'] for r in rows() if r['task'] in [f'adaptive {s}' for s in steps or STEPS])/3600          # STEPS as it is now: the second round has its own
 def fine(v): return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
 def need(ok, what):
     if not ok: raise End(what)
@@ -179,6 +179,8 @@ def check_compare():
 
 def main():
     HERE.mkdir(parents=True, exist_ok=True); say(f"PLAN START, commit {subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=CODE, capture_output=True, text=True).stdout.strip()}; {ledger():.2f} of {ALL:g} GPU hours used"); need(not (WORK/'final_test.json').exists(), 'the final test was done already')
+    from .core import load_settings
+    need(load_settings(**SETS)['adaptive']['folder'] == 'adaptive', 'this plan is finished: it made the first round, with normal conditions. The second round: adaptive_again.py')
     training = add_plates(wait_for_plates())
     if not (R/'real_plates_test.json').exists(): run('real_plates', large('real-plates', '--plates', REAL/'plates', '--parts', REAL/'glue_parts', '--draws', DRAWS, *HEALTHY), .2)
     z = read(R/'real_plates_test.json'); need(z['draws'] == DRAWS and len({q['plate'] for q in z['table']}) == REAL_PLATES+1 and all(fine(q['false_holes_per_100_scans']) for q in z['table']), 'real plates: wrong or invalid result'); say(f"real plates: rule for P03: {z['P03']}")

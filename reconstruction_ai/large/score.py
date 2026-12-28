@@ -40,7 +40,7 @@ def senders_for(mode, have):
 def order_of(plate, mode, have, repeat=0): return np.random.default_rng(seed_of('which recordings', plate, mode, repeat)).permutation(np.flatnonzero(senders_for(mode, have))).tolist()
 
 
-def judge(models, prep, pool, settings, cases=('normal',), counts=COUNTS, modes=('all', 'P1', 'P1P2'), draws=1, guard=None, healthy=True, plates=None, skip_bad=True):
+def judge(models, prep, pool, settings, cases, counts=COUNTS, modes=('all', 'P1', 'P1P2'), draws=1, guard=None, healthy=True, plates=None, skip_bad=True):
     """One row per plate, case, senders, count and draw. Always the same recordings for the same plate, so models can be compared plate by plate."""
     healthy = healthy and prep.mode != 'none'; fx = Effects(settings, pool.unit); check = Check(settings['bad_readings'], pool.usual_rms); rows = []
     for i in plates if plates is not None else range(len(pool)):
@@ -89,9 +89,9 @@ def shape_table(rows, shapes, within, limits):
         for name, want in (('known', False), ('new', True)):
             E = [q for q in every if new(q[0]) == want]
             if E: out['defects'].append(line(E, shapes=name, **dict(zip(('case', 'senders', 'count'), key))))
-        if key == ('normal', 'all', 35):
+        if key[0] in ('normal', 'real life') and key[1:] == ('all', 35):
             size = lambda d: (round(d[2], 1), round(d[3], 2)); S = sorted({size(d) for d, _ in every})
-            if len(S) <= 30: out['by_shape'] = [line([q for q in every if size(q[0]) == s], diameter_true_mm=s[0], depth_true_mm=s[1], new=new((0, 0, *s))) for s in S]
+            if len(S) <= 30: out['by_shape'] += [line([q for q in every if size(q[0]) == s], case=key[0], diameter_true_mm=s[0], depth_true_mm=s[1], new=new((0, 0, *s))) for s in S]
     return out
 
 

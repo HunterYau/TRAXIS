@@ -166,9 +166,10 @@ def fixed_glue(pool, i):
     return pool.fixed['plates'][p['id']]
 
 
-def fixed_scan(pool, i, fx, case='normal', draw=0):
+def fixed_scan(pool, i, fx, case, draw=0):
     """All 280 recordings of plate i in volts: the same numbers every time for the same plate, draw and case. 'noise only': without temperature, trigger and timing.
-    -> raw, base, available [280], sizes, random numbers"""
+    case has no default on purpose: 'normal' has most real-life effects at a quarter of their size only. -> raw, base, available [280], sizes, random numbers"""
+    if case not in ('noise only', *CASES, STRESS, PLANNED, LARGER): raise ValueError(f'unknown conditions: {case}')
     gen = torch.Generator(pool.d).manual_seed(seed_of('fixed recordings', pool.ids[i], draw)); o = torch.arange(280, device=pool.d); w = torch.full((280,), i, device=pool.d); x = fx.draw(pool, w[:1], gen, torch.full((1,), case in ('real life', STRESS), device=pool.d), case != 'noise only', case == STRESS, fixed_glue(pool, i), moves_in(case, fx.settings)); raw, base = fx.record(*pool.signals(w[:1], 0*o, o, x), o, 0*o, x, gen); have = pool.available[i].clone(); rng = np.random.default_rng(seed_of('fixed trouble', pool.ids[i], draw))
     if case == 'one missing PZT':                              # never the only sender
         tx = [k for k in range(8) if not (have & (fx.tx != k) & (fx.rx != k)).any()]; z = int(rng.choice([k for k in range(8) if k not in tx])); have &= (fx.tx != z) & (fx.rx != z)

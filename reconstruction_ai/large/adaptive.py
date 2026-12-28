@@ -6,6 +6,9 @@
   train     trains the selector, picks the best strength of its correction on the checking plates
   compare   random, fixed list, rule and adaptive AI on the same plates, recordings and noise
 
+Conditions (settings: adaptive.conditions, adaptive.real_life_share): prepare, choosing the best version in train, and the main result of compare use full real-life effects; label scans get them with a
+chance of 60%, like the training examples of the reconstruction AI. Until 2026-12-28 everything ran with "normal" conditions by an unnoticed default, so now every Bench must be told.
+
 It only accepts plates that the reconstruction AI never saw, by name and by defect places.
 
 Speed: for one map with one more recording, the past recordings stay as they are. So every recording is read once, its share of the maps is kept, and thousands of
@@ -76,12 +79,13 @@ class Link:
 
 class Bench:
     """Recordings of some plates (one noise version). healthy False: these scans have no healthy recordings. places: PZT positions measured by hand on the new and the healthy plate, each
-    [plates, 8, 2] mm or None."""
+    [plates, 8, 2] mm or None. case: the conditions, one for all plates or one per plate; there is no default on purpose."""
 
-    def __init__(self, link, pool, plates, draw=0, healthy=True, case='normal', places=None):
-        self.places = places
+    def __init__(self, link, pool, plates, *, case, draw=0, healthy=True, places=None):
+        self.places = places; plates = list(plates); self.cases = [case]*len(plates) if isinstance(case, str) else list(case)
+        if len(self.cases) != len(plates): raise ValueError('one condition per plate is needed')
         fx = Effects(link.settings, pool.unit); check = Check(link.settings['bad_readings'], pool.usual_rms); healthy = healthy and link.prep.mode != 'none'; self.link = link; self.healthy = healthy; self.ids = [pool.ids[i] for i in plates]; self.defects = [pool.defects[i] for i in plates]; R = []
-        for i in plates: raw, base, have, x, *_ = fixed_scan(pool, i, fx, case, draw); g, ph = fx.assumed(link.prep, pool.group[i:i+1], pool.phase[i:i+1], x, None if healthy else torch.zeros(1, dtype=torch.bool, device=pool.d)); R.append((raw, base, have, g[0], ph[0], check(raw, base if healthy else None, torch.arange(280, device=pool.d))))
+        for i, case in zip(plates, self.cases): raw, base, have, x, *_ = fixed_scan(pool, i, fx, case, draw); g, ph = fx.assumed(link.prep, pool.group[i:i+1], pool.phase[i:i+1], x, None if healthy else torch.zeros(1, dtype=torch.bool, device=pool.d)); R.append((raw, base, have, g[0], ph[0], check(raw, base if healthy else None, torch.arange(280, device=pool.d))))
         self.raw, self.base, self.have, self.group, self.phase, self.reason = (torch.stack(v) for v in zip(*R))
 
 
@@ -167,7 +171,7 @@ class Setup:
     """Everything the steps share: dataset, link, plates and tables, all tied to one reconstruction AI."""
 
     def __init__(self, dataset, models, settings, folder, guard, results=None):
-        self.S = Store(dataset); self.link = Link(models, None); self.link.settings = settings; self.s = settings; self.c = settings['adaptive']; self.folder = Path(folder); self.g = guard; self.results = Path(results or RESULTS); self.tables = self.folder/'tables.json'
+        self.S = Store(dataset); self.link = Link(models, None); self.link.settings = settings; self.s = settings; self.c = settings['adaptive']; self.main = self.c['conditions']; self.folder = Path(folder); self.g = guard; self.results = Path(results or RESULTS); self.tables = self.folder/'tables.json'
 
     def pool(self, part, final=False):
         n = self.S.part(part, final)
@@ -187,6 +191,7 @@ class Setup:
     def load(self):
         t = read_json(self.tables)
         if t['reconstruction_ai'] != self.link.stamp: raise ValueError('these tables belong to another reconstruction AI: use a new folder')
+        if t.get('conditions', 'normal') != self.main: raise ValueError(f"these tables were chosen with other conditions ({t.get('conditions', 'normal')}, now {self.main}): use a new folder")
         self.link.level = torch.tensor(t['change_level'], device=self.link.d, dtype=torch.float32); return t, self.geometry(t['rule'], t['sensitivity'])
 
 
@@ -220,15 +225,15 @@ def prepare(u, tries=12, plates=TUNED_ON):
     """Rule and fixed list come from the adaptive training plates only (user, 2026-12-27; before, 40 and 20 of the 52 adaptive checking plates chose them, which made a weak opponent and mixed choosing with checking)."""
     if u.tables.exists(): u.load(); print('rule and fixed list exist already'); return
     A = u.pool('adaptive_training'); sens = u.sensitivity(A); lev = torch.zeros(5, device='cuda'); k = min(20, len(A))
-    b = Bench(u.link, A, range(k), 'level'); s = Scans(b, range(k)); rng = np.random.default_rng(0); s.good = [sorted(rng.permutation(np.flatnonzero(h))[:35].tolist()) for h in b.have.cpu().numpy()]; s.maps(); f = torch.tensor(FREQ, device='cuda'); lev = [float(s.seen[:, f == q, 0][s.seen[:, f == q, 0] > 0].mean()) for q in range(5)]
-    most = int(A.available.sum(1).max()); can = [i for i, d in enumerate(A.defects) if len(d) and int(A.available[i].sum()) == most]; idx = [can[j] for j in balanced([A.defects[i] for i in can], plates)]; bench = Bench(u.link, A, idx); full = list(range(len(idx))); print(f'rule and fixed list are chosen on {len(idx)} adaptive training plates', flush=True); rng = np.random.default_rng(seed_of('rule search')); T = [dict(u.c['rule'])]; base = u.c['rule']
+    b = Bench(u.link, A, range(k), case=u.main, draw='level'); s = Scans(b, range(k)); rng = np.random.default_rng(0); s.good = [sorted(rng.permutation(np.flatnonzero(h))[:35].tolist()) for h in b.have.cpu().numpy()]; s.maps(); f = torch.tensor(FREQ, device='cuda'); lev = [float(s.seen[:, f == q, 0][s.seen[:, f == q, 0] > 0].mean()) for q in range(5)]
+    most = int(A.available.sum(1).max()); can = [i for i, d in enumerate(A.defects) if len(d) and int(A.available[i].sum()) == most]; idx = [can[j] for j in balanced([A.defects[i] for i in can], plates)]; bench = Bench(u.link, A, idx, case=u.main); full = list(range(len(idx))); print(f'rule and fixed list are chosen on {len(idx)} adaptive training plates, conditions: {u.main}', flush=True); rng = np.random.default_rng(seed_of('rule search')); T = [dict(u.c['rule'])]; base = u.c['rule']
     while len(T) < tries: T.append(dict(look_mm=float(rng.choice([40, 100, 150, 250])), focus=float(rng.choice([1, 2, 4, 6])), novelty=float(rng.choice([2, 4, 8, 16])), novelty_power=float(rng.choice([1, 2, 4, 6]))))
     rows = []; G = groups(SimpleNamespace(available=bench.have), range(len(idx)))
     for t in T: geo = u.geometry(t, sens); rows.append(dict(t, score=mean_score([r for q in G for r in run(bench, q, Rule(geo), u.c['measurements'], guard=u.g)]))); print(rows[-1], flush=True)
     best = max(rows, key=lambda r: r['score']); ok = bench.have[full].all(0).cpu().numpy(); s = Scans(bench, full); truth = [SmoothTruth(CFG, bench.defects[i], 'cuda') for i in full]; chosen = []
     for _ in range(min(u.c['measurements'], len(set(OPT.und[ok].tolist())))):                             # greedy: always the recording that helps the average plate most
         can = ok.copy(); can[chosen] = False; can[OPT.reverse[chosen] if chosen else []] = False; o = np.flatnonzero(can); o = o[~np.isin(OPT.reverse[o], o) | (OPT.tx[o] < OPT.rx[o])]; gain = torch.stack([s.what_if(i, o, t)[0] for i, t in enumerate(truth)]).mean(0); chosen.append(int(o[int(gain.argmax())])); s.acquire([chosen[-1]]*len(full)); u.g.check()
-    save_json(u.tables, dict(reconstruction_ai=u.link.stamp, rule={k: best[k] for k in base}, tried=rows, fixed_list=chosen, fixed_list_names=[OPT.name(o) for o in chosen], sensitivity=sens, change_level=lev, chosen_on='adaptive training plates', plates=bench.ids, holes=[d.tolist() for d in bench.defects], made=now())); save_json(u.results/f'{u.folder.name}_tables.json', read_json(u.tables))
+    save_json(u.tables, dict(reconstruction_ai=u.link.stamp, rule={k: best[k] for k in base}, tried=rows, fixed_list=chosen, fixed_list_names=[OPT.name(o) for o in chosen], sensitivity=sens, change_level=lev, chosen_on='adaptive training plates', conditions=u.main, plates=bench.ids, holes=[d.tolist() for d in bench.defects], made=now())); save_json(u.results/f'{u.folder.name}_tables.json', read_json(u.tables))
 
 
 def allowed(rng, have):
@@ -238,7 +243,7 @@ def allowed(rng, have):
 
 def labels(u, limit=None):
     """limit: only so many files of each behaviour, all in the first pass (speed test; they count later). -> also the seconds of every behaviour"""
-    t, geo = u.load(); c = u.c; P = u.pool('adaptive_training'); inputs = Sel.Inputs(geo); folder = u.folder/'labels'; folder.mkdir(parents=True, exist_ok=True); stamp = digest(u.link.stamp, t['rule'], t['fixed_list'], c['noise_versions'], c['hidden_healthy_scan'], c['measurements'], P.ids); f = folder/'made_with.json'
+    t, geo = u.load(); c = u.c; P = u.pool('adaptive_training'); inputs = Sel.Inputs(geo); folder = u.folder/'labels'; folder.mkdir(parents=True, exist_ok=True); stamp = digest(u.link.stamp, t['rule'], t['fixed_list'], c['noise_versions'], c['hidden_healthy_scan'], c['measurements'], P.ids, c['real_life_share']); f = folder/'made_with.json'
     if f.exists() and read_json(f)['stamp'] != stamp: raise SystemExit('labels in this folder were made with something else: use a new folder')
     save_json(f, dict(stamp=stamp, plates=P.ids)); each = {}; make = dict(random=lambda: Random(OPT, True), rule=lambda: Rule(geo), fixed=lambda: FixedList(OPT, [[o] for o in t['fixed_list']])); done = tested = 0; t0 = time.time()
     for r in range(c['passes']):
@@ -248,15 +253,15 @@ def labels(u, limit=None):
                 f = folder/f'{r}-{h}-{j:03d}.pt'
                 if f.exists(): continue
                 if limit and new >= limit: break
-                rng = np.random.default_rng(seed_of('labels', r, h, j)); b = len(q); healthy = rng.random() >= c['hidden_healthy_scan']; bench = Bench(u.link, P, q, f"labels, noise version {(r*3+h) % c['noise_versions']}", healthy); av = np.stack([allowed(rng, x) for x in bench.have.cpu().numpy()]); s = Scans(bench, range(b), av); truth = [SmoothTruth(CFG, d, 'cuda') for d in bench.defects]; pol = make[name](); most = min(c['measurements'], int(av.sum(1).min())//2); points = sorted({int(rng.integers(a, min(z, most))) for a, z in ((0, 2), (2, 6), (6, 13), (13, 30)) if a < most}) or [0]; parts = []
+                rng = np.random.default_rng(seed_of('labels', r, h, j)); b = len(q); healthy = rng.random() >= c['hidden_healthy_scan']; real = np.random.default_rng(seed_of('labels, real-life effects', r, h, j)).random(b) < c['real_life_share']; bench = Bench(u.link, P, q, case=['real life' if v else 'normal' for v in real], draw=f"labels, noise version {(r*3+h) % c['noise_versions']}", healthy=healthy); av = np.stack([allowed(rng, x) for x in bench.have.cpu().numpy()]); s = Scans(bench, range(b), av); truth = [SmoothTruth(CFG, d, 'cuda') for d in bench.defects]; pol = make[name](); most = min(c['measurements'], int(av.sum(1).min())//2); points = sorted({int(rng.integers(a, min(z, most))) for a, z in ((0, 2), (2, 6), (6, 13), (13, 30)) if a < most}) or [0]; parts = []
                 if hasattr(pol, 'reset'): pol.repeats = [seed_of(r, h, j) % 10**6]*b; pol.reset([SimpleNamespace(id=i) for i in bench.ids], [0]*b)
                 for k in range(points[-1]+1):
                     if k in points:
                         v = s.view(); x = inputs(v); rule, rem = x['rule'].cpu().numpy(), v.remaining.cpu().numpy(); gain = torch.zeros(b, 280); seen = torch.zeros(b, 280, dtype=torch.bool); base = []
                         for i in range(b): o = subset_for_real_models(rng, rem[i], rule[i], c['tested_random'], c['tested_promising']); d, n = s.what_if(i, o, truth[i]); gain[i, o] = d.float().cpu(); seen[i, o] = True; base.append(float(n)); u.g.check()
-                        parts.append(dict(image=x['image'].half().cpu(), facts=x['facts'].cpu(), globals=x['globals'].cpu(), ok=x['ok'].cpu(), tested=seen, gain=gain, base=torch.tensor(base), summary=Sel.summary(x).cpu(), count=torch.full((b,), k)))
+                        parts.append(dict(image=x['image'].half().cpu(), facts=x['facts'].cpu(), globals=x['globals'].cpu(), ok=x['ok'].cpu(), tested=seen, gain=gain, base=torch.tensor(base), summary=Sel.summary(x).cpu(), count=torch.full((b,), k), real_life=torch.tensor(real)))
                     if k < points[-1]: s.acquire(pol(s.view(pol.needs_maps)))
-                save_torch(f, dict({k: torch.cat([p[k] for p in parts]) for k in parts[0]}, plate=bench.ids*len(points), behaviour=name, healthy=bool(healthy))); done += 1; new += 1; tested += int(sum(p['tested'].sum() for p in parts))
+                save_torch(f, dict({k: torch.cat([p[k] for p in parts]) for k in parts[0]}, plate=bench.ids*len(points), behaviour=name, version=(r*3+h) % c['noise_versions'], healthy=bool(healthy))); done += 1; new += 1; tested += int(sum(p['tested'].sum() for p in parts))
             each[name] = dict(files=new, seconds=round(time.time()-t1, 1))
         if limit: return dict(files=done, tested=tested, seconds=round(time.time()-t0, 1), each=each, files_per_pass={n: len(groups(P, range(len(P)))) for n in make})
         print('pass', r+1, 'of', c['passes'], 'done', round(time.time()-t0), 's', flush=True)
@@ -266,20 +271,20 @@ def labels(u, limit=None):
 def train(u, name='selector', seed=0, epochs=None):
     path = u.folder/f'{name}.pt'; live = path.with_suffix('.live.pt')
     if path.exists(): print(name, 'is trained already'); return
-    t, geo = u.load(); c = dict(NETWORK_TRAINING, **({'epochs': epochs} if epochs else {})); made = read_json(u.folder/'labels/made_with.json'); files = sorted((u.folder/'labels').glob('*.pt')); d = {}; plates = []; at = 0
+    t, geo = u.load(); c = dict(NETWORK_TRAINING, **({'epochs': epochs} if epochs else {})); made = read_json(u.folder/'labels/made_with.json'); files = sorted((u.folder/'labels').glob('*.pt')); d = {}; plates = []; hidden = []; at = 0
     if not files: raise SystemExit('no labels yet')
     sizes = [len(torch.load(f, weights_only=True, mmap=True)['count']) for f in files]
     for f, k in zip(files, sizes):                                    # filled in place, pictures straight on the GPU, so nothing is held twice
-        z = torch.load(f, weights_only=True); plates += z['plate']
+        z = torch.load(f, weights_only=True); plates += z['plate']; hidden += [not z['healthy']]*k
         for q, v in z.items():
             if torch.is_tensor(v): d.setdefault(q, torch.empty(sum(sizes), *v.shape[1:], dtype=v.dtype, device='cuda' if q == 'image' else 'cpu'))[at:at+k] = v
         at += k
     P = u.pool('adaptive_training'); same = set(plates) <= set(P.ids); del P
     if not same: raise ValueError('labels from plates outside the adaptive training part')
-    V = u.pool('adaptive_checking'); idx = [i for i, q in enumerate(V.defects) if len(q)]; bench = Bench(u.link, V, idx); G = groups(SimpleNamespace(available=bench.have), range(len(idx))); n = len(d['count']); ok = d['tested'] & d['ok']; sc = Sel.Scale.fit(d['count'], d['facts'][..., 0], d['gain'], ok); limits = Sel.training_limits(d['summary']); base, sd = sc.base(d['count'].numpy(), d['facts'][..., 0]); target = d['gain']/sd
+    V = u.pool('adaptive_checking'); idx = [i for i, q in enumerate(V.defects) if len(q)]; bench = Bench(u.link, V, idx, case=u.main, draw='choosing the best version'); G = groups(SimpleNamespace(available=bench.have), range(len(idx))); n = len(d['count']); ok = d['tested'] & d['ok']; sc = Sel.Scale.fit(d['count'], d['facts'][..., 0], d['gain'], ok); limits = Sel.training_limits(d['summary']); base, sd = sc.base(d['count'].numpy(), d['facts'][..., 0]); target = d['gain']/sd
     torch.manual_seed(seed_of('selector', seed)); net = Sel.Net(geo, dropout=c['dropout']).cuda(); opt = torch.optim.AdamW(net.parameters(), c['lr'], weight_decay=c['weight_decay']); steps = (n+c['batch']-1)//c['batch']; sched = torch.optim.lr_scheduler.OneCycleLR(opt, c['lr'], total_steps=c['epochs']*steps, pct_start=.1); sym = [(k, f, torch.tensor(np.argsort(p))) for k, f, p in symmetries(OPT)]; fixed = Sel.Inputs(geo).fixed; rng = np.random.default_rng(seed_of('selector batches', seed)); hist, best, bad, start = [], (-1, None), 0, 1
     def value(net): p = Sel.Selector(geo, [net.eval()], sc, limits); return float(np.mean([mean_score([r for q in G for r in run(bench, q, p, u.c['measurements'], m, guard=u.g)]) for m in ('all', 'P1P2')]))
-    stamp = digest(made['stamp'], c, seed)
+    stamp = digest(made['stamp'], c, seed, u.main)
     if live.exists():
         z = torch.load(live, map_location='cpu', weights_only=False)
         if z['stamp'] != stamp: raise SystemExit(f'{live} was made with other labels or settings: use a new name')
@@ -297,12 +302,12 @@ def train(u, name='selector', seed=0, epochs=None):
     tried = {}                                                        # how much should the learned correction count? 0 = only the rule
     for a in u.c['strengths']:
         w = {k: v*a if k.startswith('scorer.5.') else v for k, v in best[1].items()}; net.load_state_dict(w); tried[a] = value(net)
-    a = max(tried, key=tried.get); net.load_state_dict({k: v*a if k.startswith('scorer.5.') else v for k, v in best[1].items()}); meta = dict(name=name, seed=seed, strength=a, strengths_tried=tried, sample_points=n, training_plates=sorted(set(plates)), selection_plates=V.ids, early_stopping_plates=V.ids, reconstruction_ai=u.link.stamp, tables=digest(t['rule'], t['sensitivity']), made=now()); Sel.save(path, [net], sc, limits, meta); save_json(u.results/f'{u.folder.name}_{name}.json', dict(meta, history=hist)); live.unlink(missing_ok=True)
+    a = max(tried, key=tried.get); net.load_state_dict({k: v*a if k.startswith('scorer.5.') else v for k, v in best[1].items()}); meta = dict(name=name, seed=seed, strength=a, strengths_tried=tried, sample_points=n, training_plates=sorted(set(plates)), selection_plates=V.ids, early_stopping_plates=V.ids, chosen_with_conditions=u.main, share_of_sample_points_with_real_life_effects=float(d['real_life'].float().mean()), share_of_sample_points_without_a_healthy_scan=float(np.mean(hidden)), reconstruction_ai=u.link.stamp, tables=digest(t['rule'], t['sensitivity']), made=now()); Sel.save(path, [net], sc, limits, meta); save_json(u.results/f'{u.folder.name}_{name}.json', dict(meta, history=hist)); live.unlink(missing_ok=True)
 
 
 def speed(u, files=8, scans=20):
     """Seconds of labels (a few files of every behaviour), of one scan, and of one training step. Opens only adaptive training plates and shows no scores, so nothing can be chosen with it."""
-    t, geo = u.load(); r = labels(u, files); P = u.pool('adaptive_training'); idx = [i for i, d in enumerate(P.defects) if len(d)][:scans]; bench = Bench(u.link, P, idx); G = groups(SimpleNamespace(available=bench.have), range(len(idx))); scan = {}
+    t, geo = u.load(); r = labels(u, files); P = u.pool('adaptive_training'); idx = [i for i, d in enumerate(P.defects) if len(d)][:scans]; bench = Bench(u.link, P, idx, case=u.main); G = groups(SimpleNamespace(available=bench.have), range(len(idx))); scan = {}
     sc = Sel.Scale([[0., 0., 1., 1.], [4., 0., 1., 1.]]); net = Sel.Net(geo).cuda(); policy = Sel.Selector(geo, [net], sc, None, fallback=False)
     for mode in ('all', 'P1P2'): t0 = time.time(); [run(bench, q, policy, u.c['measurements'], mode, guard=u.g) for q in G]; scan[mode] = (time.time()-t0)/len(idx)
     F = sorted((u.folder/'labels').glob('*.pt')); z = [torch.load(f, weights_only=True) for f in F]; n = sum(len(q['count']) for q in z); d = {k: torch.cat([q[k] for q in z]) for k in ('image', 'facts', 'globals', 'gain', 'tested', 'ok')}; c = NETWORK_TRAINING; opt = torch.optim.AdamW(net.parameters(), c['lr']); fixed = Sel.Inputs(geo).fixed; net.train(); m = 60; rng = np.random.default_rng(0)
@@ -321,23 +326,38 @@ def policies(u, name='selector'):
     return m
 
 
-def compare(u, part, name='selector', repeats=5, final=False, modes=('all', 'P1P2'), limit=None):
-    """All methods on the same plates and recordings; main result: average score over the scan, adaptive AI minus fixed list, paired. `benchmarks`: the fixed rules of benchmarks.py.
-    The scans themselves are saved first (RESULTS/<part>_scans.json), for the graphs (graphs.py)."""
-    P = u.pool(part, final); idx = [i for i, d in enumerate(P.defects) if len(d)][:limit]; bench = Bench(u.link, P, idx); G = groups(SimpleNamespace(available=bench.have), range(len(idx))); out = {}; scans = dict(plates_are=f"{part.replace('_', ' ')} plates, {'simulated' if u.S.info['label'].startswith('PHYSICS') else u.S.info['label']}", kind=u.S.info['label'], senders={}); file = u.results/f'{part}_scans.json'
-    for mode in modes:
-        R = {m: [r for k in range(repeats if m == 'random' else 1) for q in G for r in run(bench, q, p, u.c['measurements'], mode, k, u.g, m)] for m, p in policies(u, name).items()}; one = lambda rows: {i: np.mean([np.mean(r['score']) for r in rows if r['plate'] == i]) for i in {r['plate'] for r in rows}}; at = lambda rows, k: float(np.mean([r['score'][min(k, len(r['score']))-1] for r in rows])); out[mode] = {m: dict(average=mean_score(r), after={k: at(r, k) for k in (5, 10, 20, 30)}) for m, r in R.items()}
-        scans['senders'][mode] = [dict({k: v for k, v in q.items() if k not in ('warnings', 'recordings')}, recordings=[int(o) for o in q['recordings']]) for r in R.values() for q in r]; save_json(file, scans); out[mode]['benchmarks'] = benchmarks.report(scans['senders'][mode]); benchmarks.show(out[mode]['benchmarks'], f'{part}, senders: {mode}')
-        if 'adaptive AI' in R: a, b = one(R['adaptive AI']), one(R['fixed list']); out[mode]['adaptive AI minus fixed list'] = interval(np.array([a[i]-b[i] for i in sorted(a)]))
-        shapes, within = u.S.new_shapes(); new = {bench.ids[i] for i in range(len(idx)) if any(is_new(d, shapes, within) for d in bench.defects[i])}
-        if new: out[mode]['known_and_new_shapes'] = {name: dict(plates=sum(q in new for q in bench.ids) if want else sum(q not in new for q in bench.ids), **{m: mean_score(q) for m, r in R.items() if (q := [v for v in r if (v['plate'] in new) == want])}) for name, want in (('known shapes only', False), ('with a new shape', True))}
-        out[mode]['holes'] = {m: holes([dict(r, case='normal') for r in R[m]], u.link.settings['trial']) for m in R}
-        for case in position_checks(u.link.settings) if mode == modes[0] else ():          # the same scans without position errors and with larger ones; only a check
-            b = Bench(u.link, P, idx, case=case)
-            for m, p in policies(u, name).items():
-                if m in ('adaptive AI', 'fixed list'): out[mode]['holes'][m] += holes([dict(r, case=case) for q in G for r in run(b, q, p, u.c['measurements'], mode, 0, u.g, m)], u.link.settings['trial'])
-        out[mode]['warnings'] = sorted({w for r in R.values() for q in r for w in q['warnings']})[:20]
+def name_of(seed): return 'selector' if seed == 0 else f'selector_seed_{seed}'
+
+
+def compare(u, part, draws=None, final=False, modes=('all', 'P1P2'), limit=None, seeds=()):
+    """All methods on the same plates, recordings and random draws (settings: adaptive.draws); the draws are averaged inside each plate first. Main result: the conditions of the settings (real life), adaptive AI
+    (seed 0) minus fixed list, paired. `benchmarks`: the fixed rules of benchmarks.py. senders: the main conditions; other_conditions: the same for the others. seeds: further trainings of the adaptive AI, only
+    to show how much is luck. Random takes a new order in every draw. Glue and position errors of checking and test plates were fixed once and are the same in all draws.
+    The scans themselves are saved first (<part>_scans.json, other conditions: <part>_normal_scans.json), for the graphs (graphs.py)."""
+    P = u.pool(part, final); idx = [i for i, d in enumerate(P.defects) if len(d)][:limit]; draws = draws or u.c['draws']; both = (u.main, *(c for c in ('real life', 'normal') if c != u.main)); checks = position_checks(u.link.settings); M = policies(u, name_of(0)); more = {k: policies(u, name_of(k)).get('adaptive AI') for k in seeds}
+    if missing := [k for k, p in more.items() if p is None]: raise SystemExit(f'seed {missing} is not trained yet')
+    R = {(c, m): {} for c in both for m in modes}; extra = {(c, m): {k: [] for k in seeds} for c in both for m in modes}; look = {}
+    for d in range(draws):
+        for case in (*both, *checks):                                 # checks: normal conditions without position errors and with larger ones
+            bench = Bench(u.link, P, idx, case=case, draw=d); G = groups(SimpleNamespace(available=bench.have), range(len(idx))); go = lambda p, mode, m: [dict(r, case=case) for q in G for r in run(bench, q, p, u.c['measurements'], mode, d, u.g, m)]
+            if case in checks: [look.setdefault(m, []).extend(go(M[m], modes[0], m)) for m in ('adaptive AI', 'fixed list') if m in M]; continue
+            for mode in modes: [R[case, mode].setdefault(m, []).extend(go(p, mode, m)) for m, p in M.items()]; [extra[case, mode][k].extend(go(p, mode, 'adaptive AI')) for k, p in more.items()]
+        print(f'random draw {d+1} of {draws} done', flush=True)
+    small = lambda rows: [dict({k: v for k, v in q.items() if k not in ('warnings', 'recordings')}, recordings=[int(o) for o in q['recordings']]) for q in rows]; shapes, within = u.S.new_shapes(); ids = [P.ids[i] for i in idx]; new = {P.ids[i] for i in idx if any(is_new(d, shapes, within) for d in P.defects[i])}; S = {}; done = {}
+    for case in both:
+        tag = part if case == u.main else f"{part}_{case.replace(' ', '_')}"; kind = u.S.info['label']; what = {'real life': 'real-life effects', 'normal': 'normal conditions'}[case]
+        S[tag] = dict(plates_are=f"{part.replace('_', ' ')} plates, {'simulated' if kind.startswith('PHYSICS') else kind}, {what}", kind=kind, conditions=case, draws=draws, senders={m: small([r for v in R[case, m].values() for r in v]) for m in modes}, seeds={m: {str(k): small(v) for k, v in extra[case, m].items()} for m in modes}); save_json(u.results/f'{tag}_scans.json', S[tag])
+    for case, tag in zip(both, S):
+        out = done[case] = {}
+        for mode in modes:
+            Q = R[case, mode]; one = lambda rows: {i: np.mean([np.mean(r['score']) for r in rows if r['plate'] == i]) for i in {r['plate'] for r in rows}}; at = lambda rows, k: float(np.mean([r['score'][min(k, len(r['score']))-1] for r in rows])); o = out[mode] = {m: dict(average=mean_score(r), after={k: at(r, k) for k in (5, 10, 20, 30)}) for m, r in Q.items()}
+            o['benchmarks'] = benchmarks.report(S[tag]['senders'][mode]); benchmarks.show(o['benchmarks'], f'{part}, conditions: {case}, senders: {mode}')
+            if 'adaptive AI' in Q: a, b = one(Q['adaptive AI']), one(Q['fixed list']); o['adaptive AI minus fixed list'] = interval(np.array([a[i]-b[i] for i in sorted(a)]))
+            if new: o['known_and_new_shapes'] = {name: dict(plates=sum((i in new) == want for i in ids), **{m: mean_score(q) for m, r in Q.items() if (q := [v for v in r if (v['plate'] in new) == want])}) for name, want in (('known shapes only', False), ('with a new shape', True))}
+            o['holes'] = {m: holes(r+(look.get(m, []) if case == 'normal' and mode == modes[0] else []), u.link.settings['trial']) for m, r in Q.items()}; o['warnings'] = sorted({w for r in Q.values() for q in r for w in q['warnings']})[:20]
+            if seeds: o['seeds'] = {str(k): benchmarks.report([q for q in S[tag]['senders'][mode] if q['method'] != 'adaptive AI']+S[tag]['seeds'][mode][str(k)]) for k in seeds}
     from .graphs import make
-    try: print('graphs:', make(scans, u.results/f'{part}_graphs'))
-    except Exception as e: print(f'the graphs failed ({type(e).__name__}: {e}); the results are safe. Again: python -B -m reconstruction_ai.large.graphs {file} FOLDER')
-    return dict(part=part, plates=len(idx), kind=u.S.info['label'], senders=out, made=now())
+    for tag, z in S.items():
+        try: print('graphs:', make(z, u.results/f'{tag}_graphs'))
+        except Exception as e: print(f'the graphs failed ({type(e).__name__}: {e}); the results are safe. Again: python -B -m reconstruction_ai.large.graphs {u.results}/{tag}_scans.json FOLDER')
+    return dict(part=part, plates=len(idx), kind=u.S.info['label'], conditions=u.main, draws=draws, senders=done[u.main], other_conditions={c: done[c] for c in both[1:]}, made=now())

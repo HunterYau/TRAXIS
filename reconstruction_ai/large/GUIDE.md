@@ -36,7 +36,7 @@ $data = "E:\TRAXIS Project Outputs\two-ai-rehearsal\large\plates"
 | 7 | `adaptive $data prepare` | Tunes the simple uncertainty rule and chooses the fixed list, both on 102 balanced adaptive **training** plates. |
 | 7b | `adaptive $data speed` | Optional: times a small part of `labels`, one scan and one training step, on adaptive training plates only. |
 | 8 | `adaptive $data labels` | Tests on the adaptive training plates how much each next measurement would help. |
-| 9 | `adaptive $data train`, then `adaptive $data compare` | Trains the adaptive AI and compares it with random, the fixed list and the rule on the checking plates. |
+| 9 | `adaptive $data train` (also with `--seed 1` and `--seed 2`), then `adaptive $data compare` | Trains the adaptive AI and compares it with random, the fixed list and the rule on the checking plates. |
 | 10 | `final-test $data` | Both AIs on the final test plates. **Works only once.** |
 
 **Expected GPU time** on this computer, when nothing else uses the GPU:
@@ -174,6 +174,13 @@ All of this is applied to the recordings before lining up and subtracting. Hidde
 - Both are chosen on 102 adaptive training plates: 68 with one hole and 34 with two, every hole size equally often in each group, places all over the plate. Before, 40 and 20 of the 52 checking plates chose them. That made a weak opponent and mixed choosing with checking.
 - `prepare`, `speed` and `labels` never open the checking plates. `train` still uses them to decide when to stop and how strong the correction is, so the result of `compare` on them is not the final verdict.
 - `compare` also reports an interval for every method, and the adaptive AI minus the uncertainty rule: what the training adds. Neither changes the verdict.
+
+**Conditions of the adaptive AI** (changed on 2026-12-28, after seeing the first results; reason: `rehearsal/REPORT.md`, Later work 16)
+- `prepare`, choosing the best version in `train`, and the main result of `compare` and `final-test` use **full real-life effects** (`adaptive.conditions`). "Normal" has most of them at a quarter of their size; `compare` shows it too.
+- Practice scans in `labels` get full effects with a chance of 60%, and 15% of the label files have no healthy scan, as for the reconstruction AI. A plate gets new random differences every time (24 versions for 8 passes x 3 behaviours).
+- `compare` uses 5 random draws per plate, the same for all methods, averaged inside each plate first. Glue and position errors of a checking or test plate were fixed once and don't change between draws.
+- `train --seed 1` and `--seed 2` only show how much is luck. Seed 0 is always the main result.
+- The first round (normal conditions) is in `$data-work/adaptive` and directly in `RESULTS`; the second in `adaptive_real_life` in both places. No program part has default conditions any more.
 
 **Simulated copies of real plates:** `real-plates $data --plates FOLDER --parts FOLDER` (`real_plates.py`). They get a dataset folder of their own (`$data-real`) that can never be split, so they can't reach any training or choice.
 
