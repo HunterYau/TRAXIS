@@ -1193,3 +1193,24 @@ Decided by the user on 2026-12-27, before any adaptive result.
 - The physics-simulated plates can't show whether depth can be measured, because all their defects are 2 mm deep.
 - The adaptive AI's gain was measured with one adaptive AI, one set of reconstruction models and one artificial world.
 - Three unseen plates are too few for any general statement.
+
+## Later work 15: the adaptive AI, trained and compared (2026-12-28)
+
+**These 52 checking plates also helped to choose the adaptive AI (when to stop training, strength of its correction). This is not the final verdict.** The final test was not opened, and the reconstruction AI was not changed.
+
+- **Data:** 483 new plates (500 made, 17 refused by the 0.5% early-signal limit), all in adaptive training. Nothing else in the split changed.
+- **Fixed list and uncertainty rule:** chosen on 102 adaptive training plates. **Labels:** 8 passes. **Training:** 56 epochs, strength 1.
+- **GPU hours:** 1.01 of 5.5 for prepare to compare, 8.38 of 14 in total.
+
+| 52 plates, 30 recordings | Random | Fixed list | Uncertainty rule | Adaptive AI |
+|---|---|---|---|---|
+| All senders: average score | 0.718 | 0.802 | 0.774 | 0.817 |
+| Recordings for goal 1 / goal 2 | 12 / 18 | 6 / 17 | 8 / 11 | 6 / 10 |
+| Only P1 and P2 send: average score | 0.753 | 0.793 | 0.770 | 0.819 |
+| Recordings for goal 1 / goal 2 | 9 / 14 | 6 / 11 | 10 / 12 | 6 / 8 |
+
+- **Against the fixed list:** +0.015 (-0.001 to 0.030) with all senders, "no proven benefit"; +0.026 (0.005 to 0.049) with P1 and P2, "small gain".
+- **Against the uncertainty rule:** +0.043 (0.023 to 0.064) and +0.049 (0.034 to 0.064).
+- **Simulated copies of the real plates** (500 draws each, real-life effects, all senders): with 70 recordings every hole was found in at least 99.2% of the draws. False holes per 100 scans: P06 8.8, P05 1.6, the others 0. **Rule for P03:** found in 100%, 0 false holes, so 0.75 mm deep.
+- **Not fully independent:** the nearest reconstruction training hole (mirrored and rotated places count) is 2.5 mm from a hole of P06, 3.54 mm from P02 and P04, 5.59 mm from P03 and P03b, 7.91 mm from P05.
+- **A night was lost:** the backup script waited for tmux session `adaptive`, but tmux also accepted `adaptive_ai`, so two jobs waited for each other. Names in scripts now start with `=`, and the plan waits for no other session.
