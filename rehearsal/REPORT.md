@@ -1196,6 +1196,8 @@ Decided by the user on 2026-12-27, before any adaptive result.
 
 ## Later work 15: the adaptive AI, trained and compared (2026-12-28)
 
+**NORMAL CONDITIONS.** Everything about the adaptive AI in this section was chosen, trained and compared with most real-life effects at a quarter of their full size. See Later work 16.
+
 **These 52 checking plates also helped to choose the adaptive AI (when to stop training, strength of its correction). This is not the final verdict.** The final test was not opened, and the reconstruction AI was not changed.
 
 - **Data:** 483 new plates (500 made, 17 refused by the 0.5% early-signal limit), all in adaptive training. Nothing else in the split changed.
@@ -1214,3 +1216,28 @@ Decided by the user on 2026-12-27, before any adaptive result.
 - **Simulated copies of the real plates** (500 draws each, real-life effects, all senders): with 70 recordings every hole was found in at least 99.2% of the draws. False holes per 100 scans: P06 8.8, P05 1.6, the others 0. **Rule for P03:** found in 100%, 0 false holes, so 0.75 mm deep.
 - **Not fully independent:** the nearest reconstruction training hole (mirrored and rotated places count) is 2.5 mm from a hole of P06, 3.54 mm from P02 and P04, 5.59 mm from P03 and P03b, 7.91 mm from P05.
 - **A night was lost:** the backup script waited for tmux session `adaptive`, but tmux also accepted `adaptive_ai`, so two jobs waited for each other. Names in scripts now start with `=`, and the plan waits for no other session.
+
+## Later work 16: plan for the adaptive AI with full real-life effects (2026-12-28)
+
+**This plan was changed after seeing the first results** (Later work 15), at the user's request. It was committed before any code or result of the new round.
+
+**Why.** `Bench` in `adaptive.py` used `case='normal'` by default, in 6383ff2 and also in the version that ran (ed089a5). So `prepare`, `labels`, `train` and `compare` had the effects of group C at 0.25 of their full size and no rounding by the scope. Glue, position errors, temperature and trigger were at full size. The reconstruction AI was trained with 60% full effects, and real plates have them. It was an oversight, not a choice.
+- **Checked:** the saved scans come back with `case='normal'` (52 of 52 plates with the same recordings; typical score difference 0.00001).
+- **Random finds 82% with 10 recordings here, but 74% in the 105-plate test.** About 4 points come from the plates: 51% of the holes there are on two-hole plates, here 37.5%. With that mix, random here would find 78%; the 105-plate test found 77% in normal conditions. The other 4 points are the real-life effects: 74%.
+
+**What changes**
+1. All results of the first round stay where they are, as "normal conditions". The new round has its own folders, `adaptive_real_life`.
+2. Fixed list, uncertainty rule, choosing the best version (when to stop, strength) and the main comparison: full real-life effects.
+3. Training examples: every scan has full effects with a chance of 60%, otherwise normal ones, as for the reconstruction AI.
+4. **Add-on of the user, also before any new result:** 24 noise versions instead of 4, so a training plate gets new random differences (noise, glue, position errors, real-life effects) in each of the 8 passes x 3 behaviours. Healthy scan hidden in 15% of the label files instead of 10%, as for the reconstruction AI.
+5. Comparison on the 52 checking plates with 5 random draws per plate, the same draws for all methods, averaged inside each plate first. **Main result: real-life effects, all senders.** Normal conditions are shown too.
+6. Three seeds on the same examples. **Seed 0 is the main result, fixed now.** Seeds 1 and 2 only show how much is luck.
+7. The final test will use the same conditions, 5 draws and seed 0. It is not run.
+8. No default conditions any more: every call must name them. A search for other places with the wrong default, and tests for all of this.
+
+**What stays the same:** benchmarks and verdict rules, the 102 plates for the choice, 8 passes, network and its settings, turned and mirrored plates, varying senders, no missing PZTs and no broken recordings, the split and the reconstruction AI.
+
+**Details decided by Claude, also before any result**
+- The best version is chosen with a draw of its own, not with one of the 5 draws of the comparison. The plates are still the same 52, so this is **not the final verdict**.
+- Glue thickness and position errors of a checking plate were fixed once and don't change between the 5 draws. Everything else does.
+- **Limit:** 2.5 GPU hours for everything in this round, 14 in total. If it doesn't fit, it stops.
