@@ -1139,6 +1139,16 @@ The missed limits of Later work 10 stay as failed, and `other_plate.position` st
 - X is what the trial chooses, without C. X and X+C are each trained with seeds 0 and 1: 6,000 steps, the trial's own plates. A finished training of the trial is used again if its settings and plates are identical.
 - **C is kept, because real plates have these effects, unless** the average score with real-life effects is lower with C by more than the larger seed difference, **or** the average score on normal plates is at least 0.02 lower with C and lower with both seeds.
 
+## Later work 13: benchmarks and graphs for the adaptive AI, fixed before any result
+
+Rules of the user, 2026-12-27. At this time no adaptive AI had been trained on these plates, and no result on the adaptive checking plates or the final test existed. The rules stand in `reconstruction_ai/large/benchmarks.py` and in `GUIDE.md`, and are the same for the checking plates and the final test. The existing main number is unchanged.
+
+Two details that the rules left open, also fixed now:
+- A scan ends after 30 recordings, so a goal that must hold 3 times in a row can be reached at recording 28 at the latest. If the fixed list needs "more than 30", the comparison counts it as 29, the least it can be.
+- If the adaptive AI itself needs "more than 30" recordings for goal 1, "at least 20% fewer" is not proven, so the verdict is "small gain" at most.
+
+`adaptive compare` and `final-test` now save every scan with its result after each recording, and draw the graphs by themselves. **Tested with made-up plates only**, on the processor, without the graphics card: these numbers say nothing about any AI.
+
 ## Changed files outside `rehearsal/`
 
 | File | Change | Allowed by |
@@ -1161,6 +1171,7 @@ The missed limits of Later work 10 stay as failed, and `other_plate.position` st
 | `reconstruction_ai/large/` | Exact PZT position errors (`positions.py`, `glue_tables/move.npz` made with the simulator's tool), new `calculated.py` (correction with calculated signals, positions off), extra checks and hole groups in the reports | Later work 10 |
 | `reconstruction_ai/large/` | New `compare_position.py` with its test; `speed.py` measures both position settings | Later work 11 |
 | `reconstruction_ai/large/` | `trial.py` line 89 repaired; new `group_c.py` (command `compare-c`) with its test | Later work 12 |
+| `reconstruction_ai/large/` | New `benchmarks.py` and `graphs.py` with their test; `adaptive.py` saves the result after every recording | Later work 13 |
 
 `adaptive_ai/` was not changed. The simulator's worktree was only read.
 

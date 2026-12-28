@@ -33,6 +33,7 @@ from adaptive_ai.setup import symmetries
 from adaptive_ai.train import TRAIN as NETWORK_TRAINING, loss_fn
 
 from .bad import Check, REASONS
+from . import benchmarks
 from .core import CFG, FREQ, OPT, RESULTS, THICK, digest, now, read_json, save_json, save_torch, seed_of
 from .examples import Effects, fixed_scan, position_checks
 from .fit import load_model
@@ -142,13 +143,13 @@ def run(bench, plates, policy, steps, mode='all', repeat=0, guard=None, name='')
     ok = np.stack([senders_for(mode, bench.have[p].cpu().numpy()) for p in plates]); s = Scans(bench, plates, ok); steps = min(steps, int(ok.sum(1).min())); J = [Judge(bench.defects[p]) for p in plates]; who = [SimpleNamespace(id=bench.ids[p], defects=bench.defects[p]) for p in plates]
     if hasattr(policy, 'repeats'): policy.repeats = [repeat]*len(plates)
     if hasattr(policy, 'reset'): policy.reset(who, [0]*len(plates))
-    out = [[] for _ in plates]; end = [None]*len(plates)
+    out = [[] for _ in plates]; end = [None]*len(plates); after = [[] for _ in plates]          # after: what the benchmarks need, after every measurement
     for _ in range(steps):
         try: s.acquire(policy(s.view(policy.needs_maps)))
         except LookupError: break                                     # one plate has no recording left; later steps stay empty
-        m = {k: v.float().cpu() for k, v in s.maps().items()}; end = [j(m, i) for i, j in enumerate(J)]; [out[i].append(q['score']) for i, q in enumerate(end)]
+        m = {k: v.float().cpu() for k, v in s.maps().items()}; end = [j(m, i) for i, j in enumerate(J)]; [out[i].append(q['score']) for i, q in enumerate(end)]; [after[i].append(dict(each=q['each'], false=int(q['facts'][2]), met=q['met'])) for i, q in enumerate(end)]
         if guard: guard.check()
-    return [dict(plate=bench.ids[p], method=name, senders=mode, repeat=repeat, damaged=bool(len(bench.defects[p])), score=out[i], recordings=s.history[i], warnings=s.warnings[i], defects=np.asarray(bench.defects[p]).tolist(), each=end[i]['each'] if end[i] else [None]*len(bench.defects[p]), facts=end[i]['facts'] if end[i] else [0]*6, count=len(out[i]), warned=bool(s.warnings[i])) for i, p in enumerate(plates)]
+    return [dict(plate=bench.ids[p], method=name, senders=mode, repeat=repeat, damaged=bool(len(bench.defects[p])), score=out[i], recordings=s.history[i], warnings=s.warnings[i], defects=np.asarray(bench.defects[p]).tolist(), each=end[i]['each'] if end[i] else [None]*len(bench.defects[p]), facts=end[i]['facts'] if end[i] else [0]*6, count=len(out[i]), warned=bool(s.warnings[i]), steps=after[i]) for i, p in enumerate(plates)]
 
 
 def groups(pool, plates, size=10):
@@ -278,10 +279,12 @@ def policies(u, name='selector'):
 
 
 def compare(u, part, name='selector', repeats=5, final=False, modes=('all', 'P1P2'), limit=None):
-    """All methods on the same plates and recordings; main result: average score over the scan, adaptive AI minus fixed list, paired."""
-    P = u.pool(part, final); idx = [i for i, d in enumerate(P.defects) if len(d)][:limit]; bench = Bench(u.link, P, idx); G = groups(SimpleNamespace(available=bench.have), range(len(idx))); out = {}
+    """All methods on the same plates and recordings; main result: average score over the scan, adaptive AI minus fixed list, paired. `benchmarks`: the fixed rules of benchmarks.py.
+    The scans themselves are saved first (RESULTS/<part>_scans.json), for the graphs (graphs.py)."""
+    P = u.pool(part, final); idx = [i for i, d in enumerate(P.defects) if len(d)][:limit]; bench = Bench(u.link, P, idx); G = groups(SimpleNamespace(available=bench.have), range(len(idx))); out = {}; scans = dict(plates_are=f"{part.replace('_', ' ')} plates, {'simulated' if u.S.info['label'].startswith('PHYSICS') else u.S.info['label']}", kind=u.S.info['label'], senders={}); file = u.results/f'{part}_scans.json'
     for mode in modes:
         R = {m: [r for k in range(repeats if m == 'random' else 1) for q in G for r in run(bench, q, p, u.c['measurements'], mode, k, u.g, m)] for m, p in policies(u, name).items()}; one = lambda rows: {i: np.mean([np.mean(r['score']) for r in rows if r['plate'] == i]) for i in {r['plate'] for r in rows}}; at = lambda rows, k: float(np.mean([r['score'][min(k, len(r['score']))-1] for r in rows])); out[mode] = {m: dict(average=mean_score(r), after={k: at(r, k) for k in (5, 10, 20, 30)}) for m, r in R.items()}
+        scans['senders'][mode] = [dict({k: v for k, v in q.items() if k not in ('warnings', 'recordings')}, recordings=[int(o) for o in q['recordings']]) for r in R.values() for q in r]; save_json(file, scans); out[mode]['benchmarks'] = benchmarks.report(scans['senders'][mode]); benchmarks.show(out[mode]['benchmarks'], f'{part}, senders: {mode}')
         if 'adaptive AI' in R: a, b = one(R['adaptive AI']), one(R['fixed list']); out[mode]['adaptive AI minus fixed list'] = interval(np.array([a[i]-b[i] for i in sorted(a)]))
         shapes, within = u.S.new_shapes(); new = {bench.ids[i] for i in range(len(idx)) if any(is_new(d, shapes, within) for d in bench.defects[i])}
         if new: out[mode]['known_and_new_shapes'] = {name: dict(plates=sum(q in new for q in bench.ids) if want else sum(q not in new for q in bench.ids), **{m: mean_score(q) for m, r in R.items() if (q := [v for v in r if (v['plate'] in new) == want])}) for name, want in (('known shapes only', False), ('with a new shape', True))}
@@ -291,4 +294,7 @@ def compare(u, part, name='selector', repeats=5, final=False, modes=('all', 'P1P
             for m, p in policies(u, name).items():
                 if m in ('adaptive AI', 'fixed list'): out[mode]['holes'][m] += holes([dict(r, case=case) for q in G for r in run(b, q, p, u.c['measurements'], mode, 0, u.g, m)], u.link.settings['trial'])
         out[mode]['warnings'] = sorted({w for r in R.values() for q in r for w in q['warnings']})[:20]
+    from .graphs import make
+    try: print('graphs:', make(scans, u.results/f'{part}_graphs'))
+    except Exception as e: print(f'the graphs failed ({type(e).__name__}: {e}); the results are safe. Again: python -B -m reconstruction_ai.large.graphs {file} FOLDER')
     return dict(part=part, plates=len(idx), kind=u.S.info['label'], senders=out, made=now())

@@ -159,6 +159,16 @@ All of this is applied to the recordings before lining up and subtracting. Hidde
 - The check never looks at how much a recording differs from the healthy one, because that is the defect.
 - Swapped wires, a loose contact or a wrong strength are not always found. Group D trains the AI for these.
 
+**Benchmarks of the adaptive AI** (`benchmarks.py`, rules fixed on 2026-12-27, before any adaptive training or result)
+- `adaptive compare` and `final-test` compare random, fixed list, uncertainty rule and adaptive AI on the same plates and use exactly the same rules.
+- **Main number:** average map score over the first 30 recordings, adaptive AI minus fixed list, plate by plate, with a 95% interval.
+- **Goal 1, holes found:** all holes found and no false hole. **Goal 2, good map:** goal 1, and every hole within 5 mm in position, 5 mm in width and 0.2 mm in depth.
+- A plate reaches a goal at the first recording from which it holds for 3 recordings in a row. A method's number is the recording at which 80% of the plates have reached goal 1, or 50% goal 2; otherwise "more than 30".
+- **Verdict against the fixed list, with all senders:** clear success (interval above 0 and at least 20% fewer recordings for goal 1), small gain (interval above 0, but less than 20% fewer), or no proven benefit.
+- A scan ends after 30 recordings, so 28 is the last recording at which "3 in a row" can be seen. If the fixed list needs "more than 30", the verdict counts it as 29, the least it can be. If the adaptive AI needs "more than 30", it can't be a clear success.
+- The original strict targets (3 mm, 10%, 0.2 mm, Dice 0.80) are reported too, and everything also for one hole, two holes, 20x0.75 and 0.75 mm deep.
+- **Graphs** (`graphs.py`): made automatically in `RESULTS/<part>_graphs`, as PNG and PDF, with one CSV. Again from the saved scans: `python -B -m reconstruction_ai.large.graphs RESULTS/<part>_scans.json FOLDER`.
+
 **The adaptive AI** accepts only plates that the reconstruction AI never saw, by name and by defect places. If you train the reconstruction AI again, use a new `--folder` and repeat steps 7-9.
 
 ## If something goes wrong
