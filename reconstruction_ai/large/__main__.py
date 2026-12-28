@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import sys
 
-from .core import Guard, Stop, frozen_file, load_settings, now, places, read_json, save_json
+from .core import RESULTS as core_results, Guard, Stop, frozen_file, load_settings, now, places, read_json, save_json
 
 
 def show(v): print(json.dumps(v, indent=1, default=str)[:6000])
@@ -26,7 +26,8 @@ def options():
     q = add('compare-c', 'after the trial: the settings it chose with and without group C, two seeds each, with a fixed rule; then freezes the choice. Prints the plan; trains only with --approved'); q.add_argument('--approved', action='store_true', help='only after the user agreed to the plan')
     q = add('compare-healthy', 'healthy scan of another plate, none, or of the same plate: prints a proposal; trains only with --approved'); q.add_argument('--approved', action='store_true', help='only after the user agreed to the proposal')
     q = add('train', 'the one long training of the reconstruction AI, with the frozen settings'); q.add_argument('--name', default='reconstruction'); q.add_argument('--stop-after', type=int, help='stop at this step on purpose (test)'); q.add_argument('--on', help='switch on exactly these groups instead of using the frozen settings, for example ABC (test)')
-    q = add('adaptive', 'the adaptive AI: prepare, labels, train, compare'); q.add_argument('step', choices=('prepare', 'labels', 'train', 'compare')); q.add_argument('--models', nargs='+', help='reconstruction models (default: FOLDER/reconstruction.pt)'); q.add_argument('--limit', type=int, help='stop after so many label files (test)'); q.add_argument('--epochs', type=int)
+    q = add('adaptive', 'the adaptive AI: prepare, speed (only measures time), labels, train, compare'); q.add_argument('step', choices=('prepare', 'speed', 'labels', 'train', 'compare')); q.add_argument('--models', nargs='+', help='reconstruction models (default: FOLDER/reconstruction.pt)'); q.add_argument('--limit', type=int, help='only so many label files of each behaviour (test)'); q.add_argument('--epochs', type=int)
+    q = add('real-plates', "tests the finished reconstruction AI on simulated copies of the user's real plates (never for training or choosing)"); q.add_argument('--plates', required=True); q.add_argument('--parts', required=True); q.add_argument('--healthy', nargs='+'); q.add_argument('--draws', type=int, default=500); q.add_argument('--models', nargs='+')
     q = add('final-test', 'both AIs once on the final test plates'); q.add_argument('--models', nargs='+'); return p
 
 
@@ -89,6 +90,9 @@ def go(a):
             need_always_on(s)
         else: s = switched(s, a.on.upper())
         with work(f'train {a.name}', s) as g: return print('finished model:', train(a.dataset, s, a.name, folder, g, limit_steps=a.stop_after, results=a.results))
+    if a.command == 'real-plates':
+        from .real_plates import test
+        with work('real plates') as g: return test(a.dataset, a.plates, a.healthy or [p for p in at['healthy'] if p.exists()][:1], a.parts, models[0], Path(a.results or core_results), g, a.draws)
     from . import adaptive as ad
     if not all(m.exists() for m in models): raise SystemExit(f'model missing: {models}; train the reconstruction AI first')
     with work(f'adaptive {getattr(a, "step", "final test")}') as g:
@@ -96,6 +100,7 @@ def go(a):
         used = load_model(models[0])[2]['settings']; used['adaptive'] = s['adaptive']; used['limits'] = s['limits']; u = ad.Setup(a.dataset, models, used, folder/'adaptive', g, a.results)
         if a.command == 'adaptive':
             if a.step == 'prepare': return ad.prepare(u)
+            if a.step == 'speed': r = ad.speed(u, a.limit or 8); save_json(u.results/'adaptive_speed.json', r); return show(r)
             if a.step == 'labels': return show(ad.labels(u, a.limit))
             if a.step == 'train': return ad.train(u, epochs=a.epochs)
             r = ad.compare(u, 'adaptive_checking'); save_json(u.results/'adaptive_checking.json', r); return show(r)

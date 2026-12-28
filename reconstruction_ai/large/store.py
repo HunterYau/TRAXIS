@@ -184,26 +184,28 @@ def need_unseen(S, folder, count):
     if none: raise SystemExit(f"{len(none)} of {count} plates with unseen sizes are not in the final test, for example {', '.join(none[:3])}: convert, check and split them first{more}")
 
 
-def split_labels(files):
+def split_labels(files, only=None):
     """Every plate file must say train, validation or test, and lie in the folder of its label if there are such folders. -> {file: label}"""
     none, wrong, out = [], [], {}
     for f in files:
         with np.load(f, allow_pickle=False) as z: v = out[f] = json.loads(str(z['meta'])).get('split')
-        if v not in labels.LABELS: none.append(f'{f.name} ({v!r})')
+        if only: none += [f'{f.name} ({v!r})'] if v != only else []
+        elif v not in labels.LABELS: none.append(f'{f.name} ({v!r})')
         elif f.parent.name in labels.LABELS and f.parent.name != v: wrong.append(f'{f.parent.name}/{f.name} is labelled {v}')
     if none: raise SystemExit(f"{len(none)} of {len(files)} plate files have no valid split label (train, validation or test) in their meta data, for example {', '.join(none[:3])}. Nothing was converted")
     if wrong: raise SystemExit(f"{len(wrong)} plate files lie in the wrong folder, for example {'; '.join(wrong[:3])}. Nothing was converted")
     return out
 
 
-def convert_plates(folder, source, healthy, tag, parts=None, label='PHYSICS-SIMULATED'):
+def convert_plates(folder, source, healthy, tag, parts=None, label='PHYSICS-SIMULATED', only=None):
     """The simulator's plate files (one .npz per plate: defect part of all signals) -> dataset. healthy: the simulator's healthy_response.npz (more than one if plates were made with different ones), or the
-    folders of the healthy P1 and P2 runs. parts: folder with the glue parts (glue.py), None = a dataset without glue. Finished plates are skipped.
+    folders of the healthy P1 and P2 runs. only: a label such as "real_plate_prediction" for plates that are only looked at: they need a dataset of their own, which can never be split. parts: folder with the glue parts (glue.py), None = a dataset without glue. Finished plates are skipped.
     Stops before anything is written if a plate has no split label or no glue parts."""
     S = Store(folder); files = plate_files(source); done = skipped = 0; t0 = time.time(); problems = []; from_files = str(healthy[0]).endswith('.npz') if healthy else False
     if not files: raise SystemExit(f'no .npz files in {source}')
-    if S.plates and not labels.labelled(S.plates): raise SystemExit(f'{folder} holds plates without split labels (converted before 2026-12-25). Convert into a new folder')
-    split_labels(files)
+    if S.plates and {p.get('only') for p in S.plates} != {only}: raise SystemExit(f'{folder} holds plates for another purpose: use another folder')
+    if S.plates and not only and not labels.labelled(S.plates): raise SystemExit(f'{folder} holds plates without split labels (converted before 2026-12-25). Convert into a new folder')
+    split_labels(files, only)
     if parts is not None and not from_files: raise SystemExit("glue needs the simulator's healthy_response.npz: give it with --healthy")
     if parts is not None and (none := [f.name for f in files if not parts_file(parts, f)]): raise SystemExit(f"{len(none)} of {len(files)} plates have no glue parts in {parts}, for example {', '.join(none[:3])}. Nothing was converted")
     if S.info and bool(S.info.get('glue')) != (parts is not None): raise SystemExit(f"{folder} holds plates {'with' if S.info.get('glue') else 'without'} glue parts: use another folder")
@@ -229,7 +231,7 @@ def convert_plates(folder, source, healthy, tag, parts=None, label='PHYSICS-SIMU
             if key not in H: raise ValueError(f'made with another healthy file ({str(key)[:12]}) than the ones given')
             if parts is not None and [(int(i[1:])-1, int(j[1:])-1) for i, j in zip(a, b)] != glue.PAIRS: raise ValueError('other order of senders and receivers')
             q = [int(np.flatnonzero(np.isclose(hz, k*1e3))[0]) for k in KHZ]; o = np.array([WHERE[int(i[1:])-1, int(j[1:])-1, k] for i, j in zip(a, b) for k in KHZ]); x = resample(y[:, q].reshape(-1, y.shape[2]).astype(float), t, LONG)
-            S.add(name, [[d['x'], d['y'], d['diameter'], d['depth']] for d in m['defects']], o, x, key[:12], speeds, None if parts is None else glue.read_parts(parts_file(parts, f), code, *spectra), split=m['split'], source_sha256=code, simulator_commit=m['commit'], accuracy=m['accuracy']); done += 1
+            S.add(name, [[d['x'], d['y'], d['diameter'], d['depth']] for d in m['defects']], o, x, key[:12], speeds, None if parts is None else glue.read_parts(parts_file(parts, f), code, *spectra), **(dict(only=only) if only else dict(split=m['split'])), source_sha256=code, simulator_commit=m['commit'], accuracy=m['accuracy']); done += 1
             if done % 100 == 0: print(f'{done+skipped} of {len(files)} plates, {time.time()-t0:.0f} s', file=sys.stderr, flush=True)
         except (ValueError, KeyError, IndexError) as e: problems.append(f'{f.name}: {type(e).__name__}: {e}')
     return dict(converted=done, already_there=skipped, problems=problems, plates=len(S), glue=bool(S.info.get('glue')), seconds=round(time.time()-t0, 1), other_frequencies='100-300 kHz in steps of 50 are used; 270 and 285 kHz stay in the simulator\'s files')
@@ -337,6 +339,7 @@ def pick_shapes(plates, count):
 def split(folder, settings, preview=False):
     """Gives every good plate one of the five parts, by the simulator's own labels. Old datasets without labels: by position only. Plates that already have a part keep it. preview: only shows the result."""
     S = Store(folder); c = settings['split']; f = S.folder/'check.json'
+    if any(p.get('only') for p in S.plates): raise SystemExit(f'{folder}: these plates are only for looking at, they never get a part')
     if not f.exists() or read_json(f)['plates'] != len(S): raise SystemExit('check the dataset first (all plates)')
     if not labels.labelled(S.plates): return split_by_position(folder, settings, preview)
     bad = read_json(f)['problems']; good = [p for p in S.plates if p['id'] not in bad]; want = c['new_shapes']; shapes = [list(map(float, s)) for s in want['shapes']]; same, apart = c['same_place_mm'], c['apart_mm']

@@ -33,7 +33,8 @@ $data = "E:\TRAXIS Project Outputs\two-ai-rehearsal\large\plates"
 | 4b | `compare-c $data` | After the trial: its choice with and without group C, two seeds each, with a fixed rule (`group_c.py`). Then it freezes the choice. **Prints only the plan.** After you agree: add `--approved`. |
 | 5 | `convert`, `check`, `split` again | For all later plates, with a new `--tag`. Old plates keep their part. |
 | 6 | `train $data` | The one long training of the reconstruction AI. |
-| 7 | `adaptive $data prepare` | Tunes the simple uncertainty rule and chooses the fixed list. |
+| 7 | `adaptive $data prepare` | Tunes the simple uncertainty rule and chooses the fixed list, both on 102 balanced adaptive **training** plates. |
+| 7b | `adaptive $data speed` | Optional: times a small part of `labels`, one scan and one training step, on adaptive training plates only. |
 | 8 | `adaptive $data labels` | Tests on the adaptive training plates how much each next measurement would help. |
 | 9 | `adaptive $data train`, then `adaptive $data compare` | Trains the adaptive AI and compares it with random, the fixed list and the rule on the checking plates. |
 | 10 | `final-test $data` | Both AIs on the final test plates. **Works only once.** |
@@ -168,6 +169,13 @@ All of this is applied to the recordings before lining up and subtracting. Hidde
 - A scan ends after 30 recordings, so 28 is the last recording at which "3 in a row" can be seen. If the fixed list needs "more than 30", the verdict counts it as 29, the least it can be. If the adaptive AI needs "more than 30", it can't be a clear success.
 - The original strict targets (3 mm, 10%, 0.2 mm, Dice 0.80) are reported too, and everything also for one hole, two holes, 20x0.75 and 0.75 mm deep.
 - **Graphs** (`graphs.py`): made automatically in `RESULTS/<part>_graphs`, as PNG and PDF, with one CSV. Again from the saved scans: `python -B -m reconstruction_ai.large.graphs RESULTS/<part>_scans.json FOLDER`.
+
+**Choosing the fixed list and the uncertainty rule** (changed on 2026-12-27, before any adaptive result)
+- Both are chosen on 102 adaptive training plates: 68 with one hole and 34 with two, every hole size equally often in each group, places all over the plate. Before, 40 and 20 of the 52 checking plates chose them. That made a weak opponent and mixed choosing with checking.
+- `prepare`, `speed` and `labels` never open the checking plates. `train` still uses them to decide when to stop and how strong the correction is, so the result of `compare` on them is not the final verdict.
+- `compare` also reports an interval for every method, and the adaptive AI minus the uncertainty rule: what the training adds. Neither changes the verdict.
+
+**Simulated copies of real plates:** `real-plates $data --plates FOLDER --parts FOLDER` (`real_plates.py`). They get a dataset folder of their own (`$data-real`) that can never be split, so they can't reach any training or choice.
 
 **The adaptive AI** accepts only plates that the reconstruction AI never saw, by name and by defect places. If you train the reconstruction AI again, use a new `--folder` and repeat steps 7-9.
 

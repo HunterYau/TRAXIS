@@ -42,7 +42,7 @@ Each command starts with `$PY -m reconstruction_ai.large`. No folder is needed; 
 | 4b | `compare-c` (prints the plan), **ask**, then `compare-c --approved`: the trial's choice with and without group C, two seeds each, then the choice is frozen | - | 0.8 h or less |
 | 5 | `more-plates` (prints the proposal), **ask**, then `more-plates --approved`: 25%, 50% and 100% of the training plates, 12,000 steps each | 6.2 h | 1.9 h |
 | 6 | **ask**, then `train`: the long training, 45,000 steps | 7.8 h | 2.5 h |
-| 7 | `adaptive prepare`, `labels`, `train`, `compare` | not measured with this batch | - |
+| 7 | `adaptive prepare`, `labels`, `train`, `compare`; all of it with the checks around it: `python -B -u -m reconstruction_ai.large.adaptive_night` in tmux | not measured with this batch | at most 5.5 h (`adaptive_night.py` chooses the number of passes) |
 | 8 | the 39 plates with unseen sizes (below), then **ask**, then `final-test` | works only once | - |
 
 The 3060 Ti times come from a measured 0.589 s per step (with exact PZT position errors). The 5090 guess assumes 0.165 s per step; nothing was measured there. The times now also count the judging on all checking plates (at most 385 in steps 3 and 4), which was too short before.

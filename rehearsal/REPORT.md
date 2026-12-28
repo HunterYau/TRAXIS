@@ -1149,6 +1149,16 @@ Two details that the rules left open, also fixed now:
 
 `adaptive compare` and `final-test` now save every scan with its result after each recording, and draw the graphs by themselves. **Tested with made-up plates only**, on the processor, without the graphics card: these numbers say nothing about any AI.
 
+## Later work 14: the fixed list is chosen on training plates; the plan for the adaptive AI
+
+Decided by the user on 2026-12-27, before any adaptive result.
+- **Fixed list and uncertainty rule** are now chosen on 102 balanced adaptive training plates instead of 40 and 20 of the 52 checking plates. The benchmark rules are the same.
+- **`adaptive_night.py`** adds the two batches of new plates, tests the real plates, and runs prepare, labels, train and compare, with checks after every step. It uses the largest number of passes (8, 6, 4 or 3) with which prepare to compare fit in 5.5 GPU hours. It never starts the final test.
+- **Rule for the real plate P03**, fixed before the test (`real_plates.py`): cut the hole 0.75 mm deep if it is found in at least 80% of the scans with 70 recordings, with at most 10 false holes per 100 scans. Otherwise 1.5 mm.
+- **Bug repaired** (`prepare.py`): with positions from the signals, every scan without a healthy scan stopped with an error. One label file in ten has no healthy scan, so `labels` could not finish. The correction step is now skipped when there is nothing to correct; no other number changes. Found by a run of the whole plan on made-up plates; the new test fails with the old code.
+- **Tested on made-up plates:** the whole plan, the plan stopped by hand and started again, and four cases in which it must stop.
+- **A test that sometimes fails by chance:** `test_training_stops_and_continues_with_the_same_result` allows a loss difference of 0.0002 between a training with and without a stop. On the RTX 5090, two trainings without any stop already differ by up to 0.00044 (5 of 10 comparisons over the limit), so rounding alone can fail it. With a stop: 6 of 25. The examples were always identical. The limit was not changed. The test is about the training of the reconstruction AI, which is finished.
+
 ## Changed files outside `rehearsal/`
 
 | File | Change | Allowed by |
@@ -1172,6 +1182,7 @@ Two details that the rules left open, also fixed now:
 | `reconstruction_ai/large/` | New `compare_position.py` with its test; `speed.py` measures both position settings | Later work 11 |
 | `reconstruction_ai/large/` | `trial.py` line 89 repaired; new `group_c.py` (command `compare-c`) with its test | Later work 12 |
 | `reconstruction_ai/large/` | New `benchmarks.py` and `graphs.py` with their test; `adaptive.py` saves the result after every recording | Later work 13 |
+| `reconstruction_ai/large/` | `prepare.py`: scans without a healthy scan; `adaptive.py`: choice on training plates, `speed`; new `adaptive_night.py` and `real_plates.py` with their test; `store.py`: plates that are only looked at; `benchmarks.py`: two more reported numbers | Later work 14 |
 
 `adaptive_ai/` was not changed. The simulator's worktree was only read.
 

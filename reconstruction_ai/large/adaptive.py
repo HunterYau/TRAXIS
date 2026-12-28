@@ -1,6 +1,7 @@
 """The adaptive AI on the maps of the new reconstruction AI. Network, rule, inputs, loss and score come unchanged from adaptive_ai.
 
-  prepare   tunes the simple uncertainty rule and chooses the fixed list, on the adaptive checking plates
+  prepare   tunes the simple uncertainty rule and chooses the fixed list, both on about 100 balanced adaptive TRAINING plates; the checking plates are not opened
+  speed     times a small part of labels and single steps of train and compare, on adaptive training plates only (for the GPU-hour plan)
   labels    how much would every possible next measurement improve the map? (adaptive training plates; continues after a stop)
   train     trains the selector, picks the best strength of its correction on the checking plates
   compare   random, fixed list, rule and adaptive AI on the same plates, recordings and noise
@@ -189,18 +190,45 @@ class Setup:
         self.link.level = torch.tensor(t['change_level'], device=self.link.d, dtype=torch.float32); return t, self.geometry(t['rule'], t['sensitivity'])
 
 
-def prepare(u, tries=12, plates=40):
+TUNED_ON = 102          # 68 plates with one hole and 34 with two: every one of the 17 sizes 4 times in each group
+
+
+def balanced(defects, count):
+    """Chooses `count` plates (numbers in `defects`): one- and two-hole plates in the same mix as all plates, every hole size equally often in each group, and holes as far apart as possible all over the
+    plate, without using a place twice (turned and mirrored copies count) while there are others. Always the same choice for the same plates."""
+    from .labels import fold
+    kinds = {}; [kinds.setdefault(len(d), []).append(i) for i, d in enumerate(defects) if len(d)]; total = sum(map(len, kinds.values())); count = min(count, total); want = {k: int(np.floor(count*len(v)/total)) for k, v in kinds.items()}
+    for k in sorted(kinds, key=lambda k: (want[k]-count*len(kinds[k])/total, k)): want[k] += sum(want.values()) < count
+    D = [np.asarray(d, float).reshape(-1, 4) for d in defects]; F = [fold(d[:, :2]) for d in D]; size = lambda d: [(round(q[2], 1), round(q[3], 2)) for q in d]; at, places, out = np.zeros((0, 2)), np.zeros((0, 2)), []
+    for k in sorted(kinds, reverse=True):                             # two-hole plates first: they are harder to fit
+        used = {s: 0 for i in kinds[k] for s in size(D[i])}; left = list(kinds[k]); gap = lambda a, b: float(np.linalg.norm(a[:, None]-b[None], axis=2).min()) if len(b) else 1e9
+        for _ in range(want[k]):
+            def cost(i): n = sorted((used[s] for s in size(D[i])), reverse=True); return n, gap(F[i], places) < 2., -gap(D[i][:, :2], at), i
+            i = min(left, key=cost); left.remove(i); out.append(i); at, places = np.concatenate([at, D[i][:, :2]]), np.concatenate([places, F[i]])
+            for s in size(D[i]): used[s] += 1
+        mine = out[len(out)-want[k]:]
+        while left and mine:                                          # exchange plates as long as the sizes get more even
+            def after(i, j): n = dict(used); [n.__setitem__(s, n[s]-1) for s in size(D[i])]; [n.__setitem__(s, n[s]+1) for s in size(D[j])]; return sum(v*v for v in n.values())
+            now_ = sum(v*v for v in used.values()); best = min((after(i, j), gap(F[j], np.concatenate([F[q] for q in out if q != i] or [np.zeros((0, 2))])) < 2., i, j) for i in mine for j in left)
+            if best[0] >= now_: break
+            _, _, i, j = best; mine[mine.index(i)] = out[out.index(i)] = j; left[left.index(j)] = i; [used.__setitem__(s, used[s]-1) for s in size(D[i])]; [used.__setitem__(s, used[s]+1) for s in size(D[j])]
+        at, places = (np.concatenate([np.zeros((0, 2)), *(X[i] for i in out)]) for X in ([d[:, :2] for d in D], F))
+    return sorted(out)
+
+
+def prepare(u, tries=12, plates=TUNED_ON):
+    """Rule and fixed list come from the adaptive training plates only (user, 2026-12-27; before, 40 and 20 of the 52 adaptive checking plates chose them, which made a weak opponent and mixed choosing with checking)."""
     if u.tables.exists(): u.load(); print('rule and fixed list exist already'); return
     A = u.pool('adaptive_training'); sens = u.sensitivity(A); lev = torch.zeros(5, device='cuda'); k = min(20, len(A))
-    b = Bench(u.link, A, range(k), 'level'); s = Scans(b, range(k)); rng = np.random.default_rng(0); s.good = [sorted(rng.permutation(np.flatnonzero(h))[:35].tolist()) for h in b.have.cpu().numpy()]; s.maps(); f = torch.tensor(FREQ, device='cuda'); lev = [float(s.seen[:, f == q, 0][s.seen[:, f == q, 0] > 0].mean()) for q in range(5)]; del A
-    V = u.pool('adaptive_checking'); idx = [i for i, d in enumerate(V.defects) if len(d)][:plates]; bench = Bench(u.link, V, idx); rng = np.random.default_rng(seed_of('rule search')); T = [dict(u.c['rule'])]; base = u.c['rule']
+    b = Bench(u.link, A, range(k), 'level'); s = Scans(b, range(k)); rng = np.random.default_rng(0); s.good = [sorted(rng.permutation(np.flatnonzero(h))[:35].tolist()) for h in b.have.cpu().numpy()]; s.maps(); f = torch.tensor(FREQ, device='cuda'); lev = [float(s.seen[:, f == q, 0][s.seen[:, f == q, 0] > 0].mean()) for q in range(5)]
+    most = int(A.available.sum(1).max()); can = [i for i, d in enumerate(A.defects) if len(d) and int(A.available[i].sum()) == most]; idx = [can[j] for j in balanced([A.defects[i] for i in can], plates)]; bench = Bench(u.link, A, idx); full = list(range(len(idx))); print(f'rule and fixed list are chosen on {len(idx)} adaptive training plates', flush=True); rng = np.random.default_rng(seed_of('rule search')); T = [dict(u.c['rule'])]; base = u.c['rule']
     while len(T) < tries: T.append(dict(look_mm=float(rng.choice([40, 100, 150, 250])), focus=float(rng.choice([1, 2, 4, 6])), novelty=float(rng.choice([2, 4, 8, 16])), novelty_power=float(rng.choice([1, 2, 4, 6]))))
     rows = []; G = groups(SimpleNamespace(available=bench.have), range(len(idx)))
     for t in T: geo = u.geometry(t, sens); rows.append(dict(t, score=mean_score([r for q in G for r in run(bench, q, Rule(geo), u.c['measurements'], guard=u.g)]))); print(rows[-1], flush=True)
-    best = max(rows, key=lambda r: r['score']); most = int(bench.have.sum(1).max()); full = [i for i in range(len(idx)) if int(bench.have[i].sum()) == most][:20]; ok = bench.have[full].all(0).cpu().numpy(); s = Scans(bench, full); truth = [SmoothTruth(CFG, bench.defects[i], 'cuda') for i in full]; chosen = []
+    best = max(rows, key=lambda r: r['score']); ok = bench.have[full].all(0).cpu().numpy(); s = Scans(bench, full); truth = [SmoothTruth(CFG, bench.defects[i], 'cuda') for i in full]; chosen = []
     for _ in range(min(u.c['measurements'], len(set(OPT.und[ok].tolist())))):                             # greedy: always the recording that helps the average plate most
         can = ok.copy(); can[chosen] = False; can[OPT.reverse[chosen] if chosen else []] = False; o = np.flatnonzero(can); o = o[~np.isin(OPT.reverse[o], o) | (OPT.tx[o] < OPT.rx[o])]; gain = torch.stack([s.what_if(i, o, t)[0] for i, t in enumerate(truth)]).mean(0); chosen.append(int(o[int(gain.argmax())])); s.acquire([chosen[-1]]*len(full)); u.g.check()
-    save_json(u.tables, dict(reconstruction_ai=u.link.stamp, rule={k: best[k] for k in base}, tried=rows, fixed_list=chosen, fixed_list_names=[OPT.name(o) for o in chosen], sensitivity=sens, change_level=lev, plates=V.ids, made=now())); save_json(u.results/f'{u.folder.name}_tables.json', read_json(u.tables))
+    save_json(u.tables, dict(reconstruction_ai=u.link.stamp, rule={k: best[k] for k in base}, tried=rows, fixed_list=chosen, fixed_list_names=[OPT.name(o) for o in chosen], sensitivity=sens, change_level=lev, chosen_on='adaptive training plates', plates=bench.ids, holes=[d.tolist() for d in bench.defects], made=now())); save_json(u.results/f'{u.folder.name}_tables.json', read_json(u.tables))
 
 
 def allowed(rng, have):
@@ -209,15 +237,17 @@ def allowed(rng, have):
 
 
 def labels(u, limit=None):
-    """limit: stop after so many files (speed test)."""
+    """limit: only so many files of each behaviour, all in the first pass (speed test; they count later). -> also the seconds of every behaviour"""
     t, geo = u.load(); c = u.c; P = u.pool('adaptive_training'); inputs = Sel.Inputs(geo); folder = u.folder/'labels'; folder.mkdir(parents=True, exist_ok=True); stamp = digest(u.link.stamp, t['rule'], t['fixed_list'], c['noise_versions'], c['hidden_healthy_scan'], c['measurements'], P.ids); f = folder/'made_with.json'
     if f.exists() and read_json(f)['stamp'] != stamp: raise SystemExit('labels in this folder were made with something else: use a new folder')
-    save_json(f, dict(stamp=stamp, plates=P.ids)); make = dict(random=lambda: Random(OPT, True), rule=lambda: Rule(geo), fixed=lambda: FixedList(OPT, [[o] for o in t['fixed_list']])); done = tested = 0; t0 = time.time()
+    save_json(f, dict(stamp=stamp, plates=P.ids)); each = {}; make = dict(random=lambda: Random(OPT, True), rule=lambda: Rule(geo), fixed=lambda: FixedList(OPT, [[o] for o in t['fixed_list']])); done = tested = 0; t0 = time.time()
     for r in range(c['passes']):
         for h, name in enumerate(make):
+            new = 0; t1 = time.time()
             for j, q in enumerate(groups(P, np.random.default_rng(seed_of('label order', r, h)).permutation(len(P)).tolist())):
                 f = folder/f'{r}-{h}-{j:03d}.pt'
                 if f.exists(): continue
+                if limit and new >= limit: break
                 rng = np.random.default_rng(seed_of('labels', r, h, j)); b = len(q); healthy = rng.random() >= c['hidden_healthy_scan']; bench = Bench(u.link, P, q, f"labels, noise version {(r*3+h) % c['noise_versions']}", healthy); av = np.stack([allowed(rng, x) for x in bench.have.cpu().numpy()]); s = Scans(bench, range(b), av); truth = [SmoothTruth(CFG, d, 'cuda') for d in bench.defects]; pol = make[name](); most = min(c['measurements'], int(av.sum(1).min())//2); points = sorted({int(rng.integers(a, min(z, most))) for a, z in ((0, 2), (2, 6), (6, 13), (13, 30)) if a < most}) or [0]; parts = []
                 if hasattr(pol, 'reset'): pol.repeats = [seed_of(r, h, j) % 10**6]*b; pol.reset([SimpleNamespace(id=i) for i in bench.ids], [0]*b)
                 for k in range(points[-1]+1):
@@ -226,8 +256,9 @@ def labels(u, limit=None):
                         for i in range(b): o = subset_for_real_models(rng, rem[i], rule[i], c['tested_random'], c['tested_promising']); d, n = s.what_if(i, o, truth[i]); gain[i, o] = d.float().cpu(); seen[i, o] = True; base.append(float(n)); u.g.check()
                         parts.append(dict(image=x['image'].half().cpu(), facts=x['facts'].cpu(), globals=x['globals'].cpu(), ok=x['ok'].cpu(), tested=seen, gain=gain, base=torch.tensor(base), summary=Sel.summary(x).cpu(), count=torch.full((b,), k)))
                     if k < points[-1]: s.acquire(pol(s.view(pol.needs_maps)))
-                save_torch(f, dict({k: torch.cat([p[k] for p in parts]) for k in parts[0]}, plate=bench.ids*len(points), behaviour=name, healthy=bool(healthy))); done += 1; tested += int(sum(p['tested'].sum() for p in parts))
-                if limit and done >= limit: return dict(files=done, tested=tested, seconds=round(time.time()-t0, 1))
+                save_torch(f, dict({k: torch.cat([p[k] for p in parts]) for k in parts[0]}, plate=bench.ids*len(points), behaviour=name, healthy=bool(healthy))); done += 1; new += 1; tested += int(sum(p['tested'].sum() for p in parts))
+            each[name] = dict(files=new, seconds=round(time.time()-t1, 1))
+        if limit: return dict(files=done, tested=tested, seconds=round(time.time()-t0, 1), each=each, files_per_pass={n: len(groups(P, range(len(P)))) for n in make})
         print('pass', r+1, 'of', c['passes'], 'done', round(time.time()-t0), 's', flush=True)
     return dict(files=done, tested=tested, seconds=round(time.time()-t0, 1))
 
@@ -267,6 +298,18 @@ def train(u, name='selector', seed=0, epochs=None):
     for a in u.c['strengths']:
         w = {k: v*a if k.startswith('scorer.5.') else v for k, v in best[1].items()}; net.load_state_dict(w); tried[a] = value(net)
     a = max(tried, key=tried.get); net.load_state_dict({k: v*a if k.startswith('scorer.5.') else v for k, v in best[1].items()}); meta = dict(name=name, seed=seed, strength=a, strengths_tried=tried, sample_points=n, training_plates=sorted(set(plates)), selection_plates=V.ids, early_stopping_plates=V.ids, reconstruction_ai=u.link.stamp, tables=digest(t['rule'], t['sensitivity']), made=now()); Sel.save(path, [net], sc, limits, meta); save_json(u.results/f'{u.folder.name}_{name}.json', dict(meta, history=hist)); live.unlink(missing_ok=True)
+
+
+def speed(u, files=8, scans=20):
+    """Seconds of labels (a few files of every behaviour), of one scan, and of one training step. Opens only adaptive training plates and shows no scores, so nothing can be chosen with it."""
+    t, geo = u.load(); r = labels(u, files); P = u.pool('adaptive_training'); idx = [i for i, d in enumerate(P.defects) if len(d)][:scans]; bench = Bench(u.link, P, idx); G = groups(SimpleNamespace(available=bench.have), range(len(idx))); scan = {}
+    sc = Sel.Scale([[0., 0., 1., 1.], [4., 0., 1., 1.]]); net = Sel.Net(geo).cuda(); policy = Sel.Selector(geo, [net], sc, None, fallback=False)
+    for mode in ('all', 'P1P2'): t0 = time.time(); [run(bench, q, policy, u.c['measurements'], mode, guard=u.g) for q in G]; scan[mode] = (time.time()-t0)/len(idx)
+    F = sorted((u.folder/'labels').glob('*.pt')); z = [torch.load(f, weights_only=True) for f in F]; n = sum(len(q['count']) for q in z); d = {k: torch.cat([q[k] for q in z]) for k in ('image', 'facts', 'globals', 'gain', 'tested', 'ok')}; c = NETWORK_TRAINING; opt = torch.optim.AdamW(net.parameters(), c['lr']); fixed = Sel.Inputs(geo).fixed; net.train(); m = 60; rng = np.random.default_rng(0)
+    for k in range(m+5):
+        if k == 5: torch.cuda.synchronize(); t0 = time.time()
+        i = torch.tensor(rng.integers(0, n, c['batch'])); v = {q: x[i].cuda() for q, x in d.items()}; L, _, _ = loss_fn(net(v['image'].float(), v['facts'], v['globals'], fixed), v['gain'], v['tested'] & v['ok'], c); opt.zero_grad(set_to_none=True); L.backward(); opt.step(); float(L.detach()); u.g.check()
+    return dict(labels=r, sample_points_per_file=n/len(F), seconds_per_scan=scan, seconds_per_training_step=(time.time()-t0)/m, training=dict(epochs=c['epochs'], batch=c['batch'], evaluate_every=c['evaluate_every']), strengths=len(u.c['strengths']))
 
 
 def policies(u, name='selector'):

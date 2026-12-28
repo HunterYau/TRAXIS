@@ -72,12 +72,13 @@ def report(rows):
         M = {}
         for m in sorted(X, key=lambda m: METHODS.index(m) if m in METHODS else 9):
             t = X[m]; c = {k: share_curve(t, ids, k) for k in ('goal1', 'goal2', 'good', 'strict', 'strict_reached')}
-            M[m] = dict(average_score=float(np.mean([t[p]['score'].mean() for p in ids])), recordings_until_80_percent_reached_goal_1=needed(c['goal1'], RULES['share_goal1']), recordings_until_50_percent_reached_goal_2=needed(c['goal2'], RULES['share_goal2']), reached_after_30=dict(goal_1=float(c['goal1'][-1]), goal_2=float(c['goal2'][-1])),
+            each = [t[p]['score'].mean() for p in ids]; around = interval(each) if len(ids) > 1 else {}; M[m] = dict(average_score=float(np.mean(each)), average_score_95=[around.get('low'), around.get('high')], recordings_until_80_percent_reached_goal_1=needed(c['goal1'], RULES['share_goal1']), recordings_until_50_percent_reached_goal_2=needed(c['goal2'], RULES['share_goal2']), reached_after_30=dict(goal_1=float(c['goal1'][-1]), goal_2=float(c['goal2'][-1])),
                         original_strict_targets=dict(what='all holes found, no false hole, position 3 mm, width 10%, depth 0.2 mm, Dice 0.80', met_after={str(k): float(c['strict'][k-1]) for k in (5, 10, 20, 30)}, reached_after_30=float(c['strict_reached'][-1]), recordings_until_50_percent_reached=needed(c['strict_reached'], .5)))
         r = dict(plates=len(ids), holes=sum(len(T[p]) for p in ids), methods=M)
         if 'adaptive AI' in X and 'fixed list' in X and len(ids) > 1:
             a, b = (M[m]['recordings_until_80_percent_reached_goal_1'] for m in ('adaptive AI', 'fixed list')); d = interval([X['adaptive AI'][p]['score'].mean()-X['fixed list'][p]['score'].mean() for p in ids]); r['adaptive_AI_minus_fixed_list'] = d; r['fewer_recordings_for_goal_1_at_least'] = fewer(a, b)
             if g == 'all plates': out['verdict'] = verdict(d, a, b)
+        if 'adaptive AI' in X and 'uncertainty rule' in X and len(ids) > 1: r['adaptive_AI_minus_uncertainty_rule'] = interval([X['adaptive AI'][p]['score'].mean()-X['uncertainty rule'][p]['score'].mean() for p in ids])          # how much the training adds to the rule; not part of the verdict
         out['groups'][g] = r
     out['scans_that_ended_early'] = int(sum(q['ended_early'].sum() for t in X.values() for q in t.values())); return out
 
@@ -88,3 +89,5 @@ def show(b, title=''):
         for m, v in r['methods'].items(): print(f'{g+f" ({r["plates"]})":22s}{m:18s}{v["average_score"]:7.3f}{v["recordings_until_80_percent_reached_goal_1"]!s:>16s}{v["recordings_until_50_percent_reached_goal_2"]!s:>16s}{v["reached_after_30"]["goal_1"]:14.0%}{v["reached_after_30"]["goal_2"]:14.0%}{v["original_strict_targets"]["met_after"]["30"]:14.0%}')
     d = b['groups']['all plates'].get('adaptive_AI_minus_fixed_list')
     if d: print(f'adaptive AI minus fixed list: {d["difference"]:+.4f} ({d["low"]:+.4f} to {d["high"]:+.4f}); verdict: {b["verdict"]}')
+    d = b['groups']['all plates'].get('adaptive_AI_minus_uncertainty_rule')
+    if d: print(f'adaptive AI minus uncertainty rule: {d["difference"]:+.4f} ({d["low"]:+.4f} to {d["high"]:+.4f})')

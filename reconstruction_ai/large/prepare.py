@@ -144,7 +144,7 @@ class Prepare:
         else: line = dict(zip(('slower', 'late'), self.line.estimate(raw, base, f, good, ratio, start) if has.any() else (zero, zero)))
         e, late = line['slower'], line['late']; left = torch.zeros(b*m, device=d); row = (mask & has[:, None]).flatten().nonzero()[:, 0]; own = row//m; x = torch.zeros(b*m, 2, raw.shape[-1], device=d); table = self.table[f]
         x[:, 0] = (raw/table[..., :1]).flatten(0, 1)*mask.flatten()[:, None]
-        for q in row.split(1200): g = f.flatten()[q]; i = q//m; R = raw.flatten(0, 1)[q]; H = base.flatten(0, 1)[q]; H = self.other(R, H, option.flatten()[q], i, line, group, phase) if self.other else self.line(R, H, g, e[i], late[i], ratio[i, :, g].T); left[q] = (R-H).norm(dim=1)/R.norm(dim=1).clamp_min(1e-30); x[q, 1] = (R-H)/table.flatten(0, 1)[q, 1:]
+        for q in row.split(1200) if len(row) else (): g = f.flatten()[q]; i = q//m; R = raw.flatten(0, 1)[q]; H = base.flatten(0, 1)[q]; H = self.other(R, H, option.flatten()[q], i, line, group, phase) if self.other else self.line(R, H, g, e[i], late[i], ratio[i, :, g].T); left[q] = (R-H).norm(dim=1)/R.norm(dim=1).clamp_min(1e-30); x[q, 1] = (R-H)/table.flatten(0, 1)[q, 1:]
         return dict(signals=x.reshape(b, m, 2, -1), context=self.ctx[has.long()[:, None], option]*mask[..., None], observed=mask, thickness_mm=torch.full((b,), THICK, device=d), echo_samples=self.echoes(option, group, e, late, None if places is None else places[0])*mask[..., None, None]), dict(line, left=left.reshape(b, m))
 
 
