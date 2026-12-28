@@ -1247,3 +1247,80 @@ Decided by the user on 2026-12-27, before any adaptive result.
 - **Two mistakes found by these runs and tests, both in the new code:** the 2.5-hour limit first counted the hours of the first round, and the new script changed the limits of the old one. Both are repaired and tested.
 - **Other places with "normal":** the default is gone from `Bench`, `fixed_scan` and `judge`. The final test's table per hole size only had normal conditions; it now has both. The two position checks are, as described, normal conditions with other position errors. The training of the reconstruction AI and its trial named their conditions themselves and were not affected.
 - **Tests:** 182 of 183 pass. `test_training_stops_and_continues_with_the_same_result` (reconstruction AI, not used here) was 0.00022 with a limit of 0.00020. Six more runs each: the old code failed twice, the new code never. It is the known rounding of the graphics card; the limit was not changed.
+
+## Later work 17: results of the adaptive AI with full real-life effects (2026-12-28)
+
+**The 52 checking plates also helped to choose the adaptive AI (when to stop, strength of the correction). This is not the final verdict.** The final test was not opened. Glue and position errors of a plate are the same in all 5 draws.
+
+- **Main result (all senders, real-life effects, seed 0):** adaptive AI minus fixed list +0.0566 (95%: +0.0412 to +0.0725), better on 43 of 52 plates. Goal 1 after 7 instead of 8 recordings, 12.5% fewer, so the fixed rule says **small gain**, not clear success (that needs 20%).
+- Adaptive AI minus uncertainty rule: +0.0554 (+0.0391 to +0.0735).
+- Only P1 and P2: +0.0452 (+0.0304 to +0.0607), small gain. Normal conditions: +0.0414 and +0.0356, small gain.
+- An own calculation from the saved scans gives the same numbers.
+
+All senders, all plates: score (recordings for goal 1 / goal 2)
+
+| Method | Old: normal, 1 draw | New: normal | **New: real life** |
+|---|---|---|---|
+| random | 0.718 (12 / 18) | 0.720 (12 / 18) | 0.686 (14 / 21) |
+| fixed list | 0.802 (6 / 17) | 0.772 (6 / 12) | 0.737 (8 / 16) |
+| uncertainty rule | 0.774 (8 / 11) | 0.773 (7 / 12) | 0.738 (10 / 15) |
+| adaptive AI | 0.817 (6 / 10) | 0.813 (7 / 10) | 0.794 (7 / 12) |
+
+All senders, one-hole plates: score (recordings for goal 1 / goal 2)
+
+| Method | Old: normal, 1 draw | New: normal | **New: real life** |
+|---|---|---|---|
+| random | 0.763 (7 / 14) | 0.768 (7 / 14) | 0.739 (7 / 17) |
+| fixed list | 0.845 (2 / 14) | 0.811 (5 / 10) | 0.782 (5 / 12) |
+| uncertainty rule | 0.837 (4 / 9) | 0.831 (4 / 9) | 0.801 (4 / 11) |
+| adaptive AI | 0.860 (3 / 9) | 0.854 (3 / 8) | 0.837 (4 / 9) |
+
+All senders, two-hole plates: score (recordings for goal 1 / goal 2)
+
+| Method | Old: normal, 1 draw | New: normal | **New: real life** |
+|---|---|---|---|
+| random | 0.568 (more than 30 / more than 30) | 0.559 (more than 30 / more than 30) | 0.509 (more than 30 / more than 30) |
+| fixed list | 0.662 (14 / more than 30) | 0.639 (21 / more than 30) | 0.587 (more than 30 / more than 30) |
+| uncertainty rule | 0.564 (more than 30 / more than 30) | 0.581 (more than 30 / more than 30) | 0.531 (more than 30 / more than 30) |
+| adaptive AI | 0.676 (18 / more than 30) | 0.677 (16 / more than 30) | 0.649 (18 / more than 30) |
+
+Only P1 and P2 send, all plates: score (recordings for goal 1 / goal 2)
+
+| Method | Old: normal, 1 draw | New: normal | **New: real life** |
+|---|---|---|---|
+| random | 0.753 (9 / 14) | 0.755 (10 / 14) | 0.729 (10 / 17) |
+| fixed list | 0.793 (6 / 11) | 0.779 (6 / 11) | 0.745 (7 / 14) |
+| uncertainty rule | 0.770 (10 / 12) | 0.761 (9 / 12) | 0.732 (10 / 14) |
+| adaptive AI | 0.819 (6 / 8) | 0.815 (7 / 9) | 0.790 (7 / 12) |
+
+Only P1 and P2 send, one-hole plates: score (recordings for goal 1 / goal 2)
+
+| Method | Old: normal, 1 draw | New: normal | **New: real life** |
+|---|---|---|---|
+| random | 0.820 (4 / 11) | 0.821 (4 / 11) | 0.802 (4 / 13) |
+| fixed list | 0.859 (2 / 9) | 0.831 (4 / 9) | 0.808 (5 / 11) |
+| uncertainty rule | 0.834 (4 / 9) | 0.827 (4 / 10) | 0.805 (4 / 11) |
+| adaptive AI | 0.870 (2 / 7) | 0.869 (2 / 8) | 0.851 (3 / 10) |
+
+Only P1 and P2 send, two-hole plates: score (recordings for goal 1 / goal 2)
+
+| Method | Old: normal, 1 draw | New: normal | **New: real life** |
+|---|---|---|---|
+| random | 0.532 (more than 30 / more than 30) | 0.532 (more than 30 / more than 30) | 0.484 (more than 30 / more than 30) |
+| fixed list | 0.572 (more than 30 / more than 30) | 0.605 (more than 30 / more than 30) | 0.532 (more than 30 / more than 30) |
+| uncertainty rule | 0.556 (more than 30 / more than 30) | 0.541 (more than 30 / more than 30) | 0.490 (more than 30 / more than 30) |
+| adaptive AI | 0.646 (18 / more than 30) | 0.632 (18 / more than 30) | 0.585 (more than 30 / more than 30) |
+
+| Real life, all senders | Score | Goal 1 / 2 | Minus fixed list | Epochs |
+|---|---|---|---|---|
+| **seed 0, main** | 0.794 | 7 / 12 | +0.057 (+0.041 to +0.073) | 56 |
+| seed 1 | 0.772 | 7 / 13 | +0.035 (+0.019 to +0.051) | 24 |
+| seed 2 | 0.799 | 7 / 14 | +0.062 (+0.046 to +0.079) | 28 |
+
+**Extra check, not in the plan, made after seeing the results; it changed nothing** (`logs/adaptive_real_life/old_methods.py`). Under normal conditions the new fixed list was worse than the old one. So the fixed list and adaptive AI of the first round ran on the same plates and 5 draws (all senders, real life):
+- Old fixed list 0.764, new 0.737: the **new list is weaker** by 0.027 (0.009 to 0.045), although it was chosen with real-life effects. Choosing the list has much luck in it.
+- Old adaptive AI 0.793, new 0.794: the **new training made no proven difference** (+0.001, -0.006 to +0.008).
+- New adaptive AI minus the OLD list: seed 0 +0.030 (+0.015 to +0.045), seed 1 +0.008 (-0.008 to +0.025, not proven), seed 2 +0.036 (+0.022 to +0.050). About half of the main difference comes from the weaker list.
+- The old adaptive AI already beat the old list with real-life effects by +0.029 (+0.015 to +0.044). With 5 draws it is also proven under normal conditions, +0.023 (+0.009 to +0.038); the first round had only 1 draw.
+
+**GPU hours:** 1.41 of 2.5 (prepare 8.8 min, labels 40.2, three trainings 15.9, compare 15.5, extra check 4.5); 9.80 of 14 in total. Labels: 1,176 files, 60.3% of the scans with full real-life effects, 14.5% of the files without a healthy scan, 24 different versions of all 483 plates. The 1,227 files of the first round are unchanged.
