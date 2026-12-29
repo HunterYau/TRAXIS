@@ -1756,3 +1756,32 @@ Healthy scans, 35 recordings: 22 false holes in 200 scans before (all with stron
 | P06 30x1.5; 30x1.5 | 88.5% -> 84.5%; 98.0% -> 97.5% | 23 -> 24.5 | 66.0% -> 62.5%; 97.0% -> 97.0% | 32.5 -> 32 |
 
 By the rule rounded corners do **not** matter for any plate with the fine-tuned AI; P06 comes closest (4.0 points, limit 5). With the old AI they matter for P06 with medium differences (first hole 51.5% -> 44.5%), otherwise not. No error got larger by 1 mm (position, width) or 0.1 mm (depth). No false holes on the healthy plate. P06 is the hardest plate, and without extra differences the fine-tuned AI is a little worse there than the old one (first hole 93.5% -> 88.5%, false holes 17 -> 23, sharp).
+
+## Later work 32 (2026-12-29): the adaptive AI with the final reconstruction AI. Plan, written before any code or result
+
+Asked for by the user. **The fine-tuned reconstruction AI (`varied_4/work/reconstruction_tuned.pt`) is final and is not changed any more.** At most 26 GPU hours for all work together (17.2 used). No final test, no push. New folder: `TRAXIS-ai/varied_5`; everything older is only read.
+
+**Conditions.** Main: full real-life effects plus small differences, like two plates from one sheet. Also reported: no extra differences, and medium differences (both with full real-life effects). In the comparison every random draw of a plate has its own differences; glue and position errors of a checking plate were fixed once, as always. Nothing hidden: preparation 3, only the calculated speeds of the nominal plate are told.
+
+**Methods, always on the same plates, recordings and draws**
+1. random
+2. uncertainty rule: its four numbers are chosen again, among the same 12 tries as before
+3. old fixed list: the one of the first round, unchanged
+4. new fixed list: chosen with the final reconstruction AI on 102 balanced adaptive TRAINING plates with 3 random draws each (306 scans), main condition: always the recording that helps the average plate most. The rule is chosen on the same scans
+5. adaptive AI
+
+**The main opponent** is the fixed list with the higher average score over the first 30 recordings on the 52 adaptive checking plates (main condition, all senders, 5 draws). It is decided before the new adaptive AI is trained. The other list is the second opponent.
+
+**Steps**
+1. Time a small part, on adaptive training plates only.
+2. Choose the rule and the new fixed list.
+3. Test the existing adaptive AI (second round, seed 0, with its own rule and tables) with the new reconstruction AI, without training: 52 plates, 5 draws.
+4. New labels: the mix of the fine-tuning (a quarter of the scans without extra differences, a quarter small, 35% medium, 15% strong; 60% with full real-life effects; 15% of the files without a healthy scan). Every plate gets a new random version every time it is used. All 483 plates are used equally often. 8 passes; if they don't fit into the 26 hours, fewer, but at least 4; otherwise everything stops.
+5. Training with seeds 0, 1 and 2. **Seed 0 is the main one, fixed now**; the others only show how much is luck. As before, the 52 checking plates decide when to stop and how strong the correction is, with a random draw of their own.
+6. **Rule:** the new version (seed 0) is used if its average score over the first 30 recordings is higher than that of the existing one (main condition, all senders, 52 plates, the same 5 draws). Otherwise the existing one stays.
+7. Benchmarks and verdict rules are unchanged (`benchmarks.py`): the chosen adaptive AI against the main opponent, main condition, all senders. Also: only P1 and P2 send (main condition), one-hole and two-hole plates, false holes, and graphs up to 70 recordings.
+8. The final test is prepared for the chosen AIs and the main opponent, tried on training plates, and not run.
+
+**For the graphs:** the old list goes on to 70 as before. The new list is continued from 31 to 70 on the same 102 plates with one draw each, as the lists before; if that doesn't fit into the hours, it ends at 30.
+
+**Not the final verdict:** the 52 plates choose the main opponent, the version, when to stop and the strength of the correction. The final test has other plates.
