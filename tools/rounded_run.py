@@ -76,7 +76,7 @@ def speed(seconds=WINDOW):
                 if n[1]-q[p][1] == 3 and 1200 < n[0]-q[p][0] < 2200: at.append(t)
                 q[p] = n
         if t > look: g.append(gpu()); own.append(solving()); look = t+5
-    d = [y-x for x, y in zip(at, at[1:])]; return dict(s_per_step=round(statistics.median(d)/10, 4) if len(d) >= 8 else None, checks_seen=len(d), spread=round(statistics.pstdev(d)/10, 4) if d else None, gpu=round(statistics.fmean(g), 1), own_work_share=round(statistics.fmean(own), 2))
+    d = [y-x for x, y in zip(at, at[1:])]; return dict(s_per_step=round(statistics.median(d)/10, 4) if len(d) >= 8 else None, explained=round(len(d)*statistics.median(d)/seconds, 3) if d else 0., checks_seen=len(d), spread=round(statistics.pstdev(d)/10, 4) if d else None, gpu=round(statistics.fmean(g), 1), own_work_share=round(statistics.fmean(own), 2))
 
 
 def solving():
@@ -130,7 +130,7 @@ def compare_speed(long=False):
     n = training(); w = speed(LONG if long else WINDOW); a = alone(ALONE if long else WINDOW); b = state.get('before') or {}; same = b.get('training') == n == training(); key = 's_per_step' if a['s_per_step'] and w['s_per_step'] else 'gpu'
     q = {'against my work paused': w[key]/a[key] if key == 's_per_step' else a[key]/max(w[key], .1)}
     if key == 's_per_step' and same: q['against before my start'] = w[key]/b['s_per_step']
-    clear = n == training() and w['own_work_share'] >= .7 and all(.5 < v < 3 for v in q.values()) and key == 's_per_step'
+    clear = n == training() and w['own_work_share'] >= .7 and all(.5 < v < 3 for v in q.values()) and key == 's_per_step' and all(.85 < x['explained'] < 1.1 for x in (w, a))          # only training in both windows: checks x time between them = length of the window
     return note(dict(time=now(), kind='long, before the full run' if long else 'regular', training=n, with_my_work=w, paused=a, before_my_start=b if same else None, measured_by=key, time_per_step_ratio={k: round(v, 3) for k, v in q.items()}, worst=round(max(q.values()), 3), clear=clear, threads=state['threads'], reported=reported()))
 
 
@@ -150,8 +150,8 @@ def monitor():
             if time.time() < due or not solving(): continue
             long = 'gate' not in state; r = compare_speed(long)
             if not r['clear'] and tries < 3: tries += 1; due = time.time()+(5 if long else 180); say('not a clear comparison (the AI was testing or changed its step, or my work was not solving): again'); continue
-            tries = 0; due = time.time()+EVERY
-            if r['worst'] > SLOWER and state['threads'] > 1:
+            tries = 0; due = time.time()+(EVERY if r['clear'] else SECOND)
+            if r['clear'] and r['worst'] > SLOWER and state['threads'] > 1:
                 state['threads'] = max(1, state['threads']//2); save(); say(f'the AI is {100*(r["worst"]-1):.0f} % slower: only {state["threads"]} threads from now on, and checked again'); end('fewer threads'); due = time.time()+(5 if long else SECOND)
             elif long and r['clear']: state['gate'] = dict(time=now(), worst=r['worst'], threads=state['threads']); save()
         except psutil.Error: pass
