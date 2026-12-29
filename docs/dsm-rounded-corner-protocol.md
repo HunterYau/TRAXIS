@@ -51,3 +51,7 @@ Changes, 22:10 (before any rounded order was calculated):
 Changes, 22:25 (before any rounded order was finished):
 - Asked for by Hunter: before the full run the AI's time per step is compared over at least 10 minutes (11 minutes with my work running, then 4 minutes with it paused). It counts against both: my work paused, and before my start (0.313 s per step), the latter only while the same training goes on. More than 10 % slower: half the threads and the same comparison again. Then every 30 minutes, 2 minutes each. The AI goes first, also if the tables then take more than 12 hours; I ask only if they would need 12 hours or more with all 12 threads.
 - Memory: both matrices of an order are built once in the main process and shared by the workers (before: 4 GB kept in the main process and a copy in every worker). The numbers do not change.
+
+Changes, 22:40 (before any rounded order was finished; no limit, check or setting changed):
+- A failure now stops only its own part: if a table fails a check, that table and the plates that need it are left out and the rest goes on. PROOF.json then lists the missing plates under `not_made` and has `complete: false`.
+- `examples/dsm_rounded_rehearsal.py` runs the later steps (table checks, plates, glue parts, proof, comparison) once with made-up tables in a folder of its own, which it removes, so that programming faults show up early. None of its numbers is a result.

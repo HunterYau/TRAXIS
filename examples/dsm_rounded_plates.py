@@ -28,6 +28,12 @@ LABEL = 'testing only, never for training and never for choosing settings'
 def plan(): P = {p['plate']: p for p in json.loads((SHARP/'R06_plan.json').read_text())['plates']}; return {n: P[n] for n in NAMES}
 
 
+def ready(D, d):
+    """The checked rounded table of this size exists."""
+    try: ro.load(D, d); return True
+    except (OSError, ValueError, KeyError): return False
+
+
 def new_name(n): return f'{n}_rho{ro.RHO_MM:g}'
 
 
@@ -59,18 +65,20 @@ def make():
     def table_of(D, d): T, n, i = ro.load(D, d); info[(float(D), float(d))] = i; return T, n
     for k in ('plates', 'glue_parts', 'tables'): (OUT/k).mkdir(parents=True, exist_ok=True)
     (OUT/'README.txt').write_text('real_plate_rounded_corners: simulated signals of the real plates P02 to P06; every hole has a 0.25 mm rounded inside corner between wall and floor, the rim at the surface is sharp.\nFOR TESTING ONLY. NEVER for training, and never for choosing settings.\nplates/ signals, glue_parts/ S0 and A0 parts for other glue thicknesses, tables/ the rounded tables used, comparison/ sharp against rounded, PROOF.json one record per plate.\nThe sharp versions are in real_plate_predictions. Everything except the scattering table is the same.\n')
-    for s in ro.LEVEL: T, n, i = ro.load(*s); [shutil.copy2(ro.TABLES/f'{Path(i["file"]).stem}{x}', OUT/'tables') for x in ('.npz', '.json')]
+    have = [s for s in ro.LEVEL if ready(*s)]; missing = {}
+    for s in have: T, n, i = ro.load(*s); [shutil.copy2(ro.TABLES/f'{Path(i["file"]).stem}{x}', OUT/'tables') for x in ('.npz', '.json')]
     for n, p in plan().items():
+        if (m := [f'{q["diameter"]:g} x {q["depth"]:g}' for q in p['defects'] if not ready(q['diameter'], q['depth'])]): missing[n] = f'no checked rounded table for {", ".join(m)}'; print(n, 'NOT MADE:', missing[n], flush=True); continue
         f = OUT/f'plates/{new_name(n)}.npz'; g = OUT/f'glue_parts/{new_name(n)}.parts.npz'; info.clear(); [ro.load(q['diameter'], q['depth']) for q in p['defects']]; tab = [dict(ro.load(q['diameter'], q['depth'])[2], hole=i+1) for i, q in enumerate(p['defects'])]; old = SHARP/f'plates/{n}.npz'
         for x in (f, g): x.unlink(missing_ok=True)
         extra = dict({k: p[k] for k in ('split', 'group')}, kind='real_plate_rounded', use=LABEL, training_allowed=False, defect_kind=f'flat round recess, bottom face, inside corner rounded {ro.RHO_MM:g} mm (wall/floor), rim at the surface sharp', corner_radius_mm=ro.RHO_MM, scattering_tables=tab, real_plate=n, sharp_version=dict(file=str(old), sha256=ro.sha(old)))
         r = dp.make(b, new_name(n), p['defects'], OUT/'plates', refused=OUT/'refused', extra=extra, table_of=table_of)
-        if not r['accepted']: raise SystemExit(f'{n} refused: {r["problems"]}')
+        if not r['accepted']: missing[n] = f'refused: {r["problems"]}'; print(n, 'NOT MADE:', missing[n], flush=True); continue
         q, err = glue(f, OUT/'glue_parts', lambda D, d: dict(zip(('T', 'nT'), ro.load(D, d))))
         with np.load(f) as z, np.load(old) as o, np.load(q) as gp:
             m = json.loads(str(z['meta'])); mo = json.loads(str(o['meta'])); ys, yr = o['y'].astype(float), z['y'].astype(float); ch = np.linalg.norm(yr-ys, axis=-1)/np.linalg.norm(ys, axis=-1); c = dict(used_the_rounded_tables=info == {(float(t['diameter']), float(t['depth'])): {k: v for k, v in t.items() if k != 'hole'} for t in tab}, table_hash_in_file=[t['sha256'] for t in m['scattering_tables']] == [ro.sha(ro.TABLES/t['file']) for t in tab], corner_radius_in_file=m['corner_radius_mm'] == ro.RHO_MM, same_holes=m['defects'] == mo['defects'], same_healthy=m['healthy_sha256'] == mo['healthy_sha256'], same_pairs_times_bursts=all(np.array_equal(z[k], o[k]) for k in ('t', 'transmitter', 'receiver', 'burst_hz')), every_signal_differs=bool((ch > 1e-4).all()), glue_parts_belong_to_it=str(gp['plate_sha256']) == ro.sha(f), glue_parts_differ=float(np.abs(gp['parts']-np.load(SHARP/f'glue_parts/{n}.parts.npz')['parts']).max()) > 0, never_training=m['training_allowed'] is False)
         proof[n] = dict(file=str(f), sha256=ro.sha(f), tables=tab, corner_radius_mm=ro.RHO_MM, smallest_change=float(ch.min()), median_change=float(np.median(ch)), largest_change=float(ch.max()), glue_parts_error_of_sum=err, checks=c, passed=all(c.values())); print(n, 'PASSED' if proof[n]['passed'] else 'FAILED', json.dumps({k: v for k, v in proof[n].items() if k != 'tables'}), flush=True)
-    ok = all(p['passed'] for p in proof.values()) and len(proof) == 5; o = dict(plates=proof, read_only_inputs=used, commit=json.loads(str(np.load(OUT/f'plates/{new_name("P02")}.npz')['meta']))['commit'], passed=ok); ro.dump(OUT/'PROOF.json', o); ro.dump(ro.RES/'plates_proof.json', o); print('plates', 'PASSED' if ok else 'FAILED'); return ok
+    ok = all(p['passed'] for p in proof.values()) and bool(proof); o = dict(plates=proof, not_made=missing, read_only_inputs=used, commit=dp.st.commit(), passed=ok, complete=len(proof) == 5); ro.dump(OUT/'PROOF.json', o); ro.dump(ro.RES/'plates_proof.json', o); print('plates', 'PASSED' if ok else 'FAILED'); return ok
 
 
 def timing(a, b, dt, f):
@@ -84,8 +92,8 @@ def timing(a, b, dt, f):
 
 def compare():
     """Window 0-400 us as in the plate checks. weak: strength below 10 % of the strongest pair of the same plate and frequency."""
-    rows = []; out = {}
-    for n in NAMES:
+    rows = []; out = {}; made = [n for n in NAMES if (OUT/f'plates/{new_name(n)}.npz').exists()]
+    for n in made:
         with np.load(SHARP/f'plates/{n}.npz') as o, np.load(OUT/f'plates/{new_name(n)}.npz') as z: t = o['t']; hz = o['burst_hz']; tx, rx = o['transmitter'].astype(str), o['receiver'].astype(str); W = t <= T_END; ys, yr = o['y'][:, :, W].astype(float), z['y'][:, :, W].astype(float)
         dt = t[1]-t[0]
         for f in KHZ:
@@ -100,13 +108,13 @@ def compare():
         for d in (C, ro.RES):
             with open(d/f, 'w', newline='') as h: w = csv.DictWriter(h, list(T[0])); w.writeheader(); w.writerows([{k: f'{v:.4g}' if isinstance(v, (float, np.floating)) else v for k, v in x.items()} for x in T])
     S = {}
-    for n in (*NAMES, 'all'):
+    for n in (*made, 'all'):
         for f in KHZ:
             q = [x for x in rows if x['khz'] == f and n in ('all', x['plate'])]; st = [x for x in q if not x['weak']]; we = [x for x in q if x['weak']]; a = lambda k, X: np.array([x[k] for x in X])
             S[f'{n} {f} kHz'] = dict(change_percent_median=np.median(a('change_percent', q)), change_percent_largest_strong=a('change_percent', st).max(), change_percent_largest=a('change_percent', q).max(), strength_percent_median=np.median(a('strength_percent', st)), strength_percent_range=[a('strength_percent', st).min(), a('strength_percent', st).max()], timing_periods_median=np.median(a('timing_periods', st)), timing_periods_range=[a('timing_periods', st).min(), a('timing_periods', st).max()], weak_pairs=len(we), weak_difference_volt_largest=a('largest_difference_volt', we).max() if we else None, weak_difference_against_strongest_percent=a('difference_against_strongest_pair_percent', we).max() if we else None)
     ro.dump(ro.RES/'comparison.json', S); ro.dump(C/'summary.json', S)
     for k, v in S.items(): print(k, json.dumps(v, default=lambda x: round(float(x), 4)))
-    F = sorted(p for p in OUT.rglob('*') if p.is_file() and p.name != 'SHA256SUMS.txt'); (OUT/'SHA256SUMS.txt').write_text(''.join(f'{ro.sha(p)}  {p.relative_to(OUT)}\n' for p in F)); return len(rows) == 5*5*56
+    F = sorted(p for p in OUT.rglob('*') if p.is_file() and p.name != 'SHA256SUMS.txt'); (OUT/'SHA256SUMS.txt').write_text(''.join(f'{ro.sha(p)}  {p.relative_to(OUT)}\n' for p in F)); return bool(made) and len(rows) == len(made)*5*56
 
 
 if __name__ == '__main__': os.chdir(ro.ROOT); sys.exit(0 if dict(same=same, make=make, compare=compare)[sys.argv[1]]() else 1)

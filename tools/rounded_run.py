@@ -202,7 +202,7 @@ def private():
     return m
 
 
-def run(make, gb=1.5, py=PY, size=None):
+def run(make, gb=1.5, py=PY, size=None, may_fail=False):
     """One step in its own process group, repeated if it had to be ended. make(workers, threads) -> arguments, or a list of (python, arguments) that run side by side with one thread each. Returns the exit code."""
     global child
     fails = 0
@@ -228,7 +228,9 @@ def run(make, gb=1.5, py=PY, size=None):
         if c == 0 and size and big: state.setdefault('gb', {})[size] = round(max(.4, 1.15*big), 2); save()
         if c in (0, 3): say(f'done ({time.time()-t0:.0f} s, lowest free RAM {lowest:.1f} GB, used about {f0-lowest:.1f} GB): {" ".join(a)}'); return c
         fails += 1; say(f'exit code {c}: {" ".join(a)}')
-        if fails == 2 or many or a[1] != 'order': say('STOPPED: a step failed'); sys.exit(1)
+        if fails == 2 or many or a[1:2] != ['order']:
+            if may_fail: return c
+            say('STOPPED: a step failed'); sys.exit(1)
         time.sleep(30)
 
 
@@ -247,13 +249,17 @@ def times():
 
 def once(name, make, **k):
     if name in state['done']: return
-    say(f'start: {name}'); run(make, **k); state['done'][name] = now(); save(); say(f'passed: {name}')
+    say(f'start: {name}'); c = run(make, **k)
+    if c: say(f'FAILED: {name}. Going on with the rest'); return          # only with may_fail; otherwise run() has stopped
+    state['done'][name] = now(); save(); say(f'passed: {name}')
 
 
 def first():
     for D, d, n in REPEAT: once(f'sharp {D} x {d} order {n} again', lambda w, t, D=D, d=d, n=n: (R, 'repeat', D, d, n, w), gb=.8)
     once('mode signs of the three meshes', lambda w, t: (R, 'modes'), gb=1.); once('P05 again from the sharp tables', lambda w, t: (P, 'same'), gb=1., py=PLATE_PY)
-    for D, d in SIZES: once(f'timed order {D} x {d}', lambda w, t, D=D, d=d: (R, 'order', D, d, w, t, TIMED), gb=need(D), size=D)
+    for D, d in SIZES:
+        once(f'timed order {D} x {d}', lambda w, t, D=D, d=d: (R, 'order', D, d, w, t, TIMED), gb=need(D), size=D, may_fail=True)
+        once('rehearsal of checks, plates and comparison with made-up tables', lambda w, t: ('examples.dsm_rounded_rehearsal',), gb=1.5, py=PLATE_PY, may_fail=True)
     T = times(); state['estimate'] = T; h = sum(v['hours_left'] for v in T.values()); h12 = sum(v['hours_all_with_12_threads'] for v in T.values()); state['estimate_hours'] = h12; save(); say('estimate: '+json.dumps(T)); say(f'about {h:.1f} hours left with the threads used now; {h12:.1f} hours in all with 12 threads: {"under" if h12 < HOURS else "NOT under"} {HOURS:g} (longer because the AI goes first is allowed)')
 
 
@@ -265,11 +271,14 @@ def everything():
         D, d = SIZES[0]; say('the long comparison with the AI is not finished: one more order for it'); run(lambda w, t: (R, 'order', D, d, w, t), gb=need(D), size=D)
     if ai() and 'gate' not in state: state['threads'] = min(state['threads'], THREADS//2); save(); say(f'no clear long comparison with the AI yet: {state["threads"]} threads until there is one')
     for D, d in SIZES:
-        if f'table {D} x {d}' in state['done']: continue
-        while run(lambda w, t: (R, 'order', D, d, w, t), gb=need(D), size=D) != 3: say('left: '+json.dumps({k: v['hours_left'] for k, v in times().items()}))
-        once(f'table {D} x {d}', lambda w, t: (R, 'finish', D, d))
+        n = f'table {D} x {d}'
+        if n in state['done']: continue
+        while (c := run(lambda w, t: (R, 'order', D, d, w, t), gb=need(D), size=D, may_fail=True)) == 0: say('left: '+json.dumps({k: v['hours_left'] for k, v in times().items()}))
+        if c == 3: say(f'start: checks of {n}'); c = run(lambda w, t: (R, 'finish', D, d), may_fail=True)
+        if c == 0: state['done'][n] = now(); state.get('failed', {}).pop(n, None); save(); say(f'passed: {n}')
+        else: state.setdefault('failed', {})[n] = now(); save(); say(f'FAILED: {n}. Only this table and its plates are left out; going on with the rest')
     for n in ('make', 'compare'): once(n, lambda w, t, n=n: (P, n), gb=1., py=PLATE_PY)
-    say('ALL DONE')
+    say('ALL DONE'+(f', but without {", ".join(state["failed"])}' if state.get('failed') else ''))
 
 
 if __name__ == '__main__':
