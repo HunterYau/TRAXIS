@@ -37,7 +37,9 @@ class Draw:
         c = self.c; R = lambda *n: torch.rand(b, *n, device=self.d, generator=gen); U = lambda *n: 2*R(*n)-1; level = torch.multinomial(torch.tensor(c['mix'], device=self.d), b, True, generator=gen); at = lambda k, n=0: torch.tensor(c[k], device=self.d)[level].reshape(-1, *[1]*n); half = lambda v: (v/2, -v/2)
         t, a = U()*c['shared_thickness_mm'], U()*c['shared_direction']; dt, da = U()*at('thickness_mm'), U()*at('direction'); out = dict(level=level)
         for role, x, y in zip(ROLES, half(dt), half(da)): out[role] = dict(thickness=t+x, direction=a+y, strength=U(8, 2)*at('pzt_strength', 2), delay=U(8, 2)*at('pzt_delay_us', 2), crosstalk=R(56)*at('crosstalk', 1), edges=R(4)*at('edges', 1), pulse=U(3)*at('pulse', 1))
-        return dict(out, noise=1+R()*(at('noise')-1), hum=U(280, 2)*at('hum', 2))
+        out = dict(out, noise=1+R()*(at('noise')-1), hum=U(280, 2)*at('hum', 2))
+        if c.get('small_without'): none = (level == 0) & (R() < c['small_without']); keep = lambda v: v*(~none).reshape(-1, *[1]*(v.dim()-1)); out = dict(out, none=none, noise=1+keep(out['noise']-1), hum=keep(out['hum']), **{q: {k: keep(v) for k, v in out[q].items()} for q in ROLES})          # this share of the small kind has no extra differences at all
+        return out
 
 
 def fixed(numbers, device='cuda'):

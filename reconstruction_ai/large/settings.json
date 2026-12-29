@@ -2,7 +2,7 @@
  "data_folder": "/mnt/nvme/hunter",
  "expected_plates": {"train": 1718, "validation": 157, "test": 239},
  "unseen_sizes": {"what": "plates with hole sizes that only the final test sees, inside data_folder. count: the final test starts only with all of them", "folder": "TRAXIS-extras/final_test_unseen_sizes/plates", "count": 39},
- "limits": {"gpu_hours": 26, "threads": 1, "rss_mib": 2500, "free_ram_mib": 1536, "vram_mib": 6656, "free_vram_mib": 1024, "other_gpu_mib": 1500,
+ "limits": {"gpu_hours": 20, "threads": 1, "rss_mib": 2500, "free_ram_mib": 1536, "vram_mib": 6656, "free_vram_mib": 1024, "other_gpu_mib": 1500,
             "large_gpu": {"what": "used instead on a GPU with at least from_vram_gib, such as the RTX 5090", "from_vram_gib": 20, "threads": 4, "rss_mib": 16000, "free_ram_mib": 4096, "vram_mib": 28000, "free_vram_mib": 1500, "other_gpu_mib": 1500}},
 
  "switches": {"A": false, "B": false, "C": false, "D": false, "E": false},

@@ -1693,3 +1693,31 @@ Without extra differences: position 5.7 against 5.6 mm, width 4.7 against 5.9 mm
 Without extra differences the loss is mostly in two-hole plates (71.5% to 56.2%) and holes 0.75 mm deep (55.9% to 36.8%); one-hole plates lose 2.2 points. So the first failure was not only chance. Whether the loss disappears with more steps is not known: both trainings had 6,000. Everything stopped here: no crosstalk test, no short training with it, no long training, no adaptive AI. The removal of crosstalk is written but was never tested; it is kept apart in the local branch `crosstalk-draft`. By mistake its first development test (training plates) was started right after the failed check; it broke off after 0.9 s without a result.
 
 **The finished AI with and without the correction for thickness and direction** (from Later work 27; 105 plates, 35 recordings, found / false holes per 100 scans): thickness 0.03 mm 57.1% / 51 without, 93.3% / 6 with; 0.10 mm 39.0% / 133, 91.8% / 8; direction 0.5% 47.2% / 86, 93.3% / 6; 1.5% 28.4% / 141, 91.5% / 8; no difference 95.4% / 4 both.
+
+## Later work 31 (2026-12-29): crosstalk removed, a baseline, fine-tuning. Plan and limits, written before the test
+
+**The new mix failed its limits twice** (Later work 30: first on 13 plates, then on all 105). The user therefore gave up the new training from the start. New plan: the finished AI (45,000 steps) stays, and is only trained a little further if it needs it. At most 20 GPU hours for all work together, with everything before.
+
+**What crosstalk removal does** (`crosstalk.py`, preparation 3). Crosstalk is the sending pulse, at time 0. The first wave needs at least 36 us (closest PZTs: 210 mm). The known pulse is fitted to the part of every recording before the first possible wave, and subtracted. It uses the recording, its frequency and the planned PZT positions, nothing hidden. The noise is judged after that; clipping and a silent end in the recording itself.
+
+**Development on 24 training plates** (not a result):
+
+| Differences | Refused before | Refused now |
+|---|---|---|
+| small | 8.1% | 5.3% |
+| medium | 23.3% | 4.3% |
+| strong | 91.4% | 3.8% |
+
+Crosstalk left with strong differences: 12-22% of the signal before, 1.2-2.2% after. **Overlap:** only at 100 kHz on the 210 mm paths the pulse (50 us) is not over when the first wave can arrive. There 3.1% is left, and a recording without crosstalk is changed by 2.7% (elsewhere 0.5-0.9%).
+
+**Limits** (all in `tune_plan.py`; 105 reconstruction checking plates, 35 recordings):
+
+- Crosstalk: with strong differences at most 10% of the good recordings refused. Broken recordings found at most 2 points less often than now. Without extra differences at most 1 point fewer holes.
+- "Than now" means today's check on the same recordings **without** crosstalk. With strong crosstalk today's check refuses nearly everything, so it also "finds" nearly every broken recording. That simple comparison is reported too, and it will look worse.
+- The limit for broken recordings is for all seven kinds together, at every level of differences. Each kind is reported. In the development "wrong strength" and "swapped wires" were found up to about 2-4 points less often; the check can't really see these two, it only refused some of them by chance.
+- Nothing is trained if the finished AI finds at least 92% with medium and at least 85% with strong differences.
+- Fine-tuning: 15,000 steps, learning rate 0.0002 instead of 0.001, last step used. A quarter of the examples without extra differences, a quarter small, 35% medium, 15% strong. Two-hole plates and plates with a hole of at most 1.0 mm depth are shown more often.
+- The fine-tuned AI is used only if: without extra differences at most 2 points fewer holes and at most 2 more false holes per 100 scans; medium at least 5 points more holes or at least 92% found; not more false holes on healthy scans (200 scans together).
+- At the end the chosen AI is tested on the sharp and the rounded copies of the real plates. Only a look. P05 has no rounded copy (refused by the check of its signals).
+
+**Tests:** `test_tune.py`, with the checks that the true values can be erased. One of my own new tests failed first: its made-up recordings went silent in the middle, so a recording that stops early could not be seen. They now have echoes until the end; the limit of the test stayed.
