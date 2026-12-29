@@ -66,6 +66,57 @@
    },
    "passed": true
   },
+  "P04": {
+   "file": "/mnt/nvme/hunter/real_plate_rounded_corners/plates/P04_rho0.25.npz",
+   "sha256": "e50e425c3ba0240f1aabd7e48272eeb00d48ee472ab4b1ccc5a57e1720fe4f59",
+   "tables": [
+    {
+     "diameter": 40,
+     "depth": 2.0,
+     "corner_radius_mm": 0.25,
+     "mesh": "global_L1",
+     "file": "D40_d2_rho0.25_global_L1_g1800.npz",
+     "sha256": "c1b997b5aba8770e660dc4abe2fa3a1b320fecbce5799cfb9606afff62abd7b4",
+     "accepted_exception": {
+      "check": "C4 (table from two fit rings, at most 1e-3 per judged value)",
+      "values": 6,
+      "order": 4,
+      "entry": "A0 to S0",
+      "kHz": [
+       23.33,
+       23.89,
+       24.44,
+       25.0,
+       25.56,
+       26.11
+      ],
+      "largest": 0.00162,
+      "limit": 0.001,
+      "text": "6 values at order 4, A0 to S0, 23-26 kHz, differ by up to 0.16 % instead of 0.1 %. Accepted by Hunter on 2026-12-29 AFTER seeing the result. The limit stays the same for everything else."
+     },
+     "hole": 1
+    }
+   ],
+   "corner_radius_mm": 0.25,
+   "smallest_change": 0.025872087743775647,
+   "median_change": 0.09187214345536626,
+   "largest_change": 0.1703029268388238,
+   "glue_parts_error_of_sum": 2.6589613963379693e-08,
+   "checks": {
+    "used_the_rounded_tables": true,
+    "table_hash_in_file": true,
+    "corner_radius_in_file": true,
+    "same_holes": true,
+    "same_healthy": true,
+    "same_pairs_times_bursts": true,
+    "every_signal_differs": true,
+    "glue_parts_belong_to_it": true,
+    "glue_parts_differ": true,
+    "never_training": true,
+    "exception_in_file": true
+   },
+   "passed": true
+  },
   "P06": {
    "file": "/mnt/nvme/hunter/real_plate_rounded_corners/plates/P06_rho0.25.npz",
    "sha256": "1889d895f246995d3e928f357e4c5de60eb82fb9debf25192eace17cbc398965",
@@ -110,8 +161,7 @@
   }
  },
  "not_made": {
-  "P04": "no checked rounded table for 40 x 2",
-  "P05": "no checked rounded table for 40 x 2"
+  "P05": "refused: [\"causality: 6.91e-03 of the signal before the first possible arrival at ('P7', 'P5', 100000.0) (limit 0.005); 4 signals\"]"
  },
  "read_only_inputs": [
   "/mnt/nvme/hunter/TRAXIS-adaptive-calculation/fits/x160_y180.npy",
@@ -133,7 +183,7 @@
   "/mnt/nvme/hunter/TRAXIS-adaptive-calculation/walls/e7aa50184450cc18d872.npz",
   "/mnt/nvme/hunter/TRAXIS-adaptive-calculation/walls/fa14c8f7a8907d1440af.npz"
  ],
- "commit": "4c7db713cb26311387fc4674c013b487fbedce45",
+ "commit": "4d158ddaa5b74c511517950a2fd85ca6787c6e68",
  "passed": true,
  "complete": false
 }

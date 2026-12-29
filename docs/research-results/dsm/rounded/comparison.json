@@ -179,6 +179,96 @@
   "weak_difference_volt_largest": null,
   "weak_difference_against_strongest_percent": null
  },
+ "P04 100 kHz": {
+  "change_percent_median": 6.5390439615130305,
+  "change_percent_largest_strong": 11.233069456083134,
+  "change_percent_largest": 11.233069456083134,
+  "strength_percent_median": -0.3523431321494963,
+  "strength_percent_range": [
+   -3.8670186011101504,
+   3.8881968664413735
+  ],
+  "timing_periods_median": -0.004644232882771202,
+  "timing_periods_range": [
+   -0.012031505884752875,
+   0.0010473813258814865
+  ],
+  "weak_pairs": 0,
+  "weak_difference_volt_largest": null,
+  "weak_difference_against_strongest_percent": null
+ },
+ "P04 150 kHz": {
+  "change_percent_median": 6.522544700113709,
+  "change_percent_largest_strong": 12.239750056389429,
+  "change_percent_largest": 12.239750056389429,
+  "strength_percent_median": 0.34823915849904186,
+  "strength_percent_range": [
+   -3.4691384202855224,
+   1.8766400471094347
+  ],
+  "timing_periods_median": -0.00608088096258815,
+  "timing_periods_range": [
+   -0.012407863393567569,
+   -0.0015085231237008379
+  ],
+  "weak_pairs": 0,
+  "weak_difference_volt_largest": null,
+  "weak_difference_against_strongest_percent": null
+ },
+ "P04 200 kHz": {
+  "change_percent_median": 7.7633783525801,
+  "change_percent_largest_strong": 13.760219687158015,
+  "change_percent_largest": 13.760219687158015,
+  "strength_percent_median": 0.7785507613310094,
+  "strength_percent_range": [
+   -2.019784018559667,
+   3.5326670176744956
+  ],
+  "timing_periods_median": -0.0049091052274449895,
+  "timing_periods_range": [
+   -0.015274819446714272,
+   0.001547861983717177
+  ],
+  "weak_pairs": 0,
+  "weak_difference_volt_largest": null,
+  "weak_difference_against_strongest_percent": null
+ },
+ "P04 250 kHz": {
+  "change_percent_median": 8.60693098527894,
+  "change_percent_largest_strong": 14.149352914719191,
+  "change_percent_largest": 14.149352914719191,
+  "strength_percent_median": -0.1353184246112027,
+  "strength_percent_range": [
+   -3.2924873708537583,
+   1.6109797078680765
+  ],
+  "timing_periods_median": -0.005509878407732672,
+  "timing_periods_range": [
+   -0.01434022488535111,
+   0.005806296300521225
+  ],
+  "weak_pairs": 0,
+  "weak_difference_volt_largest": null,
+  "weak_difference_against_strongest_percent": null
+ },
+ "P04 300 kHz": {
+  "change_percent_median": 10.283378996005439,
+  "change_percent_largest_strong": 16.063058028882544,
+  "change_percent_largest": 16.063058028882544,
+  "strength_percent_median": -1.0370790170641409,
+  "strength_percent_range": [
+   -3.1870207337106438,
+   1.1584388552171365
+  ],
+  "timing_periods_median": -0.004605644137932112,
+  "timing_periods_range": [
+   -0.013946373477012582,
+   0.0008773921005460523
+  ],
+  "weak_pairs": 0,
+  "weak_difference_volt_largest": null,
+  "weak_difference_against_strongest_percent": null
+ },
  "P06 100 kHz": {
   "change_percent_median": 3.5213095653592656,
   "change_percent_largest_strong": 7.77025419563571,
@@ -270,35 +360,35 @@
   "weak_difference_against_strongest_percent": null
  },
  "all 100 kHz": {
-  "change_percent_median": 2.894052796594294,
-  "change_percent_largest_strong": 7.77025419563571,
-  "change_percent_largest": 8.820156481456358,
-  "strength_percent_median": -0.4828363216921705,
+  "change_percent_median": 3.7696391036815675,
+  "change_percent_largest_strong": 11.233069456083134,
+  "change_percent_largest": 11.233069456083134,
+  "strength_percent_median": -0.4093278238202047,
   "strength_percent_range": [
-   -3.8513173303731274,
-   1.4068312790510573
+   -3.8670186011101504,
+   3.8881968664413735
   ],
-  "timing_periods_median": -0.0020105870952230208,
+  "timing_periods_median": -0.002510575692444372,
   "timing_periods_range": [
-   -0.006206066058768836,
-   0.0007650015895862311
+   -0.012031505884752875,
+   0.0010473813258814865
   ],
   "weak_pairs": 30,
   "weak_difference_volt_largest": 1.604975841473788e-05,
   "weak_difference_against_strongest_percent": 0.6713591477931259
  },
  "all 150 kHz": {
-  "change_percent_median": 3.350021016485401,
-  "change_percent_largest_strong": 7.080676002167535,
-  "change_percent_largest": 9.553714851556288,
-  "strength_percent_median": -0.19542165426262303,
+  "change_percent_median": 3.943451791557541,
+  "change_percent_largest_strong": 12.239750056389429,
+  "change_percent_largest": 12.239750056389429,
+  "strength_percent_median": 0.013594250612025682,
   "strength_percent_range": [
    -3.7303664346059917,
    4.040652224851837
   ],
-  "timing_periods_median": -0.002493759567934557,
+  "timing_periods_median": -0.0030976077585372183,
   "timing_periods_range": [
-   -0.0081592632446902,
+   -0.012407863393567569,
    0.001149825537654248
   ],
   "weak_pairs": 10,
@@ -306,53 +396,53 @@
   "weak_difference_against_strongest_percent": 0.8971695043763382
  },
  "all 200 kHz": {
-  "change_percent_median": 4.236680874583424,
-  "change_percent_largest_strong": 11.537772794344509,
-  "change_percent_largest": 11.537772794344509,
-  "strength_percent_median": -0.031219434321155815,
+  "change_percent_median": 4.957956024161445,
+  "change_percent_largest_strong": 13.760219687158015,
+  "change_percent_largest": 13.760219687158015,
+  "strength_percent_median": 0.3931093249030071,
   "strength_percent_range": [
    -3.8974524626060547,
    3.8938073136699503
   ],
-  "timing_periods_median": -0.0029445947043733526,
+  "timing_periods_median": -0.0031630423088521223,
   "timing_periods_range": [
-   -0.008981135844587762,
-   0.0002110192369198213
+   -0.015274819446714272,
+   0.001547861983717177
   ],
   "weak_pairs": 4,
   "weak_difference_volt_largest": 6.80091034155339e-06,
   "weak_difference_against_strongest_percent": 0.7520042899046849
  },
  "all 250 kHz": {
-  "change_percent_median": 5.673698083297295,
-  "change_percent_largest_strong": 10.325474062188347,
-  "change_percent_largest": 10.325474062188347,
-  "strength_percent_median": -0.28058077267480996,
+  "change_percent_median": 6.454751620671599,
+  "change_percent_largest_strong": 14.149352914719191,
+  "change_percent_largest": 14.149352914719191,
+  "strength_percent_median": -0.2683242607575187,
   "strength_percent_range": [
    -3.90541343497659,
    4.852880480900401
   ],
-  "timing_periods_median": -0.003418913380486611,
+  "timing_periods_median": -0.0039296307224421945,
   "timing_periods_range": [
-   -0.009995464587703552,
-   0.0006929639960352164
+   -0.01434022488535111,
+   0.005806296300521225
   ],
   "weak_pairs": 2,
   "weak_difference_volt_largest": 4.837125743506476e-06,
   "weak_difference_against_strongest_percent": 0.5410367866936465
  },
  "all 300 kHz": {
-  "change_percent_median": 6.803892457322657,
-  "change_percent_largest_strong": 10.722932888177679,
-  "change_percent_largest": 10.722932888177679,
-  "strength_percent_median": -0.8885658083997272,
+  "change_percent_median": 7.23065967570194,
+  "change_percent_largest_strong": 16.063058028882544,
+  "change_percent_largest": 16.063058028882544,
+  "strength_percent_median": -0.921019720813393,
   "strength_percent_range": [
    -5.058687090939584,
    3.027081483821914
   ],
-  "timing_periods_median": -0.003458001816293028,
+  "timing_periods_median": -0.0037434915674521858,
   "timing_periods_range": [
-   -0.010198462036774223,
+   -0.013946373477012582,
    0.002923452543177597
   ],
   "weak_pairs": 0,

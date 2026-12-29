@@ -26,8 +26,75 @@
  "A0_entries_smallest_change_if_turned_round": 1.725457801280396,
  "largest_change": 0.49382902340348933,
  "wall_h": 1.9865301933553483,
- "problems": [
-  "C4 1.6e-03 above 0.001"
+ "problems": [],
+ "passed": "with the accepted exception",
+ "C4_values_over_limit": [
+  {
+   "order": 4,
+   "f_hz": 23333.333333333336,
+   "i": 0,
+   "j": 1,
+   "err": 0.0016195083341179447,
+   "rel_size": 0.0010456644425844454
+  },
+  {
+   "order": 4,
+   "f_hz": 23888.88888888889,
+   "i": 0,
+   "j": 1,
+   "err": 0.0014579892084040254,
+   "rel_size": 0.0011173431344831707
+  },
+  {
+   "order": 4,
+   "f_hz": 24444.444444444445,
+   "i": 0,
+   "j": 1,
+   "err": 0.0013191411758082994,
+   "rel_size": 0.00119231705811447
+  },
+  {
+   "order": 4,
+   "f_hz": 25000.0,
+   "i": 0,
+   "j": 1,
+   "err": 0.0011996417288706626,
+   "rel_size": 0.0012739693753999993
+  },
+  {
+   "order": 4,
+   "f_hz": 25555.555555555555,
+   "i": 0,
+   "j": 1,
+   "err": 0.0010968072639911484,
+   "rel_size": 0.0013689674741429497
+  },
+  {
+   "order": 4,
+   "f_hz": 26111.111111111113,
+   "i": 0,
+   "j": 1,
+   "err": 0.0010084442811241544,
+   "rel_size": 0.0014893698420715591
+  }
  ],
- "passed": false
+ "accepted_exception": {
+  "check": "C4 (table from two fit rings, at most 1e-3 per judged value)",
+  "values": 6,
+  "order": 4,
+  "entry": "A0 to S0",
+  "kHz": [
+   23.33,
+   23.89,
+   24.44,
+   25.0,
+   25.56,
+   26.11
+  ],
+  "largest": 0.00162,
+  "limit": 0.001,
+  "text": "6 values at order 4, A0 to S0, 23-26 kHz, differ by up to 0.16 % instead of 0.1 %. Accepted by Hunter on 2026-12-29 AFTER seeing the result. The limit stays the same for everything else."
+ },
+ "sha256": "c1b997b5aba8770e660dc4abe2fa3a1b320fecbce5799cfb9606afff62abd7b4",
+ "file": "/mnt/nvme/hunter/TRAXIS-rounded/outputs/rounded/tables/D40_d2_rho0.25_global_L1_g1800.npz"
 }
