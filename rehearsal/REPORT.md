@@ -1364,3 +1364,28 @@ Only P1 and P2 send, two-hole plates: score (recordings for goal 1 / goal 2)
 - **All four effects can be made from the existing data,** because the simulator's S0 and A0 parts and wave numbers are known. None is left out. Glue tilt and milling differences are not included, as asked.
 - **An effect matters** if, with 35 recordings, holes found drop by at least 5 points or false holes rise by at least 5 per 100 scans (all 105 plates).
 - **Not proven by this check:** the effects are calculated, not simulated again or measured. The approximate parts are listed in the program.
+
+## Later work 22: result of the comparison up to 70 recordings (2026-12-28)
+
+Plan: Later work 18. 52 adaptive checking plates, full real-life effects, all senders, 5 draws, 0.68 GPU hours. Extra information: it changes neither the benchmarks nor the verdict, which use the first 30 recordings. The adaptive AI is seed 0 and never practised with more than 30.
+
+Average map score / holes found:
+
+| recordings | random | old fixed list | new fixed list | uncertainty rule | adaptive AI |
+|---|---|---|---|---|---|
+| 3 | 0.346 / 40% | 0.548 / 66% | 0.361 / 43% | 0.452 / 52% | **0.570 / 68%** |
+| 5 | 0.508 / 60% | 0.658 / 78% | 0.613 / 74% | 0.664 / 74% | **0.718 / 79%** |
+| 10 | 0.671 / 77% | 0.780 / 90% | 0.744 / 85% | 0.760 / 84% | **0.819 / 92%** |
+| 15 | 0.755 / 86% | 0.812 / 94% | 0.798 / 89% | 0.800 / 87% | **0.854 / 95%** |
+| 20 | 0.804 / 91% | 0.834 / 93% | 0.853 / 95% | 0.823 / 89% | **0.872 / 97%** |
+| 30 | 0.844 / 95% | 0.869 / 96% | 0.868 / 97% | 0.846 / 92% | **0.886 / 97%** |
+| 50 | 0.882 / 97% | 0.885 / 97% | 0.882 / 97% | 0.865 / 93% | **0.896 / 98%** |
+| 70 | 0.895 / 98% | **0.901 / 98%** | 0.898 / 97% | 0.873 / 94% | 0.896 / 97% |
+
+- **Lead in score, all plates:** largest after 2 to 4 recordings (+0.22 against random at 3, +0.07 against the old list at 4, +0.21 against the new list at 3, +0.19 against the rule at 2). No longer beyond chance from 53 (random), 40 (old list) and 46 (new list); against the rule it stays beyond chance up to 70.
+- **Lead in holes found:** no longer beyond chance from 41 (random), 37 (old list), 36 (new list) and 70 (rule). Against the old list it is beyond chance at only 7 of the 70 numbers.
+- **Overtaken** (behind on average for at least 3 numbers in a row): in score by the old list from 59 and by the new list from 62; in holes found by the old list at 45-47 and 57-68, the new list at 60-63 and random from 63. None of this is beyond chance. Clearly behind it is only at the very start, against the old list: at 1 recording (one-hole plates: 1 and 2).
+- **One-hole plates:** the adaptive AI finds 99.5% of the holes with 5 recordings (old list 94.5%). **Two-hole plates (only 12):** the largest leads against random, the new list and the rule come later, at 14 to 16 recordings; at 70 random (0.810) and the old list (0.820) are ahead of it (0.797), within chance. After about 35 recordings its score there no longer grows.
+- The bands are made for each number of recordings separately. With 70 numbers, a few can look "beyond chance" by luck.
+- **Checks:** the first 30 numbers of both lists are unchanged; no recording is used twice in a scan; the first 30 recordings are the same as in Later work 17 in 1,295 of 1,300 scans. In the other 5, two options were almost equal and rounding on the graphics card decided; the averages change by at most 0.0002. An independent program gives the same table.
+- Files: `results/adaptive_real_life/up_to_70/` (PNG, PDF, `all_numbers.csv`, `lead_of_the_adaptive_AI.csv`).

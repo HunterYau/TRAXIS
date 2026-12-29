@@ -72,10 +72,10 @@ def axes(ax, ylabel, n=N, note=True):
 
 
 def lines(ax, C, key, note=True):
-    x = np.arange(1, N+1); axes(ax, next(g[1] for g in GRAPHS.values() if g[2] == key), note=note and key != 'false')
+    x = np.arange(1, N+1); axes(ax, next(g[1] for g in GRAPHS.values() if g[2] == key), note=False); high = key == 'false' or np.nanmax([np.nanmax(h[PRACTISED:]) for *_, h in C.values()]) < (.6 if key == 'score' else 60)          # the words go where no line is
     for m, (y, lo, hi) in C.items(): c, s, k = STYLE[m]; ax.fill_between(x, lo, hi, color=c, alpha=.11, lw=0, zorder=2); ax.plot(x, y, color=c, ls=s, lw=2.6, marker=k, ms=7.5, mec='white', mew=1.2, markevery=[0, *range(4, 30, 5), *range(39, N, 10)], label=m, zorder=3+list(STYLE).index(m)*.1, clip_on=False)
     top = 1. if key == 'score' else 100. if key != 'false' else max(20., 20*np.ceil(max(np.nanmax(h) for *_, h in C.values())/20-1e-9)); ax.set_ylim(0, top)
-    if key == 'false' and note: ax.text(PRACTISED+.8, .97, 'after 30: the adaptive AI\nnever practised this', transform=ax.get_xaxis_transform(), fontsize=11.5, color=SOFT, va='top', zorder=6)
+    if note: ax.text(PRACTISED+.8, .97 if high else .025, 'after 30: the adaptive AI\nnever practised this', transform=ax.get_xaxis_transform(), fontsize=11.5, color=SOFT, va='top' if high else 'bottom', zorder=6)
 
 
 def finish(g, ax, title, about, path, top, foot, legend=True):
@@ -109,7 +109,7 @@ def make(rows, folder, draws=DRAWS):
         d = folder/name; d.mkdir(parents=True, exist_ok=True); got = {k: curves(X, T, g[2], group, draws) for k, g in GRAPHS.items()}; n, holes = next(iter(got.values()))[:2]; also = '' if group == 'all plates' else f', {group}'; about_ = about(n, holes); note = foot
         for k, (title, _, key) in GRAPHS.items():
             g, ax = p.subplots(figsize=(13, 8)); lines(ax, got[k][2], key); g.subplots_adjust(left=.085, right=.975, top=.80, bottom=.135); extra = ' Good map: all holes, no false one, position and width within 5 mm, depth within 0.2 mm.' if key == 'good' else ''; finish(g, ax, title+also, about_, d/k, None, note+('\n'+extra.strip() if extra else '')); p.close(g)
-        g, A = p.subplots(2, 2, figsize=(20, 14)); [(lines(ax, got[k][2], GRAPHS[k][2]), ax.set_title(GRAPHS[k][0], fontsize=17, fontweight='bold', color=INK, loc='left')) for ax, k in zip(A.flat, GRAPHS)]; g.subplots_adjust(left=.055, right=.985, top=.865, bottom=.075, wspace=.13, hspace=.27); finish(g, A[0, 0], f'Adaptive AI and the other methods up to 70 recordings{also}', about_, d/'main', None, note+'\nGood map: all holes, no false one, within 5 mm in position and width, 0.2 mm in depth.'); p.close(g)
+        g, A = p.subplots(2, 2, figsize=(20, 14)); [(lines(ax, got[k][2], GRAPHS[k][2]), ax.set_title(GRAPHS[k][0], fontsize=17, fontweight='bold', color=INK, loc='left')) for ax, k in zip(A.flat, GRAPHS)]; g.subplots_adjust(left=.055, right=.985, top=.865, bottom=.085, wspace=.13, hspace=.27); finish(g, A[0, 0], f'Adaptive AI and the other methods up to 70 recordings{also}', about_, d/'main', None, note+'\nGood map: all holes, no false one, within 5 mm in position and width, 0.2 mm in depth.'); p.close(g)
         lead = lambda D, title, file: (R := {k: {m: reading(v) for m, v in q.items()} for k, q in D.items()}, lead_picture(p, D, R, title, about_, d/file, 'Above 0: the adaptive AI is ahead. Red dashed line: from here on, 0 stays inside the 95% band (or the lead is negative). Overtaken: behind on average for at least 3 numbers in a row.\nGrey area: the adaptive AI never practised with more than 30 recordings.\n'+note))[0]; says[group] = lead({GRAPHS[k][2]: got[k][3] for k in ('map_score', 'holes_found')}, f'Adaptive AI{" (seed 0)" if TOGETHER in X else ""} minus each other method{also}', 'lead_of_the_adaptive_AI')
         if TOGETHER in X: says[f'{group}, combined'] = lead({GRAPHS[k][2]: curves(X, T, GRAPHS[k][2], group, draws, TOGETHER)[3] for k in ('map_score', 'holes_found')}, f'Combined adaptive AI (three seeds together) minus each other method{also}', 'lead_of_the_combined_adaptive_AI')
         for k, (n_, h_, C, L) in got.items():
