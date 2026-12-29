@@ -24,7 +24,7 @@ import psutil
 ROOT = Path(__file__).resolve().parents[1]; WORK = ROOT/'outputs/rounded'; H = Path('/mnt/nvme/hunter'); PY = H/'venv-tables/bin/python'; PLATE_PY = H/'TRAXIS-extra/dataset510/venv/bin/python'
 THREADS, CORES, LEAVE = 12, range(8, 24), 6; KEEP, LOW = 12., 8.; SLOWER = 1.10; EVERY, SECOND, WINDOW, LONG, ALONE = 1800, 600, 120, 660, 240; HOURS = 12.; TIMED = 8
 SIZES = (('20', '0.75'), ('30', '1.5'), ('40', '2')); GB = 1.5; MAIN_GB = 1.; BUILD_GB = 5.; REPEAT = [(D, d, n) for D, d in SIZES for n in (2, 9)]
-AI = 'reconstruction_ai.large.retrain'
+AI = {'reconstruction_ai.large.retrain', 'reconstruction_ai.large.honest'}          # both train with fit.train, which checks its limits every 10 steps
 lock = threading.RLock(); child = None; paused = False; state = {}
 
 
@@ -48,8 +48,8 @@ def ai():
     """Processes of the long AI training."""
     out = []
     for p in psutil.process_iter(['pid', 'cmdline']):
-        c = ' '.join(p.info['cmdline'] or ())
-        if AI in c and 'python' in (p.info['cmdline'] or [''])[0]: out.append(p)
+        c = p.info['cmdline'] or ['']
+        if 'python' in c[0] and AI & set(c): out.append(p)
     return out
 
 
@@ -87,14 +87,17 @@ def solving():
 
 def training():
     """Which training is going on, from the AI's own state file."""
-    try: return next((l.split()[2].rstrip(':') for l in reversed((H/'TRAXIS-ai/logs/varied/state.txt').read_text().splitlines()) if 'training starts' in l), '')
-    except OSError: return ''
+    L = []
+    for f in ('varied', 'varied_2'):
+        try: L += [l for l in (H/f'TRAXIS-ai/logs/{f}/state.txt').read_text().splitlines() if 'training starts' in l]
+        except OSError: pass
+    return max(L, default='- - ').split(' ')[2].rstrip(':')          # lines start with date and time
 
 
 def reported():
     """Seconds per step from the training's own reports (updated only at its checks)."""
     out = {}
-    for f in (H/'TRAXIS-ai/varied/results').glob('train_*.json'):
+    for f in sorted(H.glob('TRAXIS-ai/varied*/results/train_*.json')):
         try: d = json.loads(f.read_text()); out[f.stem] = [d['status'], d['steps_done'], round(d['seconds']/d['steps_done'], 4)]
         except Exception: pass
     return out

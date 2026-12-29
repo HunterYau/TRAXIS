@@ -59,3 +59,5 @@ Changes, 22:40 (before any rounded order was finished; no limit, check or settin
 Changes, 22:50, decided by Hunter (no limit of a check changed):
 - All three tables and the plates may be made without asking again, up to 24 hours in total (counted from the first rounded order, 22:13:39). This replaces the question at 12 hours. If the whole work would take longer, 20 x 0.75 and 30 x 1.5 are finished and 40 x 2.0 is left for Hunter.
 - After each checked table the plates that are then possible are made, with glue parts, proof and comparison: P03 after 20 x 0.75, P02 and P06 after 30 x 1.5, P04 and P05 after 40 x 2.0. Plates made before are not written again.
+
+Change, 23:15 (no limit changed): the AI's next programs are called `reconstruction_ai.large.honest`; the speed check knew only `retrain` and would never have measured them. It now knows both and reads both state files. At 23:09 the AI's plan stopped itself by its own rule ("the short check says no"), so no AI training was running when the full run started. The long comparison is made as soon as the next one runs.
