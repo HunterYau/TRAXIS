@@ -23,7 +23,7 @@ import psutil
 
 ROOT = Path(__file__).resolve().parents[1]; WORK = ROOT/'outputs/rounded'; H = Path('/mnt/nvme/hunter'); PY = H/'venv-tables/bin/python'; PLATE_PY = H/'TRAXIS-extra/dataset510/venv/bin/python'
 THREADS, CORES, LEAVE = 12, range(8, 24), 6; KEEP, LOW = 12., 8.; SLOWER = 1.10; EVERY, SECOND, WINDOW = 1800, 600, 90; HOURS = 12.; TIMED = 8
-SIZES = (('20', '0.75'), ('30', '1.5'), ('40', '2')); GB = {'20': 1.2, '30': .8, '40': 1.2}; MAIN_GB = 1.5; REPEAT = [(D, d, n) for D, d in SIZES for n in (2, 9)]
+SIZES = (('20', '0.75'), ('30', '1.5'), ('40', '2')); GB = 1.6; MAIN_GB = 4.; REPEAT = [(D, d, n) for D, d in SIZES for n in (2, 9)]
 AI = 'reconstruction_ai.large.retrain'
 lock = threading.RLock(); child = None; paused = False; state = {}
 
@@ -160,7 +160,12 @@ def wait_for(gb):
         time.sleep(20)
 
 
-def run(make, gb=1.5, py=PY):
+def need(D):
+    """GB per worker: from the last order of this mesh, before the first one a careful guess."""
+    return state.get('gb', {}).get(D, GB)
+
+
+def run(make, gb=1.5, py=PY, size=None):
     """One step in its own process group, repeated if it had to be ended. make(workers, threads) -> arguments, or a list of (python, arguments) that run side by side with one thread each. Returns the exit code."""
     global child
     fails = 0
@@ -182,6 +187,7 @@ def run(make, gb=1.5, py=PY):
             while free() < KEEP+2: time.sleep(20)
             continue
         if c == -signal.SIGKILL: time.sleep(5); continue          # ended by the watch for fewer threads
+        if c == 0 and size: state.setdefault('gb', {})[size] = round(min(3., max(.4, 1.15*(f0-lowest-MAIN_GB)/w)), 2); save()
         if c in (0, 3): say(f'done ({time.time()-t0:.0f} s, lowest free RAM {lowest:.1f} GB, used about {f0-lowest:.1f} GB): {" ".join(a)}'); return c
         fails += 1; say(f'exit code {c}: {" ".join(a)}')
         if fails == 2 or many or a[1] != 'order': say('STOPPED: a step failed'); sys.exit(1)
@@ -208,8 +214,8 @@ def once(name, make, **k):
 
 def first():
     for D, d, n in REPEAT: once(f'sharp {D} x {d} order {n} again', lambda w, t, D=D, d=d, n=n: (R, 'repeat', D, d, n, w), gb=.8)
-    once('mode signs of the three meshes; P05 again from the sharp tables', lambda w, t: [(PY, (R, 'modes', D, d)) for D, d in SIZES]+[(PLATE_PY, (P, 'same'))], gb=5.)
-    for D, d in SIZES: once(f'timed order {D} x {d}', lambda w, t, D=D, d=d: (R, 'order', D, d, w, t, TIMED), gb=GB[D])
+    once('mode signs of the three meshes', lambda w, t: (R, 'modes'), gb=1.); once('P05 again from the sharp tables', lambda w, t: (P, 'same'), gb=1., py=PLATE_PY)
+    for D, d in SIZES: once(f'timed order {D} x {d}', lambda w, t, D=D, d=d: (R, 'order', D, d, w, t, TIMED), gb=need(D), size=D)
     T = times(); state['estimate'] = T; h = sum(v['hours_left'] for v in T.values()); state['estimate_hours'] = h; save(); say('estimate: '+json.dumps(T)); say(f'about {h:.1f} hours in all: {"under" if h < HOURS else "NOT under"} {HOURS:g}')
 
 
@@ -218,9 +224,9 @@ def everything():
     if state['estimate_hours'] >= HOURS and not (WORK/'GO').exists(): say('over 12 hours: Hunter must decide (go on: touch outputs/rounded/GO and start again)'); sys.exit(5)
     for D, d in SIZES:
         if f'table {D} x {d}' in state['done']: continue
-        while run(lambda w, t: (R, 'order', D, d, w, t), gb=GB[D]) != 3: say('left: '+json.dumps({k: v['hours_left'] for k, v in times().items()}))
+        while run(lambda w, t: (R, 'order', D, d, w, t), gb=need(D), size=D) != 3: say('left: '+json.dumps({k: v['hours_left'] for k, v in times().items()}))
         once(f'table {D} x {d}', lambda w, t: (R, 'finish', D, d))
-    for n in ('make', 'compare'): once(n, lambda w, t, n=n: (P, n), gb=2.5, py=PLATE_PY)
+    for n in ('make', 'compare'): once(n, lambda w, t, n=n: (P, n), gb=1., py=PLATE_PY)
     say('ALL DONE')
 
 

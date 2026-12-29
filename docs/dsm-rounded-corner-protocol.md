@@ -42,4 +42,8 @@ Sharp orders again, mode signs, P05 again, then order 8 of each mesh, timed and 
 
 Note: the first `git commit` of this plan failed (no git name set), and the runner started without it. One check number was printed before I stopped it (sharp 20 x 0.75, order 2 again: 1.2e-11). That result was deleted and is made again after this commit; the checks and limits above were not changed, only the swap rule was made stricter.
 
-Change, 22:03: the AI's speed was first measured by its reading rate. That turned out to come in random bursts (2.5 +- 1.6 MB/s) and was replaced by the measure above; the 10 % limit is the same.
+Change, 22:00: the AI's speed was first measured by its reading rate. That turned out to come in random bursts (2.5 +- 1.6 MB/s) and was replaced by the measure above; the 10 % limit is the same.
+
+Changes, 22:10 (before any rounded order was calculated):
+- The mode check stopped on the 20 x 0.75 mesh: at the 4 lowest frequencies (21.1-22.8 kHz) the S0 wave of the healthy plate was not found. The eigenvalue problem held 1 next to 1e11. For the rounded meshes, stiffness and mass are now both multiplied by 2^-37 before it (the same waves mathematically) and the unit power is restored. S0 is found at all four; where the old calculation found the waves, both agree to 1e-12 (S0 at 26.7 kHz: 2e-6, the old one was less exact). Limits unchanged. The sharp repeat used the old, unchanged calculation.
+- My diagnosis of this (8 processes of 3.3 GB each, started outside the runner) pushed about 2.8 GB of the AI training's memory into swap. The training went on. Since then nothing runs outside the runner except single small tests, and the runner plans 4 GB for the main process and measures the need per worker from every order.

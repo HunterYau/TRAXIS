@@ -23,7 +23,7 @@ import numpy as np
 RHO_MM = .25; LEVEL = {(20, .75): ('fillet', 2), (30, 1.5): ('local_z750_750_w187.5', 2), (40, 2.): ('fillet', 1)}
 DT = {(20, .75): 1.0390515736848249e-08, (30, 1.5): 1.7101902525118415e-08, (40, 2.): 1.4804060908051502e-08}          # of the stored sharp tables (table_*.json)
 ROOT = Path(__file__).resolve().parents[1]; WORK = ROOT/'outputs/rounded'; ORDERS = WORK/'orders'; TABLES = WORK/'tables'; RES = ROOT/'docs/research-results/dsm/rounded'
-SAME = 1e-5; RESIDUAL = 1e-9; C7 = 1e-2; C4_ABS = 1e-4; MODE_LIMIT = 1e-2
+SAME = 1e-5; RESIDUAL = 1e-9; C7 = 1e-2; C4_ABS = 1e-4; MODE_LIMIT = 1e-2; SCALE = 2.**-37
 
 
 def mesh_name(D, d): k, l = LEVEL[(D, d)]; return f'{"global" if k == "fillet" else k}_L{l}'
@@ -76,14 +76,16 @@ class Rounded:
         self.spec = ('examples.dataset_step2_fillet:study_mesh', (kind, D, d, level, fl.RHO_F, T)); self.mesh = m = fl.study_mesh(kind, D, d, level, fl.RHO_F, T)
         _, _, _, _, self.fit1, self.fit2, rs, _ = fl.fillet_edges(D, d, fl.RHO_F, level, T); n1, n2 = fit_nodes(m, self.fit1), fit_nodes(m, self.fit2); self.nz = len(n1[0]); self.n1 = len(self.fit1)*self.nz; nodes = np.concatenate(n1+n2)
         self.F = sources(m, rs, T); self.hp = fl.H; self.cells = {k: aw.cell(5, self.hp, m.z_edges, m.lam, m.mu, m.rho, k) for k in ('lamb', 'sh')}
-        self.gather = np.array([3*j+c for j in nodes for c in range(3)]); self.freqs = grid(); self.nb = len(self.freqs); self.dt = DT[(D, d)]; self._mf = {}
+        self.scaled = {k: (v[0]*SCALE, v[1]*SCALE, *v[2:]) for k, v in self.cells.items()}; self.gather = np.array([3*j+c for j in nodes for c in range(3)]); self.freqs = grid(); self.nb = len(self.freqs); self.dt = DT[(D, d)]; self._mf = {}
         self.dir = ORDERS/name(D, d); self.dir.mkdir(parents=True, exist_ok=True); st = self.dir/'state.json'
         new = dict(name=name(D, d), dt_s=self.dt, rho_mm=RHO_MM, mesh=[kind, level], dofs_full=m.info['dofs_full'], freqs_hz=self.freqs.tolist(), orders={}); self.state = json.loads(st.read_text()) if st.exists() else new
         if any(self.state[k] != new[k] for k in ('name', 'dt_s', 'rho_mm', 'mesh', 'dofs_full', 'freqs_hz')): raise RuntimeError(f'{self.dir}: made with other settings')
 
     def modes_f(self, f, dt):
         k = round(f, 6)
-        if k not in self._mf: self._mf[k] = self.aw.ModeSet(self.cells, self.hp, float(f), dt)
+        if k not in self._mf:
+            m = self._mf[k] = self.aw.ModeSet(self.scaled, self.hp, float(f), dt)          # stiffness and mass both times SCALE: the same waves, without 1 next to 1e11 in the eigenvalue problem
+            for j in np.flatnonzero(m.prop): m.prof[j] = m.prof[j]*SCALE**.5                  # unit power of the unscaled cell again
         return self._mf[k]
 
     def clamp(self, n):
