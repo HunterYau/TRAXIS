@@ -1639,3 +1639,40 @@ Asked for by the user. Written before any result. Code: preparation 2 (`prepare.
 - Three test files at once did not fit into the memory of the graphics card: two at a time now.
 - The tests of `test_honest.py` prepare their tables with exact arithmetic too. The check that such a test can see a leak changes the true values by 0.002 instead of erasing them, because erased values stop the old steps with an error of the graphics card.
 - `test_the_ai_gets_the_finished_recordings`: the test's stand-in for the preparation did not have the new version number. Only the test was changed; the other 12 test files passed before that (23:41), and this file was run again completely.
+
+## Results of the checks without hidden values (2026-12-29, 00:35)
+
+All on the 105 reconstruction checking plates. No final test, no push. "False" = false holes per 100 scans.
+
+**Step 3, wave speeds from the healthy scan alone** (210 simulated healthy scans, all real-life effects; share of scans in which all S0 and A0 speeds at the five frequencies are less than 1% wrong):
+
+| Differences | 10 recordings | 35 | 70 | all 280 | without estimating |
+|---|---|---|---|---|---|
+| none | 100% | 100% | 100% | 100% | 32.9% |
+| small | 100% | 100% | 100% | 100% | 30.0% |
+| medium | 100% | 100% | 100% | 100% | 29.5% |
+| strong | 65.7% | 88.1% | 95.2% | 99.5% | 28.6% |
+
+So the normal healthy scan is enough in the simulation. This is a kind test: the estimate uses the same calculated waves as the simulated plates.
+
+**The finished AI (45,000 steps) with the new correction, 35 recordings**, speeds given to 1% against estimated: none 95.4% / 4 false against 95.0% / 3; small 89.0% / 8 against 89.7% / 9; medium 81.6% / 18 against 80.5% / 19; strong 7.1% / 59 against 7.4% / 56. The given speeds helped very little.
+
+**Step 4, the true starting value.** With 10 recordings and no extra difference it changes the corrected signals by 0.0003% of the hole signal (median) with the older correction and by 0.0000% with the new one; holes found with 35 recordings change by 0.0 points. Both are far below the limits (5% and 2 points).
+
+**Step 5, one training of 6,000 steps each, same mix, seed, starting weights and plates; 35 recordings.** "Skipped" recordings are the same in both.
+
+| | with the hint: found / false | without hidden values: found / false |
+|---|---|---|
+| no extra difference | 75.9% / 4 | 81.2% / 5 |
+| small | 78.4% / 8 | 81.9% / 10 |
+| medium | 74.1% / 12 | 76.2% / 11 |
+| strong | 10.6% / 28 | 9.2% / 11 |
+| 20x0.75, no extra difference (18 holes) | 11.1% / 17 | 38.9% / 6 |
+| 0.75 mm deep, no extra difference (68 holes) | 36.8% / 8 | 52.9% / 8 |
+| two-hole plates, no extra difference (144 holes) | 56.2% / 7 | 63.9% / 12 |
+
+Without extra differences: position 5.7 against 5.6 mm, width 4.7 against 5.9 mm, depth 0.10 against 0.10 mm, map score 0.713 against 0.735. No false holes on healthy scans in either. **Decision by the fixed rules: the version without hidden values is used.** One training each: part of the difference is chance.
+
+**The night plan then stopped, as fixed:** the short check (Later work 28) had said no. No long training, no adaptive training.
+
+**New finding: with the strong differences the check for broken recordings refuses 89% of the recordings** (24 training plates; medium 17%, small 5%, none 0%), always as "far too noisy". The cause is the crosstalk: without it, strong refuses 4.9% and medium 4.3%. Crosstalk of 30% alone refuses 53%; strong noise and mains hum alone refuse none. Of 35 recordings with strong differences only about 3 remain, so the AI cannot find the holes, however well it is trained. In training, strong examples (20% of the mix) mostly lose their recordings too. The limits of the check were not changed; this is a decision for the user (`varied_2/results/why_skipped.json`).
