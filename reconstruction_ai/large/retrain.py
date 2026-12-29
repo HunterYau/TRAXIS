@@ -2,11 +2,11 @@
 
   python -B -u -m reconstruction_ai.large.retrain            (in one tmux session; given again, it continues; progress: TRAXIS-ai/logs/varied/state.txt)
 
-New folder: TRAXIS-ai/varied (work, results). The old AIs, labels and results are only read. At most 20 GPU hours for all work together, with what was used before (26 from 2026-12-28 to 2026-12-29).
+New folder: TRAXIS-ai/varied (work, results). The old AIs, labels and results are only read. At most 26 GPU hours for all work together, with what was used before (20 for a few hours on 2026-12-29).
 
   1 short    two trainings of 6,000 steps on the plates of the trial, tested on the trial's own checking plates: "old mix" and "new mix" (random differences, two-hole plates and small, shallow holes more often). Both
              use the new correction, the same seed and the same plates. GO ON if the new mix finds at least 10 points more holes with the medium differences together and at most 3 points fewer without differences.
-  2 long     the new mix on all 1,716 reconstruction training plates, up to 60,000 steps: as many as fit into the 20 hours together with the steps after it, but at least 30,000, otherwise stop
+  2 long     the new mix on all 1,716 reconstruction training plates, up to 60,000 steps: as many as fit into the 26 hours together with the steps after it, but at least 30,000, otherwise stop
   3 test     the 105 reconstruction checking plates, 10, 35 and 70 recordings, 2 draws: the old AI as it was, the old AI with the new correction, and the new AI. GO ON if the new AI finds at least 90% of the holes with the small
              differences together, with at most 8 false holes per 100 scans
   4 adaptive prepare, labels, train, compare on the 52 plates as before, with the same mix. As before, the old fixed list (first round) is the main opponent and alone decides the
@@ -31,7 +31,7 @@ from .differences import own_numbers
 from .unequal import NAME
 from .varied import LEVELS, ROLES, fixed
 
-TASK = 'varied'; ALL = 20.; COUNTS = (10, 35, 70); DRAWS = 2; SHORT, MOST, FEWEST, ROUND = 6000, 60000, 30000, 1000
+TASK = 'varied'; ALL = 26.; COUNTS = (10, 35, 70); DRAWS = 2; SHORT, MOST, FEWEST, ROUND = 6000, 60000, 30000, 1000
 GO_SHORT = dict(more=10., fewer=3.); GO_ADAPTIVE = dict(found=90., false_per_100=8.); TEST_HOURS = .8; PLATES = 105          # plates of the short check, by chance from the trial's own checking plates
 MORE_OFTEN = dict(what='fit.more_often: as_before of the examples are chosen evenly, the rest shows these plates so many times as often', as_before=.5, two_holes=3., small_and_shallow=3.)
 ADAPTIVE = dict(folder='adaptive_varied', main_opponent=None, version='seed 0', seeds=[0], passes=8, draws=5)

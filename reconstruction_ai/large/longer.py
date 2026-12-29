@@ -101,9 +101,9 @@ def lead_picture(p, D, R, title, about, path, foot):
     g.subplots_adjust(left=.062, right=.985, top=.855, bottom=.125, wspace=.08, hspace=.1); finish(g, A[0][0], title, about, path, None, foot, legend=False); p.close(g)
 
 
-def make(rows, folder, draws=DRAWS):
+def make(rows, folder, draws=DRAWS, conditions='real-life effects', lists=LISTS):
     """All graphs and two CSV files. -> {plates: {key: {method: how the lead reads}}}"""
-    p = style(); folder = Path(folder); X, T = tidy(rows); out, leads, says = [], [], {}; full = all(np.isfinite(X[m][q]['score'][-1, 0]) for m in X for q in X[m]); foot = BAND+(LISTS if full else SHORT); about = lambda n, h: f'{n} adaptive checking plates, simulated, real-life effects, {h} holes; all senders; 5 random draws, averaged inside each plate'
+    p = style(); folder = Path(folder); X, T = tidy(rows); out, leads, says = [], [], {}; full = all(np.isfinite(X[m][q]['score'][-1, 0]) for m in X for q in X[m]); foot = BAND+(lists if full else SHORT); about = lambda n, h: f'{n} adaptive checking plates, simulated, {conditions}, {h} holes; all senders; 5 random draws, averaged inside each plate'
     for group, name in PLATES.items():
         if not any(GROUPS[group][0](t) for t in T.values()): continue
         d = folder/name; d.mkdir(parents=True, exist_ok=True); got = {k: curves(X, T, g[2], group, draws) for k, g in GRAPHS.items()}; n, holes = next(iter(got.values()))[:2]; also = '' if group == 'all plates' else f', {group}'; about_ = about(n, holes); note = foot

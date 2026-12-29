@@ -79,13 +79,16 @@ class Link:
 
 class Bench:
     """Recordings of some plates (one noise version). healthy False: these scans have no healthy recordings. places: PZT positions measured by hand on the new and the healthy plate, each
-    [plates, 8, 2] mm or None. case: the conditions, one for all plates or one per plate; there is no default on purpose."""
+    [plates, 8, 2] mm or None. case: the conditions, one for all plates or one per plate; there is no default on purpose. draw: one for all plates or one per plate.
+    differences: real-world differences between the two plates, as in score.judge: 'settings', None, or a function (1, generator, (plate, draw)) -> values."""
 
-    def __init__(self, link, pool, plates, *, case, draw=0, healthy=True, places=None):
+    def __init__(self, link, pool, plates, *, case, draw=0, healthy=True, places=None, differences='settings'):
         self.places = places; plates = list(plates); self.cases = [case]*len(plates) if isinstance(case, str) else list(case)
         if len(self.cases) != len(plates): raise ValueError('one condition per plate is needed')
-        fx = Effects(link.settings, pool.unit); check = Check(link.settings['bad_readings'], pool.usual_rms); healthy = healthy and link.prep.mode != 'none'; self.link = link; self.healthy = healthy; self.ids = [pool.ids[i] for i in plates]; self.defects = [pool.defects[i] for i in plates]; R = []
-        for i, case in zip(plates, self.cases): raw, base, have, x, *_ = fixed_scan(pool, i, fx, case, draw); g, ph = fx.assumed(link.prep, pool.group[i:i+1], pool.phase[i:i+1], x, None if healthy else torch.zeros(1, dtype=torch.bool, device=pool.d)); R.append((raw, base, have, g[0], ph[0], check(raw, base if healthy else None, torch.arange(280, device=pool.d))))
+        draws = draw if isinstance(draw, list) else [draw]*len(plates)
+        if len(draws) != len(plates): raise ValueError('one draw per plate is needed')
+        fx = Effects(link.settings, pool.unit); fx.varied = fx.varied if differences == 'settings' else differences; check = Check(link.settings['bad_readings'], pool.usual_rms); healthy = healthy and link.prep.mode != 'none'; self.link = link; self.healthy = healthy; self.ids = [pool.ids[i] for i in plates]; self.defects = [pool.defects[i] for i in plates]; R = []
+        for i, case, draw in zip(plates, self.cases, draws): raw, base, have, x, *_ = fixed_scan(pool, i, fx, case, draw); g, ph = fx.assumed(link.prep, pool.group[i:i+1], pool.phase[i:i+1], x, None if healthy else torch.zeros(1, dtype=torch.bool, device=pool.d)); R.append((raw, base, have, g[0], ph[0], check(raw, base if healthy else None, torch.arange(280, device=pool.d))))
         self.raw, self.base, self.have, self.group, self.phase, self.reason = (torch.stack(v) for v in zip(*R))
 
 
@@ -171,7 +174,7 @@ class Setup:
     """Everything the steps share: dataset, link, plates and tables, all tied to one reconstruction AI."""
 
     def __init__(self, dataset, models, settings, folder, guard, results=None):
-        self.S = Store(dataset); self.link = Link(models, None); self.link.settings = settings; self.s = settings; self.c = settings['adaptive']; self.main = self.c['conditions']; self.folder = Path(folder); self.g = guard; self.results = Path(results or RESULTS); self.tables = self.folder/'tables.json'
+        self.S = Store(dataset); self.link = Link(models, None); self.link.settings = settings; self.s = settings; self.c = settings['adaptive']; self.main = self.c['conditions']; self.differences = 'settings'; self.folder = Path(folder); self.g = guard; self.results = Path(results or RESULTS); self.tables = self.folder/'tables.json'
 
     def pool(self, part, final=False):
         n = self.S.part(part, final)
@@ -286,7 +289,7 @@ def train(u, name='selector', seed=0, epochs=None):
         at += k
     P = u.pool('adaptive_training'); same = set(plates) <= set(P.ids); del P
     if not same: raise ValueError('labels from plates outside the adaptive training part')
-    V = u.pool('adaptive_checking'); idx = [i for i, q in enumerate(V.defects) if len(q)]; bench = Bench(u.link, V, idx, case=u.main, draw='choosing the best version'); G = groups(SimpleNamespace(available=bench.have), range(len(idx))); n = len(d['count']); ok = d['tested'] & d['ok']; sc = Sel.Scale.fit(d['count'], d['facts'][..., 0], d['gain'], ok); limits = Sel.training_limits(d['summary']); base, sd = sc.base(d['count'].numpy(), d['facts'][..., 0]); target = d['gain']/sd
+    V = u.pool('adaptive_checking'); idx = [i for i, q in enumerate(V.defects) if len(q)]; bench = Bench(u.link, V, idx, case=u.main, draw='choosing the best version', differences=u.differences); G = groups(SimpleNamespace(available=bench.have), range(len(idx))); n = len(d['count']); ok = d['tested'] & d['ok']; sc = Sel.Scale.fit(d['count'], d['facts'][..., 0], d['gain'], ok); limits = Sel.training_limits(d['summary']); base, sd = sc.base(d['count'].numpy(), d['facts'][..., 0]); target = d['gain']/sd
     torch.manual_seed(seed_of('selector', seed)); net = Sel.Net(geo, dropout=c['dropout']).cuda(); opt = torch.optim.AdamW(net.parameters(), c['lr'], weight_decay=c['weight_decay']); steps = (n+c['batch']-1)//c['batch']; sched = torch.optim.lr_scheduler.OneCycleLR(opt, c['lr'], total_steps=c['epochs']*steps, pct_start=.1); sym = [(k, f, torch.tensor(np.argsort(p))) for k, f, p in symmetries(OPT)]; fixed = Sel.Inputs(geo).fixed; rng = np.random.default_rng(seed_of('selector batches', seed)); hist, best, bad, start = [], (-1, None), 0, 1
     def value(net): p = Sel.Selector(geo, [net.eval()], sc, limits); return float(np.mean([mean_score([r for q in G for r in run(bench, q, p, u.c['measurements'], m, guard=u.g)]) for m in ('all', 'P1P2')]))
     stamp = digest(made['stamp'], c, seed, u.main)

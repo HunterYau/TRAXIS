@@ -1785,3 +1785,9 @@ Asked for by the user. **The fine-tuned reconstruction AI (`varied_4/work/recons
 **For the graphs:** the old list goes on to 70 as before. The new list is continued from 31 to 70 on the same 102 plates with one draw each, as the lists before; if that doesn't fit into the hours, it ends at 30.
 
 **Not the final verdict:** the 52 plates choose the main opponent, the version, when to stop and the strength of the correction. The final test has other plates.
+
+### Later work 32: made and timed, before any result on checking plates
+- Programs: `adaptive_final.py` (the plan), `final_run.py` (the final test; `check` opens no plate, `run` needs the words of the user). `adaptive.Bench` can now use one draw per plate and a named size of the differences; without these options it does what it did. The limit is 26 GPU hours everywhere.
+- Every step was tried with 12 adaptive training plates in the place of all plates; the final test with 4 adaptive training plates. This trial found an error that would have stopped the final test halfway ("not measurable" was read back as empty); repaired, with a test.
+- Timed with adaptive training plates, 15% on top, GPU hours: rule and new list 1.5, first comparison 0.8, labels 0.28 per pass, training 0.27 per seed, second comparison 0.2, list to 70 0.75. With 8 passes 6.3 together, so about 24 of 26: 8 passes fit. The plan calculates this again before the labels.
+- The same recordings calculated twice differ by 0.02% (rounding on the graphics card); another draw differs by more than 100%.
