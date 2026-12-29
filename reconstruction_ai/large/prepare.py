@@ -25,7 +25,8 @@ def steps_version(settings):
     1  the wave speeds are given: those of the simulated plate of the healthy scan, right to 1%. Training also gave the lining up the true speed and trigger difference to start from (the correction for thickness and direction
        never used it), and kept recordings that the tests skip.
     2  nothing hidden: only the calculated speeds of the nominal plate are given. The speeds of the plate are estimated from its healthy scan (without one: from the scan itself), with the planned PZT positions. Training, tests,
-       adaptive AI and real use take exactly the same steps."""
+       adaptive AI and real use take exactly the same steps.
+    3  as 2, and the crosstalk of the sending pulse is removed from every recording first (crosstalk.py)."""
     return int((settings.get('preparation') or {}).get('version', 1))
 
 
@@ -118,7 +119,8 @@ class Prepare:
     def __init__(self, scale, settings, mixed=False, device='cuda'):
         """scale: frozen signal scales of the training plates (fit.py). mixed: also the arrival times of waves that change type."""
         self.d = d = device; self.scale = scale; self.mode = settings['healthy_scan']['mode']; self.other = corrector(settings, d) if self.mode == 'other plate' else None; self.line = LineUp(settings['lining_up']); self.mixed = mixed; self.freq, self.tx, self.rx = (torch.tensor(v, device=d) for v in (FREQ, OPT.tx, OPT.rx)); self.table = torch.tensor([scale_factors(scale, k*1000.) for k in KHZ], dtype=torch.float32, device=d)
-        self.version = steps_version(settings)
+        self.version = steps_version(settings); from .crosstalk import remover; self.clean = remover(settings['bad_readings'], d)
+        if bool(self.clean) != (self.version == 3): raise SystemExit('preparation 3 is the one that removes crosstalk')
         if self.version > 1 and not hasattr(self.other, 'alone'): raise SystemExit('preparation 2 needs the correction for thickness and direction (other_plate.plate_difference)')
         self.limits = {}; a = (torch.arange(64, dtype=torch.float64)+.5)*PLATE/64; self.far = torch.stack([torch.hypot(a[None]-x, a[:, None]-y).flatten() for x, y in torch.tensor(OPT.sensors, dtype=torch.float64)]).float().to(d)/1e3; self.wait = (MID/DT).to(d)                                      # metres; samples
         xy = torch.tensor(OPT.sensors, dtype=torch.float32, device=d); x, y = a.float().to(d)[None, None]-xy[:, 0, None, None], a.float().to(d)[None, :, None]-xy[:, 1, None, None]; self.turned = ((x*x-y*y)/(x*x+y*y).clamp_min(1.)).flatten(1)          # cos(2 angle) of the way from every PZT to every cell
@@ -158,6 +160,7 @@ class Prepare:
         given: numbers of an earlier call, used instead of estimating them (adaptive AI). trust [B, M]: recordings good enough for lining up.
         places: PZT positions measured by hand on the new and the healthy plate, each [B, 8, 2] mm or None (sensors.read_places). thickness: measured difference in thickness (new minus healthy plate, mm) and its error, or None (unequal.py).
         -> (inputs, numbers of every scan: slower, late, with another plate also fade, strength, delay). left [B, M]: size of what is left after subtracting, against the recording itself."""
+        if self.clean: raw, base = (None if v is None else self.clean(v, option) for v in (raw, base))
         b, m = option.shape; d = self.d; has = torch.ones(b, dtype=torch.bool, device=d) if has is None else has; f = self.freq[option]; ratio = group/phase; zero = torch.zeros(b, device=d); has = has & (base is not None and self.mode != 'none'); base = raw if base is None else base; good = (mask if trust is None else mask & trust) & has[:, None]
         if self.version > 1:
             if start is not None or trust is not None: raise ValueError('preparation 2 takes no true or chosen values')
