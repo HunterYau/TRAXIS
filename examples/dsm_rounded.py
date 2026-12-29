@@ -162,10 +162,10 @@ def finish(D, d):
             p = int(Z[n]['nprop'][i]); A = T1[n][i][:p, :p]
             if not (np.isfinite(A).all() and np.isfinite(T2[n][i][:p, :p]).all()): bad.append(f'n={n} {f:.0f} Hz not finite'); continue
             S = np.eye(p)+2*A; c7 = max(c7, float(np.linalg.norm(S.conj().T@S-np.eye(p), 2))); c8 = max(c8, float(abs(A-A.T).max()/fm[i]))
-    c4 = tq.judged_measure(T2, T1, N, tq.C4_LIMIT, s.freqs); res = max(o['max_residual'] for o in st['orders'].values()); log = WORK/'run.log'
+    c4 = tq.judged_measure(T2, T1, N, tq.C4_LIMIT, s.freqs, top=50); x = EXCEPTION[size(D, d)] if only_the_exception(*size(D, d), c4) else None; res = max(o['max_residual'] for o in st['orders'].values()); log = WORK/'run.log'
     flags = sorted({l.strip() for l in log.read_text(errors='replace').splitlines() if l.startswith('FLAG')}) if log.exists() else []
     if len(st['orders']) != len(N): bad.append('orders and state differ')
-    bad += [f'{k} {v:.1e} above {l:g}' for k, v, l in (('residual', res, RESIDUAL), ('C4', c4['worst'], tq.C4_LIMIT), ('C7', c7, C7), ('C4 absolute', c4['worst_abs_rel_freq_max'], C4_ABS)) if not v <= l]
+    bad += [f'{k} {v:.1e} above {l:g}' for k, v, l in (('residual', res, RESIDUAL), *(() if x else (('C4', c4['worst'], tq.C4_LIMIT),)), ('C7', c7, C7), ('C4 absolute', c4['worst_abs_rel_freq_max'], C4_ABS)) if not v <= l]
     c, q = top_factors(s); np.savez(s.dir/'conv_top.npz', c=c, q=q); U = tq.apply_conv(T1, c); T = np.zeros((s.nb, da.NMAX+1, 3, 3), complex)
     for n in N: T[:, n] = np.nan_to_num(U[n][:, :3, :3])
     nT = np.array([hc.n_table(x) for x in T]); S, nS, ps = sharp(D, d); g = np.abs(S).reshape(len(S), -1).max(1); change = np.abs(T-S).reshape(len(S), -1).max(1)/g; X = np.array([[0, 1, 0], [1, 0, 1], [0, 1, 0]], bool); w = np.abs(S[:, :, X]).reshape(len(S), -1).max(1); as_is, turned = (np.abs(T[:, :, X]-v*S[:, :, X]).reshape(len(S), -1).max(1)/w for v in (1, -1))          # the entries between A0 and the others
@@ -173,17 +173,28 @@ def finish(D, d):
     if not (as_is < .5*turned).all(): bad.append('sign of A0: at some frequency the table is not clearly nearer to the sharp one than to the sharp one with A0 turned round')
     if float(np.abs(T-S).max()) == 0.: bad.append('identical to the sharp table')
     r = dict(table=name(D, d), N=st['N'], orders=len(N), N_sharp_plate_form=int(nS.max()), max_residual=res, fallbacks=sum(o['fallbacks'] for o in st['orders'].values()), C4=c4['worst'], C4_median=c4['median'], C4_absolute=c4['worst_abs_rel_freq_max'], C7=c7, C8=c8, flags_all_sizes_in_log=len(flags), largest_change_against_sharp_over_largest_entry=at, A0_entries_largest_change=float(as_is.max()), A0_entries_smallest_change_if_turned_round=float(turned.min()), largest_change=float(change.max()), wall_h=sum(o['wall_s'] for o in st['orders'].values())/3600, problems=bad, passed=not bad)
+    if x: r.update(C4_values_over_limit=c4['worst_entries'], accepted_exception=x, passed='with the accepted exception' if not bad else False)
     if not bad:
-        TABLES.mkdir(parents=True, exist_ok=True); p = TABLES/f'{name(D, d)}.npz'; meta = dict(kind='rounded', corner_radius_mm=RHO_MM, corner='wall/floor only; rim at the surface sharp', diameter_mm=D, depth_mm=d, mesh=LEVEL[(D, d)], grid='g1800, 807 frequencies', dt_s=s.dt, convention='top surface, as the position data', sharp_table_sha256=sha(ps), checks={k: r[k] for k in ('max_residual', 'C4', 'C7', 'C8', 'N')})
+        TABLES.mkdir(parents=True, exist_ok=True); p = TABLES/f'{name(D, d)}.npz'; meta = dict(kind='rounded', corner_radius_mm=RHO_MM, corner='wall/floor only; rim at the surface sharp', diameter_mm=D, depth_mm=d, mesh=LEVEL[(D, d)], grid='g1800, 807 frequencies', dt_s=s.dt, convention='top surface, as the position data', sharp_table_sha256=sha(ps), checks={k: r[k] for k in ('max_residual', 'C4', 'C7', 'C8', 'N')}, **(dict(accepted_exception=x) if x else {}))
         t = p.with_name(p.stem+'.tmp.npz'); np.savez(t, T=T, nT=nT, meta=json.dumps(meta)); os.replace(t, p); r['sha256'] = sha(p); r['file'] = str(p); dump(TABLES/f'{name(D, d)}.json', r)
     dump(RES/f'table_{name(D, d)}.json', r); print(json.dumps(r, indent=1)); return not bad
+
+
+EXCEPTION = {(40, 2.): dict(check='C4 (table from two fit rings, at most 1e-3 per judged value)', values=6, order=4, entry='A0 to S0', kHz=[23.33, 23.89, 24.44, 25.0, 25.56, 26.11], largest=1.62e-3, limit=1e-3,
+    text='6 values at order 4, A0 to S0, 23-26 kHz, differ by up to 0.16 % instead of 0.1 %. Accepted by Hunter on 2026-12-29 AFTER seeing the result. The limit stays the same for everything else.')}
+
+
+def only_the_exception(D, d, c4):
+    """True if the values over the C4 limit are exactly the ones accepted by Hunter, not larger than seen then, and nothing else."""
+    x = EXCEPTION.get((D, d)); h = c4['worst_entries']
+    return bool(x) and c4['nonfinite_judged'] == 0 and c4['over_limit'] == len(h) == x['values'] and all(q['order'] == x['order'] and (q['i'], q['j']) == (0, 1) and q['err'] <= x['largest'] for q in h) and sorted(round(q['f_hz']/1e3, 2) for q in h) == x['kHz']
 
 
 def load(D, d):
     """The finished rounded table of this size: (T, nT, info). Refuses everything that is not marked as rounded with this radius, mesh and size."""
     D, d = size(D, d); p = TABLES/f'{name(D, d)}.npz'; i = json.loads((TABLES/f'{name(D, d)}.json').read_text()); h = sha(p); z = np.load(p); m = json.loads(str(z['meta']))
     if h != i['sha256'] or not i['passed'] or m['kind'] != 'rounded' or m['corner_radius_mm'] != RHO_MM or (m['diameter_mm'], m['depth_mm']) != (D, d) or tuple(m['mesh']) != LEVEL[(D, d)]: raise ValueError(f'{p}: not the checked rounded table')
-    return z['T'], z['nT'], dict(diameter=D, depth=d, corner_radius_mm=RHO_MM, mesh=mesh_name(D, d), file=p.name, sha256=h)
+    return z['T'], z['nT'], dict(diameter=D, depth=d, corner_radius_mm=RHO_MM, mesh=mesh_name(D, d), file=p.name, sha256=h, **(dict(accepted_exception=m['accepted_exception']) if 'accepted_exception' in m else {}))
 
 
 if __name__ == '__main__':
