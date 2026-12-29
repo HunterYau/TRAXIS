@@ -1,5 +1,38 @@
 {
  "plates": {
+  "P02": {
+   "file": "/mnt/nvme/hunter/real_plate_rounded_corners/plates/P02_rho0.25.npz",
+   "sha256": "7dd569f313270d362ef21487a324c5080d515f2a14bc02a12de498d139c7876e",
+   "tables": [
+    {
+     "diameter": 30,
+     "depth": 1.5,
+     "corner_radius_mm": 0.25,
+     "mesh": "local_z750_750_w187.5_L2",
+     "file": "D30_d1.5_rho0.25_local_z750_750_w187.5_L2_g1800.npz",
+     "sha256": "746480b8d318b253ca1680e21a67d257b1552dc371c0ef286d80a02f43e3f950",
+     "hole": 1
+    }
+   ],
+   "corner_radius_mm": 0.25,
+   "smallest_change": 0.013593974776829797,
+   "median_change": 0.0603455224900305,
+   "largest_change": 0.10201505367967169,
+   "glue_parts_error_of_sum": 2.6955882770996714e-08,
+   "checks": {
+    "used_the_rounded_tables": true,
+    "table_hash_in_file": true,
+    "corner_radius_in_file": true,
+    "same_holes": true,
+    "same_healthy": true,
+    "same_pairs_times_bursts": true,
+    "every_signal_differs": true,
+    "glue_parts_belong_to_it": true,
+    "glue_parts_differ": true,
+    "never_training": true
+   },
+   "passed": true
+  },
   "P03": {
    "file": "/mnt/nvme/hunter/real_plate_rounded_corners/plates/P03_rho0.25.npz",
    "sha256": "a1ec661cb5760ff078551e7a8ce72c7d608d079073d3d2d4f52002fc68085e52",
@@ -32,13 +65,53 @@
     "never_training": true
    },
    "passed": true
+  },
+  "P06": {
+   "file": "/mnt/nvme/hunter/real_plate_rounded_corners/plates/P06_rho0.25.npz",
+   "sha256": "1889d895f246995d3e928f357e4c5de60eb82fb9debf25192eace17cbc398965",
+   "tables": [
+    {
+     "diameter": 30,
+     "depth": 1.5,
+     "corner_radius_mm": 0.25,
+     "mesh": "local_z750_750_w187.5_L2",
+     "file": "D30_d1.5_rho0.25_local_z750_750_w187.5_L2_g1800.npz",
+     "sha256": "746480b8d318b253ca1680e21a67d257b1552dc371c0ef286d80a02f43e3f950",
+     "hole": 1
+    },
+    {
+     "diameter": 30,
+     "depth": 1.5,
+     "corner_radius_mm": 0.25,
+     "mesh": "local_z750_750_w187.5_L2",
+     "file": "D30_d1.5_rho0.25_local_z750_750_w187.5_L2_g1800.npz",
+     "sha256": "746480b8d318b253ca1680e21a67d257b1552dc371c0ef286d80a02f43e3f950",
+     "hole": 2
+    }
+   ],
+   "corner_radius_mm": 0.25,
+   "smallest_change": 0.019110490826895105,
+   "median_change": 0.056609237893883876,
+   "largest_change": 0.10113005598782078,
+   "glue_parts_error_of_sum": 2.6441899125348317e-08,
+   "checks": {
+    "used_the_rounded_tables": true,
+    "table_hash_in_file": true,
+    "corner_radius_in_file": true,
+    "same_holes": true,
+    "same_healthy": true,
+    "same_pairs_times_bursts": true,
+    "every_signal_differs": true,
+    "glue_parts_belong_to_it": true,
+    "glue_parts_differ": true,
+    "never_training": true
+   },
+   "passed": true
   }
  },
  "not_made": {
-  "P02": "no checked rounded table for 30 x 1.5",
   "P04": "no checked rounded table for 40 x 2",
-  "P05": "no checked rounded table for 30 x 1.5, 40 x 2",
-  "P06": "no checked rounded table for 30 x 1.5, 30 x 1.5"
+  "P05": "no checked rounded table for 40 x 2"
  },
  "read_only_inputs": [
   "/mnt/nvme/hunter/TRAXIS-adaptive-calculation/fits/x160_y180.npy",
@@ -60,7 +133,7 @@
   "/mnt/nvme/hunter/TRAXIS-adaptive-calculation/walls/e7aa50184450cc18d872.npz",
   "/mnt/nvme/hunter/TRAXIS-adaptive-calculation/walls/fa14c8f7a8907d1440af.npz"
  ],
- "commit": "4d52d2dffe52bd72806d7968309d0ef712fbf40c",
+ "commit": "4c7db713cb26311387fc4674c013b487fbedce45",
  "passed": true,
  "complete": false
 }
