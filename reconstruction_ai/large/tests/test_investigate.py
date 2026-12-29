@@ -53,6 +53,16 @@ class Parts(unittest.TestCase):
         s = I.stopping(rows); o = s['rules']['map steady']['methods'][I.AI]; self.assertAlmostEqual(o['recordings'], np.mean([late+4 for late in [15, 6, 6]*4])); self.assertEqual((o['missed_percent'], o['false_per_100'], o['wrong_holes_per_100_scans_minus_always_20'][0]), (0, 0, 0)); self.assertGreater(o['same_number_for_all_plates']['missed_percent'], 20); self.assertLess(o['wrong_holes_per_100_scans_minus_same_number'][0], -20); self.assertEqual(s['fixed'][I.AI][10]['missed_percent'], 100/3)
 
 
+    def test_the_whole_report(self):
+        """All kinds of rows at once, as the real run gives them. Repaired on 2026-12-28: rows of 'all recordings' have no list of tested options, which stopped the report after the measurements."""
+        rows = []; one = lambda m, p, late, d, n=30: dict(plate=f'p{p}', method=m, draw=d, defects=D[:1+p % 2], recordings=list(range(n)), tests=[], steps=[step(found=[k >= late+3*j for j in range(1+p % 2)], peak=[.9]*(1+p % 2), merged=[0]*(1+p % 2), near=[None]*(1+p % 2), own=dict(found=[[1., 1., 20., 1.]], unsure=50., elsewhere=0., change=900. if k < late+5 else 5.), score=float(k >= late)) for k in range(n)])
+        for p in range(8):
+            for d in range(2): rows += [one(m, p, 4+j, d) for j, m in enumerate((*I.REAL, 'cheater', 'cheater without the noise'))]+[{k: v for k, v in one('all recordings', p, 0, d, 1).items() if k != 'tests'}]
+            rows.append(dict(one('adaptive AI, all options tested', p, 7, 0), tests=[dict(best=.5, taken=.2, average=.1, better=.25, best_option=1)]*30))
+        with tempfile.TemporaryDirectory() as t: I.report(rows, Path(t)); self.assertEqual({q.name for q in Path(t).iterdir()}, {*(f'{n}.{e}' for n in ('limit', 'stopping') for e in ('json', 'csv', 'png', 'pdf')), 'two_holes.json'}); z = json.loads((Path(t)/'limit.json').read_text())
+        self.assertEqual((z['all']['plates'], z['two holes']['plates'], z['one step ahead']['taken'][0]), (8, 4, .2)); self.assertAlmostEqual(z['one hole']['score']['methods'][I.AI][0][7], 1.); self.assertAlmostEqual(z['one hole']['score']['average_over_30'][I.AI][0], 23/30, places=5)
+
+
 @unittest.skipUnless(torch.cuda.is_available(), 'needs the GPU')
 class Whole(unittest.TestCase):
     @classmethod

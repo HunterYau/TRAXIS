@@ -160,7 +160,7 @@ def limit(rows):
             a = [r for r in rows if r['method'] == 'all recordings' and n[r['plate']] in want]
             if a: o[key]['all recordings'] = float(np.sum([value(r['steps'][0], key) for r in a])/sum(n[r['plate']] if key == 'found' else 1 for r in a))
         o['plates'] = len(ids)
-    T = [r for r in rows if r['tests']]
+    T = [r for r in rows if r.get('tests')]          # 'all recordings' tests nothing
     if T: f = lambda k: np.mean([[t[k] for t in r['tests']] for r in T], 0).tolist(); out['one step ahead'] = {k: f(k) for k in ('best', 'taken', 'average', 'better')}
     return out
 
@@ -269,7 +269,7 @@ def pictures(a, c, folder):
             if m in STYLE: s = STYLE[m]; A[0, col].fill_between(x, lo, hi, color=s[0], alpha=.09, lw=0); A[0, col].plot(x, y, color=s[0], ls=s[1], marker=s[2], markevery=[0, *range(4, 30, 5)], ms=8, mec='white', lw=2.6, label=m)
         if 'all recordings' in a[group]['score']: A[0, col].axhline(a[group]['score']['all recordings'], color='#1b7f4d', lw=1.6, ls=(0, (4, 3)), label='all recordings of the plate')
         for m in ('cheater', 'cheater without the noise'):
-            if m in a[group]['score']['room']: s = STYLE[m]; y, lo, hi = a[group]['score']['room'][m]; A[1, col].fill_between(x, lo, hi, color=s[0], alpha=.12, lw=0); A[1, col].plot(x, y, color=s[0], ls=s[1], lw=2.6); k = int(np.argmax(y)); A[1, col].plot([k+1], [y[k]], 'D', ms=9, mfc='white', mec=INK, mew=2); A[1, col].annotate(f'{y[k]:+.2f} at {k+1}', (k+1, y[k]), xytext=(9, 7), textcoords='offset points', fontsize=13)
+            if m in a[group]['score']['room']: s = STYLE[m]; y, lo, hi = a[group]['score']['room'][m]; A[1, col].fill_between(x, lo, hi, color=s[0], alpha=.12, lw=0); A[1, col].plot(x, y, color=s[0], ls=s[1], lw=2.6); k = int(np.argmax(y)); A[1, col].plot([k+1], [y[k]], 'D', ms=9, mfc='white', mec=INK, mew=2); A[1, col].annotate(f'{y[k]:+.2f} at {k+1}', (k+1, y[k]), xytext=(9, 7), textcoords='offset points', fontsize=13, bbox=dict(fc='white', ec='none', alpha=.8, pad=1), zorder=6)
         A[1, col].axhline(0, color=INK, lw=1.2); A[0, col].set_ylim(0, 1); clean(A[0, col], 'map score', f"{'All plates' if group == 'all' else group.capitalize()+' plates' if group == 'one hole' else 'Two-hole plates'} ({a[group]['plates']})".replace('One hole plates', 'One-hole plates')); clean(A[1, col], 'room left (cheater minus adaptive AI)', 'Room left')
     g.suptitle('How much better could the choice of recordings be?', x=.02, y=.985, ha='left', fontsize=22, fontweight='bold'); g.text(.02, .94, 'Adaptive training plates, simulated, full real-life effects, all senders; the same 3 random draws for all methods', fontsize=15, color=SOFT); h, l = A[0, 0].get_legend_handles_labels(); g.legend(h, l, loc='upper left', bbox_to_anchor=(.015, .932), ncol=7, frameon=False, fontsize=14.5, columnspacing=1.2); g.text(.02, .012, foot, fontsize=12, color=SOFT); g.subplots_adjust(left=.05, right=.985, top=.855, bottom=.08, wspace=.16, hspace=.27); [g.savefig(folder/f'limit.{e}', dpi=150, facecolor='white') for e in ('png', 'pdf')]; p.close(g)
     g, A = p.subplots(1, 2, figsize=(19, 8.6), sharey=False); marks = dict(zip(RULES, 'osv^PX'))

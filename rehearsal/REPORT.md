@@ -1389,3 +1389,66 @@ Average map score / holes found:
 - The bands are made for each number of recordings separately. With 70 numbers, a few can look "beyond chance" by luck.
 - **Checks:** the first 30 numbers of both lists are unchanged; no recording is used twice in a scan; the first 30 recordings are the same as in Later work 17 in 1,295 of 1,300 scans. In the other 5, two options were almost equal and rounding on the graphics card decided; the averages change by at most 0.0002. An independent program gives the same table.
 - Files: `results/adaptive_real_life/up_to_70/` (PNG, PDF, `all_numbers.csv`, `lead_of_the_adaptive_AI.csv`).
+
+## Later work 23: how the adaptive AI could get better, results (2026-12-28)
+
+Plan and fixed rules: Later work 19 and the first lines of `investigate.py`. 60 adaptive **training** plates (20 with two holes), full real-life effects, new random draws; none of the 52 checking plates; 0.61 GPU hours; no training. **The adaptive AI (seed 0) trained on these plates, so its own score here may be too good and the room left too small.** After the measurements the evaluation stopped with an error (one kind of row has no list of tested options); the saved measurements were not affected, the evaluation was repaired and has a test now. An independent program gives the same scores.
+
+**1. Limit** (map score, the same 3 draws for all)
+
+| recordings | random | old fixed list | uncertainty rule | adaptive AI | cheater without the noise | cheater |
+|---|---|---|---|---|---|---|
+| 1 | 0.133 | 0.161 | 0.093 | 0.154 | 0.413 | 0.593 |
+| 3 | 0.393 | 0.485 | 0.460 | 0.579 | 0.662 | 0.846 |
+| 5 | 0.559 | 0.626 | 0.633 | 0.708 | 0.728 | 0.906 |
+| 10 | 0.720 | 0.787 | 0.761 | 0.832 | 0.796 | 0.948 |
+| 20 | 0.819 | 0.849 | 0.851 | 0.880 | 0.845 | 0.966 |
+| 30 | 0.859 | 0.881 | 0.875 | 0.891 | 0.869 | 0.969 |
+| average 1-30 | 0.713 | 0.762 | 0.749 | 0.801 | 0.790 | 0.933 |
+
+- The cheater is 0.133 better on average (0.117 to 0.149): 0.44 at 1 recording, 0.27 at 3, 0.12 at 10 and 0.08 at 30. But it also picks recordings whose noise happens to help. That can't be learned.
+- The cheater without the noise knows the holes, but not the noise. It is better than the adaptive AI only in the first 3 recordings (+0.26, +0.18, +0.08 at 1, 2, 3), and from about 7 on it is worse. So the useful room for a better choice is mostly in the first 5 recordings. At recording 1 nobody can know where the hole is, so most of that part can't be won either.
+- **The map is the limit after that.** With all recordings of a plate the score is 0.882; the adaptive AI reaches that with about 20. Only 61% of the plates get a good map from all recordings (two-hole plates: 22%).
+- The combined version is 0.003 better on average here (-0.005 to +0.010): not proven.
+
+**2. Two holes** (20 plates, 5 draws, adaptive AI)
+
+| after | failed scans | second hole never seen | hole drawn in the wrong place | found, then lost | only a false hole too many | seen too weakly |
+|---|---|---|---|---|---|---|
+| 10 recordings | 34 of 100 | 16 | 7 | 4 | 7 | 0 |
+| 20 recordings | 17 of 100 | 2 | 7 | 2 | 6 | 0 |
+| 30 recordings | 13 of 100 | 0 | 8 | 1 | 4 | 0 |
+
+- With few recordings, one hole has not been seen yet. With 30 it has been seen, but it is drawn about 20 to 40 mm beside its place, which counts as missed and usually also as false.
+- All 9 holes still missing at 30 belong to 3 plates (5, 3 and 1), each a 20 mm hole. In the two worst plates the map from all recordings misses the same hole. This is a weakness of the reconstruction AI, not of the choice.
+- **It doesn't keep measuring near the first hole:** between finding the first hole (median: recording 2) and the second (recording 8), 16% of its recordings pass near the first hole and 31% near the second. By chance it would be 12% each.
+
+**3. Stopping by the own map** (limits chosen on one half of the plates, tested on the other)
+
+| adaptive AI | average recordings | holes missed | false holes per 100 scans |
+|---|---|---|---|
+| always 10 | 10 | 6.8% | 5.0 |
+| always 15 | 15 | 4.0% | 3.7 |
+| always 20 | 20 | 2.8% | 4.3 |
+| always 30 | 30 | 2.2% | 4.0 |
+| map steady for 3 recordings | 20.2 | 4.5% | 3.7 |
+| map steady, little uncertain area | 17.9 | 4.8% | 3.7 |
+| the same holes too | 16.8 | 4.5% | 3.3 |
+| all four signs | 15.9 | 4.5% | 3.0 |
+
+- For the adaptive AI no rule is better than simply taking the same average number on every plate. For two further rules (only "the same holes 3 times") no limit was as safe as always 20, so they always went on to 30.
+- For random and the old list, "same holes, map steady, little uncertain" is a little better than the same fixed number (6 to 7 fewer wrong holes per 100 scans, beyond chance). Many rules were tried, so this needs a new check.
+- So the AI can't yet tell well from its own map when it is finished. A hole that it never saw leaves no sign in the map.
+
+**4. Suggestions, best first.** The gains are estimates, not results.
+1. **Train the reconstruction AI further on two-hole plates and small holes.** The map limits the result from about 20 recordings on. Estimated: +0.02 to +0.04 in score at 30 recordings. About 3.2 GPU hours: 1.9 for the training as last time, 1.3 to train and compare the adaptive AI again. That doesn't fit in the 14-hour limit.
+2. **Always stop at 15 recordings.** Half of 30; on these plates 4.0% instead of 2.2% of the holes missed, false holes about equal. 0 GPU hours.
+3. **Practise with cleaner targets:** judge each option on two noise versions and take the average, with more weight on the first 7 recordings. Estimated: +0.02 to +0.04 at 2 to 4 recordings, at most +0.01 on average over 30. About 1.9 GPU hours (labels twice as long).
+
+Files: `results/adaptive_real_life/investigation/`.
+
+## Later work 24: the combined version and the final test (2026-12-28)
+
+- **Combined version:** 0.783 on the 52 checking plates (first 30 recordings, full real-life effects, all senders, 5 draws). It needed 0.788. **By the rule of Later work 20, seed 0 stays** (0.794), and the graphs up to 70 get no extra line. 0.03 GPU hours.
+- Against the old list the combined version is +0.019 (0.003 to 0.037), seed 0 +0.030 (0.015 to 0.045). On the 60 training plates the two are equal (0.803 and 0.801), so the difference may be luck. The rule was fixed before, so it decides.
+- **Final test, set up but not run and not opened:** adaptive AI = seed 0; main opponent = old fixed list ("fixed list"), which alone decides the verdict; second opponent = new fixed list ("second fixed list"), random and the uncertainty rule as before. The verdict rules are unchanged. If a list or seed is missing, the program stops before the plates are opened.
