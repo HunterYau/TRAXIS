@@ -61,15 +61,17 @@ def same():
 
 
 def make():
-    dp, b, used = bench(); info = {}; proof = {}
+    """Makes every plate whose rounded tables are ready. A plate already made from the same tables, with its file unchanged and its proof passed, is left as it is."""
+    dp, b, used = bench(); info = {}; proof = {}; kept = json.loads((OUT/'PROOF.json').read_text())['plates'] if (OUT/'PROOF.json').exists() else {}
     def table_of(D, d): T, n, i = ro.load(D, d); info[(float(D), float(d))] = i; return T, n
     for k in ('plates', 'glue_parts', 'tables'): (OUT/k).mkdir(parents=True, exist_ok=True)
     (OUT/'README.txt').write_text('real_plate_rounded_corners: simulated signals of the real plates P02 to P06; every hole has a 0.25 mm rounded inside corner between wall and floor, the rim at the surface is sharp.\nFOR TESTING ONLY. NEVER for training, and never for choosing settings.\nplates/ signals, glue_parts/ S0 and A0 parts for other glue thicknesses, tables/ the rounded tables used, comparison/ sharp against rounded, PROOF.json one record per plate.\nThe sharp versions are in real_plate_predictions. Everything except the scattering table is the same.\n')
     have = [s for s in ro.LEVEL if ready(*s)]; missing = {}
-    for s in have: T, n, i = ro.load(*s); [shutil.copy2(ro.TABLES/f'{Path(i["file"]).stem}{x}', OUT/'tables') for x in ('.npz', '.json')]
+    for s in have: T, n, i = ro.load(*s); [shutil.copy2(q, OUT/'tables') for x in ('.npz', '.json') if not (o := OUT/'tables'/(q := ro.TABLES/f'{Path(i["file"]).stem}{x}').name).exists() or ro.sha(o) != ro.sha(q)]
     for n, p in plan().items():
         if (m := [f'{q["diameter"]:g} x {q["depth"]:g}' for q in p['defects'] if not ready(q['diameter'], q['depth'])]): missing[n] = f'no checked rounded table for {", ".join(m)}'; print(n, 'NOT MADE:', missing[n], flush=True); continue
         f = OUT/f'plates/{new_name(n)}.npz'; g = OUT/f'glue_parts/{new_name(n)}.parts.npz'; info.clear(); [ro.load(q['diameter'], q['depth']) for q in p['defects']]; tab = [dict(ro.load(q['diameter'], q['depth'])[2], hole=i+1) for i, q in enumerate(p['defects'])]; old = SHARP/f'plates/{n}.npz'
+        if (k := kept.get(n)) and k['passed'] and f.exists() and g.exists() and ro.sha(f) == k['sha256'] and [t['sha256'] for t in k['tables']] == [t['sha256'] for t in tab]: proof[n] = k; print(n, 'already made', flush=True); continue
         for x in (f, g): x.unlink(missing_ok=True)
         extra = dict({k: p[k] for k in ('split', 'group')}, kind='real_plate_rounded', use=LABEL, training_allowed=False, defect_kind=f'flat round recess, bottom face, inside corner rounded {ro.RHO_MM:g} mm (wall/floor), rim at the surface sharp', corner_radius_mm=ro.RHO_MM, scattering_tables=tab, real_plate=n, sharp_version=dict(file=str(old), sha256=ro.sha(old)))
         r = dp.make(b, new_name(n), p['defects'], OUT/'plates', refused=OUT/'refused', extra=extra, table_of=table_of)

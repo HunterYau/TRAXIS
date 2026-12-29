@@ -55,3 +55,7 @@ Changes, 22:25 (before any rounded order was finished):
 Changes, 22:40 (before any rounded order was finished; no limit, check or setting changed):
 - A failure now stops only its own part: if a table fails a check, that table and the plates that need it are left out and the rest goes on. PROOF.json then lists the missing plates under `not_made` and has `complete: false`.
 - `examples/dsm_rounded_rehearsal.py` runs the later steps (table checks, plates, glue parts, proof, comparison) once with made-up tables in a folder of its own, which it removes, so that programming faults show up early. None of its numbers is a result.
+
+Changes, 22:50, decided by Hunter (no limit of a check changed):
+- All three tables and the plates may be made without asking again, up to 24 hours in total (counted from the first rounded order, 22:13:39). This replaces the question at 12 hours. If the whole work would take longer, 20 x 0.75 and 30 x 1.5 are finished and 40 x 2.0 is left for Hunter.
+- After each checked table the plates that are then possible are made, with glue parts, proof and comparison: P03 after 20 x 0.75, P02 and P06 after 30 x 1.5, P04 and P05 after 40 x 2.0. Plates made before are not written again.

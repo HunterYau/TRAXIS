@@ -234,6 +234,7 @@ def run(make, gb=1.5, py=PY, size=None, may_fail=False):
         time.sleep(30)
 
 
+ALLOWED = 24; BEGAN = '2026-12-28 22:13:39'; LAST = SIZES[-1][0]          # Hunter, 28 Dec: all without asking up to 24 hours in total; if it would take longer, the last size is left for them
 R = 'examples.dsm_rounded'; P = 'examples.dsm_rounded_plates'
 
 
@@ -259,26 +260,39 @@ def first():
     once('mode signs of the three meshes', lambda w, t: (R, 'modes'), gb=1.); once('P05 again from the sharp tables', lambda w, t: (P, 'same'), gb=1., py=PLATE_PY)
     for D, d in SIZES:
         once(f'timed order {D} x {d}', lambda w, t, D=D, d=d: (R, 'order', D, d, w, t, TIMED), gb=need(D), size=D, may_fail=True)
-        once('rehearsal of checks, plates and comparison with made-up tables', lambda w, t: ('examples.dsm_rounded_rehearsal',), gb=1.5, py=PLATE_PY, may_fail=True)
+        once('second rehearsal, with early plates and made-up tables', lambda w, t: ('examples.dsm_rounded_rehearsal',), gb=1.5, py=PLATE_PY, may_fail=True)
     T = times(); state['estimate'] = T; h = sum(v['hours_left'] for v in T.values()); h12 = sum(v['hours_all_with_12_threads'] for v in T.values()); state['estimate_hours'] = h12; save(); say('estimate: '+json.dumps(T)); say(f'about {h:.1f} hours left with the threads used now; {h12:.1f} hours in all with 12 threads: {"under" if h12 < HOURS else "NOT under"} {HOURS:g} (longer because the AI goes first is allowed)')
+
+
+def spent():
+    """Hours since the first rounded order was started."""
+    return (time.time()-time.mktime(time.strptime(BEGAN, '%Y-%m-%d %H:%M:%S')))/3600
+
+
+def left_out(n, why): state.setdefault('left_for_hunter', {})[n] = why; save(); say(f'LEFT FOR HUNTER: {n} ({why})')
+
+
+def plates(D, d):
+    """The plates that are possible now, their glue parts, proof and comparison; plates made before stay as they are."""
+    for n in ('make', 'compare'): once(f'{n} after table {D} x {d}', lambda w, t, n=n: (P, n), gb=1., py=PLATE_PY, may_fail=True)
 
 
 def everything():
     first()
-    if state['estimate_hours'] >= HOURS and not (WORK/'GO').exists(): say('over 12 hours: Hunter must decide (go on: touch outputs/rounded/GO and start again)'); sys.exit(5)
     for _ in range(3):                                            # the long comparison needs my work running: up to 3 more orders, which are kept
         if not ai() or 'gate' in state: break
         D, d = SIZES[0]; say('the long comparison with the AI is not finished: one more order for it'); run(lambda w, t: (R, 'order', D, d, w, t), gb=need(D), size=D)
     if ai() and 'gate' not in state: state['threads'] = min(state['threads'], THREADS//2); save(); say(f'no clear long comparison with the AI yet: {state["threads"]} threads until there is one')
     for D, d in SIZES:
         n = f'table {D} x {d}'
-        if n in state['done']: continue
-        while (c := run(lambda w, t: (R, 'order', D, d, w, t), gb=need(D), size=D, may_fail=True)) == 0: say('left: '+json.dumps({k: v['hours_left'] for k, v in times().items()}))
+        if n in state['done']: plates(D, d); continue
+        if D == LAST and (t := spent()+sum(v['hours_left'] for k, v in times().items() if k in (LAST, 'checks, plates, glue parts, comparison'))) > ALLOWED: left_out(n, f'the whole work would take {t:.1f} hours'); continue
+        while not (D == LAST and spent() > ALLOWED) and (c := run(lambda w, t: (R, 'order', D, d, w, t), gb=need(D), size=D, may_fail=True)) == 0: say('left: '+json.dumps({k: v['hours_left'] for k, v in times().items()}))
+        if c == 0: left_out(n, f'{ALLOWED} hours are over; its finished orders are kept'); continue
         if c == 3: say(f'start: checks of {n}'); c = run(lambda w, t: (R, 'finish', D, d), may_fail=True)
-        if c == 0: state['done'][n] = now(); state.get('failed', {}).pop(n, None); save(); say(f'passed: {n}')
+        if c == 0: state['done'][n] = now(); [state.get(k, {}).pop(n, None) for k in ('failed', 'left_for_hunter')]; save(); say(f'passed: {n}'); plates(D, d)
         else: state.setdefault('failed', {})[n] = now(); save(); say(f'FAILED: {n}. Only this table and its plates are left out; going on with the rest')
-    for n in ('make', 'compare'): once(n, lambda w, t, n=n: (P, n), gb=1., py=PLATE_PY)
-    say('ALL DONE'+(f', but without {", ".join(state["failed"])}' if state.get('failed') else ''))
+    a = [f'{w} {n}' for w in ('failed', 'left_for_hunter') for n in state.get(w, {})]; say('ALL DONE'+(f', except: {", ".join(a)}' if a else ''))
 
 
 if __name__ == '__main__':

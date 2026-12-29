@@ -30,8 +30,10 @@ def main():
     fake_orders(True); ok['a wrong A0 sign at one frequency is found'] = not ro.finish(20, .75) and not rp.ready(20, .75)
     fake_orders(False); ok['a right table passes and loads'] = ro.finish(20, .75) and rp.ready(20, .75); ro.sharp = real
     def table(D, d): T, n, _ = real(D, d); p = ro.TABLES/f'{ro.name(D, d)}.npz'; np.savez(p, T=T*(1+.02*np.exp(1j)), nT=n, meta=json.dumps(dict(kind='rounded', corner_radius_mm=ro.RHO_MM, diameter_mm=D, depth_mm=d, mesh=ro.LEVEL[(D, d)]))); ro.dump(p.with_suffix('.json'), dict(sha256=ro.sha(p), passed=True))
-    table(20, .75); table(30, 1.5); ok['without 40 x 2.0 only P02, P03, P06 are made'] = rp.make() and sorted(p.name[:3] for p in (rp.OUT/'plates').glob('*.npz')) == ['P02', 'P03', 'P06'] and rp.compare()
-    table(40, 2.); ok['all five plates, proof and comparison'] = rp.make() and json.loads((rp.OUT/'PROOF.json').read_text())['complete'] and rp.compare()
+    files = lambda: {p.name[:3]: p.stat().st_mtime_ns for p in (rp.OUT/'plates').glob('*.npz')}
+    table(20, .75); ok['with 20 x 0.75 only P03 is made'] = rp.make() and list(files()) == ['P03'] and rp.compare(); first = files()
+    table(30, 1.5); ok['without 40 x 2.0 only P02, P03, P06 are made'] = rp.make() and sorted(p.name[:3] for p in (rp.OUT/'plates').glob('*.npz')) == ['P02', 'P03', 'P06'] and files()['P03'] == first['P03'] and rp.compare(); second = files()
+    table(40, 2.); ok['all five plates, proof and comparison'] = rp.make() and json.loads((rp.OUT/'PROOF.json').read_text())['complete'] and all(files()[k] == v for k, v in second.items()) and rp.compare()
     shutil.rmtree(TEST); print('REHEARSAL', json.dumps(ok)); return all(ok.values())
 
 
