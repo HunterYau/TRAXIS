@@ -219,7 +219,7 @@ class Options(unittest.TestCase):
         """Nothing is added after lining up: the new recording reaches the AI as it was before, and hidden sections are hidden in both recordings before. (Without C, because its oscilloscope steps make other samples exactly 0 too.)"""
         s = switched(load_settings(**SAME), 'D'); prep = Prepare(fit.fit_scale(self.P, s), s, False); B = examples.Batches(self.P, prep, s); given = []; real = prep.__call__
         class Spy:
-            warmer, mode, other = prep.warmer, prep.mode, prep.other
+            warmer, mode, other, version = prep.warmer, prep.mode, prep.other, prep.version
             def __call__(self, raw, base, *a, **k): given.append((raw.clone(), base.clone())); return real(raw, base, *a, **k)
         B.prep = Spy(); rng = np.random.default_rng(0); gen = torch.Generator('cuda').manual_seed(0); hidden = 0
         for _ in range(25):

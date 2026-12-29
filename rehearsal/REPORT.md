@@ -1630,7 +1630,7 @@ Asked for by the user. Written before any result. Code: preparation 2 (`prepare.
 
 **Faster steps.** The waves of a plate that were just calculated are used again, only for exactly the same thickness, direction and speed. Checked on 932 scans of training plates with exact arithmetic on the graphics card: worst difference 4.4e-7 of the signal (limit 1e-4), all arrival times equal. A step takes 0.37 instead of 0.40 s, about 7% less. Most of the time goes into estimating thickness, direction, speed and PZTs of both plates (0.20 s), which the old training did not do.
 
-**The same program run twice is not exactly equal** in ordinary mode, because the graphics card adds in a different order each time: 8.6% of the scans differ by more than 1e-4 of the signal, the worst by 11%. This was so before this change. The tests that compare two runs therefore use exact arithmetic; no limit was loosened.
+**The same program run twice is not exactly equal** in ordinary mode, because the graphics card adds in a different order each time: 8.6% of the scans differ by more than 1e-4 of the signal, the worst by 11% (both runs with the faster version; the made-up recordings themselves already differ by 1.5e-4). The tests that compare two runs therefore use exact arithmetic; no limit was loosened.
 
 **No hidden values in training, on real training plates:** with every true value replaced by "not a number" after the recordings are made, all 932 scans are exactly the same.
 
@@ -1638,3 +1638,4 @@ Asked for by the user. Written before any result. Code: preparation 2 (`prepare.
 - `test_true_values_can_not_reach_the_correction` did not know the new input `alone`. It is allowed now, and the test also checks that `alone` is made from recordings only.
 - Three test files at once did not fit into the memory of the graphics card: two at a time now.
 - The tests of `test_honest.py` prepare their tables with exact arithmetic too. The check that such a test can see a leak changes the true values by 0.002 instead of erasing them, because erased values stop the old steps with an error of the graphics card.
+- `test_the_ai_gets_the_finished_recordings`: the test's stand-in for the preparation did not have the new version number. Only the test was changed; the other 12 test files passed before that (23:41), and this file was run again completely.
