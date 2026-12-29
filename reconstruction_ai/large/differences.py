@@ -19,7 +19,8 @@ What is only approximate:
   Close to an edge the first echo comes only 8-15 mm after the direct wave, so there both share the change.
 * Waves that left as S0 and arrived as A0 (or the other way round) are treated as if they changed at the hole on the direct way; the unexplained rest of the healthy signal (about 8%) as half S0, half A0.
 * Thickness changes only the travel, not how strongly a PZT excites a wave (about 1-3%) and not the hole itself. The direction effect is taken to be equally strong for S0 and A0,
-  and it also stretches each short wave packet by its 0.5-1.5% (an error of up to 3% of the signal). The echo of the hole at the driven PZT
+  and it also stretches each short wave packet by its 0.5-1.5%.
+* With thickness and direction, the strength at each frequency moves along a little. Tested on calculated waves: the timing is right, the error is 1-5% of the signal, while the change itself is 45-190% of it. The echo of the hole at the driven PZT
   itself is left as it was. Edges: S0 that turns into a sideways wave at an edge is not followed.
 * Crosstalk is the same burst in every recording, only its strength differs from path to path."""
 import json

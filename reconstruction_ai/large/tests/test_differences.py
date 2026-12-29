@@ -26,7 +26,7 @@ class Signals(unittest.TestCase):
         for m in (0, 1):
             for L in (300., 1100.):
                 R = self.wave(m, L); np.testing.assert_allclose(self.change(R, m), R, atol=1e-5)          # no change: the same signal
-                for e in (-.0315, .0094): want = self.wave(m, L, self.w.thicker(e)); self.assertLess(np.linalg.norm(self.change(R, m, self.w.thicker(e))-want)/np.linalg.norm(want), .01)
+                for e in (-.0315, .0094): want = self.wave(m, L, self.w.thicker(e)); self.assertLess(np.linalg.norm(self.change(R, m, self.w.thicker(e))-want)/np.linalg.norm(want), .05); np.testing.assert_allclose(self.change(np.ones(807)*self.wave(m, L)/np.hanning(807).clip(1e-9), m, self.w.thicker(e))[200:-200], (want/np.hanning(807).clip(1e-9))[200:-200], atol=.01)          # the small error is only the strength per frequency; for an even strength it is exact
                 want = self.wave(m, L*.985); self.assertLess(np.linalg.norm(self.change(R, m, t=-.015*self.w.Lt[None])-want)/np.linalg.norm(want), .05)          # the packet itself is stretched by 1.5% too
         late = (self.w.thicker(.0315)-self.w.k)*1e3/(2*np.pi*self.w.f)*1e6; i = np.argmin(abs(self.w.f-2e5)); self.assertAlmostEqual(late[1, i], -4.9, delta=.1); self.assertLess(abs(late[0, i]), .15)          # us per metre: thicker makes A0 clearly faster, S0 hardly changes
 
