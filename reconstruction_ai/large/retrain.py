@@ -166,6 +166,7 @@ class Plan:
         t = table(rows, ways); show(t, ways); r = dict(go_on_after_short(t), table=t, plates=len(b), training_plates=len(a), seconds_per_step={k: read_json(self.R/f"train_short_{k.replace(' ', '_')}.json")['seconds']/SHORT for k in files}, made=now()); save_json(out, r); return r
 
     def long(self, seconds_per_step):
+        if (self.logs/'HOLD').exists(): raise End(f"held before the long training: {(self.logs/'HOLD').read_text().strip()}")
         f = self.W/'steps.json'
         if not f.exists():
             n = steps_that_fit(seconds_per_step, self.hours(), self.adaptive_hours); self.say(f'long training: {seconds_per_step:.3f} s per step, {self.hours():.2f} of {ALL:g} GPU hours used, {self.adaptive_hours:.2f} kept for the adaptive AI: {n} steps')
