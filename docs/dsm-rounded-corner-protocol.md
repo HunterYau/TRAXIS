@@ -35,9 +35,11 @@ Per plate, at 100, 150, 200, 250 and 300 kHz, for all 56 pairs and per receiver,
 ## Sharing the computer
 `tools/rounded_run.py`, in its own tmux session: no graphics card; at most 12 threads (workers x library threads), only on the 16 slow cores (8-23), so the 8 fast cores stay free; nice 19; fewer workers if less than 12 GB of RAM would stay free; below 8 GB the running order is ended, its memory given back, and it waits; more than 200 MB written to swap during a step counts as too little RAM (the step is ended and repeated with fewer workers). A finished order is never lost.
 
-AI training (only looked at): its reports give the time per step only every few thousand steps. It loads 2 plate files per step, so its reading rate from `/proc` shows its step speed at any time. Before / after 10 minutes / every 30 minutes the rate is measured with my work running and with my work paused for 2 minutes. More than 10 % slower: half the threads, and again after 10 minutes. While no long training runs, there is nothing to compare; its first measurement is made with my work paused.
+AI training (only looked at): its reports give the time per step only every few thousand steps. Every 10 steps it checks its own limits, always the same 3 short reads, seen from outside in `/proc`: the time between two checks / 10 is the time per step. Before / after 10 minutes / every 30 minutes it is measured with my work running and with my work paused, 1.5 minutes each. More than 10 % slower: half the threads, and again after 10 minutes. While no long training runs, there is nothing to compare; its first measurement is made with my work paused.
 
 ## Order and time
 Sharp orders again, mode signs, P05 again, then order 8 of each mesh, timed and kept. Under 12 hours in all: go on without asking (20 x 0.75, 30 x 1.5, 40 x 2.0, plates). Otherwise stop and ask.
 
 Note: the first `git commit` of this plan failed (no git name set), and the runner started without it. One check number was printed before I stopped it (sharp 20 x 0.75, order 2 again: 1.2e-11). That result was deleted and is made again after this commit; the checks and limits above were not changed, only the swap rule was made stricter.
+
+Change, 22:03: the AI's speed was first measured by its reading rate. That turned out to come in random bursts (2.5 +- 1.6 MB/s) and was replaced by the measure above; the 10 % limit is the same.

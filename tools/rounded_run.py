@@ -22,7 +22,7 @@ from pathlib import Path
 import psutil
 
 ROOT = Path(__file__).resolve().parents[1]; WORK = ROOT/'outputs/rounded'; H = Path('/mnt/nvme/hunter'); PY = H/'venv-tables/bin/python'; PLATE_PY = H/'TRAXIS-extra/dataset510/venv/bin/python'
-THREADS, CORES, LEAVE = 12, range(8, 24), 6; KEEP, LOW = 12., 8.; SLOWER = 1.10; EVERY, SECOND, WINDOW = 1800, 600, 120; HOURS = 12.; TIMED = 8
+THREADS, CORES, LEAVE = 12, range(8, 24), 6; KEEP, LOW = 12., 8.; SLOWER = 1.10; EVERY, SECOND, WINDOW = 1800, 600, 90; HOURS = 12.; TIMED = 8
 SIZES = (('20', '0.75'), ('30', '1.5'), ('40', '2')); GB = {'20': 1.2, '30': .8, '40': 1.2}; MAIN_GB = 1.5; REPEAT = [(D, d, n) for D, d in SIZES for n in (2, 9)]
 AI = 'reconstruction_ai.large.retrain'
 lock = threading.RLock(); child = None; paused = False; state = {}
@@ -53,13 +53,9 @@ def ai():
     return out
 
 
-def read_mb():
-    """MB read so far by the training: it loads 2 plate files per step, so this grows with the steps."""
-    n = 0
-    for p in ai():
-        try: n += next(int(l.split()[1]) for l in open(f'/proc/{p.pid}/io') if l.startswith('rchar'))/1e6
-        except (OSError, StopIteration): pass
-    return n
+def calls(p):
+    """(bytes, number) of the reads of this process so far."""
+    d = open(f'/proc/{p}/io').read().split(); return int(d[1]), int(d[5])
 
 
 def gpu():
@@ -68,10 +64,19 @@ def gpu():
 
 
 def speed(seconds=WINDOW):
-    """Typical reading rate (MB/s, median of 5 s pieces) and graphics card load (%)."""
-    r, g = [], []; a, t = read_mb(), time.time(); end = t+seconds
-    while time.time() < end: time.sleep(5); b, u = read_mb(), time.time(); r.append((b-a)/(u-t)); a, t = b, u; g.append(gpu())
-    return dict(mb_s=statistics.median(r), gpu=statistics.fmean(g), spread=statistics.pstdev(r))
+    """Seconds per step and graphics card load (%). The training checks its own limits every 10 steps; that is always the same 3 short reads (about 1.65 kB together), seen from outside in /proc.
+    Seconds per step = median time between two checks / 10. None if fewer than 8 were seen (it is testing or changing step)."""
+    at, g = [], []; q = {p.pid: calls(p.pid) for p in ai()}; end = time.time()+seconds; look = 0.
+    while time.time() < end:
+        time.sleep(.01); t = time.time()
+        for p in list(q):
+            try: n = calls(p)
+            except OSError: q.pop(p); continue
+            if n != q[p]:
+                if n[1]-q[p][1] == 3 and 1200 < n[0]-q[p][0] < 2200: at.append(t)
+                q[p] = n
+        if t > look: g.append(gpu()); look = t+5
+    d = [y-x for x, y in zip(at, at[1:])]; return dict(s_per_step=round(statistics.median(d)/10, 4) if len(d) >= 8 else None, checks_seen=len(d), spread=round(statistics.pstdev(d)/10, 4) if d else None, gpu=round(statistics.fmean(g), 1))
 
 
 def reported():
@@ -94,13 +99,13 @@ def pause(on):
 
 
 def compare_speed(first=False):
-    """The AI's speed with the own work running and with it paused. Time per step = 1 / rate."""
+    """The AI's speed with the own work running and with it paused."""
     w = None if first else speed(); pause(True)
     try: time.sleep(5); a = speed()
     finally: pause(False)
     if first: r = dict(time=now(), kind='alone, before', alone=a, reported=reported())
     else:
-        key = 'mb_s' if a['mb_s'] > 1 and w['mb_s'] > .2*a['mb_s'] else 'gpu'; s = a[key]/w[key] if w[key] > 0 else float('nan'); r = dict(time=now(), kind='with and without own work', own=w, alone=a, measured_by=key, time_per_step_ratio=s, threads=state['threads'], reported=reported())
+        key = 's_per_step' if a['s_per_step'] and w['s_per_step'] else 'gpu'; s = w[key]/a[key] if key == 's_per_step' else a[key]/w[key] if w[key] > 0 else float('nan'); r = dict(time=now(), kind='with and without own work', own=w, alone=a, measured_by=key, time_per_step_ratio=s, threads=state['threads'], reported=reported())
     with open(WORK/'ai_speed.jsonl', 'a') as f: f.write(json.dumps(r)+'\n')
     say('AI speed: '+json.dumps(r)); return r
 
