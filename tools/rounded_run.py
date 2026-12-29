@@ -274,6 +274,7 @@ def left_out(n, why): state.setdefault('left_for_hunter', {})[n] = why; save(); 
 
 def plates(D, d):
     """The plates that are possible now, their glue parts, proof and comparison; plates made before stay as they are."""
+    if (H/'SIGN_PROBLEM.txt').exists() or not (H/'SIGN_OK.txt').exists(): say(f'plates and comparison after table {D} x {d} wait: the sign check has not given its OK'); return
     for n in ('make', 'compare'): once(f'{n} after table {D} x {d}', lambda w, t, n=n: (P, n), gb=1., py=PLATE_PY, may_fail=True)
 
 
@@ -292,6 +293,8 @@ def everything():
         if c == 3: say(f'start: checks of {n}'); c = run(lambda w, t: (R, 'finish', D, d), may_fail=True)
         if c == 0: state['done'][n] = now(); [state.get(k, {}).pop(n, None) for k in ('failed', 'left_for_hunter')]; save(); say(f'passed: {n}'); plates(D, d)
         else: state.setdefault('failed', {})[n] = now(); save(); say(f'FAILED: {n}. Only this table and its plates are left out; going on with the rest')
+    for D, d in SIZES:                                             # plates that had to wait
+        if f'table {D} x {d}' in state['done']: plates(D, d)
     a = [f'{w} {n}' for w in ('failed', 'left_for_hunter') for n in state.get(w, {})]; say('ALL DONE'+(f', except: {", ".join(a)}' if a else ''))
 
 

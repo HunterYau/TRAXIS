@@ -3,6 +3,8 @@ One thread, waits while less than 14.5 GB of RAM are free, while the table run i
 
   python -m examples.dsm_sign_check data [steps] [waves]   the stored position tables (4 grid positions)
   python -m examples.dsm_sign_check sizes [D_d ...]   the tables
+  python -m examples.dsm_sign_check rule D_d ...      Hunter's rule, value by value (docs/dsm-sign-check-results.md)
+  python -m examples.dsm_sign_check verdict           all 21 sizes and the position data together; writes SIGN_OK.txt only if everything is OK
 
 What decides (a common sign of all modes cancels in a table; what counts are the signs of the entries between two modes, S0-A0, A0-SH0, S0-SH0):
   a  modes of the table mesh after the correction against the modes of the position data, both surfaces, all 807 frequencies: difference <= 1 %;
@@ -144,4 +146,42 @@ def sizes(only=()):
     return ok
 
 
-if __name__ == '__main__': os.chdir(ro.ROOT); sys.exit(0 if (data(*sys.argv[2:]) if sys.argv[1] == 'data' else sizes(sys.argv[2:])) else 1)
+
+CLEAR, SAME, SIZE = 1e-3, 1e-5, 1e-2          # Hunter's rule: values that count, "OK", "OK but listed"
+
+
+def judge(new, old, F, top=None):
+    """New against stored, first axis frequency. Only values of at least 0.1 % of the largest stored value at that frequency count."""
+    old = old.reshape(len(F), -1); new = new.reshape(len(F), -1); top = np.abs(old).max(1) if top is None else top; k = np.abs(old) >= CLEAR*top[:, None]; q = np.where(k, new/np.where(k, old, 1), 1.); e = np.abs(q-1); o = k & ~(q.real > 0); big = k & ~o & ~(e <= SIZE); mid = k & ~o & ~big & (e > SAME); at = lambda m: [round(float(f), 1) for f in F[m.any(1)]]
+    return dict(values=int(k.sum()), frequencies=int(k.any(1).sum()), opposite=int(o.sum()), opposite_hz=at(o), over_1_percent=int(big.sum()), over_1_percent_hz=at(big), listed_1e5_to_1_percent=int(mid.sum()), largest_difference=float(e.max()), at_hz=float(F[e.max(1).argmax()]))
+
+
+def rule(*only):
+    P = reference(); F = ro.grid()
+    for D, d in TRAIN+UNSEEN:
+        if f'{D:g}_{d:g}' not in only: continue
+        t = time.time(); p = H/f'dataset-1700/tables/scattering/D{D:g}_d{d:g}.npz'
+        with np.load(p) as z: T = z['T']
+        hold(); s = Sharp(D, d, step_of(D, d)); C = np.zeros((807, 3), complex); M = np.zeros_like(P)
+        for i, f in enumerate(F): ms = s.modes(f); C[i] = c = s.factors(ms); M[i] = [np.stack([ms.prof[ms.index(l)][-1], ms.prof[ms.index(l)][0]])/c[j] for j, l in enumerate(('S0', 'A0', 'SH0'))]
+        top = np.abs(T).reshape(807, -1).max(1); f = RAW/f'D{D:g}_d{d:g}_g1800'
+        if f.exists():
+            R = np.zeros_like(T); have = np.zeros(T.shape[1], bool)
+            for q in f.glob('n*.npz'): n = int(q.stem[1:]); R[:, n] = np.nan_to_num(np.load(q)['T1'][:, :3, :3])*C[:, :, None]/C[:, None, :]; have[n] = True; forget(q)
+            a = judge(R, T, F, top); a.update(against='raw orders times factors calculated now, all orders', orders=int(have.sum()), clear_values_without_raw_order=int((np.abs(T[:, ~have]) >= CLEAR*top[:, None, None, None]).sum()))
+        else: a = judge(s.order1(F), T[:, 1], F, top); a.update(against='fresh calculation of order 1, split and corrected now')
+        b = judge(M, P, F); good = lambda x: not (x['opposite'] or x['over_1_percent']) and x['frequencies'] == 807 and not x.get('clear_values_without_raw_order')
+        r = dict(size=[D, d], training=(D, d) in TRAIN, table_sha256=ro.sha(p), raw_sign_reversed={l: int((C[:, j].real < 0).sum()) for j, l in enumerate(('S0', 'A0', 'SH0'))}, recalculated=a, convention=b, ok=bool(good(a) and good(b))); ro.dump(OUT/f'rule_D{D:g}_d{d:g}.json', r); print('OK    ' if r['ok'] else 'LOOK! ', json.dumps(r)[:1500], f'{time.time()-t:.0f} s', flush=True)
+    return True
+
+
+def verdict():
+    """A missing or failed result is never written as SIGN_PROBLEM.txt here: it must first be checked a second way."""
+    R = [json.loads((OUT/f'rule_D{D:g}_d{d:g}.json').read_text()) for D, d in TRAIN+UNSEEN]; Q = [json.loads((OUT/f'position_{p}_{k}.json').read_text()) for p in range(4) for k in ('steps', 'waves')]; w = max(abs(x-1) for q in Q if 'stored_times_fresh_waves_smallest_and_largest' in q for v in q['stored_times_fresh_waves_smallest_and_largest'].values() for x in v)
+    if not (all(r['ok'] and r['table_sha256'] == ro.sha(H/f'dataset-1700/tables/scattering/D{r["size"][0]:g}_d{r["size"][1]:g}.npz') for r in R) and all(q['passed'] for q in Q)): print('NOT OK:', [r['size'] for r in R if not r['ok']], [q for q in Q if not q['passed']]); return False
+    g = lambda x: f'{x["largest_difference"]:.1e}'+(' (listed)' if x['listed_1e5_to_1_percent'] else ''); L = ['size mm      used for   raw A0 reversed  values      recalculated: largest diff.   convention: largest diff.   compared with']
+    L += [f'{r["size"][0]:g} x {r["size"][1]:g}'.ljust(13)+('training' if r['training'] else 'unseen').ljust(11)+f'{r["raw_sign_reversed"]["A0"]} of 807'.ljust(17)+str(r['recalculated']['values']).ljust(12)+g(r['recalculated']).ljust(30)+g(r['convention']).ljust(28)+r['recalculated']['against'] for r in R]
+    (H/'SIGN_OK.txt').write_text(f'SIGN CHECK: ALL OK ({time.strftime("%Y-%m-%d %H:%M")})\n\nAll 21 sizes and the stored position data have the right signs of S0 and A0 at all 807 frequencies. No opposite sign, no difference over 1 %.\nOnly values of at least 0.1 % of the largest one at the same frequency count. "listed" means: same sign, largest difference between 1e-5 and 1 %, which is OK.\n\n'+'\n'.join(L)+f'\n\nStored position data (4 grid positions): no sign turned between neighbouring frequencies, all 807; stored rows times freshly calculated waves = +1 at 21.1, 245.0 and 468.9 kHz, largest difference {w:.1e}.\n"convention" compares the surface displacements of the waves in the mesh of each table, after the correction, with those of the position data.\nOnly tables were read, no plates and no test results. Rule and details: TRAXIS-rounded/docs/dsm-sign-check-results.md\n'); print((H/'SIGN_OK.txt').read_text()); return True
+
+
+if __name__ == '__main__': os.chdir(ro.ROOT); sys.exit(0 if dict(data=data, sizes=lambda *a: sizes(a), rule=rule, verdict=verdict)[sys.argv[1]](*sys.argv[2:]) else 1)
