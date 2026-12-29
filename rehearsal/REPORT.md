@@ -1355,3 +1355,12 @@ Only P1 and P2 send, two-hole plates: score (recordings for goal 1 / goal 2)
 - **Rule:** the combined version is used in the final test if its average score over the first 30 recordings on the 52 checking plates (full real-life effects, all senders, the same 5 draws) is **at least 0.788**, the average of the three single seeds (0.7938, 0.7721, 0.7994). Otherwise seed 0 stays.
 - Results on the 60 training plates of Later work 19 don't decide this.
 - If it is chosen, its line is added to the graphs up to 70 recordings.
+
+## Later work 21: the reconstruction AI and differences it never practised (2026-12-28)
+
+**Written before any of these results.** Asked for by the user. No training, no changed settings, no final test, at most 0.5 GPU hours. Program: `differences.py`; its first lines say how every effect is made and what is only approximate.
+- **Plates:** the 105 reconstruction checking plates, 10, 35 and 70 recordings, all senders, full real-life effects, 2 random draws, averaged inside each plate. Every condition uses the same recordings, noise, glue and position errors.
+- **Sizes:** thickness 0.03 and 0.10 mm; crosstalk 5% and 30%; direction 0.5% and 1.5%; edge echoes 10% and 30% weaker per reflection; all small, all large. These are the largest values: the tested plate and the healthy plate each get their own, between half and all of it, with their own sign or direction.
+- **All four effects can be made from the existing data,** because the simulator's S0 and A0 parts and wave numbers are known. None is left out. Glue tilt and milling differences are not included, as asked.
+- **An effect matters** if, with 35 recordings, holes found drop by at least 5 points or false holes rise by at least 5 per 100 scans (all 105 plates).
+- **Not proven by this check:** the effects are calculated, not simulated again or measured. The approximate parts are listed in the program.
