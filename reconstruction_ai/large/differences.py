@@ -70,16 +70,16 @@ class Waves:
         I = self.put(np.array(self.images), torch.float32); x, y = b[:, :1]*I[:, 0]+I[:, 1]-a[:, :1], b[:, 1:]*I[:, 2]+I[:, 3]-a[:, 1:]; L = (x*x+y*y).sqrt().clamp_min(1.); return L, (x*x-y*y)/L
 
     def ways(self, a, b, holes, lost):
-        """What happens to waves by travelled distance: [n, distances] factor of the echoes and length x cos(2 angle). a, b [n, 2]: sender, receiver. holes [h, 2]: over a hole; None: the healthy waves. lost [4]: share lost per reflection at each edge."""
+        """What happens to waves by travelled distance: [n, distances] factor of the echoes and length x cos(2 angle). a, b [n, 2]: sender, receiver. holes [h, 2]: over a hole; None: the healthy waves; [n, h, 2]: own holes for every row, NaN = no hole. lost [4] or [n, 4]: share lost per reflection at each edge."""
         import torch
-        n = len(a); size = int(FAR/BIN)+2; top = torch.zeros(3, n, size, device=self.d); keep = torch.log1p(-self.put(np.asarray(lost), torch.float32)); f = (self.hits @ keep).exp()
+        n = len(a); size = int(FAR/BIN)+2; top = torch.zeros(3, n, size, device=self.d); keep = torch.log1p(-(lost if torch.is_tensor(lost) else self.put(np.asarray(lost), torch.float32))); f = (keep.expand(n, 4) @ self.hits.T).exp()
         def add(L, c, w, p):
             ok = L < FAR; i = (L/BIN).clamp(max=size-1).long(); p = p*ok; [top[j].scatter_add_(1, i, v) for j, v in enumerate((p, p*w, p*c/L.clamp_min(1.)))]
-        if holes is None: L, c = self.legs(a, b); add(L, c, f[None].expand_as(L), 1/L)
+        if holes is None: L, c = self.legs(a, b); add(L, c, f, 1/L)
         else:
-            for h in holes:
-                h = self.put(np.asarray(h)[None, :2], torch.float32).expand(n, 2); (L1, c1), (L2, c2) = self.legs(h, a), self.legs(h, b); near = 60          # the nearest images carry nearly all energy
-                (L1, i1), (L2, i2) = L1.topk(near, 1, largest=False), L2.topk(near, 1, largest=False); c1, c2 = c1.gather(1, i1), c2.gather(1, i2); add((L1[:, :, None]+L2[:, None]).flatten(1), (c1[:, :, None]+c2[:, None]).flatten(1), (f[i1][:, :, None]*f[i2][:, None]).flatten(1), (1/(L1[:, :, None]*L2[:, None])).flatten(1))
+            for h in (holes.unbind(1) if torch.is_tensor(holes) else holes):
+                h = h if torch.is_tensor(h) else self.put(np.asarray(h)[None, :2], torch.float32).expand(n, 2); real = ~torch.isnan(h).any(1); h = h.nan_to_num(250.); (L1, c1), (L2, c2) = self.legs(h, a), self.legs(h, b); near = 60          # the nearest images carry nearly all energy
+                (L1, i1), (L2, i2) = L1.topk(near, 1, largest=False), L2.topk(near, 1, largest=False); c1, c2 = c1.gather(1, i1), c2.gather(1, i2); add((L1[:, :, None]+L2[:, None]).flatten(1), (c1[:, :, None]+c2[:, None]).flatten(1), (f.gather(1, i1)[:, :, None]*f.gather(1, i2)[:, None]).flatten(1), (1/(L1[:, :, None]*L2[:, None])).flatten(1)*real[:, None])
         g = torch.exp(-.5*(torch.arange(-3, 4, device=self.d)*BIN/12.)**2)[None, None]; p, w, c = (torch.nn.functional.conv1d(t[:, None], g, padding=3)[:, 0] for t in top); first = p > 0; at = ((self.Lt/BIN-.5).clamp(0, size-2)); i = at.long(); u = (at-i)[None]
         # empty distances (before the first wave) take the value of the first wave
         idx = torch.arange(size, device=self.d)[None].expand(n, -1); start = torch.where(first, idx, size-1).amin(1, keepdim=True); last = torch.where(first, idx, torch.zeros_like(idx)).cummax(1).values; last = torch.maximum(last, start); w, c = ((v/p.clamp_min(1e-20)).gather(1, last) for v in (w, c)); read = lambda v: v[:, i]*(1-u)+v[:, i+1]*u; return read(w), read(c)*self.Lt

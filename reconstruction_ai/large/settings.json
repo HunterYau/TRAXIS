@@ -2,7 +2,7 @@
  "data_folder": "/mnt/nvme/hunter",
  "expected_plates": {"train": 1718, "validation": 157, "test": 239},
  "unseen_sizes": {"what": "plates with hole sizes that only the final test sees, inside data_folder. count: the final test starts only with all of them", "folder": "TRAXIS-extras/final_test_unseen_sizes/plates", "count": 39},
- "limits": {"gpu_hours": 14, "threads": 1, "rss_mib": 2500, "free_ram_mib": 1536, "vram_mib": 6656, "free_vram_mib": 1024, "other_gpu_mib": 1500,
+ "limits": {"gpu_hours": 20, "threads": 1, "rss_mib": 2500, "free_ram_mib": 1536, "vram_mib": 6656, "free_vram_mib": 1024, "other_gpu_mib": 1500,
             "large_gpu": {"what": "used instead on a GPU with at least from_vram_gib, such as the RTX 5090", "from_vram_gib": 20, "threads": 4, "rss_mib": 16000, "free_ram_mib": 4096, "vram_mib": 28000, "free_vram_mib": 1500, "other_gpu_mib": 1500}},
 
  "switches": {"A": false, "B": false, "C": false, "D": false, "E": false},
@@ -26,6 +26,10 @@
  "D": {"what": "robustness", "blocked_recordings": 0.30, "blocked_sections": [1, 2], "blocked_us": [10, 40], "missing_pzt": 0.10, "missing_frequency": 0.10,
        "broken_examples": 0.10, "broken_recordings": [1, 2]},
  "E": {"what": "changes during training", "start_difficulty": 0.1, "full_difficulty_at": 0.4, "most_repeats_of_missed_types": 3.0},
+
+ "differences": {"what": "varied.py: real-world differences between two plates, new values every time a plate is used, own ones for the tested and the healthy plate. mix: shares of small (like two plates from one sheet), medium and strong differences; every list: largest value for small, medium, strong. shared_...: against the simulation, the same for both plates. thickness_mm and direction are differences between the two plates", "on": false,
+                 "mix": [0.4, 0.4, 0.2], "shared_thickness_mm": 0.05, "shared_direction": 0.015, "thickness_mm": [0.01, 0.05, 0.10], "direction": [0.001, 0.003, 0.005], "pzt_strength": [0.015, 0.03, 0.05], "pzt_delay_us": [0.01, 0.03, 0.05], "crosstalk": [0.05, 0.15, 0.30], "edges": [0.05, 0.15, 0.30],
+                 "pulse": [0.01, 0.03, 0.06], "noise": [1.2, 1.5, 2.5], "hum": [0.02, 0.05, 0.10]},
 
  "every_example": {"free_of_C_and_D": 0.3334, "noise": 0.02, "noise_range": [0.7, 1.4], "sensor_strength_sd": 0.02, "sensor_drift_sd": 0.005, "healthy_plates": 0.10, "hidden_healthy_scan": 0.15},
  "lining_up": {"method": "stretch", "trigger": true, "recordings": 40, "largest_change": 0.015, "largest_trigger_us": 0.3, "usual_change": 0.005, "usual_trigger_us": 0.05},

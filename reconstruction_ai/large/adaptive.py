@@ -350,6 +350,7 @@ def methods(u):
         t = read_json(f)
         if t['reconstruction_ai'] != u.link.stamp: raise ValueError(f'{f} belongs to another reconstruction AI')
         M = {'random': M.pop('random'), benchmarks.SECOND: M.pop('fixed list'), 'fixed list': FixedList(OPT, [[o] for o in t['fixed_list']]), **M}
+    if u.c.get('main_list'): M = {'random': M.pop('random'), benchmarks.SECOND: M.pop('fixed list'), 'fixed list': FixedList(OPT, [[o] for o in read_json(u.c['main_list'])['fixed_list']]), **M}          # the main opponent is an order of recordings chosen with an older reconstruction AI
     return M
 
 

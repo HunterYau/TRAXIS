@@ -1546,3 +1546,35 @@ The test of Later work 26 was run once. **All three limits held.** 105 checking 
 **A start that doesn't count:** the first start of the test ran for 53 s before the plan was committed, because the commit had failed. It was stopped, no result was looked at, its files were set aside, and the test was started again from the beginning after the commit.
 
 GPU time: 0.40 of the 1.0 hour, with development. A second program gives the same table. Files: `results/thickness_and_direction/`, `logs/thickness_and_direction/`.
+
+## Later work 28: both AIs trained again with real-world differences, plan (2026-12-28)
+
+Written before any result. No final test, no push. All work together may use at most 20 GPU hours (raised by the user). Code: `reconstruction_ai/large/varied.py` (differences), `retrain.py` (plan and rules). New folder: `TRAXIS-ai/varied`. The old AIs, labels and results are only read.
+
+**New differences**, new values every time a plate is used, own values for the tested and the healthy plate. They come on top of everything practised before:
+
+| up to | small, like one sheet (40%) | medium (40%) | strong (20%) |
+|---|---|---|---|
+| thickness difference (both also share up to 0.05 mm) | 0.01 mm | 0.05 mm | 0.10 mm |
+| direction difference (both also share up to 1.5%) | 0.1% | 0.3% | 0.5% |
+| S0 and A0 strength, separately for each PZT | 1.5% | 3% | 5% |
+| S0 and A0 timing, separately for each PZT | 0.01 us | 0.03 us | 0.05 us |
+| crosstalk | 5% | 15% | 30% |
+| edge echoes weaker | 5% | 15% | 30% |
+| pulse shape (at a fifth of the burst frequency beside the middle) | 1% | 3% | 6% |
+| noise | 1.2 times | 1.5 times | 2.5 times |
+| mains hum | 2% | 5% | 10% |
+
+**Plates shown more often.** Half of the examples are chosen evenly, as before. In the other half, two-hole plates and plates with a small, shallow hole (at most 22 mm and 1.0 mm deep) count three times each, and nine times when both are true.
+
+**Steps and rules.** Every limit is for 35 recordings, all senders, full real-life effects:
+1. **Short check.** Two trainings of 6,000 steps, old mix and new mix, same plates, seed and new correction. The test uses 105 plates by chance from the trial's own checking plates; the 105 reconstruction checking plates stay closed. Go on if the new mix finds at least 10 points more holes with the medium differences together, and at most 3 points fewer without them.
+2. **Long training** of the new mix on the 1,716 plates: as many steps as fit into 20 GPU hours together with the steps after it, at most 60,000. Below 30,000 the plan stops.
+3. **Test** on the 105 checking plates with 10, 35 and 70 recordings: the old AI as it was, the old AI with the new correction, and the new AI. Conditions: no difference, each effect alone, and small, medium and strong together. Go on if the new AI finds at least 90% with the small differences together, with at most 8 false holes per 100 scans.
+4. **Adaptive AI:** new rule, fixed list, labels (8 passes) and one training with the same mix, then the comparison on the 52 plates. As before, the old fixed list (first round) is the main opponent and alone decides the verdict; the new fixed list is the second opponent.
+
+**Time.** The new correction was made faster without changing its answers (24 training scans at a time: thickness equal to 0.00002 mm, direction to 0.0001%); a training step now takes about 0.35 to 0.45 s, before 0.17 s. In training examples with 15 or more recordings it uses one starting point instead of two (other result in 2% of the scans); all tests use both. The adaptive step was measured at about 1.3 GPU hours and gets 1.8; the test of step 3 gets 0.6. So the long training will probably get 35,000 to 45,000 steps, not 60,000.
+
+**Too kind:** training, tests and the correction use the same calculated effects. The directly simulated signals of the simulator session (thicker plate, tilted PZTs) are for testing only and are never used in this plan.
+
+**Tests before the start:** 167 of the 169 tests passed in the full run. One failure was a new test that still expected an older time reserve; the test was corrected and passes. The other is the known rounding test (`test_training_stops_and_continues_with_the_same_result`): run six times each, it failed once with the code before these changes and once with the new code. Its limit was not changed. A tiny run of steps 1 to 3 on real training plates went through to the end.

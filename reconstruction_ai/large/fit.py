@@ -31,6 +31,14 @@ def optimizer_for(net, s):
     c = s['training']; n = c['steps']; o = torch.optim.AdamW(net.parameters(), c['lr'], weight_decay=s['A']['weight_decay'] if s['switches']['A'] else c['weight_decay']); w = max(1, int(c['warmup']*n)); return o, torch.optim.lr_scheduler.LambdaLR(o, lambda i: min((i+1)/w, .01+.99*.5*(1+math.cos(math.pi*max(0, i-w)/max(1, n-w)))))
 
 
+def more_often(S, plates, settings):
+    """training.more_often: {plate number: how often it is shown}. `as_before` of the examples are chosen evenly, as always; the rest shows plates with two holes, and plates with a hole that is small and shallow, so
+    many times as often. Not in the settings: every plate equally often."""
+    c = settings['training'].get('more_often')
+    if not c: return {}
+    t = settings['trial']; hard = lambda D: any(d[2] <= t['small_mm'] and d[3] <= t['shallow_mm'] for d in D); D = [S.plates[i]['defects'] for i in plates]; v = np.array([(c['two_holes'] if len(d) > 1 else 1.)*(c['small_and_shallow'] if hard(d) else 1.) for d in D]); return dict(zip(plates, (c['as_before']+(1-c['as_before'])*v/v.mean()).tolist()))
+
+
 def fit_scale(pool, settings, most=100):
     """Signal strength and strength of the change per frequency, from recordings of TRAINING plates only, without temperature and trigger differences (lining up removes these). Frozen with the model."""
     fx = Effects(settings, pool.unit); s = torch.zeros(5, 3, dtype=torch.float64, device=pool.d)
@@ -74,7 +82,7 @@ def train(dataset, settings, name, folder, guard, parts=None, limit_steps=None, 
     if path.exists(): print(name, 'is trained already'); return path
     if not a or not b: raise SystemExit('no training or checking plates; run check and split first')
     layouts = S.info; assert not set(a) & set(b); stamp = digest(settings, used_plates(S, a), used_plates(S, b), layouts); on = settings['switches']
-    P = Pool(S, a, c['plates_on_gpu'], seed=c['seed']); order = np.random.default_rng(seed_of('checking plates')).permutation(b).tolist(); V = Pool(S, sorted(order[:c['checking_plates']]), c['checking_plates']); scale = fit_scale(P, settings); torch.manual_seed(seed_of('model', c['seed'])); mc = model_settings(settings); net = build_model(mc).cuda(); initialize_center_bias(net); opt, sched = optimizer_for(net, settings); start = start_map([S.plates[i]['defects'] for i in a]); prep = Prepare(scale, settings, mc.arrival_mixed)
+    P = Pool(S, a, c['plates_on_gpu'], seed=c['seed']); order = np.random.default_rng(seed_of('checking plates')).permutation(b).tolist(); V = Pool(S, sorted(order[:c['checking_plates']]), c['checking_plates']); scale = fit_scale(P, settings); torch.manual_seed(seed_of('model', c['seed'])); mc = model_settings(settings); net = build_model(mc).cuda(); initialize_center_bias(net); opt, sched = optimizer_for(net, settings); start = start_map([S.plates[i]['defects'] for i in a]); P.show_more(more_often(S, a, settings)); prep = Prepare(scale, settings, mc.arrival_mixed)
     rng = np.random.default_rng(seed_of('batches', c['seed'])); gen = torch.Generator('cuda').manual_seed(seed_of('noise', c['seed'])); step, best, curve, spent, t0 = 0, -1., [], 0., time.time()
     ids = lambda q: used_plates(S, q); meta = dict(name=name, dataset=str(dataset), plates_kind=S.info['label'], switches=on, settings_stamp=stamp, training_groups=ids(a), training_geometry_ids=ids(a), validation_groups=ids(b), validation_geometry_ids=ids(b), healthy_scan=settings['healthy_scan']['mode'], weights=sum(p.numel() for p in net.parameters()), started=now())
     if live.exists():

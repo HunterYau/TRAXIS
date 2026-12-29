@@ -399,7 +399,7 @@ class Pool:
     def __init__(self, store, plates, size=400, device='cuda', seed=0):
         self.store = store; self.all = list(plates); self.d = device; self.size = n = min(size, len(self.all)); N = store.info['samples']; self.unit = torch.tensor(store.info['unit_v'], dtype=torch.float32, device=device); self.usual_rms = self.unit
         if not n: raise ValueError('no plates in this part of the dataset')
-        self.keys = sorted({store.plates[i]['healthy'] for i in self.all}); self.H = torch.stack([torch.tensor(store.healthy(k)) for k in self.keys]).to(device); self.glue = glue.Glue([store.glue_healthy(k) for k in self.keys], n, N, self.unit, device) if store.info.get('glue') else None; self.fixed = glue.read_fixed(store.folder); self.D = None if self.glue else torch.zeros(n, 280, N, dtype=torch.float16, device=device); self.key = torch.zeros(n, dtype=torch.long, device=device); self.available = torch.zeros(n, 280, dtype=torch.bool, device=device); self.group, self.phase = torch.zeros(n, 2, 5, device=device), torch.zeros(n, 2, 5, device=device); self.truth = torch.zeros(n, 3, 128, 128, device=device); self.spots = torch.full((n, max(1, max(len(store.plates[i]['defects']) for i in self.all)), 2), torch.nan, device=device); self.weight = torch.ones(n, device=device); self.want = {}
+        self.keys = sorted({store.plates[i]['healthy'] for i in self.all}); self.H = torch.stack([torch.tensor(store.healthy(k)) for k in self.keys]).to(device); self.glue = glue.Glue([store.glue_healthy(k) for k in self.keys], n, N, self.unit, device) if store.info.get('glue') else None; self.fixed = glue.read_fixed(store.folder); self.D = None if self.glue else torch.zeros(n, 280, N, dtype=torch.float16, device=device); self.key = torch.zeros(n, dtype=torch.long, device=device); self.available = torch.zeros(n, 280, dtype=torch.bool, device=device); self.group, self.phase = torch.zeros(n, 2, 5, device=device), torch.zeros(n, 2, 5, device=device); self.truth = torch.zeros(n, 3, 128, 128, device=device); self.spots = torch.full((n, max(1, max(len(store.plates[i]['defects']) for i in self.all)), 2), torch.nan, device=device); self.weight = torch.ones(n, device=device); self.want = {}; self.varied = None
         self.rng = np.random.default_rng(seed_of('plate order', seed)); self.queue = self.rng.permutation(self.all).tolist() if n < len(self.all) else list(self.all); self.now = [None]*n; self.slot = 0
         for s in range(n): self.put(s, self.queue.pop(0))
 
@@ -434,6 +434,10 @@ class Pool:
         -> healthy part and defect part of the tested plate, healthy scan of the other plate, each [R, N]"""
         p = who[own]
         if self.glue is None and x['exact']: raise SystemExit('exact position errors need a dataset with glue parts')
+        if 'differences' in x:                                   # real-world differences between the two plates (varied.py)
+            if self.glue is None: raise SystemExit('real-world differences need a dataset with glue parts')
+            if self.varied is None: from .varied import Signals; self.varied = Signals(self)
+            return self.varied(who, own, option, x, damaged)
         if self.glue is None: H = self.H[self.key[p], option]; return H, self.D[p, option].float() if damaged else torch.zeros_like(H), H
         return self.glue.signals(p if damaged else None, self.key[p], own, option, *x['glue'], tuple(q['position'] for q in (x['new'], x['old'])) if x['exact'] else (None, None))
 

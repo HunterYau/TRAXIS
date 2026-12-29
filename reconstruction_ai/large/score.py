@@ -40,10 +40,10 @@ def senders_for(mode, have):
 def order_of(plate, mode, have, repeat=0): return np.random.default_rng(seed_of('which recordings', plate, mode, repeat)).permutation(np.flatnonzero(senders_for(mode, have))).tolist()
 
 
-def judge(models, prep, pool, settings, cases, counts=COUNTS, modes=('all', 'P1', 'P1P2'), draws=1, guard=None, healthy=True, plates=None, skip_bad=True, measured=None):
+def judge(models, prep, pool, settings, cases, counts=COUNTS, modes=('all', 'P1', 'P1P2'), draws=1, guard=None, healthy=True, plates=None, skip_bad=True, measured=None, differences='settings'):
     """One row per plate, case, senders, count and draw. Always the same recordings for the same plate, so models can be compared plate by plate.
-    measured: function (plate, draw) -> measured difference in thickness between tested and healthy plate and its error, mm."""
-    healthy = healthy and prep.mode != 'none'; fx = Effects(settings, pool.unit); check = Check(settings['bad_readings'], pool.usual_rms); rows = []
+    measured: function (plate, draw) -> measured difference in thickness between tested and healthy plate and its error, mm. differences: real-world differences between the two plates (varied.py): 'settings', None, or a function (1, generator, (plate, draw)) -> values."""
+    healthy = healthy and prep.mode != 'none'; fx = Effects(settings, pool.unit); fx.varied = fx.varied if differences == 'settings' else differences; check = Check(settings['bad_readings'], pool.usual_rms); rows = []
     for i in plates if plates is not None else range(len(pool)):
         J = Judge(pool.defects[i]); name = pool.ids[i]
         for case in cases:
@@ -58,9 +58,9 @@ def judge(models, prep, pool, settings, cases, counts=COUNTS, modes=('all', 'P1'
     return rows
 
 
-def judge_healthy(models, prep, pool, settings, which, counts=COUNTS, guard=None, cases=HEALTHY_CASES):
+def judge_healthy(models, prep, pool, settings, which, counts=COUNTS, guard=None, cases=HEALTHY_CASES, differences='settings'):
     """How often does the AI draw a defect that isn't there? Scans of the simulated healthy plate with new noise and effects. which: 'checking' or 'final_test'."""
-    fx = Effects(settings, pool.unit); check = Check(settings['bad_readings'], pool.usual_rms); J = Judge([]); rows = []; there = prep.mode != 'none'
+    fx = Effects(settings, pool.unit); fx.varied = fx.varied if differences == 'settings' else differences; check = Check(settings['bad_readings'], pool.usual_rms); J = Judge([]); rows = []; there = prep.mode != 'none'
     for k in range(settings['healthy_scans'][which]):
         name = f'healthy {which} {k}'
         for case in cases:
