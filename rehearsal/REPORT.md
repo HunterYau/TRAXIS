@@ -1452,3 +1452,53 @@ Files: `results/adaptive_real_life/investigation/`.
 - **Combined version:** 0.783 on the 52 checking plates (first 30 recordings, full real-life effects, all senders, 5 draws). It needed 0.788. **By the rule of Later work 20, seed 0 stays** (0.794), and the graphs up to 70 get no extra line. 0.03 GPU hours.
 - Against the old list the combined version is +0.019 (0.003 to 0.037), seed 0 +0.030 (0.015 to 0.045). On the 60 training plates the two are equal (0.803 and 0.801), so the difference may be luck. The rule was fixed before, so it decides.
 - **Final test, set up but not run and not opened:** adaptive AI = seed 0; main opponent = old fixed list ("fixed list"), which alone decides the verdict; second opponent = new fixed list ("second fixed list"), random and the uncertainty rule as before. The verdict rules are unchanged. If a list or seed is missing, the program stops before the plates are opened.
+
+## Later work 25: the reconstruction AI and differences it never practised, results (2026-12-28)
+
+Plan: Later work 21, committed before the run. 105 reconstruction checking plates (141 holes; 36 plates with two holes, only 9 with 20x0.75), full real-life effects, 2 draws, the same recordings for every condition. 0.04 GPU hours. No training, no changed settings, no final test.
+
+Holes found / false holes per 100 scans, all 105 plates. "Matters" follows the fixed rule, at 35 recordings:
+
+| extra difference | 10 recordings | 35 recordings | 70 recordings | position error at 35 | matters |
+|---|---|---|---|---|---|
+| none | 74.5% / 14 | 95.4% / 4 | 96.8% / 2 | 4.4 mm | |
+| thickness 0.03 mm | 42.2% / 110 | 57.1% / 50 | 59.6% / 25 | 5.7 mm | **yes** |
+| thickness 0.10 mm | 27.3% / 165 | 39.0% / 133 | 40.4% / 111 | 6.4 mm | **yes** |
+| crosstalk 5% | 74.5% / 15 | 95.7% / 4 | 96.8% / 2 | 4.4 mm | no |
+| crosstalk 30% | 42.6% / 47 | 77.3% / 24 | 87.6% / 11 | 7.5 mm | **yes** |
+| direction 0.5% | 38.7% / 137 | 47.2% / 86 | 49.3% / 62 | 6.1 mm | **yes** |
+| direction 1.5% | 22.7% / 190 | 28.4% / 141 | 26.6% / 124 | 8.2 mm | **yes** |
+| edge echoes 10% weaker | 73.8% / 15 | 95.4% / 4 | 97.2% / 1 | 4.4 mm | no |
+| edge echoes 30% weaker | 70.2% / 27 | 93.3% / 8 | 95.4% / 3 | 4.8 mm | no, but close (false holes +4.3) |
+| all small | 24.5% / 177 | 31.2% / 110 | 35.5% / 73 | 6.6 mm | **yes** |
+| all large | 3.2% / 69 | 3.2% / 142 | 5.7% / 161 | 11.4 mm | **yes** |
+
+Special groups, holes found / false holes per 100 scans with 35 recordings:
+
+| extra difference | 20x0.75 (9 plates) | two-hole plates (36) |
+|---|---|---|
+| none | 67% / 17 | 92% / 10 |
+| thickness 0.03 / 0.10 mm | 33% / 61, 0% / 167 | 51% / 51, 35% / 139 |
+| crosstalk 5 / 30% | 72% / 11, 28% / 11 | 92% / 10, 67% / 42 |
+| direction 0.5 / 1.5% | 11% / 89, 0% / 167 | 37% / 97, 20% / 160 |
+| edge echoes 10 / 30% weaker | 61% / 22, 50% / 22 | 92% / 10, 89% / 15 |
+| all small / all large | 6% / 133, 0% / 161 | 25% / 119, 1% / 175 |
+
+**Why thickness and direction hurt so much.** What counts is the *difference between the tested plate and the healthy plate*, not the error itself (35 recordings, small and large sizes together):
+
+| difference in thickness | up to 0.005 mm | 0.005-0.015 | 0.015-0.030 | 0.030-0.060 | over 0.060 |
+|---|---|---|---|---|---|
+| holes found (without the effect) | 97% (97%) | 86% (96%) | 75% (100%) | 19% (94%) | 1% (94%) |
+
+| difference in the direction effect | up to 0.1% | 0.1-0.25% | 0.25-0.5% | over 0.5% |
+|---|---|---|---|---|
+| holes found (without the effect) | 90% (98%) | 73% (96%) | 33% (96%) | 4% (94%) |
+
+- The lining up of the two scans uses one speed per plate. A thicker plate makes A0 faster and leaves S0 almost unchanged, and a direction effect makes some paths faster and others slower. Neither can be corrected with one speed, so a difference stays in the signal that looks like a hole.
+- **The program notices most of this:** the warning "too much is left over" appears for 67% (0.03 mm) to 94% (direction 1.5%) of the scans with 35 recordings; without an extra difference for 26%, with all large effects together only for 56%. With 30% crosstalk the check of the recordings skips 21 of the 35 on average, which costs holes too.
+- With thickness or direction, more recordings don't solve it: with 70 the AI finds only 27 to 60% of the holes.
+- **This check is harsh:** both plates got their own size and sign. Two real plates cut the same way from one sheet share their rolling direction and most of their thickness error, so their difference would be smaller. This was not tested here. The thickness of the real plates should be measured.
+
+**Checks.** With size 0 the signals are the old ones. The program's wave numbers for thicker plates agree with the Rayleigh-Lamb equations solved directly (to 0.00001). A second program gives the same table. The approximate parts are listed in `differences.py`; late echoes are the weakest one. Files: `results/real_differences/`, `logs/real_differences/`.
+
+**All tests after the five steps:** 141 of the 142 tests of this program pass in the full run. The other one is the known rounding test (`test_training_stops_and_continues_with_the_same_result`); its limit was not changed and none of its code was touched. Run again alone, it passed 4 of 4 times. The files of the first adaptive round are unchanged.
