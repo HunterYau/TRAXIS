@@ -1680,3 +1680,16 @@ Without extra differences: position 5.7 against 5.6 mm, width 4.7 against 5.9 mm
 ## Later work 30: the short check again, and crosstalk (user, 2026-12-29)
 
 **The first short check used only 13 plates by mistake** (26 holes with two draws); the plan said 105. The user allowed one repetition of the test, with the same two short AIs, the same conditions, draws and limits (at least 10 points more holes with medium differences, at most 3 points fewer without differences, 35 recordings), on all 105 reconstruction checking plates. The program now stops if not exactly 105 plates with both draws are in the result. If it fails again, everything stops. The new mix was already seen on these plates in the comparison without hidden values (75.9% without differences, 74.1% with medium ones); the old mix was not. The 52 adaptive checking plates and the final test are not touched.
+
+**Result on all 105 plates (2026-12-29, 11:42): no, for the second time.** 282 holes (two draws), 35 recordings:
+
+| | old mix: found / false | new mix: found / false | difference (95% range) | limit |
+|---|---|---|---|---|
+| no extra difference | 84.8% / 7 | 75.9% / 4 | -8.9 points (-13.0 to -4.8) | at most -3: **failed** |
+| medium | 63.8% / 21 | 74.1% / 11 | +10.3 (+5.7 to +14.9) | at least +10: passed |
+| small | 74.1% / 9 | 78.4% / 8 | +4.3 | - |
+| strong | 5.3% / 19 | 10.6% / 28 | +5.3 | - |
+
+Without extra differences the loss is mostly in two-hole plates (71.5% to 56.2%) and holes 0.75 mm deep (55.9% to 36.8%); one-hole plates lose 2.2 points. So the first failure was not only chance. Whether the loss disappears with more steps is not known: both trainings had 6,000. Everything stopped here: no crosstalk test, no short training with it, no long training, no adaptive AI. The removal of crosstalk is written but was never tested; it is kept apart in the local branch `crosstalk-draft`. By mistake its first development test (training plates) was started right after the failed check; it broke off after 0.9 s without a result.
+
+**The finished AI with and without the correction for thickness and direction** (from Later work 27; 105 plates, 35 recordings, found / false holes per 100 scans): thickness 0.03 mm 57.1% / 51 without, 93.3% / 6 with; 0.10 mm 39.0% / 133, 91.8% / 8; direction 0.5% 47.2% / 86, 93.3% / 6; 1.5% 28.4% / 141, 91.5% / 8; no difference 95.4% / 4 both.
