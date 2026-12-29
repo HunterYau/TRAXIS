@@ -3,6 +3,7 @@ It trains nothing, never opens the final test, and changes neither the benchmark
 
   python -B -u -m reconstruction_ai.large.longer            (in tmux; given again, it continues)
   python -B -m reconstruction_ai.large.longer graphs        (only the graphs again, no graphics card)
+  python -B -u -m reconstruction_ai.large.longer combined   (the three seeds together; the rule of rehearsal/REPORT.md, Later work 20, decides whether they replace seed 0)
 
 Methods: random, the fixed list of the first round (chosen with normal conditions), the one of the second round (real life), the uncertainty rule and the adaptive AI (seed 0). The lists are continued to 70 exactly as
 they were made: same 102 adaptive training plates, same conditions, always the recording that helps the average plate most. Their first 30 stay. If that doesn't fit into LIMIT hours, both lists stop at 30.
@@ -22,8 +23,8 @@ import numpy as np
 from .benchmarks import GROUPS, goals
 from .core import save_json
 
-N, PRACTISED, LIMIT, TASK, DRAWS = 70, 30, .8, 'graphs to 70', 10000; AI = 'adaptive AI'; INK, SOFT = '#191919', '#666666'; SHOWN = (3, 5, 10, 15, 20, 30, 50, 70)
-STYLE = {'random': ('#666666', (0, (1, 1.2)), 'o'), 'old fixed list': ('#b0489e', (0, (3, 1.5)), 'v'), 'new fixed list': ('#00b894', (0, (6, 2)), 's'), 'uncertainty rule': ('#f47230', (0, (6, 2, 1, 2)), '^'), AI: ('#257de0', '-', 'D')}
+N, PRACTISED, LIMIT, TASK, DRAWS = 70, 30, .8, 'graphs to 70', 10000; NEEDED = .788; TOGETHER = 'combined adaptive AI'; AI = 'adaptive AI'; INK, SOFT = '#191919', '#666666'; SHOWN = (3, 5, 10, 15, 20, 30, 50, 70)
+STYLE = {'random': ('#666666', (0, (1, 1.2)), 'o'), 'old fixed list': ('#b0489e', (0, (3, 1.5)), 'v'), 'new fixed list': ('#00b894', (0, (6, 2)), 's'), 'uncertainty rule': ('#f47230', (0, (6, 2, 1, 2)), '^'), AI: ('#257de0', '-', 'D')}          # combined: added by with_combined, only if it is chosen
 GRAPHS = {'holes_found': ('Holes found', 'holes found (%)', 'found'), 'map_score': ('Average map score', 'map score (1 = perfect)', 'score'), 'good_map': ('Plates with a good map', 'plates with a good map (%)', 'good'), 'false_holes': ('False holes', 'false holes per 100 scans', 'false')}
 PLATES = {'all plates': 'all_plates', 'one-hole plates': 'one_hole', 'two-hole plates': 'two_holes'}
 
@@ -39,11 +40,11 @@ def tidy(rows, n=N):
     return {m: {p: {k: np.mean([q[k] for q in v], 0) for k in v[0]} for p, v in sorted(t.items())} for m, t in out.items()}, T
 
 
-def curves(X, T, key, group, draws=DRAWS):
-    """-> plates, holes, {method: (mean, low, high)}, {other method: lead of the adaptive AI (mean, low, high)}, each [n]. Holes count equally for `found`, plates for the rest."""
+def curves(X, T, key, group, draws=DRAWS, ahead=AI):
+    """-> plates, holes, {method: (mean, low, high)}, {other method: lead of the method `ahead` (mean, low, high)}, each [n]. Holes count equally for `found`, plates for the rest."""
     which, _ = GROUPS[group]; ids = [p for p in sorted(T) if which(T[p])]; size = np.array([len(T[p]) if key == 'found' else 1 for p in ids], float); rng = np.random.default_rng(0); w = np.stack([np.bincount(rng.integers(0, len(ids), len(ids)), minlength=len(ids)) for _ in range(draws)]).astype(float); w /= (w @ size)[:, None]
     V = {m: np.stack([X[m][p][key].sum(1) for p in ids]) for m in STYLE if m in X}; B = {m: w @ v for m, v in V.items()}; band = lambda v, b: (v.sum(0)/size.sum(), *np.quantile(b, (.025, .975), 0))
-    return len(ids), sum(len(T[p]) for p in ids), {m: band(V[m], B[m]) for m in V}, {m: band(V[AI]-V[m], B[AI]-B[m]) for m in V if m != AI}
+    return len(ids), sum(len(T[p]) for p in ids), {m: band(V[m], B[m]) for m in V}, {m: band(V[ahead]-V[m], B[ahead]-B[m]) for m in V if m not in (AI, TOGETHER)}
 
 
 def reading(lead):
@@ -79,7 +80,7 @@ def lines(ax, C, key, note=True):
 
 def finish(g, ax, title, about, path, top, foot, legend=True):
     g.text(.02, 1-.022*8/g.get_figheight(), title, fontsize=21, fontweight='bold', color=INK, va='top'); g.text(.02, 1-.078*8/g.get_figheight(), about, fontsize=14.5, color=SOFT, va='top'); h, l = ax.get_legend_handles_labels()
-    if legend: g.legend(h, l, loc='upper left', bbox_to_anchor=(.01, 1-.115*8/g.get_figheight()), ncol=5, frameon=False, fontsize=15, handlelength=2.8, columnspacing=1.3, labelcolor=INK)
+    if legend: g.legend(h, l, loc='upper left', bbox_to_anchor=(.01, 1-.115*8/g.get_figheight()), ncol=6, frameon=False, fontsize=15 if len(l) < 6 else 13, handlelength=2.8, columnspacing=1.3, labelcolor=INK)
     g.text(.02, .012, foot, fontsize=11.5, color=SOFT); [g.savefig(f'{path}.{e}', dpi=170, facecolor='white') for e in ('png', 'pdf')]; g.clf()
 
 
@@ -108,8 +109,9 @@ def make(rows, folder, draws=DRAWS):
         d = folder/name; d.mkdir(parents=True, exist_ok=True); got = {k: curves(X, T, g[2], group, draws) for k, g in GRAPHS.items()}; n, holes = next(iter(got.values()))[:2]; also = '' if group == 'all plates' else f', {group}'; about_ = about(n, holes); note = foot
         for k, (title, _, key) in GRAPHS.items():
             g, ax = p.subplots(figsize=(13, 8)); lines(ax, got[k][2], key); g.subplots_adjust(left=.085, right=.975, top=.80, bottom=.135); extra = ' Good map: all holes, no false one, position and width within 5 mm, depth within 0.2 mm.' if key == 'good' else ''; finish(g, ax, title+also, about_, d/k, None, note+('\n'+extra.strip() if extra else '')); p.close(g)
-        g, A = p.subplots(2, 2, figsize=(20, 14)); [(lines(ax, got[k][2], GRAPHS[k][2]), ax.set_title(GRAPHS[k][0], fontsize=17, fontweight='bold', color=INK, loc='left')) for ax, k in zip(A.flat, GRAPHS)]; g.subplots_adjust(left=.055, right=.985, top=.865, bottom=.075, wspace=.13, hspace=.27); finish(g, A[0, 0], f'Adaptive AI and the other methods up to 70 recordings{also}', about_, d/'main', None, note+' Good map: all holes, no false one, within 5 mm in position and width, 0.2 mm in depth.'); p.close(g)
-        D = {GRAPHS[k][2]: got[k][3] for k in ('map_score', 'holes_found')}; says[group] = R = {k: {m: reading(v) for m, v in q.items()} for k, q in D.items()}; lead_picture(p, D, R, f'Adaptive AI minus each other method{also}', about_, d/'lead_of_the_adaptive_AI', 'Above 0: the adaptive AI is ahead. Red dashed line: from here on, 0 stays inside the 95% band (or the lead is negative). Overtaken: behind on average for at least 3 numbers in a row.\nGrey area: the adaptive AI never practised with more than 30 recordings.\n'+note)
+        g, A = p.subplots(2, 2, figsize=(20, 14)); [(lines(ax, got[k][2], GRAPHS[k][2]), ax.set_title(GRAPHS[k][0], fontsize=17, fontweight='bold', color=INK, loc='left')) for ax, k in zip(A.flat, GRAPHS)]; g.subplots_adjust(left=.055, right=.985, top=.865, bottom=.075, wspace=.13, hspace=.27); finish(g, A[0, 0], f'Adaptive AI and the other methods up to 70 recordings{also}', about_, d/'main', None, note+'\nGood map: all holes, no false one, within 5 mm in position and width, 0.2 mm in depth.'); p.close(g)
+        lead = lambda D, title, file: (R := {k: {m: reading(v) for m, v in q.items()} for k, q in D.items()}, lead_picture(p, D, R, title, about_, d/file, 'Above 0: the adaptive AI is ahead. Red dashed line: from here on, 0 stays inside the 95% band (or the lead is negative). Overtaken: behind on average for at least 3 numbers in a row.\nGrey area: the adaptive AI never practised with more than 30 recordings.\n'+note))[0]; says[group] = lead({GRAPHS[k][2]: got[k][3] for k in ('map_score', 'holes_found')}, f'Adaptive AI{" (seed 0)" if TOGETHER in X else ""} minus each other method{also}', 'lead_of_the_adaptive_AI')
+        if TOGETHER in X: says[f'{group}, combined'] = lead({GRAPHS[k][2]: curves(X, T, GRAPHS[k][2], group, draws, TOGETHER)[3] for k in ('map_score', 'holes_found')}, f'Combined adaptive AI (three seeds together) minus each other method{also}', 'lead_of_the_combined_adaptive_AI')
         for k, (n_, h_, C, L) in got.items():
             unit = {'score': 'score', 'false': 'per 100 scans'}.get(GRAPHS[k][2], '%'); line = lambda m, v, **q: [dict(plates=group, number_of_plates=n, holes=holes, graph=k, **q, method=m, recordings=i+1, value=round(float(v[0][i]), 5), low_95=round(float(v[1][i]), 5), high_95=round(float(v[2][i]), 5), unit=unit, practised=i < PRACTISED) for i in range(N) if np.isfinite(v[0][i])]; out += [r for m, v in C.items() for r in line(m, v)]; leads += [r for m, v in L.items() for r in line(m, v)]
     for f, z in (('all_numbers.csv', out), ('lead_of_the_adaptive_AI.csv', leads)):
@@ -166,8 +168,35 @@ def main(to=N, dataset=None, W=None, old='adaptive', new='adaptive_real_life', s
     rows = [r for m, n in (('random', to), ('old fixed list', length), ('new fixed list', length), ('uncertainty rule', to), (AI, to)) for d in range(draws) for r in json.loads((K/f'{m.replace(" ", "_")}-{n}-draw_{d}.json').read_text())]; save_json(R/'scans.json', rows); save_json(R/'lists.json', dict(length=length, **lists)); make(rows, R); print(f'ALL DONE, {spent(ledger):.2f} of {LIMIT} GPU hours', flush=True); return rows
 
 
+def with_combined(): STYLE[TOGETHER] = ('#12386b', (0, (9, 1.5)), 'P')
+
+
+def decide(rows):
+    """Later work 20: average score over the first 30 recordings, draws averaged inside each plate, then the plates."""
+    by = {}; [by.setdefault(r['plate'], []).append(float(np.mean(r['score'][:PRACTISED]))) for r in rows]; v = float(np.mean([np.mean(q) for q in by.values()])); return dict(score=v, needed=NEEDED, plates=len(by), draws=len(rows)//len(by), chosen='combined' if v >= NEEDED else 'seed 0')
+
+
+def together(results=None):
+    """Runs the combined version on the same 52 plates and draws, and decides by the committed rule."""
+    from . import adaptive as ad, benchmarks
+    from .core import Guard, load_settings, places
+    from .fit import load_model
+    s = load_settings(); at = places(s); W = at['work']/'plates-work'; Q = at['work']/'results'; R = Q/'adaptive_real_life/up_to_70'; f = R/'combined_scans.json'; rows = json.loads((R/'scans.json').read_text())
+    if not f.exists():
+        with Guard(s, 'combined version', Q/'gpu_ledger.jsonl') as g:
+            used = load_model(W/'reconstruction.pt')[2]['settings']; used['limits'] = s['limits']; used['adaptive'] = s['adaptive']; u = ad.Setup(at['dataset'], [W/'reconstruction.pt'], used, W/'adaptive_real_life', g, Q); P = u.pool('adaptive_checking'); idx = [i for i, d in enumerate(P.defects) if len(d)]; policy = ad.combined(u, s['adaptive']['seeds']); out = []
+            for d in range(s['adaptive']['draws']): b = ad.Bench(u.link, P, idx, case='real life', draw=d); out += [dict(plate=q['plate'], method=TOGETHER, repeat=d, score=q['score'], steps=q['steps'], defects=q['defects'], recordings=[int(o) for o in q['recordings']]) for v in ad.groups(SimpleNamespace(available=b.have), range(len(idx))) for q in ad.run(b, v, policy, N, 'all', d, g, TOGETHER)]; print(f'draw {d+1} done', flush=True)
+            save_json(f, out)
+    new = json.loads(f.read_text()); z = decide(new); cut = lambda r, name: dict(r, method=name, damaged=True, score=r['score'][:PRACTISED], steps=r['steps'][:PRACTISED]); z['benchmarks'] = benchmarks.report([cut(r, {'old fixed list': 'fixed list', 'new fixed list': benchmarks.SECOND}.get(r['method'], r['method'])) for r in rows if r['method'] != AI]+[cut(r, AI) for r in new]); z['seed_0'] = decide([r for r in rows if r['method'] == AI])['score']; save_json(R/'combined.json', z); print({k: v for k, v in z.items() if k != 'benchmarks'}); benchmarks.show(z['benchmarks'], 'combined version against the others, first 30 recordings')
+    if z['chosen'] == 'combined': with_combined(); make(rows+new, R)
+    return z
+
+
 if __name__ == '__main__':
+    if sys.argv[1:] == ['combined']: together(); sys.exit()
     if sys.argv[1:] == ['graphs']:
         from .core import load_settings, places
-        R = places(load_settings())['work']/'results/adaptive_real_life/up_to_70'; make(json.loads((R/'scans.json').read_text()), R); print('written:', R)
+        R = places(load_settings())['work']/'results/adaptive_real_life/up_to_70'; z = R/'combined.json'; more = []
+        if z.exists() and json.loads(z.read_text())['chosen'] == 'combined': with_combined(); more = json.loads((R/'combined_scans.json').read_text())
+        make(json.loads((R/'scans.json').read_text())+more, R); print('written:', R)
     else: main()

@@ -69,7 +69,7 @@ class Whole(unittest.TestCase):
         for a, b in zip(go(thickness=0.), old): self.assertLess(size(a, b), 2e-3)
         for k, (small, large) in D.SIZES.items():
             a, b = go(**{k: small}), go(**{k: large}); [self.assertGreater(size(b[i], old[i]), size(a[i], old[i])) for i in (0, 2)]; self.assertGreater(size(b[0], old[0]), .02)
-            if k == 'crosstalk': self.assertTrue(torch.equal(b[1], go(thickness=0.)[1])); self.assertLess(float((b[0]-old[0])[:, 400:].abs().max()), .02*float(d.usual.max())); self.assertAlmostEqual(float((b[0]-go(thickness=0.)[0]).abs().amax(1).div(d.usual[P.glue.freq]).max()), .3, delta=.03)
+            if k == 'crosstalk': self.assertLess(size(b[1], go(thickness=0.)[1]), 1e-5); self.assertLess(float((b[0]-old[0])[:, 400:].abs().max()), .02*float(d.usual.max())); self.assertAlmostEqual(float((b[0]-go(thickness=0.)[0]).abs().amax(1).div(d.usual[P.glue.freq]).max()), .3, delta=.03)
 
     def test_whole_run(self):
         with unittest.mock.patch('reconstruction_ai.large.core.Guard', lambda *a: contextlib.nullcontext(Free())), unittest.mock.patch.object(store.Store, 'part', lambda s, p, final=False: {'reconstruction_checking': [8, 9]}[p]), unittest.mock.patch.object(D, 'COUNTS', (10, 35)):

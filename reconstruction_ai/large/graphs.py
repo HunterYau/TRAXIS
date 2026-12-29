@@ -10,10 +10,10 @@ import sys
 
 import numpy as np
 
-from .benchmarks import GROUPS, METHODS, RULES, tidy
+from .benchmarks import GROUPS, METHODS, RULES, SECOND, tidy
 
-N = RULES['recordings']; DRAWS = 10000; INK, SOFT = '#191919', '#666666'
-STYLE = {'random': ('#666666', (0, (1, 1.2)), 'o'), 'fixed list': ('#00b894', (0, (6, 2)), 's'), 'uncertainty rule': ('#f47230', (0, (6, 2, 1, 2)), '^'), 'adaptive AI': ('#257de0', '-', 'D')}          # same colours as rehearsal/plots.py; line style and marker differ too, for print and colour-blind readers
+N = RULES['recordings']; DRAWS = 10000; INK, SOFT = '#191919', '#666666'; ORDER = (*METHODS[:2], SECOND, *METHODS[2:])
+STYLE = {'random': ('#666666', (0, (1, 1.2)), 'o'), 'fixed list': ('#00b894', (0, (6, 2)), 's'), SECOND: ('#b0489e', (0, (3, 1.5)), 'v'), 'uncertainty rule': ('#f47230', (0, (6, 2, 1, 2)), '^'), 'adaptive AI': ('#257de0', '-', 'D')}          # same colours as rehearsal/plots.py; line style and marker differ too, for print and colour-blind readers
 SENDERS = {'all': 'all senders', 'P1P2': 'only P1 and P2 send', 'P1': 'only P1 sends'}
 GRAPHS = {'holes_found': ('Holes found', 'holes found (%)', 'found', 'all plates', None), 'map_score': ('Average map score', 'map score (1 = perfect)', 'score', 'all plates', None), 'good_map': ('Plates with a good map', 'plates with a good map (%)', 'good', 'all plates', None), 'false_holes': ('False holes', 'false holes per 100 scans', 'false', 'all plates', None),
           'goal_1': ('Plates that reached goal 1: all holes found, no false hole', 'plates that reached goal 1 (%)', 'goal1', 'all plates', RULES['share_goal1']), 'goal_2': ('Plates that reached goal 2: a good map', 'plates that reached goal 2 (%)', 'goal2', 'all plates', RULES['share_goal2']),
@@ -26,7 +26,7 @@ def curves(X, T, key, group, draws=DRAWS):
     which, want = GROUPS[group]; ids = [p for p in T if which(T[p])]; holes = np.array([sum(map(want, T[p])) for p in ids])
     if not ids: return 0, 0, {}
     pick = np.random.default_rng(0).integers(0, len(ids), (draws, len(ids))); w = np.stack([np.bincount(q, minlength=len(ids)) for q in pick]).astype(float); out = {}; size = holes.astype(float) if key == 'found' else np.ones(len(ids))
-    for m in METHODS:
+    for m in ORDER:
         if m not in X: continue
         v = np.stack([X[m][p][key].mean(0)[:, [want(d) for d in T[p]]].sum(1) if key == 'found' else X[m][p][key].mean(0) for p in ids])*(1 if key == 'score' else 100); b = w @ v/(w @ size)[:, None]; out[m] = (v.sum(0)/size.sum(), *np.quantile(b, (.025, .975), 0))
     return len(ids), int(holes.sum()), out
@@ -38,7 +38,7 @@ def draw(f, title, about, ylabel, C, top, line, note):
     import matplotlib.pyplot as p
     p.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 17, 'pdf.fonttype': 42}); g, ax = p.subplots(figsize=(12, 8)); x = np.arange(1, N+1)
     if line: ax.axhline(100*line, color=SOFT, lw=2, ls=(0, (6, 4)), zorder=1.5); ax.text(1.15, 100*line+1.2, f'{line:.0%} of the plates', color=SOFT, fontsize=16, va='bottom', bbox=dict(fc='white', ec='none', alpha=.75, pad=1.5), zorder=2.5)
-    for m, (y, lo, hi) in C.items(): c, s, k = STYLE[m]; ax.fill_between(x, lo, hi, color=c, alpha=.14, lw=0, zorder=2); ax.plot(x, y, color=c, ls=s, lw=3, marker=k, ms=9, mec='white', mew=1.5, markevery=[0, *range(4, N, 5)], label=m, zorder=3+METHODS.index(m)*.1, clip_on=False, solid_capstyle='round')
+    for m, (y, lo, hi) in C.items(): c, s, k = STYLE[m]; ax.fill_between(x, lo, hi, color=c, alpha=.14, lw=0, zorder=2); ax.plot(x, y, color=c, ls=s, lw=3, marker=k, ms=9, mec='white', mew=1.5, markevery=[0, *range(4, N, 5)], label=m, zorder=3+ORDER.index(m)*.1, clip_on=False, solid_capstyle='round')
     ax.set_xlim(1, N); ax.set_xticks([1, 5, 10, 15, 20, 25, 30]); ax.set_ylim(0, top); ax.set_yticks(np.linspace(0, top, 6 if top <= 1 or top == 100 else 5)); ax.set_xlabel('number of recordings', color=INK, fontsize=19); ax.set_ylabel(ylabel, color=INK, fontsize=19); ax.tick_params(colors=INK, labelsize=17, length=0, pad=8); ax.grid(color='#e8e8e8', lw=1); ax.set_axisbelow(True)
     for q in ('top', 'right', 'left'): ax.spines[q].set_visible(False)
     ax.spines['bottom'].set_color('#cccccc'); g.text(.02, .975, title, fontsize=22, fontweight='bold', color=INK, va='top'); g.text(.02, .92, about, fontsize=16, color=SOFT, va='top'); g.legend(loc='upper left', bbox_to_anchor=(.01, .885), ncol=len(C), frameon=False, fontsize=17, handlelength=3, columnspacing=1.6, labelcolor=INK); g.text(.02, .012, '\n'.join(filter(None, (note, 'Shaded: 95% band from resampling whole plates.'))), fontsize=12.5, color=SOFT, linespacing=1.35)

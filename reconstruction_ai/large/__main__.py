@@ -109,6 +109,7 @@ def go(a):
         seen = folder/'final_test.json'
         if seen.exists(): raise SystemExit(f'the final test was already done: {seen}')
         if not (u.folder/'selector.pt').exists(): raise SystemExit('train the adaptive AI first, so the final test plates are opened only once')
+        ad.methods(u)                                                  # stops here if a list or seed is missing, before the plates are opened
         from .examples import CASES, HEALTHY_CASES, STRESS, position_checks
         from .score import healthy_table, holes, judge, judge_healthy, shape_table, show_holes, table
         if u.S.new_shapes()[0]: store.need_unseen(u.S, at['unseen'], s['unseen_sizes']['count'])

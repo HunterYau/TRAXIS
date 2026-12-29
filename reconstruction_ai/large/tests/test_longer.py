@@ -44,6 +44,14 @@ class Numbers(unittest.TestCase):
             z = list(csv.DictReader((t/'all_numbers.csv').open())); self.assertEqual(len(z), 3*4*(3*70+2*30)); self.assertEqual({r['practised'] for r in z if int(r['recordings']) > 30}, {'False'}); self.assertEqual(len(list(csv.DictReader((t/'lead_of_the_adaptive_AI.csv').open()))), 3*4*(2*70+2*30))
 
 
+    def test_rule_for_the_combined_version(self):
+        f = lambda a, b: [dict(plate=f'p{p}', score=[v]*30+[0.]*40) for p, v in ((0, a), (0, b), (1, .788), (1, .788))]; self.assertEqual(L.NEEDED, .788); self.assertEqual(L.decide(f(.788, .788))['chosen'], 'combined'); z = L.decide(f(.78, .79)); self.assertEqual((z['chosen'], z['plates'], z['draws']), ('seed 0', 2, 2)); self.assertAlmostEqual(z['score'], .7865)          # only the first 30 count
+
+    def test_graphs_with_the_combined_version(self):
+        with tempfile.TemporaryDirectory() as t, unittest.mock.patch.dict(L.STYLE):
+            L.with_combined(); L.make(rows(dict(zip(L.STYLE, (70, 70, 70, 70, 70, 70))), dict(zip(L.STYLE, (20, 12, 14, 9, 4, 3)))), t, 50); self.assertTrue((Path(t)/'all_plates/lead_of_the_combined_adaptive_AI.png').exists()); z = json.loads((Path(t)/'how_the_lead_reads.json').read_text()); self.assertNotIn(L.TOGETHER, z['all plates']['score']); self.assertEqual(set(z['all plates, combined']['score']), set(L.STYLE)-{L.AI, L.TOGETHER})
+
+
 @unittest.skipUnless(torch.cuda.is_available(), 'needs the GPU')
 class Whole(unittest.TestCase):
     @classmethod
@@ -62,7 +70,7 @@ class Whole(unittest.TestCase):
             with unittest.mock.patch('reconstruction_ai.large.core.Guard', lambda *a: contextlib.nullcontext(Free())):
                 r = go(8); lists = json.loads((out/'adaptive_real_life/up_to_70/lists.json').read_text()); once = [json.loads((W/f/'tables.json').read_text())['fixed_list'] for f in ('once_normal', 'once')]; self.assertEqual([lists['old'], lists['new']], once); self.assertEqual(lists['length'], 8)          # continued = made in one go
                 self.assertEqual(set(opened), {'adaptive_training', 'adaptive_checking'}); self.assertEqual({(q['method'], q['repeat'], len(q['score'])) for q in r}, {(m, d, 8) for m in L.STYLE for d in range(2)})
-                short = adaptive.compare(up('adaptive_real_life', 'real life', 5), 'adaptive_checking', draws=2, modes=('all',)); z = {(q['plate'], q['method'], q['repeat']): q['recordings'] for q in json.loads((out/'adaptive_checking_scans.json').read_text())['senders']['all']}; name = {'new fixed list': 'fixed list'}; [self.assertEqual(q['recordings'][:5], z[q['plate'], name.get(q['method'], q['method']), q['repeat']]) for q in r if q['method'] != 'old fixed list']; self.assertEqual(short['plates'], 2)
+                short = adaptive.compare(up('adaptive_real_life', 'real life', 5), 'adaptive_checking', draws=2, modes=('all',)); z = {(q['plate'], q['method'], q['repeat']): q['recordings'] for q in json.loads((out/'adaptive_checking_scans.json').read_text())['senders']['all']}; name = {'old fixed list': 'fixed list', 'new fixed list': 'second fixed list'}; [self.assertEqual(q['recordings'][:5], z[q['plate'], name.get(q['method'], q['method']), q['repeat']]) for q in r]; self.assertEqual(short['plates'], 2)
                 import shutil; shutil.rmtree(W/'adaptive_real_life/up_to_70')
                 with unittest.mock.patch.object(L, 'longer_list', side_effect=L.NoTime('no time')): r = go(8)          # the lists stay as they were
                 n = {q['method']: len(q['score']) for q in r}; self.assertEqual((n['old fixed list'], n['new fixed list'], n[L.AI]), (5, 5, 8))

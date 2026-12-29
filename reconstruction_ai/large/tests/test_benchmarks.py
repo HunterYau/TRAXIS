@@ -119,6 +119,11 @@ class Whole(unittest.TestCase):
 
 
 class Conditions(unittest.TestCase):
+    def test_the_second_list_never_touches_the_verdict(self):
+        """Later work 20: the verdict uses the main opponent; the second list only gets a line of its own."""
+        rows = [row(f'p{i}', m, from_(k)) for i in range(12) for m, k in zip(bm.METHODS, (14, 9, 7, 6))]; a = bm.report(rows)
+        for k in (2, 20): b = bm.report(rows+[row(f'p{i}', bm.SECOND, from_(k)) for i in range(12)]); g = b['groups']['all plates']; self.assertEqual(b['verdict'], a['verdict']); self.assertEqual(g['adaptive_AI_minus_fixed_list'], a['groups']['all plates']['adaptive_AI_minus_fixed_list']); self.assertEqual(g['adaptive_AI_minus_second_fixed_list']['difference'] > 0, k == 20)
+
     def test_same_draws_for_all_methods_and_real_life_first(self):
         """Every draw is one bench that all methods share, in both conditions; the main result is with real-life effects and seed 0; the draws count inside their plate."""
         with tempfile.TemporaryDirectory() as t, unittest.mock.patch('builtins.print'), unittest.mock.patch.object(graphs, 'draw'):

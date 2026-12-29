@@ -331,15 +331,37 @@ def policies(u, name='selector'):
     return m
 
 
+def combined(u, seeds):
+    """The seeds decide together: average of their predictions. Same rule part, same scale, same limits, so only the corrections are averaged."""
+    P = [policies(u, name_of(k)).get('adaptive AI') for k in seeds]
+    if None in P: raise SystemExit('not all seeds are trained yet')
+    if any(p.scale.t != P[0].scale.t or p.limits != P[0].limits or p.reverses != P[0].reverses for p in P): raise ValueError('the seeds were not trained on the same practice scans')
+    return Sel.Selector(P[0].geo, [n for p in P for n in p.nets], P[0].scale, P[0].limits, reverses=P[0].reverses)
+
+
+def methods(u):
+    """What compare and the final test run (settings: adaptive.version, adaptive.main_opponent). 'fixed list' is always the main opponent, the one the verdict uses."""
+    M = policies(u, name_of(0)); v, other = u.c.get('version', 'seed 0'), u.c.get('main_opponent')
+    if v == 'combined': M['adaptive AI'] = combined(u, u.c['seeds'])
+    elif v != 'seed 0': raise ValueError(f'unknown version: {v}')
+    if other and other != u.folder.name:
+        f = u.folder.parent/other/'tables.json'
+        if not f.exists(): raise SystemExit(f'the fixed list of the main opponent is missing: {f}')
+        t = read_json(f)
+        if t['reconstruction_ai'] != u.link.stamp: raise ValueError(f'{f} belongs to another reconstruction AI')
+        M = {'random': M.pop('random'), benchmarks.SECOND: M.pop('fixed list'), 'fixed list': FixedList(OPT, [[o] for o in t['fixed_list']]), **M}
+    return M
+
+
 def name_of(seed): return 'selector' if seed == 0 else f'selector_seed_{seed}'
 
 
 def compare(u, part, draws=None, final=False, modes=('all', 'P1P2'), limit=None, seeds=()):
     """All methods on the same plates, recordings and random draws (settings: adaptive.draws); the draws are averaged inside each plate first. Main result: the conditions of the settings (real life), adaptive AI
-    (seed 0) minus fixed list, paired. `benchmarks`: the fixed rules of benchmarks.py. senders: the main conditions; other_conditions: the same for the others. seeds: further trainings of the adaptive AI, only
+    (settings: adaptive.version) minus fixed list (the main opponent, adaptive.main_opponent), paired. `benchmarks`: the fixed rules of benchmarks.py. senders: the main conditions; other_conditions: the same for the others. seeds: further trainings of the adaptive AI, only
     to show how much is luck. Random takes a new order in every draw. Glue and position errors of checking and test plates were fixed once and are the same in all draws.
     The scans themselves are saved first (<part>_scans.json, other conditions: <part>_normal_scans.json), for the graphs (graphs.py)."""
-    P = u.pool(part, final); idx = [i for i, d in enumerate(P.defects) if len(d)][:limit]; draws = draws or u.c['draws']; both = (u.main, *(c for c in ('real life', 'normal') if c != u.main)); checks = position_checks(u.link.settings); M = policies(u, name_of(0)); more = {k: policies(u, name_of(k)).get('adaptive AI') for k in seeds}
+    P = u.pool(part, final); idx = [i for i, d in enumerate(P.defects) if len(d)][:limit]; draws = draws or u.c['draws']; both = (u.main, *(c for c in ('real life', 'normal') if c != u.main)); checks = position_checks(u.link.settings); M = methods(u); more = {k: policies(u, name_of(k)).get('adaptive AI') for k in seeds}
     if missing := [k for k, p in more.items() if p is None]: raise SystemExit(f'seed {missing} is not trained yet')
     R = {(c, m): {} for c in both for m in modes}; extra = {(c, m): {k: [] for k in seeds} for c in both for m in modes}; look = {}
     for d in range(draws):
@@ -365,4 +387,4 @@ def compare(u, part, draws=None, final=False, modes=('all', 'P1P2'), limit=None,
     for tag, z in S.items():
         try: print('graphs:', make(z, u.results/f'{tag}_graphs'))
         except Exception as e: print(f'the graphs failed ({type(e).__name__}: {e}); the results are safe. Again: python -B -m reconstruction_ai.large.graphs {u.results}/{tag}_scans.json FOLDER')
-    return dict(part=part, plates=len(idx), kind=u.S.info['label'], conditions=u.main, draws=draws, senders=done[u.main], other_conditions={c: done[c] for c in both[1:]}, made=now())
+    return dict(part=part, version=u.c.get('version', 'seed 0'), main_opponent=u.c.get('main_opponent'), plates=len(idx), kind=u.S.info['label'], conditions=u.main, draws=draws, senders=done[u.main], other_conditions={c: done[c] for c in both[1:]}, made=now())

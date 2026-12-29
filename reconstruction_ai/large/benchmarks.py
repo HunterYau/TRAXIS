@@ -16,7 +16,7 @@ import numpy as np
 from adaptive_ai.compare import interval
 
 RULES = dict(recordings=30, in_a_row=3, goal2_mm=dict(position=5., width=5., depth=.2), share_goal1=.8, share_goal2=.5, fewer=.2)
-METHODS = ('random', 'fixed list', 'uncertainty rule', 'adaptive AI'); MORE = f'more than {RULES["recordings"]}'; EPS = 1e-9
+METHODS = ('random', 'fixed list', 'uncertainty rule', 'adaptive AI'); SECOND = 'second fixed list'; MORE = f'more than {RULES["recordings"]}'; EPS = 1e-9
 shallow = lambda d: d[3] <= .8; hardest = lambda d: shallow(d) and abs(d[2]-20) < .5                       # as in score.holes
 GROUPS = {'all plates': (lambda D: True, lambda d: True), 'one-hole plates': (lambda D: len(D) == 1, lambda d: True), 'two-hole plates': (lambda D: len(D) == 2, lambda d: True), '20x0.75': (lambda D: any(map(hardest, D)), hardest), '0.75 mm deep': (lambda D: any(map(shallow, D)), shallow)}          # which plates, which of their holes
 
@@ -79,6 +79,7 @@ def report(rows):
             a, b = (M[m]['recordings_until_80_percent_reached_goal_1'] for m in ('adaptive AI', 'fixed list')); d = interval([X['adaptive AI'][p]['score'].mean()-X['fixed list'][p]['score'].mean() for p in ids]); r['adaptive_AI_minus_fixed_list'] = d; r['fewer_recordings_for_goal_1_at_least'] = fewer(a, b)
             if g == 'all plates': out['verdict'] = verdict(d, a, b)
         if 'adaptive AI' in X and 'uncertainty rule' in X and len(ids) > 1: r['adaptive_AI_minus_uncertainty_rule'] = interval([X['adaptive AI'][p]['score'].mean()-X['uncertainty rule'][p]['score'].mean() for p in ids])          # how much the training adds to the rule; not part of the verdict
+        if 'adaptive AI' in X and SECOND in X and len(ids) > 1: r['adaptive_AI_minus_second_fixed_list'] = interval([X['adaptive AI'][p]['score'].mean()-X[SECOND][p]['score'].mean() for p in ids])          # the second opponent; not part of the verdict
         out['groups'][g] = r
     out['scans_that_ended_early'] = int(sum(q['ended_early'].sum() for t in X.values() for q in t.values())); return out
 
@@ -91,3 +92,5 @@ def show(b, title=''):
     if d: print(f'adaptive AI minus fixed list: {d["difference"]:+.4f} ({d["low"]:+.4f} to {d["high"]:+.4f}); verdict: {b["verdict"]}')
     d = b['groups']['all plates'].get('adaptive_AI_minus_uncertainty_rule')
     if d: print(f'adaptive AI minus uncertainty rule: {d["difference"]:+.4f} ({d["low"]:+.4f} to {d["high"]:+.4f})')
+    d = b['groups']['all plates'].get('adaptive_AI_minus_second_fixed_list')
+    if d: print(f'adaptive AI minus second fixed list: {d["difference"]:+.4f} ({d["low"]:+.4f} to {d["high"]:+.4f}); not part of the verdict')
