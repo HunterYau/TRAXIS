@@ -1,0 +1,33 @@
+{
+ "table": "D20_d0.75_rho0.25_global_L2_g1800",
+ "N": 17,
+ "orders": 21,
+ "N_sharp_plate_form": 20,
+ "max_residual": 1.8790180908306602e-10,
+ "fallbacks": 0,
+ "C4": 0.0001760818659935557,
+ "C4_median": 2.7629463993403133e-08,
+ "C4_absolute": 8.620017872313815e-07,
+ "C7": 0.0004972223601455788,
+ "C8": 0.0001443333976681392,
+ "flags_all_sizes_in_log": 191,
+ "largest_change_against_sharp_over_largest_entry": {
+  "50 kHz": 0.0401138283237474,
+  "100 kHz": 0.028019733517308916,
+  "150 kHz": 0.025857066885957552,
+  "200 kHz": 0.03637245499577448,
+  "250 kHz": 0.0489071237315857,
+  "300 kHz": 0.04078402617865441,
+  "350 kHz": 0.04079529217018317,
+  "400 kHz": 0.06238328057754932,
+  "450 kHz": 0.06180987523174877
+ },
+ "A0_entries_largest_change": 0.18382149943284987,
+ "A0_entries_smallest_change_if_turned_round": 1.8585423562410974,
+ "largest_change": 0.07756430775616256,
+ "wall_h": 3.865332758559121,
+ "problems": [],
+ "passed": true,
+ "sha256": "334fd87e241e4a8faa2a350dae09c8960a8ab7691a204e1e9844d6f11dd83646",
+ "file": "/mnt/nvme/hunter/TRAXIS-rounded/outputs/rounded/tables/D20_d0.75_rho0.25_global_L2_g1800.npz"
+}

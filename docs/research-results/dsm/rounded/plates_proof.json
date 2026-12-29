@@ -1,0 +1,66 @@
+{
+ "plates": {
+  "P03": {
+   "file": "/mnt/nvme/hunter/real_plate_rounded_corners/plates/P03_rho0.25.npz",
+   "sha256": "a1ec661cb5760ff078551e7a8ce72c7d608d079073d3d2d4f52002fc68085e52",
+   "tables": [
+    {
+     "diameter": 20,
+     "depth": 0.75,
+     "corner_radius_mm": 0.25,
+     "mesh": "global_L2",
+     "file": "D20_d0.75_rho0.25_global_L2_g1800.npz",
+     "sha256": "334fd87e241e4a8faa2a350dae09c8960a8ab7691a204e1e9844d6f11dd83646",
+     "hole": 1
+    }
+   ],
+   "corner_radius_mm": 0.25,
+   "smallest_change": 0.0195408718865747,
+   "median_change": 0.03226697321001952,
+   "largest_change": 0.09433865714482179,
+   "glue_parts_error_of_sum": 2.736447800574777e-08,
+   "checks": {
+    "used_the_rounded_tables": true,
+    "table_hash_in_file": true,
+    "corner_radius_in_file": true,
+    "same_holes": true,
+    "same_healthy": true,
+    "same_pairs_times_bursts": true,
+    "every_signal_differs": true,
+    "glue_parts_belong_to_it": true,
+    "glue_parts_differ": true,
+    "never_training": true
+   },
+   "passed": true
+  }
+ },
+ "not_made": {
+  "P02": "no checked rounded table for 30 x 1.5",
+  "P04": "no checked rounded table for 40 x 2",
+  "P05": "no checked rounded table for 30 x 1.5, 40 x 2",
+  "P06": "no checked rounded table for 30 x 1.5, 30 x 1.5"
+ },
+ "read_only_inputs": [
+  "/mnt/nvme/hunter/TRAXIS-adaptive-calculation/fits/x160_y180.npy",
+  "/mnt/nvme/hunter/TRAXIS-adaptive-calculation/fits/x180_y172.5.npy",
+  "/mnt/nvme/hunter/TRAXIS-adaptive-calculation/fits/x200_y280.npy",
+  "/mnt/nvme/hunter/TRAXIS-adaptive-calculation/fits/x205_y240.npy",
+  "/mnt/nvme/hunter/TRAXIS-adaptive-calculation/fits/x290_y365.npy",
+  "/mnt/nvme/hunter/TRAXIS-adaptive-calculation/fits/x307.5_y190.npy",
+  "/mnt/nvme/hunter/TRAXIS-adaptive-calculation/fits/x315_y325.npy",
+  "/mnt/nvme/hunter/TRAXIS-adaptive-calculation/walls/31e6631a2d32060e06aa.npz",
+  "/mnt/nvme/hunter/TRAXIS-adaptive-calculation/walls/3c77f27b369694a52b87.npz",
+  "/mnt/nvme/hunter/TRAXIS-adaptive-calculation/walls/5e86200026f1da3c346e.npz",
+  "/mnt/nvme/hunter/TRAXIS-adaptive-calculation/walls/75b5e4e484f7bce78219.npz",
+  "/mnt/nvme/hunter/TRAXIS-adaptive-calculation/walls/87b8419dfdb7bbbbd9b9.npz",
+  "/mnt/nvme/hunter/TRAXIS-adaptive-calculation/walls/9885601cea67c82df7b1.npz",
+  "/mnt/nvme/hunter/TRAXIS-adaptive-calculation/walls/aa5f7837d0b3b2fb7adf.npz",
+  "/mnt/nvme/hunter/TRAXIS-adaptive-calculation/walls/c666b97eb27e260602d1.npz",
+  "/mnt/nvme/hunter/TRAXIS-adaptive-calculation/walls/dbf44fc93511cbe5c9d0.npz",
+  "/mnt/nvme/hunter/TRAXIS-adaptive-calculation/walls/e7aa50184450cc18d872.npz",
+  "/mnt/nvme/hunter/TRAXIS-adaptive-calculation/walls/fa14c8f7a8907d1440af.npz"
+ ],
+ "commit": "4d52d2dffe52bd72806d7968309d0ef712fbf40c",
+ "passed": true,
+ "complete": false
+}

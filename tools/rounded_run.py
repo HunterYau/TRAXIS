@@ -140,6 +140,7 @@ def monitor():
         try:
             time.sleep(5)
             if not ai(): known = False; continue
+            if state.get('now', 0) > state['threads'] and child and child.poll() is None: say(f'an AI program runs again: back to {state["threads"]} threads'); end('fewer threads'); state['now'] = 0; continue
             if not known:
                 if gpu() > 20:
                     if 'before' not in state:
@@ -174,9 +175,14 @@ def others():
     return psutil.cpu_percent(3)/100*psutil.cpu_count()
 
 
+def allowed():
+    """All 12 threads only while no AI program runs; otherwise the number the speed check has left."""
+    return state['threads'] if ai() else THREADS
+
+
 def layout(gb):
     """Workers and threads per worker for now."""
-    cap = max(1, min(state['threads'], int(psutil.cpu_count()-LEAVE-others()))); w = int((free()-KEEP-MAIN_GB)//gb); w = min(cap, w)
+    cap = max(1, min(allowed(), int(psutil.cpu_count()-LEAVE-others()))); w = int((free()-KEEP-MAIN_GB)//gb); w = min(cap, w)
     if w < 1 or free()-KEEP < BUILD_GB: return 0, 0
     w = w//2*2 if w > 1 else 1; return w, max(1, cap//w)
 
@@ -186,7 +192,7 @@ def wait_for(gb):
     while True:
         if (WORK/'STOP').exists(): say('STOP file: ended by hand'); sys.exit(4)
         w, t = layout(gb)
-        if w: return w, t
+        if w: state['now'] = w*t; return w, t
         if time.time()-said > 600: said = time.time(); say(f'waiting: {free():.1f} GB of RAM free, {KEEP:g} GB must stay free')
         time.sleep(20)
 
