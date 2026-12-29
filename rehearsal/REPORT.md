@@ -1502,3 +1502,21 @@ Special groups, holes found / false holes per 100 scans with 35 recordings:
 **Checks.** With size 0 the signals are the old ones. The program's wave numbers for thicker plates agree with the Rayleigh-Lamb equations solved directly (to 0.00001). A second program gives the same table. The approximate parts are listed in `differences.py`; late echoes are the weakest one. Files: `results/real_differences/`, `logs/real_differences/`.
 
 **All tests after the five steps:** 141 of the 142 tests of this program pass in the full run. The other one is the known rounding test (`test_training_stops_and_continues_with_the_same_result`); its limit was not changed and none of its code was touched. Run again alone, it passed 4 of 4 times. The files of the first adaptive round are unchanged.
+
+## Later work 26: correcting thickness and direction, plan and limits (2026-12-28)
+
+Written before the test on the 105 checking plates. No training, no final test (it is on hold), at most 1 GPU hour. Code: `reconstruction_ai/large/unequal.py` (correction), `unequal_check.py` (test), switched on with `other_plate.plate_difference = "thickness and direction"`; it is off by default, so all older results stay as they were.
+
+**The correction.** Each of the two plates gets three numbers, estimated from its recordings together with the strength, delay, position and glue of its PZTs: thickness (S0 and A0 change by their own calculated amounts), direction-dependent speed, and one common speed. The whole calculated healthy recording, echoes included, is changed from the healthy to the tested plate and added to the measured healthy recordings. A measured thickness difference with its error is a starting point. True values are never used.
+
+**What development on training plates showed** (16 to 40 plates, never a checking plate):
+1. Fitting only the direct waves was not enough: a tiny error grows in the late echoes. The echoes now help too, but on the tested plate only for the three numbers of the whole plate, which can't imitate a hole.
+2. The calculation doesn't explain about 14% of the healthy scan (noise, glue, cable). This part must be moved with the waves as well. That halved what was left over.
+
+**The test, once:** the 105 plates, 10, 35 and 70 recordings, 2 draws, the finished AI, old and new correction on the same scans. Conditions: no extra difference; thickness 0.03 and 0.10 mm; direction 0.5 and 1.5%; both small; both large; two plates from one sheet with up to 0.01 and up to 0.03 mm difference (shared: thickness error up to 0.05 mm, direction 1%; direction differs by 0.1%); and four conditions with the thickness difference measured with an error of 0.01 mm (standard deviation).
+
+**Limits, with 35 recordings and without measuring:**
+- thickness 0.03 mm and direction 0.5%: at least 90% of the holes found and at most 8 false holes per 100 scans, each
+- no extra difference: at most 2 points fewer holes found than with the old correction
+
+Also reported: how much of the hole signal the correction removes. **This test is too kind:** the differences are made with the same calculated effects that the correction uses. The simulator session makes an independent check.

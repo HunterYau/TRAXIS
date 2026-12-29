@@ -101,6 +101,8 @@ class Different:
         self.p = pool; self.g = pool.glue; self.w = waves; self.sizes = {}; self.plain = pool.signals; o = torch.arange(280, device=pool.d); self.pairs = self.g.pair; first = [int(np.flatnonzero(self.pairs.cpu().numpy() == q)[0]) for q in range(56)]; self.first = torch.tensor(first, device=pool.d); self.a, self.b = (torch.tensor(OPT.sensors[v[first]], dtype=torch.float32, device=pool.d) for v in (OPT.tx, OPT.rx))
         H = self.g.bursts(self.g.H[0, self.pairs[o]], o).abs().amax(1); burst = self.g.bursts(torch.ones(280, 807, dtype=torch.complex64, device=pool.d)*self.g.window, o); self.usual = torch.stack([H[self.g.freq == f].median() for f in range(5)]); self.burst = burst/burst.abs().amax(1, keepdim=True)*self.usual[self.g.freq][:, None]
 
+    def numbers(self, plate): return {r: own_numbers(plate, r, self.sizes) for r in ('tested', 'healthy')}
+
     def healthy(self, key, um, moved, n):
         """[56, 3, 807]: S0, A0 and the rest of a healthy plate, changed by the numbers n."""
         import torch
@@ -111,7 +113,7 @@ class Different:
         import torch
         if not self.sizes: return self.plain(who, own, option, x, damaged)
         if len(who) != 1 or not damaged: raise ValueError('one damaged plate at a time')
-        g, p = self.g, int(who[0]); q = g.pair[option]; name = self.p.ids[p]; key = self.p.key[who]; N = {r: own_numbers(name, r, self.sizes) for r in ('tested', 'healthy')}; (ut, uh), (mt, mh) = x['glue'], (tuple(v['position'] for v in (x['new'], x['old'])) if x['exact'] else (None, None)); o = self.first; zero = 0*o
+        g, p = self.g, int(who[0]); q = g.pair[option]; name = self.p.ids[p]; key = self.p.key[who]; N = self.numbers(name); (ut, uh), (mt, mh) = x['glue'], (tuple(v['position'] for v in (x['new'], x['old'])) if x['exact'] else (None, None)); o = self.first; zero = 0*o
         there, new, mine = self.healthy(key, ut, mt, N['tested']); mine = mine.sum(1); other = self.healthy(key, uh, mh, N['healthy'])[2].sum(1); i, a, b = g.pair[o], g.tx[o], g.rx[o]; H = g.H[key[zero], i]; D = g.defect_response(who[zero], zero, o, ut, H, new); s, r = g.T.send(ut)[zero, a][:, :, None], g.T.receive(ut)[zero, b][:, None]
         n = N['tested']; k = self.w.thicker(n['thickness']/THICK); holes = self.p.defects[p]; f, c = self.w.ways(self.a, self.b, holes, n['edges']); t = -float(n['direction'])*c; xy = torch.tensor(np.asarray(holes)[:, :2], dtype=torch.float32, device=self.p.d); l1, l2 = (torch.cdist(v, xy) for v in (self.a, self.b)); part = (l2/(l1+l2)*(1/(l1*l2))).sum(1)/(1/(l1*l2)).sum(1)          # share of the way after the hole
         for m in (0, 1):

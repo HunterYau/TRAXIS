@@ -99,6 +99,9 @@ def corrector(settings, device):
     from .glue import on
     from .positions import method
     if method(settings) != 'exact' or not on(settings): return Sensors(settings, device)
-    how = settings['other_plate']['position']
+    how = settings['other_plate']['position']; from . import unequal
     if how not in ('signals', 'off'): raise SystemExit('other_plate.position: signals or off')
+    if unequal.on(settings):
+        if how != 'signals': raise SystemExit('other_plate.plate_difference "thickness and direction" needs other_plate.position "signals"')
+        return unequal.Unequal(settings, device)
     return (Calculated if how == 'signals' else Held)(settings, device)
