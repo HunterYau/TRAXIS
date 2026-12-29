@@ -1,6 +1,6 @@
 """Nothing hidden: checks what the program knew that nobody knows on a real plate, and what changes without it (asked for by the user on 2026-12-28). No final test.
 
-  python -B -u -m reconstruction_ai.large.honest            (one tmux session; given again, it continues; progress: TRAXIS-ai/logs/varied_2/state.txt)
+  python -B -u -m reconstruction_ai.large.honest            (checks; then the same with "night": long training, test, adaptive AI; given again, it continues; progress: TRAXIS-ai/logs/varied_2/state.txt)
 
 Preparation 1 (all AIs so far): the wave speeds were given with an error of up to 1%, in the tests too; training also passed the true speed and trigger difference to the lining up, and kept recordings the tests skip.
 Preparation 2 (prepare.steps_version): only the calculated speeds of the nominal plate are given; everything else is estimated from the recordings, by the same steps in training, tests and adaptive AI.
@@ -192,6 +192,26 @@ class Honest(Plan):
         d = self.step('compare', self.compare)['decision']; self.say(f"decision: {'the version without hidden values is used' if d['use_it'] else 'STOP AND ASK, worse with: '+', '.join(d['worse'])}", True); self.say(f'ALL DONE, {self.hours():.2f} GPU hours used')
 
 
+OLD_WAYS = {'old AI as it was': ('old', 'speed'), 'old AI, new correction, speeds given': ('old', lambda s: nothing_hidden(s, 1)), 'old AI, new correction, speeds estimated': ('old', nothing_hidden), 'new AI': ('new', nothing_hidden)}
+
+
+class Night(Honest):
+    """Steps 2 to 4 of retrain.py without hidden values, in the folder varied_2: long training, test on the 105 plates, adaptive AI. Starts only if the short check of retrain.py and the comparison of this file say yes."""
+    MARGIN = .5          # GPU hours kept for the last checks
+
+    def ways(self): return OLD_WAYS
+
+    def long_settings(self): return self.short_settings()
+
+    def run(self):
+        a = read_json(self.first.parent.parent/'results/short_check.json'); b = read_json(self.R/'compare.json')['decision']
+        if not a['go_on']: raise End('the short check of the new mix says no')
+        if not b['use_it']: raise End('the version without hidden values is worse than allowed: the user decides')
+        c = read_json(self.R/'train_short_no_hidden_values.json'); self.adaptive_hours = read_json(self.logs.parent/'varied/adaptive_hours.json')['hours']+self.MARGIN; model = self.long(c['seconds']/c['steps_done']); r = self.test105(model); self.say(f"test on the 105 plates: small differences, 35 recordings: {r['found']:.1f}% found, {r['false_per_100']:.1f} false holes per 100 scans: {'go on' if r['go_on'] else 'STOP'}", True)
+        if not r['go_on']: raise End('the new reconstruction AI misses the limits for the adaptive AI')
+        r = self.adaptive(model); d = r['senders']['all']['benchmarks']['groups']['all plates']['adaptive_AI_minus_fixed_list']; self.say(f"adaptive AI minus fixed list {d['difference']:+.4f} ({d['low']:+.4f} to {d['high']:+.4f}), {r['senders']['all']['benchmarks']['verdict']} (main opponent: the old fixed list)"); self.say(f'NIGHT DONE, {self.hours():.2f} GPU hours used')
+
+
 if __name__ == '__main__':
-    if sys.argv[1:] == ['one']: sys.exit(one(Honest(apart=True)))
-    p = Honest(); p.say(f'START ({p.hours():.2f} GPU hours used)'); sys.exit(every([sys.executable, '-B', '-u', '-m', 'reconstruction_ai.large.honest', 'one']))
+    if sys.argv[1:] in (['one'], ['night', 'one']): sys.exit(one((Night if 'night' in sys.argv else Honest)(apart=True)))
+    p = Honest(); p.say(f"{'NIGHT' if 'night' in sys.argv else 'CHECKS'} START ({p.hours():.2f} GPU hours used)"); sys.exit(every([sys.executable, '-B', '-u', '-m', 'reconstruction_ai.large.honest', *sys.argv[1:], 'one']))

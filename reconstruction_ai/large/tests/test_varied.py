@@ -48,10 +48,10 @@ class Rules(unittest.TestCase):
 
     def test_adaptive(self): t = lambda f, w: dict(all={'new AI': {'all small': self.cell(f, w)}}); self.assertTrue(R.go_on_to_adaptive(t(90, 8))['go_on']); self.assertFalse(R.go_on_to_adaptive(t(89.9, 0))['go_on']); self.assertFalse(R.go_on_to_adaptive(t(99, 8.1))['go_on'])
 
-    def test_steps(self): self.assertEqual(R.steps_that_fit(.28, 12.5, 2.), 60000); self.assertEqual(R.steps_that_fit(.01, 12.5, 2.), 60000); n = R.steps_that_fit(.5, 12.5, 2.); self.assertEqual(n, 35000); self.assertLessEqual(12.5+2+R.TEST_HOURS+n*.5/3600, 20)
+    def test_steps(self): self.assertEqual(R.steps_that_fit(.28, 15., 2.), 60000); self.assertEqual(R.steps_that_fit(.01, 15., 2.), 60000); n = R.steps_that_fit(.5, 15., 2.); self.assertEqual(n, 60000 if R.TEST_HOURS < .6 else int((9-R.TEST_HOURS)*7.2)*1000); self.assertLessEqual(15+2+R.TEST_HOURS+n*.5/3600, 26)
 
     def test_mixes(self):
-        s = core.load_settings(); a, b = R.mix(s, s, False), R.mix(s, s, True); self.assertTrue(unequal.on(a) and unequal.on(b) and V.on(b)); self.assertFalse(V.on(a)); self.assertNotIn('more_often', a['training']); self.assertEqual(a['C'], b['C']); self.assertEqual(s['limits']['gpu_hours'], 20)
+        s = core.load_settings(); a, b = R.mix(s, s, False), R.mix(s, s, True); self.assertTrue(unequal.on(a) and unequal.on(b) and V.on(b)); self.assertFalse(V.on(a)); self.assertNotIn('more_often', a['training']); self.assertEqual(a['C'], b['C']); self.assertEqual(s['limits']['gpu_hours'], 26)
 
     def test_plates_shown_more_often(self):
         class S: plates = [dict(defects=d) for d in [[[1, 1, 30, 1.5]]]*6+[[[1, 1, 20, .75]]]*2+[[[1, 1, 30, 1.5], [9, 9, 30, 1.5]]]*3+[[[1, 1, 20, .75], [9, 9, 30, 1.5]]]]

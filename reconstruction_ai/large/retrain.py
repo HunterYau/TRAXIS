@@ -2,11 +2,11 @@
 
   python -B -u -m reconstruction_ai.large.retrain            (in one tmux session; given again, it continues; progress: TRAXIS-ai/logs/varied/state.txt)
 
-New folder: TRAXIS-ai/varied (work, results). The old AIs, labels and results are only read. At most 20 GPU hours for all work together, with what was used before.
+New folder: TRAXIS-ai/varied (work, results). The old AIs, labels and results are only read. At most 26 GPU hours for all work together, with what was used before (the user raised it from 20 on 2026-12-28, for the last time).
 
   1 short    two trainings of 6,000 steps on the plates of the trial, tested on the trial's own checking plates: "old mix" and "new mix" (random differences, two-hole plates and small, shallow holes more often). Both
              use the new correction, the same seed and the same plates. GO ON if the new mix finds at least 10 points more holes with the medium differences together and at most 3 points fewer without differences.
-  2 long     the new mix on all 1,716 reconstruction training plates, up to 60,000 steps: as many as fit into the 20 hours together with the steps after it, but at least 30,000, otherwise stop
+  2 long     the new mix on all 1,716 reconstruction training plates, up to 60,000 steps: as many as fit into the 26 hours together with the steps after it, but at least 30,000, otherwise stop
   3 test     the 105 reconstruction checking plates, 10, 35 and 70 recordings, 2 draws: the old AI as it was, the old AI with the new correction, and the new AI. GO ON if the new AI finds at least 90% of the holes with the small
              differences together, with at most 8 false holes per 100 scans
   4 adaptive prepare, labels, train, compare on the 52 plates as before, with the same mix. As before, the old fixed list (first round) is the main opponent and alone decides the
@@ -31,8 +31,8 @@ from .differences import own_numbers
 from .unequal import NAME
 from .varied import LEVELS, ROLES, fixed
 
-TASK = 'varied'; ALL = 20.; COUNTS = (10, 35, 70); DRAWS = 2; SHORT, MOST, FEWEST, ROUND = 6000, 60000, 30000, 1000
-GO_SHORT = dict(more=10., fewer=3.); GO_ADAPTIVE = dict(found=90., false_per_100=8.); TEST_HOURS = .6; PLATES = 105          # plates of the short check, by chance from the trial's own checking plates
+TASK = 'varied'; ALL = 26.; COUNTS = (10, 35, 70); DRAWS = 2; SHORT, MOST, FEWEST, ROUND = 6000, 60000, 30000, 1000
+GO_SHORT = dict(more=10., fewer=3.); GO_ADAPTIVE = dict(found=90., false_per_100=8.); TEST_HOURS = .8; PLATES = 105          # plates of the short check, by chance from the trial's own checking plates
 MORE_OFTEN = dict(what='fit.more_often: as_before of the examples are chosen evenly, the rest shows these plates so many times as often', as_before=.5, two_holes=3., small_and_shallow=3.)
 ADAPTIVE = dict(folder='adaptive_varied', main_opponent=None, version='seed 0', seeds=[0], passes=8, draws=5)
 SINGLE = {'thickness 0.03 mm': dict(thickness=.03), 'thickness 0.10 mm': dict(thickness=.10), 'direction 0.5%': dict(direction=.005), 'direction 1.5%': dict(direction=.015), 'crosstalk 5%': dict(crosstalk=.05), 'crosstalk 30%': dict(crosstalk=.30), 'edges 10%': dict(edges=.10), 'edges 30%': dict(edges=.30)}
@@ -165,6 +165,8 @@ class Plan:
         with self.work('short check') as g: rows = test(files, S, b, self.s['differences'], self.s['limits'], self.W/'short_check', g, (NONE, *(f'all {l}' for l in LEVELS)), ways)
         t = table(rows, ways); show(t, ways); r = dict(go_on_after_short(t), table=t, plates=len(b), training_plates=len(a), seconds_per_step={k: read_json(self.R/f"train_short_{k.replace(' ', '_')}.json")['seconds']/SHORT for k in files}, made=now()); save_json(out, r); return r
 
+    def long_settings(self): return mix(self.frozen, self.s, True)
+
     def long(self, seconds_per_step):
         if (self.logs/'HOLD').exists(): raise End(f"held before the long training: {(self.logs/'HOLD').read_text().strip()}")
         f = self.W/'steps.json'
@@ -172,14 +174,16 @@ class Plan:
             n = steps_that_fit(seconds_per_step, self.hours(), self.adaptive_hours); self.say(f'long training: {seconds_per_step:.3f} s per step, {self.hours():.2f} of {ALL:g} GPU hours used, {self.adaptive_hours:.2f} kept for the adaptive AI: {n} steps')
             if n < FEWEST: raise End(f'only {n} steps fit, at least {FEWEST} are planned')
             save_json(f, dict(steps=n, made=now()))
-        n = read_json(f)['steps']; q = mix(self.frozen, self.s, True); q['training'].update(steps=n, check_every=max(1, n//10), seed=0); return self.train('reconstruction', q)
+        n = read_json(f)['steps']; q = self.long_settings(); q['training'].update(steps=n, check_every=max(1, n//10), seed=0); return self.train('reconstruction', q)
+
+    def ways(self): return WAYS
 
     def test105(self, model):
         out = self.R/'reconstruction_105.json'
         if out.exists(): return read_json(out)
         S = self.store()
-        with self.work('test 105') as g: rows = test(dict(old=self.old/'reconstruction.pt', new=model), S, S.part('reconstruction_checking'), self.s['differences'], self.s['limits'], self.W/'test_105', g)
-        t = table(rows, WAYS); show(t, WAYS); save_json(self.R/'reconstruction_105_scans.json', rows); r = dict(go_on_to_adaptive(t), table=t, made=now()); save_json(out, r); return r
+        with self.work('test 105') as g: rows = test(dict(old=self.old/'reconstruction.pt', new=model), S, S.part('reconstruction_checking'), self.s['differences'], self.s['limits'], self.W/'test_105', g, ways=self.ways())
+        t = table(rows, self.ways()); show(t, self.ways()); save_json(self.R/'reconstruction_105_scans.json', rows); r = dict(go_on_to_adaptive(t), table=t, made=now()); save_json(out, r); return r
 
     def adaptive(self, model):
         from . import adaptive as ad
