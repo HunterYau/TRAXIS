@@ -68,7 +68,7 @@
   },
   "P04": {
    "file": "/mnt/nvme/hunter/real_plate_rounded_corners/plates/P04_rho0.25.npz",
-   "sha256": "e50e425c3ba0240f1aabd7e48272eeb00d48ee472ab4b1ccc5a57e1720fe4f59",
+   "sha256": "9eeab9d9d863244e21e1c8b99761e32a1b52842ed8abb383dacf0bb3d76a9563",
    "tables": [
     {
      "diameter": 40,
@@ -76,7 +76,7 @@
      "corner_radius_mm": 0.25,
      "mesh": "global_L1",
      "file": "D40_d2_rho0.25_global_L1_g1800.npz",
-     "sha256": "c1b997b5aba8770e660dc4abe2fa3a1b320fecbce5799cfb9606afff62abd7b4",
+     "sha256": "476bbb71466267b532037bfea75275f372934dd75ed3210de3891c2ceef59fa1",
      "accepted_exception": {
       "check": "C4 (table from two fit rings, at most 1e-3 per judged value)",
       "values": 6,
@@ -94,14 +94,31 @@
       "limit": 0.001,
       "text": "6 values at order 4, A0 to S0, 23-26 kHz, differ by up to 0.16 % instead of 0.1 %. Accepted by Hunter on 2026-12-29 AFTER seeing the result. The limit stays the same for everything else."
      },
+     "noise_fix": {
+      "floor": 1e-09,
+      "original_sha256": "c1b997b5aba8770e660dc4abe2fa3a1b320fecbce5799cfb9606afff62abd7b4",
+      "what": "values below one billionth (1e-9) of the largest value at the same frequency set to zero, in this table only",
+      "why": "rounding noise in values that should be almost zero (S0 at high orders, mainly order 15); the plate calculation amplifies it at 100 kHz, and P05 was refused for 0.69 % of the signal before the first possible arrival (limit 0.5 %)",
+      "effect": "signal before the first arrival: P05 0.69 % -> 0.19 %, P04 0.29 % -> 0.16 %; change of the final signals at 100 kHz: P05 typically 0.7 %, at most 2.0 %, P04 typically 0.2 %, at most 0.6 %; from 150 kHz up at most 0.07 %",
+      "accepted": "Accepted by Hunter on 2026-12-29 AFTER seeing the result. All checks and limits are unchanged.",
+      "original_kept_in": "/mnt/nvme/hunter/real_plate_rounded_corners_before_noise_fix",
+      "values_set_to_zero": 106748,
+      "values_not_zero_before": 254205,
+      "checks": {
+       "same_orders_used": true,
+       "sign_of_A0": true,
+       "all_other_values_identical": true,
+       "largest_value_removed_over_largest": 9.994294758964925e-10
+      }
+     },
      "hole": 1
     }
    ],
    "corner_radius_mm": 0.25,
-   "smallest_change": 0.025872087743775647,
-   "median_change": 0.09187214345536626,
-   "largest_change": 0.1703029268388238,
-   "glue_parts_error_of_sum": 2.6589613963379693e-08,
+   "smallest_change": 0.025871222500651735,
+   "median_change": 0.09191785747627473,
+   "largest_change": 0.17030293472552363,
+   "glue_parts_error_of_sum": 2.6925725675323322e-08,
    "checks": {
     "used_the_rounded_tables": true,
     "table_hash_in_file": true,
@@ -113,7 +130,86 @@
     "glue_parts_belong_to_it": true,
     "glue_parts_differ": true,
     "never_training": true,
-    "exception_in_file": true
+    "exception_in_file": true,
+    "noise_fix_in_file": true
+   },
+   "passed": true
+  },
+  "P05": {
+   "file": "/mnt/nvme/hunter/real_plate_rounded_corners/plates/P05_rho0.25.npz",
+   "sha256": "7d6800dfaebc84b60849eb262c4aa51eb34ace6c126d9a5baff06c731015979a",
+   "tables": [
+    {
+     "diameter": 30,
+     "depth": 1.5,
+     "corner_radius_mm": 0.25,
+     "mesh": "local_z750_750_w187.5_L2",
+     "file": "D30_d1.5_rho0.25_local_z750_750_w187.5_L2_g1800.npz",
+     "sha256": "746480b8d318b253ca1680e21a67d257b1552dc371c0ef286d80a02f43e3f950",
+     "hole": 1
+    },
+    {
+     "diameter": 40,
+     "depth": 2.0,
+     "corner_radius_mm": 0.25,
+     "mesh": "global_L1",
+     "file": "D40_d2_rho0.25_global_L1_g1800.npz",
+     "sha256": "476bbb71466267b532037bfea75275f372934dd75ed3210de3891c2ceef59fa1",
+     "accepted_exception": {
+      "check": "C4 (table from two fit rings, at most 1e-3 per judged value)",
+      "values": 6,
+      "order": 4,
+      "entry": "A0 to S0",
+      "kHz": [
+       23.33,
+       23.89,
+       24.44,
+       25.0,
+       25.56,
+       26.11
+      ],
+      "largest": 0.00162,
+      "limit": 0.001,
+      "text": "6 values at order 4, A0 to S0, 23-26 kHz, differ by up to 0.16 % instead of 0.1 %. Accepted by Hunter on 2026-12-29 AFTER seeing the result. The limit stays the same for everything else."
+     },
+     "noise_fix": {
+      "floor": 1e-09,
+      "original_sha256": "c1b997b5aba8770e660dc4abe2fa3a1b320fecbce5799cfb9606afff62abd7b4",
+      "what": "values below one billionth (1e-9) of the largest value at the same frequency set to zero, in this table only",
+      "why": "rounding noise in values that should be almost zero (S0 at high orders, mainly order 15); the plate calculation amplifies it at 100 kHz, and P05 was refused for 0.69 % of the signal before the first possible arrival (limit 0.5 %)",
+      "effect": "signal before the first arrival: P05 0.69 % -> 0.19 %, P04 0.29 % -> 0.16 %; change of the final signals at 100 kHz: P05 typically 0.7 %, at most 2.0 %, P04 typically 0.2 %, at most 0.6 %; from 150 kHz up at most 0.07 %",
+      "accepted": "Accepted by Hunter on 2026-12-29 AFTER seeing the result. All checks and limits are unchanged.",
+      "original_kept_in": "/mnt/nvme/hunter/real_plate_rounded_corners_before_noise_fix",
+      "values_set_to_zero": 106748,
+      "values_not_zero_before": 254205,
+      "checks": {
+       "same_orders_used": true,
+       "sign_of_A0": true,
+       "all_other_values_identical": true,
+       "largest_value_removed_over_largest": 9.994294758964925e-10
+      }
+     },
+     "hole": 2
+    }
+   ],
+   "corner_radius_mm": 0.25,
+   "smallest_change": 0.023910387761506703,
+   "median_change": 0.07998059203379176,
+   "largest_change": 0.15166840122370784,
+   "glue_parts_error_of_sum": 2.6564734004815695e-08,
+   "checks": {
+    "used_the_rounded_tables": true,
+    "table_hash_in_file": true,
+    "corner_radius_in_file": true,
+    "same_holes": true,
+    "same_healthy": true,
+    "same_pairs_times_bursts": true,
+    "every_signal_differs": true,
+    "glue_parts_belong_to_it": true,
+    "glue_parts_differ": true,
+    "never_training": true,
+    "exception_in_file": true,
+    "noise_fix_in_file": true
    },
    "passed": true
   },
@@ -160,9 +256,7 @@
    "passed": true
   }
  },
- "not_made": {
-  "P05": "refused: [\"causality: 6.91e-03 of the signal before the first possible arrival at ('P7', 'P5', 100000.0) (limit 0.005); 4 signals\"]"
- },
+ "not_made": {},
  "read_only_inputs": [
   "/mnt/nvme/hunter/TRAXIS-adaptive-calculation/fits/x160_y180.npy",
   "/mnt/nvme/hunter/TRAXIS-adaptive-calculation/fits/x180_y172.5.npy",
@@ -183,7 +277,7 @@
   "/mnt/nvme/hunter/TRAXIS-adaptive-calculation/walls/e7aa50184450cc18d872.npz",
   "/mnt/nvme/hunter/TRAXIS-adaptive-calculation/walls/fa14c8f7a8907d1440af.npz"
  ],
- "commit": "4d158ddaa5b74c511517950a2fd85ca6787c6e68",
+ "commit": "755485b8d5667731f686d401bd02884a188d5fb2",
  "passed": true,
- "complete": false
+ "complete": true
 }
