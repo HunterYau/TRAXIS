@@ -17,7 +17,7 @@ from . import positions, varied
 from .bad import Check
 from .core import DT, FREQ, KHZ, OPT, PLATE, T, seed_of
 from .glue import on as glue_on
-from .prepare import MID, stretch
+from .prepare import MID, steps_version, stretch
 from .sensors import Moved
 
 SYM = [(k, f, np.argsort(p)) for k, f, p in symmetries(OPT)]; KNOTS = (50e3, 150e3, 250e3, 350e3, 450e3); PAD = 2304
@@ -103,7 +103,8 @@ class Effects:
         u = self.unit[f][:, None]; return raw*u, base*u
 
     def assumed(self, prep, group, phase, x, has=None):
-        """The speeds the AI is told: right for the plate of the healthy scan (without one: for the tested plate), except for a small error."""
+        """The speeds the AI is told. Preparation 2: the calculated ones of the nominal plate, nothing of this plate. Preparation 1: right for the plate of the healthy scan (without one: for the tested plate), except for a small error."""
+        if steps_version(self.settings) > 1: return group, phase
         old = x['old']['stretch']; known = old if has is None else torch.where(has, old, x['new']['stretch']); e = known+x['speed_error']; g = prep.warmer(group, e); return g, phase*(g/group)
 
     # ---------------------------------------------------------------- D: broken recordings
@@ -140,19 +141,21 @@ class Batches:
         if on['D']:
             lo, hi = D['broken_recordings']; count = some(D['broken_examples'])*torch.randint(lo, hi+1, (b,), device=d, generator=gen); count = torch.minimum(count, (mask.sum(1)-1).clamp_min(0)); hurt = mask & (R(m).masked_fill(~mask, 2.).argsort(1).argsort(1) < count[:, None]); h = hurt.flatten().nonzero()[:, 0]
             if len(h): raw[h] = self.fx.broken(raw[h], torch.randint(len(BROKEN), (len(h),), device=d, generator=gen), gen); trust = ~hurt | (self.check(raw, base, o).reshape(b, m) == 0)          # those the check finds don't count for lining up, as in real use
-        has = R() >= (1. if self.prep.mode == 'none' else every['hidden_healthy_scan']); g, ph = self.fx.assumed(self.prep, p.group[who], p.phase[who], x, has); raw, base = raw.reshape(b, m, T), base.reshape(b, m, T); blocked = torch.zeros(b, m, dtype=torch.bool, device=d)
+        has = R() >= (1. if self.prep.mode == 'none' else every['hidden_healthy_scan']); g, ph = self.fx.assumed(self.prep, p.group[who], p.phase[who], x, has); raw, base = raw.reshape(b, m, T), base.reshape(b, m, T); blocked = torch.zeros(b, m, dtype=torch.bool, device=d); chosen = mask
         if on['D']:                                                  # the same sections are missing in the new and the healthy recording, so lining up can't see them either
             blocked = some(D['blocked_recordings'], m) & mask; n = int(blocked.sum()); lo, hi = D['blocked_us']; t = torch.arange(T, device=d)*DT; L = 1e-6*(lo+(hi-lo)*torch.rand(n, D['blocked_sections'][1], 1, device=d, generator=gen)); a = torch.rand(L.shape, device=d, generator=gen)*(T*DT-L); used = torch.arange(L.shape[1], device=d)[None, :, None] < torch.randint(D['blocked_sections'][0], L.shape[1]+1, (n, 1, 1), device=d, generator=gen)
             hide = lambda a, z: ((t >= a) & (t < z) & used).any(1); cut = hide(a, a+L); raw[blocked] = raw[blocked]*~cut; base[blocked] = base[blocked]*~cut
-        few = c.get('one_start_from') and m >= c['one_start_from'] and hasattr(self.prep.other, 'describe')          # unequal.py: with this many recordings its second starting point changes almost nothing; checks always use both
+        few = self.prep.version < 2 and c.get('one_start_from') and m >= c['one_start_from'] and hasattr(self.prep.other, 'describe')          # unequal.py: with this many recordings its second starting point changes almost nothing; checks always use both
         try:
             if few: self.prep.other.starts = 1
-            obs, line = self.prep(raw, base, pick, mask, g, ph, has, (x['slower'], x['late']), trust=trust)
+            if self.prep.version > 1:                               # exactly what the tests do: recordings that the check rejects are left out, and nothing else is told
+                healthy_too = has[own] if self.prep.mode != 'none' else has[own] & False; reason = torch.where(healthy_too, self.check(raw.flatten(0, 1), base.flatten(0, 1), o), self.check(raw.flatten(0, 1), None, o)).reshape(b, m); chosen = mask; mask = mask & (reason == 0); obs, line = self.prep(raw, base, pick, mask, g, ph, has)
+            else: obs, line = self.prep(raw, base, pick, mask, g, ph, has, (x['slower'], x['late']), trust=trust)
         finally:
             if few: self.prep.other.starts = 2
         if blocked.any():                                            # lining up moves the gap of the healthy recording a little; what has no partner there stays hidden
             i = blocked.nonzero()[:, 0]; mid = MID.to(d)[self.fx.freq[pick[blocked]]][:, None, None]; far = self.prep.other; late = far.shift(pick[blocked], i, line) if far else line['late'][i]; edge = (5 if far else 2)*DT; new = lambda v: mid+(v-mid)*(1+line['slower'][i])[:, None, None]+late[:, None, None]; q = obs['signals']; q[blocked] = q[blocked]*~(cut | hide(new(a)-edge, new(a+L)+edge))[:, None]
-        self.last = dict(turned=(k, flip), C=C, lost=lost.any(1), hurt=hurt, blocked=blocked, healthy=healthy, mask=mask, slower=line['slower'], late=line['late'], line=line, x=x, has=has, who=who, pick=pick)
+        self.last = dict(turned=(k, flip), C=C, lost=lost.any(1), hurt=hurt, blocked=blocked, healthy=healthy, mask=mask, slower=line['slower'], late=line['late'], line=line, x=x, has=has, who=who, pick=pick, raw=raw, base=base, chosen=chosen)
         return obs, turn(p.truth[who]*~healthy[:, None, None, None], k, flip)
 
 

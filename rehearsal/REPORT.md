@@ -1578,3 +1578,42 @@ Written before any result. No final test, no push. All work together may use at 
 **Too kind:** training, tests and the correction use the same calculated effects. The directly simulated signals of the simulator session (thicker plate, tilted PZTs) are for testing only and are never used in this plan.
 
 **Tests before the start:** 167 of the 169 tests passed in the full run. One failure was a new test that still expected an older time reserve; the test was corrected and passes. The other is the known rounding test (`test_training_stops_and_continues_with_the_same_result`): run six times each, it failed once with the code before these changes and once with the new code. Its limit was not changed. A tiny run of steps 1 to 3 on real training plates went through to the end.
+
+## Later work 29: values the program could not know on a real plate, audit and rules (2026-12-28)
+
+Asked for by the user. Written before any result. Code: preparation 2 (`prepare.steps_version`), measurements and rules in `reconstruction_ai/large/honest.py`, proof in `tests/test_honest.py`. The two short trainings of Later work 28 were already running and are not touched. The long training is on hold.
+
+**Record: the current AI (45,000 steps, 2026-12-27/28) was trained with the true speed and trigger difference as the starting point of the lining up, and was trained and tested with wave speeds that were given with at most 1% error.**
+
+**Audit.** What comes from the simulation and reaches the correction (C), the reconstruction AI (R) or the adaptive AI (A), in training (tr) or tests (te):
+
+| value | reaches | sort | what happens now |
+|---|---|---|---|
+| planned PZT positions, plate size, nominal thickness 3.175 mm, frequencies, sender and receiver of a recording, which recordings exist | C R A, tr te | known | stays |
+| calculated speeds of the nominal plate | C R A, tr te | known | stays; the only speeds that are given |
+| **true speed of the plate, given with up to 1% error** (`Effects.assumed`; the true speed differs by up to 3%) | C R A, tr te | **hidden** | removed: estimated from the healthy scan |
+| **true speed and trigger difference as starting value** (`examples.py`) | C, tr only | **hidden** | removed. The new correction for thickness and direction accepts it but never used it; the older correction did use the speed |
+| **true choice of recordings to trust** (`trust`, only with group D, which is off) | C, tr only | **hidden** | removed: only the check decides |
+| **recordings that the check rejects were kept in training and skipped in tests** | R, tr only | not hidden, but not the same | training now skips them too |
+| **one starting point instead of two in training** (Later work 28, to save time) | C, tr only | not hidden, but not the same | the same rule everywhere now: one from 15 recordings on |
+| true thickness, direction, PZT positions, glue, delays, strength | nothing | hidden | never reached C, R or A. `assumed` contains no thickness and no direction effect |
+| measured thickness or positions (optional) | C, te only | measurable: 0.01 mm, 0.05 mm | not used in these tests |
+| calculated healthy recordings and their changes with position, glue, thickness and direction | C, tr te | known (calculated), **too kind** | stays: the simulated plates come from the same calculation, a real plate does not |
+| usual sizes of the differences, usual noise (2%) | C, tr te | assumption | stays; does not belong to a single plate |
+| shape of the pulse | C, tr te | measurable: record the amplifier's output once | stays |
+| signal strength in volts: scales of the AI and of the check for dead recordings, from training plates | R A, tr te | measurable from the healthy scan, **not done yet** | stays. Before real plates are used, their volts must be scaled to the simulated healthy scan |
+| limits of the warning "too much is left over" | te | from training plates | stays |
+| adaptive AI: expected hole signal per path, rule, fixed list, map before the first recording | A, tr te | from training plates | stays; nothing of the tested plate |
+| adaptive AI: true holes, for the score of its labels | A, tr only | goal of the training | stays; never an input |
+
+**The adaptive AI** got hidden values only through the given wave speeds. The present one was trained with them.
+
+**Preparation 2.** The speeds, thickness and direction effect of the plate are estimated from its healthy recordings (without a healthy scan: from the recordings themselves), always from the same recordings that the map is made of. Training, tests, adaptive AI and real use call the same code. The preparation program refuses a true starting value. The version is saved with every model and checkpoint, and a training made with another version is never continued. Old models keep preparation 1, so their results can be repeated.
+
+**Proof:** recordings of training examples go through the test program and must give the same corrected signals, arrival times and inputs. And when every true value is erased right after the recordings are made, training, tests and adaptive AI must give the same numbers; with preparation 1 they don't.
+
+**Measurements,** all on the 105 checking plates: wave speeds from the healthy scan alone; the finished AI with given and with estimated speeds; the same recordings with and without the true starting value; one short training without hidden values against the matching one (`short_new_mix`).
+
+**Rules, 35 recordings, for each of: no extra difference, all small, all medium** (strong is only reported):
+- The version without hidden values is always used, unless it finds at least 5 points fewer holes or draws at least 5 more false holes per 100 scans (plates with holes, or healthy scans). Then the plan stops and the user decides.
+- The hint matters if it changes the corrected signals by more than 5% of the hole signal (median, 10 recordings) or the holes found by 2 points or more. The long training was not started, so nothing has to be started again.

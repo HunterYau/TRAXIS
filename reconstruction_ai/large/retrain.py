@@ -72,7 +72,7 @@ def table(rows, ways):
 
 
 def test(models, S, plates, ranges, limits, folder, guard, conditions=CONDITIONS, ways=WAYS, size=35):
-    """models {name: file}, ways {name: (model, correction)}. Finished parts are kept in `folder`."""
+    """models {name: file}, ways {name: (model, correction, or a function that changes its settings)}. Finished parts are kept in `folder`."""
     import torch
 
     from . import score
@@ -81,7 +81,7 @@ def test(models, S, plates, ranges, limits, folder, guard, conditions=CONDITIONS
     from .store import Pool
     from .unequal_check import with_method
     M = {k: load_model(f) for k, f in models.items()}; use = {}; rows = []; folder.mkdir(parents=True, exist_ok=True)
-    for w, (m, how) in ways.items(): net, prep, z = M[m]; s = with_method(z['settings'], how); s['limits'] = limits; s['differences'] = dict(ranges, on=False); p = Prepare(json.loads(z['scale']), s, z['model_config']['arrival_mixed']); p.limits = prep.limits; use[w] = net, p, s
+    for w, (m, how) in ways.items(): net, prep, z = M[m]; s = how(z['settings']) if callable(how) else with_method(z['settings'], how); s['limits'] = limits; s['differences'] = dict(ranges, on=False); p = Prepare(json.loads(z['scale']), s, z['model_config']['arrival_mixed']); p.limits = prep.limits; use[w] = net, p, s
     for j in range(0, len(plates), size):
         P = None
         for w, (net, p, s) in use.items():

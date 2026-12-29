@@ -12,6 +12,7 @@ from reconstruction_ai.objectives import LossOptions, initialize_center_bias
 
 from .core import KHZ, RESULTS, Stop, clean, digest, give_back_memory, now, plain, save_json, save_torch, seed_of
 from .examples import Batches, Effects, difficulty, fixed_scan, position_checks
+from .bad import Check
 from .prepare import Prepare
 from .score import healthy_table, holes, judge, judge_healthy, missed_types, repeats, table
 from .store import Pool, Store, used_plates
@@ -53,8 +54,9 @@ def fit_left(pool, settings, prep):
     fx = Effects(settings, pool.unit); got = {n: [] for n in c['counts']}
     for k in range(c['scans']):
         i = k % len(pool); raw, base, have, x, rng, _ = fixed_scan(pool, i, fx, 'real life', f'left over {k}'); g, ph = fx.assumed(prep, pool.group[i:i+1], pool.phase[i:i+1], x); order = rng.permutation(have.nonzero()[:, 0].cpu().numpy())
+        good = torch.ones(280, dtype=torch.bool, device=pool.d) if prep.version < 2 else Check(settings['bad_readings'], pool.usual_rms)(raw, base, torch.arange(280, device=pool.d)) == 0          # preparation 2: as in the tests
         for n in c['counts']:
-            if n <= len(order): o = torch.tensor(order[:n], device=pool.d)[None]; m = torch.ones_like(o, dtype=torch.bool); _, line = prep(raw[o], base[o], o, m, g, ph); got[n].append(float(prep.left_over(line, m)))
+            if n <= len(order): o = torch.tensor(order[:n], device=pool.d)[None]; m = good[o]; _, line = prep(raw[o], base[o], o, m, g, ph); got[n].append(float(prep.left_over(line, m)))
     return {str(n): float(np.quantile(v, c['share'])) for n, v in got.items() if v}
 
 
@@ -84,14 +86,15 @@ def train(dataset, settings, name, folder, guard, parts=None, limit_steps=None, 
     layouts = S.info; assert not set(a) & set(b); stamp = digest(settings, used_plates(S, a), used_plates(S, b), layouts); on = settings['switches']
     P = Pool(S, a, c['plates_on_gpu'], seed=c['seed']); order = np.random.default_rng(seed_of('checking plates')).permutation(b).tolist(); V = Pool(S, sorted(order[:c['checking_plates']]), c['checking_plates']); scale = fit_scale(P, settings); torch.manual_seed(seed_of('model', c['seed'])); mc = model_settings(settings); net = build_model(mc).cuda(); initialize_center_bias(net); opt, sched = optimizer_for(net, settings); start = start_map([S.plates[i]['defects'] for i in a]); P.show_more(more_often(S, a, settings)); prep = Prepare(scale, settings, mc.arrival_mixed)
     rng = np.random.default_rng(seed_of('batches', c['seed'])); gen = torch.Generator('cuda').manual_seed(seed_of('noise', c['seed'])); step, best, curve, spent, t0 = 0, -1., [], 0., time.time()
-    ids = lambda q: used_plates(S, q); meta = dict(name=name, dataset=str(dataset), plates_kind=S.info['label'], switches=on, settings_stamp=stamp, training_groups=ids(a), training_geometry_ids=ids(a), validation_groups=ids(b), validation_geometry_ids=ids(b), healthy_scan=settings['healthy_scan']['mode'], weights=sum(p.numel() for p in net.parameters()), started=now())
+    ids = lambda q: used_plates(S, q); meta = dict(name=name, dataset=str(dataset), plates_kind=S.info['label'], switches=on, settings_stamp=stamp, training_groups=ids(a), training_geometry_ids=ids(a), validation_groups=ids(b), validation_geometry_ids=ids(b), healthy_scan=settings['healthy_scan']['mode'], weights=sum(p.numel() for p in net.parameters()), preparation=prep.version, started=now())
     if live.exists():
         z = torch.load(live, map_location='cpu', weights_only=False)
+        if z.get('preparation', 1) != prep.version: raise SystemExit(f"{live} was made with preparation {z.get('preparation', 1)}, now it is {prep.version}: an old training is never continued with other steps")
         if z['stamp'] != stamp: raise SystemExit(f'{live} was made with other settings or plates: use a new name')
         net.load_state_dict(z['model']); opt.load_state_dict(z['opt']); sched.load_state_dict(z['sched']); P.resume(z['pool']); rng.bit_generator.state = z['rng']; gen.set_state(z['gen']); torch.set_rng_state(z['cpu']); torch.cuda.set_rng_state(z['cuda']); scale, step, best, curve, spent = z['scale'], z['step'], z['best'], z['curve'], z['spent']; prep = Prepare(scale, settings, mc.arrival_mixed); print('continuing at step', step, flush=True); del z
     prep.limits = meta['left_over_limits'] = fit_left(P, settings, prep)
     B = Batches(P, prep, settings); total = torch.zeros((), device='cuda'); n = 0; end = min(c['steps'], limit_steps or c['steps'])
-    keep = lambda: save_torch(live, dict(stamp=stamp, model=net.state_dict(), opt=opt.state_dict(), sched=sched.state_dict(), pool=P.state(), rng=rng.bit_generator.state, gen=gen.get_state(), cpu=torch.get_rng_state(), cuda=torch.cuda.get_rng_state(), scale=scale, step=step, best=best, curve=curve, spent=spent+time.time()-t0))
+    keep = lambda: save_torch(live, dict(stamp=stamp, preparation=prep.version, model=net.state_dict(), opt=opt.state_dict(), sched=sched.state_dict(), pool=P.state(), rng=rng.bit_generator.state, gen=gen.get_state(), cpu=torch.get_rng_state(), cuda=torch.cuda.get_rng_state(), scale=scale, step=step, best=best, curve=curve, spent=spent+time.time()-t0))
     report = lambda status: save_json(report_file, dict(meta, settings=settings, model_config=vars(mc), status=status, steps_done=step, seconds=round(spent+time.time()-t0), best_checking_score=best, curve=curve))
     cases = ('normal',)+(('real life',) if on['C'] else ())+(('one broken recording', 'one missing PZT') if on['D'] else ())
     try:

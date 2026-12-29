@@ -18,6 +18,17 @@ from .calculated import corrector
 from .core import DT, FREQ, KHZ, OPT, PLATE, T, THICK
 
 KEYS = ('probability', 'loss', 'depth', 'variance'); TINY = 1e-5
+
+
+def steps_version(settings):
+    """Which preparation steps an AI was made with (settings: preparation.version; not there = 1).
+    1  the wave speeds are given: those of the simulated plate of the healthy scan, right to 1%. Training also gave the lining up the true speed and trigger difference to start from (the correction for thickness and direction
+       never used it), and kept recordings that the tests skip.
+    2  nothing hidden: only the calculated speeds of the nominal plate are given. The speeds of the plate are estimated from its healthy scan (without one: from the scan itself), with the planned PZT positions. Training, tests,
+       adaptive AI and real use take exactly the same steps."""
+    return int((settings.get('preparation') or {}).get('version', 1))
+
+
 W0 = 2*math.pi*1e3*torch.tensor(KHZ, dtype=torch.float32); MID = 2.5e-3/torch.tensor(KHZ, dtype=torch.float32)                # carrier (rad/s), middle of the burst (s)
 
 
@@ -107,6 +118,8 @@ class Prepare:
     def __init__(self, scale, settings, mixed=False, device='cuda'):
         """scale: frozen signal scales of the training plates (fit.py). mixed: also the arrival times of waves that change type."""
         self.d = d = device; self.scale = scale; self.mode = settings['healthy_scan']['mode']; self.other = corrector(settings, d) if self.mode == 'other plate' else None; self.line = LineUp(settings['lining_up']); self.mixed = mixed; self.freq, self.tx, self.rx = (torch.tensor(v, device=d) for v in (FREQ, OPT.tx, OPT.rx)); self.table = torch.tensor([scale_factors(scale, k*1000.) for k in KHZ], dtype=torch.float32, device=d)
+        self.version = steps_version(settings)
+        if self.version > 1 and not hasattr(self.other, 'alone'): raise SystemExit('preparation 2 needs the correction for thickness and direction (other_plate.plate_difference)')
         self.limits = {}; a = (torch.arange(64, dtype=torch.float64)+.5)*PLATE/64; self.far = torch.stack([torch.hypot(a[None]-x, a[:, None]-y).flatten() for x, y in torch.tensor(OPT.sensors, dtype=torch.float64)]).float().to(d)/1e3; self.wait = (MID/DT).to(d)                                      # metres; samples
         xy = torch.tensor(OPT.sensors, dtype=torch.float32, device=d); x, y = a.float().to(d)[None, None]-xy[:, 0, None, None], a.float().to(d)[None, :, None]-xy[:, 1, None, None]; self.turned = ((x*x-y*y)/(x*x+y*y).clamp_min(1.)).flatten(1)          # cos(2 angle) of the way from every PZT to every cell
         s = OPT.sensors/PLATE; self.ctx = torch.tensor([[[*s[OPT.tx[o]], *s[OPT.rx[o]], KHZ[FREQ[o]]/1000, DT*1e6, 0., PLATE/1000, PLATE/1000, THICK, float(b)] for o in range(OPT.n)] for b in (0, 1)], dtype=torch.float32, device=d)
@@ -128,6 +141,10 @@ class Prepare:
         if not self.line.exact: return group/(1+e)[:, None, None]
         slope = torch.gradient(group.log(), spacing=(W0.to(group.device).log(),), dim=2)[0]; return group/(1+e[:, None, None]*(1-slope))             # A0 is slower at low frequencies, so its bursts change less
 
+    def own_speeds(self, group, phase, line):
+        """Preparation 2: speeds of the plate of the healthy scan, from the calculated ones and the change that was estimated from the scan. Thickness and direction come on top in `echoes`."""
+        g = self.warmer(group, line['base_slower']); return g, phase*(g/group)
+
     def echoes(self, option, group, e, late, places=None, line=None):
         """Middle of the echo from every cell, in samples: [B, M, 2 or 4, cells]: S0-S0, A0-A0 (S0-A0, A0-S0)."""
         f = self.freq[option]; b = torch.arange(len(option), device=self.d)[:, None]; v = self.warmer(group, e)[b, :, f]; far = self.far[None] if places is None else self.ways(places); there, back = (far[b if places is not None else 0, k[option]] for k in (self.tx, self.rx)); s, a = v[..., :1], v[..., 1:]
@@ -142,7 +159,11 @@ class Prepare:
         places: PZT positions measured by hand on the new and the healthy plate, each [B, 8, 2] mm or None (sensors.read_places). thickness: measured difference in thickness (new minus healthy plate, mm) and its error, or None (unequal.py).
         -> (inputs, numbers of every scan: slower, late, with another plate also fade, strength, delay). left [B, M]: size of what is left after subtracting, against the recording itself."""
         b, m = option.shape; d = self.d; has = torch.ones(b, dtype=torch.bool, device=d) if has is None else has; f = self.freq[option]; ratio = group/phase; zero = torch.zeros(b, device=d); has = has & (base is not None and self.mode != 'none'); base = raw if base is None else base; good = (mask if trust is None else mask & trust) & has[:, None]
-        if given: line = dict(given)
+        if self.version > 1:
+            if start is not None or trust is not None: raise ValueError('preparation 2 takes no true or chosen values')
+            if given: line = dict(given); group, phase = self.own_speeds(group, phase, line)
+            else: alone = self.other.alone(torch.where(has[:, None, None], base, raw), option, mask, group); group, phase = self.own_speeds(group, phase, alone); line = self.other.estimate(raw, base, option, good, group, phase, None, places, alone=alone, **({} if thickness is None else dict(thickness=thickness)))
+        elif given: line = dict(given)
         elif self.other: line = self.other.estimate(raw, base, option, good, group, phase, None if start is None else start[0], places, **({} if thickness is None else dict(thickness=thickness)))
         else: line = dict(zip(('slower', 'late'), self.line.estimate(raw, base, f, good, ratio, start) if has.any() else (zero, zero)))
         e, late = line['slower'], line['late']; left = torch.zeros(b*m, device=d); row = (mask & has[:, None]).flatten().nonzero()[:, 0]; own = row//m; x = torch.zeros(b*m, 2, raw.shape[-1], device=d); table = self.table[f]
