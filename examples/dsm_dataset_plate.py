@@ -167,13 +167,14 @@ def reciprocity(res, f, dt, n):
 def git(*a): return subprocess.run(['git', *a], capture_output=True, text=True, cwd=dd.ROOT).stdout.strip()
 
 
-def make(bench, name, D, folder=None, save=True, rim_pzt=RIM_PZT, refused=None, extra=None):
+def make(bench, name, D, folder=None, save=True, rim_pzt=RIM_PZT, refused=None, extra=None, table_of=table):
     """One plate. Returns the log record; the file <name>.npz exists only if every check passed. rim_pzt: other values only for the label test (S1 is 39.75 mm from P1).
-    refused: folder for the signals of a refused plate, with labels and the failed check. extra: more labels for the file (split, kind)."""
+    refused: folder for the signals of a refused plate, with labels and the failed check. extra: more labels for the file (split, kind).
+    table_of: other tables than the stored sharp ones, (D, d) -> (T, nT); used by examples/dsm_rounded_plates.py only."""
     folder = Path(folder or OUT/'pilot'); folder.mkdir(parents=True, exist_ok=True); ck = pl.Clock(); t0 = time.time(); c0 = time.process_time(); D = [{k: float(q[k]) for k in ('x', 'y', 'diameter', 'depth')} for q in D]; D = [dict(q, diameter=number(q['diameter'])) for q in D]; rec = dict(plate=name, defects=D); info = {}
     try:
         check_plate(D, rim_pzt); P = {f'D{i+1}': q for i, q in enumerate(D)}; S = {}; fit = {}
-        for s, q in P.items(): T, n = table(q['diameter'], q['depth']); S[s] = dict(pos=np.array([q['x'], q['y']])/1e3, a=q['diameter']/2e3, T=T, nT=n)
+        for s, q in P.items(): T, n = table_of(q['diameter'], q['depth']); S[s] = dict(pos=np.array([q['x'], q['y']])/1e3, a=q['diameter']/2e3, T=T, nT=n)
         No = int(max(v['nT'].max() for v in S.values()))+1
         for s, q in P.items(): fit.update({(s, *k): v for k, v in bench.fits((q['x'], q['y']), ck, No).items()})
         for s, v in S.items():
@@ -207,6 +208,6 @@ def write(p, name, D, r, dt, m, new=None, extra=None):
     """Signals (56 pairs, 7 bursts, samples) float32 every 54th step (0.249 us; the bursts end at 455 kHz), with their labels."""
     pairs = [(c, x) for c in range(8) for x in ALL if x != ALL[c]]; y = np.stack([[r['signals'][(c, x, fc)][KEEP-1::KEEP] for fc in c5.BURSTS] for c, x in pairs]).astype(np.float32); n = y.shape[2]
     meta = dict(plate=name, defects=D, defect_kind='flat round recess, bottom face, sharp corner', units='mm', plate_mm=[500, 500, 3.175], method='L2f', nodes=NODES, drop=DROP, fmax_hz=FMAX, bounces=r['J'], checks=m, commit=st.commit(), signal='defect minus healthy voltage, burst drive, band filter h5b',
-                healthy_maps='thin maps, 1 in 4 nodes: failed the full 0.2 % test, accepted for centres on the 2.5 mm mesh grid only', accuracy='generation checks only: accuracy at this position was not tested against a direct simulation', **(extra or {}))
+                healthy_maps='thin maps, 1 in 4 nodes: failed the full 0.2 % test, accepted for centres on the 2.5 mm mesh grid only', accuracy='generation checks only: accuracy at this position was not tested against a direct simulation'); meta.update(extra or {})
     t = p.with_name(p.stem+'.tmp.npz'); np.savez(t, y=y, t=(np.arange(n)+1)*KEEP*dt, transmitter=np.array([ALL[c] for c, _ in pairs]), receiver=np.array([x for _, x in pairs]), burst_hz=np.array(c5.BURSTS), meta=json.dumps(meta, default=float), **(new or {})); os.replace(t, p)
     return dict(path=f'{p.parent.name}/{p.name}', bytes=p.stat().st_size, sha256=hashlib.sha256(p.read_bytes()).hexdigest())

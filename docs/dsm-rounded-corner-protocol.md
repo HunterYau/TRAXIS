@@ -1,0 +1,43 @@
+# Rounded inside corners: tables and test plates (plan, 2026-12-28)
+
+Written and committed before any result. Asked for by Hunter on 2026-12-28.
+
+## What
+- Scattering tables for 20 x 0.75, 30 x 1.5 and 40 x 2.0 mm holes with a **0.25 mm radius at the inside corner between wall and floor only**. The rim at the surface stays sharp; width and depth stay the same.
+- Meshes, not studied again: 20 x 0.75 global level 2; 30 x 1.5 `local_z750_750_w187.5` level 2; 40 x 2.0 global level 1 (`docs/dataset-step2-fillet-results.md`, `docs/dataset-step2-optimization-results.md`).
+- Then the test plates P02, P03, P04, P05 and P06 with these tables, and sharp against rounded.
+
+## The same as for the sharp tables
+807 frequencies of the 1,800 us grid; time step of the stored sharp table of the size (it only enters as the small time-step correction); clamp radii from the sharp mesh with the sharp rule; ring sources, fit radii, power normalization, mode order S0, A0, SH0, A1, SH1; order rule C1 (3 further orders below 1e-4 at 468.9 kHz). The solver is the one of the earlier rounded-corner study: PARDISO with iterative refinement, limit 1e-10; a solve that stays above it is accepted only with a backward error of at most 1e-13, and is printed as `FLAG`. The extra check column of that study is left out.
+
+## Checks and limits
+| Check | Limit |
+|---|---|
+| Orders 2 and 9 of all three stored **sharp** tables again, against the stored tables, largest difference / largest entry | 1e-5 (the earlier proof limit) |
+| Mode signs: displacement of S0, A0, SH0 at both surfaces after the sign rule (in-plane displacement at the top surface positive), rounded meshes against the modes used for the stored position data, all 807 frequencies | 1 % |
+| Entries between A0 and S0/SH0: difference to the sharp table less than half of that with A0 turned round, at every frequency | must hold |
+| Residual; C4 (two fit rings); C4 absolute; C7 (energy) | 1e-9; 1e-3; 1e-4; 1e-2 |
+| P05 again from the **sharp** tables with this code, plate and glue parts, against the stored files | 1e-5 |
+| Every plate: rounded tables used, their hash and the corner radius in the file, same holes, healthy signals, pairs, times and bursts, every one of the 392 signals differs from the sharp plate by more than 1e-4, glue parts add up to 1e-5 and belong to this plate | must hold |
+
+A failed check stops the run. No limit is changed afterwards without saying so.
+
+## Never mixed with sharp tables
+Own folder `outputs/rounded`, names such as `D30_d1.5_rho0.25_local_z750_750_w187.5_L2_g1800`. The rounded table is loaded only by `dsm_rounded.load`, which checks hash, radius, mesh and size. Walls, position data and healthy signals do not depend on the corner and are read, never built. New plates: `~/real_plate_rounded_corners`, file names with `rho0.25`, label "testing only, never for training".
+
+## Sharp against rounded (fixed now)
+Per plate, at 100, 150, 200, 250 and 300 kHz, for all 56 pairs and per receiver, 0-400 us:
+- total change: |rounded - sharp| / |sharp| (energy norm), in %;
+- strength: |rounded| / |sharp| - 1, in %;
+- timing: highest point of the cross-correlation within half a period, in periods; positive = rounded is later;
+- weak signals (below 10 % of the strongest pair of the same plate and frequency): the absolute difference in volts and in % of the strongest pair. Percentages of weak signals alone say little, so timing and strength summaries leave them out.
+
+## Sharing the computer
+`tools/rounded_run.py`, in its own tmux session: no graphics card; at most 12 threads (workers x library threads), only on the 16 slow cores (8-23), so the 8 fast cores stay free; nice 19; fewer workers if less than 12 GB of RAM would stay free; below 8 GB the running order is ended, its memory given back, and it waits; more than 200 MB written to swap during a step counts as too little RAM (the step is ended and repeated with fewer workers). A finished order is never lost.
+
+AI training (only looked at): its reports give the time per step only every few thousand steps. It loads 2 plate files per step, so its reading rate from `/proc` shows its step speed at any time. Before / after 10 minutes / every 30 minutes the rate is measured with my work running and with my work paused for 2 minutes. More than 10 % slower: half the threads, and again after 10 minutes. While no long training runs, there is nothing to compare; its first measurement is made with my work paused.
+
+## Order and time
+Sharp orders again, mode signs, P05 again, then order 8 of each mesh, timed and kept. Under 12 hours in all: go on without asking (20 x 0.75, 30 x 1.5, 40 x 2.0, plates). Otherwise stop and ask.
+
+Note: the first `git commit` of this plan failed (no git name set), and the runner started without it. One check number was printed before I stopped it (sharp 20 x 0.75, order 2 again: 1.2e-11). That result was deleted and is made again after this commit; the checks and limits above were not changed, only the swap rule was made stricter.
