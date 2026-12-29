@@ -1619,3 +1619,22 @@ Asked for by the user. Written before any result. Code: preparation 2 (`prepare.
 - The hint matters if it changes the corrected signals by more than 5% of the hole signal (median, 10 recordings) or the holes found by 2 points or more. The long training was not started, so nothing has to be started again.
 
 **Change of the plan (user, 2026-12-28, before any of these results):** the total limit is 26 GPU hours, the last raise. The long training gets at most 60,000 steps, fixed before it starts, and at least 30,000. It runs without hidden values, in the folder `TRAXIS-ai/varied_2`, and starts by itself if the short check (Later work 28) and the comparison above say yes. The test on the 105 plates shows four versions side by side: the old AI as it was, the old AI with the new correction and given speeds, the same with estimated speeds, and the new AI. Kept for the steps after the long training: 0.8 h for the test, 1.8 h for the adaptive AI, 0.5 h for last checks. The automatic tests now count in the GPU time (0.4 h added for the past, estimated from their logs).
+
+**Real recordings.** What is still needed is written down in `rehearsal/REAL_RECORDINGS.md`. Nothing of it is built.
+
+**Wave signs of the hole tables (user, 2026-12-28, before the long training).** Another session checks the signs of all 21 hole tables. The long training starts only when `~/SIGN_OK.txt` exists. If `~/SIGN_PROBLEM.txt` appears, every running step saves and stops, and nothing new starts until the user decides.
+
+**Result of the short check (2026-12-28, 23:09): no.** With 35 recordings the new mix found 96.2% of the holes with the medium differences (old mix 76.9%, +19.2 points, at least +10 needed) and 96.2% without differences (old mix 100%, -3.8 points, at most -3 allowed). So the long training does not start; the user decides.
+
+**A mistake in this check:** the plan above says 105 plates. Only 13 plates were tested (26 holes with two draws). The trial's own checking plates are 118, and 105 of them are the reserved checking plates, which stay closed here. This was not noticed before the start. One hole is 3.8 points, so 13 plates cannot measure a limit of 3 points; the +19.2 points also rest on 26 holes. The limit was not changed and the check was not repeated.
+
+**Faster steps.** The waves of a plate that were just calculated are used again, only for exactly the same thickness, direction and speed. Checked on 932 scans of training plates with exact arithmetic on the graphics card: worst difference 4.4e-7 of the signal (limit 1e-4), all arrival times equal. A step takes 0.37 instead of 0.40 s, about 7% less. Most of the time goes into estimating thickness, direction, speed and PZTs of both plates (0.20 s), which the old training did not do.
+
+**The same program run twice is not exactly equal** in ordinary mode, because the graphics card adds in a different order each time: 8.6% of the scans differ by more than 1e-4 of the signal, the worst by 11%. This was so before this change. The tests that compare two runs therefore use exact arithmetic; no limit was loosened.
+
+**No hidden values in training, on real training plates:** with every true value replaced by "not a number" after the recordings are made, all 932 scans are exactly the same.
+
+**Repairs during the night (no limit, rule or plate changed):**
+- `test_true_values_can_not_reach_the_correction` did not know the new input `alone`. It is allowed now, and the test also checks that `alone` is made from recordings only.
+- Three test files at once did not fit into the memory of the graphics card: two at a time now.
+- The tests of `test_honest.py` prepare their tables with exact arithmetic too. The check that such a test can see a leak changes the true values by 0.002 instead of erasing them, because erased values stop the old steps with an error of the graphics card.

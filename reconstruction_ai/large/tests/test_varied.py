@@ -41,6 +41,12 @@ class Values(unittest.TestCase):
 
 
 class Rules(unittest.TestCase):
+    def test_a_problem_with_the_signs_stops_everything(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d, unittest.mock.patch.object(R, 'SIGNS', Path(d)/'SIGN_PROBLEM.txt'), unittest.mock.patch.object(core.Guard, 'check', lambda g, force=False: 'fine'):
+            g = R.Guard.__new__(R.Guard); self.assertEqual(g.check(), 'fine'); self.assertEqual(g.check(force=True), 'fine'); R.SIGNS.write_text('x'); self.assertRaisesRegex(core.Stop, 'SIGN_PROBLEM', g.check)
+
     cell = staticmethod(lambda f, w=0.: {'35': dict(found=f, false_per_100=w)})
 
     def test_short(self):

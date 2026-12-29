@@ -32,7 +32,7 @@ class Numbers(unittest.TestCase):
     def test_off_unless_switched_on(self):
         s = core.load_settings(); self.assertFalse(unequal.on(s)); self.assertTrue(unequal.on(C.with_method(s, unequal.NAME))); self.assertFalse(unequal.on(s))
 
-    def test_true_values_can_not_reach_the_correction(self): self.assertEqual(list(inspect.signature(unequal.Unequal.estimate).parameters)[1:], ['raw', 'base', 'option', 'mask', 'group', 'phase', 'start', 'places', 'thickness'])
+    def test_true_values_can_not_reach_the_correction(self): self.assertEqual(list(inspect.signature(unequal.Unequal.estimate).parameters)[1:], ['raw', 'base', 'option', 'mask', 'group', 'phase', 'start', 'places', 'thickness', 'alone']); self.assertEqual(list(inspect.signature(unequal.Unequal.alone).parameters)[1:], ['base', 'option', 'mask', 'group'])          # alone: what the healthy recordings themselves say, see test_honest
 
 
 @unittest.skipUnless(torch.cuda.is_available(), 'needs the GPU')

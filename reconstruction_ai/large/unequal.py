@@ -66,7 +66,13 @@ class Shift:
         Z = torch.cat([Z, D], 1) if slopes else Z; return Z if which else Z.reshape(len(x), 56, *Z.shape[1:])
 
 
+def same(x, y):
+    """Exactly the same thickness, direction and speed: only then a result is used again, so nothing changes."""
+    return x.shape == y.shape and torch.equal(x, y)
+
+
 class Unequal(Calculated):
+    memo = (); kept = None
     starts = 2          # starting points of the fit; Batches uses 1 for training examples with many recordings (training.one_start_from)
 
     def __init__(self, settings, device):
@@ -92,9 +98,15 @@ class Unequal(Calculated):
 
     def curve(self, o, own, line): i = o-self.f[o]+torch.arange(5, device=self.d)[:, None]; return (self.strength[i]*line['strength'][own]).sum(2).T, (self.delay[i]*line['delay'][own]).sum(2).T
 
+    def waves(self, x, code):
+        """Shift for the paths code = scan*56+path. The last two results are remembered, because the fit asks for the same plate again at the end of one step and the start of the next."""
+        for y, c, Z in self.memo:
+            if same(x, y) and c.shape == code.shape and torch.equal(c, code): return Z
+        Z = self.shift_(x, True, (code//56, code % 56)); self.memo = [(x, code, Z), *self.memo[:1]]; return Z
+
     def plate(self, o, own, line, n, x=None):
         """The healthy recordings of the plate described by `line`, and their 8+3 changes. x [S, 3]: another thickness, direction, speed."""
-        x = torch.stack([line[k] for k in ('thickness', 'direction', 'slower')], 1) if x is None else x; code, back = torch.unique(own*56+self.pair[o], return_inverse=True); y = self.at(o, self.shift_(x, True, (code//56, code % 56)), (back,), *self.curve(o, own, line), n); k = self.changes(o, own, line['place'], line['glue']); t = torch.arange(y.shape[2], device=self.d)/y.shape[2]; y = y*torch.exp(line['fade'][own][:, None]*t)[:, None]; y[:, 0] += torch.einsum('rk,rkt->rt', k.to(y.dtype), y[:, 1:9]); return y
+        x = torch.stack([line[k] for k in ('thickness', 'direction', 'slower')], 1) if x is None else x; code, back = torch.unique(own*56+self.pair[o], return_inverse=True); y = self.at(o, self.waves(x, code), (back,), *self.curve(o, own, line), n); k = self.changes(o, own, line['place'], line['glue']); t = torch.arange(y.shape[2], device=self.d)/y.shape[2]; y = y*torch.exp(line['fade'][own][:, None]*t)[:, None]; y[:, 0] += torch.einsum('rk,rkt->rt', k.to(y.dtype), y[:, 1:9]); return y
 
     # ------------------------------------------------------------ first guess
     def tables(self):
@@ -127,6 +139,13 @@ class Unequal(Calculated):
         return out.to(self.d)
 
     # ------------------------------------------------------------ fitting
+    def fit(self, X, prior, y, sure, own, S, guess=None, rounds=6):
+        """As in sensors.py, with one multiplication per scan instead of one matrix per recording."""
+        K = X.shape[1]; X, y, sure, P = X.double(), y.double(), sure.double(), torch.diag_embed(prior.double()); g = torch.zeros(S, K, device=self.d, dtype=torch.float64) if guess is None else guess.double(); y = y-(X*g[own]).sum(1); w = 1/sure**2
+        count = torch.bincount(own, minlength=S); first = count.cumsum(0)-count; slot = torch.arange(len(own), device=self.d)-first[own]; far = torch.zeros(S, int(count.max()), K, dtype=torch.float64, device=self.d); far[own, slot] = X; there = far.transpose(1, 2)          # recordings of a scan lie together (own is sorted)
+        for _ in range(rounds): v = torch.zeros(far.shape[:2], dtype=torch.float64, device=self.d); v[own, slot] = w; b = torch.zeros_like(v); b[own, slot] = w*y; th = torch.linalg.solve(torch.bmm(there, far*v[..., None])+P, torch.bmm(there, b[..., None])[..., 0]); r = (y-(X*th[own]).sum(1))/sure; w = 1/sure**2/(1+(r/2.)**2)
+        return (th+g).float()
+
     def rough(self, Y, y, o, own, S, v, usual_s, usual_t, place, sure):
         """Strength and delay of every PZT from the first direct wave (as in sensors.py): finds the right period."""
         f = self.f[o]; w0 = self.w0[f]; c = self.c; tries, like, a, p, quiet = self.start_of_direct(Y, y, f, self.far[o], v[own, S0, f]); pair = own*64+self.tx[o]*8+self.rx[o]; J = torch.zeros(S*64, len(tries), device=self.d).index_add_(0, pair, like)[pair]-.5*(tries/c['usual_delay_us'])[None]**2*.1; i = J.argmax(1); t = tries[i]; z = a.gather(1, i[:, None])[:, 0]; P = p.gather(1, i[:, None])[:, 0].clamp_min(1e-30); period = 2*math.pi/w0*1e6; late = t-z.angle()/w0*1e6; X = torch.cat([self.delay[o], self.place[o]/(v[own, S0, f][:, None]*1e-3)], 1)
@@ -139,10 +158,11 @@ class Unequal(Calculated):
         c = self.c; f = self.f[o]; v = v[own]; mid = self.mid[f][:, None]; far = self.far[o][:, None]; r = torch.arange(len(o), device=self.d); x8 = self._times(FEW)-mid; s, a = (far/v[r, k, f][:, None]-mid for k in (S0, A0)); long = 2*mid*c['second_wave_periods']/5; edge = lambda t, lo, hi: ((t-lo)/3e-6+.5).clamp(0, 1)*((hi-t)/3e-6+.5).clamp(0, 1); W = torch.stack([edge(x8, s, torch.minimum(s+c['first_wave_us']*1e-6, a.clamp_min(s+15e-6))), edge(x8, a, a+long), edge(x8, a+long, a+1.)], 1); W[:, 1] *= 1-W[:, 0]
         P = (W*Y.abs().square()[:, None]).sum(2); there = P > 1e-12; P = P.clamp_min(1e-12); return W, P, there, c['noise']**2*Y.abs().square().mean(1)[:, None]*W.sum(2)/P
 
-    def steps(self, forward, th, mean, prior, Z, win, o, own, row, S, M, rounds, late):
-        """Gauss-Newton. forward(numbers) -> signal [R, 250] and its 13 changes. late [13]: which changes the waves after the direct ones may decide about. -> numbers, how badly they fit [S]"""
+    def steps(self, forward, th, mean, prior, Z, win, o, own, row, S, M, rounds, late, judge=True):
+        """Gauss-Newton. forward(numbers) -> signal [R, 250] and its 13 changes. late [13]: which changes the waves after the direct ones may decide about. judge False: nobody asks how badly they fit. -> numbers, how badly they fit [S]"""
         W, P, there, low = win; c, d = self.c, self.d; J = self.J3[o].double(); K = J.shape[2]
         for i in range(rounds+1):
+            if i == rounds and not judge: return th, None
             y, D = forward(th); left = Z-y; miss = (W*left.abs().square()[:, None]).sum(2)/P; m = torch.full((S*M, 3), torch.nan, device=d); m[row] = torch.where(there, miss, torch.nan); m = m.reshape(S, M, 3); usual = torch.stack([m[:, :, :2].flatten(1).nanmedian(1).values]*2+[m[:, :, 2].nanmedian(1).values], 1).nan_to_num(1.); cost = torch.zeros(S, device=d, dtype=torch.float64).index_add_(0, own, (there*(miss+low+1e-4).log()).sum(1).double())*c['evidence']/2+.5*(prior*(th-mean).square()).sum(1)
             if i == rounds: return th, cost
             usual = usual[own]+low+1e-4; u = there*c['evidence']/(usual*(1+miss/usual))/P; u[:, 2] *= c.get('late_evidence', 1.); G, b = 0., 0.
@@ -161,11 +181,15 @@ class Unequal(Calculated):
         f = self.f[o]; zero = dict(strength=torch.zeros(S, 62, device=self.d), delay=torch.zeros(S, 54, device=self.d), place=torch.zeros(S, 16, device=self.d), glue=torch.zeros(S, 16, device=self.d), fade=torch.zeros(S, device=self.d)); y = self.plate(o, own, zero, LONG, x)[:, 0]; q, some, n = picked; _, fade = self.whole(B[q, ::8]*some[:, None], y[q], f[q], some.reshape(S, n), S, n, torch.zeros(S, device=self.d)); y = y*torch.exp(fade[own][:, None]*torch.arange(T, device=self.d)/T)
         own_p = self.own; s, t = self.rough(B, y, o, own, S, v, own_p[:62].float(), own_p[62:116].float(), torch.zeros(S, 16, device=self.d), own_p[None, 116:132].float().expand(S, -1)); th = torch.zeros(S, 151, device=self.d, dtype=torch.float64); th[:, :62], th[:, 62:116] = s, t; th[:, 148:] = x.double()/torch.tensor(UNIT, device=self.d, dtype=torch.float64); Z = B[:, ::8]; mean = torch.zeros_like(th)
         def forward(th): y = self.plate(o, own, self.numbers(th, fade), FEW); return y[:, 0], torch.cat([torch.stack(self.moving(y[:, 0], f, None, 8*DT), 1), y[:, 1:9], y[:, 9:]*torch.tensor(UNIT, device=self.d)[None, :, None]], 1)
-        th, _ = self.steps(forward, th, mean, own_p[None].expand(S, -1), Z, self.windows(o, own, v, Z), o, own, row, S, M, self.c['rounds']+1, torch.ones(13, device=self.d)); return self.numbers(th, fade)
+        th, _ = self.steps(forward, th, mean, own_p[None].expand(S, -1), Z, self.windows(o, own, v, Z), o, own, row, S, M, self.c['rounds']+1, torch.ones(13, device=self.d), False); return self.numbers(th, fade)
+
+    def beside(self, B, old):
+        """Strength and phase of every measured recording against the calculated one, and what the calculation can't explain."""
+        c = ((old.conj()*B).sum(1)/old.abs().square().sum(1).clamp_min(1e-20))[:, None]; rest = B-c*old; self.unexplained = float(rest.norm()/B.norm()); return old, c, rest
 
     def as_tested(self, B, o, own, base, x, old=None):
         """Measured healthy envelopes B plus the calculated change to thickness and direction x [S, 2]; and the changes per PZT number, thickness and direction (10)."""
-        old = self.plate(o, own, base, LONG)[:, 0] if old is None else old; new = self.plate(o, own, base, LONG, torch.cat([x, base['slower'][:, None]], 1)); c = ((old.conj()*B).sum(1)/old.abs().square().sum(1).clamp_min(1e-20))[:, None]; rest = B-c*old; self.unexplained = float(rest.norm()/B.norm())
+        old, c, rest = self.beside(B, self.plate(o, own, base, LONG)[:, 0]) if old is None else old; new = self.plate(o, own, base, LONG, torch.cat([x, base['slower'][:, None]], 1))
         if self.c.get('carry_rest', 15): rest = rest*self.alike(new[:, 0], old, self.c.get('carry_rest', 15))
         return c*new[:, 0]+rest, c[:, None]*new[:, 1:11]
 
@@ -187,15 +211,21 @@ class Unequal(Calculated):
         R, H = raw.flatten(0, 1)[row], base.flatten(0, 1)[row]; scale = H.abs().amax(1, keepdim=True).clamp_min(1e-30); w0, mid, x, carry = carrier(f, T); Y, B = analytic(R/scale)*carry.conj(), analytic(H/scale)*carry.conj()
         keep = (~mask).long().argsort(dim=1, stable=True)[:, :self.top]; g = torch.arange(S, device=d)[:, None]; n = keep.shape[1]; where = torch.full((S*M,), -1, device=d); where[row] = torch.arange(len(row), device=d); k = where.reshape(S, M)[g, keep].flatten(); q = k.clamp_min(0); some = (k >= 0).float(); picked = q, some, n
         first = [self.guess(V[q, ::8], o[q], torch.arange(S, device=d).repeat_interleave(n), some, S) if V is not None else alone['guess'] for V in (B if alone is None else None, Y)]
-        b = self.describe(B, o, own, row, S, M, first[0], group, picked) if alone is None else {k: alone['base_'+k] for k in KEEP}; mine = torch.stack([b[k] for k in ('thickness', 'direction')], 1); jump = first[1][:, :2]-first[0][:, :2]; known = mean_t.float()*UNIT[0]; tries = [(mine+jump, first[1][:, 2]-first[0][:, 2]), (mine+torch.stack([known, 0*known], 1), None)]; best = None; Z = Y[:, ::8]; win = None; old = self.plate(o, own, b, LONG)[:, 0]
+        b = self.describe(B, o, own, row, S, M, first[0], group, picked) if alone is None else {k: alone['base_'+k] for k in KEEP}; mine = torch.stack([b[k] for k in ('thickness', 'direction')], 1); jump = first[1][:, :2]-first[0][:, :2]; known = mean_t.float()*UNIT[0]; tries = [(mine+jump, first[1][:, 2]-first[0][:, 2]), (mine+torch.stack([known, 0*known], 1), None)]; best = None; Z = Y[:, ::8]; win = None; old = self.beside(B, self.plate(o, own, b, LONG)[:, 0]); self.kept = None
         prior = torch.cat([self.own_s[None].expand(S, -1), self.own_t[None].expand(S, -1), sure, torch.ones(S, 16, device=d)], 1).double(); prior = torch.cat([prior, sure_t[:, None], torch.full((S, 1), 1/ua**2, device=d, dtype=torch.float64), torch.full((S, 1), 1/ue**2, device=d, dtype=torch.float64)], 1)
         many = mask.sum(1) >= self.one_start if self.one_start else torch.zeros(S, dtype=torch.bool, device=d)          # preparation 2: the second starting point only for scans with few recordings
-        for at, e in tries[:1 if bool(many.all()) else self.starts]:
-            near, _ = self.as_tested(B, o, own, b, at, old); e, fade = self.whole(Z[q]*some[:, None], near[q], f[q], some.reshape(S, n), S, n, e); v = group/(1+e)[:, None, None]; y = self.like_new(near, f, e[own], torch.zeros(len(row), 1, device=d), fade[own], x, w0, mid); s, t = self.rough(Y, y, o, own, S, v, self.prior_s, self.prior_t[:54], guess, sure); th = torch.zeros(S, 151, device=d, dtype=torch.float64); th[:, :62], th[:, 62:116] = s, t; th[:, 148], th[:, 149], th[:, 150] = (at[:, 0]-mine[:, 0])/UNIT[0], (at[:, 1]-mine[:, 1])/UNIT[1], e/UNIT[2]; mean = torch.zeros_like(th); mean[:, 116:132] = guess; mean[:, 148] = mean_t; mean[:, 150] = 0*e; win = win or self.windows(o, own, v, Z)
+        tries = tries[:1 if bool(many.all()) else self.starts]
+        for at, e in tries:
+            near, more = self.as_tested(B, o, own, b, at, old); last = [at, near, more]; e, fade = self.whole(Z[q]*some[:, None], near[q], f[q], some.reshape(S, n), S, n, e); v = group/(1+e)[:, None, None]; y = self.like_new(near, f, e[own], torch.zeros(len(row), 1, device=d), fade[own], x, w0, mid); s, t = self.rough(Y, y, o, own, S, v, self.prior_s, self.prior_t[:54], guess, sure); th = torch.zeros(S, 151, device=d, dtype=torch.float64); th[:, :62], th[:, 62:116] = s, t; th[:, 148], th[:, 149], th[:, 150] = (at[:, 0]-mine[:, 0])/UNIT[0], (at[:, 1]-mine[:, 1])/UNIT[1], e/UNIT[2]; mean = torch.zeros_like(th); mean[:, 116:132] = guess; mean[:, 148] = mean_t; mean[:, 150] = 0*e; win = win or self.windows(o, own, v, Z)
+            def known(x):
+                if not same(x, last[0]): last[:] = x, *self.as_tested(B, o, own, b, x, old)
+                return last[1:]
             def forward(th):
-                z = self.numbers(th, fade); A, C = self.as_tested(B, o, own, b, mine+torch.stack([z['thickness'], z['direction']], 1), old); y, moves = self.tested(A, C, o, own, z, group, phase, x, w0, mid, carry); return y[:, ::8], torch.cat([torch.stack(self.moving(y, f, None, DT), 1)[:, :, ::8], moves[:, :8], moves[:, 8:10]*torch.tensor(UNIT[:2], device=d)[None, :, None], moves[:, 10:]*UNIT[2]], 1)
-            th, cost = self.steps(forward, th, mean, prior, Z, win, o, own, row, S, M, c['rounds']+1, torch.tensor([0.]*10+[1.]*3, device=d)); new = dict(self.numbers(th, fade), cost=cost)
-            best = new if best is None else {k: torch.where(((cost < best['cost']) & ~many).reshape(-1, *[1]*(v.dim()-1)), new[k], v) for k, v in best.items()}
+                z = self.numbers(th, fade); A, C = known(mine+torch.stack([z['thickness'], z['direction']], 1)); y, moves = self.tested(A, C, o, own, z, group, phase, x, w0, mid, carry); return y[:, ::8], torch.cat([torch.stack(self.moving(y, f, None, DT), 1)[:, :, ::8], moves[:, :8], moves[:, 8:10]*torch.tensor(UNIT[:2], device=d)[None, :, None], moves[:, 10:]*UNIT[2]], 1)
+            th, cost = self.steps(forward, th, mean, prior, Z, win, o, own, row, S, M, c['rounds']+1, torch.tensor([0.]*10+[1.]*3, device=d), len(tries) > 1); new = dict(self.numbers(th, fade), cost=cost); done = known(mine+torch.stack([new['thickness'], new['direction']], 1)); first_one = best is None
+            if first_one: self.kept = [row, *done]
+            else: better = ((cost < best['cost']) & ~many)[own]; self.kept[1:] = [torch.where(better.reshape(-1, *[1]*(v.dim()-1)), v, w) for v, w in zip(done, self.kept[1:])]
+            best = new if best is None else {k: torch.where(((cost < best['cost']) & ~many).reshape(-1, *[1]*(v.dim()-1)), new[k], v) if len(tries) > 1 else v for k, v in best.items()}
         best.pop('cost'); return dict(best, late=best['delay'][:, 0]*1e-6, **{'base_'+k: v for k, v in b.items()})
 
     def alone(self, base, option, mask, group):
@@ -214,12 +244,16 @@ class Unequal(Calculated):
         y = analytic(y)*carry.conj(); e = line['slower'][own][:, None]; x8 = x[:, ::8]; u = ((x8/(1+e)+mid)/DT).clamp(0, T-1.001); i = u.long(); z = (u-i)[:, None]; i = i[:, None].expand(-1, C.shape[1], -1); V = C.gather(2, i)*(1-z)+C.gather(2, i+1)*z; one = torch.ones((), device=self.d); size = torch.polar((self.strength[o]*line['strength'][own]).sum(1).exp(), -w0[:, 0]*(self.delay[o]*line['delay'][own]).sum(1)*1e-6)
         V = V*(size[:, None]*torch.exp(line['fade'][own][:, None]*(x8+mid)/(T*DT))*torch.polar(one, -w0*e*x8/(1+e)))[:, None]; dy = torch.gradient(y, spacing=DT, dim=1)[0]; return y, torch.cat([V, (-(dy+1j*w0*y)*x)[:, None, ::8]], 1)
 
-    def __call__(self, raw, base, option, own, line, group, phase):
-        """Flat [R, T] volts -> the healthy recordings as the new plate and its PZTs would have recorded them."""
-        from .prepare import analytic, at_time, carrier
-        f = self.f[option]; w0, mid, x, carry = carrier(f, T); out = []
+    def __call__(self, raw, base, option, own, line, group, phase, at=None):
+        """at [R]: place of these recordings in the batch that was just estimated; its last waves are used again. Flat [R, T] volts -> the healthy recordings as the new plate and its PZTs would have recorded them."""
+        from .prepare import analytic, carrier
+        f = self.f[option]; w0, mid, x, carry = carrier(f, T); out = []; again = None
+        if at is not None and self.kept is not None: again = torch.searchsorted(self.kept[0], at).clamp(max=len(self.kept[0])-1); again = again if torch.equal(self.kept[0][again], at) else None
         for q in torch.arange(len(option), device=self.d).split(400):
-            o, i = option[q], own[q]; scale = base[q].abs().amax(1, keepdim=True).clamp_min(1e-30); B = analytic(base[q]/scale)*carry[q].conj(); b = {k: line['base_'+k] for k in KEEP}; to = torch.stack([b[k]+line[k] for k in ('thickness', 'direction')], 1); A, C = self.as_tested(B, o, i, b, to); y, _ = self.tested(A, C, o, i, line, group, phase, x[q], w0[q], mid[q], carry[q], False); _, ok = at_time(B, (x[q]/(1+line['slower'][i])[:, None]+mid[q])/DT); out.append(torch.where(ok, y*scale, raw[q]))
+            o, i = option[q], own[q]; scale = base[q].abs().amax(1, keepdim=True).clamp_min(1e-30)
+            if again is None: B = analytic(base[q]/scale)*carry[q].conj(); b = {k: line['base_'+k] for k in KEEP}; to = torch.stack([b[k]+line[k] for k in ('thickness', 'direction')], 1); A, C = self.as_tested(B, o, i, b, to)
+            else: A, C = (v[again[q]] for v in self.kept[1:])
+            y, _ = self.tested(A, C, o, i, line, group, phase, x[q], w0[q], mid[q], carry[q], False); u = (x[q]/(1+line['slower'][i])[:, None]+mid[q])/DT; ok = (u >= 0) & (u <= T-1); out.append(torch.where(ok, y*scale, raw[q]))
         return torch.cat(out)
 
     # ------------------------------------------------------------ what the AI is told

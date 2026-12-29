@@ -26,7 +26,7 @@ import time
 
 import numpy as np
 
-from .core import Guard, load_settings, now, places, read_json, save_json, seed_of
+from .core import Guard, Stop, load_settings, now, places, read_json, save_json, seed_of
 from .differences import own_numbers
 from .unequal import NAME
 from .varied import LEVELS, ROLES, fixed
@@ -116,6 +116,16 @@ def mix(frozen, s, new):
 
 
 # ---------------------------------------------------------------- one step after the other
+SIGNS = Path.home()/'SIGN_PROBLEM.txt'          # written by the session that checks the wave signs of the hole tables
+
+
+class Guard(Guard):
+    """Also stops, with everything saved, when the check of the hole tables finds a problem (user, 2026-12-28)."""
+    def check(self, *a, **k):
+        if SIGNS.exists(): raise Stop(f'{SIGNS.name} is there')
+        return super().check(*a, **k)
+
+
 class End(Exception): pass
 
 

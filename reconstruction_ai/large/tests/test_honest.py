@@ -1,8 +1,11 @@
 """Preparation 2: nothing hidden, and training takes the same steps as the tests.  python -B -m unittest reconstruction_ai.large.tests.test_honest"""
+import contextlib
 import copy
+import os
 import unittest
 import unittest.mock
 
+os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')          # lets the graphics card calculate exactly the same twice
 import numpy as np
 import torch
 
@@ -28,12 +31,20 @@ class Rules(unittest.TestCase):
         t = lambda s, f: dict(x={R.NONE: {'10': dict(percent_of_hole_signal=dict(median=s)), '35': dict(found_with=f, found_without=90.)}}); go = lambda *v: H.hint_matters(t(*v))['x']['matters']; self.assertFalse(go(5., 91.9)); self.assertTrue(go(5.1, 90.) and go(0., 92.) and go(0., 88.))
 
 
-def poison(x):
-    """Every true value of the two plates becomes "not a number"."""
+@contextlib.contextmanager
+def exact():
+    """The graphics card adds numbers in the same order every time. Without it the same program gives slightly different recordings twice, which hides what a comparison looks for."""
+    before = torch.are_deterministic_algorithms_enabled(), torch.is_deterministic_algorithms_warn_only_enabled(); torch.use_deterministic_algorithms(True, warn_only=True)
+    try: yield
+    finally: torch.use_deterministic_algorithms(before[0], warn_only=before[1])
+
+
+def poison(x, change=None):
+    """Every true value of the two plates becomes "not a number", or gets `change` added."""
     for k, v in x.items():
-        if isinstance(v, dict): poison(v)
-        elif isinstance(v, tuple): [q.fill_(float('nan')) for q in v if torch.is_tensor(q)]
-        elif torch.is_tensor(v) and v.is_floating_point() and k not in ('group', 'phase'): x[k] = torch.full_like(v, float('nan'))
+        if isinstance(v, dict): poison(v, change)
+        elif isinstance(v, tuple): [q.fill_(float('nan')) if change is None else q.add_(change) for q in v if torch.is_tensor(q) and q.is_floating_point()]
+        elif torch.is_tensor(v) and v.is_floating_point() and k not in ('group', 'phase'): x[k] = torch.full_like(v, float('nan')) if change is None else v+change
 
 
 @unittest.skipUnless(torch.cuda.is_available(), 'needs the GPU')
@@ -49,9 +60,10 @@ class Same(unittest.TestCase):
     def prep(self, s=None): return prepare.Prepare(self.link.prep.scale, s or self.two)
 
     def batches(self, s=None, n=6, erase=False):
-        s = s or self.two; prep = self.prep(s); B = examples.Batches(self.P, prep, s); rng = np.random.default_rng(5); gen = torch.Generator('cuda').manual_seed(5); keep = examples.Effects.record; out = []
-        def record(fx, H_, D, before, o, own, x, g): y = keep(fx, H_, D, before, o, own, x, g); poison(x); return y
-        with unittest.mock.patch.object(examples.Effects, 'record', record if erase else keep):
+        s = s or self.two; keep = examples.Effects.record; out = []
+        def record(fx, H_, D, before, o, own, x, g): y = keep(fx, H_, D, before, o, own, x, g); poison(x, None if erase is True else erase); return y
+        with exact(), unittest.mock.patch.object(examples.Effects, 'record', record if erase else keep):          # exact from the start: the tables of the preparation are made in here too
+            prep = self.prep(s); B = examples.Batches(self.P, prep, s); rng = np.random.default_rng(5); gen = torch.Generator('cuda').manual_seed(5)
             for _ in range(n): out.append((B(rng, gen)[0], B.last))
         return out, prep
 
@@ -74,14 +86,14 @@ class Same(unittest.TestCase):
     def test_true_values_can_be_erased_in_training(self):
         a, _ = self.batches(); b, _ = self.batches(erase=True)
         for (x, _), (y, _) in zip(a, b): [torch.testing.assert_close(x[k], y[k], rtol=1e-3, atol=1e-4) for k in ('signals', 'echo_samples')]
-        one = R.mix(self.link.settings, core.load_settings(), True); one['training'].update(batch=6, recordings_per_step=90); bad, _ = self.batches(one, 2, True); self.assertFalse(all(bool(torch.isfinite(v).all()) for x, _ in bad for v in (x['signals'], x['echo_samples'])))          # the old steps do need them: this test can see a leak
+        one = R.mix(self.link.settings, core.load_settings(), True); one['training'].update(batch=6, recordings_per_step=90); good, _ = self.batches(one, 2); bad, _ = self.batches(one, 2, .002); self.assertGreater(max(float((x['echo_samples']-y['echo_samples']).abs().max()) for (x, _), (y, _) in zip(good, bad)), .1)          # the old steps do use them (a change of 0.002 moves the arrival times): this test can see a leak
 
     def test_true_values_can_be_erased_in_tests_and_for_the_adaptive_ai(self):
         keep = examples.Effects.record
         def record(fx, H_, D, before, o, own, x, g): y = keep(fx, H_, D, before, o, own, x, g); poison(x); return y
         prep = self.prep(); link = copy.copy(self.link); link.settings, link.prep = self.two, prep; got = []
         for r in (keep, record):
-            with unittest.mock.patch.object(examples.Effects, 'record', r):
+            with exact(), unittest.mock.patch.object(examples.Effects, 'record', r):
                 rows = score.judge(self.link.models, prep, self.P, self.two, ('real life',), (3, 20), ('all',), 1); healthy = score.judge_healthy(self.link.models, prep, self.P, dict(self.two, healthy_scans=dict(checking=2)), 'checking', (3, 20)); b = adaptive.Bench(link, self.P, [0, 1], case='real life'); self.assertTrue(torch.equal(b.group[0], self.P.group[0]) and torch.equal(b.phase[1], self.P.phase[1])); s = adaptive.Scans(b, [0, 1]); [s.acquire([k, k+1]) for k in (3, 50, 120)]; got.append((rows, healthy, {k: v.clone() for k, v in s.maps().items()}, s.seen.clone()))
         (a, h, m, e), (b, i, n, f) = got; self.assertEqual([r['score'] for r in a], [r['score'] for r in b]); self.assertEqual(h, i); [torch.testing.assert_close(m[k], n[k]) for k in m]; torch.testing.assert_close(e, f)
 
@@ -95,6 +107,12 @@ class Same(unittest.TestCase):
     def test_the_number_of_starts_does_not_depend_on_the_other_scans(self):
         fx = examples.Effects(self.two, self.P.unit); raw, base, have, x, *_ = examples.fixed_scan(self.P, 1, fx, 'real life', 0); g, ph = self.P.group[:1], self.P.phase[:1]; o = have.nonzero()[:20, 0]; O = torch.stack([o, o]); M = torch.ones_like(O, dtype=torch.bool); M[1, 4:] = False; prep = self.prep(); both, _ = prep(raw[O], base[O], O, M, g.expand(2, -1, -1), ph.expand(2, -1, -1))
         for i, n in ((0, 20), (1, 4)): q = o[:n][None]; one, _ = prep(raw[q], base[q], q, torch.ones_like(q, dtype=torch.bool), g, ph); x, y = both['signals'][i, :n], one['signals'][0]; self.assertLess(float((x-y).norm()/y.norm()), 2e-3)
+
+    def test_results_used_again_change_nothing(self):
+        """The waves that are remembered to save time give exactly the numbers of the slow way."""
+        a, _ = self.batches(n=4); again = unequal.Unequal.__call__; slow = lambda fx, *v, at=None: again(fx, *v)
+        with unittest.mock.patch.object(unequal, 'same', lambda *v: False), unittest.mock.patch.object(unequal.Unequal, '__call__', slow): b, _ = self.batches(n=4)
+        for (x, _), (y, _) in zip(a, b): [torch.testing.assert_close(x[k], y[k], rtol=1e-4, atol=1e-5) for k in ('signals', 'echo_samples')]
 
     def test_an_old_training_is_not_continued(self):
         f = self.f; q = H.nothing_hidden(R.mix(self.link.settings, core.load_settings(), False)); q['training'].update(steps=4, batch=4, recordings_per_step=40); one = H.nothing_hidden(q, 1); fit.train(f/'ai', one, 'mixed', f/'versions', Free(), ([0, 1, 2, 3], [8]), 2, results=f); self.assertTrue((f/'versions/mixed.live.pt').exists())
