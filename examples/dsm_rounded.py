@@ -155,6 +155,7 @@ def finish(D, d):
     """Existing checks (C1, residual, finite entries, C4, C7, C8), then the file in the form of the plate tables, with its origin inside."""
     from examples import dataset_step2_fdtables as ft, dataset_step2_tables_queue as tq, dsm_assemble as da, dsm_holdout4_cmp as hc
     s = Rounded(D, d)
+    if (p := TABLES/f'{name(D, d)}.npz').exists() and 'noise_fix' in json.loads(str(np.load(p)['meta'])): raise SystemExit('this table has the accepted noise fix; it is not written again')
     if s.next() is not None: raise SystemExit('orders missing')
     st = s.state; N = range(st['last']+1); Z = {n: dict(np.load(s.dir/f'n{n}.npz')) for n in N}; T1, T2 = ({n: Z[n][k] for n in N} for k in ('T1', 'T2')); bad = []; c7 = c8 = 0.; fm = tq.freq_max(T1, N)
     for n in N:
@@ -190,15 +191,33 @@ def only_the_exception(D, d, c4):
     return bool(x) and c4['nonfinite_judged'] == 0 and c4['over_limit'] == len(h) == x['values'] and all(q['order'] == x['order'] and (q['i'], q['j']) == (0, 1) and q['err'] <= x['largest'] for q in h) and sorted(round(q['f_hz']/1e3, 2) for q in h) == x['kHz']
 
 
+NOISE = {(40, 2.): dict(floor=1e-9, original_sha256='c1b997b5aba8770e660dc4abe2fa3a1b320fecbce5799cfb9606afff62abd7b4', what='values below one billionth (1e-9) of the largest value at the same frequency set to zero, in this table only',
+    why='rounding noise in values that should be almost zero (S0 at high orders, mainly order 15); the plate calculation amplifies it at 100 kHz, and P05 was refused for 0.69 % of the signal before the first possible arrival (limit 0.5 %)',
+    effect='signal before the first arrival: P05 0.69 % -> 0.19 %, P04 0.29 % -> 0.16 %; change of the final signals at 100 kHz: P05 typically 0.7 %, at most 2.0 %, P04 typically 0.2 %, at most 0.6 %; from 150 kHz up at most 0.07 %',
+    accepted='Accepted by Hunter on 2026-12-29 AFTER seeing the result. All checks and limits are unchanged.', original_kept_in='/mnt/nvme/hunter/real_plate_rounded_corners_before_noise_fix')}
+
+
+def denoise(D, d):
+    """The noise fix accepted by Hunter: reads the kept original, never the table in use, and writes the table in use."""
+    x = NOISE[(D, d)]; f = f'{name(D, d)}.npz'; q = Path(x['original_kept_in'])/'tables'/f; p = TABLES/f
+    if sha(q) != x['original_sha256']: raise SystemExit('the kept original is not the table that was judged')
+    from examples import dsm_holdout4_cmp as hc
+    z = np.load(q); T = z['T'].copy(); m = json.loads(str(z['meta'])); r = json.loads(q.with_suffix('.json').read_text()); g = np.abs(T).reshape(len(T), -1).max(1); c = (np.abs(T) < x['floor']*g[:, None, None, None]) & (T != 0); T[c] = 0; nT = np.array([hc.n_table(v) for v in T]); S = sharp(D, d)[0]
+    X = np.array([[0, 1, 0], [1, 0, 1], [0, 1, 0]], bool); a, b = (np.abs(T[:, :, X]-v*S[:, :, X]).reshape(len(S), -1).max(1) for v in (1, -1)); k = dict(same_orders_used=bool((nT == z['nT']).all()), sign_of_A0=bool((a < .5*b).all()), all_other_values_identical=bool((T[~c] == z['T'][~c]).all()), largest_value_removed_over_largest=float((np.abs(z['T'])*c/g[:, None, None, None]).max()))
+    if not (k['same_orders_used'] and k['sign_of_A0'] and k['all_other_values_identical'] and k['largest_value_removed_over_largest'] < x['floor']): raise SystemExit(f'noise fix refused: {k}')
+    n = dict(x, values_set_to_zero=int(c.sum()), values_not_zero_before=int((z['T'] != 0).sum()), checks=k); m['noise_fix'] = n; t = p.with_name(p.stem+'.tmp.npz'); np.savez(t, T=T, nT=nT, meta=json.dumps(m)); os.replace(t, p); r.update(noise_fix=n, sha256=sha(p)); dump(p.with_suffix('.json'), r); dump(RES/f'table_{name(D, d)}.json', r); print(json.dumps(n, indent=1)); return True
+
+
 def load(D, d):
     """The finished rounded table of this size: (T, nT, info). Refuses everything that is not marked as rounded with this radius, mesh and size."""
     D, d = size(D, d); p = TABLES/f'{name(D, d)}.npz'; i = json.loads((TABLES/f'{name(D, d)}.json').read_text()); h = sha(p); z = np.load(p); m = json.loads(str(z['meta']))
     if h != i['sha256'] or not i['passed'] or m['kind'] != 'rounded' or m['corner_radius_mm'] != RHO_MM or (m['diameter_mm'], m['depth_mm']) != (D, d) or tuple(m['mesh']) != LEVEL[(D, d)]: raise ValueError(f'{p}: not the checked rounded table')
-    return z['T'], z['nT'], dict(diameter=D, depth=d, corner_radius_mm=RHO_MM, mesh=mesh_name(D, d), file=p.name, sha256=h, **(dict(accepted_exception=m['accepted_exception']) if 'accepted_exception' in m else {}))
+    return z['T'], z['nT'], dict(diameter=D, depth=d, corner_radius_mm=RHO_MM, mesh=mesh_name(D, d), file=p.name, sha256=h, **{k: m[k] for k in ('accepted_exception', 'noise_fix') if k in m})
 
 
 if __name__ == '__main__':
     c, *a = sys.argv[1:]; os.chdir(ROOT)
+    if c == 'denoise': sys.exit(0 if denoise(*size(*a[:2])) else 1)
     if c == 'repeat': D, d = size(*a[:2]); sys.exit(0 if repeat(D, d, int(a[2]), int(a[3])) else 1)
     if c == 'modes': sys.exit(0 if modes(*([size(*a)] if a else [])) else 1)
     if c == 'order': D, d = size(*a[:2]); sys.exit(order(D, d, int(a[2]), int(a[3]), int(a[4]) if len(a) > 4 else None))
