@@ -8,6 +8,8 @@
 Same as the sharp tables: grid (807 bins, 1800 us), time step, clamp radii, sources, fit radii, mode split, order rule C1. Different: mesh and corner.
 The files are never in a folder or under a name of a sharp table: <size>_rho0.25_<mesh>_g1800.
 """
+import ctypes
+import gc
 import hashlib
 import json
 import os
@@ -95,10 +97,12 @@ class Rounded:
 
     def run_order(self, n, W, T):
         from traxis import axisym_fd as fd
-        tick = time.time(); rc = self.clamp(n); fd._MESH[self.spec] = self.mesh; self.mesh.assemble(False); self.mesh.assemble(True)          # built once, inherited by the worker processes
+        tick = time.time(); rc = self.clamp(n); fd._MESH[self.spec] = self.mesh; fd._SYS.clear()
+        for w in (False, True): fd._SYS[(self.spec, n, w, rc)] = self.mesh.system(n, defect=w, clamp_r=rc); self.mesh._cache.clear(); gc.collect()          # both matrices built once, shared by the worker processes; the rest is given back
+        ctypes.CDLL('libc.so.6').malloc_trim(0)
         pool = fd.Pool(W, 'pardiso', T); om = 2*np.pi*self.freqs; X = {}; M = []
         for which, (x, m) in zip(('healthy', 'defect'), pool.map_jobs([(self.spec, n, w == 'defect', rc, self.dt, om, self.F, self.gather) for w in ('healthy', 'defect')])): X[which] = x; M += m
-        pool.close(); t = time.time(); r = self.ft.FDShape.split_fd(self, n, X, self.dt); s = time.time(); fd.atomic_savez(self.dir/f'n{n}.npz', **r, clamp_r=rc, dt=self.dt)
+        pool.close(); fd._SYS.clear(); t = time.time(); r = self.ft.FDShape.split_fd(self, n, X, self.dt); s = time.time(); fd.atomic_savez(self.dir/f'n{n}.npz', **r, clamp_r=rc, dt=self.dt)
         self.state['orders'][str(n)] = dict(clamp_r_m=rc, wall_s=s-tick, split_s=s-t, cpu_s=sum(m['cpu_s'] for m in M), max_residual=max(m['residual'] for m in M), fallbacks=sum(m['pardiso_mtype13']+m['superlu_fallback'] for m in M), worker_rss_gb=max(m['rss'] for m in M)/2**30, workers=W, threads=T, finished=time.strftime('%Y-%m-%d %H:%M:%S')); dump(self.dir/'state.json', self.state)
         o = self.state['orders'][str(n)]; print(f'{time.strftime("%H:%M:%S")} {name(self.D, self.d)} n={n}: {o["wall_s"]:.0f} s wall, {o["cpu_s"]:.0f} CPU-s, {W} x {T}, residual {o["max_residual"]:.1e}, worker {o["worker_rss_gb"]:.2f} GB, clamp {rc*1e3:.2f} mm, fit misfit {np.nanmax(r["res_h"][:, 0]):.1e}', flush=True)
 

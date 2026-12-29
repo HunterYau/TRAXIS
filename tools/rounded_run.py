@@ -22,8 +22,8 @@ from pathlib import Path
 import psutil
 
 ROOT = Path(__file__).resolve().parents[1]; WORK = ROOT/'outputs/rounded'; H = Path('/mnt/nvme/hunter'); PY = H/'venv-tables/bin/python'; PLATE_PY = H/'TRAXIS-extra/dataset510/venv/bin/python'
-THREADS, CORES, LEAVE = 12, range(8, 24), 6; KEEP, LOW = 12., 8.; SLOWER = 1.10; EVERY, SECOND, WINDOW = 1800, 600, 90; HOURS = 12.; TIMED = 8
-SIZES = (('20', '0.75'), ('30', '1.5'), ('40', '2')); GB = 1.6; MAIN_GB = 4.; REPEAT = [(D, d, n) for D, d in SIZES for n in (2, 9)]
+THREADS, CORES, LEAVE = 12, range(8, 24), 6; KEEP, LOW = 12., 8.; SLOWER = 1.10; EVERY, SECOND, WINDOW, LONG, ALONE = 1800, 600, 120, 660, 240; HOURS = 12.; TIMED = 8
+SIZES = (('20', '0.75'), ('30', '1.5'), ('40', '2')); GB = 1.5; MAIN_GB = 1.; BUILD_GB = 5.; REPEAT = [(D, d, n) for D, d in SIZES for n in (2, 9)]
 AI = 'reconstruction_ai.large.retrain'
 lock = threading.RLock(); child = None; paused = False; state = {}
 
@@ -66,7 +66,7 @@ def gpu():
 def speed(seconds=WINDOW):
     """Seconds per step and graphics card load (%). The training checks its own limits every 10 steps; that is always the same 3 short reads (about 1.65 kB together), seen from outside in /proc.
     Seconds per step = median time between two checks / 10. None if fewer than 8 were seen (it is testing or changing step)."""
-    at, g = [], []; q = {p.pid: calls(p.pid) for p in ai()}; end = time.time()+seconds; look = 0.
+    at, g, own = [], [], []; q = {p.pid: calls(p.pid) for p in ai()}; end = time.time()+seconds; look = 0.
     while time.time() < end:
         time.sleep(.01); t = time.time()
         for p in list(q):
@@ -75,8 +75,20 @@ def speed(seconds=WINDOW):
             if n != q[p]:
                 if n[1]-q[p][1] == 3 and 1200 < n[0]-q[p][0] < 2200: at.append(t)
                 q[p] = n
-        if t > look: g.append(gpu()); look = t+5
-    d = [y-x for x, y in zip(at, at[1:])]; return dict(s_per_step=round(statistics.median(d)/10, 4) if len(d) >= 8 else None, checks_seen=len(d), spread=round(statistics.pstdev(d)/10, 4) if d else None, gpu=round(statistics.fmean(g), 1))
+        if t > look: g.append(gpu()); own.append(solving()); look = t+5
+    d = [y-x for x, y in zip(at, at[1:])]; return dict(s_per_step=round(statistics.median(d)/10, 4) if len(d) >= 8 else None, checks_seen=len(d), spread=round(statistics.pstdev(d)/10, 4) if d else None, gpu=round(statistics.fmean(g), 1), own_work_share=round(statistics.fmean(own), 2))
+
+
+def solving():
+    """My step is running (not paused) with its worker processes."""
+    try: return bool(child and child.poll() is None and not paused and psutil.Process(child.pid).children())
+    except psutil.Error: return False
+
+
+def training():
+    """Which training is going on, from the AI's own state file."""
+    try: return next((l.split()[2].rstrip(':') for l in reversed((H/'TRAXIS-ai/logs/varied/state.txt').read_text().splitlines()) if 'training starts' in l), '')
+    except OSError: return ''
 
 
 def reported():
@@ -98,31 +110,47 @@ def pause(on):
             except ProcessLookupError: pass
 
 
-def compare_speed(first=False):
-    """The AI's speed with the own work running and with it paused."""
-    w = None if first else speed(); pause(True)
-    try: time.sleep(5); a = speed()
-    finally: pause(False)
-    if first: r = dict(time=now(), kind='alone, before', alone=a, reported=reported())
-    else:
-        key = 's_per_step' if a['s_per_step'] and w['s_per_step'] else 'gpu'; s = w[key]/a[key] if key == 's_per_step' else a[key]/w[key] if w[key] > 0 else float('nan'); r = dict(time=now(), kind='with and without own work', own=w, alone=a, measured_by=key, time_per_step_ratio=s, threads=state['threads'], reported=reported())
+def note(r):
     with open(WORK/'ai_speed.jsonl', 'a') as f: f.write(json.dumps(r)+'\n')
     say('AI speed: '+json.dumps(r)); return r
 
 
+def alone(seconds):
+    """The AI's speed with my work paused."""
+    pause(True)
+    try: time.sleep(5); return speed(seconds)
+    finally: pause(False)
+
+
+def compare_speed(long=False):
+    """The AI's time per step with my work running, against my work paused just afterwards, and against before my start if it is still the same training. The larger ratio counts."""
+    n = training(); w = speed(LONG if long else WINDOW); a = alone(ALONE if long else WINDOW); b = state.get('before') or {}; same = b.get('training') == n == training(); key = 's_per_step' if a['s_per_step'] and w['s_per_step'] else 'gpu'
+    q = {'against my work paused': w[key]/a[key] if key == 's_per_step' else a[key]/max(w[key], .1)}
+    if key == 's_per_step' and same: q['against before my start'] = w[key]/b['s_per_step']
+    clear = n == training() and w['own_work_share'] >= .7 and all(.5 < v < 3 for v in q.values()) and key == 's_per_step'
+    return note(dict(time=now(), kind='long, before the full run' if long else 'regular', training=n, with_my_work=w, paused=a, before_my_start=b if same else None, measured_by=key, time_per_step_ratio={k: round(v, 3) for k, v in q.items()}, worst=round(max(q.values()), 3), clear=clear, threads=state['threads'], reported=reported()))
+
+
 def monitor():
-    due = 0.; known = None; tries = 0
+    due = 0.; known = False; tries = 0
     while True:
         try:
-            time.sleep(10); p = ai(); busy = bool(p) and bool(child) and child.poll() is None
-            if not p: known = None; continue
-            k = min(q.pid for q in p)
-            if known is None and gpu() > 20: compare_speed(first=True); known = k; due = time.time()+SECOND; continue
-            if known is None or time.time() < due or not busy: continue
-            r = compare_speed(); s = r['time_per_step_ratio']
-            if not (.5 < s < 3) and tries < 3: tries += 1; due = time.time()+180; say('AI speed not clear (it was checking or changing step); again in 3 minutes'); continue
+            time.sleep(5)
+            if not ai(): known = False; continue
+            if not known:
+                if gpu() > 20:
+                    if 'before' not in state:
+                        a = alone(WINDOW)
+                        if a['s_per_step']: state['before'] = dict(a, training=training(), time=now()); save(); note(dict(kind='before', **state['before']))
+                    known = True; due = 0. if 'gate' not in state else time.time()+SECOND
+                continue
+            if time.time() < due or not solving(): continue
+            long = 'gate' not in state; r = compare_speed(long)
+            if not r['clear'] and tries < 3: tries += 1; due = time.time()+(5 if long else 180); say('not a clear comparison (the AI was testing or changed its step, or my work was not solving): again'); continue
             tries = 0; due = time.time()+EVERY
-            if s > SLOWER and state['threads'] > 1: state['threads'] = max(1, state['threads']//2); save(); say(f'the AI is {100*(s-1):.0f} % slower with my work: only {state["threads"]} threads from now on'); end('fewer threads'); due = time.time()+SECOND
+            if r['worst'] > SLOWER and state['threads'] > 1:
+                state['threads'] = max(1, state['threads']//2); save(); say(f'the AI is {100*(r["worst"]-1):.0f} % slower: only {state["threads"]} threads from now on, and checked again'); end('fewer threads'); due = time.time()+(5 if long else SECOND)
+            elif long and r['clear']: state['gate'] = dict(time=now(), worst=r['worst'], threads=state['threads']); save()
         except psutil.Error: pass
         except Exception as e: say(f'watch: {type(e).__name__}: {e}'); time.sleep(60)
 
@@ -146,7 +174,7 @@ def others():
 def layout(gb):
     """Workers and threads per worker for now."""
     cap = max(1, min(state['threads'], int(psutil.cpu_count()-LEAVE-others()))); w = int((free()-KEEP-MAIN_GB)//gb); w = min(cap, w)
-    if w < 1: return 0, 0
+    if w < 1 or free()-KEEP < BUILD_GB: return 0, 0
     w = w//2*2 if w > 1 else 1; return w, max(1, cap//w)
 
 
@@ -165,17 +193,27 @@ def need(D):
     return state.get('gb', {}).get(D, GB)
 
 
+def private():
+    """Largest own share of memory (GB) of my worker processes; shared memory is divided among them."""
+    m = 0.
+    try:
+        for p in psutil.Process(child.pid).children(): m = max(m, next(int(l.split()[1]) for l in open(f'/proc/{p.pid}/smaps_rollup') if l.startswith('Pss:'))/2**20)
+    except (psutil.Error, OSError, StopIteration): pass
+    return m
+
+
 def run(make, gb=1.5, py=PY, size=None):
     """One step in its own process group, repeated if it had to be ended. make(workers, threads) -> arguments, or a list of (python, arguments) that run side by side with one thread each. Returns the exit code."""
     global child
     fails = 0
     while True:
         w, t = wait_for(gb); a = make(w, t); many = isinstance(a, list); C = [[str(x) for x in (q, '-u', '-W', 'ignore', '-m', *b)] for q, b in (a if many else [(py, a)])]; a = [' '.join(c[5:]) for c in C] if many else C[0][5:]; e = dict(os.environ, CUDA_VISIBLE_DEVICES='', OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1', MKL_NUM_THREADS='1', MKL_DYNAMIC='FALSE', TMPDIR=str(H/'tmp'), PYTHONDONTWRITEBYTECODE='1', MALLOC_MMAP_THRESHOLD_='1000000', MALLOC_TRIM_THRESHOLD_='1000000', TRAXIS_DATA=str(H/'dataset-1700'), PYPARDISO_MKL_RT=str(H/'venv-tables/lib/libmkl_rt.so.3'))
-        ended = None; low = collections.deque(maxlen=3); s0 = swapped(); lowest = free(); f0 = lowest; t0 = time.time()
+        ended = None; big = 0.; look = time.time()+20; low = collections.deque(maxlen=3); s0 = swapped(); lowest = free(); f0 = lowest; t0 = time.time()
         with lock: child = subprocess.Popen(['bash', '-c', ' & '.join(map(shlex.join, C))+' & r=0; for j in $(jobs -p); do wait $j || r=1; done; exit $r'] if many else C[0], cwd=ROOT, env=e, start_new_session=True, stdin=subprocess.DEVNULL)
         if paused: pause(True)
         while child.poll() is None:
             time.sleep(1); f = free(); lowest = min(lowest, f); low.append(f)
+            if time.time() > look: big = max(big, private()); look = time.time()+10
             if (WORK/'STOP').exists(): end('STOP file'); child.wait(); say('ended by hand'); sys.exit(4)
             if f < LOW: ended = f'{f:.1f} GB of RAM free, below {LOW:g}'
             elif len(low) == 3 and max(low) < KEEP: ended = f'{f:.1f} GB of RAM free, below {KEEP:g}'
@@ -187,7 +225,7 @@ def run(make, gb=1.5, py=PY, size=None):
             while free() < KEEP+2: time.sleep(20)
             continue
         if c == -signal.SIGKILL: time.sleep(5); continue          # ended by the watch for fewer threads
-        if c == 0 and size: state.setdefault('gb', {})[size] = round(min(3., max(.4, 1.15*(f0-lowest-MAIN_GB)/w)), 2); save()
+        if c == 0 and size and big: state.setdefault('gb', {})[size] = round(max(.4, 1.15*big), 2); save()
         if c in (0, 3): say(f'done ({time.time()-t0:.0f} s, lowest free RAM {lowest:.1f} GB, used about {f0-lowest:.1f} GB): {" ".join(a)}'); return c
         fails += 1; say(f'exit code {c}: {" ".join(a)}')
         if fails == 2 or many or a[1] != 'order': say('STOPPED: a step failed'); sys.exit(1)
@@ -203,8 +241,8 @@ def times():
     for D, d in SIZES:
         s = next((json.loads(p.read_text()) for p in (WORK/'orders').glob(f'D{D}_d{d}_rho*/state.json')), None)
         if not s or not s['orders']: continue
-        o = s['orders']; m = statistics.fmean(v['wall_s'] for v in o.values()); n = {'20': 21, '30': 28, '40': 35}[D]; left = 0 if 'N' in s else max(0, n-len(o)); out[D] = dict(seconds_per_order=round(m), orders=n, left=left, hours_left=round(left*(m+8)/3600, 2), hours_all=round(n*(m+8)/3600, 2))
-    out['checks, plates, glue parts, comparison'] = dict(hours_left=.25, hours_all=.25); return out
+        o = s['orders']; m = statistics.fmean(v['wall_s'] for v in o.values()); n = {'20': 21, '30': 28, '40': 35}[D]; left = 0 if 'N' in s else max(0, n-len(o)); out[D] = dict(seconds_per_order=round(m), orders=n, left=left, hours_left=round(left*(m+8)/3600, 2), hours_all=round(n*(m+8)/3600, 2), hours_all_with_12_threads=round(n*statistics.fmean(v['wall_s']*v['workers']*v['threads']/THREADS for v in o.values())/3600, 2))
+    out['checks, plates, glue parts, comparison'] = dict(hours_left=.25, hours_all=.25, hours_all_with_12_threads=.25); return out
 
 
 def once(name, make, **k):
@@ -216,12 +254,16 @@ def first():
     for D, d, n in REPEAT: once(f'sharp {D} x {d} order {n} again', lambda w, t, D=D, d=d, n=n: (R, 'repeat', D, d, n, w), gb=.8)
     once('mode signs of the three meshes', lambda w, t: (R, 'modes'), gb=1.); once('P05 again from the sharp tables', lambda w, t: (P, 'same'), gb=1., py=PLATE_PY)
     for D, d in SIZES: once(f'timed order {D} x {d}', lambda w, t, D=D, d=d: (R, 'order', D, d, w, t, TIMED), gb=need(D), size=D)
-    T = times(); state['estimate'] = T; h = sum(v['hours_left'] for v in T.values()); state['estimate_hours'] = h; save(); say('estimate: '+json.dumps(T)); say(f'about {h:.1f} hours in all: {"under" if h < HOURS else "NOT under"} {HOURS:g}')
+    T = times(); state['estimate'] = T; h = sum(v['hours_left'] for v in T.values()); h12 = sum(v['hours_all_with_12_threads'] for v in T.values()); state['estimate_hours'] = h12; save(); say('estimate: '+json.dumps(T)); say(f'about {h:.1f} hours left with the threads used now; {h12:.1f} hours in all with 12 threads: {"under" if h12 < HOURS else "NOT under"} {HOURS:g} (longer because the AI goes first is allowed)')
 
 
 def everything():
     first()
     if state['estimate_hours'] >= HOURS and not (WORK/'GO').exists(): say('over 12 hours: Hunter must decide (go on: touch outputs/rounded/GO and start again)'); sys.exit(5)
+    for _ in range(3):                                            # the long comparison needs my work running: up to 3 more orders, which are kept
+        if not ai() or 'gate' in state: break
+        D, d = SIZES[0]; say('the long comparison with the AI is not finished: one more order for it'); run(lambda w, t: (R, 'order', D, d, w, t), gb=need(D), size=D)
+    if ai() and 'gate' not in state: state['threads'] = min(state['threads'], THREADS//2); save(); say(f'no clear long comparison with the AI yet: {state["threads"]} threads until there is one')
     for D, d in SIZES:
         if f'table {D} x {d}' in state['done']: continue
         while run(lambda w, t: (R, 'order', D, d, w, t), gb=need(D), size=D) != 3: say('left: '+json.dumps({k: v['hours_left'] for k, v in times().items()}))

@@ -1,0 +1,69 @@
+{
+ "position_data_rule_top_surface_positive": true,
+ "meshes": {
+  "D20_d0.75_rho0.25_global_L2_g1800": {
+   "largest_difference": {
+    "S0": 3.426895519445574e-05,
+    "A0": 0.0002411170470559881,
+    "SH0": 1.4721280576491287e-05
+   },
+   "at_khz": {
+    "S0": 468.88888888888886,
+    "A0": 468.88888888888886,
+    "SH0": 468.88888888888886
+   },
+   "frequencies_with_a_flipped_raw_sign": {
+    "S0": 0,
+    "A0": 373,
+    "SH0": 0
+   },
+   "factors_are_plus_or_minus_one": 6.075140390748857e-13,
+   "smallest_top_displacement": 0.7211118476613967,
+   "limit": 0.01,
+   "passed": true
+  },
+  "D30_d1.5_rho0.25_local_z750_750_w187.5_L2_g1800": {
+   "largest_difference": {
+    "S0": 0.00011710557726039874,
+    "A0": 0.0002283098689424496,
+    "SH0": 4.808771399466043e-05
+   },
+   "at_khz": {
+    "S0": 468.88888888888886,
+    "A0": 468.88888888888886,
+    "SH0": 468.88888888888886
+   },
+   "frequencies_with_a_flipped_raw_sign": {
+    "S0": 0,
+    "A0": 807,
+    "SH0": 0
+   },
+   "factors_are_plus_or_minus_one": 6.037392807911601e-13,
+   "smallest_top_displacement": 0.7218336233479623,
+   "limit": 0.01,
+   "passed": true
+  },
+  "D40_d2_rho0.25_global_L1_g1800": {
+   "largest_difference": {
+    "S0": 8.42308901767778e-05,
+    "A0": 0.00023292013669158282,
+    "SH0": 3.482951941183132e-05
+   },
+   "at_khz": {
+    "S0": 468.88888888888886,
+    "A0": 468.88888888888886,
+    "SH0": 468.88888888888886
+   },
+   "frequencies_with_a_flipped_raw_sign": {
+    "S0": 0,
+    "A0": 354,
+    "SH0": 0
+   },
+   "factors_are_plus_or_minus_one": 6.071809721674981e-13,
+   "smallest_top_displacement": 0.7211263035441472,
+   "limit": 0.01,
+   "passed": true
+  }
+ },
+ "passed": true
+}
