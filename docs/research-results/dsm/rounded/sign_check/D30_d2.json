@@ -1,0 +1,26 @@
+{
+ "size": [
+  30,
+  2.0
+ ],
+ "training": true,
+ "table_sha256": "686c799ff2bdf26477c922d8a61068f600a47e3d77475bceee41e7cfc9f0e267",
+ "raw_sign_reversed": {
+  "S0": 0,
+  "A0": 0,
+  "SH0": 0
+ },
+ "a_modes_largest_difference": 0.00023346882307673418,
+ "b_fresh_order_1_difference_right_over_wrong_sign": {
+  "S0-A0": 7.284137886881627e-12,
+  "A0-SH0": 9.17265764083999e-12,
+  "S0-SH0": 1.5244291405549354e-12
+ },
+ "b_largest_difference_over_largest_entry": 6.831068083487598e-12,
+ "c_largest_step_right_over_turned_sign": {
+  "S0-A0": 0.11953015992741226,
+  "A0-SH0": 0.0787297198942705,
+  "S0-SH0": 0.04128855652590337
+ },
+ "right": true
+}
