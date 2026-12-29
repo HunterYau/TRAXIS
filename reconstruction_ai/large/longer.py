@@ -124,7 +124,7 @@ class NoTime(Exception): pass
 def fits(used, each, steps, scans): return used+each*steps*1.08/3600+scans <= LIMIT          # hours used, seconds per list step, steps left, hours for the scans with the lists
 
 
-def spent(ledger): return sum(r['seconds'] for r in map(json.loads, Path(ledger).read_text().splitlines()) if r['task'].startswith(TASK))/3600 if Path(ledger).exists() else 0.
+def spent(ledger, task=TASK): return sum(r['seconds'] for r in map(json.loads, Path(ledger).read_text().splitlines()) if r['task'].startswith(task))/3600 if Path(ledger).exists() else 0.
 
 
 def longer_list(u, t, case, to, file, clock):

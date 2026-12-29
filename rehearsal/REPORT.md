@@ -1332,3 +1332,26 @@ Only P1 and P2 send, two-hole plates: score (recordings for goal 1 / goal 2)
 - **Which adaptive AI:** seed 0, fixed as the main result before the second round. The user wrote "combined or seed 0", but no combined version was ever made.
 - **Fixed lists:** continued from 30 to 70 as they were made (same 102 adaptive training plates; the old one with normal conditions, the new one with real-life effects). The first 30 stay. With the first 28 taken, the method gives number 29 of the new list again. If it doesn't fit, both lists stop at 30.
 - **How the lead is read:** "largest" is the largest average lead. "Not proven from k" means the 95% band touches 0 at k and at every later number. "Overtaken" means behind on average for at least 3 numbers in a row. Every number of recordings has a band by itself, so a single number can be beyond chance by luck.
+
+## Later work 19: how could the adaptive AI get better? (2026-12-28, analysis only)
+
+**Written before any of these results.** Asked for by the user: no training, no final test, never the 52 checking plates, at most 1 GPU hour. Program and all fixed rules: `investigate.py` (its first lines).
+- **Plates:** 60 balanced adaptive training plates, full real-life effects, new random draws, all senders, 1 to 30 recordings. **The adaptive AI trained on these plates, so its own score here may be too good and the room left too small.** They are not among the 102 plates that chose the fixed lists and the rule, so those are judged fairly.
+- **Limit:** a cheating method that knows the holes and tests every recording. It also profits from the noise in each recording, which nobody can know. So its order is also tried on another random draw of the same plate ("cheater without the noise"). Both look only one recording ahead, so neither is an exact limit.
+- **Added by Claude:** "combined", the three trained seeds together (needs no training), and the map from all recordings of a plate.
+- **Two holes and stopping:** the reasons and the stopping rules were fixed before the run. The limits of the stopping rules are chosen on one half of the plates and tested on the other half.
+
+## Later work 20: two decisions of the user for the final test (2026-12-28)
+
+**Written before any result of a combined version, on any plates, and before the final test, which was not opened.** The work follows after Later work 18 and 19. All three together use at most 2.5 GPU hours. No training.
+
+**1. The old fixed list is the main opponent in the final test.**
+- **Why:** it is the stronger one. On the 52 checking plates with full real-life effects it scored 0.764, the new list 0.737 (Later work 17). Against the weaker list the adaptive AI would look better than it should.
+- The new list is the second opponent. The verdict rules stay the same and use the main opponent.
+- This was decided after seeing the results on the 52 checking plates. It makes the test harder for the adaptive AI, not easier.
+
+**2. The combined version: the three seeds decide together.**
+- **How:** before every recording, the average of the three predictions (rule plus correction) of seeds 0, 1 and 2. All three use the same scale. If a scan is unlike anything in training, the uncertainty rule chooses, as for a single seed.
+- **Rule:** the combined version is used in the final test if its average score over the first 30 recordings on the 52 checking plates (full real-life effects, all senders, the same 5 draws) is **at least 0.788**, the average of the three single seeds (0.7938, 0.7721, 0.7994). Otherwise seed 0 stays.
+- Results on the 60 training plates of Later work 19 don't decide this.
+- If it is chosen, its line is added to the graphs up to 70 recordings.
