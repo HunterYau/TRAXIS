@@ -1324,3 +1324,11 @@ Only P1 and P2 send, two-hole plates: score (recordings for goal 1 / goal 2)
 - The old adaptive AI already beat the old list with real-life effects by +0.029 (+0.015 to +0.044). With 5 draws it is also proven under normal conditions, +0.023 (+0.009 to +0.038); the first round had only 1 draw.
 
 **GPU hours:** 1.41 of 2.5 (prepare 8.8 min, labels 40.2, three trainings 15.9, compare 15.5, extra check 4.5); 9.80 of 14 in total. Labels: 1,176 files, 60.3% of the scans with full real-life effects, 14.5% of the files without a healthy scan, 24 different versions of all 483 plates. The 1,227 files of the first round are unchanged.
+
+## Later work 18: the comparison up to 70 recordings (2026-12-28, extra information)
+
+**Written before any of these results.** Asked for by the user. It does not change the benchmarks or the verdict, which use the first 30 recordings. No training, no final test, at most 0.8 GPU hours. Program: `longer.py`.
+- 52 adaptive checking plates, full real-life effects, all senders, the same 5 draws. Random, old fixed list (first round), new fixed list (second round), uncertainty rule, adaptive AI.
+- **Which adaptive AI:** seed 0, fixed as the main result before the second round. The user wrote "combined or seed 0", but no combined version was ever made.
+- **Fixed lists:** continued from 30 to 70 as they were made (same 102 adaptive training plates; the old one with normal conditions, the new one with real-life effects). The first 30 stay. With the first 28 taken, the method gives number 29 of the new list again. If it doesn't fit, both lists stop at 30.
+- **How the lead is read:** "largest" is the largest average lead. "Not proven from k" means the 95% band touches 0 at k and at every later number. "Overtaken" means behind on average for at least 3 numbers in a row. Every number of recordings has a band by itself, so a single number can be beyond chance by luck.

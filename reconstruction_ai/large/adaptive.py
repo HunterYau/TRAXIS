@@ -221,6 +221,11 @@ def balanced(defects, count):
     return sorted(out)
 
 
+def next_best(s, truth, ok, chosen):
+    """The recording that helps the average plate most, without reverses of the chosen ones. ok [280]: every plate has it."""
+    can = ok.copy(); can[chosen] = False; can[OPT.reverse[chosen] if chosen else []] = False; o = np.flatnonzero(can); o = o[~np.isin(OPT.reverse[o], o) | (OPT.tx[o] < OPT.rx[o])]; gain = torch.stack([s.what_if(i, o, t)[0] for i, t in enumerate(truth)]).mean(0); return int(o[int(gain.argmax())])
+
+
 def prepare(u, tries=12, plates=TUNED_ON):
     """Rule and fixed list come from the adaptive training plates only (user, 2026-12-27; before, 40 and 20 of the 52 adaptive checking plates chose them, which made a weak opponent and mixed choosing with checking)."""
     if u.tables.exists(): u.load(); print('rule and fixed list exist already'); return
@@ -232,7 +237,7 @@ def prepare(u, tries=12, plates=TUNED_ON):
     for t in T: geo = u.geometry(t, sens); rows.append(dict(t, score=mean_score([r for q in G for r in run(bench, q, Rule(geo), u.c['measurements'], guard=u.g)]))); print(rows[-1], flush=True)
     best = max(rows, key=lambda r: r['score']); ok = bench.have[full].all(0).cpu().numpy(); s = Scans(bench, full); truth = [SmoothTruth(CFG, bench.defects[i], 'cuda') for i in full]; chosen = []
     for _ in range(min(u.c['measurements'], len(set(OPT.und[ok].tolist())))):                             # greedy: always the recording that helps the average plate most
-        can = ok.copy(); can[chosen] = False; can[OPT.reverse[chosen] if chosen else []] = False; o = np.flatnonzero(can); o = o[~np.isin(OPT.reverse[o], o) | (OPT.tx[o] < OPT.rx[o])]; gain = torch.stack([s.what_if(i, o, t)[0] for i, t in enumerate(truth)]).mean(0); chosen.append(int(o[int(gain.argmax())])); s.acquire([chosen[-1]]*len(full)); u.g.check()
+        chosen.append(next_best(s, truth, ok, chosen)); s.acquire([chosen[-1]]*len(full)); u.g.check()
     save_json(u.tables, dict(reconstruction_ai=u.link.stamp, rule={k: best[k] for k in base}, tried=rows, fixed_list=chosen, fixed_list_names=[OPT.name(o) for o in chosen], sensitivity=sens, change_level=lev, chosen_on='adaptive training plates', conditions=u.main, plates=bench.ids, holes=[d.tolist() for d in bench.defects], made=now())); save_json(u.results/f'{u.folder.name}_tables.json', read_json(u.tables))
 
 

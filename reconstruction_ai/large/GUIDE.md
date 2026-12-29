@@ -182,6 +182,8 @@ All of this is applied to the recordings before lining up and subtracting. Hidde
 - `train --seed 1` and `--seed 2` only show how much is luck. Seed 0 is always the main result.
 - The first round (normal conditions) is in `$data-work/adaptive` and directly in `RESULTS`; the second in `adaptive_real_life` in both places. No program part has default conditions any more.
 
+**Up to 70 recordings** (`longer.py`): extra graphs, not part of the benchmarks or the verdict. The adaptive AI practised with up to 30 only.
+
 **Simulated copies of real plates:** `real-plates $data --plates FOLDER --parts FOLDER` (`real_plates.py`). They get a dataset folder of their own (`$data-real`) that can never be split, so they can't reach any training or choice.
 
 **The adaptive AI** accepts only plates that the reconstruction AI never saw, by name and by defect places. If you train the reconstruction AI again, use a new `--folder` and repeat steps 7-9.
