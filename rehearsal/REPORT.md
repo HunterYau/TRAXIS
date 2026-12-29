@@ -1520,3 +1520,29 @@ Written before the test on the 105 checking plates. No training, no final test (
 - no extra difference: at most 2 points fewer holes found than with the old correction
 
 Also reported: how much of the hole signal the correction removes. **This test is too kind:** the differences are made with the same calculated effects that the correction uses. The simulator session makes an independent check.
+
+## Later work 27: correcting thickness and direction, results (2026-12-28)
+
+The test of Later work 26 was run once. **All three limits held.** 105 checking plates, 2 draws (210 scans, 282 holes), finished AI, all senders, full real-life effects. Holes found / false holes per 100 scans:
+
+| extra difference | 10 rec., old | 35, old | 70, old | 10 rec., new | **35, new** | 70, new |
+|---|---|---|---|---|---|---|
+| none | 74.5% / 14 | 95.4% / 4 | 96.8% / 2 | 75.9% / 13 | **95.4% / 4** | 96.8% / 2 |
+| thickness 0.03 mm | 42.2% / 110 | 57.1% / 51 | 59.6% / 25 | 71.6% / 20 | **93.3% / 6** | 96.1% / 2 |
+| thickness 0.10 mm | 27.3% / 165 | 39.0% / 133 | 40.4% / 111 | 70.9% / 20 | **91.8% / 8** | 95.0% / 2 |
+| direction 0.5% | 38.7% / 137 | 47.2% / 86 | 49.3% / 62 | 72.3% / 18 | **93.3% / 6** | 96.5% / 3 |
+| direction 1.5% | 22.7% / 190 | 28.4% / 141 | 26.6% / 124 | 70.9% / 24 | **91.5% / 8** | 94.0% / 3 |
+| both small | 23.8% / 181 | 31.6% / 106 | 34.8% / 72 | 72.0% / 20 | **92.9% / 7** | 96.1% / 3 |
+| both large | 11.0% / 245 | 11.3% / 195 | 13.8% / 158 | 66.7% / 28 | **90.1% / 11** | 94.0% / 4 |
+| one sheet, up to 0.01 mm | 53.2% / 76 | 74.1% / 38 | 77.3% / 31 | 71.3% / 24 | **94.3% / 5** | 96.1% / 2 |
+| one sheet, up to 0.03 mm | 29.8% / 149 | 46.1% / 82 | 52.1% / 57 | 70.6% / 23 | **93.3% / 6** | 96.8% / 1 |
+
+- **Measuring the thickness to 0.01 mm adds almost nothing** (35 recordings: 0.03 mm 92.6% / 7, 0.10 mm 92.2% / 7, both small 92.9% / 7, both large 90.4% / 10), because the program finds the difference itself.
+- **Hole signal** (35 recordings, median plate): the new correction removes 3 to 4%, about as much as the old one (3 to 5%). It changes 16 to 17% of it (old: 15 to 28%). The healthy signal left over, against the hole signal: thickness 0.03 mm 1.24 before, 0.24 now; direction 0.5% 1.55 before, 0.22 now; both large 3.22 before, 0.30 now; without a difference 0.22 and 0.20.
+- **Still weak:** two-hole plates (35 recordings: 91.7% / 10 without a difference, 84.0% / 24 with both large) and 20x0.75 holes (only 18 scans: 67% without a difference, 44 to 61% with one). With 10 recordings 24 to 33% of the holes are missed.
+
+**This test is too kind.** The differences and the correction use the same calculated effects, so this shows that the correction works when the physics is right, not that it is right for real plates. The independent check of the simulator session decides that.
+
+**A start that doesn't count:** the first start of the test ran for 53 s before the plan was committed, because the commit had failed. It was stopped, no result was looked at, its files were set aside, and the test was started again from the beginning after the commit.
+
+GPU time: 0.40 of the 1.0 hour, with development. A second program gives the same table. Files: `results/thickness_and_direction/`, `logs/thickness_and_direction/`.
