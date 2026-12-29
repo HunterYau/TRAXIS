@@ -1718,10 +1718,41 @@ Crosstalk left with strong differences: 12-22% of the signal before, 1.2-2.2% af
 - Nothing is trained if the finished AI finds at least 92% with medium and at least 85% with strong differences.
 - Fine-tuning: 15,000 steps, learning rate 0.0002 instead of 0.001, last step used. A quarter of the examples without extra differences, a quarter small, 35% medium, 15% strong. Two-hole plates and plates with a hole of at most 1.0 mm depth are shown more often.
 - The fine-tuned AI is used only if: without extra differences at most 2 points fewer holes and at most 2 more false holes per 100 scans; medium at least 5 points more holes or at least 92% found; not more false holes on healthy scans (200 scans together).
-- At the end the chosen AI is tested on the sharp and the rounded copies of the real plates. Only a look. P05 has no rounded copy (refused by the check of its signals).
+- At the end the chosen AI is tested on the sharp and the rounded copies of the real plates. Only a look. (When this was written P05 had no rounded copy; since 2026-12-29, 12:16, it has one, see below.)
 
 **Tests:** `test_tune.py`, with the checks that the true values can be erased. One of my own new tests failed first: its made-up recordings went silent in the middle, so a recording that stops early could not be seen. They now have echoes until the end; the limit of the test stayed.
 
 **Rounded corners, rule fixed by the user (2026-12-29, 12:26), before any result of this test.** All five plates P02-P06 now have a rounded copy (`~/real_plate_rounded_corners`; P05 passed its check after the noise fix described in the README there, so the line above that P05 is missing no longer holds). `real_plate_rounded_corners_before_noise_fix` is not used. Rounded corners matter for a plate if, with 35 recordings, a hole is found at least 5 points less often than in the sharp version, or there are at least 5 more false holes per 100 scans. Normal conditions and medium differences are judged separately. Errors that get at least 1 mm (position, width) or 0.1 mm (depth) larger are mentioned. 500 scans per plate instead of 200 if the extra scans take less than 15 minutes. For testing only, nothing is trained, chosen or changed with it. Program: `real_corners.py`, started after the plan.
 
 **Crosstalk, limit for broken recordings (2026-12-29).** On the 105 checking plates broken recordings are found at most 1.1 points less often than by today's check on the same recordings without crosstalk (limit 2): passed. Direct comparison, on the recordings with strong crosstalk: 97% before, 65% now. Reason: with strong crosstalk today's check refuses 93% of the good recordings too, so it "finds" nearly every broken one without recognising it. The user saw both numbers and agreed to the comparison without crosstalk, which had been fixed before the test.
+
+## Results of Later work 31 (2026-12-29, 14:37)
+
+17.2 of 20 GPU hours used. No final test, no adaptive training, no push. Files: `TRAXIS-ai/varied_4/results`, `TRAXIS-ai/logs/varied_4`.
+
+**1. Crosstalk removal: all three limits passed** (105 plates). Strong differences: 6.0% of the good recordings refused (before 93.1%). Broken recordings at most 1.1 points less often found. Without extra differences 95.4% of the holes found with 35 recordings (before 95.0%).
+
+**2, 4, 5. Baseline and fine-tuning** (15,000 steps, 98 minutes). All limits passed: **the fine-tuned AI is used**, `varied_4/work/reconstruction_tuned.pt`. The old AI is unchanged. Holes found / false holes per 100 scans, 105 plates, two draws, old AI -> fine-tuned AI:
+
+| Differences | 10 recordings | 35 recordings | 70 recordings |
+|---|---|---|---|
+| none | 77.3% / 12 -> 79.1% / 11 | 95.4% / 3.3 -> 96.1% / 3.8 | 97.2% / 2 -> 97.5% / 1 |
+| small | 61.7% / 27 -> 73.4% / 19 | 90.1% / 7 -> 92.9% / 8 | 93.6% / 2 -> 96.5% / 3 |
+| medium | 53.5% / 43 -> 68.8% / 25 | 86.2% / 13 -> 92.9% / 5 | 92.6% / 9 -> 96.8% / 3 |
+| strong | 28.4% / 89 -> 51.4% / 32 | 63.5% / 59 -> 83.3% / 10 | 80.1% / 38 -> 93.3% / 2 |
+
+Healthy scans, 35 recordings: 22 false holes in 200 scans before (all with strong differences), 0 now. Still weak: 20 x 0.75 mm with 35 recordings, 66.7% without and 55.6% with medium differences (few plates).
+
+**3. Independent check** with directly simulated signals (`independent_check.py`; 35 recordings, all from P1; testing only). The program estimated the thickness by itself: +0.0294 mm (true +0.0300), and -0.0296 mm (true -0.0300) the other way round. 3.8% and 3.6% of the change is left (worst recording 8.9% and 9.4%); with noise the same (worst 10.2% and 9.6%). Being told the thickness changes nothing. Tilted PZTs change the signals by 2.7%; 90% of that is left without noise and all of it (99.7%) with noise: the correction does not know tilt. It does not take tilt for thickness (0.000 mm). Not covered: holes, other senders, other thicknesses.
+
+**7. Simulated copies of the real plates, sharp -> rounded corners** (200 scans per plate; 300 more would have taken 35 minutes, more than the 15 allowed). 35 recordings, fine-tuned AI, holes found, false holes per 100 scans:
+
+| Plate | Normal conditions | False | Medium differences | False |
+|---|---|---|---|---|
+| P02 30x1.5 | 100% -> 100% | 0 -> 0 | 100% -> 100% | 0 -> 0 |
+| P03 20x0.75 | 99.5% -> 99.5% | 0.5 -> 0.5 | 88.0% -> 86.0% | 7.5 -> 8.5 |
+| P04 40x2.0 | 100% -> 100% | 0.5 -> 0.5 | 100% -> 100% | 0 -> 0 |
+| P05 30x1.5; 40x2.0 | 98.0% -> 98.0%; 99.5% -> 99.5% | 5 -> 4.5 | 92.0% -> 91.5%; 96.5% -> 97.0% | 23.5 -> 24.5 |
+| P06 30x1.5; 30x1.5 | 88.5% -> 84.5%; 98.0% -> 97.5% | 23 -> 24.5 | 66.0% -> 62.5%; 97.0% -> 97.0% | 32.5 -> 32 |
+
+By the rule rounded corners do **not** matter for any plate with the fine-tuned AI; P06 comes closest (4.0 points, limit 5). With the old AI they matter for P06 with medium differences (first hole 51.5% -> 44.5%), otherwise not. No error got larger by 1 mm (position, width) or 0.1 mm (depth). No false holes on the healthy plate. P06 is the hardest plate, and without extra differences the fine-tuned AI is a little worse there than the old one (first hole 93.5% -> 88.5%, false holes 17 -> 23, sharp).
