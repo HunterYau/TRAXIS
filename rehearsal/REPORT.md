@@ -2242,3 +2242,17 @@ Everything is done twice: draws 0 and 1, then new draws 2 and 3 with new healthy
 ### Later work 36: automatic tests before the start (2026-12-30, 00:46)
 
 The first run of the tests stopped the night at 00:25. Four tests expected the old limit of 26 GPU hours, which the user raised to 40; three had the number written in, the fourth needs an example that is too slow for the limit. Only these numbers in the tests were changed (26 -> 40; seconds per step in the example doubled), no program. The known rounding test also failed (0.00031, limit 0.0002) and follows its own rule. 18 minutes were lost.
+
+### Later work 36: the two trials showed a mistake in the extra penalty (2026-12-30, 01:50; only training plates, no result on checking plates exists)
+
+| 240 adaptive training plates, small and medium, 35 and 70 recordings | position mm | width mm | strict % | found % | false per 100 |
+|---|---|---|---|---|---|
+| AI in use | 4.30 | 3.71 | 24.1 | 94.3 | 6.1 |
+| eight views | 4.30 | 3.65 | 23.2 | 94.5 | 5.6 |
+| trial, penalty share 0.15 | 4.42 | 3.48 | 26.0 | 96.5 | 20.0 |
+| trial, penalty share 0.5 | 4.61 | 3.80 | 22.4 | 96.4 | 214.0 |
+
+- By the plan the long training would have used 0.15, and it had started (01:19). I stopped it at 01:44 (25 minutes lost, counted), because its false holes could not have met the limit.
+- **Mistake (mine):** the gradient of the penalty was 2.7 times (0.15) and 9 times (0.5) as strong as that of the usual loss (24 batches, median). The training mostly followed the penalty; the maps became blurred (158 instead of 24 uncertain cells per map), with false holes everywhere, also more than 60 mm away from every hole.
+- **Repair:** only the spot that is drawn at the hole counts, weighted by the probability instead of a steep cut. **Share 0.02**, so that the penalty pulls about a third as hard as the usual loss. This was set from gradient sizes alone, without a third trial, because the user allowed at most two.
+- **Against it:** the repaired penalty was never tried in a short training, so nobody knows yet whether it helps. The comparison on the checking plates with its unchanged limits decides. To undo: `measure.py` of commit 03ec392 and share 0.15.

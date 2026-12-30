@@ -27,7 +27,7 @@ from . import safeguard as G
 TOTAL, ROUND, KEPT, START = 40., 5., 4., 24.62; NOW, VIEWS, TUNED, BOTH = 'AI in use', 'eight views', 'fine-tuned', 'fine-tuned, eight views'; SIMPLE = (NOW, TUNED, VIEWS, BOTH)          # from simple to complicated: eight views need eight drawings per map
 CASES = tuple((c, n) for c in (MAIN, MEDIUM) for n in (35, 70)); LIMITS = dict(position_mm=.4, strict_points=5., fewer_found=1., more_false=1., healthy=1.); WRONG = dict(fewer_found=10., more_false=10.); NEVER_HEALTHY = 2.; EQUAL = dict(position_mm=.2, strict_points=2.5)
 DRAWS = {1: [0, 1], 2: [2, 3]}; SCANS = 500; TINY = 1e-9
-SHARES = (.15, .5); TRIAL = dict(steps=1500, check_every=1500, seed=3); LONG = dict(steps=12000, lr=.0001, check_every=4000, seed=2, use_last=True); MANY = dict(share=.2, most=160); PICKED = 240
+SHARES, REPAIRED = (.15, .5), .02;  TRIAL = dict(steps=1500, check_every=1500, seed=3); LONG = dict(steps=12000, lr=.0001, check_every=4000, seed=2, use_last=True); MANY = dict(share=.2, most=160); PICKED = 240
 
 
 # ---------------------------------------------------------------- rules, only arithmetic
@@ -295,7 +295,7 @@ class Night(Repeat):
         if a: self.say(f"eight views, training plates: {tell(a['tables'])}", True)
         b = self.safe('trials', self.trials)
         if b: self.say(f"trials, training plates: {tell(b['tables'])}; share {b['share']}", True)
-        c = self.safe('tuned', lambda: self.tuned(b['share'] if b else SHARES[0]))
+        c = self.safe('tuned', lambda: self.tuned(REPAIRED))          # not b['share']: the trials showed a mistake in the penalty, REPORT.md, Later work 36
         if not c and not (self.R/'problem_tuned.json').exists(): raise End('no fine-tuned AI')
         for k in self.seeds:
             r = self.safe(f'compare_{k}', lambda: self.compare(k))
