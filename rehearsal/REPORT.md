@@ -2023,6 +2023,21 @@ Asked for by the user. No training. At most 2 GPU hours for this work, tests inc
 - **The error is systematic by true width, hardly by depth:** 20 mm +3.3, 22.5 mm +5.4, 25 mm +2.0, 30 mm +2.2, 35 mm -1.5, 37.5 mm -1.3, 40 mm -1.3 mm. Small holes are drawn too wide, large ones a little too narrow. With 20 mm width it grows with depth (0.75 mm deep +1.5, 2.0 mm deep +4.5); for the other widths there is no clear order.
 - A correction can't use this, because the true width is not known: a line from the measured width makes the average error larger for widths it has not seen.
 
+### Later work 34: DAS, choice on the training plates (2026-12-29, 22:26; nothing of a checking plate was looked at)
+
+- **The simplest DAS** (add up the strength at the arrival time of the S0 or A0 echo) finds nothing: its highest point is at a hole less often than by chance. The S0 echo of a hole is far too weak here, and the edge reflections that come later are stronger than the echo.
+- **What works better:** for every point, how much the change *rises* when the A0 echo of this point arrives; minus the average image of other plates; plus how well each curve looks like the usual curve of a hole at that distance (average curves, no neural network). 141 versions of the image were tried, then the share of the second part, the search for a second hole, the limits, and a straight-line formula for width and depth.
+- Choices were made on one half of the 483 training plates with average images from the other half, the healthy scans were made for it. The other half only shows whether it holds. The averages of the final file come from all 483. File `varied_7/work/das/das_tables.npz`, sha256 8b7a31e0f0db19e817e0f34dcbeaf8af31021face707cefbf054fba7e451f690.
+
+| Training plates, small differences | map score | holes found | false holes per 100 |
+|---|---|---|---|
+| tuning half, 35 recordings | 0.229 | 24.6% | 49 |
+| tuning half, 70 recordings | 0.311 | 36.3% | 34 |
+| other half, 35 recordings | 0.246 | 25.7% | 49 |
+| other half, 70 recordings | 0.286 | 32.2% | 44 |
+
+Healthy scans: 1.3 false holes per 100 (limit 2). It holds on the other half. DAS is weak in these plates; this is reported as it is.
+
 ## Later work 35 (2026-12-29): rules for the side project "Model B" (DAS + ResNet + U-Net), fixed before the final test
 
 Decision of the user. Model B is a side project. It comes last, after the final test of the main AI. No code for it is written now.
