@@ -195,6 +195,7 @@ class Night(Repeat):
         from . import adaptive as ad, benchmarks
         from .adaptive_final import CONDITIONS, average, complete, renamed, strict
         t = self.test_for(version, part=self.checked_with, out=self.W/'adaptive_checking'); same = version['name'] == NOW; draws = range(self.test_draws, 2*self.test_draws) if same else range(self.test_draws); plan = [(MAIN, 'all')] if same else [*((c, 'all') for c in CONDITIONS), (MAIN, 'P1P2')]
+        exact()
         with self.work('night adaptive') as g:
             u = t.setup(g); M = t.methods(u); P = u.pool(self.checked_with); idx = [i for i, d in enumerate(P.defects) if len(d)][:self.some]; Q = ad.groups(types.SimpleNamespace(available=P.available[idx]), range(len(idx))); t0 = g.elapsed()
             for cond in dict.fromkeys(c for c, _ in plan):
@@ -247,6 +248,7 @@ class Night(Repeat):
         """The adaptive part measures 10 plates side by side; 4 plates would give a wrong time."""
         from . import adaptive as ad
         t = self.test_for(version, part='adaptive_training', out=self.W/'speed')
+        exact()
         with self.work('night speed') as g:
             u = t.setup(g); M = t.methods(u); P = u.pool('adaptive_training'); idx = [i for i, d in enumerate(P.defects) if len(d) and int(P.available[i].sum()) == 280][:20]; a = time.time(); b = ad.Bench(u.link, P, idx, case='real life', draw='speed', differences=condition(MAIN, self.s['differences'])); make = time.time()-a; a = time.time()
             for p in M.values(): [ad.run(b, v, p, self.steps, 'all', 0, g) for v in (list(range(10)), list(range(10, len(idx)))) if v]

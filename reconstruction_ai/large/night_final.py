@@ -17,7 +17,7 @@ from .final_run import FIRST, LEVELS, MANY, PART, Test, measurable
 from .fit import digest_of
 from .repeat import own_places
 from .retrain import AGAIN, End, condition, every
-from .safeguard import groups
+from .tune_plan import exact
 
 UNSEEN = 'unseen sizes'; HEALTHY, NIGHT = 500, 'final test night'; COUNTS = (10, 35, 70); EVERY = (3, *COUNTS); CODE = Path(__file__).parents[2]; RESERVE = 1.15
 
@@ -118,6 +118,7 @@ class NightTest(Test):
         z = self.check(); stamp = digest(z); final = self.part in (PART, UNSEEN); self.out.mkdir(parents=True, exist_ok=True)
         if self.part == PART and self.done.exists(): raise End('the final test was already done')
         if self.opened.exists() and read_json(self.opened)['stamp'] != stamp: raise End('the test was opened with other files')
+        exact()                                                       # after a crash the same numbers again, bit by bit
         with self.work(f'final test, {self.part}') as g:
             u = self.setup(g); self.methods(u)                          # stops here if something is missing, before the plates are opened
             if self.part == UNSEEN: S = Store(self.unseen); n = list(range(len(S))); assert len(n) == self.count and all(p['split'] == 'test' for p in S.plates); self.P = Pool(S, n, len(n))

@@ -2230,3 +2230,11 @@ Everything is done twice: draws 0 and 1, then new draws 2 and 3 with new healthy
 - 239 test plates: main result and **verdict**, against the old fixed list as before.
 - **The 39 plates with unseen sizes** (25 and 35 mm wide, 1.0 and 1.75 mm deep) are a folder of their own, `TRAXIS-ai/plates-unseen`, so the split of the user stays exactly as it is. Same tests, reported apart from the 239, no part of the verdict. The glue and PZT position errors of these plates were chosen once, like those of all checking and test plates.
 - No result is shown before everything is measured. Afterwards no AI, rule or setting is changed because of it, and it never runs again.
+
+### Later work 36: tried before the start (2026-12-30, 00:18; only adaptive training plates)
+
+- The whole night with tiny trainings, twice: once with the AI in use as the choice, once with the most complicated version (fine-tuned, eight views). Every step ran, also the results of the final test, and a small stand-in for the folder with the unseen sizes.
+- The final-test program was killed twice in the middle and continued: all 34 result files and 18 DAS files are bit by bit the same as in one go. (Before `exact()` was added, the graphics card rounded differently after a restart.)
+- Eight views turn exactly: turning and turning back changes nothing, and the turned PZT places are those of the other PZTs. On 80 training plates they hardly helped (position 4.49 -> 4.59 mm with 35, 3.83 -> 3.79 mm with 70 recordings, small differences); the night looks at 240.
+- The 39 plates with unseen sizes: converted, no problems, glue parts of all 39, label "test", none of the four sizes in training. Nearest training hole 7.07 mm, the same as for the 239.
+- Backup before the night, write-protected, checksums read back: `~/TRAXIS-backup-before-night-2026-12-30`.
