@@ -44,7 +44,7 @@ class Reading(unittest.TestCase):
         f = sorted((core.places(core.load_settings())['work']/'varied_4/work/fine_tuned').glob('*small*.json')); self.assertTrue(f); rows = [r for q in f for r in core.read_json(q)]; self.assertEqual(len(rows), 630); self.assertEqual([r for r in rows if G.of_row(r)[G.ALL] != r['met'] and min(abs(1-r['errors'][1]-.8), *(min(abs(e[0]-3), abs(e[1]-.1*d[2]), abs(e[2]-.2)) for e, d in zip(r['each'], r['defects']) if e)) > 1e-5], [])
 
     def test_safeguard(self):
-        a = G.answer('maps', 6, 7); self.assertEqual((a['status'], a['maps']), ('not enough recordings', None)); self.assertEqual(G.answer('maps', 7, 7)['maps'], 'maps'); v = lambda f, w=0: dict(found=f, false_per_100=w); self.assertEqual(G.smallest(dict(a={3: v(70), 5: v(85), 7: v(79), 10: v(80, 10), 12: v(90)})), 10); self.assertEqual(G.smallest(dict(a={3: v(90), 5: v(90)}, b={3: v(90, 11), 5: v(90)})), 5); self.assertIsNone(G.smallest(dict(a={3: v(90), 5: v(79)})))
+        self.assertEqual((G.FEWEST, G.answer('maps', 24)['maps'], G.answer('maps', 25)['maps']), (25, None, 'maps')); a = G.answer('maps', 6, 7); self.assertEqual((a['status'], a['maps']), ('not enough recordings', None)); self.assertEqual(G.answer('maps', 7, 7)['maps'], 'maps'); v = lambda f, w=0: dict(found=f, false_per_100=w); self.assertEqual(G.smallest(dict(a={3: v(70), 5: v(85), 7: v(79), 10: v(80, 10), 12: v(90)})), 10); self.assertEqual(G.smallest(dict(a={3: v(90), 5: v(90)}, b={3: v(90, 11), 5: v(90)})), 5); self.assertIsNone(G.smallest(dict(a={3: v(90), 5: v(79)})))
 
     def test_only_good_recordings_count(self): u = torch.tensor([True, False, True, True]); self.assertEqual((score.used(u, [0, 1, 2]), score.used(None, [0, 1, 2]), score.used(u, [])), (2, 3, 0))
 

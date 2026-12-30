@@ -1741,11 +1741,11 @@ Crosstalk left with strong differences: 12-22% of the signal before, 1.2-2.2% af
 | medium | 53.5% / 43 -> 68.8% / 25 | 86.2% / 13 -> 92.9% / 5 | 92.6% / 9 -> 96.8% / 3 |
 | strong | 28.4% / 89 -> 51.4% / 32 | 63.5% / 59 -> 83.3% / 10 | 80.1% / 38 -> 93.3% / 2 |
 
-Healthy scans, 35 recordings: 22 false holes in 200 scans before (all with strong differences), 0 now. Still weak: 20 x 0.75 mm with 35 recordings, 66.7% without and 55.6% with medium differences (few plates).
+Healthy scans, 35 recordings: 22 false holes in 200 scans before (all with strong differences), 0 now. Still weak: 20 x 0.75 mm with 35 recordings, 66.7% without and 55.6% with medium differences (few plates). **(One set per condition: a mistake, new numbers in Later work 33.)**
 
 **3. Independent check** with directly simulated signals (`independent_check.py`; 35 recordings, all from P1; testing only). The program estimated the thickness by itself: +0.0294 mm (true +0.0300), and -0.0296 mm (true -0.0300) the other way round. 3.8% and 3.6% of the change is left (worst recording 8.9% and 9.4%); with noise the same (worst 10.2% and 9.6%). Being told the thickness changes nothing. Tilted PZTs change the signals by 2.7%; 90% of that is left without noise and all of it (99.7%) with noise: the correction does not know tilt. It does not take tilt for thickness (0.000 mm). Not covered: holes, other senders, other thicknesses.
 
-**7. Simulated copies of the real plates, sharp -> rounded corners** (200 scans per plate; 300 more would have taken 35 minutes, more than the 15 allowed). 35 recordings, fine-tuned AI, holes found, false holes per 100 scans:
+**(One set of differences for all these scans: a mistake, see Later work 33. Do not use as an average.)** **7. Simulated copies of the real plates, sharp -> rounded corners** (200 scans per plate; 300 more would have taken 35 minutes, more than the 15 allowed). 35 recordings, fine-tuned AI, holes found, false holes per 100 scans:
 
 | Plate | Normal conditions | False | Medium differences | False |
 |---|---|---|---|---|
@@ -1755,7 +1755,7 @@ Healthy scans, 35 recordings: 22 false holes in 200 scans before (all with stron
 | P05 30x1.5; 40x2.0 | 98.0% -> 98.0%; 99.5% -> 99.5% | 5 -> 4.5 | 92.0% -> 91.5%; 96.5% -> 97.0% | 23.5 -> 24.5 |
 | P06 30x1.5; 30x1.5 | 88.5% -> 84.5%; 98.0% -> 97.5% | 23 -> 24.5 | 66.0% -> 62.5%; 97.0% -> 97.0% | 32.5 -> 32 |
 
-By the rule rounded corners do **not** matter for any plate with the fine-tuned AI; P06 comes closest (4.0 points, limit 5). With the old AI they matter for P06 with medium differences (first hole 51.5% -> 44.5%), otherwise not. No error got larger by 1 mm (position, width) or 0.1 mm (depth). No false holes on the healthy plate. P06 is the hardest plate, and without extra differences the fine-tuned AI is a little worse there than the old one (first hole 93.5% -> 88.5%, false holes 17 -> 23, sharp).
+**(One set of differences for all these scans: a mistake, see Later work 33. Do not use as an average.)** By the rule rounded corners do **not** matter for any plate with the fine-tuned AI; P06 comes closest (4.0 points, limit 5). With the old AI they matter for P06 with medium differences (first hole 51.5% -> 44.5%), otherwise not. No error got larger by 1 mm (position, width) or 0.1 mm (depth). No false holes on the healthy plate. P06 is the hardest plate, and without extra differences the fine-tuned AI is a little worse there than the old one (first hole 93.5% -> 88.5%, false holes 17 -> 23, sharp).
 
 ## Later work 32 (2026-12-29): the adaptive AI with the final reconstruction AI. Plan, written before any code or result
 
@@ -1822,3 +1822,74 @@ Scans without extra differences are not affected. Neither are training, labels, 
 **Order.** The adaptive plan is stopped at the end of its running step (new fixed list), nothing is lost. Then tests, this repeat, and if the limit holds the adaptive plan goes on by itself.
 
 **Limit changed by the user on 2026-12-29, committed at 16:23, before any new result** (the repeated test had not started: no result file, no GPU time in the list; reason: chance should not stop the plan). It replaces the limit above. The new AI stays if, for each of none, small and medium, with 35 recordings, it draws at most 2 false holes per 100 healthy scans, and at most 1 per 100 more than the old AI. If one of these fails, everything stops and the user decides.
+
+### Later work 33: results (2026-12-29, 17:25; 0.51 GPU hours)
+
+**The limit holds, the fine-tuned AI stays.** 500 healthy scans per condition, each with its own differences, glue and positions, 35 recordings; false holes per 100 scans:
+
+| | none | small | medium | strong |
+|---|---|---|---|---|
+| old AI | 0.0 | 0.0 | 1.0 | 19.0 |
+| fine-tuned AI | 0.0 | 0.0 | 0.0 | 0.4 |
+
+With one shared set the old AI had 44 per 100 with strong differences: right direction, wrong size.
+
+**Copies of the real plates,** 200 scans with 200 sets each; found first / second hole, percent, and false holes per 100 scans:
+
+| AI, differences, recordings | P02 | P03 | P04 | P05 | P06 | P06 rounded |
+|---|---|---|---|---|---|---|
+| old, none, 35 | 100.0 (0.0) | 99.0 (1.0) | 100.0 (0.0) | 98.5/99.5 (3.5) | 93.5/99.5 (17.0) | 92.0/99.5 (18.5) |
+| old, none, 70 | 100.0 (0.0) | 100.0 (0.0) | 100.0 (0.0) | 100.0/100.0 (0.5) | 99.0/99.5 (8.0) | 98.5/99.5 (9.0) |
+| old, small, 35 | 100.0 (0.0) | 96.0 (3.0) | 100.0 (0.0) | 77.0/78.0 (64.5) | 57.5/95.0 (38.0) | 54.0/96.0 (35.5) |
+| old, small, 70 | 100.0 (0.0) | 100.0 (0.0) | 100.0 (0.0) | 97.0/96.5 (31.0) | 81.5/99.0 (24.5) | 76.0/99.0 (24.5) |
+| old, medium, 35 | 100.0 (2.0) | 47.0 (13.5) | 100.0 (3.5) | 77.0/83.0 (65.0) | 48.5/90.5 (43.0) | 42.5/90.0 (45.0) |
+| old, medium, 70 | 100.0 (1.5) | 51.5 (8.0) | 100.0 (1.0) | 93.0/97.5 (35.5) | 68.0/98.0 (36.5) | 61.5/98.0 (38.0) |
+| fine-tuned, none, 35 | 100.0 (0.0) | 99.5 (0.5) | 100.0 (0.5) | 98.0/99.5 (5.0) | 88.5/98.0 (23.0) | 84.5/97.5 (24.5) |
+| fine-tuned, none, 70 | 100.0 (0.0) | 100.0 (0.0) | 100.0 (0.0) | 100.0/100.0 (1.5) | 98.0/99.5 (13.0) | 96.0/99.5 (13.5) |
+| fine-tuned, small, 35 | 100.0 (0.0) | 97.5 (2.5) | 100.0 (0.0) | 88.5/96.5 (28.0) | 77.5/96.5 (30.0) | 73.5/96.5 (30.5) |
+| fine-tuned, small, 70 | 100.0 (0.0) | 100.0 (0.0) | 100.0 (0.0) | 98.5/100.0 (8.5) | 91.5/99.5 (15.5) | 89.5/99.5 (16.5) |
+| fine-tuned, medium, 35 | 100.0 (0.0) | 93.5 (3.5) | 100.0 (0.0) | 87.0/97.0 (25.5) | 71.5/94.5 (36.5) | 66.5/96.0 (35.5) |
+| fine-tuned, medium, 70 | 100.0 (0.5) | 99.5 (1.0) | 100.0 (0.0) | 97.5/100.0 (10.5) | 88.0/99.5 (23.0) | 83.0/99.5 (24.0) |
+
+By the rule of the user for rounded corners (35 recordings, 5 points) they now **matter for P06 with medium differences**, exactly at the limit: first hole 71.5% sharp, 66.5% rounded (143 and 133 of 200 scans). All other plates and conditions: they do not matter for the fine-tuned AI. This replaces the statement in Later work 31.
+
+**Strict targets, 105 checking plates,** 2 draws, fine-tuned AI; percent of the scans that meet each target (position, width and depth: of the scans with all holes found):
+
+| differences, recordings, plates | all found | no false | position | width | depth | Dice | all together | two holes: both / one / none |
+|---|---|---|---|---|---|---|---|---|
+| none, 35, one-hole | 99 | 99 | 54 | 74 | 99 | 82 | 40 |  |
+| none, 35, two-hole | 86 | 90 | 6 | 27 | 81 | 36 | 3 | 86 / 14 / 0 |
+| none, 70, one-hole | 100 | 100 | 70 | 79 | 100 | 91 | 54 |  |
+| none, 70, two-hole | 90 | 96 | 25 | 28 | 88 | 61 | 3 | 90 / 10 / 0 |
+| small, 35, one-hole | 99 | 99 | 38 | 65 | 99 | 66 | 25 |  |
+| small, 35, two-hole | 75 | 79 | 4 | 28 | 78 | 19 | 0 | 75 / 24 / 1 |
+| small, 70, one-hole | 100 | 100 | 64 | 78 | 99 | 84 | 49 |  |
+| small, 70, two-hole | 88 | 90 | 16 | 25 | 86 | 40 | 1 | 88 / 11 / 1 |
+| medium, 35, one-hole | 99 | 99 | 40 | 61 | 99 | 64 | 27 |  |
+| medium, 35, two-hole | 75 | 86 | 6 | 28 | 80 | 15 | 0 | 75 / 24 / 1 |
+| medium, 70, one-hole | 100 | 100 | 63 | 69 | 99 | 86 | 41 |  |
+| medium, 70, two-hole | 89 | 92 | 12 | 22 | 84 | 35 | 3 | 89 / 10 / 1 |
+| strong, 35, one-hole | 96 | 98 | 22 | 48 | 92 | 40 | 11 |  |
+| strong, 35, two-hole | 50 | 75 | 0 | 22 | 67 | 3 | 0 | 50 / 43 / 7 |
+| strong, 70, one-hole | 99 | 100 | 33 | 57 | 98 | 59 | 19 |  |
+| strong, 70, two-hole | 76 | 93 | 2 | 20 | 78 | 14 | 0 | 76 / 24 / 0 |
+
+Position (3 mm) fails most, then width (10%).
+
+**Safeguard.** Smallest number of good recordings: **25** (240 adaptive training plates, one scan each; percent found and false holes per 100 scans):
+
+| good recordings | 3 | 5 | 7 | 10 | 12 | 15 | 20 | 25 | 30 | 35 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| none | 45 (53) | 63 (33) | 70 (25) | 78 (18) | 82 (12) | 85 (8) | 89 (8) | 90 (6) | 93 (6) | 94 (5) |
+| small | 39 (59) | 54 (44) | 63 (38) | 72 (30) | 77 (21) | 83 (14) | 87 (14) | 89 (9) | 92 (9) | 93 (10) |
+| medium | 29 (51) | 46 (39) | 59 (33) | 67 (24) | 71 (20) | 77 (17) | 83 (13) | 88 (10) | 90 (8) | 92 (8) |
+
+With 20, the false holes are above 10 per 100 with small (13.8) and medium differences (12.9). It is the mean of plates with one and two holes; the program cannot know which one it has.
+
+**P06, first hole (only looked, processor only, 35 recordings, fine-tuned AI).**
+- Not the place alone: P02 has a hole of the same size 40 mm away, also with one direct path through it, and it is found in 100% of the scans in every condition.
+- Not the differences between the plates: size and sign of the differences in thickness and direction, crosstalk, PZTs and noise are the same in scans with and without the hole.
+- The recordings: with at most one recording through or near the second hole the first is found in 96 / 87 / 93% (none, small, medium), with four or more in 75 / 60 / 48%. Recordings through the first hole itself matter less.
+- When it is missed, a false hole is drawn in 65 to 75% of the scans (15 to 18% when it is found): often the change is seen, but drawn in the wrong place.
+- 280 recordings: 10 pass within 25 mm of the first hole, 20 of the second. In 120 of 280 the echoes of both holes have nearly the same length (60 mm).
+- Reading: the second hole hides the first one, and few paths go through the first. The distance (124 mm) alone does not explain it: P05 has 129 mm and does better (87 to 98%). To separate distance, angle and place, plates with only one of the two holes, or with the pair turned, would have to be simulated. That was not done.

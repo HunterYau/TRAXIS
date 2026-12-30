@@ -2,11 +2,12 @@
 import numpy as np
 
 NOT_ENOUGH = 'not enough recordings'; COUNTS = (3, 5, 7, 10, 12, 15, 20, 25, 30, 35); FOUND, FALSE = 80., 10.          # percent of the holes; false holes per 100 scans
+FEWEST = 25          # chosen with `smallest` on 240 adaptive training plates on 2026-12-29 (repeat.py, REPORT.md, Later work 33)
 TARGETS = dict(position_mm=3., width=.10, depth_mm=.2, dice=.80); E = 1e-9
 NAMES = ('all holes found', 'no false hole', 'position', 'width', 'depth', 'Dice'); ALL = 'all targets'
 
 
-def answer(maps, used, fewest):
+def answer(maps, used, fewest=FEWEST):
     """maps of one scan made from `used` good recordings -> the maps, or no map at all."""
     if used < fewest: return dict(status=NOT_ENOUGH, maps=None, good_recordings=used, needed=fewest)
     return dict(status='ok', maps=maps, good_recordings=used, needed=fewest)

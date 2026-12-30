@@ -132,10 +132,10 @@ class Scans:
             else: self.good[i].append(o)
         self.count += 1; self._maps = None
 
-    def answer(self, i, fewest):
+    def answer(self, i):
         """The final answer of scan i for a person: its maps, or "not enough recordings" (safeguard.py). The policies always see the maps."""
         from .safeguard import answer
-        return answer({q: v[i] for q, v in self.maps().items()}, len(self.good[i]), fewest)
+        return answer({q: v[i] for q, v in self.maps().items()}, len(self.good[i]))
 
     @torch.no_grad()
     def what_if(self, i, options, truth):
