@@ -2038,6 +2038,20 @@ Asked for by the user. No training. At most 2 GPU hours for this work, tests inc
 
 Healthy scans: 1.3 false holes per 100 (limit 2). It holds on the other half. DAS is weak in these plates; this is reported as it is.
 
+### Later work 34: planned pattern, choice on the training plates (2026-12-29, 22:36; before any scan of a checking plate with it)
+
+All 68 versions on 26 training plates, the best five on all 102 with three draws (average map score over the first 30 recordings):
+
+| Version | score | draws |
+|---|---|---|
+| one frequency after the other, long first, first 2 | 0.711 | 0.713 / 0.718 / 0.703 |
+| one frequency after the other, by number, first 2 | 0.695 | 0.696 / 0.700 / 0.689 |
+| one frequency after the other, short first, first 2 | 0.694 | 0.695 / 0.704 / 0.684 |
+| the frequency changes from pair to pair, long first, first 1 | 0.681 | 0.693 / 0.683 / 0.667 |
+| the frequency changes from pair to pair, short first, first 0 | 0.673 | 0.673 / 0.679 / 0.668 |
+
+**Chosen: one frequency after the other, order of the rest "long first", first frequency number 2 (0 = 100 kHz, 4 = 300 kHz).** The frequency order matters most: the worst version (one frequency after the other, long first, first 0) had 0.437 on the 26 plates. First recordings: P1>P5@200, P3>P7@200, P2>P6@200, P4>P8@200, P1>P4@200, P1>P6@200, P2>P5@200, P2>P7@200, P3>P6@200, P3>P8@200, P4>P7@200, P5>P8@200. Full list: `varied_7/results/pattern.json`.
+
 ## Later work 35 (2026-12-29): rules for the side project "Model B" (DAS + ResNet + U-Net), fixed before the final test
 
 Decision of the user. Model B is a side project. It comes last, after the final test of the main AI. No code for it is written now.
