@@ -1791,3 +1791,32 @@ Asked for by the user. **The fine-tuned reconstruction AI (`varied_4/work/recons
 - Every step was tried with 12 adaptive training plates in the place of all plates; the final test with 4 adaptive training plates. This trial found an error that would have stopped the final test halfway ("not measurable" was read back as empty); repaired, with a test.
 - Timed with adaptive training plates, 15% on top, GPU hours: rule and new list 1.5, first comparison 0.8, labels 0.28 per pass, training 0.27 per seed, second comparison 0.2, list to 70 0.75. With 8 passes 6.3 together, so about 24 of 26: 8 passes fit. The plan calculates this again before the labels.
 - The same recordings calculated twice differ by 0.02% (rounding on the graphics card); another draw differs by more than 100%.
+
+## Later work 33 (2026-12-29): a mistake in our tests, found by a review. Plan and limits, written before any new result
+
+**The mistake.** `retrain.condition()` chose the real-world differences (thickness, direction, PZTs, crosstalk, edges, pulse, noise, hum) from the name of the plate only, not from the number of the scan. So with small, medium or strong differences
+- all 50 healthy scans of a condition had one and the same set,
+- all 200 (or 500) scans of a real plate copy had one and the same set,
+- both draws of each of the 105 checking plates shared the set of their plate (105 different sets, not 210).
+
+Scans without extra differences are not affected. Neither are training, labels, the old adaptive comparisons (they had no extra differences), or the plan of Later work 32: its conditions were written with plate and draw from the start, so its 5 draws have 5 sets, the same for all methods. The prepared final test was affected; it was not run.
+
+**Old numbers that rest on one set** (they stay in the files and in this report, but must not be used as an average over plates): Later work 31, healthy scans with small, medium or strong differences (also "22 -> 0 false holes"), and all numbers of the real plate copies with medium differences, sharp and rounded. The same holds for the healthy scans with differences in Later work 28 to 30. The results of the 105 checking plates stay valid as an average over 105 sets; only the two draws of a plate are not independent in this.
+
+**Glue and PZT positions.** Checking and final-test plates have glue thicknesses and position errors that were chosen once per plate: all draws of a plate share them, also the 5 draws of the adaptive comparison (on purpose since the split; the user can change that). Healthy scans: chosen once per scan, so 50 different ones. Real plate copies and training plates: new for every scan.
+
+**Repair.** The set now depends on plate and scan number, in one function for all tests. Same scan, same set, for all AIs and methods.
+
+**Repeat, no training, at most 1.5 GPU hours; old (45,000 steps) and new (fine-tuned) reconstruction AI, both with today's preparation (nothing hidden, crosstalk removed), exact arithmetic**
+1. Healthy plate: 500 scans with 500 different sets, glue and positions, for each of none, small, medium, strong; 35 recordings.
+2. Real plate copies P02 to P06, sharp and rounded: 200 scans with 200 different sets each, for none, small and medium; 35 and 70 recordings. Full real-life effects everywhere.
+
+**Limit, fixed by the user:** the new AI stays if it draws at most 2 false holes per 100 healthy scans for none, for small and for medium, and in none of these three more than the old AI. Otherwise everything stops and the user decides. Strong is reported only.
+
+**Strict targets,** each by itself and all together, in every table from now on: all holes found; no false hole; position within 3 mm; width within 10%; depth within 0.2 mm; Dice at least 0.80. Position, width and depth can only be judged if a hole is found, so they are counted among the scans in which all holes are found and must hold for every hole. For two-hole plates: how often both holes are found.
+
+**Safeguard.** With fewer good recordings than a smallest number, the answer is "not enough recordings" and no map; the warning that the healthy scan doesn't fit uses the number of recordings really used. The number is chosen on the adaptive training plates (the reconstruction AI never trained on them), new AI, one scan per plate, 240 plates chosen evenly: the smallest of 3, 5, 7, 10, 12, 15, 20, 25, 30, 35 good recordings for which, there and with every larger number, at least 80% of the holes are found with at most 10 false holes per 100 scans (the user's own numbers from the rule for P03), with none, small and medium differences. The scans of the adaptive AI still begin with one recording, and its benchmarks don't change: only the final answer is held back.
+
+**P06, first hole:** only a look; changes nothing.
+
+**Order.** The adaptive plan is stopped at the end of its running step (new fixed list), nothing is lost. Then tests, this repeat, and if the limit holds the adaptive plan goes on by itself.
