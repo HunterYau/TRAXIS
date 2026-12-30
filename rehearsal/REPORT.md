@@ -2005,6 +2005,8 @@ Asked for by the user. No training. At most 2 GPU hours for this work, tests inc
 
 **5. Final test program.** The finished methods from 1 to 4 are added, tried on a few training plates, timed, frozen again, and not run. The older frozen file is kept.
 
+**Change before any result on checking plates (22:16):** one variant of the pattern takes 37 s on the 102 training plates, 68 would take 0.7 GPU hours. So all variants are compared on 26 balanced ones of these plates with one draw, and the best five on all 102 with three draws.
+
 ### Later work 34: finer measuring, choice on the training plates (2026-12-29, 22:14; no map of a checking plate existed yet)
 
 483 adaptive training plates, small differences, 35 and 70 recordings, 1,238 found holes. Average error in mm:

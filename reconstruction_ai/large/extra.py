@@ -16,7 +16,7 @@ from .repeat import NEW, Repeat, own_places
 from .retrain import End, NONE, condition, every, one
 from .tune_plan import exact
 
-HOURS, START = 2., 23.561972; LEVELS = (NONE, MAIN, MEDIUM); COUNTS = (10, 20, 35, 40, 50, 60, 70, 80, 100, 120, 160, 200, 240, 280); FEWER = (35, 40, 70, 80, 160, 280); PART, SCANS = 40, 300; TUNING, CHECK = 'DAS tuning', 'DAS check'
+HOURS, START = 2., 23.561972; LEVELS = (NONE, MAIN, MEDIUM); COUNTS = (10, 20, 35, 40, 50, 60, 70, 80, 100, 120, 160, 200, 240, 280); FEWER = (35, 40, 70, 80, 160, 280); PART, SCANS, FEW = 40, 300, 26; TUNING, CHECK = 'DAS tuning', 'DAS check'
 
 
 class Extra(Repeat):
@@ -74,13 +74,18 @@ class Extra(Repeat):
         from .pattern import pattern, variants
         F = Final(); t = read_json(F.A/'tables.json'); f = self.W/'pattern_tried.json'; z = read_json(f) if f.exists() else dict(first=[], best=[])
         with self.work('extra pattern') as g:
-            u = F.setup(g, self.W/'pattern'); A = u.pool('adaptive_training'); at = [A.ids.index(i) for i in t['plates']]; V = variants(); benches = {}
-            def play(v, d):
-                if d not in benches: benches[d] = ad.Bench(u.link, A, at, case=u.main, draw=f'list {d}', differences=u.differences)
-                b = benches[d]; q = ad.FixedList(OPT, [[o] for o in pattern(**v)]); self.spent(g); return ad.mean_score([r for G in ad.groups(SimpleNamespace(available=b.have), range(len(at))) for r in ad.run(b, G, q, F.steps, guard=g)])
-            for v in V[len(z['first']):]: z['first'].append(dict(v, score=play(v, 0))); save_json(f, z); print(z['first'][-1], flush=True)
+            u = F.setup(g, self.W/'pattern'); A = u.pool('adaptive_training'); at = [A.ids.index(i) for i in t['plates']]; few = [at[i] for i in ad.balanced([A.defects[i] for i in at], FEW)]; V = variants(); benches = {}
+            def play(v, d, at=at):
+                k = d, len(at)
+                if k not in benches: benches.clear(); benches[k] = ad.Bench(u.link, A, at, case=u.main, draw=f'list {d}', differences=u.differences)
+                b = benches[k]; q = ad.FixedList(OPT, [[o] for o in pattern(**v)]); self.spent(g); return ad.mean_score([r for G in ad.groups(SimpleNamespace(available=b.have), range(len(at))) for r in ad.run(b, G, q, F.steps, guard=g)])
+            for v in V[len(z['first']):]: z['first'].append(dict(v, score=play(v, 0, few))); save_json(f, z); print(z['first'][-1], flush=True)
             top = sorted(z['first'], key=lambda r: -r['score'])[:5]
-            for v in top[len(z['best']):]: k = {q: v[q] for q in ('way', 'order', 'first')}; S = [v['score'], play(k, 1), play(k, 2)]; z['best'].append(dict(k, score=float(np.mean(S)), draws=S)); save_json(f, z); print(z['best'][-1], flush=True)
+            for d in range(3):                                            # one draw after the other: its recordings are made only once
+                for i, v in enumerate(top):
+                    if d == 0 and i == len(z['best']): z['best'].append(dict({q: v[q] for q in ('way', 'order', 'first')}, draws=[]))
+                    b = z['best'][i]
+                    if len(b['draws']) == d: b['draws'].append(play({q: b[q] for q in ('way', 'order', 'first')}, d)); b['score'] = float(np.mean(b['draws'])); save_json(f, z); print(b, flush=True)
         b = max(z['best'], key=lambda r: r['score']); k = {q: b[q] for q in ('way', 'order', 'first')}; L = pattern(**k)
         if len(set(L)) != 140 or not np.isfinite([r['score'] for r in z['first']+z['best']]).all(): raise End('the pattern has invalid numbers')
         return dict(chosen=k, score=b['score'], list=L, names=[OPT.name(o) for o in L], tried=z, plates=len(t['plates']), chosen_on='adaptive training plates')
