@@ -1971,3 +1971,46 @@ With 20, the false holes are above 10 per 100 with small (13.8) and medium diffe
 - When it is missed, a false hole is drawn in 65 to 75% of the scans (15 to 18% when it is found): often the change is seen, but drawn in the wrong place.
 - 280 recordings: 10 pass within 25 mm of the first hole, 20 of the second. In 120 of 280 the echoes of both holes have nearly the same length (60 mm).
 - Reading: the second hole hides the first one, and few paths go through the first. The distance (124 mm) alone does not explain it: P05 has 129 mm and does better (87 to 98%). To separate distance, angle and place, plates with only one of the two holes, or with the pair turned, would have to be simulated. That was not done.
+
+## Later work 34 (2026-12-29): finer measuring, DAS, the planned fixed pattern, all 280 recordings. Plan and rules, written before any code or result
+
+Asked for by the user. No training. At most 2 GPU hours for this work, tests included, and at most 26 for everything (23.56 used). The AIs, the main opponent, the benchmarks and the verdict rules do not change. No final test. New folder: `TRAXIS-ai/varied_7`; everything older is only read.
+
+**Conditions as before.** Full real-life effects; main condition: small differences; also none and medium. Every scan has its own differences, the same for all methods. "Checking plates": the 105 of the reconstruction AI (2 draws) and the 52 of the adaptive AI (5 draws).
+
+**1. Finer measuring of width and position**
+- Today a hole is the connected cells with probability >= 0.5; width and position come from whole cells of 3.9 mm. Finding, separating and rejecting holes stays exactly like this. Only the numbers of a hole that was found are measured again.
+- Tried, only on maps of the 483 adaptive training plates: sums weighted by probability around the hole, the outline between the cells (interpolated) at several levels, and for both a straight-line correction of the width. The correction may use only what the map shows (measured width, measured depth), never the true size, and is a plain straight line, so it can't jump to the sizes we happen to have.
+- Choice: the smallest average width error (small differences, 35 and 70 recordings) when every true width is left out of the fit once and then measured. Position and depth must not be worse on the training plates.
+- Also answered: is the width error systematic by true width or depth?
+- **Tested once** on the 105 checking plates, after the choice is committed. **Used only if**, with small differences, 35 and 70 recordings together, the average width error is at least 0.5 mm smaller, the average position and depth errors are not larger, and for none, small and medium not fewer holes are found and there are not more false holes.
+- If it is used, it is shown beside the old numbers. The benchmarks, goals and verdict keep the old measuring, because their rules were fixed before.
+
+**2. DAS (delay and sum) without AI**
+- It gets the same inputs as the AI: recordings after crosstalk removal and subtraction of the corrected healthy scan, and the same calculated arrival times. Every map point adds up the strength of the change at its arrival times. Holes are the peaks; width and depth come from a straight-line formula on the strengths at the peak. No neural network.
+- Tuned only on adaptive training plates and healthy scans made for this: which waves, weights, background, smoothing, limits. Goal: highest average map score (small differences, 35 and 70 recordings) with at most 2 false holes per 100 healthy scans. Half of the plates tune, the other half show whether it holds.
+- Its holes are drawn as discs, so exactly the same score, goals and strict targets are used as for the AI.
+- Compared on the 105 checking plates (same recordings as the AI) and on the 52 plates (random, old list, planned pattern).
+
+**3. The planned fixed pattern**
+- Order: diagonal corner pairs (P1-P5, P3-P7), then opposite edge pairs (P2-P6, P4-P8), then the other 24 pairs. The lower number sends. As in the other lists, no pair is measured in both directions.
+- The user's plan leaves open: the order of the frequencies, whether a pair is measured with all frequencies at once, and the order of the other pairs. These are chosen on the 102 training plates of the new list: highest average score over the first 30 recordings with the final reconstruction AI (all variants with one draw, the best five with three).
+- Compared on the 52 checking plates like the other lists. **The main opponent stays the old fixed list.** If the pattern scores higher than the old list there, nothing is changed and the user decides.
+
+**4. All 280 recordings as reference**
+- 105 checking plates, 2 draws, random order; 10 to 280 recordings, among them 40, 80 and 160.
+- **Error = 1 - average map score.** Answer: the smallest tested number from which on the error, also with every larger tested number, is at most 10% higher than with all 280. The same is shown separately for missed holes, position, width, depth and Dice.
+- Also on the 52 adaptive checking plates, so that the number can be given for every method up to 70 recordings.
+- The reconstruction AI practised with 1 to 70 recordings. More were never practised. If the error with 280 is not the smallest one, that is said.
+
+**5. Final test program.** The finished methods from 1 to 4 are added, tried on a few training plates, timed, frozen again, and not run. The older frozen file is kept.
+
+## Later work 35 (2026-12-29): rules for the side project "Model B" (DAS + ResNet + U-Net), fixed before the final test
+
+Decision of the user. Model B is a side project. It comes last, after the final test of the main AI. No code for it is written now.
+
+- **Fair comparison:** a fresh Model A and a fresh Model B, with the same plates, signals, corrections, steps, seeds (two each) and tests. About the same size if possible. Neither starts from the finished main AI.
+- Model B is planned, trained and chosen only with training and checking plates, never with final-test results.
+- After that, both fresh models may run once on the final-test plates. Nothing is changed afterwards.
+- The main AI and the adaptive AI never change because of this side project, whatever the result is.
+- When the main work is finished, the user gets a plan with GPU hours first.
