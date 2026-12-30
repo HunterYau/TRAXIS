@@ -57,7 +57,7 @@ class Rules(unittest.TestCase):
     def test_steps(self): self.assertEqual(R.steps_that_fit(.28, 15., 2.), 60000); self.assertEqual(R.steps_that_fit(.01, 15., 2.), 60000); n = R.steps_that_fit(.5, 15., 2.); self.assertEqual(n, 60000 if R.TEST_HOURS < .6 else int((9-R.TEST_HOURS)*7.2)*1000); self.assertLessEqual(15+2+R.TEST_HOURS+n*.5/3600, 26)
 
     def test_mixes(self):
-        s = core.load_settings(); a, b = R.mix(s, s, False), R.mix(s, s, True); self.assertTrue(unequal.on(a) and unequal.on(b) and V.on(b)); self.assertFalse(V.on(a)); self.assertNotIn('more_often', a['training']); self.assertEqual(a['C'], b['C']); self.assertEqual(s['limits']['gpu_hours'], 26)
+        s = core.load_settings(); a, b = R.mix(s, s, False), R.mix(s, s, True); self.assertTrue(unequal.on(a) and unequal.on(b) and V.on(b)); self.assertFalse(V.on(a)); self.assertNotIn('more_often', a['training']); self.assertEqual(a['C'], b['C']); self.assertEqual(s['limits']['gpu_hours'], 40)
 
     def test_plates_shown_more_often(self):
         class S: plates = [dict(defects=d) for d in [[[1, 1, 30, 1.5]]]*6+[[[1, 1, 20, .75]]]*2+[[[1, 1, 30, 1.5], [9, 9, 30, 1.5]]]*3+[[[1, 1, 20, .75], [9, 9, 30, 1.5]]]]

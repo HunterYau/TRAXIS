@@ -2238,3 +2238,7 @@ Everything is done twice: draws 0 and 1, then new draws 2 and 3 with new healthy
 - Eight views turn exactly: turning and turning back changes nothing, and the turned PZT places are those of the other PZTs. On 80 training plates they hardly helped (position 4.49 -> 4.59 mm with 35, 3.83 -> 3.79 mm with 70 recordings, small differences); the night looks at 240.
 - The 39 plates with unseen sizes: converted, no problems, glue parts of all 39, label "test", none of the four sizes in training. Nearest training hole 7.07 mm, the same as for the 239.
 - Backup before the night, write-protected, checksums read back: `~/TRAXIS-backup-before-night-2026-12-30`.
+
+### Later work 36: automatic tests before the start (2026-12-30, 00:46)
+
+The first run of the tests stopped the night at 00:25. Four tests expected the old limit of 26 GPU hours, which the user raised to 40; three had the number written in, the fourth needs an example that is too slow for the limit. Only these numbers in the tests were changed (26 -> 40; seconds per step in the example doubled), no program. The known rounding test also failed (0.00031, limit 0.0002) and follows its own rule. 18 minutes were lost.

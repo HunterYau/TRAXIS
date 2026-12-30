@@ -14,7 +14,7 @@ from reconstruction_ai.large.tests import test_honest
 class Rules(unittest.TestCase):
     def test_settings(self):
         s = core.load_settings(); q = X.with_crosstalk_removed(s); self.assertEqual(prepare.steps_version(q), 3); self.assertNotIn('crosstalk', s['bad_readings']); a, b = copy.deepcopy(q), H.nothing_hidden(s); a['bad_readings'].pop('crosstalk'); a['preparation'] = b['preparation']; self.assertEqual(a, b); self.assertEqual(X.with_crosstalk_removed(q), q); self.assertNotIn('crosstalk', H.nothing_hidden(s)['bad_readings'])
-        self.assertEqual(s['limits']['gpu_hours'], 26)
+        self.assertEqual(s['limits']['gpu_hours'], 40)
 
     def test_limits_of_step_1(self):
         def go(refused=10., now=70., found=68., without=95., with_=94.):

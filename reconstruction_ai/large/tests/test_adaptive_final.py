@@ -16,7 +16,7 @@ def rows(name, score, plates=52, draws=5, steps=30, **k):
 
 class Rules(unittest.TestCase):
     def test_what_is_fixed(self):
-        self.assertEqual((F.ALL, R.ALL, core.load_settings()['limits']['gpu_hours']), (26., 26., 26)); self.assertEqual((F.MAIN, F.CONDITIONS, F.DRAWS, F.LIST_DRAWS, F.SEEDS, F.CHECKING, F.PASSES), ('all small', ('all small', R.NONE, 'all medium'), 5, 3, (0, 1, 2), 52, (4, 8)))
+        self.assertEqual((F.ALL, R.ALL, core.load_settings()['limits']['gpu_hours']), (26., 26., 40)); self.assertEqual((F.MAIN, F.CONDITIONS, F.DRAWS, F.LIST_DRAWS, F.SEEDS, F.CHECKING, F.PASSES), ('all small', ('all small', R.NONE, 'all medium'), 5, 3, (0, 1, 2), 52, (4, 8)))
         self.assertEqual(__import__('hashlib').sha256(F.Final().model.read_bytes()).hexdigest(), F.MODEL_SHA)
 
     def test_main_opponent_and_version(self):
