@@ -2052,6 +2052,141 @@ All 68 versions on 26 training plates, the best five on all 102 with three draws
 
 **Chosen: one frequency after the other, order of the rest "long first", first frequency number 2 (0 = 100 kHz, 4 = 300 kHz).** The frequency order matters most: the worst version (one frequency after the other, long first, first 0) had 0.437 on the 26 plates. First recordings: P1>P5@200, P3>P7@200, P2>P6@200, P4>P8@200, P1>P4@200, P1>P6@200, P2>P5@200, P2>P7@200, P3>P6@200, P3>P8@200, P4>P7@200, P5>P8@200. Full list: `varied_7/results/pattern.json`.
 
+### Later work 34: results on the checking plates (2026-12-29, 23:02; 0.87 GPU hours with the trials before it, no training, no final test)
+
+**Finer measuring: not used.** The one test on the 105 plates (small differences, 35 and 70 recordings): width error 2.95 -> 2.79 mm, 0.16 mm better instead of the needed 0.5 mm. The other conditions of the rule hold. The old measuring stays everywhere.
+
+| differences, recordings | width mm | position mm | depth mm | found % | false per 100 |
+|---|---|---|---|---|---|
+| no extra difference, 35 and 70 | 2.94 -> 2.78 | 3.49 -> 3.47 | 0.047 -> 0.047 | 96.8 -> 96.8 | 2.6 -> 2.6 |
+| no extra difference, 35 | 3.15 -> 2.90 | 4.04 -> 4.02 | 0.051 -> 0.051 | 96.1 -> 96.1 | 3.8 -> 3.8 |
+| no extra difference, 70 | 2.74 -> 2.66 | 2.94 -> 2.92 | 0.043 -> 0.043 | 97.5 -> 97.5 | 1.4 -> 1.4 |
+| all small, 35 and 70 | 2.95 -> 2.79 | 4.25 -> 4.24 | 0.055 -> 0.055 | 95.0 -> 95.0 | 3.8 -> 3.8 |
+| all small, 35 | 3.19 -> 2.94 | 4.87 -> 4.87 | 0.058 -> 0.058 | 92.9 -> 92.9 | 6.7 -> 6.7 |
+| all small, 70 | 2.72 -> 2.63 | 3.66 -> 3.64 | 0.052 -> 0.052 | 97.2 -> 97.2 | 1.0 -> 1.0 |
+| all medium, 35 and 70 | 3.13 -> 2.99 | 4.55 -> 4.59 | 0.064 -> 0.064 | 94.1 -> 94.3 | 4.8 -> 4.5 |
+| all medium, 35 | 3.42 -> 3.19 | 5.21 -> 5.29 | 0.073 -> 0.072 | 91.8 -> 92.2 | 6.2 -> 5.7 |
+| all medium, 70 | 2.86 -> 2.80 | 3.93 -> 3.92 | 0.055 -> 0.055 | 96.5 -> 96.5 | 3.3 -> 3.3 |
+
+**DAS without AI** against the final AI, 105 plates, 2 draws, the same recordings:
+
+| differences, recordings, method | map score | found % | false per 100 | position / width / depth mm | goal 1 % | goal 2 % |
+|---|---|---|---|---|---|---|
+| no extra difference, 10, DAS | 0.165 | 15.2 | 59.0 | 12.8 / 6.2 / 0.29 | 16 | 1 |
+| no extra difference, 35, DAS | 0.253 | 28.0 | 54.8 | 12.4 / 6.0 / 0.28 | 27 | 0 |
+| no extra difference, 35, AI | 0.869 | 96.1 | 3.8 | 4.0 / 3.2 / 0.05 | 94 | 60 |
+| no extra difference, 70, DAS | 0.311 | 36.5 | 48.1 | 12.8 / 5.8 / 0.26 | 34 | 2 |
+| no extra difference, 70, AI | 0.901 | 97.5 | 1.4 | 2.9 / 2.7 / 0.04 | 96 | 72 |
+| no extra difference, 280, AI | 0.863 | 94.7 | 1.9 | 2.2 / 4.4 / 0.07 | 93 | 51 |
+| all small, 10, DAS | 0.131 | 10.3 | 61.4 | 14.0 / 5.6 / 0.27 | 12 | 0 |
+| all small, 35, DAS | 0.250 | 28.0 | 52.4 | 13.3 / 5.5 / 0.26 | 26 | 1 |
+| all small, 35, AI | 0.836 | 92.9 | 6.7 | 4.9 / 3.2 / 0.06 | 90 | 50 |
+| all small, 70, DAS | 0.307 | 35.8 | 43.3 | 13.4 / 5.7 / 0.25 | 34 | 0 |
+| all small, 70, AI | 0.888 | 97.2 | 1.0 | 3.7 / 2.7 / 0.05 | 96 | 67 |
+| all small, 280, DAS | 0.362 | 43.6 | 37.6 | 12.7 / 5.8 / 0.24 | 39 | 1 |
+| all small, 280, AI | 0.850 | 92.6 | 3.3 | 2.7 / 3.8 / 0.08 | 90 | 51 |
+| all medium, 10, DAS | 0.120 | 8.5 | 47.1 | 14.6 / 6.1 / 0.24 | 9 | 0 |
+| all medium, 35, DAS | 0.203 | 20.9 | 45.7 | 13.0 / 5.8 / 0.28 | 19 | 0 |
+| all medium, 35, AI | 0.819 | 91.8 | 6.2 | 5.2 / 3.4 / 0.07 | 88 | 41 |
+| all medium, 70, DAS | 0.264 | 30.1 | 37.1 | 13.9 / 6.3 / 0.27 | 28 | 0 |
+| all medium, 70, AI | 0.875 | 96.5 | 3.3 | 3.9 / 2.9 / 0.06 | 94 | 60 |
+| all medium, 280, AI | 0.859 | 94.3 | 3.3 | 2.8 / 3.7 / 0.07 | 91 | 57 |
+
+Healthy scans (100 new ones each), DAS, false holes per 100 with 35 / 70 recordings: none 1 / 0, small 1 / 0, medium 5 / 1. DAS never found both holes of a two-hole plate. More recordings help it (43.6% with all 280), but it stays far behind. DAS on the 52 plates, small differences, 5 draws (order of the recordings, number):
+
+| order, recordings | map score | found % | false per 100 | position / width / depth mm | goal 1 % | goal 2 % |
+|---|---|---|---|---|---|---|
+| random, 10 | 0.127 | 9.7 | 58.1 | 11.5 / 6.9 / 0.26 | 12 | 0 |
+| random, 30 | 0.241 | 27.5 | 50.0 | 12.1 / 6.8 / 0.29 | 28 | 0 |
+| random, 70 | 0.319 | 40.0 | 36.9 | 12.3 / 6.6 / 0.28 | 38 | 0 |
+| old fixed list, 10 | 0.225 | 24.4 | 50.0 | 11.7 / 7.5 / 0.30 | 27 | 1 |
+| old fixed list, 30 | 0.287 | 36.2 | 41.5 | 13.1 / 7.1 / 0.31 | 37 | 0 |
+| old fixed list, 70 | 0.340 | 43.1 | 33.1 | 12.3 / 7.0 / 0.28 | 43 | 0 |
+| planned pattern, 10 | 0.207 | 21.6 | 57.3 | 11.0 / 6.7 / 0.27 | 23 | 0 |
+| planned pattern, 30 | 0.335 | 40.9 | 31.9 | 11.2 / 6.9 / 0.32 | 43 | 0 |
+| planned pattern, 70 | 0.358 | 45.3 | 32.7 | 11.0 / 7.2 / 0.32 | 45 | 0 |
+
+This is one DAS that was built and tuned in one evening, not the best possible one. The statement is only: this DAS, with the same inputs.
+
+**Planned pattern** with the final AI, 52 plates, 5 draws; average map score over the first 30 recordings, then recordings until 80% reach goal 1 / 50% reach goal 2 for all, one-hole and two-hole plates:
+
+| condition: method | score | all | one hole | two holes |
+|---|---|---|---|---|
+| all small, senders all: random | 0.641 | 17 / >30 | 8 / 22 | >30 / >30 |
+| all small, senders all: uncertainty rule | 0.695 | 13 / 21 | 5 / 15 | >30 / >30 |
+| all small, senders all: old fixed list | 0.709 | 10 / 26 | 5 / 20 | >30 / >30 |
+| all small, senders all: planned pattern | 0.694 | 12 / 22 | 7 / 18 | 22 / >30 |
+| all small, senders all: existing adaptive AI | 0.770 | 8 / 15 | 4 / 12 | 18 / >30 |
+| no extra difference, senders all: random | 0.688 | 12 / 24 | 7 / 20 | >30 / >30 |
+| no extra difference, senders all: uncertainty rule | 0.730 | 11 / 18 | 5 / 13 | >30 / >30 |
+| no extra difference, senders all: old fixed list | 0.756 | 6 / 20 | 4 / 17 | 23 / >30 |
+| no extra difference, senders all: planned pattern | 0.725 | 9 / 21 | 5 / 18 | 16 / >30 |
+| no extra difference, senders all: existing adaptive AI | 0.792 | 8 / 13 | 4 / 10 | 15 / >30 |
+| all medium, senders all: random | 0.590 | 21 / >30 | 11 / 28 | >30 / >30 |
+| all medium, senders all: uncertainty rule | 0.667 | 16 / >30 | 6 / 20 | >30 / >30 |
+| all medium, senders all: old fixed list | 0.668 | 13 / 27 | 6 / 22 | >30 / >30 |
+| all medium, senders all: planned pattern | 0.653 | 14 / 28 | 8 / 21 | 23 / >30 |
+| all medium, senders all: existing adaptive AI | 0.742 | 9 / 18 | 5 / 13 | 22 / >30 |
+| all small, senders P1P2: random | 0.690 | 15 / 22 | 5 / 17 | >30 / >30 |
+| all small, senders P1P2: uncertainty rule | 0.676 | 13 / 21 | 6 / 14 | >30 / >30 |
+| all small, senders P1P2: old fixed list | 0.705 | 10 / 20 | 5 / 15 | >30 / >30 |
+| all small, senders P1P2: planned pattern | 0.719 | 10 / 16 | 5 / 13 | >30 / >30 |
+| all small, senders P1P2: existing adaptive AI | 0.756 | 8 / 15 | 3 / 11 | >30 / >30 |
+
+- Main condition: pattern minus old list -0.015 (95%: -0.041 to +0.009): no clear difference. One-hole plates -0.030 (-0.058 to -0.004) worse, two-hole plates +0.036 (-0.018 to +0.085), only 12 plates. Without extra differences it is worse (-0.031, -0.047 to -0.015); medium -0.015 (-0.042 to +0.010); only P1 and P2 +0.014 (-0.008 to +0.037).
+- The old list stays the main opponent (rule 3). The adaptive AI is +0.076 (+0.058 to +0.095) better than the pattern.
+
+**All 280 recordings** (105 plates, small differences, 2 draws; error = 1 - map score):
+
+| recordings | error | missed holes % | false per 100 | position mm | width mm | depth mm |
+|---|---|---|---|---|---|---|
+| 10 | 0.350 | 27.7 | 22.4 | 7.9 | 6.2 | 0.085 |
+| 20 | 0.251 | 17.0 | 11.9 | 6.5 | 4.4 | 0.065 |
+| 35 | 0.164 | 7.1 | 6.7 | 4.9 | 3.2 | 0.058 |
+| 40 | 0.152 | 5.7 | 3.8 | 4.7 | 3.3 | 0.056 |
+| 50 | 0.133 | 3.5 | 4.8 | 4.2 | 3.2 | 0.055 |
+| 60 | 0.121 | 3.2 | 4.3 | 3.9 | 2.9 | 0.050 |
+| 70 | 0.112 | 2.8 | 1.0 | 3.7 | 2.7 | 0.052 |
+| 80 | 0.110 | 2.8 | 1.9 | 3.4 | 2.8 | 0.051 |
+| 100 | 0.102 | 2.1 | 1.4 | 3.2 | 2.6 | 0.053 |
+| 120 | 0.104 | 3.2 | 1.0 | 3.1 | 2.6 | 0.053 |
+| 160 | 0.106 | 3.2 | 1.4 | 2.9 | 2.8 | 0.056 |
+| 200 | 0.118 | 4.6 | 2.9 | 2.8 | 2.9 | 0.062 |
+| 240 | 0.132 | 6.0 | 2.9 | 2.7 | 3.3 | 0.068 |
+| 280 | 0.150 | 7.4 | 3.3 | 2.7 | 3.8 | 0.077 |
+
+- **By the rule (at most 10% above the error with all 280): 35 recordings** (none 35, small 35, medium 70).
+- **But 280 is not the best number.** The error is smallest with 100 (small), 160 (none, medium) and rises again after that. The AI practised with 1 to 70 recordings only; that is a likely reason, it was not tested. Position keeps getting better up to 240, width and depth get worse after 120 or so. Against the smallest error, 10% is reached with 70 (small), 80 (none) and 160 (medium) recordings.
+- For position alone 160 recordings are needed.
+- 52 plates, main condition, limit 0.141 (error with all 280 there: 0.128): random 48; uncertainty rule 70; old fixed list 41; new fixed list 35; planned pattern 31; existing adaptive AI 20.
+
+**Strict targets again, now every scan with its own differences.** The table in Later work 33 for the 105 plates used the saved scans of Later work 31, in which both draws of a plate shared one set of differences. This table replaces it for small and medium; "none" is the same to the last digit.
+
+| differences, recordings, plates | all found | no false | position | width | depth | Dice | all together | both / one / none |
+|---|---|---|---|---|---|---|---|---|
+| no extra difference, 35, all plates | 95 | 96 | 39 | 59 | 93 | 66 | 27 |  |
+| no extra difference, 35, one-hole plates | 99 | 99 | 54 | 74 | 99 | 82 | 40 |  |
+| no extra difference, 35, two-hole plates | 86 | 90 | 6 | 27 | 81 | 36 | 3 | 86 / 14 / 0 |
+| no extra difference, 70, all plates | 97 | 99 | 55 | 63 | 96 | 80 | 37 |  |
+| no extra difference, 70, one-hole plates | 100 | 100 | 70 | 79 | 100 | 91 | 54 |  |
+| no extra difference, 70, two-hole plates | 90 | 96 | 25 | 28 | 88 | 61 | 3 | 90 / 10 / 0 |
+| all small, 35, all plates | 91 | 94 | 36 | 52 | 93 | 55 | 19 |  |
+| all small, 35, one-hole plates | 99 | 99 | 49 | 64 | 98 | 73 | 29 |  |
+| all small, 35, two-hole plates | 76 | 86 | 5 | 24 | 82 | 19 | 0 | 76 / 22 / 1 |
+| all small, 70, all plates | 96 | 99 | 47 | 63 | 96 | 74 | 33 |  |
+| all small, 70, one-hole plates | 100 | 100 | 62 | 81 | 100 | 87 | 49 |  |
+| all small, 70, two-hole plates | 89 | 97 | 14 | 25 | 86 | 49 | 3 | 89 / 11 / 0 |
+| all medium, 35, all plates | 89 | 94 | 25 | 53 | 90 | 49 | 15 |  |
+| all medium, 35, one-hole plates | 99 | 99 | 33 | 66 | 96 | 65 | 22 |  |
+| all medium, 35, two-hole plates | 69 | 85 | 4 | 18 | 76 | 17 | 1 | 69 / 31 / 0 |
+| all medium, 70, all plates | 95 | 97 | 40 | 60 | 94 | 66 | 25 |  |
+| all medium, 70, one-hole plates | 100 | 100 | 53 | 72 | 99 | 79 | 38 |  |
+| all medium, 70, two-hole plates | 86 | 90 | 11 | 31 | 84 | 40 | 0 | 86 / 14 / 0 |
+
+**Final test program, extended, not run** (`final_run.py`): the planned pattern as another method of the adaptive part; 40, 80, 160 and 280 recordings with small differences; DAS on the same recordings and healthy scans as the AI, and with 10, 20 and 30 recordings of random, old list and pattern. The finer measuring is not in it, because it is not used. Main opponent, benchmarks and verdict are unchanged. Tried on 4 adaptive training plates: every part runs. New frozen file: `varied_5/final_test_ready_2.json` (the first one is kept). The limit of the GPU hours is no longer part of the checksum of the settings, so the user can change it without a new frozen file; every other setting is still checked.
+
+GPU time for the 239 plates, from the measured speeds: adaptive part 2.8 h (18.2 s per method and draw for 52 plates and 30 recordings; 6 methods, 5 draws, 4 conditions), DAS 0.5 h, reconstruction 0.2 h, 40 to 280 recordings below 0.1 h: **about 3.5 hours**, 4 with a reserve. The old estimate was 2.5 to 3 hours without the additions.
+
 ## Later work 35 (2026-12-29): rules for the side project "Model B" (DAS + ResNet + U-Net), fixed before the final test
 
 Decision of the user. Model B is a side project. It comes last, after the final test of the main AI. No code for it is written now.
