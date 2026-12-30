@@ -2005,6 +2005,22 @@ Asked for by the user. No training. At most 2 GPU hours for this work, tests inc
 
 **5. Final test program.** The finished methods from 1 to 4 are added, tried on a few training plates, timed, frozen again, and not run. The older frozen file is kept.
 
+### Later work 34: finer measuring, choice on the training plates (2026-12-29, 22:14; no map of a checking plate existed yet)
+
+483 adaptive training plates, small differences, 35 and 70 recordings, 1,238 found holes. Average error in mm:
+
+| Measuring | width | position |
+|---|---|---|
+| whole cells (today) | 3.60 | 4.20 |
+| weighted by probability, best of five | 3.58 | 4.19 |
+| outline at 0.5 / 0.55 / **0.6** / 0.65 / 0.7 | 3.55 / 3.45 / **3.40** / 3.40 / 3.47 | 4.19 |
+| any of them with a straight-line correction, every width left out once | 4.70 to 4.93 | 4.19 |
+
+- **Chosen: outline at 0.6, without a correction** (`finer.CHOSEN`). Depth, holes found and false holes are the same as before.
+- **Whole cells are not the reason for the error.** On a perfect map they cost only 0.3 mm in width and 0.4 mm in position. The hole in the map of the AI is itself too wide or too narrow by about 4 mm (spread), and in the wrong place by 2 to 6 mm.
+- **The error is systematic by true width, hardly by depth:** 20 mm +3.3, 22.5 mm +5.4, 25 mm +2.0, 30 mm +2.2, 35 mm -1.5, 37.5 mm -1.3, 40 mm -1.3 mm. Small holes are drawn too wide, large ones a little too narrow. With 20 mm width it grows with depth (0.75 mm deep +1.5, 2.0 mm deep +4.5); for the other widths there is no clear order.
+- A correction can't use this, because the true width is not known: a line from the measured width makes the average error larger for widths it has not seen.
+
 ## Later work 35 (2026-12-29): rules for the side project "Model B" (DAS + ResNet + U-Net), fixed before the final test
 
 Decision of the user. Model B is a side project. It comes last, after the final test of the main AI. No code for it is written now.
