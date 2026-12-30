@@ -2256,3 +2256,27 @@ The first run of the tests stopped the night at 00:25. Four tests expected the o
 - **Mistake (mine):** the gradient of the penalty was 2.7 times (0.15) and 9 times (0.5) as strong as that of the usual loss (24 batches, median). The training mostly followed the penalty; the maps became blurred (158 instead of 24 uncertain cells per map), with false holes everywhere, also more than 60 mm away from every hole.
 - **Repair:** only the spot that is drawn at the hole counts, weighted by the probability instead of a steep cut. **Share 0.02**, so that the penalty pulls about a third as hard as the usual loss. This was set from gradient sizes alone, without a third trial, because the user allowed at most two.
 - **Against it:** the repaired penalty was never tried in a short training, so nobody knows yet whether it helps. The comparison on the checking plates with its unchanged limits decides. To undo: `measure.py` of commit 03ec392 and share 0.15.
+
+### Later work 36: comparison on the checking plates and choice (2026-12-30, 03:45, before the final test)
+
+105 plates, average of small and medium differences with 35 and 70 recordings, all four draws together (420 scans per case):
+
+| Version | position mm | width mm | depth mm | strict % | found % | false per 100 |
+|---|---|---|---|---|---|---|
+| AI in use | 4.34 | 3.30 | 0.058 | 24.8 | 94.3 | 4.9 |
+| fine-tuned | 4.34 | 3.04 | 0.057 | 26.8 | 95.4 | 6.1 |
+| eight views | 4.31 | 3.33 | 0.057 | 25.8 | 94.9 | 4.9 |
+| fine-tuned, eight views | 4.29 | 3.07 | 0.056 | 27.1 | 95.6 | 5.7 |
+
+Against the AI in use, first draws / new draws (limits: position at least 0.4 mm better OR strict at least 5 points; found at most 1 lower; false at most 1 more):
+
+| Version | position mm better | strict points | found points | more false per 100 | limits |
+|---|---|---|---|---|---|
+| fine-tuned | -0.08 / +0.08 | +3.0 / +1.2 | +1.2 / +0.9 | +1.5 / +0.8 | missed: better (both), false holes (first) |
+| eight views | +0.03 / +0.03 | +1.8 / +0.4 | +0.8 / +0.3 | +0.7 / -0.6 | missed: better (both) |
+| both | +0.03 / +0.08 | +3.2 / +1.4 | +1.4 / +1.1 | +1.4 / +0.2 | missed: better (both), false holes (first) |
+
+- **Decision: not good enough (case b). The AI in use stays**, so the final test may use it. The needed gain is missed clearly in both sets of draws, not by chance: the position does not get better at all.
+- What speaks against this decision: the fine-tuned AI finds about 1 point more holes and is about 0.25 mm better in width and 2 points in the strict targets. These gains are small, and it draws about 1 more false hole per 100 scans. It is kept (`varied_8/work/reconstruction_night.pt`), not used.
+- Because no new version could be chosen, healthy scans were only made for the AI in use: 0 false holes in 500 scans for none, small and medium with 35 recordings, in both sets.
+- Adaptive AI with five new draws, 52 plates, small differences, average score over 30 recordings: adaptive 0.771, old list 0.717, new list 0.713, pattern 0.702, uncertainty rule 0.699, random 0.663.
