@@ -1,0 +1,142 @@
+{
+ "what": "files, lists and programs of the final test",
+ "version": {
+  "name": "AI in use",
+  "model": "/mnt/nvme/hunter/TRAXIS-ai/varied_4/work/reconstruction_tuned.pt",
+  "sha256": "b84d02d54ad8fa878f76fa51b0f5d79323e574189a101dfaa1bb144b0a3d55d1",
+  "eight": false,
+  "tables": "/mnt/nvme/hunter/TRAXIS-ai/varied_5/work/adaptive"
+ },
+ "adaptive_ai": "existing adaptive AI",
+ "main_opponent": "old fixed list",
+ "second_opponent": "new fixed list",
+ "main_condition": "all small",
+ "files": {
+  "reconstruction_ai": {
+   "file": "/mnt/nvme/hunter/TRAXIS-ai/varied_4/work/reconstruction_tuned.pt",
+   "sha256": "b84d02d54ad8fa878f76fa51b0f5d79323e574189a101dfaa1bb144b0a3d55d1"
+  },
+  "tables": {
+   "file": "/mnt/nvme/hunter/TRAXIS-ai/varied_5/work/adaptive/tables.json",
+   "sha256": "421a1eca279049fc777c9137282e9064c3cd282ec38622619cfa129552072b66"
+  },
+  "longer_list": {
+   "file": "/mnt/nvme/hunter/TRAXIS-ai/varied_5/work/adaptive/list_to_70.json",
+   "sha256": "31c5080deb1020f9fb50c2eca71e81c2f149893fade6194ecf0c93f95a20c787"
+  },
+  "first_round": {
+   "file": "/mnt/nvme/hunter/TRAXIS-ai/plates-work/adaptive/tables.json",
+   "sha256": "c203b0fbe95ff8bc80eabf92e68c81d8413ff19e164e0358fc61bdbbc4f698ff"
+  },
+  "choice": {
+   "file": "/mnt/nvme/hunter/TRAXIS-ai/varied_5/results/choice.json",
+   "sha256": "4e0e44de846e1a695f94ba1cddef6c6cba33b41c265d080ad1bc5230abfbfcde"
+  },
+  "adaptive_ai": {
+   "file": "/mnt/nvme/hunter/TRAXIS-ai/plates-work/adaptive_real_life/selector.pt",
+   "sha256": "60cd6ba8172651802e32844ecad168cc4e2c19bff41993eaf58244c1a19b769b"
+  },
+  "its_tables": {
+   "file": "/mnt/nvme/hunter/TRAXIS-ai/plates-work/adaptive_real_life/tables.json",
+   "sha256": "12ee4b5ae752ebb23f037419295db586b77efdb7e4298e9faa6f8f5594ee30a3"
+  },
+  "das": {
+   "file": "/mnt/nvme/hunter/TRAXIS-ai/varied_7/work/das/das_tables.npz",
+   "sha256": "8b7a31e0f0db19e817e0f34dcbeaf8af31021face707cefbf054fba7e451f690"
+  },
+  "pattern": {
+   "file": "/mnt/nvme/hunter/TRAXIS-ai/varied_7/results/pattern.json",
+   "sha256": "0d27610f81e287fb7af8212340e4b6bba9a21e9ddd6571f681053f29a2c8956d"
+  },
+  "main plates, split.json": {
+   "file": "/mnt/nvme/hunter/TRAXIS-ai/plates/split.json",
+   "sha256": "5c5743d383ed4f983eb81ddfd2c134b53f9549a0b96fef587dddab974557cb6a"
+  },
+  "main plates, plates.jsonl": {
+   "file": "/mnt/nvme/hunter/TRAXIS-ai/plates/plates.jsonl",
+   "sha256": "f1908ee2f15886acded72f9e68fe55b0daad2c8b3d01e685cf44f7b184895d66"
+  },
+  "main plates, glue_fixed.json": {
+   "file": "/mnt/nvme/hunter/TRAXIS-ai/plates/glue_fixed.json",
+   "sha256": "afb6cd49c58e97af819840d24bccf74dcdea8fdbb0f391fbb391bed4c73180a7"
+  },
+  "unseen plates, plates.jsonl": {
+   "file": "/mnt/nvme/hunter/TRAXIS-ai/plates-unseen/plates.jsonl",
+   "sha256": "a01ee10dea3f12c21afbc42f2cc89592dc60f1ee4454fefff81898e9874686c6"
+  },
+  "unseen plates, glue_fixed.json": {
+   "file": "/mnt/nvme/hunter/TRAXIS-ai/plates-unseen/glue_fixed.json",
+   "sha256": "a1d2b23da2065aef847229cdf11801cb0e75b0363a74b161a23e8fda627a0ea2"
+  }
+ },
+ "code": "7f9ef7752f87e5d7",
+ "lists": {
+  "old fixed list": [
+   4,
+   47,
+   34,
+   53,
+   101,
+   19,
+   137,
+   58,
+   242,
+   92,
+   171,
+   129,
+   131,
+   60,
+   167,
+   104,
+   202,
+   51,
+   9,
+   68,
+   83,
+   164,
+   96,
+   204,
+   174,
+   22,
+   10,
+   123,
+   8,
+   90
+  ],
+  "new fixed list": [
+   48,
+   92,
+   63,
+   17,
+   98,
+   173,
+   58,
+   11,
+   67,
+   82,
+   133,
+   8,
+   128,
+   162,
+   204,
+   21,
+   123,
+   52,
+   102,
+   168,
+   15,
+   4,
+   104,
+   41,
+   90,
+   68,
+   244,
+   130,
+   208,
+   56
+  ]
+ },
+ "draws": 5,
+ "healthy_scans": 500,
+ "made": "2026-12-30 03:54:49"
+}
