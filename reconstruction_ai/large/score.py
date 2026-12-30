@@ -45,9 +45,10 @@ def used(use, recordings):
     return len(recordings) if use is None else int(use[torch.as_tensor(recordings, dtype=torch.long, device=use.device)].sum())
 
 
-def judge(models, prep, pool, settings, cases, counts=COUNTS, modes=('all', 'P1', 'P1P2'), draws=1, guard=None, healthy=True, plates=None, skip_bad=True, measured=None, differences='settings'):
+def judge(models, prep, pool, settings, cases, counts=COUNTS, modes=('all', 'P1', 'P1P2'), draws=1, guard=None, healthy=True, plates=None, skip_bad=True, measured=None, differences='settings', keep=None):
     """One row per plate, case, senders, count and draw. Always the same recordings for the same plate, so models can be compared plate by plate.
-    measured: function (plate, draw) -> measured difference in thickness between tested and healthy plate and its error, mm. differences: real-world differences between the two plates (varied.py): 'settings', None, or a function (1, generator, (plate, draw)) -> values."""
+    measured: function (plate, draw) -> measured difference in thickness between tested and healthy plate and its error, mm. differences: real-world differences between the two plates (varied.py): 'settings', None, or a function (1, generator, (plate, draw)) -> values.
+    keep: function (plate, case, draw, jobs, maps) that is shown every map, for example to save it."""
     healthy = healthy and prep.mode != 'none'; fx = Effects(settings, pool.unit); fx.varied = fx.varied if differences == 'settings' else differences; check = Check(settings['bad_readings'], pool.usual_rms); rows = []
     for i in plates if plates is not None else range(len(pool)):
         J = Judge(pool.defects[i]); name = pool.ids[i]
@@ -59,6 +60,7 @@ def judge(models, prep, pool, settings, cases, counts=COUNTS, modes=('all', 'P1'
                 if case == 'one broken recording': j = torch.tensor(jobs[0][2][:1], device=pool.d); raw[j] = fx.broken(raw[j], torch.tensor([int(rng.integers(len(BROKEN)))], device=pool.d), gen)       # the first one, so it is part of every set
                 use = (check(raw, base if healthy else None, torch.arange(280, device=pool.d)) == 0) if skip_bad else None; m = maps_of(models, prep, raw, base if healthy else None, g[0], ph[0], [s for *_, s in jobs], use, thickness=None if measured is None else measured(name, r))
                 rows += [dict(plate=name, case=case, senders=mode, count=n, draw=r, defects=pool.defects[i].tolist(), skipped=n-used(use, s), left_over=float(m['left'][h]), warned=prep.too_much(m['left'][h], used(use, s)), **J(m, h)) for h, (mode, n, s) in enumerate(jobs)]
+                if keep: keep(name, case, r, jobs, m)
         if guard: guard.check()
     return rows
 
