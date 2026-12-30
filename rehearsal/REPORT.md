@@ -1792,6 +1792,84 @@ Asked for by the user. **The fine-tuned reconstruction AI (`varied_4/work/recons
 - Timed with adaptive training plates, 15% on top, GPU hours: rule and new list 1.5, first comparison 0.8, labels 0.28 per pass, training 0.27 per seed, second comparison 0.2, list to 70 0.75. With 8 passes 6.3 together, so about 24 of 26: 8 passes fit. The plan calculates this again before the labels.
 - The same recordings calculated twice differ by 0.02% (rounding on the graphics card); another draw differs by more than 100%.
 
+### Later work 32: results (2026-12-29, 21:29; 23.45 of 26 GPU hours for all work together)
+
+Every draw of a plate has its own differences between the plates, the same for all methods (Later work 33). 52 adaptive checking plates (40 with one hole, 12 with two), 5 draws.
+
+**Main opponent: the old fixed list** (0.7092; new list 0.7057). The new list has 9 of its 30 recordings in common with the old one. Rule: look_mm 40, focus 2, novelty 2, novelty_power 6.
+
+**The existing adaptive AI stays.** Average score over the first 30 recordings, main condition:
+
+| random | uncertainty rule | old list | new list | existing adaptive AI | new adaptive AI, seed 0 / 1 / 2 |
+|---|---|---|---|---|---|
+| 0.6407 | 0.6949 | 0.7092 | 0.7057 | **0.7698** | 0.7507 / 0.7509 / 0.7452 |
+
+New (seed 0) minus existing: -0.019 (95%: -0.030 to -0.009), better on 16 of 52 plates; one-hole plates -0.009, two-hole plates -0.052. The labels were 8 passes with 11,592 scans of 483 plates, 24 versions of each. Why the new training is not better was not studied.
+
+**Verdict by the unchanged rules: clear success.** Existing adaptive AI minus old fixed list:
+
+| Differences | average scores | difference (95%) | verdict |
+|---|---|---|---|
+| small (main) | 0.770 and 0.709 | +0.061 (+0.039 to +0.084) | clear success |
+| none | 0.792 and 0.756 | +0.035 (+0.022 to +0.048) | small gain |
+| medium | 0.742 and 0.668 | +0.074 (+0.052 to +0.097) | clear success |
+| small, only P1 and P2 send | 0.756 and 0.705 | +0.051 (+0.033 to +0.070) | clear success |
+
+Main condition: one-hole plates +0.043 (+0.028 to +0.060); two-hole plates +0.117 (+0.044 to +0.187). Recordings until 80% of the scans have reached goal 1: adaptive AI 8, old list 10, new list 12, uncertainty rule 13, random 17. Until 50% have reached goal 2: 15, 26, 22, 21, more than 30.
+
+**Up to 70 recordings,** main condition: holes found, percent (false holes per 100 scans)
+
+| plates, method | 5 | 10 | 20 | 30 | 50 | 70 |
+|---|---|---|---|---|---|---|
+| all, random | 52.8 (40.4) | 71.6 (21.9) | 86.9 (13.8) | 92.5 (5.4) | 95.6 (3.5) | 97.2 (2.7) |
+| all, uncertainty rule | 64.7 (36.2) | 79.4 (14.2) | 86.9 (6.2) | 90.6 (1.2) | 92.8 (2.3) | 94.4 (2.7) |
+| all, old fixed list | 72.8 (23.5) | 83.1 (18.5) | 90.9 (11.2) | 92.8 (7.3) | 97.2 (5.0) | 97.5 (4.2) |
+| all, new fixed list | 72.8 (27.3) | 81.2 (22.3) | 90.3 (8.5) | 90.9 (8.8) | 96.6 (1.2) | 97.8 (1.5) |
+| all, adaptive AI | 75.9 (13.8) | 89.7 (8.5) | 97.2 (1.5) | 97.2 (1.9) | 96.9 (0.4) | 96.6 (0.8) |
+| one-hole, random | 66.0 (32.5) | 89.0 (9.0) | 97.5 (2.5) | 98.0 (1.5) | 99.5 (0.5) | 100.0 (0.0) |
+| one-hole, uncertainty rule | 89.0 (19.0) | 98.5 (3.0) | 100.0 (0.0) | 100.0 (0.0) | 100.0 (0.0) | 100.0 (0.0) |
+| one-hole, old fixed list | 91.0 (10.0) | 97.5 (3.0) | 99.5 (0.5) | 100.0 (0.0) | 100.0 (0.0) | 100.0 (0.0) |
+| one-hole, new fixed list | 89.0 (13.5) | 95.5 (5.5) | 100.0 (0.0) | 99.0 (1.0) | 100.0 (0.0) | 100.0 (0.0) |
+| one-hole, adaptive AI | 97.0 (3.5) | 100.0 (0.0) | 100.0 (0.0) | 100.0 (0.0) | 100.0 (0.0) | 100.0 (0.0) |
+| two-hole, random | 30.8 (66.7) | 42.5 (65.0) | 69.2 (51.7) | 83.3 (18.3) | 89.2 (13.3) | 92.5 (11.7) |
+| two-hole, uncertainty rule | 24.2 (93.3) | 47.5 (51.7) | 65.0 (26.7) | 75.0 (5.0) | 80.8 (10.0) | 85.0 (11.7) |
+| two-hole, old fixed list | 42.5 (68.3) | 59.2 (70.0) | 76.7 (46.7) | 80.8 (31.7) | 92.5 (21.7) | 93.3 (18.3) |
+| two-hole, new fixed list | 45.8 (73.3) | 57.5 (78.3) | 74.2 (36.7) | 77.5 (35.0) | 90.8 (5.0) | 94.2 (6.7) |
+| two-hole, adaptive AI | 40.8 (48.3) | 72.5 (36.7) | 92.5 (6.7) | 92.5 (8.3) | 91.7 (1.7) | 90.8 (3.3) |
+
+The lead of the adaptive AI in the average score over the old list is beyond chance from recording 4 to 40. No lead is proven any more from recording 44 on over the old list, 46 over the new list and 62 over random; in holes found the old list is then slightly ahead (97.5 and 96.6% with 70). With one recording the old list is better. With two holes and 67 to 70 recordings the new list has a better score beyond chance. The adaptive AI never practised with more than 30 recordings.
+
+**Strict targets,** main condition, percent of the scans (position, width, depth: of the scans with all holes found):
+
+| method, recordings | all found | no false | position | width | depth | Dice | all together | two-hole plates: both / one / none |
+|---|---|---|---|---|---|---|---|---|
+| random, 10 | 71 | 82 | 17 | 23 | 90 | 12 | 3 | 10 / 65 / 25 |
+| random, 30 | 91 | 95 | 33 | 45 | 93 | 39 | 18 | 67 / 33 / 0 |
+| random, 70 | 97 | 98 | 52 | 57 | 93 | 65 | 35 | 85 / 15 / 0 |
+| uncertainty rule, 10 | 78 | 88 | 28 | 31 | 95 | 25 | 7 | 8 / 78 / 13 |
+| uncertainty rule, 30 | 88 | 99 | 38 | 48 | 92 | 45 | 20 | 50 / 50 / 0 |
+| uncertainty rule, 70 | 93 | 98 | 56 | 61 | 89 | 62 | 35 | 70 / 30 / 0 |
+| old fixed list, 10 | 83 | 86 | 15 | 26 | 91 | 18 | 5 | 33 / 52 / 15 |
+| old fixed list, 30 | 91 | 94 | 39 | 51 | 94 | 47 | 22 | 62 / 38 / 0 |
+| old fixed list, 70 | 97 | 96 | 51 | 60 | 93 | 63 | 36 | 87 / 13 / 0 |
+| new fixed list, 10 | 79 | 82 | 22 | 28 | 92 | 21 | 5 | 23 / 68 / 8 |
+| new fixed list, 30 | 89 | 93 | 39 | 48 | 95 | 52 | 20 | 55 / 45 / 0 |
+| new fixed list, 70 | 97 | 98 | 54 | 65 | 93 | 70 | 42 | 88 / 12 / 0 |
+| existing adaptive AI, 10 | 88 | 93 | 36 | 28 | 90 | 36 | 11 | 47 / 52 / 2 |
+| existing adaptive AI, 30 | 97 | 99 | 53 | 46 | 93 | 63 | 31 | 85 / 15 / 0 |
+| existing adaptive AI, 70 | 96 | 100 | 59 | 56 | 94 | 66 | 39 | 82 / 18 / 0 |
+| new adaptive AI, 10 | 87 | 90 | 32 | 28 | 88 | 31 | 7 | 42 / 53 / 5 |
+| new adaptive AI, 30 | 95 | 99 | 54 | 45 | 89 | 59 | 27 | 80 / 20 / 0 |
+| new adaptive AI, 70 | 96 | 100 | 57 | 57 | 89 | 64 | 38 | 83 / 17 / 0 |
+
+With the adaptive AI width fails most, then position. With the other methods it is Dice or position.
+
+**Final test: prepared, not run.** `varied_5/final_test_ready.json` holds the files and checksums: fine-tuned reconstruction AI, existing adaptive AI, old list as main opponent, new list as second. Estimate from the measured speed: about 2.5 to 3 GPU hours, more than what is left of the 26. The user has to decide about the hours. The limit is in `settings.json`, which is one of the checked files, so after a change of the limit `final_test_ready.json` has to be made again, with nothing else changed.
+
+**Not the final verdict,** see the plan: these 52 plates chose the main opponent and the version.
+
+**Afterwards** (21:40): all 17 test groups passed with the last commit. In the graphs for one number the line under the title was cut off at the right; repaired and drawn again from the same saved scans, all numbers identical.
+
 ## Later work 33 (2026-12-29): a mistake in our tests, found by a review. Plan and limits, written before any new result
 
 **The mistake.** `retrain.condition()` chose the real-world differences (thickness, direction, PZTs, crosstalk, edges, pulse, noise, hum) from the name of the plate only, not from the number of the scan. So with small, medium or strong differences
