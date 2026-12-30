@@ -28,7 +28,7 @@ def from_(k, n=30): return [j+1 >= k for j in range(n)]
 class FakeScans:
     """Stands in for adaptive.Scans: maps in which each hole appears after a number of recordings that depends on the policy. Judged by the program's real scoring."""
 
-    def __init__(self, bench, at, allowed=None): self.b = bench; self.at = list(at); self.count = 0; self.history = [[] for _ in self.at]; self.warnings = [[] for _ in self.at]
+    def __init__(self, bench, at, allowed=None): self.b = bench; self.at = list(at); self.count = 0; self.history = [[] for _ in self.at]; self.good = self.history; self.warnings = [[] for _ in self.at]
 
     def view(self, with_maps=True): return SimpleNamespace(count=self.count)
 
