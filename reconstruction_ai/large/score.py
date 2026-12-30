@@ -47,13 +47,13 @@ def used(use, recordings):
 
 def judge(models, prep, pool, settings, cases, counts=COUNTS, modes=('all', 'P1', 'P1P2'), draws=1, guard=None, healthy=True, plates=None, skip_bad=True, measured=None, differences='settings', keep=None):
     """One row per plate, case, senders, count and draw. Always the same recordings for the same plate, so models can be compared plate by plate.
-    measured: function (plate, draw) -> measured difference in thickness between tested and healthy plate and its error, mm. differences: real-world differences between the two plates (varied.py): 'settings', None, or a function (1, generator, (plate, draw)) -> values.
+    measured: function (plate, draw) -> measured difference in thickness between tested and healthy plate and its error, mm. differences: real-world differences between the two plates (varied.py): 'settings', None, or a function (1, generator, (plate, draw)) -> values. draws: how many, or a list of their numbers.
     keep: function (plate, case, draw, jobs, maps) that is shown every map, for example to save it."""
     healthy = healthy and prep.mode != 'none'; fx = Effects(settings, pool.unit); fx.varied = fx.varied if differences == 'settings' else differences; check = Check(settings['bad_readings'], pool.usual_rms); rows = []
     for i in plates if plates is not None else range(len(pool)):
         J = Judge(pool.defects[i]); name = pool.ids[i]
         for case in cases:
-            for r in range(draws):
+            for r in range(draws) if isinstance(draws, int) else draws:
                 raw, base, have, x, rng, gen = fixed_scan(pool, i, fx, case, r); g, ph = fx.assumed(prep, pool.group[i:i+1], pool.phase[i:i+1], x, None if healthy else torch.zeros(1, dtype=torch.bool, device=pool.d)); ok = have.cpu().numpy(); jobs = []
                 for mode in modes if case in ('normal', 'real life') else ('all',): o = order_of(name, mode, ok, r); jobs += [(mode, n, o[:n]) for n in counts if n <= len(o)]
                 if not jobs: continue

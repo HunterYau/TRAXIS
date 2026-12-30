@@ -21,7 +21,18 @@ LOSS = LossOptions('gaussian_focal', 4., 'unbalanced', False)
 
 
 def loss_of(model, obs, maps):
-    valid = torch.ones_like(maps[:, :1], dtype=torch.bool); return masked_loss(model(obs), dict(footprint=(maps[:, :1], valid), depth_mm=(maps[:, 1:2], valid), center=(maps[:, 2:3], valid)), obs['thickness_mm'], options=LOSS, prepared=dict(center_heatmap=maps[:, 2:3]))
+    return loss_from(model(obs), obs, maps)
+
+
+def loss_from(p, obs, maps):
+    valid = torch.ones_like(maps[:, :1], dtype=torch.bool); return masked_loss(p, dict(footprint=(maps[:, :1], valid), depth_mm=(maps[:, 1:2], valid), center=(maps[:, 2:3], valid)), obs['thickness_mm'], options=LOSS, prepared=dict(center_heatmap=maps[:, 2:3]))
+
+
+def batch_loss(net, obs, maps, batches, extra=None):
+    """extra: share of the penalty for wrong position and width (measure.py), training.measure in the settings; not there: the loss as always."""
+    if not extra: return loss_of(net, obs, maps)[0]
+    from .measure import holes_of, penalty
+    p = net(obs); q = batches.last; return loss_from(p, obs, maps)[0]+extra*penalty(p['footprint'][:, 0], holes_of(batches.p, q['who'], *q['turned'], q['healthy']))
 
 
 def model_settings(s): a, b = s['switches']['A'], s['switches']['B']; return ModelConfig(**{**s['model'], 'arrival_mixed': b, 'arrival_dropout': s['A']['lookup_dropout'] if a else 0.})
@@ -37,12 +48,15 @@ def digest_of(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def one_hides(d): v = sorted(q[2]**2*q[3] for q in d); return len(d) > 1 and v[0] < .5*v[-1]
+
+
 def more_often(S, plates, settings):
     """training.more_often: {plate number: how often it is shown}. `as_before` of the examples are chosen evenly, as always; the rest shows plates with two holes, and plates with a hole that is small and shallow, so
-    many times as often. shallow: the same for a hole of at most shallow_mm, however wide. Not in the settings: every plate equally often."""
+    many times as often. shallow: the same for a hole of at most shallow_mm, however wide. hidden: the same for two holes of which one has less than half the material loss (width squared times depth) of the other, because its echo hides behind the stronger one. Not in the settings: every plate equally often."""
     c = settings['training'].get('more_often')
     if not c: return {}
-    t = settings['trial']; hard = lambda D: any(d[2] <= t['small_mm'] and d[3] <= t['shallow_mm'] for d in D); D = [S.plates[i]['defects'] for i in plates]; v = np.array([(c['two_holes'] if len(d) > 1 else 1.)*(c['small_and_shallow'] if hard(d) else 1.)*(c.get('shallow', 1.) if any(q[3] <= t['shallow_mm'] for q in d) else 1.) for d in D]); return dict(zip(plates, (c['as_before']+(1-c['as_before'])*v/v.mean()).tolist()))
+    t = settings['trial']; hard = lambda D: any(d[2] <= t['small_mm'] and d[3] <= t['shallow_mm'] for d in D); D = [S.plates[i]['defects'] for i in plates]; v = np.array([(c['two_holes'] if len(d) > 1 else 1.)*(c['small_and_shallow'] if hard(d) else 1.)*(c.get('shallow', 1.) if any(q[3] <= t['shallow_mm'] for q in d) else 1.)*(c.get('hidden', 1.) if one_hides(d) else 1.) for d in D]); return dict(zip(plates, (c['as_before']+(1-c['as_before'])*v/v.mean()).tolist()))
 
 
 def fit_scale(pool, settings, most=100):
@@ -112,7 +126,7 @@ def train(dataset, settings, name, folder, guard, parts=None, limit_steps=None, 
     try:
         give_back_memory()
         while step < end:
-            net.train(); obs, maps = B(rng, gen, step/c['steps']); L, _ = loss_of(net, obs, maps); opt.zero_grad(set_to_none=True); L.backward(); norm = torch.nn.utils.clip_grad_norm_(net.parameters(), 1.)
+            net.train(); obs, maps = B(rng, gen, step/c['steps']); L = batch_loss(net, obs, maps, B, c.get('measure')); opt.zero_grad(set_to_none=True); L.backward(); norm = torch.nn.utils.clip_grad_norm_(net.parameters(), 1.)
             if not torch.isfinite(norm): raise ArithmeticError(f'training broke at step {step}')
             opt.step(); sched.step(); step += 1; n += 1; total += L.detach(); P.exchange(c['new_plates_per_step'])
             if step % 10 == 0: guard.check()

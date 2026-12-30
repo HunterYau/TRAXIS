@@ -131,7 +131,9 @@ class Batches:
     def __call__(self, rng, gen, done=1.):
         """One batch. done: finished share of the training (group E). -> inputs, true maps [B, 3, S, S]"""
         p, s, c, d = self.p, self.s, self.s['training'], self.p.d; every, on = s['every_example'], s['switches']; k, flip, inv = self.sym[rng.integers(8)] if c['turned_plates'] else self.sym[0]
-        ok = torch.tensor(self.senders(rng), device=d); m = int(min(ok.sum(), round(math.exp(rng.uniform(math.log(c['fewest']), math.log(c['most']+.49)))), c['most'])); b = min(c['batch'], max(2, c['recordings_per_step']//m)); who = p.choose(b, gen); R = lambda *n: torch.rand(b, *n, device=d, generator=gen)
+        ok = torch.tensor(self.senders(rng), device=d); m = int(min(ok.sum(), round(math.exp(rng.uniform(math.log(c['fewest']), math.log(c['most']+.49)))), c['most'])); many = c.get('many')
+        if many and rng.random() < many['share']: ok = torch.ones_like(ok); m = int(rng.integers(c['most']+1, many['most']+1))          # night of 2026-12-30: some examples with up to 160 recordings, all senders
+        b = min(c['batch'], max(2, c['recordings_per_step']//m)); who = p.choose(b, gen); R = lambda *n: torch.rand(b, *n, device=d, generator=gen)
         share = difficulty(s, done); room = 1-every['free_of_C_and_D']; may = R() < room; some = lambda x, *n: may.reshape(-1, *[1]*len(n)) & (R(*n) < share*x/room); C = some(s['C']['share_of_examples']) if on['C'] else may & False
         have = p.available[who][:, inv]; sent = have & ok; lost = torch.zeros(b, 280, dtype=torch.bool, device=d)
         if on['D']: D = s['D']; z = torch.randint(8, (b, 1), device=d, generator=gen); lost |= some(D['missing_pzt'])[:, None] & ((self.fx.tx[None] == z) | (self.fx.rx[None] == z)); lost |= some(D['missing_frequency'])[:, None] & (self.fx.freq[None] == torch.randint(5, (b, 1), device=d, generator=gen))

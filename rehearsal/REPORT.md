@@ -2196,3 +2196,37 @@ Decision of the user. Model B is a side project. It comes last, after the final 
 - After that, both fresh models may run once on the final-test plates. Nothing is changed afterwards.
 - The main AI and the adaptive AI never change because of this side project, whatever the result is.
 - When the main work is finished, the user gets a plan with GPU hours first.
+
+## Later work 36 (2026-12-30, night): eight views, one more fine-tuning, one choice, and the final test. Plan, limits and rules, written before any result on checking plates
+
+Asked for by the user. **At most 40 GPU hours for everything** (24.62 used before this task), at most 5 for the improvement round (steps 1 to 6, with trials and tests), at least 4 kept for the final test. New folder: `TRAXIS-ai/varied_8`. Everything older is only read. Programs: `views.py`, `measure.py`, `night.py`, `night_final.py`.
+
+**1. Eight views, no training.** The recordings are turned and mirrored in all 8 ways, the AI draws 8 maps, these are turned back and averaged (mean of the probabilities, as for several AIs). Looked at on adaptive training plates.
+
+**2. Fine-tuning** of a copy of the AI in use: 12,000 steps, learning rate 0.0001 (half of the last fine-tuning), the last step is used. Same mix of differences (50% none or small, 35% medium, 15% strong). New:
+- 80% of the examples have 1 to 70 recordings as before, 20% have 71 to 160, with all senders.
+- Extra penalty for wrong position and width (`measure.py`): the hole is cut softly at probability 0.5, as the tests do it hard; only for holes that are drawn already.
+- Pairs of holes where the weaker one has less than half the material loss (width squared x depth) of the other are shown twice as often again. Reason, from saved maps of adaptive training plates: such weaker holes are found in 78%, all other holes of pairs in 96%.
+- Two trials of 1,500 steps with the shares 0.15 and 0.5 of the penalty. The share with the smaller position plus width error on 240 adaptive training plates is used, if it finds at most 1 point fewer holes and draws at most 1 more false hole per 100; if neither does, 0.15.
+
+**3. Comparison** on the 105 checking plates, small and medium differences, 35 and 70 recordings, every scan with its own differences: AI in use, eight views, fine-tuned, both. Limits, averaged over the four cases:
+- position error at least 0.4 mm smaller, OR all strict targets together met at least 5 points more often
+- holes found at most 1 point lower, and at most 1 more false hole per 100 scans
+- at most 1 false hole per 100 healthy scans for none, small and medium (500 scans each, 35 recordings as in the earlier tests; 70 is shown too). Only for versions that can still be chosen.
+
+Everything is done twice: draws 0 and 1, then new draws 2 and 3 with new healthy scans.
+- **Met:** all limits hold in both. Among those the simplest one is taken, unless a more complicated one is clearly better (position more than 0.2 mm, or strict more than 2.5 points). From simple to complicated: AI in use, fine-tuned, eight views, both.
+- **By judgement:** a limit is missed in one set of draws, but all hold with all draws together. The miss is within chance; the version is used for the night, the miss stays recorded, and **the final test waits for the user**.
+- **Otherwise the AI in use stays.** Never "by judgement" with more than 2 false holes per 100 healthy scans.
+- **Something is wrong** (holes found more than 10 points lower, more than 10 more false holes per 100, invalid numbers): this version is out until the mistake is found.
+
+**4. Existing adaptive AI with the chosen version**, 52 plates, all other methods, no training. Lists and rule stay the same. If the AI in use stays, these results exist already, so it plays five new draws with small differences instead.
+
+**5. Final test program** (`night_final.py`): the tests of `final_run.py`, saved after every plate (the adaptive part measures up to 10 plates side by side and saves after each such group). New: 500 more healthy scans for none, small and medium.
+
+**6. Copies of P02 to P06** with 35, 70 and 160 recordings; only 160 if the AI didn't change. Left out first if the 5 hours run short.
+
+**7. The final test runs once, at the end, only if** all other steps are finished or left out on purpose, nothing is open, the version met every limit twice or is the AI in use, all files and programs are frozen and committed with checksums, all plates are checked without looking at results, the whole program worked with this version on training plates, it fits in the hours left, and nobody else uses the graphics card (`Night.may_start`).
+- 239 test plates: main result and **verdict**, against the old fixed list as before.
+- **The 39 plates with unseen sizes** (25 and 35 mm wide, 1.0 and 1.75 mm deep) are a folder of their own, `TRAXIS-ai/plates-unseen`, so the split of the user stays exactly as it is. Same tests, reported apart from the 239, no part of the verdict. The glue and PZT position errors of these plates were chosen once, like those of all checking and test plates.
+- No result is shown before everything is measured. Afterwards no AI, rule or setting is changed because of it, and it never runs again.

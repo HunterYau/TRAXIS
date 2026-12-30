@@ -62,6 +62,7 @@ def strict(rows, counts=(10, 20, 30, 50, 70)):
 
 
 class Final(Honest):
+    sha, eight = MODEL_SHA, False          # eight: every map is the average of eight views (views.py)
     draws, tuned, tries, list_draws, steps, long, checking, epochs, strict = DRAWS, TUNED, 12, LIST_DRAWS, PRACTISED, LONG, CHECKING, None, True
 
     def __init__(self, **k):
@@ -74,10 +75,12 @@ class Final(Honest):
 
         from . import adaptive as ad
         from .fit import digest_of
-        if digest_of(self.model) != MODEL_SHA: raise End('the reconstruction AI is not the final one')
+        if digest_of(self.model) != self.sha: raise End('the reconstruction AI is not the final one')
         s = json.loads(torch.load(self.model, map_location='cpu', weights_only=True)['settings']); s['adaptive'] = dict(self.s['adaptive'], folder='adaptive', conditions='real life', main_opponent=None, version='seed 0', seeds=list(SEEDS), passes=passes, draws=self.draws, measurements=self.steps); s['limits'] = self.s['limits']
         d = s['differences']; assert s['preparation']['version'] == 3 and d['on'] and d['mix'] == [.5, .35, .15] and d['small_without'] == .5 and s['adaptive']['real_life_share'] == s['C']['share_of_examples'] == .6 and s['adaptive']['hidden_healthy_scan'] == s['every_example']['hidden_healthy_scan'] == .15 and s['adaptive']['noise_versions'] >= 3*passes          # the mix of the fine-tuning
-        u = ad.Setup(self.dataset, [self.model], s, folder or self.A, g, self.R); u.differences = condition(MAIN, self.s['differences']); return u
+        u = ad.Setup(self.dataset, [self.model], s, folder or self.A, g, self.R); u.differences = condition(MAIN, self.s['differences'])
+        if self.eight: from .views import views; u.link.models = views(*u.link.models)
+        return u
 
     def existing(self, u):
         """The adaptive AI of the second round with its own rule and tables, but with the maps of the final reconstruction AI."""

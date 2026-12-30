@@ -160,7 +160,7 @@ class Plan:
     def train(self, name, settings, parts=None):
         from .fit import train
         if (self.W/f'{name}.pt').exists(): return self.W/f'{name}.pt'
-        block = self.work(f'train {name}'); self.say(f"{name}: training starts, {settings['training']['steps']} steps ({self.hours():.2f} of {ALL:g} GPU hours used)")
+        block = self.work(f'train {name}'); self.say(f"{name}: training starts, {settings['training']['steps']} steps ({self.hours():.2f} of {getattr(self, 'total', ALL):g} GPU hours used)")
         with block as g: f = train(self.dataset, settings, name, self.W, g, parts, results=self.R)
         c = read_json(self.R/f'train_{name}.json'); bad = [r['step'] for r in c['curve'] if r['loss'] is None or r['checking_score'] is None]
         if bad: raise End(f'{name}: invalid numbers at steps {bad}')
