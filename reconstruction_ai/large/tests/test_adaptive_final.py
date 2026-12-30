@@ -48,12 +48,17 @@ class FinalTest(unittest.TestCase):
         import inspect
         self.assertNotIn('final_run', inspect.getsource(F).split('"""', 2)[2]); self.assertNotIn("'final_test'", inspect.getsource(F).split('"""', 2)[2]); self.assertIn("'--the-user-said-yes'", inspect.getsource(L))
 
+    def test_only_the_hours_may_change(self):
+        s = core.load_settings()
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d)/'s.json'; one = lambda **k: (core.save_json(f, dict(s, **k)), L.fingerprint('settings', f))[1]; a = one(); self.assertEqual(a, one(limits=dict(s['limits'], gpu_hours=99))); self.assertNotEqual(a, one(limits=dict(s['limits'], threads=9))); self.assertNotEqual(a, one(healthy_scans={}))
+
     def test_files_must_be_the_chosen_ones(self):
         with tempfile.TemporaryDirectory() as d, unittest.mock.patch.object(L, 'MODEL_SHA', None):
-            t = Path(d); q = L.Test(part='adaptive_training', out=t/'out', home=t/'home', logs=t/'logs'); [f.parent.mkdir(parents=True, exist_ok=True) for f in (q.A/'x', q.R/'x')]; q.model = t/'model.pt'; q.model.write_text('a'); (q.A/'selector.pt').write_text('b'); core.save_json(q.A/'tables.json', dict(fixed_list=[1, 2, 3])); core.save_json(q.R/'choice.json', dict(chosen=F.TRAINED, main_opponent=F.OLD))
+            t = Path(d); q = L.Test(part='adaptive_training', out=t/'out', home=t/'home', logs=t/'logs'); [f.parent.mkdir(parents=True, exist_ok=True) for f in (q.A/'x', q.R/'x')]; q.model = t/'model.pt'; q.model.write_text('a'); q.das, q.pattern = t/'das.npz', t/'pattern.json'; q.das.write_text('d'); q.pattern.write_text('[]'); (q.A/'selector.pt').write_text('b'); core.save_json(q.A/'tables.json', dict(fixed_list=[1, 2, 3])); core.save_json(q.R/'choice.json', dict(chosen=F.TRAINED, main_opponent=F.OLD))
             self.assertRaisesRegex(F.End, 'not frozen', q.check); z = q.freeze()
             with unittest.mock.patch.object(L, 'MODEL_SHA', z['files']['reconstruction_ai']['sha256']):
-                self.assertEqual(q.check()['main_opponent'], F.OLD); (q.A/'selector.pt').write_text('c'); self.assertRaisesRegex(F.End, 'adaptive_ai', q.check); (q.A/'selector.pt').write_text('b'); q.check(); core.save_json(q.done, {}); self.assertRaisesRegex(F.End, 'already done', q.check)
+                self.assertEqual(q.check()['main_opponent'], F.OLD); (q.A/'selector.pt').write_text('c'); self.assertRaisesRegex(F.End, 'adaptive_ai', q.check); (q.A/'selector.pt').write_text('b'); q.check(); q.das.write_text('e'); self.assertRaisesRegex(F.End, 'das', q.check); q.das.write_text('d'); q.check(); core.save_json(q.done, {}); self.assertRaisesRegex(F.End, 'already done', q.check)
 
 
 @unittest.skipUnless(torch.cuda.is_available(), 'needs the GPU')
