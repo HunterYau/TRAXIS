@@ -2280,3 +2280,46 @@ Against the AI in use, first draws / new draws (limits: position at least 0.4 mm
 - What speaks against this decision: the fine-tuned AI finds about 1 point more holes and is about 0.25 mm better in width and 2 points in the strict targets. These gains are small, and it draws about 1 more false hole per 100 scans. It is kept (`varied_8/work/reconstruction_night.pt`), not used.
 - Because no new version could be chosen, healthy scans were only made for the AI in use: 0 false holes in 500 scans for none, small and medium with 35 recordings, in both sets.
 - Adaptive AI with five new draws, 52 plates, small differences, average score over 30 recordings: adaptive 0.771, old list 0.717, new list 0.713, pattern 0.702, uncertainty rule 0.699, random 0.663.
+
+### Later work 36: FINAL TEST, run once (2026-12-30, 03:54 to 08:10, code 857b9e7)
+
+Finished without interruption or repair. Afterwards the frozen files, programs and plate lists were compared with their checksums: unchanged. No partial result was looked at. All tables and graphs: `results/final_test/` (made by `make_tables_and_graphs.py` there, which was written while the test ran and tried only on training plates). It is never run again, and nothing is changed because of it.
+
+**Reconstruction AI, 239 plates, random order, small differences** (478 scans per row)
+
+| recordings | found % | false per 100 | position mm | width mm | depth mm | all strict targets % |
+|---|---|---|---|---|---|---|
+| 3 | 37.1 | 59.2 | 11.45 | 14.13 | 0.143 | 0.2 |
+| 10 | 76.4 | 23.4 | 7.47 | 6.36 | 0.088 | 3.3 |
+| 35 | 93.2 | 6.9 | 4.69 | 3.88 | 0.061 | 21.1 |
+| 70 | 97.0 | 2.9 | 3.60 | 2.87 | 0.057 | 39.3 |
+| 160 | 97.5 | 4.0 | 2.96 | 2.86 | 0.066 | 48.5 |
+| 280 | 95.0 | 3.1 | 2.67 | 3.47 | 0.090 | 40.4 |
+
+- One hole, 70 recordings: 100% found, 0 false holes, strict 53.4%. **Two holes: 93.0% found, 10.9 false per 100, strict only 0.8%** (35 recordings: 84.0%, 24.2, 0.0%).
+- Weakest size: 20 x 0.75 mm, 57% found with 35 and 75% with 70 recordings.
+- Strong differences: 84.8% found with 35 and 90.6% with 70 recordings, strict 10.3% and 15.1%.
+- 39 plates with unseen sizes, small differences: 94.7% and 97.9% found, position 4.48 and 3.04 mm, width 4.77 and 3.96 mm (worse than the 239), strict 17.9% and 28.2% with 35 and 70 recordings.
+- Healthy scans: 0 false holes in 500 scans each for none, small and medium, with 35 and with 70 recordings.
+- DAS without AI, small differences: 27.2% found with 35, 35.8% with 70 and 45.7% with 280 recordings.
+- The same average as in the comparison above (small and medium, 35 and 70 recordings): position 4.20 mm (checking plates 4.34), width 3.45 (3.30), strict 28.3% (24.8), found 94.2% (94.3), false 5.6 (4.9). The checking plates had not given too good a picture.
+
+**Choosing the recordings, 239 plates, small differences, all senders, average map score over 30 recordings**
+
+| method | score | adaptive AI better by (95% interval) | 80% of plates reach goal 1 after | 50% reach goal 2 after |
+|---|---|---|---|---|
+| adaptive AI | 0.775 | | 8 | 15 |
+| planned pattern | 0.749 | 0.025 (0.018 to 0.032) | not measured | not measured |
+| new fixed list | 0.744 | 0.031 (0.024 to 0.037) | 9 | 18 |
+| old fixed list | 0.723 | 0.052 (0.043 to 0.061) | 10 | 21 |
+| uncertainty rule | 0.714 | 0.060 (0.051 to 0.070) | 15 | 20 |
+| random | 0.676 | 0.099 (0.090 to 0.108) | 16 | 24 |
+
+- **Verdict by the rule fixed on 2026-12-27: clear success** (interval above 0 and 20% fewer recordings than the old fixed list).
+- **How sure this is:** the better score is sure (191 of 239 plates). The words "clear success" are exactly on the limit: 8 instead of 10 recordings is 20.0%, and at least 20% was needed. One recording more would have meant "small gain", as on the 52 checking plates. Against the new fixed list it is 8 instead of 9 (11%).
+- No extra difference: small gain; medium: clear success; only P1 and P2 send: small gain, only 0.008 better than the new fixed list. The 39 unseen sizes: small gain (0.049 better than the old list); there, with medium differences, the advantage over the pattern is not proven (-0.004 to 0.032), and with P1 and P2 neither that over the pattern nor that over the new list.
+- Fewest recordings from which on the error stays at most 10% above that with 280: holes 40, width 40, map score 70, position 280.
+
+**Copies of the real plates P02 to P06, 160 recordings, 200 draws, small differences, sharp edges:** all holes found in every scan (with 35 recordings 78 to 100%, with 70 recordings 92 to 100%). Position error: P02 1.4, P03 2.1, P04 1.3, P05 5.1 and 2.8, P06 3.6 and 2.2 mm. All strict targets: 86, 21, 99, 2 and 13%. False holes per 100: 0, 0, 0, 2.5 and 4.0. Medium differences: P06 15 (sharp) and 18.5 (rounded) false per 100. Only a look, nothing was chosen with it.
+
+GPU hours: 32.59 of 40; 3.72 of the 5 for the improvement round, 4.25 for the final test.
