@@ -49,7 +49,7 @@ class Reading(unittest.TestCase):
     def test_only_good_recordings_count(self): u = torch.tensor([True, False, True, True]); self.assertEqual((score.used(u, [0, 1, 2]), score.used(None, [0, 1, 2]), score.used(u, [])), (2, 3, 0))
 
     def test_limit(self):
-        rows = lambda n: [dict(false_defects=int(k < n)) for k in range(500)]; go = lambda new, old=(20, 20, 20, 20): Q.verdict({Q.OLD: dict(zip(Q.LEVELS, map(rows, old))), Q.NEW: dict(zip(Q.LEVELS, map(rows, new)))})['stays']; self.assertTrue(go((10, 10, 10, 99))); self.assertFalse(go((11, 0, 0, 0)) or go((0, 0, 11, 0)) or go((1, 0, 0, 0), (0, 0, 0, 0))); self.assertTrue(go((0, 0, 0, 5), (0, 0, 0, 0)))
+        rows = lambda n: [dict(false_defects=int(k < n)) for k in range(500)]; go = lambda new, old=(20, 20, 20, 20): Q.verdict({Q.OLD: dict(zip(Q.LEVELS, map(rows, old))), Q.NEW: dict(zip(Q.LEVELS, map(rows, new)))})['stays']; self.assertTrue(go((10, 10, 10, 99))); self.assertFalse(go((11, 0, 0, 0)) or go((0, 0, 11, 0)) or go((6, 0, 0, 0), (0, 0, 0, 0)) or go((0, 0, 9, 0), (0, 0, 3, 0))); self.assertTrue(go((5, 5, 5, 99), (0, 0, 0, 0))); self.assertTrue(go((10, 0, 0, 0), (5, 0, 0, 0)))          # of 500 scans: 10 are 2 per 100, 5 are 1 per 100
 
 
 @unittest.skipUnless(torch.cuda.is_available(), 'needs the GPU')

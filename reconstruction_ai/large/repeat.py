@@ -16,7 +16,7 @@ from .honest import prepared
 from .retrain import End, NONE, condition, every, one
 from .tune_plan import NEW, Tune, exact
 
-OLD = 'finished AI'; LEVELS = (NONE, 'all small', 'all medium', 'all strong'); LIMITED = LEVELS[:3]; HEALTHY, REAL, N, HOURS, PLATES = 500, 200, 35, 1.5, ('P02', 'P03', 'P04', 'P05', 'P06'); MOST_FALSE = 2.; WHICH = 'repeat'
+OLD = 'finished AI'; LEVELS = (NONE, 'all small', 'all medium', 'all strong'); LIMITED = LEVELS[:3]; HEALTHY, REAL, N, HOURS, PLATES = 500, 200, 35, 1.5, ('P02', 'P03', 'P04', 'P05', 'P06'); MOST_FALSE, MOST_MORE = 2., 1.; WHICH = 'repeat'
 
 
 def own_places(which, k, settings):
@@ -26,7 +26,7 @@ def own_places(which, k, settings):
 
 def verdict(healthy):
     """healthy {AI: {condition: rows}} -> the user's limit for the new AI, with 35 recordings."""
-    per = {a: {c: 100*sum(r['false_defects'] for r in R)/len(R) for c, R in v.items()} for a, v in healthy.items()}; held = {c: bool(per[NEW][c] <= MOST_FALSE+1e-9 and per[NEW][c] <= per[OLD][c]+1e-9) for c in LIMITED}; return dict(limit=MOST_FALSE, false_per_100=per, held=held, stays=all(held.values()))
+    per = {a: {c: 100*sum(r['false_defects'] for r in R)/len(R) for c, R in v.items()} for a, v in healthy.items()}; held = {c: bool(per[NEW][c] <= MOST_FALSE+1e-9 and per[NEW][c] <= per[OLD][c]+MOST_MORE+1e-9) for c in LIMITED}; return dict(limit=MOST_FALSE, at_most_more_than_the_old=MOST_MORE, false_per_100=per, held=held, stays=all(held.values()))
 
 
 class Repeat(Tune):

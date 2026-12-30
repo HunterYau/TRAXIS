@@ -1820,3 +1820,5 @@ Scans without extra differences are not affected. Neither are training, labels, 
 **P06, first hole:** only a look; changes nothing.
 
 **Order.** The adaptive plan is stopped at the end of its running step (new fixed list), nothing is lost. Then tests, this repeat, and if the limit holds the adaptive plan goes on by itself.
+
+**Limit changed by the user on 2026-12-29, committed at 16:23, before any new result** (the repeated test had not started: no result file, no GPU time in the list; reason: chance should not stop the plan). It replaces the limit above. The new AI stays if, for each of none, small and medium, with 35 recordings, it draws at most 2 false holes per 100 healthy scans, and at most 1 per 100 more than the old AI. If one of these fails, everything stops and the user decides.
