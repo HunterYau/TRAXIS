@@ -10,10 +10,10 @@ Verdict: benchmarks.py, adaptive AI against the main opponent, main condition, a
 from pathlib import Path
 import sys
 
-from .adaptive_final import CONDITIONS, EXISTING, MAIN, MODEL_SHA, NEW, NONE, OLD, RULE, TRAINED, Final, average, condition, renamed
+from .adaptive_final import CONDITIONS, EXISTING, MAIN, MODEL_SHA, NEW, NONE, OLD, RULE, TRAINED, Final, average, renamed, strict
 from .core import digest, now, read_json, save_json
-from .retrain import End
-from .retrain import condition as of_the_plate
+from .retrain import End, condition
+from .safeguard import groups
 
 LEVELS = (NONE, 'all small', 'all medium', 'all strong'); PART = 'final_test'
 
@@ -53,13 +53,13 @@ class Test(Final):
         from .score import healthy_table, holes, judge, judge_healthy, shape_table, table
         s, L, limits = u.link.settings, u.link, u.link.settings['trial']; other = (*(c for c in CASES if c != 'real life'), STRESS, *position_checks(s)); R = self.s['differences']; f = self.out/'reconstruction.json'
         if not f.exists():
-            rows = {c: judge(L.models, L.prep, self.P, s, ('real life', *(other if c == NONE else ())), draws=2, guard=u.g, differences=of_the_plate(c, R)) for c in LEVELS}; healthy = {c: judge_healthy(L.models, L.prep, self.P, s, 'final_test' if self.part == PART else 'checking', guard=u.g, cases=(*HEALTHY_CASES, *position_checks(s)) if c == NONE else ('real life',), differences=of_the_plate(c, R)) for c in LEVELS}; save_json(f, dict(rows=rows, healthy=healthy))
-        z = dict(read_json(f)); z['rows'] = {c: measurable(v) for c, v in z['rows'].items()}; return {c: dict(holes=holes(z['rows'][c], limits), maps=table(z['rows'][c], limits), known_and_new_shapes=shape_table(z['rows'][c], *u.S.new_shapes(), limits), healthy_scans=healthy_table(z['healthy'][c])) for c in LEVELS}
+            rows = {c: judge(L.models, L.prep, self.P, s, ('real life', *(other if c == NONE else ())), draws=2, guard=u.g, differences=condition(c, R)) for c in LEVELS}; healthy = {c: judge_healthy(L.models, L.prep, self.P, s, 'final_test' if self.part == PART else 'checking', guard=u.g, cases=(*HEALTHY_CASES, *position_checks(s)) if c == NONE else ('real life',), differences=condition(c, R)) for c in LEVELS}; save_json(f, dict(rows=rows, healthy=healthy))
+        z = dict(read_json(f)); z['rows'] = {c: measurable(v) for c, v in z['rows'].items()}; return {c: dict(holes=holes(z['rows'][c], limits), maps=table(z['rows'][c], limits), known_and_new_shapes=shape_table(z['rows'][c], *u.S.new_shapes(), limits), healthy_scans=healthy_table(z['healthy'][c]), strict_targets={f'{k}, senders {m}, {n} recordings': groups(q) for k, m, n in dict.fromkeys((r['case'], r['senders'], r['count']) for r in z['rows'][c]) for q in [[r for r in z['rows'][c] if (r['case'], r['senders'], r['count']) == (k, m, n)]]}) for c in LEVELS}
 
     def adaptive_part(self, u, z):
         from . import adaptive as ad, benchmarks
         M, _ = self.opponents(u); M[z['adaptive_ai']] = self.existing(u) if z['adaptive_ai'] == EXISTING else ad.policies(u)['adaptive AI']; out = {}
-        for cond, mode in (*((c, 'all') for c in CONDITIONS), (MAIN, 'P1P2')): rows = [r for n, p in M.items() for r in self.play(u, n, p, cond, mode, self.steps, self.out/'scans')]; b = benchmarks.report(renamed(rows, z['main_opponent'], z['adaptive_ai'])); benchmarks.show(b, f'{self.part}: {cond}, senders {mode}'); out[f'{cond}, senders {mode}'] = dict(benchmarks=b, average={n: average([r for r in rows if r['method'] == n], self.steps) for n in M})
+        for cond, mode in (*((c, 'all') for c in CONDITIONS), (MAIN, 'P1P2')): rows = [r for n, p in M.items() for r in self.play(u, n, p, cond, mode, self.steps, self.out/'scans')]; b = benchmarks.report(renamed(rows, z['main_opponent'], z['adaptive_ai'])); benchmarks.show(b, f'{self.part}: {cond}, senders {mode}'); out[f'{cond}, senders {mode}'] = dict(benchmarks=b, strict_targets=strict(rows), average={n: average([r for r in rows if r['method'] == n], self.steps) for n in M})
         return out
 
     def go(self):

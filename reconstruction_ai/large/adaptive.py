@@ -132,6 +132,11 @@ class Scans:
             else: self.good[i].append(o)
         self.count += 1; self._maps = None
 
+    def answer(self, i, fewest):
+        """The final answer of scan i for a person: its maps, or "not enough recordings" (safeguard.py). The policies always see the maps."""
+        from .safeguard import answer
+        return answer({q: v[i] for q, v in self.maps().items()}, len(self.good[i]), fewest)
+
     @torch.no_grad()
     def what_if(self, i, options, truth):
         """OFFLINE, knows the truth: change of the smooth score of scan i for each option. A broken recording changes nothing."""
@@ -155,7 +160,7 @@ def run(bench, plates, policy, steps, mode='all', repeat=0, guard=None, name='')
     for _ in range(steps):
         try: s.acquire(policy(s.view(policy.needs_maps)))
         except LookupError: break                                     # one plate has no recording left; later steps stay empty
-        m = {k: v.float().cpu() for k, v in s.maps().items()}; end = [j(m, i) for i, j in enumerate(J)]; [out[i].append(q['score']) for i, q in enumerate(end)]; [after[i].append(dict(each=q['each'], false=int(q['facts'][2]), met=q['met'])) for i, q in enumerate(end)]
+        m = {k: v.float().cpu() for k, v in s.maps().items()}; end = [j(m, i) for i, j in enumerate(J)]; [out[i].append(q['score']) for i, q in enumerate(end)]; [after[i].append(dict(each=q['each'], false=int(q['facts'][2]), met=q['met'], dice=float(1-q['errors'][1]), used=len(s.good[i]))) for i, q in enumerate(end)]
         if guard: guard.check()
     return [dict(plate=bench.ids[p], method=name, senders=mode, repeat=repeat, damaged=bool(len(bench.defects[p])), score=out[i], recordings=s.history[i], warnings=s.warnings[i], defects=np.asarray(bench.defects[p]).tolist(), each=end[i]['each'] if end[i] else [None]*len(bench.defects[p]), facts=end[i]['facts'] if end[i] else [0]*6, count=len(out[i]), warned=bool(s.warnings[i]), steps=after[i]) for i, p in enumerate(plates)]
 

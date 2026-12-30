@@ -16,7 +16,7 @@ from .examples import Effects
 from .fit import load_model
 from .labels import fold
 from .prepare import maps_of
-from .score import Judge, judge, order_of
+from .score import Judge, judge, order_of, used
 from .store import Pool, Store, check, convert_plates
 
 ONLY = 'real_plate_prediction'; COUNTS = (10, 35, 70); RULE = dict(plate='P03', recordings=70, found=.80, false_per_100=10.)
@@ -41,7 +41,7 @@ def healthy(net, prep, pool, settings, draws, guard):
     fx = Effects(settings, pool.unit); bad = Check(settings['bad_readings'], pool.usual_rms); J = Judge([]); rows = []; o = torch.arange(280, device=pool.d); H = pool.H[0]
     for r in range(draws):
         gen = torch.Generator(pool.d).manual_seed(seed_of('real plates, healthy', r)); x = fx.draw(pool, 0*o[:1], gen, torch.ones(1, dtype=torch.bool, device=pool.d)); raw, base = fx.record(*pool.glue.signals(None, 0*o, 0*o, o, *x['glue'], tuple(q['position'] for q in (x['new'], x['old'])) if x['exact'] else (None, None)), o, 0*o, x, gen)
-        g, ph = fx.assumed(prep, pool.group[:1], pool.phase[:1], x); w = order_of('healthy plate', 'all', H.any(1).cpu().numpy(), r); m = maps_of([net], prep, raw, base, g[0], ph[0], [w[:n] for n in COUNTS], bad(raw, base, o) == 0); rows += [dict(plate='healthy plate', count=n, defects=[], warned=prep.too_much(m['left'][h], n), **J(m, h)) for h, n in enumerate(COUNTS)]; guard.check()
+        g, ph = fx.assumed(prep, pool.group[:1], pool.phase[:1], x); w = order_of('healthy plate', 'all', H.any(1).cpu().numpy(), r); use = bad(raw, base, o) == 0; m = maps_of([net], prep, raw, base, g[0], ph[0], [w[:n] for n in COUNTS], use); rows += [dict(plate='healthy plate', count=n, defects=[], skipped=n-used(use, w[:n]), warned=prep.too_much(m['left'][h], used(use, w[:n])), **J(m, h)) for h, n in enumerate(COUNTS)]; guard.check()
     return rows
 
 
@@ -49,7 +49,7 @@ def test(dataset, plates, healthy_files, parts, model, results, guard, draws=500
     if draws < 200: raise SystemExit('at least 200 draws')
     net, prep, z = load_model(model); s = z['settings']; folder = Path(str(dataset).rstrip('/\\')+'-real'); r = convert_plates(folder, plates, healthy_files, 'real', parts, only=ONLY); c = check(folder, s)
     if r['problems'] or c['problems']: raise SystemExit(f"problems with the real plates: {r['problems'] or c['problems']}")
-    S = Store(folder); P = Pool(S, range(len(S)), len(S)); known = Store(dataset); used = set(z['provenance']['training_groups']); at = fold([d[:2] for p in known.plates if p['id'] in used for d in p['defects']]); torch.set_num_threads(4)
+    S = Store(folder); P = Pool(S, range(len(S)), len(S)); known = Store(dataset); trained = set(z['provenance']['training_groups']); at = fold([d[:2] for p in known.plates if p['id'] in trained for d in p['defects']]); torch.set_num_threads(4)
     rows = [dict(q, plate=q['plate'].split(':', 1)[1]) for q in judge([net], prep, P, s, ('real life',), COUNTS, ('all',), draws, guard)]; table = tell(rows+healthy(net, prep, P, s, draws, guard))
     if any(not np.isfinite(v).all() for q in rows for v in (q['score'], [e for e in q['each'] if e])) or any(q['scans'] != draws for q in table): raise SystemExit('INVALID NUMBERS in the test of the real plates')
     near = {i.split(':', 1)[1]: [round(float(np.linalg.norm(at-fold(d[:2]), axis=1).min()), 2) for d in D] for i, D in zip(P.ids, P.defects)}

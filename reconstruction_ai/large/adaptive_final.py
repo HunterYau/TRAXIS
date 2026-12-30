@@ -14,18 +14,11 @@ import numpy as np
 
 from .core import CFG, FREQ, OPT, digest, now, places, read_json, save_json, seed_of
 from .honest import Honest
-from .retrain import End, NONE, every, one
-from .retrain import numbers as numbers_of
-from .varied import fixed
+from .retrain import End, NONE, condition, every, one
 
 MODEL_SHA = 'b84d02d54ad8fa878f76fa51b0f5d79323e574189a101dfaa1bb144b0a3d55d1'          # the fine-tuned AI: final
 ALL = 26.; MAIN, MEDIUM = 'all small', 'all medium'; CONDITIONS = (MAIN, NONE, MEDIUM); DRAWS, LIST_DRAWS, SEEDS, CHECKING, TUNED = 5, 3, (0, 1, 2), 52, 102; PRACTISED, LONG = 30, 70; PASSES = (4, 8); SPARE = .5          # SPARE: hours kept for tests and the trial of the final test
 OLD, NEW, RULE, EXISTING, TRAINED = 'old fixed list', 'new fixed list', 'uncertainty rule', 'existing adaptive AI', 'new adaptive AI'; LISTS = (OLD, NEW); SAFE = 1.15
-
-
-def condition(name, ranges):
-    """As retrain.condition, but every random draw of a plate has its own differences. None: no extra difference."""
-    return None if name == NONE else lambda b, gen, names: fixed(numbers_of(f'{names[0]}, draw {names[1]}', name, ranges))
 
 
 # ---------------------------------------------------------------- rules, only arithmetic
@@ -55,6 +48,17 @@ def renamed(rows, opponent, chosen):
     """The names that benchmarks.py knows. Methods that are not compared are left out."""
     from .benchmarks import SECOND
     names = {'random': 'random', RULE: RULE, opponent: 'fixed list', next(k for k in LISTS if k != opponent): SECOND, chosen: 'adaptive AI'}; return [dict(r, method=names[r['method']], score=r['score'][:PRACTISED], steps=r['steps'][:PRACTISED]) for r in rows if r['method'] in names]
+
+
+def strict(rows, counts=(10, 20, 30, 50, 70)):
+    """The user's strict targets after so many recordings -> {condition and senders: {method: {recordings: groups}}}. Counts that not all scans of a method reached are left out."""
+    from .safeguard import groups, of_step
+    out = {}
+    for r in dict.fromkeys((r['condition'], r['senders'], r['method']) for r in rows):
+        R = [q for q in rows if (q['condition'], q['senders'], q['method']) == r]
+        for n in counts:
+            if all(len(q['steps']) >= n for q in R): out.setdefault(f'{r[0]}, senders {r[1]}', {}).setdefault(r[2], {})[str(n)] = groups([dict(plate=q['plate'], defects=q['defects'], each=q['steps'][n-1]['each'], step=q['steps'][n-1]) for q in R], lambda q: of_step(q['defects'], q['step']))
+    return out
 
 
 class Final(Honest):
@@ -199,7 +203,7 @@ class Final(Honest):
             for name in (EXISTING, TRAINED): v[name] = benchmarks.report(renamed(q, opponent, name)); benchmarks.show(v[name], f"{cond}, senders {mode}: {name}{' (chosen)' if name == chosen else ''} against the {opponent}")
         seeds = {str(k): benchmarks.report(renamed([r for r in rows if (r['condition'], r['senders']) == (MAIN, 'all')], opponent, f'{TRAINED}, seed {k}')) for k in SEEDS[1:]}; more = self.R/'longer_scans.json'; long = [r for r in rows if (r['condition'], r['senders']) == (MAIN, 'all') and r['method'] in ('random', OLD, RULE, chosen)]+(read_json(more) if more.exists() else [r for r in rows if (r['condition'], r['senders'], r['method']) == (MAIN, 'all', NEW)])
         says = make([dict(r, method={chosen: 'adaptive AI'}.get(r['method'], r['method'])) for r in long], self.R/'up_to_70', conditions='real-life effects and small differences between the plates', lists=' Numbers 31 to 70 of both fixed lists were added on adaptive training plates.')
-        return dict(main_opponent=opponent, chosen=chosen, benchmarks=out, other_seeds=seeds, lead=says)
+        both = [r for r in rows if not (r['method'] == NEW and more.exists() and (r['condition'], r['senders']) == (MAIN, 'all'))]+(read_json(more) if more.exists() else []); return dict(main_opponent=opponent, chosen=chosen, benchmarks=out, other_seeds=seeds, lead=says, strict_targets=strict(both))
 
     # ---------------------------------------------------------------- one after the other
     def run(self):

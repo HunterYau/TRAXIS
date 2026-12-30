@@ -55,8 +55,9 @@ def numbers(plate, condition, ranges):
 
 
 def condition(name, ranges):
-    """For score.judge: None, or a function that gives the values of a scan."""
-    return None if name == NONE else lambda b, gen, names: fixed(numbers(names[0], name, ranges))
+    """For score.judge: None, or a function that gives the values of a scan. Every scan (names: plate, number of the scan) has values of its own, the same ones for every AI and method.
+    Until 2026-12-29 all scans of a plate shared one set (REPORT.md, Later work 33)."""
+    return None if name == NONE else lambda b, gen, names: fixed(numbers(f'{names[0]}, draw {names[1]}', name, ranges))
 
 
 def table(rows, ways):

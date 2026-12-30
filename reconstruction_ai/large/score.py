@@ -40,6 +40,11 @@ def senders_for(mode, have):
 def order_of(plate, mode, have, repeat=0): return np.random.default_rng(seed_of('which recordings', plate, mode, repeat)).permutation(np.flatnonzero(senders_for(mode, have))).tolist()
 
 
+def used(use, recordings):
+    """How many of these recordings are good. use [280]: False = refused by the check; None: no check."""
+    return len(recordings) if use is None else int(use[torch.as_tensor(recordings, dtype=torch.long, device=use.device)].sum())
+
+
 def judge(models, prep, pool, settings, cases, counts=COUNTS, modes=('all', 'P1', 'P1P2'), draws=1, guard=None, healthy=True, plates=None, skip_bad=True, measured=None, differences='settings'):
     """One row per plate, case, senders, count and draw. Always the same recordings for the same plate, so models can be compared plate by plate.
     measured: function (plate, draw) -> measured difference in thickness between tested and healthy plate and its error, mm. differences: real-world differences between the two plates (varied.py): 'settings', None, or a function (1, generator, (plate, draw)) -> values."""
@@ -53,7 +58,7 @@ def judge(models, prep, pool, settings, cases, counts=COUNTS, modes=('all', 'P1'
                 if not jobs: continue
                 if case == 'one broken recording': j = torch.tensor(jobs[0][2][:1], device=pool.d); raw[j] = fx.broken(raw[j], torch.tensor([int(rng.integers(len(BROKEN)))], device=pool.d), gen)       # the first one, so it is part of every set
                 use = (check(raw, base if healthy else None, torch.arange(280, device=pool.d)) == 0) if skip_bad else None; m = maps_of(models, prep, raw, base if healthy else None, g[0], ph[0], [s for *_, s in jobs], use, thickness=None if measured is None else measured(name, r))
-                rows += [dict(plate=name, case=case, senders=mode, count=n, draw=r, defects=pool.defects[i].tolist(), skipped=0 if use is None else int((~use)[torch.tensor(s)].sum()), left_over=float(m['left'][h]), warned=prep.too_much(m['left'][h], n), **J(m, h)) for h, (mode, n, s) in enumerate(jobs)]
+                rows += [dict(plate=name, case=case, senders=mode, count=n, draw=r, defects=pool.defects[i].tolist(), skipped=n-used(use, s), left_over=float(m['left'][h]), warned=prep.too_much(m['left'][h], used(use, s)), **J(m, h)) for h, (mode, n, s) in enumerate(jobs)]
         if guard: guard.check()
     return rows
 
@@ -65,7 +70,7 @@ def judge_healthy(models, prep, pool, settings, which, counts=COUNTS, guard=None
         name = f'healthy {which} {k}'
         for case in cases:
             raw, base, have, g, ph, x = healthy_scan(pool, which, k, fx, case); g, ph = fx.assumed(prep, g, ph, x, None if there else torch.zeros(1, dtype=torch.bool, device=pool.d)); o = order_of(name, 'all', have.cpu().numpy()); C = [n for n in counts if n <= len(o)]; b = base if there else None; use = check(raw, b, torch.arange(280, device=pool.d)) == 0; m = maps_of(models, prep, raw, b, g[0], ph[0], [o[:n] for n in C], use)
-            rows += [dict(plate=name, case=case, count=n, false_defects=int(J(m, h)['facts'][2]), highest_probability=float(m['probability'][h].max()), warned=prep.too_much(m['left'][h], n)) for h, n in enumerate(C)]
+            rows += [dict(plate=name, case=case, count=n, skipped=n-used(use, o[:n]), false_defects=int(J(m, h)['facts'][2]), highest_probability=float(m['probability'][h].max()), warned=prep.too_much(m['left'][h], used(use, o[:n]))) for h, n in enumerate(C)]
         if guard: guard.check()
     return rows
 
