@@ -27,7 +27,7 @@ class Data:
                 if r['method'] == m: i = at[r['plate']]; n[i] += 1; S[i] += r['score'][:30]; F[i] += [np.mean([e is not None for e in s['each']]) for s in r['steps'][:30]]; self.holes[i] = len(r['defects'])
             self.score[m], self.found[m] = S/n[:, None], 100*F/n[:, None]
         T = {n: read(RES/f'{n}.json') if (RES/f'{n}.json').exists() else read(RES/f'{n}.live.json') for v in SEEDS.values() for n in v}; self.train = T; n = [t['curve'][-1]['maps'] for t in T.values()]; self.amount = f'{min(n):,}' if min(n) == max(n) else f'{min(n):,} to {max(n):,}'; self.share = round(100*min(n)/OLD_MAPS); up = [METHODS[v][0] for v in 'ab' if self.c['curve'][v]['still_improving']]
-        self.training = f'RL training: {self.amount} map calculations per run ({self.share}% of our adaptive AI)'; self.more = f"Still improving at the end: {' and '.join(up)}. Longer training could change the result." if up else 'RL was no longer clearly improving when the training ended.'
+        self.training = f'Each RL training: {self.amount} map calculations, {self.share}% of what our adaptive AI had. RL from zero has only one seed'; self.more = f"Still improving at the end: {' and '.join(up)}. Longer training could change the result." if up else 'RL was no longer clearly improving when the training ended.'
 
 
 def heading(g, title, *lines):
@@ -82,7 +82,7 @@ def bars(D):
             if len(s) > 1: a.plot([min(s), max(s)], [q, q], color='#ffffff', lw=9, zorder=3, solid_capstyle='butt'); a.plot([min(s), max(s)], [q, q], color='#d03b3b', lw=5, zorder=4, solid_capstyle='butt'); a.plot(s, [q]*len(s), '|', color='#d03b3b', ms=30, mew=5, zorder=5)
             a.text(far+(.015 if k == 'average_score' else .5), q, f'{v:.3f}' if k == 'average_score' else str(v), va='center', fontsize=25, fontweight='bold')
         a.set_title(t, fontsize=26, loc='left'); a.set_yticks(y, [METHODS[m][0].replace('RL from our adaptive AI', 'RL from our\nadaptive AI') for m in order], fontsize=25, color=INK); a.tick_params(axis='y', length=0); a.grid(axis='x', color='#e6e4de', lw=1.2); a.set_axisbelow(True)
-    ax[0].set_xlim(0, 1); ax[1].set_xlim(0, max(num(M[m]['all plates']['recordings_goal_1']) for m in order)*1.18); heading(g, 'RL and the other ways of choosing', 'Goal 1: 80% of the plates have all holes found and no false hole. Red line: range between the two seeds.', 'RL from zero had only one seed because of the time limit, so it has no range.', '52 checking plates, 5 scans each, small differences. '+D.training+'.'); save(g, '5_bars')
+    ax[0].set_xlim(0, 1); ax[1].set_xlim(0, max(num(M[m]['all plates']['recordings_goal_1']) for m in order)*1.18); heading(g, 'RL and the other ways of choosing', 'Goal 1: 80% of the plates have all holes found and no false hole. Red line: range between the two seeds of RL from our adaptive AI.', '52 checking plates, 5 scans each, small differences.', D.training+'.'); save(g, '5_bars')
 
 
 # ---------------------------------------------------------------- 6: side by side on P05
@@ -121,7 +121,7 @@ def frame(q):
 def film(D):
     import imageio_ffmpeg
     from PIL import Image
-    F = [frame((n, D.training+'. RL from our adaptive AI: seed 0.')) for n in range(1, 31)]
+    F = [frame((n, D.training+'.')) for n in range(1, 31)]
     f = str(OUT/'6_side_by_side'); long = lambda n: 1.2 if n <= 3 else 4. if n == 30 else .8; fps = 10; q = subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(), '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1920x1080', '-r', str(fps), '-i', '-', '-c:v', 'libx264', '-crf', '18', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-r', '30', '-movflags', '+faststart', f+'.mp4'], stdin=subprocess.PIPE)
     for n, a in enumerate(F, 1): [q.stdin.write(a.tobytes()) for _ in range(round(long(n)*fps))]
     q.stdin.close(); assert q.wait() == 0; S = [Image.fromarray(a).resize((1280, 720), Image.LANCZOS) for a in F]; P = S[-1].quantize(200, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE); S = [s.quantize(palette=P, dither=Image.Dither.NONE) for s in S]; S[0].save(f+'.gif', save_all=True, append_images=S[1:], duration=[int(1000*long(n)) for n in range(1, 31)], loop=0, optimize=False); [Image.fromarray(F[n-1]).save(safe.TMP/f'film_{n}.png') for n in (1, 10, 30)]; print('film', flush=True)

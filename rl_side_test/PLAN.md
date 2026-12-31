@@ -66,3 +66,8 @@ The tiny test showed speed and checks only, no score of an RL AI.
 - The width of b) is 78.3 (8 options in play).
 - 68 of 80 scans in every round have a healthy scan (85%).
 - If the time limit comes before the last training is finished, its best version up to then is used and the report says so.
+
+## Added by the user while the trials were running (2026-12-30, before any training or comparison was finished)
+- Every training can be continued later with the same settings: `longer.py` starts from a copy of the last state and keeps the old files. It is never started without the user's yes.
+- Report and captions say that every RL training had 720,000 map calculations, 32% of what our adaptive AI had, and that RL from zero has only one seed.
+- If the learning curve of RL from zero was still rising at the end (rule above), the report estimates the GPU hours to reach 2.26 million. This is only an estimate; nothing is started.
