@@ -31,3 +31,10 @@ Only if everything before worked and there is time (start before 6:10). Both mod
 
 ## If time is short
 First the final test is left out, then the pictures. Everything is finished by 7:00.
+
+## Fixed after the small test, before the first training (23:35)
+- DAS picture on the graphics card = `das.py` (largest difference 0.0002% of the highest value).
+- Weights: A 1,801,070, B 1,784,697 (0.9% fewer; with frequencies 1,793,517).
+- Speed: 0.27 s for a batch, 0.09 s for a step of A, 0.06 s for a step of B. So 12,000 steps for all four fit: about 1.5 hours per seed.
+- A stopped training continues as before (differences only as large as between two uninterrupted runs).
+- Typical plate in the pictures: the checking plate whose score (35 recordings, small differences, average of A and B) is closest to the average of all plates.
