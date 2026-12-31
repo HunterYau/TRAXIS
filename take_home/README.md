@@ -42,7 +42,7 @@ Without a graphics card use `requirements-windows-cpu.txt` in the last line. Bot
 ..\env\Scripts\python.exe -B -m take_home selftest --device cpu --quick
 ```
 
-The second line repeats it without the graphics card. It checks the files, calculates 30 maps from the same inputs as on Wemby, and compares them. At the end it must say `SELF-TEST PASSED`. If not, don't trust any result of this computer.
+The second line repeats it without the graphics card. It checks the files, calculates 30 maps from the same inputs as on Wemby, and compares them. At the end it must say `SELF-TEST PASSED`. Small differences in the last digits are normal: on Wemby the processor gave the same holes within 0.4 mm. If not, don't trust any result of this computer.
 
 ## 3. Practise with the simulated examples
 
@@ -133,6 +133,8 @@ Only if the AI works worse on real plates than in the simulation. The frozen AI 
 ..\env\Scripts\python.exe -B -m take_home.finetune train ..\finetune\plan.json
 ..\env\Scripts\python.exe -B -m take_home.finetune compare ..\finetune\plan.json
 ```
+
+This was tried on Wemby with simulated scans and the memory limited to 7 GB: the training used 6.3 GB, 60 steps took 15 seconds there, stopping and continuing worked. Your card is slower, so expect a few hours for 3,000 steps.
 
 A quarter of the steps uses the real scans, the rest simulated plates, so the AI does not forget them. Ctrl+C stops the training; the same command continues it. If the memory of the card is too small, set `batch` to 12, `recordings_per_step` to 300 and `plates_on_gpu` to 150 in the plan **before** the first start.
 

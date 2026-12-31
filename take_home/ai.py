@@ -87,4 +87,4 @@ class Scan(ad.Scans):
 
 def make_book(ais, path):
     """The table of the first guess (thickness, direction, speed), as the correction calculates it."""
-    o = ais.link.prep.other; U, V = o.tables(); torch.save(dict(numbers=U.cpu(), shapes=V.cpu(), look=o.look.cpu(), grid=o.grid.cpu(), lost=o.lost), path)
+    o = ais.link.prep.other; U, V = o.tables(); torch.save(dict(numbers=U.cpu(), shapes=V.cpu(), look=o.look.cpu(), grid=o.grid.cpu()), path)

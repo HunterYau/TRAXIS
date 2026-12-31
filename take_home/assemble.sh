@@ -23,7 +23,7 @@ T
 # results
 mkdir -p $O/results; rsync -a --exclude='*.pt' $A/results/ $O/results/first_ai_and_checks/
 for n in varied varied_2 varied_3 varied_4 varied_5 varied_6 varied_7 varied_8; do [ -d $A/$n/results ] && rsync -a --exclude='*.pt' $A/$n/results/ $O/results/$n/; done
-rsync -a --exclude='*.pt' $A/varied_8/final_test/ $O/results/final_test_scans/; mkdir -p $O/results/reports; for f in rehearsal/REPORT.md reconstruction_ai/large/GUIDE.md reconstruction_ai/large/LINUX.md rl_side_test/PLAN.md rl_side_test/REPORT.md; do [ -f $R/$f ] && cp $R/$f $O/results/reports/$(echo $f | tr / _); done
+rsync -a --exclude='*.pt' $A/varied_8/final_test/ $O/results/final_test_scans/; mkdir -p $O/results/reports; for f in rehearsal/REPORT.md reconstruction_ai/large/GUIDE.md reconstruction_ai/large/LINUX.md; do [ -f $R/$f ] && cp $R/$f $O/results/reports/$(echo $f | tr / _); done
 cp $R/take_home/results_README.txt $O/results/README.txt; rsync -a --exclude=__pycache__ $H/TRAXIS-visuals $O/results/
 [ -d $H/TRAXIS-visuals-2 ] && rsync -a --exclude=__pycache__ --exclude=frames $H/TRAXIS-visuals-2 $O/results/
 rsync -a --exclude='work' --exclude='tmp' $H/TRAXIS-rl-results/ $O/results/RL_side_test/; mkdir -p $O/results/RL_side_test/work; rsync -a --include='*.pt' --exclude='*' $H/TRAXIS-rl-results/work/ $O/results/RL_side_test/work/

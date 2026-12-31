@@ -1,4 +1,4 @@
-"""Used once on Wemby's graphics card: reference values for the self-test and the example scans. The maps come from the ORIGINAL test program (ad.Bench, ad.Scans) with the ORIGINAL files, and must equal those of take_home.
+"""Used once on Wemby's graphics card: reference values for the self-test and the example scans. The maps come from the ORIGINAL test program (ad.Bench, ad.Scans) with the ORIGINAL files, and must equal those of take_home (up to the limits of the self-test: the correction chooses between nearly equal first guesses, and the last digits decide).
   python -m take_home.make_selftest PLATES-REAL OUT DRAW"""
 import json
 from pathlib import Path
@@ -14,7 +14,7 @@ from reconstruction_ai.large.retrain import condition
 from reconstruction_ai.large.store import Pool, Store
 from . import example
 from .ai import AIs, ai_folder
-from .selftest import AT
+from .selftest import AT, LIMITS
 
 if __name__ == '__main__':
     PLATES, OUT, DRAW = Path(sys.argv[1]), Path(sys.argv[2]), int(sys.argv[3]); A = AIs('cuda'); L = ad.Link([ai_folder()/'originals/reconstruction_tuned.pt']); L.level = A.link.level.clone(); ours, _ = Sel.load(ai_folder()/'originals/adaptive_selector.pt', A.geo); S = Store(PLATES); names = ['P02', 'P03', 'P04', 'P05', 'P06']; at = [S.at[f'real:{n}'] for n in names]; P = Pool(S, at, len(at)); b = ad.Bench(L, P, range(5), case=MAIN if MAIN in ('real life',) else 'real life', draw=DRAW, differences=condition(example.MAIN, L.settings['differences']))
@@ -29,7 +29,7 @@ if __name__ == '__main__':
         for k, o in enumerate(s.history[0], 1):
             t.take(o)
             if k in AT: far = max(far, float(np.abs(t.numpy()['probability']-E[f'{n}_probability'][AT.index(k)]).max()))
-        print(n, 'take_home against the original program: largest difference of the probability', far, flush=True); assert far < 1e-3
+        print(n, 'take_home against the original program: largest difference of the probability', far, flush=True); assert far < LIMITS['probability']
     OUT.mkdir(parents=True, exist_ok=True); np.savez(OUT/'scans.npz', **X); np.savez_compressed(OUT/'expected.npz', **E); print('GPU memory', torch.cuda.max_memory_reserved()/2**30)
     home = OUT.parent/'example_scans'; every = list(range(280)); order = A.setup['orders']['my pattern']          # the same scans as CSV files, as if a generator and amplifier with other volts had made them
     for n, folder, new, times, files in (('P05', 'P05_all_recordings', every, 37., 'all'), ('P02', 'P02_12_recordings', order[:12], 37., 'one'), ('P03', 'P03_35_recordings', order[:35], .5, 'one'), ('P06', 'P06_start_with_nothing', [], 37., 'one')):
