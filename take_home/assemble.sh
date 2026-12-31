@@ -4,7 +4,8 @@ set -euo pipefail
 H=/mnt/nvme/hunter; O=$H/TRAXIS-takehome; A=$H/TRAXIS-ai; R=$H/TRAXIS-takehome-code; export TMPDIR=$H/tmp
 [ -z "$(git -C $R status --short)" ] || { echo "commit first"; exit 1; }
 # program: only what is needed to run
-rm -rf $O/program.new; mkdir -p $O/program.new; git -C $R archive HEAD take_home reconstruction_ai adaptive_ai plate_recordings traxis | tar -x -C $O/program.new; rm -rf $O/program.new/reconstruction_ai/large/results $O/program.new/adaptive_ai/results $O/program.new/reconstruction_ai/evidence; cp $R/take_home/requirements-windows-*.txt $O/program.new/; rm -rf $O/program; mv $O/program.new $O/program
+rm -rf $O/program.new; mkdir -p $O/program.new; git -C $R archive HEAD take_home reconstruction_ai adaptive_ai plate_recordings traxis | tar -x -C $O/program.new; rm -rf $O/program.new/reconstruction_ai/large/results $O/program.new/adaptive_ai/results $O/program.new/reconstruction_ai/evidence; cp $R/take_home/requirements-windows-*.txt $O/program.new/; P=$O/program.new; rm -rf $P/reconstruction_ai/large/tests $P/reconstruction_ai/large/{LINUX.md,adaptive_night.py,adaptive_again.py,setup_linux.py} $P/take_home/{assemble.sh,build_ai.py,plates_for_home.py,make_selftest.py,results_README.txt}; sed -i 's#"data_folder": "/mnt/nvme/hunter"#"data_folder": "."#' $P/reconstruction_ai/large/settings.json          # only used on Wemby, everything is in the code bundle
+rm -rf $O/program; mv $O/program.new $O/program
 cp $R/take_home/README.md $O/START_HERE.md
 # code: every repository with its whole history
 mkdir -p $O/code; : > $O/code/README.txt
@@ -28,6 +29,6 @@ cp $R/take_home/results_README.txt $O/results/README.txt; rsync -a --exclude=__p
 [ -d $H/TRAXIS-visuals-2 ] && rsync -a --exclude=__pycache__ --exclude=frames $H/TRAXIS-visuals-2 $O/results/
 rsync -a --exclude='work' --exclude='tmp' $H/TRAXIS-rl-results/ $O/results/RL_side_test/; mkdir -p $O/results/RL_side_test/work; rsync -a --include='*.pt' --exclude='*' $H/TRAXIS-rl-results/work/ $O/results/RL_side_test/work/
 # checks: no Linux folders in what the program reads; checksums
-if grep -rIl "/mnt/nvme" $O/program/take_home/{ai,scans,draw,example,selftest,finetune,__main__,tests}.py $O/program/{adaptive_ai,plate_recordings,traxis} $O/ai/*.json $O/finetune/plan.json $O/finetune/plates/*.json* $O/example_scans; then echo "Linux path found"; exit 1; fi
+if grep -rIl "/mnt/nvme" $O/program $O/ai/*.json $O/finetune/plan.json $O/finetune/plates/*.json* $O/example_scans $O/START_HERE.md; then echo "Linux path found"; exit 1; fi
 cd $O; find ai selftest example_scans -type f ! -path '*/result/*' ! -name SHA256SUMS.txt | sort | xargs -d '\n' sha256sum > selftest/SHA256SUMS.txt
 find . -type f ! -name SHA256SUMS_ALL.txt ! -path '*/__pycache__/*' -print0 | sort -z | xargs -0 -P 8 -n 200 sha256sum | sort -k2 > SHA256SUMS_ALL.txt; echo "$(wc -l < SHA256SUMS_ALL.txt) files, $(du -sh . | cut -f1)"
