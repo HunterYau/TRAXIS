@@ -46,7 +46,7 @@ The main AI is only a reference line: it had 60,000 steps, A and B 12,000. The 2
 7. The main AI was not run on the final-test plates again; its saved results were used.
 8. Test leftovers of this project (small-test models and pictures) were removed.
 
-Graphics card: 4.1 of 8 hours. All 67,829 files of the finished work have the same checksums as before, the other branches are unchanged, nothing was pushed.
+Graphics card: 4.0 of 8 hours. All 67,829 files of the finished work have the same checksums as before, the other branches are unchanged, nothing was pushed.
 
 ## What is where
 models/ (A0, A1, B0, B1), pictures/ (6, PNG and PDF), results/, RESULTS.md, PLAN.md, model-b.bundle (code, branch research/model-b), checksums/, SHA256SUMS.
