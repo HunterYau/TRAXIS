@@ -1,4 +1,4 @@
-# Model B: plan and rules, written before any training or result (2026-12-30, 23:30)
+# Model B: plan and rules, written before any training or result (2026-12-30, committed at 23:15; the addition at the end at 23:28)
 
 Side project, own limit 8 GPU hours. The frozen main AI, the adaptive AI and all earlier results never change, whatever comes out.
 
@@ -32,7 +32,7 @@ Only if everything before worked and there is time (start before 6:10). Both mod
 ## If time is short
 First the final test is left out, then the pictures. Everything is finished by 7:00.
 
-## Fixed after the small test, before the first training (23:35)
+## Fixed after the small test, before the first training (23:28)
 - DAS picture on the graphics card = `das.py` (largest difference 0.0002% of the highest value).
 - Weights: A 1,801,070, B 1,784,697 (0.9% fewer; with frequencies 1,793,517).
 - Speed: 0.27 s for a batch, 0.09 s for a step of A, 0.06 s for a step of B. So 12,000 steps for all four fit: about 1.5 hours per seed.

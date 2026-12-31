@@ -41,15 +41,15 @@ def against():
 
 
 def maps(tag, name, title):
-    I = read(RES/'examples.json'); z = np.load(RES/'examples.npz'); e = I[tag]; T = e['holes']; g = plt.figure(figsize=(28, 11)); b = next(k for k in ('B0', 'B1') if f'{tag}_das_{k}' in z.files); lost = lambda k: np.where(z[f'{tag}_{k}_probability'] >= .02, z[f'{tag}_{k}_loss'], 0); w = .196; low = .225; left = [.045+i*.226 for i in range(4)]
+    I = read(RES/'examples.json'); z = np.load(RES/'examples.npz'); e = I[tag]; T = e['holes']; g = plt.figure(figsize=(28, 9.9)); b = next(k for k in ('B0', 'B1') if f'{tag}_das_{k}' in z.files); lost = lambda k: np.where(z[f'{tag}_{k}_probability'] >= .02, z[f'{tag}_{k}_loss'], 0); w = .196; low = .25; left = [.045+i*.226 for i in range(4)]
     items = (('DAS picture', None, 'what goes into B'), ('Model A', lost('A0'), 'A0'), ('Model B', lost('B0'), 'B0'), ('True hole' if len(T) == 1 else 'True holes', true_map(T), None))
     for x, (t, m, k) in zip(left, items):
-        ax = g.add_axes([x, low, w, w*28/11])
+        ax = g.add_axes([x, low, w, w*28/9.9])
         if m is None: q = z[f'{tag}_das_{b}'][0]; im0 = ax.imshow(q, origin='lower', extent=(0, 500, 0, 500), cmap=picture_colors(), vmin=0, vmax=max(1e-6, float(q.max())), interpolation='nearest', zorder=1); sub = 'light to dark: stronger echo'
         else: im = show(ax, m); sub = f"map score {e['scores'][k]:.2f}, {sum(e['found'][k])} of {len(T)} found" if k else ', '.join(f'{d[2]:.0f} mm wide, {d[3]:g} mm deep' for d in T) if len(T) == 1 else '\n'.join(f'{d[2]:.0f} mm, {d[3]:g} mm deep' for d in T)
         if t[:4] != 'True': circles(ax, T, ls=(0, (3, 2)))
         plate(ax, labels=x == left[0], ticks=x == left[0]); ax.set_title(t, fontweight='bold', color=COLOR.get(t[-1], INK) if t.startswith('Model') else INK, pad=14); ax.text(250, -30 if x != left[0] else -100, sub, ha='center', va='top', fontsize=22, color=SOFT, linespacing=1.15)
-    c = g.add_axes([.945, low, .012, w*28/11]); g.colorbar(im, cax=c).set_label('depth of the hole, mm'); head(g, title, f'35 recordings, small differences between the plates, seed 0  |  dashed: true hole'); save(g, name)
+    c = g.add_axes([.945, low, .012, w*28/9.9]); g.colorbar(im, cax=c).set_label('depth of the hole, mm'); head(g, title, 'small differences between the plates, seed 0  |  dashed: true hole'); save(g, name)
 
 
 # ---------------------------------------------------------------- diagrams
@@ -80,16 +80,16 @@ def diagram_b():
     kw = dict(fc=PALE_B, ec=B_); E = [(8.0, 9.6, '64 × 64'), (9.1, 7.0, '32 × 32'), (10.2, 4.4, '16 × 16')]; D = [(20.6, 9.6, '64 × 64'), (19.5, 7.0, '32 × 32')]
     for i, (x, y, t) in enumerate(E): box(ax, x, y, 4.2, 1.8, t, '2 ResNet blocks', **kw)
     for i, (x, y, t) in enumerate(D): box(ax, x, y, 4.2, 1.8, t, 'join and refine', **kw)
-    box(ax, 15.6, 3.8, 4.4, 3.0, 'Combine', 'places ask recordings\n(attention)', **kw); box(ax, 9.3, 1.55, 5.1, 1.75, 'Listen', 'each recording: 192 numbers', **kw); arrow(ax, (5.7, 10.5), (7.9, 10.5)); arrow(ax, (11, 9.5), (10.9, 8.9)); arrow(ax, (11.7, 6.9), (12.0, 6.3)); arrow(ax, (14.5, 5.3), (15.5, 5.3)); arrow(ax, (5.7, 2.5), (9.2, 2.45)); arrow(ax, (14.5, 2.45), (16.7, 3.7)); arrow(ax, (20.1, 5.7), (21.3, 6.9)); arrow(ax, (22.0, 8.9), (22.3, 9.5))
+    box(ax, 15.6, 3.8, 4.4, 3.0, 'Combine', 'places ask recordings\n(attention)', **kw); box(ax, 9.3, 1.55, 5.1, 1.75, 'Listen', 'each recording: 192 numbers', **kw); arrow(ax, (5.7, 10.5), (7.9, 10.5)); arrow(ax, (10.6, 9.5), (10.9, 8.9)); arrow(ax, (11.7, 6.9), (12.0, 6.3)); arrow(ax, (14.5, 5.3), (15.5, 5.3)); arrow(ax, (5.7, 2.5), (9.2, 2.45)); arrow(ax, (14.5, 2.45), (16.7, 3.7)); arrow(ax, (20.1, 5.7), (21.3, 6.9)); arrow(ax, (22.0, 8.9), (22.3, 9.5))
     for a, b in (((12.3, 10.5), (20.5, 10.5)), ((13.4, 7.9), (19.4, 7.9))): arrow(ax, a, b, SOFT, lw=3)
-    ax.text(16.4, 112, 'shortcuts keep the places sharp', fontsize=22, ha='center', va='bottom', color=SOFT); arrow(ax, (24.9, 10.5), (25.6, 9.0)); small_map(g, W, H, 24.3, 5.5, 3.3, np.where(z['typical_B0_probability'] >= .02, z['typical_B0_loss'], 0)); ax.text(25.95, 5.3, 'map, 128 × 128', fontsize=23, ha='center', va='top'); ax.text(23.0, 2.6, million('B0'), fontsize=27, ha='center', va='center', color='#a85c00', fontweight='bold')
+    ax.text(16.4, 10.62, 'shortcuts keep the places sharp', fontsize=22, ha='center', va='bottom', color=SOFT); arrow(ax, (24.9, 10.5), (25.6, 9.0)); small_map(g, W, H, 24.3, 5.5, 3.3, np.where(z['typical_B0_probability'] >= .02, z['typical_B0_loss'], 0)); ax.text(25.95, 5.3, 'map, 128 × 128', fontsize=23, ha='center', va='top'); ax.text(23.0, 2.6, million('B0'), fontsize=27, ha='center', va='center', color='#a85c00', fontweight='bold')
     head(g, 'Model B: starts from the DAS picture (U-Net with a ResNet encoder)', 'fresh start, about the same number of weights as Model A'); save(g, '06_model_B')
 
 
 def main():
     global RES, TINY
     if 'tiny' in sys.argv[1:]: TINY = True; RES = RES/'tiny'; style.OUT = safe.PICTURES/'tiny'; style.OUT.mkdir(exist_ok=True)
-    learning(); against(); maps('typical', '03_typical_plate', 'A typical checking plate'); maps('P06', '04_plate_P06', 'Plate P06'); diagram_a(); diagram_b(); print('PICTURES FINISHED', flush=True)
+    learning(); against(); maps('typical', '03_typical_plate', 'A typical checking plate, 35 recordings'); maps('P06', '04_plate_P06', 'Plate P06 with two holes, 35 recordings'); diagram_a(); diagram_b(); print('PICTURES FINISHED', flush=True)
 
 
 if __name__ == '__main__': main()
