@@ -54,3 +54,15 @@ Score on the 48 plates set aside against the number of map calculations. The lea
 
 ## Pictures
 As the user asked, whatever the result is. Example plate P05 with the typical draw 4, chosen before by a rule for the earlier pictures: of 41 draws the one whose scores lie closest to the middle, without looking at RL.
+
+## Fixed after the tiny test, before any trial or training (2026-12-30)
+The tiny test showed speed and checks only, no score of an RL AI.
+- Checksums of all 48,201 files are the same, and writing outside `TRAXIS-rl-results` was refused in all 10 places tried.
+- Our adaptive AI, played again with the copies on 20 checking plates: average score differs by less than 0.001. Not every choice is the same. Two runs of the same program differ in the same way: the graphics card adds in a changing order, and a near tie then turns.
+- Speed: about 209 map calculations per second. One training with 2.26 million would need 3 hours, four would need 12. This doesn't fit, also not with one seed for a).
+- So, as agreed: **one seed for a), two seeds for b), and every training gets 720,000 practice maps (24,000 scans, 300 rounds of 80 scans). That is 32% of what our adaptive AI had.** Expected: trials 0.45 h, trainings 3.2 h, comparison 0.1 h, together with the tests so far about 3.8 of 4 hours.
+- For a) the rule is then used with its only seed.
+- Trials: 72,000 maps each, seed 100, the higher score at the end of the trial is chosen. Learning rates: a) 0.0003 and 0.001. b) 0.00003 and 0.00001, because in the tiny test 0.0003 changed the chances of b) far too fast.
+- The width of b) is 78.3 (8 options in play).
+- 68 of 80 scans in every round have a healthy scan (85%).
+- If the time limit comes before the last training is finished, its best version up to then is used and the report says so.
