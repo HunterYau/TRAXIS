@@ -1,4 +1,4 @@
-"""python -m take_home check|next|watch|replay|selftest ... (README.md; example scans: python -m take_home.example)"""
+"""python -m take_home check|next|watch|replay|selftest|game ... (README.md; example scans: python -m take_home.example)"""
 import argparse
 import json
 from pathlib import Path
@@ -98,6 +98,7 @@ def main():
         q = S.add_parser(n, help=h); q.set_defaults(run=f); q.add_argument('folder'); q.add_argument('--device', default='auto', choices=('auto', 'cuda', 'cpu')); q.add_argument('--method', default='adaptive', choices=methods); q.add_argument('--reconstruction', help='another reconstruction AI, for example a fine-tuned one')
         if n == 'replay': q.add_argument('--recordings', type=int, default=30); q.add_argument('--show', default='1,3,5,10,20,30', help='after which recordings a map is saved'); q.add_argument('--draw', type=int, default=0, help='another random order (only for random)')
     q = S.add_parser('selftest', help='the same inputs must give the same maps as on Wemby'); q.add_argument('--device', default='auto', choices=('auto', 'cuda', 'cpu')); q.add_argument('--quick', action='store_true'); q.set_defaults(run=lambda a: __import__('take_home.selftest', fromlist=['x']).main(a))
+    q = S.add_parser('game', help='for visitors: find the hidden holes against the adaptive AI'); q.add_argument('--device', default='auto', choices=('auto', 'cuda', 'cpu')); q.add_argument('--recordings', type=int, default=10); q.add_argument('--plate', choices=('P02', 'P03', 'P04', 'P05', 'P06')); q.set_defaults(run=lambda a: __import__('take_home.game', fromlist=['x']).main(a))
     a = p.parse_args(); a.run(a)
 
 

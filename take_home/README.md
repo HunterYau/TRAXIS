@@ -53,6 +53,15 @@ The second line repeats it without the graphics card. It checks the files, calcu
 
 The maps are saved in the folder `result` inside the scan folder.
 
+**A game for visitors:** you against the adaptive AI, on a simulated plate with hidden holes. Click a sender, then a receiver. After 10 recordings both maps and the true holes are shown.
+
+```powershell
+..\env\Scripts\python.exe -B -m take_home game
+..\env\Scripts\python.exe -B -m take_home game --recordings 15 --plate P05 --device cpu
+```
+
+It needs the window package tcl/tk, which the Python installer from python.org puts in by default. The clicks and the rules were tested on Wemby, but Wemby has no screen, so **the window itself was not tested**. Try it before the presentation. One game proves nothing: with luck a visitor can beat the AI.
+
 ## 4. A real scan
 
 Make one folder per scan:
