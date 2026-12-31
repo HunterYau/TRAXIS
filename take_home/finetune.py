@@ -24,7 +24,7 @@ from reconstruction_ai.large.store import Pool, Store
 
 from .ai import AIs, ai_folder
 
-DEFAULT = dict(name='real_1', plates='../finetune/plates', out='../finetune/results', steps=3000, lr=5e-5, real_share=.25, batch=24, recordings_per_step=600, plates_on_gpu=300, save_every=250, seed=1, max_gpu_hours=6., train=[], test=[])
+DEFAULT = dict(name='real_1', plates='plates', out='results', steps=3000, lr=5e-5, real_share=.25, batch=24, recordings_per_step=600, plates_on_gpu=300, save_every=250, seed=1, max_gpu_hours=6., train=[], test=[])
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 

@@ -1,4 +1,4 @@
-"""python -m take_home check|next|watch|replay|example|selftest ... (README.md)"""
+"""python -m take_home check|next|watch|replay|selftest ... (README.md; example scans: python -m take_home.example)"""
 import argparse
 import json
 from pathlib import Path

@@ -42,7 +42,7 @@ Without a graphics card use `requirements-windows-cpu.txt` in the last line. Bot
 ..\env\Scripts\python.exe -B -m take_home selftest --device cpu --quick
 ```
 
-It checks the files, calculates 30 maps from the same inputs as on Wemby, and compares them. At the end it must say `SELF-TEST PASSED`. If not, don't trust any result of this computer.
+The second line repeats it without the graphics card. It checks the files, calculates 30 maps from the same inputs as on Wemby, and compares them. At the end it must say `SELF-TEST PASSED`. If not, don't trust any result of this computer.
 
 ## 3. Practise with the simulated examples
 
@@ -114,7 +114,8 @@ time_us,volt
 1. It subtracts the zero line and uses the same band filter (25 to 455 kHz) as the simulation.
 2. **Volts:** your generator, PZTs and amplifier give other volts than the simulation. For every frequency it compares your healthy scan with the simulated healthy plate and takes the middle ratio of all recordings. Both scans are multiplied by it. A hole can't change this number, because only the healthy scan is used.
 3. **Bad recordings** are named and skipped: hardly any signal, cut off, stops early, far too noisy. Measure them again under the same file name.
-4. It warns about swapped wires, a wrong time 0, a weak PZT, other volts in the new scan, and a healthy scan that does not fit. **No warning does not prove that everything is right.**
+4. It warns about swapped wires, a wrong time 0, a weak PZT, other volts in the new scan, and a healthy scan that does not fit. **No warning does not prove that everything is right:** in tests with swapped wires, 46 of 50 were named correctly and 4 were not noticed.
+5. It says how much of the signal is left after subtracting the healthy scan. In the simulation 16 to 47% is normal (most with two large holes). With PZTs numbered wrong it was 81% or more. From 65% on the program says clearly: don't trust this map.
 
 **Honest limits.** The AIs have only seen simulated plates. How well they work on real plates is not known yet. Try them on P02 to P06, where you know the holes, before you trust any map. The plates must be 500 x 500 x 3.175 mm aluminium with the PZTs at the places above.
 
@@ -124,7 +125,7 @@ Only if the AI works worse on real plates than in the simulation. The frozen AI 
 
 1. Measure the healthy plate, P02 and P06 completely (280 recordings each). Every scan folder holds the healthy scan too.
 2. **Also measure P03, P04 and P05, and never train with them.** They show whether the new AI is really better. Decide before the training when you will use the new AI, and write it down. A fair rule: it finds more holes on P03, P04 and P05 together, draws no more false holes, and loses at most 2 points on the 105 simulated checking plates.
-3. Write the folders into `finetune\plan.json`. The holes are `[x, y, width, depth]` in mm.
+3. Put the scan folders into a new folder `TRAXIS-takehome\real_scans` (`P02`, `P03`, ...), or write other folders into `finetune\plan.json`. Folders in the plan are counted from the folder of the plan. The holes are `[x, y, width, depth]` in mm; the plan already holds those of P02 to P06.
 4. Then:
 
 ```powershell
